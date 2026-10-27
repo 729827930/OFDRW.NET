@@ -12,6 +12,7 @@ public sealed class OfdReader : IDisposable
     private readonly OfdParsingOptions parsing;
     private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
+    private readonly Dictionary<int, Dictionary<OfdId, TemplateDefinition>> templateDefinitions = [];
     private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
     private readonly Dictionary<int, ResourceCatalog> documentResources = [];
     private readonly Dictionary<string, ResourceDocument> resourceDocuments = new(StringComparer.Ordinal);
@@ -74,8 +75,15 @@ public sealed class OfdReader : IDisposable
     private TemplateDefinition GetTemplateDefinition(OfdId id, int documentIndex)
     {
         id.Validate();
-        return GetDocument(documentIndex).Templates.SingleOrDefault(t => t.Id == id)
-            ?? throw new InvalidDataException($"Template {id} is not declared in document {documentIndex}.");
+        var document = GetDocument(documentIndex);
+        if (!templateDefinitions.TryGetValue(documentIndex, out var index))
+        {
+            index = [];
+            foreach (var definition in document.Templates)
+                if (!index.TryAdd(definition.Id, definition)) throw new InvalidDataException("Duplicate template definition ID.");
+            templateDefinitions.Add(documentIndex, index);
+        }
+        return index.TryGetValue(id, out var result) ? result : throw new InvalidDataException($"Template {id} is not declared in document {documentIndex}.");
     }
 
     public Box GetPageBox(int pageNumber, int documentIndex = 0)
@@ -87,6 +95,7 @@ public sealed class OfdReader : IDisposable
     {
         var page = GetPage(pageNumber, documentIndex);
         if (page.Area is { } area) return area;
+        if (page.Templates.Count >= 4096) throw new InvalidDataException("Template reference limit exceeded.");
         PageArea? templateArea = null;
         var highestOrder = -1;
         foreach (var reference in page.Templates)
@@ -140,9 +149,20 @@ public sealed class OfdReader : IDisposable
     {
         var hostPath = GetPagePath(pageNumber, documentIndex);
         var host = LoadPage(hostPath);
-        var sources = host.Templates.Select(t => (Path: GetTemplatePath(t.Id, documentIndex), IsTemplate: true,
-            Order: t.Order ?? LayerType.Body)).ToList();
-        sources.Add((hostPath, false, LayerType.Body));
+        if (host.Templates.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
+        var sources = new List<(string Path, bool IsTemplate, LayerType Order)>();
+        long layerCount = 0, objectCount = 0;
+        void AddSource(string path, bool template, LayerType order)
+        {
+            if (sources.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
+            var page = LoadPage(path);
+            layerCount += page.Layers.Count; objectCount += page.Objects.Count;
+            if (layerCount > 4096 || objectCount > 100000) throw new InvalidDataException("Expanded drawing scene layer/object limit exceeded.");
+            sources.Add((path, template, order));
+        }
+        // Count every reference occurrence before creating any expanded SceneLayer array.
+        foreach (var reference in host.Templates) AddSource(GetTemplatePath(reference.Id, documentIndex), true, reference.Order ?? LayerType.Body);
+        AddSource(hostPath, false, LayerType.Body);
         return Array.AsReadOnly(sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
             .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToArray());
     }

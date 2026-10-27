@@ -8,8 +8,8 @@ public sealed record GlyphMetrics(ushort GlyphId, ushort AdvanceWidth, short Lef
 public sealed record MeasuredGlyph(int CodePoint, ushort GlyphId, double Advance, double LeftSideBearing);
 public sealed record MeasuredRun(IReadOnlyList<MeasuredGlyph> Glyphs, double Advance);
 
-/// <summary>Original managed SFNT metrics/Unicode cmap reader. Does not decode outlines, shape, kern or subset fonts.</summary>
-public sealed class SfntFont
+/// <summary>Original managed SFNT reader. Outlines are unhinted; shaping is an explicitly limited separate operation.</summary>
+public sealed partial class SfntFont
 {
     private readonly byte[] bytes;
     private readonly Dictionary<string, (int Offset, int Length)> tables = new(StringComparer.Ordinal);

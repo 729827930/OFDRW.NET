@@ -7,3 +7,7 @@
 # Published license/POM evidence must retain publisher bytes and hashes.
 docs/inventory/license-evidence/** -text -whitespace
 docs/verification/increment-03-test-tool-notices/** -text -whitespace
+
+*.otf binary
+docs/verification/increment-04-test-tool-notices/** -text -whitespace
+tests/Ofdrw.Tests/Fixtures/LicensedFonts/OFL.txt -text -whitespace

@@ -3369,9 +3369,23 @@
           "name": "CT_CGTransform"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "notes": "AddShapedText emits zero-based UTF-16 cluster CodePosition/CodeCount and one actual glyph per cluster. Renderer validates/uses this selected mapping and preserves original text. Many-glyph/complex mapping and full upstream typed API remain pending.",
+      "target_symbols": [
+        "FixedPageBuilder"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
+          "test_functions": [
+            "ShapedWriter",
+            "BadText",
+            "Utf16Clusters"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected writer/renderer adaptation, explicit scalar-boundary validation; UTF-16 is documented in INCREMENT-04.md. Not full supplementary or Java converter parity."
     },
     {
       "module": "ofdrw-core",
@@ -5238,9 +5252,24 @@
           "name": "GlyfCompositeComp"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/Outlines.cs",
+      "notes": "Original bounded glyf adaptation: implied quadratic points, composite scale/translation/point attachment, hmtx origin correction and unhinted outlines. Java mutable API/hint execution/full font parsing pending. CFF backend is a separately implemented dependency adaptation.",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphOutline"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
+          "test_functions": [
+            "TtfOutlines",
+            "TtfMalformed",
+            "CjkOutlines"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected behavior only. Independent real-font checks and explicit unsupported cases recorded in INCREMENT-04.md; no complete class claim."
     },
     {
       "module": "ofdrw-font",
@@ -5255,9 +5284,24 @@
           "name": "GlyfCompositeDescript"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/Outlines.cs",
+      "notes": "Original bounded glyf adaptation: implied quadratic points, composite scale/translation/point attachment, hmtx origin correction and unhinted outlines. Java mutable API/hint execution/full font parsing pending. CFF backend is a separately implemented dependency adaptation.",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphOutline"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
+          "test_functions": [
+            "TtfOutlines",
+            "TtfMalformed",
+            "CjkOutlines"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected behavior only. Independent real-font checks and explicit unsupported cases recorded in INCREMENT-04.md; no complete class claim."
     },
     {
       "module": "ofdrw-font",
@@ -5289,9 +5333,24 @@
           "name": "GlyfSimpleDescript"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/Outlines.cs",
+      "notes": "Original bounded glyf adaptation: implied quadratic points, composite scale/translation/point attachment, hmtx origin correction and unhinted outlines. Java mutable API/hint execution/full font parsing pending. CFF backend is a separately implemented dependency adaptation.",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphOutline"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
+          "test_functions": [
+            "TtfOutlines",
+            "TtfMalformed",
+            "CjkOutlines"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected behavior only. Independent real-font checks and explicit unsupported cases recorded in INCREMENT-04.md; no complete class claim."
     },
     {
       "module": "ofdrw-font",
@@ -5344,9 +5403,24 @@
           "name": "Point"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/Outlines.cs",
+      "notes": "Original bounded glyf adaptation: implied quadratic points, composite scale/translation/point attachment, hmtx origin correction and unhinted outlines. Java mutable API/hint execution/full font parsing pending. CFF backend is a separately implemented dependency adaptation.",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphOutline"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
+          "test_functions": [
+            "TtfOutlines",
+            "TtfMalformed",
+            "CjkOutlines"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected behavior only. Independent real-font checks and explicit unsupported cases recorded in INCREMENT-04.md; no complete class claim."
     },
     {
       "module": "ofdrw-font",
@@ -5525,7 +5599,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Font/SfntFont.cs",
-      "notes": "Original bounded SFNT metrics implementation from official OpenType specification, not copied font parser code; no outlines/CFF/Type1/TTC/shaping.",
+      "notes": "Original SFNT parser from official specifications; associated outline and simple shaping partial classes provide selected glyf/CFF1/GSUB/GPOS support. Full Java API/font formats/parity pending.",
       "target_symbols": [
         "SfntFont"
       ],
@@ -7936,21 +8010,24 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
-      "notes": "Selected per-page RGB preview for filled S/M/L/C polygons with basic colors/alpha/polygon clips. Text/image/stroke/curve/PDF/general renderer remains unsupported; no Java API parity.",
+      "target": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "notes": "Selected managed 4x supersampled page drawing slice: filled quadratic/cubic paths, embedded unhinted text, PNG and polygon clips. Strokes/arcs/PDF/general Java rendering and complete visual fidelity pending.",
       "target_symbols": [
-        "PolygonRasterizer"
+        "PageRasterizer"
       ],
       "evidence": [
         {
-          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "path": "tests/Ofdrw.Tests/FourthTests.cs",
           "test_functions": [
-            "PreviewPixels",
-            "PreviewFailures"
+            "Draw",
+            "Unsupported",
+            "Image",
+            "TextPositions",
+            "BadText"
           ]
         }
       ],
-      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+      "evidence_scope": "Limited usable drawing slice with independent FontTools/HarfBuzz/FreeType and clean publish evidence in INCREMENT-04.md, not complete API/rendering parity."
     },
     {
       "module": "ofdrw-converter",

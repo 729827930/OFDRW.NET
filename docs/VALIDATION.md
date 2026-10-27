@@ -2,9 +2,27 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment 03 current acceptance
+## Increment 04 current acceptance
 
-Continued from `2e4684bb0f6f4a2368c165d4197459641f6d105b`: **81/81 tests passed**, eight-project Release build with zero warnings/errors, **23 packaged acceptance steps passed**, and independent `gpt-6.1-sol` review passed with 81 tests plus clean apphost/error/pixel checks. Current implementation and remaining gaps are in [INCREMENT-03.md](INCREMENT-03.md).
+Continues from `0f134a2cd301f8153a1dbdea9ce4630455c6b1ce` with the same upstream pin and toolchain. **99/99 final .NET regressions passed**, eight-project Release build zero warnings/errors; **23 existing clean packaged steps and 16 new drawing commands passed**. Current scope and reproduction are in [INCREMENT-04.md](INCREMENT-04.md).
+
+| Evidence | Actual scope |
+| --- | --- |
+| [Native tests](verification/increment-04-tests.xml) / [publish gate](verification/increment-04-acceptance.json) | ZIP/XML/date/namespace/font/PNG/style/CGTransform boundaries, clean apphost directory with empty PATH, explicit Unsupported and protected output |
+| [Drawing acceptance](verification/increment-04-drawing-acceptance.json) | Real licensed Chinese CFF/OTF OFD generation→reopen→PNG, full original/subset preview equality, independent object/text/font/image checks, malformed recursive CFF fails cleanly |
+| FontTools | Exact CFF command/coordinate identity for26 fixture and330 full-font glyph occurrences; real TrueType bounds13 occurrences; not an exhaustive glyph scan |
+| Test-only HarfBuzz10.2.0 | Selected default latn liga+kern IDs/clusters/advances/offsets, both pair formats and second ValueRecord advancement; other features disabled, not full language/script shaping |
+| Test-only FreeType2.14.3/Pillow12.3.0 | Chinese/Latin mask IoU0.97054/0.97886 at ≥0.95 gate, no pixels beyond the stated1px tolerance, bounds differ ≤1px; not exact raster parity |
+| Pinned Java OFDReader | One real-CJK generated OFD: original cluster text, page/font metadata and red/green ImageIO pixels; no Java full-page rendering |
+| [Independent sol review](REVIEW.md) | Separate source/asset review, native tests, own publish/empty-PATH CLI, exact real CFF outlines and TrueType bounds |
+
+The [first2x pixel gate failure](verification/increment-04-resolved-aa-failure.json) is preserved. Supersampling changed to4x and the threshold was kept; final gate passes. [Resolved findings](verification/increment-04-resolved-findings.json) also records the malformed test-generator issue. No known unresolved final supported-gate failure remains.
+
+Actual platform: Debian13 linux-x64, SDK10.0.403 / .NET10.0.14, framework-dependent publish. Windows/macOS, full schema/visual conformance, complete font/complex shaping, full upstream tests, PDF conversion and cryptographic/archival interoperability remain unrun or unsupported. No NuGet publication/deployment or remote push. Current inventory: **65 Partial / 505 Pending / 0 Complete**,5 Partial/9 Pending modules. Historical sections retain their original counts and limitations.
+
+## Increment 03 historical acceptance
+
+Continued from `2e4684bb0f6f4a2368c165d4197459641f6d105b`: **81/81 tests passed**, eight-project Release build with zero warnings/errors, **23 packaged acceptance steps passed**, and independent `gpt-6.1-sol` review passed with 81 tests plus clean apphost/error/pixel checks. That milestone and its remaining gaps are in [INCREMENT-03.md](INCREMENT-03.md).
 
 | Independent check | Observed scope |
 | --- | --- |
@@ -15,9 +33,9 @@ Continued from `2e4684bb0f6f4a2368c165d4197459641f6d105b`: **81/81 tests passed*
 | [PDF reference](verification/increment-03-pdf-reference.json) | Authored two-page input baseline parsed/text-extracted/rasterized by Poppler; not a .NET PDF conversion output |
 | [Compatibility fixtures](verification/increment-03-upstream-compatibility.json) | Nonpadded date reads by default/strict option rejects; exact legacy namespace reads only by opt-in |
 
-The malformed-ZIP apphost abort found by the first packaged run was fixed; [historical resolved failure](verification/increment-03-resolved-cli-failure.json) is retained alongside passing evidence. Current regression results are [here](verification/increment-03-tests.xml). No known unresolved test failure remains in the supported gate.
+The malformed-ZIP apphost abort found by the first packaged run was fixed; [historical resolved failure](verification/increment-03-resolved-cli-failure.json) is retained alongside passing evidence. Historical regression results are [here](verification/increment-03-tests.xml). No known unresolved test failure remains in the supported gate.
 
-Locally verified platform/runtime: Debian 13 linux-x64, SDK 10.0.403 / .NET 10.0.14. Windows, complete OFD visual rendering, realistic CJK/OTF/CFF, full schema validation, PDF conversion, full upstream Java tests, cryptographic interoperability and archival certification remain unverified or unsupported. Polygon output is an actual limited preview, not a general renderer. Current inventory is **60 Partial / 510 Pending / 0 Complete**, with 5 Partial and 9 Pending modules. The historical milestones below retain their original counts and limits.
+Locally verified platform/runtime: Debian 13 linux-x64, SDK 10.0.403 / .NET 10.0.14. Windows, complete OFD visual rendering, realistic CJK/OTF/CFF, full schema validation, PDF conversion, full upstream Java tests, cryptographic interoperability and archival certification remain unverified or unsupported. Polygon output is an actual limited preview, not a general renderer. At increment03 the inventory was **60 Partial / 510 Pending / 0 Complete**, with 5 Partial and 9 Pending modules. The historical milestones below retain their original counts and limits.
 
 ## Increment 02 historical result
 

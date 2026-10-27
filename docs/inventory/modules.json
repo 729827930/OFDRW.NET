@@ -17,8 +17,8 @@
       "status": "Partial",
       "notes": "XML/value/page/template/resource models plus basic device colors, style metadata and selected clip grouping/coverage. Full clipping/color/graphics/actions and remaining types pending.",
       "file_status_counts": {
-        "Pending": 129,
-        "Partial": 45,
+        "Pending": 128,
+        "Partial": 46,
         "Complete": 0
       },
       "direct_internal_dependencies": [
@@ -67,10 +67,10 @@
       "test_java_files": 1,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Pure managed SFNT horizontal metrics and Unicode cmap4/12, bounded input and font embedding. No outline decoding, shaping, kerning, TTC/CFF/Type1 full support or environment font discovery.",
+      "notes": "Bounded managed SFNT metrics/cmap4/12 plus unhinted glyf composites/CFF1 CID Type2 outlines and explicitly opt-in Latin/Han GSUB liga + GPOS kern subset. Full shaping/ccmp/locl/BiDi/marks/variations/TTC/WOFF/Type1 and environment fonts remain pending.",
       "file_status_counts": {
-        "Pending": 18,
-        "Partial": 5,
+        "Pending": 14,
+        "Partial": 9,
         "Complete": 0
       },
       "direct_internal_dependencies": [
@@ -109,7 +109,7 @@
       "test_java_files": 12,
       "non_java_src_files": 14,
       "status": "Partial",
-      "notes": "Metadata, direct/template text, area inheritance, scoped resources/binaries and mixed page/layer sequences. No renderer/codec/signature/annotation/full API parity.",
+      "notes": "Metadata, direct/template text, area inheritance, scoped resources and mixed scenes. Template indexes are cached and scene sources/layers/objects preflighted before expansion. Full annotations/signature/API parity pending.",
       "file_status_counts": {
         "Pending": 20,
         "Partial": 7,
@@ -176,7 +176,7 @@
       "test_java_files": 51,
       "non_java_src_files": 43,
       "status": "Partial",
-      "notes": "Native bounded filled straight-polygon page preview to RGB/PNG, with basic colors/alpha/polygon clipping. PDF/text/image/stroke/curve/general conversion pending.",
+      "notes": "Bounded native RGB/PNG preview for filled S/M/L/Q/B/C paths, embedded glyf/CFF text, selected CGTransform clusters and 8-bit noninterlaced PNG with style/alpha/polygon clips. Strokes/arcs/general clipping/color management/PDF conversions pending.",
       "file_status_counts": {
         "Pending": 84,
         "Partial": 2,

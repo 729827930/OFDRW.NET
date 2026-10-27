@@ -1,0 +1,16 @@
+{
+  "source_commit": "f8d157532fbfaeda587e826d4cd5b21a49186f7c",
+  "source_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+  "license_url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE",
+  "source_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "license_sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+  "derivative_sha256": "3ea63d50cde657ce78dd45ea0de964f05b54efa2ae04267d7c98c1afcef82a2a",
+  "fonttools_version": "4.61.1",
+  "unicode_ranges": [
+    "U+0020-007E",
+    "U+00E9"
+  ],
+  "additional_text": "中文绘制测试你好世界排版轮廓，。",
+  "glyph_count": 492,
+  "reproduce": "python3 scripts/reference/prepare_cjk_fixture.py <pinned-original.otf> <pinned-Sans-LICENSE> tests/Ofdrw.Tests/Fixtures/LicensedFonts"
+}

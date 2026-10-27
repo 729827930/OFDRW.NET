@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Ofdrw.Foundation" tests="99" failures="0" time="0.447852">
+  <testcase name="box parsing is invariant and accepts XML whitespace" classname="Ofdrw.Foundation" time="0.012060" />
+  <testcase name="invalid geometry and IDs are rejected" classname="Ofdrw.Foundation" time="0.004490" />
+  <testcase name="DTD and external entities are rejected" classname="Ofdrw.Foundation" time="0.002805" />
+  <testcase name="XML document character bound is enforced" classname="Ofdrw.Foundation" time="0.000982" />
+  <testcase name="foreign namespace cannot masquerade as OFD" classname="Ofdrw.Foundation" time="0.001567" />
+  <testcase name="OFD version doc type and multiple entries round trip" classname="Ofdrw.Foundation" time="0.013782" />
+  <testcase name="package paths resolve relative absolute and parent locations" classname="Ofdrw.Foundation" time="0.000925" />
+  <testcase name="package paths reject root escape and OS or URI paths" classname="Ofdrw.Foundation" time="0.000252" />
+  <testcase name="ZIP entry names reject traversal and ambiguous aliases" classname="Ofdrw.Foundation" time="0.005796" />
+  <testcase name="duplicate ZIP entry is rejected" classname="Ofdrw.Foundation" time="0.000650" />
+  <testcase name="ZIP directory entries are accepted without extraction" classname="Ofdrw.Foundation" time="0.001588" />
+  <testcase name="archive byte limit handles nonseekable input" classname="Ofdrw.Foundation" time="0.000364" />
+  <testcase name="entry count size and aggregate limits are enforced" classname="Ofdrw.Foundation" time="0.000703" />
+  <testcase name="package XML character bound is enforced" classname="Ofdrw.Foundation" time="0.000489" />
+  <testcase name="package lookup is case sensitive and missing parts fail" classname="Ofdrw.Foundation" time="0.000579" />
+  <testcase name="package input ownership and disposed behavior are explicit" classname="Ofdrw.Foundation" time="0.000421" />
+  <testcase name="upstream XML fixture metadata page text resources are readable" classname="Ofdrw.Foundation" time="0.019195" />
+  <testcase name="writer output independently contains valid IDs resources and page paths" classname="Ofdrw.Foundation" time="0.021142" />
+  <testcase name="Chinese XML escaping two page boxes and scalar advances round trip" classname="Ofdrw.Foundation" time="0.001385" />
+  <testcase name="package generation is deterministic for the same document" classname="Ofdrw.Foundation" time="0.000678" />
+  <testcase name="multi document selection resolves relocated and rooted pages" classname="Ofdrw.Foundation" time="0.001049" />
+  <testcase name="nested PageBlock text keeps XML order" classname="Ofdrw.Foundation" time="0.001166" />
+  <testcase name="blank pages have no text" classname="Ofdrw.Foundation" time="0.001601" />
+  <testcase name="undeclared template references fail explicitly" classname="Ofdrw.Foundation" time="0.001236" />
+  <testcase name="missing default area uses documented A4 fallback" classname="Ofdrw.Foundation" time="0.000431" />
+  <testcase name="page XML snapshot retains unknown nodes and resists external mutation" classname="Ofdrw.Foundation" time="0.000178" />
+  <testcase name="one based page and document indexes reject invalid values" classname="Ofdrw.Foundation" time="0.000849" />
+  <testcase name="writer rejects missing fonts bad geometry size and advances" classname="Ofdrw.Foundation" time="0.001061" />
+  <testcase name="file generation protects existing targets and cleans temporary files" classname="Ofdrw.Foundation" time="0.004214" />
+  <testcase name="incomplete XML and missing package parts fail" classname="Ofdrw.Foundation" time="0.000977" />
+  <testcase name="builder clones binary data and refuses duplicate or unsafe parts" classname="Ofdrw.Foundation" time="0.000483" />
+  <testcase name="finite numbers including tiny dimensions serialize losslessly without exponents" classname="Ofdrw.Foundation" time="0.000498" />
+  <testcase name="default value types cannot generate zero IDs or zero boxes" classname="Ofdrw.Foundation" time="0.000511" />
+  <testcase name="ZIP central directory counts are checked before entry materialization" classname="Ofdrw.Foundation" time="0.000508" />
+  <testcase name="ZIP preflight and BCL cannot select different EOCD records" classname="Ofdrw.Foundation" time="0.000847" />
+  <testcase name="ZIP64 and multidisk ZIP are explicitly unsupported" classname="Ofdrw.Foundation" time="0.000499" />
+  <testcase name="affine mapping and noncommuting composition match OFD coordinate semantics" classname="Ofdrw.Foundation" time="0.002782" />
+  <testcase name="standard path commands validate counts flags finite values and retain precision" classname="Ofdrw.Foundation" time="0.002397" />
+  <testcase name="resource binaries resolve from descriptor location and BaseLoc" classname="Ofdrw.Foundation" time="0.005888" />
+  <testcase name="public document and page resource precedence stays scope specific" classname="Ofdrw.Foundation" time="0.003776" />
+  <testcase name="resource traversal URI DTD duplicate and missing descriptors fail" classname="Ofdrw.Foundation" time="0.009612" />
+  <testcase name="name-only fonts and missing or wrong resource kinds fail explicitly" classname="Ofdrw.Foundation" time="0.001340" />
+  <testcase name="DrawParam inheritance keeps child overrides and raw colors" classname="Ofdrw.Foundation" time="0.001836" />
+  <testcase name="DrawParam cycles missing parents and deep chains are bounded" classname="Ofdrw.Foundation" time="0.005001" />
+  <testcase name="template area uses declaration order and first wins ties" classname="Ofdrw.Foundation" time="0.003381" />
+  <testcase name="page area nodes override templates and support application content fallback" classname="Ofdrw.Foundation" time="0.001272" />
+  <testcase name="scene ordering keeps whole pages then layer order and nested mixed objects" classname="Ofdrw.Foundation" time="0.009126" />
+  <testcase name="template references in template pages are ineffective on read and refused on write" classname="Ofdrw.Foundation" time="0.001171" />
+  <testcase name="mixed writer retains text path image insertion order and reference integrity" classname="Ofdrw.Foundation" time="0.013683" />
+  <testcase name="embedded RGB PNG dimensions chunks and scanlines are valid" classname="Ofdrw.Foundation" time="0.000666" />
+  <testcase name="image encoding and writer reject invalid dimensions references and style values" classname="Ofdrw.Foundation" time="0.000463" />
+  <testcase name="page and resource snapshots resist caller mutation" classname="Ofdrw.Foundation" time="0.001623" />
+  <testcase name="retained resource catalogs cannot read after reader disposal" classname="Ofdrw.Foundation" time="0.000888" />
+  <testcase name="foreign namespaces cannot alias path objects or resource collections" classname="Ofdrw.Foundation" time="0.000383" />
+  <testcase name="writer registers inherited drawing parameters and supplies nonzero text advances" classname="Ofdrw.Foundation" time="0.001224" />
+  <testcase name="page catalogs share immutable document descriptors without duplicating their XML" classname="Ofdrw.Foundation" time="0.000771" />
+  <testcase name="SFNT Unicode cmap12 maps BMP supplementary and missing glyphs" classname="Ofdrw.Foundation" time="0.011724" />
+  <testcase name="SFNT cmap4 handles direct deltas ranged glyphs and supplementary fallback" classname="Ofdrw.Foundation" time="0.000379" />
+  <testcase name="horizontal metrics include inherited final advance and signed side bearings" classname="Ofdrw.Foundation" time="0.000924" />
+  <testcase name="font measurement scales per Unicode scalar without shaping claims" classname="Ofdrw.Foundation" time="0.001805" />
+  <testcase name="font structural extents duplicates overlaps and invalid metrics fail" classname="Ofdrw.Foundation" time="0.000854" />
+  <testcase name="cmap malformed counts segments ranges and glyph overflow fail" classname="Ofdrw.Foundation" time="0.001205" />
+  <testcase name="font byte table and group resource limits are enforced" classname="Ofdrw.Foundation" time="0.001124" />
+  <testcase name="embedding uses explicit OS2 flags and rejects restricted fonts" classname="Ofdrw.Foundation" time="0.000853" />
+  <testcase name="embedded font drives writer spacing and reader metrics roundtrip" classname="Ofdrw.Foundation" time="0.003005" />
+  <testcase name="date compatibility is explicit culture invariant and preserves raw lexical form" classname="Ofdrw.Foundation" time="0.000777" />
+  <testcase name="legacy namespace opt-in is exact and refuses mixed or foreign aliases" classname="Ofdrw.Foundation" time="0.000856" />
+  <testcase name="legacy compatibility preserves mandatory DTD prohibition" classname="Ofdrw.Foundation" time="0.000287" />
+  <testcase name="deep XML is rejected before namespace and page snapshot cloning" classname="Ofdrw.Foundation" time="0.000961" />
+  <testcase name="basic colors resolve hex channels palette precedence gray and explicit CMYK approximation" classname="Ofdrw.Foundation" time="0.005200" />
+  <testcase name="color ranges palette indexes ICC and gradients fail explicitly when converted" classname="Ofdrw.Foundation" time="0.000824" />
+  <testcase name="style cascade honors local zero object parameter layer fallback and defaults" classname="Ofdrw.Foundation" time="0.003101" />
+  <testcase name="document default color space and Profile attribute paths are respected" classname="Ofdrw.Foundation" time="0.000803" />
+  <testcase name="clip Areas union while Clip groups intersect" classname="Ofdrw.Foundation" time="0.005853" />
+  <testcase name="clip transforms apply Area CTM and opt-in external CTM" classname="Ofdrw.Foundation" time="0.000297" />
+  <testcase name="unsupported clip Text curves Boundary and foreign nodes remain explicit" classname="Ofdrw.Foundation" time="0.001034" />
+  <testcase name="polygon winding handles even-odd holes and singular transforms" classname="Ofdrw.Foundation" time="0.000244" />
+  <testcase name="real polygon preview applies palette alpha and clip to RGB pixels" classname="Ofdrw.Foundation" time="0.006439" />
+  <testcase name="preview refuses text strokes curves gradients and oversized work" classname="Ofdrw.Foundation" time="0.002213" />
+  <testcase name="style snapshots preserve typed colors and unported gradient XML" classname="Ofdrw.Foundation" time="0.000182" />
+  <testcase name="writer validates explicit color-space references and channel counts" classname="Ofdrw.Foundation" time="0.000487" />
+  <testcase name="real licensed CID CFF Chinese curves decode with per-FD local/global subroutines" classname="Ofdrw.Foundation" time="0.009389" />
+  <testcase name="TrueType simple outlines empty loca and composite translations are real" classname="Ofdrw.Foundation" time="0.004237" />
+  <testcase name="TrueType malformed loca repeated flags and composite cycles are bounded" classname="Ofdrw.Foundation" time="0.000678" />
+  <testcase name="CFF malformed header and INDEX offsets fail before outline execution" classname="Ofdrw.Foundation" time="0.000595" />
+  <testcase name="real CJK font liga and kern produce UTF16 clusters and measured glyph origins" classname="Ofdrw.Foundation" time="0.007652" />
+  <testcase name="GPOS second value record skips overlapping pairs in glyph and class forms" classname="Ofdrw.Foundation" time="0.000993" />
+  <testcase name="aliased feature arrays and too-long ligatures consume the shaping budget" classname="Ofdrw.Foundation" time="0.057842" />
+  <testcase name="simple shaping explicitly rejects combining RTL missing glyphs and huge input" classname="Ofdrw.Foundation" time="0.000604" />
+  <testcase name="supplementary Han before a ligature uses exact UTF16 cluster positions" classname="Ofdrw.Foundation" time="0.024694" />
+  <testcase name="shaped OFD preserves original text with explicit cluster glyph mappings" classname="Ofdrw.Foundation" time="0.002788" />
+  <testcase name="mixed real CJK OTF text curved fill and PNG draw actual pixels" classname="Ofdrw.Foundation" time="0.094141" />
+  <testcase name="drawing refuses name-only fonts strokes arcs masks and unsupported object properties" classname="Ofdrw.Foundation" time="0.007092" />
+  <testcase name="repeated templates are bounded before reader scene materialization" classname="Ofdrw.Foundation" time="0.002570" />
+  <testcase name="empty unsupported page content is rejected before scene enumeration" classname="Ofdrw.Foundation" time="0.001436" />
+  <testcase name="PNG decoder validates CRC chunks dimensions and exact inflate extent" classname="Ofdrw.Foundation" time="0.000909" />
+  <testcase name="PNG decoder round trips RGB pixels and renderer honors image transformation" classname="Ofdrw.Foundation" time="0.000900" />
+  <testcase name="text deltas repeated grammar and inherited origins are honored" classname="Ofdrw.Foundation" time="0.003676" />
+  <testcase name="malformed glyph mappings and repeated deltas are rejected" classname="Ofdrw.Foundation" time="0.002463" />
+</testsuite>

@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "supported",
+      "references": 2,
+      "layersPerTemplate": 50,
+      "exit": 0,
+      "stderr": "",
+      "outputExists": true
+    },
+    {
+      "case": "expanded-layers",
+      "references": 100,
+      "layersPerTemplate": 50,
+      "exit": 1,
+      "stderr": "Expanded drawing scene layer/object limit exceeded.",
+      "outputExists": false
+    },
+    {
+      "case": "source-count",
+      "references": 4096,
+      "layersPerTemplate": 1,
+      "exit": 1,
+      "stderr": "Template reference limit exceeded.",
+      "outputExists": false
+    },
+    {
+      "case": "duplicate-template-definitions",
+      "exit": 1,
+      "stderr": "Duplicate template IDs.",
+      "outputExists": false
+    }
+  ]
+}

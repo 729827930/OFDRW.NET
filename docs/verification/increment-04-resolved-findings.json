@@ -1,0 +1,9 @@
+{
+  "initial2xThresholdMaskIoU": 0.9299943619620372,
+  "requiredThresholdMaskIoU": 0.95,
+  "diagnosis": "Exact CFF commands already matched; supersampling threshold edge differences exceeded the preview gate. Renderer changed from 2x to 4x; threshold unchanged.",
+  "resolved4xChineseIoU": 0.9705385625820979,
+  "resolved4xLatinIoU": 0.9788571428571429,
+  "outsideOnePixelTolerance": 0.0,
+  "testGeneratorIssue": "First recursive CFF generator recalculated bounds and recursed inside FontTools; recalcBBoxes=False makes the deliberately invalid test asset without interpreting it. Native recursive rejection is checked in final acceptance."
+}

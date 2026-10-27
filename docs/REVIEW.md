@@ -41,3 +41,22 @@ The separate `gpt-6.1-sol` reviewer inspected SFNT/cmap/hmtx bounds, owned byte 
 Final fresh independent Release build had **0 warnings/errors** and **81/81 tests passed**: [JUnit](verification/increment-03-independent-tests.xml). The reviewer independently published and exercised11 apphost commands with empty PATH/clean CWD, then checked the final deep XML rejection after depth hardening. [Independent CLI](verification/increment-03-independent-cli.json), [targeted depth check](verification/increment-03-independent-depth-cli.json). No unresolved P2 or other blocking finding remained. Sources and Git were not edited by the reviewer.
 
 The reviewer checked that native acceptance, original Java reader/image decode, FontTools metrics and PDF-reference evidence supported their limited claims; they do not establish full OFD raster rendering, full font/shaping behavior or PDF conversion. Current native packaged acceptance records **23 passing steps**. Updated scope/count documentation is in [INCREMENT-03.md](INCREMENT-03.md) and [VALIDATION.md](VALIDATION.md).
+
+
+## Increment04 independent review and real-CJK usability
+
+The same separate `gpt-6.1-sol` reviewer inspected original managed glyf/CFF/Type2 outlines, selected GSUB/GPOS shaping, UTF-16 cluster output, PNG decoding, page rasterization, licensed asset provenance and final evidence/claims. No source or Git edits were made by the reviewer. Findings fixed and regression-tested include:
+
+- PNG uint dimension multiplication cannot overflow before its pixel bound.
+- Valid header-only zero-contour glyf is accepted; composite instructions are checked even when their flag occurs before the final component. Composite expansion has shared limits and raw component coordinates; top-level hmtx LSB−xMin is applied once.
+- GPOS nonempty second ValueRecord consumes both participating glyphs. Both glyph and class pair formats have regression and independent HarfBuzz comparison.
+- Coverage/class/feature/lookup/ligature scans charge shared work, including aliased arrays and rejected too-long candidates.
+- CFF metadata caches canonical INDEX ranges, caps cumulative entries/DICT work, and bounds Type2 subroutine execution/cycles. Drawing/font-probe cache outlines and charge decoding work; PNGs are cached and budgeted.
+- Unsupported empty Content/foreign Layer/Page Actions/Layer properties are rejected before scene enumeration; a blank purported success cannot hide unimplemented content.
+- Scene source/layer/object totals count every template reference before expanded arrays are materialized. Immediate reference caps and cached template indexes prevent the reported amplification; duplicate IDs reject cleanly.
+
+Final independent suite: **99/99 passed**, [JUnit](verification/increment-04-independent-tests.xml). Own published apphost passed [six clean-directory commands](verification/increment-04-independent-cli.json), [four unsupported-empty-content probes](verification/increment-04-independent-empty-content-cli.json), and [four final scene-expansion probes](verification/increment-04-independent-scene-cli.json), covering supported output, protected targets, malformed input, unsupported conversion and pre-allocation scene limits.
+
+Independent FontTools matched all commands/coordinates for26 real glyph occurrences in both the [renamed CJK fixture](verification/increment-04-independent-fixture-outlines.json) and [full original](verification/increment-04-independent-original-outlines.json); [13 real TrueType bounds](verification/increment-04-independent-ttf-bounds.json) matched. The reviewer verified the OFL provenance/hashes/renaming/copyright and final native99, packaged23, drawing16 evidence. No remaining blocking finding was reported after the scene-preflight fix.
+
+The initial2x pixel gate failure was preserved and fixed with4x sampling without lowering the threshold. Source review and independent tools support the stated drawing slice; they do not establish complete CJK language shaping, arbitrary-font safety/conformance, exact raster parity, full Java rendering, PDF conversion, Windows/macOS acceptance or complete OFDRW compatibility. Current claims and limits are in [INCREMENT-04.md](INCREMENT-04.md).

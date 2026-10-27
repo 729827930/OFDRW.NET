@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "args": [
+        "create-drawing",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+        "drawing.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect",
+        "drawing.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "drawing.ofd",
+        "1",
+        "960",
+        "640",
+        "drawing.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "drawing.ofd",
+        "1",
+        "960",
+        "640",
+        "drawing.png"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "The file '/tmp/ofdrw-independent-fourth/clean-run/drawing.png' already exists."
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "drawing.ofd",
+        "drawing.pdf"
+      ],
+      "exit": 3,
+      "expected": 3,
+      "stderr": "Unsupported: PDF conversion has not been implemented."
+    },
+    {
+      "args": [
+        "render",
+        "malformed.ofd",
+        "1",
+        "200",
+        "200",
+        "bad.png"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Missing ZIP end-of-central-directory record."
+    }
+  ],
+  "sourceOrJavaInPATH": false,
+  "metadata": {
+    "Version": "1.2",
+    "DocType": "OFD",
+    "documents": [
+      {
+        "info": {
+          "DocId": "native-cjk-drawing",
+          "Title": "中文绘制测试",
+          "Author": null,
+          "Creator": null,
+          "CreatorVersion": null,
+          "CreationDate": null,
+          "OriginalCreationDate": null
+        },
+        "path": "Doc_0/Document.xml",
+        "pageCount": 1,
+        "text": [
+          "中",
+          "文",
+          "绘",
+          "制",
+          "测",
+          "试",
+          "A",
+          "V",
+          " ",
+          "o",
+          "ffi",
+          "c",
+          "e"
+        ],
+        "templateCount": 0
+      }
+    ]
+  },
+  "originalText": [
+    "中文绘制测试",
+    "AV office"
+  ],
+  "embeddedFontBytesExact": true,
+  "imageSize": [
+    960,
+    640
+  ],
+  "pngSha256": "d168f030046ef92dcb78122387ca1d3ba320814760004135b9426ada5df3142c"
+}

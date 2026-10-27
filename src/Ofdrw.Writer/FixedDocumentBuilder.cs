@@ -6,7 +6,7 @@ using Ofdrw.Font;
 
 namespace Ofdrw.Writer;
 
-/// <summary>Foundational fixed-coordinate OFD generation. No font measurement, shaping or automatic layout.</summary>
+/// <summary>Fixed-coordinate OFD generation with embedded metrics and opt-in simple shaping. No automatic layout.</summary>
 public sealed class FixedDocumentBuilder
 {
     private readonly List<FixedPageBuilder> pages = [];
@@ -64,6 +64,9 @@ public sealed class FixedDocumentBuilder
         pages.Add(page);
         return page;
     }
+
+    internal ShapedRun Shape(OfdId font, string text, double size, string script) => fontMetrics.TryGetValue(font, out var metrics)
+        ? metrics.ShapeSimpleHorizontal(text, size, script) : throw new NotSupportedException("Shaped text requires an embedded font.");
 
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
     internal bool HasImage(OfdId id) => media.Any(m => m.Id == id && m.Type == "Image");
@@ -182,6 +185,30 @@ public sealed class FixedPageBuilder
         document.ValidateStyle(style);
         objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;
+    }
+
+    /// <summary>Opt-in Latin/Han liga+kern shaping; preserves UTF-16 cluster text and explicit origins.
+    /// Requires an embedded font. Complex scripts, marks and full OpenType shaping are unsupported.</summary>
+    public FixedPageBuilder AddShapedText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
+        GraphicStyle? style = null, string script = "latn")
+    {
+        FixedDocumentBuilder.ValidateBox(boundary); document.ValidateStyle(style);
+        if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
+        var run = document.Shape(font, text, size, script);
+        var codes = new List<TextCode>(); double cursor = x;
+        foreach (var glyph in run.Glyphs)
+        {
+            codes.Add(new(text.Substring(glyph.Utf16Start, glyph.Utf16Length), cursor + glyph.OffsetX, (y ?? size) - glyph.OffsetY));
+            cursor += glyph.Advance;
+            if (!double.IsFinite(cursor)) throw new ArgumentOutOfRangeException(nameof(size));
+        }
+        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style);
+        var xml = OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml();
+        var first = xml.Element(OfdXml.Namespace + "TextCode");
+        foreach (var glyph in run.Glyphs)
+            first!.AddBeforeSelf(OfdXml.Element("CGTransform", new XAttribute("CodePosition", glyph.Utf16Start),
+                new XAttribute("CodeCount", glyph.Utf16Length), new XAttribute("GlyphCount", 1), OfdXml.Element("Glyphs", glyph.GlyphId)));
+        objects.Add(xml); return this;
     }
 
     public FixedPageBuilder AddPath(PathData path, Box boundary, bool stroke = true, bool fill = false,

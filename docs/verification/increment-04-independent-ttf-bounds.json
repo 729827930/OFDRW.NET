@@ -1,0 +1,131 @@
+{
+  "passed": true,
+  "font": "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+  "checks": [
+    {
+      "codePoint": 65,
+      "glyph": "A",
+      "bounds": [
+        4,
+        0,
+        1362,
+        1409
+      ]
+    },
+    {
+      "codePoint": 86,
+      "glyph": "V",
+      "bounds": [
+        9,
+        0,
+        1357,
+        1409
+      ]
+    },
+    {
+      "codePoint": 32,
+      "glyph": "space",
+      "bounds": null
+    },
+    {
+      "codePoint": 111,
+      "glyph": "o",
+      "bounds": [
+        86,
+        -20,
+        1053,
+        1102
+      ]
+    },
+    {
+      "codePoint": 102,
+      "glyph": "f",
+      "bounds": [
+        29,
+        0,
+        572,
+        1482
+      ]
+    },
+    {
+      "codePoint": 102,
+      "glyph": "f",
+      "bounds": [
+        29,
+        0,
+        572,
+        1482
+      ]
+    },
+    {
+      "codePoint": 105,
+      "glyph": "i",
+      "bounds": [
+        137,
+        0,
+        317,
+        1484
+      ]
+    },
+    {
+      "codePoint": 99,
+      "glyph": "c",
+      "bounds": [
+        87,
+        -20,
+        970,
+        1102
+      ]
+    },
+    {
+      "codePoint": 101,
+      "glyph": "e",
+      "bounds": [
+        87,
+        -20,
+        1048,
+        1102
+      ]
+    },
+    {
+      "codePoint": 233,
+      "glyph": "eacute",
+      "bounds": [
+        87,
+        -20,
+        1048,
+        1508
+      ]
+    },
+    {
+      "codePoint": 197,
+      "glyph": "Aring",
+      "bounds": [
+        4,
+        0,
+        1362,
+        1787
+      ]
+    },
+    {
+      "codePoint": 228,
+      "glyph": "adieresis",
+      "bounds": [
+        87,
+        -20,
+        1139,
+        1403
+      ]
+    },
+    {
+      "codePoint": 199,
+      "glyph": "Ccedilla",
+      "bounds": [
+        104,
+        -434,
+        1401,
+        1430
+      ]
+    }
+  ]
+}

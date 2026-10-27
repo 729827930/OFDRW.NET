@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using Ofdrw.Core;
 using Ofdrw.Reader;
@@ -6,6 +7,49 @@ using Ofdrw.Graphics;
 
 try
 {
+    if (args.Length is 3 or 4 && args[0] == "font-probe")
+    {
+        using var input = File.OpenRead(args[1]); var font = Ofdrw.Font.SfntFont.Load(input);
+        if (args[2].Length > 4096) throw new InvalidDataException("Font probe text limit exceeded.");
+        var glyphs = new List<object>(); var commands = 0; long decodingWork = 0;
+        var outlines = new Dictionary<ushort, Ofdrw.Font.GlyphOutline>();
+        foreach (var rune in args[2].EnumerateRunes())
+        {
+            var gid = font.GetGlyphId(rune.Value);
+            if (!outlines.TryGetValue(gid, out var outline))
+            {
+                outline = font.GetOutline(gid); decodingWork += outline.DecodingWork;
+                if (decodingWork > 64 * 1024 * 1024) throw new InvalidDataException("Font probe decoding work limit exceeded.");
+                outlines.Add(gid, outline);
+            }
+            commands += outline.Commands.Count;
+            if (commands > 250000) throw new InvalidDataException("Font probe outline limit exceeded.");
+            glyphs.Add(new { codePoint = rune.Value, glyphId = gid, outline });
+        }
+        var shaped = args.Length == 4 && args[3] == "--shape" ? font.ShapeSimpleHorizontal(args[2], font.UnitsPerEm) : null;
+        if (args.Length == 4 && args[3] != "--shape") throw new ArgumentException("Unknown font-probe option.");
+        Console.WriteLine(JsonSerializer.Serialize(new { font.UnitsPerEm, glyphs, shaped })); return 0;
+    }
+    if (args.Length == 3 && args[0] == "create-drawing")
+    {
+        var document = new FixedDocumentBuilder(new DocumentInfo("native-cjk-drawing", Title: "中文绘制测试"), new Box(0, 0, 120, 80));
+        using var fontInput = File.OpenRead(args[1]); var font = document.AddEmbeddedFont("OfdrwTestCJK-Regular", Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));
+        var image = document.AddRgbImage(2, 1, [255, 0, 0, 0, 255, 0]);
+        document.AddPage().AddShapedText("中文绘制测试", new Box(8, 4, 104, 20), font, 10, y: 13, script: "hani")
+            .AddShapedText("AV office", new Box(8, 25, 104, 15), font, 8, y: 10)
+            .AddPath(PathData.Parse("M 0 10 B 0 0 20 0 20 10 Q 10 24 0 10 C"), new Box(8, 46, 22, 25), stroke: false, fill: true, fillColor: new(0, 70, 220))
+            .AddImage(image, new Box(50, 48, 40, 20));
+        document.Write(args[2]); Console.WriteLine($"Created {Path.GetFullPath(args[2])}"); return 0;
+    }
+    if (args.Length == 6 && args[0] == "render")
+    {
+        using var reader = OfdReader.Open(args[1]);
+        var page = int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture);
+        var width = int.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture); var height = int.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture);
+        var png = PngEncoder.EncodeRgb(width, height, PageRasterizer.Render(reader, page, width, height));
+        using var output = new FileStream(args[5], FileMode.CreateNew, FileAccess.Write); output.Write(png);
+        Console.WriteLine($"Rendered {Path.GetFullPath(args[5])}"); return 0;
+    }
     if (args.Length == 4 && args[0] == "create-measured")
     {
         var document = new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "Measured embedded font"));
@@ -81,11 +125,11 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)
 {
-    Console.Error.WriteLine(error.Message);
+    Console.Error.WriteLine(error is NotSupportedException ? "Unsupported: " + error.Message : error.Message);
     return 1;
 }
