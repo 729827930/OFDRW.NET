@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-70.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-70.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-70.ofd",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-70.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-120.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-120.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-120.ofd",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-120.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-0.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-0.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "The JSON property 'unknown' could not be mapped to any .NET member contained in type 'RichCommands+Input'."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-1.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-1.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "The JSON property 'orphans' could not be mapped to any .NET member contained in type 'Ofdrw.Layout.ParagraphStyle'."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-2.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-2.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Rich color channels must be3 or4 integers0..255."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-3.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-3.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Unknown flow font."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-4.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-4.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-5.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-5.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Invalid flow paragraph style."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-6.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-6.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Flow block/span budget exceeded."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-7.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-7.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Duplicate property 'paragraphs' encountered during deserialization of type 'RichCommands+Input'."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-8.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-8.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "The JSON value could not be converted to RichCommands+Paragraph. Path: $.paragraphs[0] | LineNumber: 0 | BytePositionInLine: 16."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-9.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-9.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "The JSON value could not be converted to Ofdrw.Layout.FlowSpan. Path: $.paragraphs[0].spans[0].text | LineNumber: 0 | BytePositionInLine: 60."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-10.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/bad-10.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "Rich colors require3 or4 channels."
+    },
+    {
+      "args": [
+        "layout-rich",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/rich-70.json",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/protected.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exit": 1,
+      "stderr": "The file '/tmp/ofdrw-eleventh-independent/rich-cli/protected.ofd' already exists."
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-eleventh/final-packaged/assets/raster-work-limit.ofd",
+        "1",
+        "513",
+        "513",
+        "/tmp/ofdrw-eleventh-independent/rich-cli/work.png"
+      ],
+      "exit": 1,
+      "stderr": "Page drawing work limit exceeded."
+    }
+  ],
+  "cases": [
+    {
+      "width": 70,
+      "pages": 6,
+      "lines": 64,
+      "objects": 88,
+      "scalars": 728,
+      "shared_forms": 70,
+      "source_styles_spacing_baselines_and_body_verified": true
+    },
+    {
+      "width": 120,
+      "pages": 4,
+      "lines": 32,
+      "objects": 48,
+      "scalars": 728,
+      "shared_forms": 70,
+      "source_styles_spacing_baselines_and_body_verified": true
+    }
+  ],
+  "negative_json_cases": 11,
+  "note": "No repository edits. Empty PATH current published apphost; FontTools independent metrics/style audit. Pixel gate not claimed here; separate Splash1x failure remains retained."
+}

@@ -98,8 +98,8 @@ try:
   run(['/usr/bin/pdftocairo','-f',1,'-l',1,'-scale-to-x',width*64,'-scale-to-y',6400,'-png',label+'.pdf',label+'-cairo8x'],native=False)
   high=Image.open(work/(label+'-cairo8x-1.png')).resize((width*8,800),Image.Resampling.LANCZOS);high.save(work/(label+'-cairo8x-downsampled.png'))
   pixels={key:metric(image,reference,128,None)for key,image in [('native',Image.open(work/(label+'-native.png'))),('splash',Image.open(work/(label+'-splash-1.png'))),('cairo8x',high),('cairo1xDiagnostic',Image.open(work/(label+'-cairo-1.png')))]}
-  assert all(pixels[k]['passed']for k in ['native','splash','cairo8x']),pixels
-  reflows.append({'widthMm':width,'pages':len(pages),'lines':len(ls),'allTextPreserved':True,'maximumPdfOriginErrorMm':error,'firstPageFreeType8x':pixels,'lowResolutionCairoNote':'1x Type3 backend diagnostic retained, including below-gate results; same PDF at8x passes against independent FreeType. No native/legacy threshold change.'});java_files.append(label+'.ofd')
+  assert all(pixels[k]['passed']for k in ['native','splash','cairo8x','cairo1xDiagnostic']),pixels
+  reflows.append({'widthMm':width,'pages':len(pages),'lines':len(ls),'allTextPreserved':True,'maximumPdfOriginErrorMm':error,'firstPageFreeType8x':pixels,'lowResolutionCairoNote':'Increment11 visible glyph Forms avoid low-resolution Type3 fractional-origin loss; current1x must pass the same FreeType gate. Historical increment10 below-gate reports remain unchanged.'});java_files.append(label+'.ofd')
  assert reflows[0]['pages']>reflows[1]['pages'];report['paginationReflow']=reflows
  policy='\n'.join(['中文测试 A']*9);assert all(ord(c)in cmap for c in policy if c!='\n');(work/'nine.txt').write_text(policy);run(['layout-text',font,'nine.txt','nine.ofd',70,44,'--orphans',3,'--widows',3]);pages=read(work/'nine.ofd');counts=[len(p.findall('.//o:TextObject',ns))for p in pages];assert counts==[3,3,3],counts;java_files.append('nine.ofd');report['nonGreedyNineLineFragments']=counts
  (work/'together.txt').write_text('中文\n中文\n中文\n\n中文\n中文');run(['layout-text',font,'together.txt','together.ofd',70,44,'--keep-together']);assert[len(p.findall('.//o:TextObject',ns))for p in read(work/'together.ofd')]==[3,2];java_files.append('together.ofd')
@@ -110,9 +110,9 @@ try:
  for flags in [['--keep-together'],['--orphans','0'],['--widows','1001'],['--widows'],['--keep-together','--keep-together'],['--unknown']]:
   r=run(['layout-text',font,'nine.txt','bad-policy.ofd',70,44,*flags],1);assert not(work/'bad-policy.ofd').exists()
  r=run(['render','native-dash-budget.ofd',1,100,75,'budget.png'],1);assert not(work/'budget.png').exists()and r.stderr.strip()in['Flattened page segment limit exceeded.','Page drawing work limit exceeded.']
- # The real multi-glyph stroked mask at800x600 exhausts the unchanged page budget.
- # Preserve that explicit failure; preview acceptance above is640x480, not a budget waiver.
- r=run(['render','native-text-clips.ofd',1,800,600,'dense-mask.png'],1);assert 'work limit'in r.stderr and not(work/'dense-mask.png').exists()
+ # Skip empty mask words; this exact formerly budget-refused scene now fits the
+ # unchanged budget. Other dense/work/geometry fixtures must still fail explicitly.
+ run(['render','native-text-clips.ofd',1,800,600,'dense-mask.png']);report['formerlyRefusedDenseMask800NowAccepted']=True
  for name,mutate in [('zero-dash',lambda x:x.find('.//o:PathObject',ns).set('DashPattern','0 3')),('hairline',lambda x:x.find('.//o:PathObject',ns).set('LineWidth','0')),('unknown-leaf',lambda x:x.find('.//o:AbbreviatedData',ns).set('Future','1'))]:
   rewrite(work/'native-strokes.ofd',work/(name+'.ofd'),mutate);r=run(['render',name+'.ofd',1,800,600,name+'.png'],1);assert 'Unsupported:'in r.stderr and not(work/(name+'.png')).exists()
  (work/'corrupt.ofd').write_bytes(b'bad zip');run(['render','corrupt.ofd',1,100,75,'corrupt.png'],1);assert not(work/'corrupt.png').exists()

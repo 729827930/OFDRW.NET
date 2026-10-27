@@ -13,15 +13,15 @@ public enum FlowAlignment { Left, Center, Right }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
 /// Deliberately unshaped horizontal Latin/Han; no fallback/justification/hyphenation/BiDi.</summary>
-public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1);
+public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1,Rgba? Color=null);
 public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=1.2,FlowAlignment Alignment=FlowAlignment.Left);
-public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256);
+public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256,int MaxSpans=10000,int MaxTextObjects=20000);
 public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,string Text,int SourceStart,int SourceLength,bool HardBreak,double X,double Y,double Width,double Height,double Baseline);
 public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines);
 
 /// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
 /// Builds a new document; unsupported/overflow input fails before output. Not the complete Java layout API.</summary>
-public sealed class FlowDocument
+public sealed partial class FlowDocument
 {
     private abstract record Block;
     private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
@@ -40,7 +40,7 @@ public sealed class FlowDocument
     {
         this.page=page??new();this.info=info??new(Guid.NewGuid().ToString("N"),Creator:"OFDRW.NET automatic flow");this.limits=limits??new();
         var p=this.page;if(new[]{p.Width,p.Height,p.Left,p.Right,p.Top,p.Bottom}.Any(v=>!double.IsFinite(v))||p.Width is <1 or >5000||p.Height is <1 or >5000||p.Left<0||p.Right<0||p.Top<0||p.Bottom<0||p.Width-p.Left-p.Right<=0||p.Height-p.Top-p.Bottom<=0)throw new ArgumentException("Invalid flow page/body geometry.",nameof(page));
-        if(this.limits.MaxBlocks<=0||this.limits.MaxScalars<=0||this.limits.MaxPages<=0||this.limits.MaxLines<=0||this.limits.MaxOutputGlyphs<=0||this.limits.MaxCells<=0||this.limits.MaxGlyphs<=0||this.limits.MaxOutlineCommands<=0||this.limits.MaxWork<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxImages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxBlocks<=0||this.limits.MaxScalars<=0||this.limits.MaxPages<=0||this.limits.MaxLines<=0||this.limits.MaxOutputGlyphs<=0||this.limits.MaxCells<=0||this.limits.MaxGlyphs<=0||this.limits.MaxOutlineCommands<=0||this.limits.MaxWork<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxImages<=0||this.limits.MaxSpans<=0||this.limits.MaxTextObjects<=0)throw new ArgumentOutOfRangeException(nameof(limits));
     }
     public int AddFont(string name,ReadOnlySpan<byte> bytes)
     {
@@ -86,8 +86,8 @@ public sealed class FlowDocument
     public void Write(Stream target,bool leaveOpen=true)=>Build().Package.Write(target,leaveOpen);
 
     private sealed record Glyph(int Cp,int Start,int Length,double Advance,double MinX,double MaxX,double Up,double Down);
-    private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs);
-    private sealed class Engine
+    private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs,IReadOnlyList<RichRun>? Runs=null);
+    private sealed partial class Engine
     {
         private readonly FlowDocument owner;
         private readonly FixedDocumentBuilder writer;
@@ -98,6 +98,7 @@ public sealed class FlowDocument
         private FixedPageBuilder current=null!;
         private double y;
         private int pages,scalars,outputGlyphs,commands,preparedLines;
+        private int textObjects;
         private long work;
         internal Engine(FlowDocument owner)
         {
@@ -173,7 +174,11 @@ public sealed class FlowDocument
         {
             if(result.Count>=owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
-            if(line.Text.Length>0)current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline);
+            if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift);
+            else if(line.Text.Length>0)
+            {
+                TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color));
+            }
             result.Add(new(pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline));
         }
         private void Rect(double x,double top,double w,double h,RgbColor color)
@@ -203,7 +208,11 @@ public sealed class FlowDocument
         }
         private void DrawParagraph(Paragraph paragraph,int block)
         {
-            var style=paragraph.Style;var lines=Wrap(paragraph.Text,style,width,true);var prefix=new double[lines.Count+1];
+            var style=paragraph.Style;var lines=Wrap(paragraph.Text,style,width,true);Paginate(lines,style,block);
+        }
+        private void Paginate(List<Line> lines,ParagraphStyle style,int block)
+        {
+            var prefix=new double[lines.Count+1];
             for(var i=0;i<lines.Count;i++){Charge(1);prefix[i+1]=prefix[i]+lines[i].Height;}
             if(style.KeepTogether)
             {
@@ -253,6 +262,7 @@ public sealed class FlowDocument
                 {
                     case Paragraph p:
                         DrawParagraph(p,index);break;
+                    case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;
                     case Image image:
                         var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;

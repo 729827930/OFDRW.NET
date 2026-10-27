@@ -7,7 +7,8 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
-/// <summary>Bounded original PDF1.7 export: searchable Type3 vector glyphs, paths/strokes and PNG/JPEG images.
+/// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
+/// searchable text layer, paths/strokes and PNG/JPEG images.
 /// Unsupported visual/document features fail before an output stream/file is written. Not PDF/A or full OFD parity.</summary>
 public static class PdfExporter
 {
@@ -88,7 +89,7 @@ public static class PdfExporter
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
-            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R >>");
             file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
         }
@@ -151,12 +152,20 @@ public static class PdfExporter
                 case "TextObject":
                     if(Bool(xml,"Stroke",false)||!Bool(xml,"Fill",true))throw new NotSupportedException("PDF text requires filled, unstroked glyphs in this Type3 subset.");
                     var run=fonts.Layout(source.Resources,xml);
+                    // Draw the same outlines as shared vector Forms before the original text
+                    // operators. This avoids low-resolution colored-Type3 backend rasterization,
+                    // while preserving exact text order/positions/ToUnicode without visible duplication.
+                    foreach(var glyph in run.Glyphs)
+                    {
+                        Charge(1);if(fonts.OutlineForm(run.Font,glyph)is not{}form)continue;
+                        var scale=run.Size/run.Font.UnitsPerEm;output.AppendLine($"q {N(scale*run.HorizontalScale)} 0 0 {N(-scale)} {N(glyph.X)} {N(glyph.Y)} cm /{form} Do Q");
+                    }
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()
                     {
                         if(!openRun)return;output.Append(tokens).AppendLine("] TJ");tokens.Clear();openRun=false;
                     }
-                    output.AppendLine($"BT {N(run.HorizontalScale*100)} Tz");
+                    output.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
                     foreach(var glyph in run.Glyphs)
                     {
                         var encoded=fonts.Register(run.Font,glyph);
@@ -171,7 +180,7 @@ public static class PdfExporter
                         var adjustment=(cursor-glyph.X)*1000/(run.Size*run.HorizontalScale);if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
                         tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm)*run.HorizontalScale;
                     }
-                    Flush();output.AppendLine("ET");
+                    Flush();output.AppendLine("0 Tr ET");
                     break;
                 case "ImageObject":
                     var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."));output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;

@@ -1,0 +1,11 @@
+{
+  "cairo": {
+    "iou": 0.9740335888093145,
+    "outside1px": 0
+  },
+  "splash": {
+    "iou": 0.9638021265991028,
+    "outside1px": 0
+  },
+  "text_exact": true
+}

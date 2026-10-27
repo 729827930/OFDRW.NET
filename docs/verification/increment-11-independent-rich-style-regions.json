@@ -1,0 +1,46 @@
+[
+  {
+    "style": "font1/size6.0/120 0 0/255",
+    "scope": "diagnostic union of source FontTools glyph bounds plus1px, may include neighboring edge pixels",
+    "pixels": 90653,
+    "metrics": {
+      "native": 0.9730050870743753,
+      "cairo": 0.977844199514291,
+      "splash": 0.9566210873744151,
+      "splash8x": 0.9780915287244402
+    }
+  },
+  {
+    "style": "font1/size4.5/0 0 0/255",
+    "scope": "diagnostic union of source FontTools glyph bounds plus1px, may include neighboring edge pixels",
+    "pixels": 107620,
+    "metrics": {
+      "native": 0.9587059524930183,
+      "cairo": 0.9687170583493521,
+      "splash": 0.9614057783527382,
+      "splash8x": 0.9713736910589256
+    }
+  },
+  {
+    "style": "font2/size5.0/0 50 180/191",
+    "scope": "diagnostic union of source FontTools glyph bounds plus1px, may include neighboring edge pixels",
+    "pixels": 13910,
+    "metrics": {
+      "native": 0.9722306067008754,
+      "cairo": 0.974802671523983,
+      "splash": 0.9241379310344827,
+      "splash8x": 0.9840881272949816
+    }
+  },
+  {
+    "style": "font1/size3.5/0 90 0/255",
+    "scope": "diagnostic union of source FontTools glyph bounds plus1px, may include neighboring edge pixels",
+    "pixels": 40691,
+    "metrics": {
+      "native": 0.9591243904969395,
+      "cairo": 0.9550389184760344,
+      "splash": 0.8608679795769512,
+      "splash8x": 0.9682982238744321
+    }
+  }
+]

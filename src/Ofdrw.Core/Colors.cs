@@ -29,6 +29,13 @@ public sealed class ColorSpaceDefinition
     public static ColorSpaceDefinition Parse(XElement xml)
     {
         if (xml.Name != OfdXml.Namespace + "ColorSpace") throw new InvalidDataException("Expected OFD ColorSpace.");
+        if(xml.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||a.Name.LocalName is not("ID" or "Type" or "BitsPerComponent" or "Profile")))||xml.Elements().Any(e=>e.Name!=OfdXml.Namespace+"Palette")||xml.Nodes().OfType<XText>().Any(t=>!string.IsNullOrWhiteSpace(t.Value)))throw new NotSupportedException("Unsupported ColorSpace property/child.");
+        var palettes=xml.Elements(OfdXml.Namespace+"Palette").ToArray();if(palettes.Length>1)throw new InvalidDataException("Duplicate color palette.");
+        if(palettes.FirstOrDefault()is{}palette)
+        {
+            if(palette.Attributes().Any(a=>!a.IsNamespaceDeclaration)||palette.Elements().Any(e=>e.Name!=OfdXml.Namespace+"CV"||e.HasElements||e.Attributes().Any(a=>!a.IsNamespaceDeclaration))||palette.Nodes().OfType<XText>().Any(t=>!string.IsNullOrWhiteSpace(t.Value)))throw new NotSupportedException("Unsupported palette entry structure.");
+            if(palette.Elements().Count()>65536)throw new InvalidDataException("Color palette count limit exceeded.");
+        }
         if (!Enum.TryParse<DeviceColorSpace>(xml.RequireAttribute("Type"), true, out var type) || !Enum.IsDefined(type)) throw new InvalidDataException("Unknown device color space.");
         return new(type, xml.Attribute("BitsPerComponent") is { } bits ? int.Parse(bits.Value, CultureInfo.InvariantCulture) : 8,
             xml.Element(OfdXml.Namespace + "Palette")?.Elements(OfdXml.Namespace + "CV").Select(e => OfdColor.ParseChannels(e.Value)),
@@ -60,7 +67,7 @@ public sealed class OfdColor
     public static OfdColor Parse(XElement element)
     {
         if (element.Name.Namespace != OfdXml.Namespace) throw new InvalidDataException("Expected OFD color element.");
-        if (element.Elements().Any()) return new OfdColor(element);
+        if (element.Elements().Any()||element.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||a.Name.LocalName is not("Value" or "Index" or "ColorSpace" or "Alpha")))||!string.IsNullOrWhiteSpace(element.Value)) return new OfdColor(element);
         return new(element.Attribute("Value") is { } values ? ParseChannels(values.Value) : null,
             element.Attribute("Index") is { } index ? int.Parse(index.Value, CultureInfo.InvariantCulture) : null,
             element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null,
@@ -72,11 +79,22 @@ public sealed class OfdColor
         Alpha = element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255;
         ColorSpace = element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null;
     }
-    internal static int[] ParseChannels(string text) => text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
-        .Select(t => int.Parse(t.StartsWith('#') ? t[1..] : t, t.StartsWith('#') ? NumberStyles.AllowHexSpecifier : NumberStyles.None, CultureInfo.InvariantCulture)).ToArray();
+    internal static int[] ParseChannels(string text)
+    {
+        // Every supported device space has at most four channels; do not split an
+        // attacker-controlled multi-megabyte Value into millions of string objects.
+        var result=new List<int>(4);var remaining=text.AsSpan();
+        while(!remaining.IsEmpty)
+        {
+            remaining=remaining.TrimStart();if(remaining.IsEmpty)break;if(result.Count==4)throw new InvalidDataException("Color channel count exceeds four.");
+            var end=0;while(end<remaining.Length&&!char.IsWhiteSpace(remaining[end]))end++;var token=remaining[..end];var hex=token[0]=='#';
+            result.Add(int.Parse(hex?token[1..]:token,hex?NumberStyles.AllowHexSpecifier:NumberStyles.None,CultureInfo.InvariantCulture));remaining=remaining[end..];
+        }
+        return result.ToArray();
+    }
     public Rgba Resolve(ColorSpaceDefinition space, bool approximateDeviceCmyk = false)
     {
-        if (!IsBasic) throw new NotSupportedException("Pattern/gradient color conversion is not implemented; raw color XML is preserved.");
+        if (!IsBasic) throw new NotSupportedException("Complex or unknown color structure is unsupported; raw color XML is preserved.");
         if (space.Profile is not null) throw new NotSupportedException("ICC profile color conversion is not implemented.");
         var values = Values ?? (Index is { } index ? index < space.Palette.Count ? space.Palette[index] : throw new InvalidDataException("Palette index is out of range.") : new int[space.Components]);
         space.ValidateValues(values);

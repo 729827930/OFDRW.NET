@@ -1,0 +1,74 @@
+[
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/final-review.json",
+    "sha256": "6a0b3e49e96a8db572030521e0510be1e9afaf31d4fefd2fb736ab4001fcc7fd"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/diagnostic-report.json",
+    "sha256": "015c90badbd37e68194d261bd835a1f1e621f72fc7f2a06963c291e64ab4f21d"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/fractional-origin-control.json",
+    "sha256": "5f6d96c7b68c03e59dac3ff4a6dc03883a3543dd21845276a1e37853ca816511"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/first-variants.json",
+    "sha256": "da41c1382ca9d49f735720a2e77a2fb1faa314b13a4b16d6148056ac97134242"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/d1-bbox-variants.json",
+    "sha256": "18e5cccba145f18b9524019c6723e717b3b645e05ef1b085ab17fae2b5ae25c7"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/forms-before-text.json",
+    "sha256": "13fde7ae62a9db130160f8090732ac240ed98180d69298b6241254319459f54d"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/final-current-tests/tests.xml",
+    "sha256": "939531d3ac5a37d97051948a6924f04758a260eef7ebc2f664243585bb6d49bf"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/plain-pagination-probe.json",
+    "sha256": "465b4d4e4740852b955a062685d1ac0dc9220795994225d64cee8c3745507aa9"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/rich-pagination-probe.json",
+    "sha256": "465b4d4e4740852b955a062685d1ac0dc9220795994225d64cee8c3745507aa9"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/fresh-apphost-rerun/acceptance.json",
+    "sha256": "b9193dbde359b7ab4c883e84540ab6606a2db245a96985d431215e22c1889b0e"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/fresh-apphost-rerun/old-eight-cairo1x.json",
+    "sha256": "58c9308ed6d9c67f8adb311439db94da2d96021cf807bd4ca8b026b7fcd2bcc2"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/rich-cli/audit.json",
+    "sha256": "57c2119cc867b6491818e25a29ae5c9ae55bdb2b1d5b12b7e3420bb170cde5a2"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/complex-clips/comparison.json",
+    "sha256": "3c38eeddc047313a7fbd7bc98d3ef84e85a739508891bf5cc6aa1e4b7cfec551"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/complex-clips/optimization-proof.json",
+    "sha256": "c2826b40e119bb86c17e6785a5add9917d0f620862d2c24d28b66c5c05018569"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/rich-splash/comparison.json",
+    "sha256": "5c9895519fd9dfe51d9b9b222352e047e8baeb59eb1b8b6b380dc0fc60a17c6b"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/rich-splash/style-regions.json",
+    "sha256": "174b56f716b4eb76fe4dc1611d473f63591f1d034a5dd6ae58145eac37672fef"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/rich-splash/quantization.json",
+    "sha256": "9fe941c8e1d4b3cec6f2527c22e14c3b8da1aea15d91f4b95d785e514c100b11"
+  },
+  {
+    "source": "/tmp/ofdrw-eleventh-independent/preserve-script-report.json",
+    "sha256": "51fd1c28d7d474625b1f7c43978fd0bc80868ca5e7d65597eb2793d1ca20ffcf"
+  }
+]

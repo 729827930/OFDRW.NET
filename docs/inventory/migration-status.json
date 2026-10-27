@@ -20,7 +20,7 @@
     },
     "ofdrw-converter": {
       "status": "Partial",
-      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported."
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported. Increment11 visible shared glyph Forms plus invisible Type3/Unicode preserve text while fixing Cairo subpixel-origin loss. Old8Cairo1x gates pass; new colored wide rich Splash1x gate fails and remains recorded. Sparse-mask word/runs optimize native800x600 under unchanged budgets."
     },
     "ofdrw-tool": {
       "status": "Partial",
@@ -28,7 +28,7 @@
     },
     "ofdrw-layout": {
       "status": "Partial",
-      "notes": "Actual bounded automatic single-column measured Latin/Han paragraph wrapping/pagination, first-line indent/alignment/spacing, aspect-fit images and basic unsplit rows/repeated table header. Unshaped scalar text with explicit Unicode/overflow limits; full spans/floats/div/canvas/typography/layout API pending. Increment10: measured whole-paragraph KeepTogether and suffix-feasible O(n log n) orphan/widow policies; orphan/widow are managed extensions, not upstream API parity."
+      "notes": "Actual bounded automatic single-column measured Latin/Han paragraph wrapping/pagination, first-line indent/alignment/spacing, aspect-fit images and basic unsplit rows/repeated table header. Unshaped scalar text with explicit Unicode/overflow limits; full spans/floats/div/canvas/typography/layout API pending. Increment10: measured whole-paragraph KeepTogether and suffix-feasible O(n log n) orphan/widow policies; orphan/widow are managed extensions, not upstream API parity. Increment11 adds bounded rich spans with explicit fonts/sizes/RGBA/letter spacing, common baselines and cross-style wrapping. Rich wide Splash1x visual gate still below.95; no complete rich layout parity."
     }
   },
   "files": {
@@ -925,7 +925,7 @@
       "target_symbols": [
         "OfdColor"
       ],
-      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering.",
+      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
@@ -933,6 +933,13 @@
             "Colors",
             "ColorErrors",
             "StyleSnapshots"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -944,13 +951,20 @@
       "target_symbols": [
         "ColorSpaceDefinition"
       ],
-      "notes": "GRAY/RGB/CMYK BPC/palette/profile metadata; explicit approximate CMYK only, ICC unsupported. Missing BPC intentionally defaults8 rather than upstream bug1.",
+      "notes": "GRAY/RGB/CMYK BPC/palette/profile metadata; explicit approximate CMYK only, ICC unsupported. Missing BPC intentionally defaults8 rather than upstream bug1. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "Colors",
             "DefaultColorSpace"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -962,13 +976,20 @@
       "target_symbols": [
         "ColorSpaceDefinition"
       ],
-      "notes": "Immutable indexed palette values with per-channel bounds; Java fluent API pending.",
+      "notes": "Immutable indexed palette values with per-channel bounds; Java fluent API pending. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "Colors",
             "ColorErrors"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -980,12 +1001,19 @@
       "target_symbols": [
         "OfdColor"
       ],
-      "notes": "Decimal/hex palette-channel values; complete ST_Array and fluent API pending.",
+      "notes": "Decimal/hex palette-channel values; complete ST_Array and fluent API pending. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "Colors"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -997,13 +1025,20 @@
       "target_symbols": [
         "ColorSpaceDefinition"
       ],
-      "notes": "Selected BPC1/2/4/8/16 range/normalization; Java enum/API and full color management pending.",
+      "notes": "Selected BPC1/2/4/8/16 range/normalization; Java enum/API and full color management pending. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "Colors",
             "ColorErrors"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -1015,12 +1050,19 @@
       "target_symbols": [
         "DeviceColorSpace"
       ],
-      "notes": "GRAY/RGB/CMYK model selection; rendering/color-management parity pending.",
+      "notes": "GRAY/RGB/CMYK model selection; rendering/color-management parity pending. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "Colors"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorBounds"
           ]
         }
       ],
@@ -1238,7 +1280,7 @@
       "target_symbols": [
         "PageRasterizer"
       ],
-      "notes": "Selected managed8x RGB preview with reusable48MiB RGB tile plus up to4MiB shared clip bit masks and unchanged page budgets. Adds source-coordinate positive-width path caps/joins/miter/positive dashes, affine curves/arcs, Area union/group intersection with child/Area/conditional-object CTMs and filled/stroked embedded glyph clip silhouettes. Hairline/zero-entry/zero-length/native ordinary text strokes, Boundary/nested clips, general Java renderer/color/ICC/PNG-iCCP parity remain unsupported. Original eight small-text sources/references/gates unchanged.",
+      "notes": "Selected managed8x RGB preview with reusable48MiB RGB tile plus up to4MiB shared clip bit masks and unchanged page budgets. Adds source-coordinate positive-width path caps/joins/miter/positive dashes, affine curves/arcs, Area union/group intersection with child/Area/conditional-object CTMs and filled/stroked embedded glyph clip silhouettes. Hairline/zero-entry/zero-length/native ordinary text strokes, Boundary/nested clips, general Java renderer/color/ICC/PNG-iCCP parity remain unsupported. Original eight small-text sources/references/gates unchanged. Increment11 mask uint words/set-runs skip empty sample regions with real-operation charges, preserving8x/64Mi/200k/2M limits and old640pixels, enabling selected800x600CJKmask. Ordinary text strokes/degenerate pens/full raster remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FourthTests.cs",
@@ -1289,6 +1331,13 @@
             "Leaves",
             "Bounds",
             "Fixtures"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Coverage",
+            "DenseClip"
           ]
         }
       ],
@@ -1419,7 +1468,7 @@
       "target_symbols": [
         "PdfExporter"
       ],
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FifthTests.cs",
@@ -1462,6 +1511,14 @@
           "test_functions": [
             "Dashes",
             "Leaves"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "VectorText",
+            "Colors",
+            "Fixtures"
           ]
         }
       ],
@@ -1473,7 +1530,7 @@
       "target_symbols": [
         "PdfExporter"
       ],
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FifthTests.cs",
@@ -1516,6 +1573,14 @@
           "test_functions": [
             "Dashes",
             "Leaves"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "VectorText",
+            "Colors",
+            "Fixtures"
           ]
         }
       ],
@@ -1657,12 +1722,13 @@
     },
     "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Span.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target": "src/Ofdrw.Layout/RichFlow.cs",
       "target_symbols": [
-        "FlowDocument.Engine.Parse",
-        "ParagraphStyle"
+        "FlowSpan",
+        "AddRichParagraph",
+        "Engine.WrapRich"
       ],
-      "notes": "Uniform embedded-font scalar metrics, UTF16 source ranges and DeltaX; no optional GSUB/GPOS shaping in flow. Rich spans/style runs, letterSpacing, fallback and integral semantics pending.",
+      "notes": "Rich spans explicitly select embedded font, size, RGBA and nonnegative trailing letterSpacing; inherit paragraph defaults, cross-span wrapping and source scalar ranges. Common baseline/line bounds use hhea+outline extents. Java UTF16-char/AWT sizing differs; negative spacing, rich shaping, weight/italic/underline/span integrity/fallback and full API remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/EighthTests.cs",
@@ -1671,9 +1737,20 @@
             "Ink",
             "HardBreaks"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Metrics",
+            "Colors",
+            "Wrapping",
+            "Breaks",
+            "Bounds",
+            "Fixtures"
+          ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete. Increment11 licensed CJK/Liberation original fonts, independent metrics/regions/PDF/Java; new wide Splash1x still below.95. INCREMENT-11.md."
     },
     "ofdrw-layout/src/main/java/org/ofdrw/layout/PageLayout.java": {
       "status": "Partial",
@@ -1732,6 +1809,28 @@
         }
       ],
       "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/render/ParagraphRender.java": {
+      "status": "Partial",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EleventhTests.cs",
+          "test_functions": [
+            "Metrics",
+            "Colors",
+            "Wrapping",
+            "Breaks",
+            "Policies",
+            "Fixtures"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded adaptation only; no reviewed full API parity. Increment11 licensed CJK/Liberation original fonts, independent metrics/regions/PDF/Java; new wide Splash1x still below.95. INCREMENT-11.md.",
+      "target": "src/Ofdrw.Layout/RichFlow.cs",
+      "target_symbols": [
+        "Engine.DrawRuns"
+      ],
+      "notes": "Selected inline text output semantics: one shared measured baseline, run font/size/color/alpha/deltas, alignment and safe row boundary; retained whole-line pagination instead of discarding overflow. hhea+ink sizing intentionally differs from Java maxSpanHeight/AWT. Weight/italic/underline/placeholder/opacities/full API remain pending."
     }
   }
 }

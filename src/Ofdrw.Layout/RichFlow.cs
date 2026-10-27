@@ -1,0 +1,109 @@
+using System.Text;
+using Ofdrw.Core;
+
+namespace Ofdrw.Layout;
+
+/// <summary>Unshaped inline text. Null font/size/color inherits paragraph defaults.
+/// LetterSpacing is nonnegative millimetres after each scalar, including the final scalar;
+/// this follows the selected upstream Span/TxtGlyph advance convention.</summary>
+public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0);
+
+public sealed partial class FlowDocument
+{
+    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing);
+    private sealed record RichSpan(string Text,SpanStyle Style);
+    private sealed record RichParagraph(RichSpan[] Spans,ParagraphStyle Style):Block;
+    private sealed record RichRun(string Text,SpanStyle Style,double Offset,IReadOnlyList<double> Advances);
+    private int spanCount;
+
+    /// <summary>One paragraph across all spans: wrapping/punctuation and shared baselines cross
+    /// style boundaries. Explicit fonts only; no silent fallback, synthesized weight/italic or shaping.</summary>
+    public FlowDocument AddRichParagraph(IReadOnlyList<FlowSpan> spans,ParagraphStyle style)
+    {
+        Style(style);ArgumentNullException.ThrowIfNull(spans);
+        if(blocks.Count>=limits.MaxBlocks||spans.Count>limits.MaxSpans-spanCount)throw new InvalidDataException("Flow block/span budget exceeded.");
+        if(spans.Count==0)throw new ArgumentException("Rich paragraphs require at least one span.",nameof(spans));
+        var nextText=textUnits;var copied=new RichSpan[spans.Count];var previousCr=false;
+        for(var i=0;i<spans.Count;i++)
+        {
+            var span=spans[i]??throw new ArgumentException("Null flow span.",nameof(spans));ArgumentNullException.ThrowIfNull(span.Text);
+            var resolved=style with{Font=span.Font??style.Font,Size=span.Size??style.Size};Style(resolved);
+            if(!double.IsFinite(span.LetterSpacing)||span.LetterSpacing is <0 or >100)throw new ArgumentOutOfRangeException(nameof(spans),"Flow letter spacing must be finite0..100mm.");
+            if(span.Text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=span.Text.Length;
+            // Normalize CRLF even across two styled spans. The CR's style owns the break.
+            var text=new StringBuilder(span.Text.Length);
+            foreach(var ch in span.Text)
+            {
+                if(ch=='\n'&&previousCr){previousCr=false;continue;}
+                text.Append(ch=='\r'?'\n':ch);previousCr=ch=='\r';
+            }
+            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing));
+        }
+        Add(new RichParagraph(copied,style));textUnits=nextText;spanCount+=copied.Length;return this;
+    }
+    private sealed partial class Engine
+    {
+        private static GraphicStyle? ColorStyle(Rgba? color)=>color is{}c?new(FillColor:new OfdColor([c.Red,c.Green,c.Blue],alpha:c.Alpha)):null;
+        private void TextObjectBudget(){if(++textObjects>owner.limits.MaxTextObjects)throw new InvalidDataException("Flow emitted text-object budget exceeded.");Charge(1);}
+        private void DrawRuns(IReadOnlyList<RichRun> runs,Line line,Box boundary,double origin)
+        {
+            foreach(var run in runs)
+            {
+                Charge(1);TextObjectBudget();current.AddText(run.Text,boundary,fontIds[run.Style.Font-1],run.Style.Size,
+                    x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
+            }
+        }
+        private List<Line> WrapRich(RichParagraph paragraph)
+        {
+            var text=new StringBuilder();var glyphs=new List<(Glyph Glyph,int Span)>();
+            for(var i=0;i<paragraph.Spans.Length;i++)
+            {
+                Charge(1);var span=paragraph.Spans[i];var style=paragraph.Style with{Font=span.Style.Font,Size=span.Style.Size};var offset=text.Length;
+                // A span must contain complete Unicode scalars. Combining scripts remain Unsupported.
+                foreach(var g in Parse(span.Text,style))glyphs.Add((g with{Start=g.Start+offset,Advance=g.Cp==10?0:g.Advance+span.Style.Spacing},i));
+                text.Append(span.Text);
+            }
+            if(glyphs.Count==0)return Wrap("",paragraph.Style with{Font=paragraph.Spans[0].Style.Font,Size=paragraph.Spans[0].Style.Size},width,true);
+            var source=text.ToString();var lines=new List<Line>();var at=0;var first=true;
+            while(at<glyphs.Count||glyphs[^1].Glyph.Cp==10&&at==glyphs.Count)
+            {
+                Charge(1);if(++preparedLines>owner.limits.MaxLines)throw new InvalidDataException("Flow aggregate prepared-line limit exceeded.");
+                var room=width-(first?paragraph.Style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Flow first-line indent leaves no room.");
+                var end=at;var advance=0d;var min=0d;var max=0d;var preferred=-1;var safe=-1;
+                while(end<glyphs.Count&&glyphs[end].Glyph.Cp!=10)
+                {
+                    Charge(1);var g=glyphs[end].Glyph;var nextMin=Math.Min(min,advance+g.MinX);var nextMax=Math.Max(max,advance+g.MaxX);var nextAdvance=advance+g.Advance;
+                    if(Math.Max(nextMax,nextAdvance)-nextMin>room+1e-9)break;
+                    min=nextMin;max=nextMax;advance=nextAdvance;end++;
+                    if(end<glyphs.Count&&glyphs[end].Glyph.Cp!=10&&Safe(glyphs[end-1].Glyph,glyphs[end].Glyph)){safe=end;if(Preferred(glyphs[end-1].Glyph,glyphs[end].Glyph))preferred=end;}
+                }
+                var hard=end<glyphs.Count&&glyphs[end].Glyph.Cp==10;
+                if(!hard&&end<glyphs.Count)end=preferred>at?preferred:safe>at?safe:throw new NotSupportedException("Flow glyph or unbreakable punctuation/NBSP sequence exceeds line width.");
+                var startUtf=at<glyphs.Count?glyphs[at].Glyph.Start:source.Length;var stopUtf=end>at?glyphs[end-1].Glyph.Start+glyphs[end-1].Glyph.Length:startUtf;
+                if(end-at>16384||stopUtf-startUtf>32768)throw new InvalidDataException("Flow line exceeds downstream text-glyph/UTF16 limit.");
+                advance=0;min=0;max=0;var up=0d;var down=0d;var gap=0d;var minimum=0d;
+                void Metrics(SpanStyle s)
+                {
+                    var font=owner.fonts[s.Font-1].Metrics;var scale=s.Size/font.UnitsPerEm;
+                    up=Math.Max(up,Math.Max(0d,font.Ascender)*scale);down=Math.Max(down,Math.Max(0d,-font.Descender)*scale);
+                    gap=Math.Max(gap,Math.Max(0d,font.LineGap)*scale);minimum=Math.Max(minimum,s.Size*paragraph.Style.LineSpacing);
+                }
+                if(at==end)Metrics(paragraph.Spans[glyphs[Math.Min(at,glyphs.Count-1)].Span].Style);
+                var runs=new List<RichRun>();var runAt=at;
+                for(var i=at;i<end;)
+                {
+                    Charge(1);var spanIndex=glyphs[i].Span;var s=paragraph.Spans[spanIndex].Style;Metrics(s);var offset=advance;runAt=i;var deltas=new List<double>();
+                    while(i<end&&glyphs[i].Span==spanIndex)
+                    {
+                        Charge(1);var g=glyphs[i].Glyph;min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);
+                        if(i>runAt)deltas.Add(glyphs[i-1].Glyph.Advance);i++;
+                    }
+                    var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;runs.Add(new(source[runStart..(last.Start+last.Length)],s,offset,deltas.AsReadOnly()));
+                }
+                var h=Math.Max(minimum,up+down+gap);lines.Add(new(source[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at,runs.AsReadOnly()));
+                first=false;if(end==glyphs.Count)break;at=hard?end+1:end;
+            }
+            return lines;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "preservation_is_not_visual_acceptance": true,
+  "new_acceptance_passed": false,
+  "new_functional_commands": 28,
+  "old_entries_preserved": 200,
+  "new_files": 47,
+  "archive_entries": 248,
+  "all_hashes_verified": true,
+  "actual_git_commands": 0,
+  "mocked_git_calls": 1,
+  "main_artifacts_edited": false,
+  "script_sha256": "2973d10f44c7bd6390029eb76742ae753ddb259cf62fe85cd5dbcfbe90fd19a0",
+  "script_summary": {
+    "acceptancePassed": false,
+    "newFiles": 47,
+    "priorFilesPreserved": 200,
+    "allArchiveFiles": 248,
+    "sha256": "d208fd42a78b50af2d87457dc4f25a8c2256451ca416558baa39187e8df84d69"
+  }
+}

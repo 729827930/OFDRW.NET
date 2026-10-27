@@ -1,4 +1,5 @@
 using System.Text;
+using System.Numerics;
 using System.Xml;
 using System.Xml.Linq;
 using Ofdrw.Core;
@@ -199,15 +200,34 @@ public static class PageRasterizer
                 foreach(var shape in group)
                     Scan(ToDevice(shape.Contours),shape.EvenOdd,(y,first,last)=>
                     {
-                        Charge(last-first);SetBits(maskGroup,y*w+first,last-first);
+                        SetBits(maskGroup,y*w+first,last-first);
                     });
                 Charge(length);for(var i=0;i<length;i++)maskTotal[i]&=maskGroup[i];
             }
             return maskTotal;
         }
-        private static void SetBits(uint[] bits,int start,int count)
+        private void SetBits(uint[] bits,int start,int count)
         {
-            var end=start+count;while(start<end){var take=Math.Min(end-start,32-(start&31));var mask=take==32?uint.MaxValue:((1u<<take)-1)<<(start&31);bits[start>>5]|=mask;start+=take;}
+            var end=start+count;while(start<end){Charge();var take=Math.Min(end-start,32-(start&31));var mask=take==32?uint.MaxValue:((1u<<take)-1)<<(start&31);bits[start>>5]|=mask;start+=take;}
+        }
+        // Inspect bounded mask words, then visit only set runs. Empty sample regions
+        // perform no World/inverse-image/Blend work. Charges track the actual visits.
+        private void Covered(uint[]? clip,int y,int first,int last,Action<int,int> paint)
+        {
+            if(clip==null){paint(first,last);return;}
+            var start=y*w+first;var end=y*w+last;
+            while(start<end)
+            {
+                Charge();var take=Math.Min(end-start,32-(start&31));var bits=clip[start>>5]>>(start&31);
+                if(take<32)bits&=(1u<<take)-1;
+                while(bits!=0)
+                {
+                    Charge();var skip=BitOperations.TrailingZeroCount(bits);var run=BitOperations.TrailingZeroCount(~(bits>>skip));run=Math.Min(run,take-skip);
+                    var x=start-y*w+skip;paint(x,x+run);
+                    var consumed=skip+run;bits=consumed==32?0:bits>>consumed;start+=consumed;take-=consumed;
+                }
+                start+=take;
+            }
         }
         private static ResolvedGraphicStyle ClipStyle(XElement shape,XElement? parameters)
         {
@@ -308,8 +328,7 @@ public static class PageRasterizer
         {
             Scan(contours,evenOdd,(y,first,last)=>
             {
-                Charge((long)(last-first)*(1+(clip==null?0:1)));
-                for(var x=first;x<last;x++)if(Inside(x,y,boundary,clip))Blend(x,y,color);
+                Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))Blend(x,y,color);});
             });
         }
         private void Scan(List<List<Point>>contours,bool evenOdd,Action<int,int,int> paint)
@@ -356,12 +375,16 @@ public static class PageRasterizer
         {
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(determinant==0)return;
             var corners=new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}.Select(p=>Device(matrix.Transform(p))).ToArray();
-            var x0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.X)),0,w);var x1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.X)),0,w);var y0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.Y)),0,h);var y1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.Y)),0,h);Charge((long)(x1-x0)*(y1-y0)*(1+(clip==null?0:1)));
-            for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++)
+            var x0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.X)),0,w);var x1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.X)),0,w);var y0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.Y)),0,h);var y1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.Y)),0,h);
+            for(var y=y0;y<y1;y++)Covered(clip,y,x0,x1,(a,b)=>
             {
-                if(!Inside(x,y,boundary,clip))continue;var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var u=(matrix.D*px-matrix.C*py)/determinant;var v=(-matrix.B*px+matrix.A*py)/determinant;if(u<0||u>=1||v<0||v>=1)continue;
-                var at=((int)(v*image.Height)*image.Width+(int)(u*image.Width))*4;Blend(x,y,new(image.Rgba[at],image.Rgba[at+1],image.Rgba[at+2],(byte)((image.Rgba[at+3]*alpha+127)/255)));
-            }
+                Charge((long)(b-a)*(1+(clip==null?0:1)));
+                for(var x=a;x<b;x++)
+                {
+                    if(!Inside(x,y,boundary,null))continue;var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var u=(matrix.D*px-matrix.C*py)/determinant;var v=(-matrix.B*px+matrix.A*py)/determinant;if(u<0||u>=1||v<0||v>=1)continue;
+                    var at=((int)(v*image.Height)*image.Width+(int)(u*image.Width))*4;Blend(x,y,new(image.Rgba[at],image.Rgba[at+1],image.Rgba[at+2],(byte)((image.Rgba[at+3]*alpha+127)/255)));
+                }
+            });
         }
     }
 }

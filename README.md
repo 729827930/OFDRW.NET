@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十批已加入段落分页约束、原生路径描边及文字/曲线裁剪，保留小字修复**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十一批已加入多字体富文本、共享矢量字形和有界裁剪优化；新增宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -12,11 +12,11 @@
 | `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压 |
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
 | `Ofdrw.Imaging` | 实际受限 8 位 JPEG 解码及 RGB matrix/TRC ICC→sRGB；其余明确失败 |
-| `Ofdrw.Layout` | 真正自动单栏段落换行/分页、字体度量和外伸边界、图片等比布局、基础整行表格/重复表头、整段/孤行寡行分页约束；复杂排版明确未完成 |
+| `Ofdrw.Layout` | 真正自动单栏段落换行/分页、字体度量和外伸边界、图片等比布局、基础整行表格/重复表头、多字体字号/RGBA/字间距富文本、整段/孤行寡行分页约束；复杂排版明确未完成 |
 | `Ofdrw.Tool` | 多 OFD 严格追加/选页合并为单文档，作用域资源/模板/ID/路径重绑定和二进制去重；签章或未实现语义明确拒绝 |
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
-| `Ofdrw.Converter` | 实际 OFD→PDF1.7：Type3 矢量字形/Unicode、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
+| `Ofdrw.Converter` | 实际 OFD→PDF1.7：Form 矢量轮廓及隐藏 Type3/Unicode 文本、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
 | `Ofdrw.Graphics` | 8 倍采样、48MiB 分块缓冲页面预览：填充直线/二次/三次曲线/弧线、内嵌字体文字及 HScale、选定 PNG/JPEG、样式/透明度、正宽路径端点/连接/正虚线、Path/Text 分组裁剪及 ApplicationBox；其余明确 Unsupported |
 | `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字 |
 
@@ -68,10 +68,11 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 178 项回归、23 步发布目录验收、28 个原生栅格/弧线检查、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 189 项回归、23 步发布目录验收、28 个原生栅格/弧线检查、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
+- [第十一批富文本、Cairo相位修复及仍未通过的Splash像素诊断](docs/INCREMENT-11.md)
 - [第十批段落分页约束、原生描边/复杂裁剪与已知渲染器差异](docs/INCREMENT-10.md)
 - [第九批原生小字修复、填充弧线及独立像素验收](docs/INCREMENT-09.md)
 - [第八批真实自动布局和原始小字失败诊断历史](docs/INCREMENT-08.md)
@@ -99,7 +100,7 @@ dotnet run --project samples/Ofdrw.Cli -- create-drawing tests/Ofdrw.Tests/Fixtu
 dotnet run --project samples/Ofdrw.Cli -- render artifacts/drawing.ofd 1 960 640 artifacts/drawing.png
 ```
 
-原生 `render` 已支持选定路径描边和文字/曲线裁剪；发丝线、零长度虚线项/退化子路径、普通 TextObject 描边、Boundary/嵌套裁剪、未内嵌字体或缺字会明确报错并不创建输出；选定 JPEG 已可实际解码绘制。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。当前可用范围与复现实验见第十批说明。原八页小字失败诊断已在完全相同输入和参考像素下通过原门槛：IoU 0.96543–0.97609，旧失败证据保留。8 倍采样保留原页级工作限制，复杂或高密度页面可能触发限制并明确失败。
+原生 `render` 已支持选定路径描边和文字/曲线裁剪；发丝线、零长度虚线项/退化子路径、普通 TextObject 描边、Boundary/嵌套裁剪、未内嵌字体或缺字会明确报错并不创建输出；选定 JPEG 已可实际解码绘制。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。当前范围、仍失败的富文本像素诊断与复现实验见第十一批说明。原八页小字失败诊断已在完全相同输入和参考像素下通过原门槛：IoU 0.96543–0.97609，旧失败证据保留。8 倍采样保留原页级工作限制，复杂或高密度页面可能触发限制并明确失败。
 
 
 PDF 导出可以直接运行：
@@ -110,7 +111,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- create-pdf-sample tests/Ofd
 dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/pdf-sample.ofd artifacts/pdf-sample.pdf
 ```
 
-当前 PDF 保存可搜索的 Type3 矢量字形与 ToUnicode、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 必须在资源限制内实际熵解码和像素重建成功后才保留 DCT 数据；不宣称任意 JPEG 完整有效或所有损坏均可识别。HScale、ApplicationBox、物理页内的 ContentBox/ArtBox 与 BleedBox 已支持，扩展印刷区域仍拒绝。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。当前范围、许可和未测项见第六批说明。
+当前 PDF 用共享 Form 画可见矢量轮廓，并保留位置一致的隐藏 Type3/ToUnicode 可搜索文本、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 必须在资源限制内实际熵解码和像素重建成功后才保留 DCT 数据；不宣称任意 JPEG 完整有效或所有损坏均可识别。HScale、ApplicationBox、物理页内的 ContentBox/ArtBox 与 BleedBox 已支持，扩展印刷区域仍拒绝。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。当前范围、许可和未测项见第六批说明。
 
 本地可展示样品已保全在 `artifacts/samples/increment-06/image-sample.pdf`、`image-sample-1.png`、`image-sample-2.png` 和多文档 `multi.pdf`，完整样品包为 `artifacts/OFDRW.NET.samples.zip`。这些产物不会自动包含在 Git 中；运行 [样品保全脚本](scripts/preserve_samples.py) 可从通过的验收目录重新生成，版权/OFL/来源和 SHA256 随包保留。它们仅含本项目自制内容和许可字体。
 
@@ -139,4 +140,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 自动布局样品在 `artifacts/samples/increment-08/layout.ofd`、`layout.pdf` 和五页 `layout-N.png`；其 `diagnostics` 保留原始失败历史。最新修复后的持久样品在 `artifacts/samples/increment-09/`：窄版/宽版 OFD、PDF、原生 PNG 和同一 FreeType/Poppler 参考，以及填充/旋转弧线、CFF/TTF 分数像素位置样品。旧样品全部保留。Windows/macOS、完整视觉/布局/签章互操作仍未验收。
 
-段落可用 `layout-text licensed.otf prose.txt output.ofd 70 100 --orphans 3 --widows 3`，或 `--keep-together` 要求整段放在一页；约束无法满足会在写文件前明确失败。孤行/寡行参数是托管扩展，不能据此宣称 Java 布局 API 等价。当前新增可用范围、独立验证及低分辨率 Cairo Type3/Splash 虚线接缝差异见[第十批记录](docs/INCREMENT-10.md)。真实中文描边文字裁剪在640×480通过，在800×600触及原工作预算并无输出；不保证所有1M像素页面都能完成。持久新样品位于 `artifacts/samples/increment-10/`，历史样品保留。
+段落可用 `layout-text licensed.otf prose.txt output.ofd 70 100 --orphans 3 --widows 3`，或 `--keep-together` 要求整段放在一页；约束无法满足会在写文件前明确失败。孤行/寡行参数是托管扩展，不能据此宣称 Java 布局 API 等价。当前新增可用范围、独立验证及低分辨率 Cairo Type3/Splash 虚线接缝差异见[第十批记录](docs/INCREMENT-10.md)。第十批历史中该中文描边文字裁剪800×600预算拒绝；第十一批按实际掩码位跳过空白工作，原预算内已通过800×600。复杂/高密度页面仍可能预算拒绝，不保证所有1M像素页面都能完成。持久新样品位于 `artifacts/samples/increment-10/`，历史样品保留。
+
+富文本可运行 `layout-rich rich.json new.ofd licensed-cjk.otf licensed-latin.ttf`；JSON字段严格匹配，示例和可用范围见第十一批说明。原Cairo低分辨率Type3问题已通过不改输入/参考的矢量轮廓绘制解决，原八页Cairo1× IoU0.97534–0.98650。新增双色字体/字号/透明度宽版在Splash1×仍为0.94309，低于0.95；原生和Cairo通过，Splash8×通过不等于1×通过。新富文本验收报告保持 `passed:false` 并返回1，不宣称所有渲染器视觉一致。已知失败、样品和恢复路径见 `docs/INCREMENT-11.md`。

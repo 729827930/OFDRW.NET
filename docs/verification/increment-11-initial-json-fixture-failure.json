@@ -1,0 +1,29 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/tmp/ofdrw-eleventh/final-packaged/published/Ofdrw.Cli",
+        "layout-rich",
+        "rich-narrow.json",
+        "rich-narrow.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 0,
+      "stderr": "The JSON property 'orphans' could not be mapped to any .NET member contained in type 'Ofdrw.Layout.ParagraphStyle'.",
+      "passed": false
+    }
+  ],
+  "scope": "unshaped Latin/Han rich paragraph spans, explicit fonts/sizes/RGBA/spacing, measured common baselines/pagination; selected vector glyph Forms+invisible Unicode text; not complete Java layout/fonts/PDF/signing",
+  "testTools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "passed": false,
+  "failure": "AssertionError((['/tmp/ofdrw-eleventh/final-packaged/published/Ofdrw.Cli', 'layout-rich', 'rich-narrow.json', 'rich-narrow.ofd', '/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'], 1, '', \"The JSON property 'orphans' could not be mapped to any .NET member contained in type 'Ofdrw.Layout.ParagraphStyle'.\\n\"))"
+}

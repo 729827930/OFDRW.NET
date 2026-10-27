@@ -2,7 +2,15 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment10 current acceptance
+## Increment11 current partial acceptance
+
+Release **189/189**, clean publish **23**, retained raster/layout/merge/images/PDF/drawing/strokes **28/17/35/98/51/16/49** pass. [Full scope](INCREMENT-11.md), [JUnit](verification/increment-11-tests.xml). Shared visible glyph Forms plus unchanged invisible Type3/Unicode operators fix Cairo fractional-origin quantization: all original eight unchanged FreeType references now give Cairo1xIoU.97534–.98650, outside1px0. Native/Splash old gates and1,200 pagination cases remain passing. No threshold/reference/darkening rule changed.
+
+Actual mixed-font/size/RGBA/letterspacing rich flow yields6/4pages,64/32lines,728source scalars, both original licensed font binaries, common measured baselines; independent PDF origins≤1.43e-14mm, Java reads exact text/resources/pages and10page merge.28 functional/tool commands succeed. **New rich acceptance overall remains failed/exit1**: wide Splash1xgray128 maskIoU.943089<.95; native/Cairo pass, Splash8xpasses, flatness controls do not fix1x. [Unmodified failed result](verification/increment-11-rich-acceptance.json). This is not a fully accepted all-renderer rich-text visual slice.
+
+Original640x480complex clip samples remain pixel-identical. Skipping empty mask words and charging actual word/runs permits the formerly refused800x600scene within unchanged64Mi work/200kpoints/2Mintersections and8x sampling. Independent Cairo/known-alpha mask checks and full-coverage budget rejection retain boundaries. Dense input still fails without output. Only Debian13linux-x64/.NET10.0.14; Windows/macOS/full rich shaping/visual/schema/ICC/editing/signing remain unverified. No remote push/package publication/deployment.
+
+## Increment10 historical acceptance
 
 Continues from `355d6008b4ce0e19fc5e9133ac6685333a77352d`. Release **178/178**, clean publish **23**, new native pen/clip/pagination/merge **49** checks passed. Historical raster/layout/merge/images/PDF/drawing **28/17/35/98/51/16** remain passing. [Scope](INCREMENT-10.md), [JUnit](verification/increment-10-tests.xml), [new acceptance](verification/increment-10-strokes-acceptance.json). Original small-text inputs/reference pixels/gray128 thresholds and resource limits are unchanged.
 

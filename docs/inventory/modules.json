@@ -48,10 +48,10 @@
       "test_java_files": 38,
       "non_java_src_files": 27,
       "status": "Partial",
-      "notes": "Actual bounded automatic single-column measured Latin/Han paragraph wrapping/pagination, first-line indent/alignment/spacing, aspect-fit images and basic unsplit rows/repeated table header. Unshaped scalar text with explicit Unicode/overflow limits; full spans/floats/div/canvas/typography/layout API pending. Increment10: measured whole-paragraph KeepTogether and suffix-feasible O(n log n) orphan/widow policies; orphan/widow are managed extensions, not upstream API parity.",
+      "notes": "Actual bounded automatic single-column measured Latin/Han paragraph wrapping/pagination, first-line indent/alignment/spacing, aspect-fit images and basic unsplit rows/repeated table header. Unshaped scalar text with explicit Unicode/overflow limits; full spans/floats/div/canvas/typography/layout API pending. Increment10: measured whole-paragraph KeepTogether and suffix-feasible O(n log n) orphan/widow policies; orphan/widow are managed extensions, not upstream API parity. Increment11 adds bounded rich spans with explicit fonts/sizes/RGBA/letter spacing, common baselines and cross-style wrapping. Rich wide Splash1x visual gate still below.95; no complete rich layout parity.",
       "file_status_counts": {
-        "Pending": 70,
-        "Partial": 6,
+        "Pending": 69,
+        "Partial": 7,
         "Complete": 0
       },
       "direct_internal_dependencies": [
@@ -176,7 +176,7 @@
       "test_java_files": 51,
       "non_java_src_files": 43,
       "status": "Partial",
-      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported.",
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported. Increment11 visible shared glyph Forms plus invisible Type3/Unicode preserve text while fixing Cairo subpixel-origin loss. Old8Cairo1x gates pass; new colored wide rich Splash1x gate fails and remains recorded. Sparse-mask word/runs optimize native800x600 under unchanged budgets.",
       "file_status_counts": {
         "Pending": 82,
         "Partial": 4,
