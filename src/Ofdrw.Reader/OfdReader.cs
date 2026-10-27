@@ -9,6 +9,10 @@ public sealed class OfdReader : IDisposable
 {
     private readonly OfdPackage package;
     private readonly Dictionary<int, OfdDocument> documents = [];
+    private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
+    private readonly Dictionary<int, ResourceCatalog> documentResources = [];
+    private readonly Dictionary<string, ResourceDocument> resourceDocuments = new(StringComparer.Ordinal);
+    private readonly Dictionary<(int Document, string Path), ResourceCatalog> pageResources = [];
     private bool disposed;
     public OfdRoot Root { get; }
 
@@ -46,15 +50,102 @@ public sealed class OfdReader : IDisposable
         return PackagePath.Resolve(PackagePath.Directory(GetDocumentPath(documentIndex)), document.Pages[pageNumber - 1].BaseLocation);
     }
 
-    public OfdPage GetPage(int pageNumber, int documentIndex = 0) => OfdPage.Parse(package.ReadXml(GetPagePath(pageNumber, documentIndex)));
+    public OfdPage GetPage(int pageNumber, int documentIndex = 0) => LoadPage(GetPagePath(pageNumber, documentIndex));
+
+    private OfdPage LoadPage(string path)
+    {
+        EnsureOpen();
+        if (pages.TryGetValue(path, out var cached)) return cached;
+        var page = OfdPage.Parse(package.ReadXml(path));
+        pages.Add(path, page);
+        return page;
+    }
+
+    public string GetTemplatePath(OfdId id, int documentIndex = 0)
+    {
+        var definition = GetTemplateDefinition(id, documentIndex);
+        return PackagePath.Resolve(PackagePath.Directory(GetDocumentPath(documentIndex)), definition.BaseLocation);
+    }
+
+    private TemplateDefinition GetTemplateDefinition(OfdId id, int documentIndex)
+    {
+        id.Validate();
+        return GetDocument(documentIndex).Templates.SingleOrDefault(t => t.Id == id)
+            ?? throw new InvalidDataException($"Template {id} is not declared in document {documentIndex}.");
+    }
 
     public Box GetPageBox(int pageNumber, int documentIndex = 0)
     {
-        var page = GetPage(pageNumber, documentIndex);
-        if (page.PhysicalBox is { } physical) return physical;
-        if (page.HasTemplates) throw new NotSupportedException("Template page area inheritance has not been ported yet.");
-        return GetDocument(documentIndex).DefaultPageBox ?? Box.A4;
+        return GetPageArea(pageNumber, documentIndex).EffectiveBox ?? throw new InvalidDataException("Page Area has no physical, application or content box.");
     }
+
+    public PageArea GetPageArea(int pageNumber, int documentIndex = 0)
+    {
+        var page = GetPage(pageNumber, documentIndex);
+        if (page.Area is { } area) return area;
+        PageArea? templateArea = null;
+        var highestOrder = -1;
+        foreach (var reference in page.Templates)
+        {
+            var definition = GetTemplateDefinition(reference.Id, documentIndex);
+            var template = LoadPage(GetTemplatePath(reference.Id, documentIndex));
+            if (template.Area?.EffectiveBox is not null && (int)definition.Order > highestOrder)
+            {
+                templateArea = template.Area;
+                highestOrder = (int)definition.Order;
+            }
+        }
+        return templateArea ?? GetDocument(documentIndex).DefaultArea ?? new PageArea(Box.A4);
+    }
+
+    public ResourceCatalog GetResources(int documentIndex = 0)
+    {
+        EnsureOpen();
+        if (documentResources.TryGetValue(documentIndex, out var cached)) return cached;
+        var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart);
+        documentResources.Add(documentIndex, result);
+        return result;
+    }
+
+    private ResourceDocument LoadResourceDocument(string path)
+    {
+        EnsureOpen();
+        if (resourceDocuments.TryGetValue(path, out var cached)) return cached;
+        var document = ResourceDocument.Parse(package.ReadXml(path));
+        resourceDocuments.Add(path, document);
+        return document;
+    }
+
+    public ResourceCatalog GetPageResources(int pageNumber, int documentIndex = 0) => ResourcesForPage(GetPagePath(pageNumber, documentIndex), documentIndex);
+
+    private ResourceCatalog ResourcesForPage(string path, int documentIndex)
+    {
+        EnsureOpen();
+        if (pageResources.TryGetValue((documentIndex, path), out var cached)) return cached;
+        var page = LoadPage(path);
+        var basis = GetResources(documentIndex);
+        if (page.ResourcePaths.Count == 0) return basis;
+        var paths = page.ResourcePaths.Select(p => PackagePath.Resolve(PackagePath.Directory(path), p));
+        var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart, basis);
+        pageResources.Add((documentIndex, path), result);
+        return result;
+    }
+
+    /// <summary>Orders whole template/host pages, then each page's layers; never recursively expands template-of-template nodes.</summary>
+    public IReadOnlyList<SceneLayer> GetDrawingSequence(int pageNumber, int documentIndex = 0)
+    {
+        var hostPath = GetPagePath(pageNumber, documentIndex);
+        var host = LoadPage(hostPath);
+        var sources = host.Templates.Select(t => (Path: GetTemplatePath(t.Id, documentIndex), IsTemplate: true,
+            Order: t.Order ?? LayerType.Body)).ToList();
+        sources.Add((hostPath, false, LayerType.Body));
+        return Array.AsReadOnly(sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
+            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex)))).ToArray());
+    }
+
+    public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(
+        GetDrawingSequence(pageNumber, documentIndex).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
+            .Where(e => e.Name == OfdXml.Namespace + "TextObject").SelectMany(e => e.Elements(OfdXml.Namespace + "TextCode")).Select(e => e.Value).ToArray());
 
     /// <summary>Returns literal TextCode strings in XML order; does not reconstruct visual reading order or template text.</summary>
     public IReadOnlyList<string> GetPageText(int pageNumber, int documentIndex = 0) =>

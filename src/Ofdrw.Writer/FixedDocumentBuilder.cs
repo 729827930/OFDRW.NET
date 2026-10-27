@@ -1,4 +1,5 @@
 using System.Text;
+using System.Xml.Linq;
 using Ofdrw.Core;
 using Ofdrw.Packaging;
 
@@ -9,6 +10,10 @@ public sealed class FixedDocumentBuilder
 {
     private readonly List<FixedPageBuilder> pages = [];
     private readonly List<FontResource> fonts = [];
+    private readonly List<MediaResource> media = [];
+    private readonly Dictionary<OfdId, XElement> drawingParameters = [];
+    private readonly Dictionary<string, byte[]> binaries = new(StringComparer.Ordinal);
+    private readonly List<(TemplateDefinition Definition, FixedPageBuilder Page)> templates = [];
     private uint lastId;
     public DocumentInfo Info { get; }
     public Box DefaultPageBox { get; }
@@ -40,6 +45,45 @@ public sealed class FixedDocumentBuilder
     }
 
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
+    internal bool HasImage(OfdId id) => media.Any(m => m.Id == id && m.Type == "Image");
+    internal bool HasTemplate(OfdId id) => templates.Any(t => t.Definition.Id == id);
+    internal void ValidateStyle(GraphicStyle? style)
+    {
+        if (style?.DrawParameter is { } id && !drawingParameters.ContainsKey(id))
+            throw new ArgumentException("Drawing parameter must belong to this document.", nameof(style));
+    }
+
+    public OfdId AddDrawingParameters(double? lineWidth = null, RgbColor? strokeColor = null, RgbColor? fillColor = null, OfdId? relative = null)
+    {
+        if (lineWidth is { } width && (!double.IsFinite(width) || width < 0)) throw new ArgumentOutOfRangeException(nameof(lineWidth));
+        if (relative is { } parent && !drawingParameters.ContainsKey(parent)) throw new ArgumentException("Relative DrawParam must already exist in this document.", nameof(relative));
+        var id = NextId();
+        var xml = OfdXml.Element("DrawParam", new XAttribute("ID", id), relative is null ? null : new XAttribute("Relative", relative),
+            lineWidth is null ? null : new XAttribute("LineWidth", OfdXml.Number(lineWidth.Value)),
+            strokeColor?.ToElement("StrokeColor"), fillColor?.ToElement("FillColor"));
+        drawingParameters.Add(id, xml);
+        return id;
+    }
+
+    public OfdId AddRgbImage(int width, int height, ReadOnlySpan<byte> pixels)
+    {
+        var data = PngEncoder.EncodeRgb(width, height, pixels);
+        var id = NextId();
+        var file = $"image-{id}.png";
+        binaries.Add($"Doc_0/Res/{file}", data);
+        media.Add(new(id, "Image", file, "PNG"));
+        return id;
+    }
+
+    public FixedPageBuilder AddTemplate(string? name = null, Box? physicalBox = null, LayerType order = LayerType.Background)
+    {
+        if (!Enum.IsDefined(order)) throw new ArgumentOutOfRangeException(nameof(order));
+        if (physicalBox is { } box) ValidateBox(box);
+        var id = NextId();
+        var page = new FixedPageBuilder(this, id, NextId(), physicalBox, isTemplate: true);
+        templates.Add((new(id, $"Templates/Template_{id}/Content.xml", order, name), page));
+        return page;
+    }
     internal static void ValidateBox(Box box) => _ = new Box(box.X, box.Y, box.Width, box.Height);
 
     public OfdPackageBuilder BuildPackage()
@@ -47,11 +91,19 @@ public sealed class FixedDocumentBuilder
         if (pages.Count == 0) throw new InvalidOperationException("Add at least one page before generating an OFD.");
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 ? [] : ["PublicRes.xml"]);
+            fonts.Count == 0 && drawingParameters.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
-        if (fonts.Count > 0) package.AddXml("Doc_0/PublicRes.xml", OfdResources.CreateFonts(fonts));
+        if (fonts.Count > 0 || drawingParameters.Count > 0)
+        {
+            var resources = OfdResources.CreateFonts(fonts);
+            if (drawingParameters.Count > 0) resources.Root!.Add(OfdXml.Element("DrawParams", drawingParameters.Values.Select(e => new XElement(e))));
+            package.AddXml("Doc_0/PublicRes.xml", resources);
+        }
+        if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
+        foreach (var (name, bytes) in binaries) package.AddPart(name, bytes);
+        foreach (var template in templates) package.AddXml("Doc_0/" + template.Definition.BaseLocation, template.Page.Build().ToXml());
         for (var i = 0; i < pages.Count; i++) package.AddXml($"Doc_0/Pages/Page_{i}/Content.xml", pages[i].Build().ToXml());
         return package;
     }
@@ -65,15 +117,17 @@ public sealed class FixedPageBuilder
     private readonly FixedDocumentBuilder document;
     private readonly OfdId layerId;
     private readonly Box? physicalBox;
-    private readonly List<TextObject> texts = [];
+    private readonly bool isTemplate;
+    private readonly List<XElement> objects = [];
+    private readonly List<TemplateReference> templates = [];
     public OfdId Id { get; }
 
-    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox) =>
-        (this.document, Id, this.layerId, this.physicalBox) = (document, id, layerId, physicalBox);
+    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false) =>
+        (this.document, Id, this.layerId, this.physicalBox, this.isTemplate) = (document, id, layerId, physicalBox, isTemplate);
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
-        IReadOnlyList<double>? advances = null)
+        IReadOnlyList<double>? advances = null, GraphicStyle? style = null)
     {
         ArgumentNullException.ThrowIfNull(text);
         FixedDocumentBuilder.ValidateBox(boundary);
@@ -81,13 +135,46 @@ public sealed class FixedPageBuilder
         if (!double.IsFinite(size) || size <= 0) throw new ArgumentOutOfRangeException(nameof(size));
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
         var scalarCount = text.EnumerateRunes().Count();
+        // Missing DeltaX means zero movement in OFD. Explicit uniform one-em
+        // advances are the default here; this is not font measurement.
+        advances ??= Enumerable.Repeat(size, Math.Max(0, scalarCount - 1)).ToArray();
         if (advances is not null && advances.Count != Math.Max(0, scalarCount - 1))
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));
-        texts.Add(new TextObject(document.NextId(), boundary, font, size,
-            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) })));
+        var item = new TextObject(document.NextId(), boundary, font, size,
+            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style);
+        document.ValidateStyle(style);
+        objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;
     }
 
-    internal OfdPage Build() => OfdPage.Create(layerId, texts, physicalBox);
+    public FixedPageBuilder AddPath(PathData path, Box boundary, bool stroke = true, bool fill = false,
+        RgbColor? strokeColor = null, RgbColor? fillColor = null, GraphicStyle? style = null, bool evenOdd = false)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        document.ValidateStyle(style);
+        objects.Add(new PathObject(document.NextId(), boundary, path, stroke, fill, strokeColor, fillColor, evenOdd, style).ToXml());
+        return this;
+    }
+
+    public FixedPageBuilder AddImage(OfdId image, Box boundary, GraphicStyle? style = null)
+    {
+        if (!document.HasImage(image)) throw new ArgumentException("Image must belong to this document.", nameof(image));
+        document.ValidateStyle(style);
+        // OFD images use a unit square transformed into the target Boundary.
+        style = (style ?? new GraphicStyle()) with { Transform = style?.Transform ?? new AffineMatrix(boundary.Width, 0, 0, boundary.Height, 0, 0) };
+        objects.Add(new ImageObject(document.NextId(), boundary, image, style).ToXml());
+        return this;
+    }
+
+    public FixedPageBuilder UseTemplate(OfdId template, LayerType? order = null)
+    {
+        if (isTemplate) throw new InvalidOperationException("Template references inside template pages have no effect and cannot be generated.");
+        if (!document.HasTemplate(template)) throw new ArgumentException("Template must belong to this document.", nameof(template));
+        if (order is { } value && !Enum.IsDefined(value)) throw new ArgumentOutOfRangeException(nameof(order));
+        templates.Add(new(template, order));
+        return this;
+    }
+
+    internal OfdPage Build() => OfdPage.Create(layerId, [], physicalBox, objects, templates);
 }

@@ -1,0 +1,66 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "scope": "Metadata, resource catalog and all page/template/layer/object sequences; no OFD raster rendering or font/image decoding",
+  "results": [
+    {
+      "path": "ofdrw-layout/src/test/resources/helloworld.ofd",
+      "status": "passed",
+      "pages": 1,
+      "layers": 1,
+      "objects": 1,
+      "resources": 1
+    },
+    {
+      "path": "ofdrw-layout/src/test/resources/SplitParagraph.ofd",
+      "status": "passed",
+      "pages": 2,
+      "layers": 2,
+      "objects": 38,
+      "resources": 1
+    },
+    {
+      "path": "ofdrw-converter/src/test/resources/testImageOverridePage.ofd",
+      "status": "unsupported_or_invalid",
+      "error": "InvalidDataException",
+      "detail": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016."
+    },
+    {
+      "path": "ofdrw-converter/src/test/resources/testPathFillOpacity.ofd",
+      "status": "unsupported_or_invalid",
+      "error": "FormatException",
+      "detail": "String '2023-7-12' was not recognized as a valid DateOnly."
+    },
+    {
+      "path": "ofdrw-reader/src/test/resources/helloworld_with_pageblock.ofd",
+      "status": "passed",
+      "pages": 1,
+      "layers": 1,
+      "objects": 1,
+      "resources": 1
+    },
+    {
+      "path": "ofdrw-converter/src/test/resources/1.ofd",
+      "status": "passed",
+      "pages": 1,
+      "layers": 2,
+      "objects": 84,
+      "resources": 7
+    },
+    {
+      "path": "ofdrw-converter/src/test/resources/20240531141733.ofd",
+      "status": "passed",
+      "pages": 1,
+      "layers": 3,
+      "objects": 74,
+      "resources": 10
+    },
+    {
+      "path": "ofdrw-converter/src/test/resources/999.ofd",
+      "status": "passed",
+      "pages": 5,
+      "layers": 10,
+      "objects": 761,
+      "resources": 6
+    }
+  ]
+}

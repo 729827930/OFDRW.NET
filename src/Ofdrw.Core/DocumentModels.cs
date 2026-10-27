@@ -65,15 +65,27 @@ public sealed class OfdDocument
 {
     public uint MaxUnitId { get; }
     public Box? DefaultPageBox { get; }
+    public PageArea? DefaultArea { get; }
+    public IReadOnlyList<TemplateDefinition> Templates { get; }
     public IReadOnlyList<PageReference> Pages { get; }
     public IReadOnlyList<string> PublicResources { get; }
     public IReadOnlyList<string> DocumentResources { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
-        IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null)
+        IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
+        IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null)
     {
         MaxUnitId = maxUnitId;
-        DefaultPageBox = defaultPageBox;
+        DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
+        DefaultArea?.Validate();
+        DefaultPageBox = DefaultArea?.PhysicalBox;
+        Templates = Array.AsReadOnly(templates?.ToArray() ?? []);
+        foreach (var template in Templates)
+        {
+            template.Id.Validate(); ArgumentException.ThrowIfNullOrWhiteSpace(template.BaseLocation);
+            if (!Enum.IsDefined(template.Order)) throw new ArgumentOutOfRangeException(nameof(templates));
+        }
+        if (Templates.Select(t => t.Id).Distinct().Count() != Templates.Count) throw new InvalidDataException("Duplicate template IDs.");
         Pages = Array.AsReadOnly(pages.ToArray());
         PublicResources = Array.AsReadOnly(publicResources?.ToArray() ?? []);
         DocumentResources = Array.AsReadOnly(documentResources?.ToArray() ?? []);
@@ -89,8 +101,10 @@ public sealed class OfdDocument
 
     public XDocument ToXml() => OfdXml.Document(OfdXml.Element("Document",
         OfdXml.Element("CommonData", OfdXml.Element("MaxUnitID", MaxUnitId),
-            DefaultPageBox is null ? null : OfdXml.Element("PageArea", OfdXml.Element("PhysicalBox", DefaultPageBox)),
-            PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p))),
+            DefaultArea?.ToElement("PageArea"),
+            PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p)),
+            Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
+                new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
         OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation))))));
 
     public static OfdDocument Parse(XDocument xml)
@@ -103,6 +117,9 @@ public sealed class OfdDocument
             root.RequireElement("Pages").Elements(OfdXml.Namespace + "Page").Select(p => new PageReference(
                 OfdId.Parse(p.RequireAttribute("ID")), p.RequireAttribute("BaseLoc"))),
             common.Elements(OfdXml.Namespace + "PublicRes").Select(e => e.Value.Trim()),
-            common.Elements(OfdXml.Namespace + "DocumentRes").Select(e => e.Value.Trim()));
+            common.Elements(OfdXml.Namespace + "DocumentRes").Select(e => e.Value.Trim()),
+            common.Elements(OfdXml.Namespace + "TemplatePage").Select(e => new TemplateDefinition(OfdId.Parse(e.RequireAttribute("ID")),
+                e.RequireAttribute("BaseLoc"), GraphicXml.ParseLayerType((string?)e.Attribute("ZOrder"), LayerType.Background), (string?)e.Attribute("Name"))),
+            PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")));
     }
 }

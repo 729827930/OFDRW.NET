@@ -1,8 +1,20 @@
-# Foundation validation
+# Validation history
 
-Verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record describes the initial foundation milestone, not full OFDRW compatibility.
+The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record describes the initial foundation milestone, not full OFDRW compatibility.
 
-## Results
+## Increment 02 current result
+
+Continued from local commit `208882c835c5133bad3d279480e3700fb2f3b108`, with the same pinned upstream and SDK/runtime. Release build passed with zero warnings/errors; **56/56 regression cases passed**. [Current test evidence](verification/increment-02-tests.xml), [increment scope and semantic comparison](INCREMENT-02.md), and [review history](REVIEW.md) record the new resource/template/path/image behavior. Initial 36-case evidence is retained below as historical evidence, not the current suite size.
+
+Independent `gpt-6.1-sol` re-review also built the final code with zero warnings/errors and passed **56/56** cases. [Independent current JUnit](verification/increment-02-independent-tests.xml). No blocking findings or unresolved prior P2 issues remained.
+
+The `create-graphics` CLI generated a native mixed OFD. Independent Python/Pillow checks validate PNG CRCs, dimensions, decompressed RGB scanline and exact decoded pixels; these checks do not render the OFD itself. No external font asset or runtime package was added. Current per-file counts are **44 Partial / 526 Pending / 0 Complete**; all 14 modules remain incomplete.
+
+The separate PNG result is [verification/increment-02-png.json](verification/increment-02-png.json).
+
+Additional full-upstream smoke reads exercised metadata, catalogs and all page/template/layer/object sequences on eight public fixtures: **six passed**. The three converter fixtures `1.ofd`, `20240531141733.ofd`, and `999.ofd` exposed 84, 74 and 761 ordered graphic objects respectively. Two fixtures remain outside the current strict reader: `testImageOverridePage.ofd` has a nonmatching root namespace; `testPathFillOpacity.ofd` uses CreationDate `2023-7-12`, which the current exact ISO date parser rejects. These are recorded compatibility gaps, not hidden successes. [All eight results](verification/increment-02-upstream-smoke.json). No binary fixtures were copied into Git.
+
+## Initial foundation results
 
 | Check | Observed result |
 | --- | --- |
@@ -47,7 +59,7 @@ The CI definition runs build and tests on Linux and Windows, but no remote CI ru
 
 No complete schema validator, Java-reader opening of .NET-generated output, external viewer visual comparison, PDF conversion, full upstream test suite, cryptographic interoperability, archive conformance certification or cross-platform execution has been established. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
 
-All 14 modules remain incomplete: 3 have foundational partial behavior and 11 remain pending. The per-file inventory has 25 Partial, 545 Pending and zero Complete entries. A passing foundational suite is not a completion percentage for the full library.
+All 14 modules remain incomplete: 3 have foundational partial behavior and 11 remain pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
 
 ## Repository and environment boundary
 

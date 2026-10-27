@@ -1,6 +1,6 @@
 # Migration scope and roadmap
 
-The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct text extraction and writing fixed-position text. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
+The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
 
 ## All upstream modules
 
@@ -8,12 +8,12 @@ The current work establishes a .NET foundation for namespace-aware OFD XML, pack
 
 | Upstream module | Main Java | Test Java | Status | .NET adaptation and remaining work |
 | --- | ---: | ---: | --- | --- |
-| `ofdrw-core` | 174 | 87 | Partial | `Ofdrw.Core`: secure XML/namespace handling, value types and selected document/page/text/font-resource structures. Actions, annotations, attachments, outlines, templates, composite/image/path objects, colors, gradients, clipping, signatures, encryption, extensions, permissions and versions remain. |
+| `ofdrw-core` | 174 | 87 | Partial | `Ofdrw.Core`: secure XML/namespace handling, value types and selected document/page/text/font-resource structures. Actions, annotations, attachments, outlines, full composite/path/image semantics, colors/gradients, clipping, signatures, encryption, extensions, permissions and versions remain. Selected templates, path/image XML, affine mapping and resource descriptors are now adapted. |
 | `ofdrw-pkg` | 14 | 15 | Partial | `Ofdrw.Packaging`: package paths, safe ZIP access and building. Upstream `VirtualContainer`, directory hierarchy, element cache, namespace rewriting and specialized directories remain. |
 | `ofdrw-layout` | 76 | 38 | Pending | Rebuild pagination, line breaking, text shaping, box layout, tables, attachments, canvas, event callbacks, custom elements and resource placement. Current fixed-position writer is not the layout engine. |
 | `ofdrw-font` | 23 | 1 | Pending | Adapt font resolution, metrics, TrueType/OpenType/TTC/CFF/Type1 parsing and glyph outlines, including incomplete subset fonts. Retain Apache-derived provenance; resolve optional iText adapter policy. |
 | `ofdrw-full` | 1 | 0 | Pending | This Java module contains `Keep.java` plus aggregate dependencies. Design a .NET convenience package only after constituent packages exist. Upstream aggregate does not directly include `crypto` or `archive`; do not equate it to all 14 modules. |
-| `ofdrw-reader` | 27 | 12 | Partial | `Ofdrw.Reader`: initial metadata, resource locations and direct text extraction. Template inheritance, draw parameters, clipping/region extraction, keywords/positions, seal documents, annotations, images and complete resource management remain. |
+| `ofdrw-reader` | 27 | 12 | Partial | `Ofdrw.Reader`: initial metadata, resource locations and direct text extraction. Selected template area/order inheritance, resource catalogs/binaries and DrawParam Relative inheritance now work. Complete style cascade, clipping/region extraction, keywords/positions, seal documents, annotations, codecs and rendering remain. |
 | `ofdrw-sign` | 36 | 23 | Pending | Signing/verification containers, signature byte ranges, incremental updates, seal appearance, algorithms, providers and interoperable validation. |
 | `ofdrw-gv` | 1 | 0 | Pending | `GlobalVar` reports 2.4.0 while root Maven version is 2.5.0. Define .NET assembly/package version policy explicitly; do not advertise Java global-version parity. |
 | `ofdrw-gm` | 51 | 11 | Pending | Certificates, PEM/PKCS#12, SM2/SM3/SM4, ASN.1 and SES v1/v4/v5. Requires byte-level known-answer vectors and provider/version review. |
@@ -22,15 +22,15 @@ The current work establishes a .NET foundation for namespace-aware OFD XML, pack
 | `ofdrw-tool` | 6 | 4 | Pending | Merge and delete pages, rebase IDs and locations, deduplicate resources, preserve document references and handle invalidated signatures. |
 | `ofdrw-graphics2d` | 7 | 4 | Pending | Java AWT `Graphics2D` recording semantics, transforms, curves, clipping, paint, strokes, compositing and text metrics need a platform-neutral .NET drawing model. |
 | `ofdrw-archive` | 51 | 7 | Pending | Archival rule checking and conversion handlers, including fonts, color profiles, multimedia, layers, external resources, permissions, signatures and encryption. Rule coverage is distinct from formal conformance certification. |
-| **Total** | **570** | **258** | **3 Partial / 11 Pending** | **25 Partial / 545 Pending / 0 Complete per-file mappings.** |
+| **Total** | **570** | **258** | **3 Partial / 11 Pending** | **44 Partial / 526 Pending / 0 Complete per-file mappings.** |
 
 The [per-file JSON](inventory/java-main-files.json) and [CSV](inventory/java-main-files.csv) enumerate every main file, including repeated names in different Java packages. Initial .NET types may combine or split upstream concepts, so file counts are not a completion metric. Upstream tests are indexed for later adaptation; they have not all been translated or run by the inventory audit.
 
-The 25 partial entries cover 20 core files, package `SAXReaderFactory`, and reader `OFDReader`, `ResourceLocator`, `ContentExtractor` and `ZipUtil`. [migration-status.json](inventory/migration-status.json) records exact C# paths/symbols, bounded behavior and named test functions for each. The namespace/DOM mapping covers selected XML operations, the content/layer mapping covers fixed-text creation and projection, and the ZIP mapping covers bounded package I/O; their broader Java APIs remain pending.
+The 44 partial entries cover 36 core files, package `SAXReaderFactory`, and seven reader files. [migration-status.json](inventory/migration-status.json) records exact C# paths/symbols, bounded behavior and named test functions for each. The second increment adds resources, templates, selected geometry/path/image models and ordered scene descriptions; full Java APIs, font engines and rendering remain pending.
 
 ## Foundation boundary
 
-The initial `Ofdrw.Writer.FixedDocumentBuilder` emits selected fixed-position text and package metadata. Reading text does not prove visual fidelity, layout parity, embedded-font handling or support for every OFD text encoding. Resource-path resolution does not implement font decoding or a renderer. Unknown/unsupported content must remain explicitly unsupported; future features require working behavior, not methods that silently return empty results.
+The initial `Ofdrw.Writer.FixedDocumentBuilder` emits selected fixed-position text, paths, RGB PNG images, templates and package metadata. Reading text does not prove visual fidelity, layout parity, embedded-font handling or support for every OFD text encoding. Resource binary loading and ordered graphics snapshots do not implement font decoding or a renderer. See [INCREMENT-02.md](INCREMENT-02.md) for exact new boundaries. Unknown/unsupported content must remain explicitly unsupported; future features require working behavior, not methods that silently return empty results.
 
 Model parsing requires the OFD namespace `http://www.ofdspec.org/2016`; unqualified or foreign-namespace roots are rejected rather than repaired. The foundation reader handles bounded classic single-disk ZIP archives. ZIP64 and multi-disk archives explicitly throw `NotSupportedException`. These restrictions differ from the broader upstream library and must remain visible to callers.
 

@@ -14,3 +14,15 @@ Review date: 2026-10-27 UTC. Reviewer: a separate `gpt-6.1-sol` agent, as reques
 After fixes, independent Release build succeeded with **0 warnings, 0 errors** and the current suite passed **36/36**. The reviewer reported no remaining actionable code findings from this review and confirmed the document cache retained index/disposal validation and immutable results. Its final JUnit report is preserved in [verification/independent-tests.xml](verification/independent-tests.xml).
 
 The reviewer also checked README/migration claims remained bounded to actual structure and literal text behavior. This review does not establish visual fidelity, exhaustive security verification, formal OFD conformance, cryptographic certification or full upstream parity. The final validation document was added after the review's documentation housekeeping note identified its missing README target.
+
+## Increment 02 independent review
+
+A separate `gpt-6.1-sol` review compared resource, template, area, ordering, matrix, path and image semantics against the same pinned source. It identified and rechecked the following fixes:
+
+- Full QName checks prevent foreign path objects and foreign/unknown resource collections from aliasing OFD projections. Raw unknown XML is still retained. `NamespaceIsolation` covers both cases.
+- Omitted OFD DeltaX means no horizontal movement; generated multi-character text now uses explicit uniform one-em advances unless caller advances are supplied. `WriterParameters` tests the output; this spacing is not font measurement.
+- Page resource overlays now share immutable document entries; parsed resource documents are cached by canonical path. The reviewer verified lookup overrides and page-to-document DrawParam inheritance remain correct. `SharedResources` covers identity sharing and scoped inheritance.
+
+Final fresh independent Release build had **0 warnings/errors**, with **56/56 tests passed**. [JUnit evidence](verification/increment-02-independent-tests.xml). No blocking findings or unresolved previous P2 remained. Independent Python CRC/scanline checks and Pillow pixel decoding confirmed the generated two-pixel PNG. The final scope documentation was reviewed and distinguished the current increment from historical results.
+
+The review still does not establish an OFD viewer render, Java output interoperability, complete schema conformance, full font support, or complete upstream migration. The reviewer made no source or Git edits.

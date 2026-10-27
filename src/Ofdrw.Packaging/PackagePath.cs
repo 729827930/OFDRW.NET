@@ -5,14 +5,22 @@ public static class PackagePath
 {
     public static string Resolve(string baseDirectory, string location)
     {
-        ArgumentNullException.ThrowIfNull(baseDirectory);
         ArgumentException.ThrowIfNullOrWhiteSpace(location);
+        var result = ResolveDirectory(baseDirectory, location);
+        if (result.Length == 0) throw new InvalidDataException("A package part must name a file.");
+        return result;
+    }
+
+    /// <summary>Normalizes a directory reference; the empty result denotes the package root.</summary>
+    public static string ResolveDirectory(string baseDirectory, string location)
+    {
+        ArgumentNullException.ThrowIfNull(baseDirectory);
+        ArgumentNullException.ThrowIfNull(location);
         ValidateCharacters(baseDirectory);
         ValidateCharacters(location);
         var parts = new List<string>();
         if (!location.StartsWith('/')) AddSegments(parts, baseDirectory);
         AddSegments(parts, location);
-        if (parts.Count == 0) throw new InvalidDataException("A package part must name a file.");
         return string.Join('/', parts);
     }
 

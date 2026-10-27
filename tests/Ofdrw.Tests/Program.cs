@@ -35,7 +35,7 @@ var tests = new (string Name, Action Run)[]
     ("multi document selection resolves relocated and rooted pages", MultipleDocuments),
     ("nested PageBlock text keeps XML order", NestedPageText),
     ("blank pages have no text", BlankPage),
-    ("template area inheritance fails explicitly until ported", TemplateArea),
+    ("undeclared template references fail explicitly", TemplateArea),
     ("missing default area uses documented A4 fallback", DefaultArea),
     ("page XML snapshot retains unknown nodes and resists external mutation", PageSnapshot),
     ("one based page and document indexes reject invalid values", ReaderIndexes),
@@ -48,7 +48,7 @@ var tests = new (string Name, Action Run)[]
     ("ZIP central directory counts are checked before entry materialization", DirectoryCounts),
     ("ZIP preflight and BCL cannot select different EOCD records", AmbiguousEndRecord),
     ("ZIP64 and multidisk ZIP are explicitly unsupported", UnsupportedZip)
-};
+}.Concat(IncrementTests.Cases).ToArray();
 
 var results = new List<XElement>();
 var failed = 0;
@@ -336,7 +336,7 @@ static void BlankPage()
 static void TemplateArea()
 {
     using var reader = OpenBuilder(Minimal("<Page xmlns='http://www.ofdspec.org/2016'><Template TemplateID='3'/></Page>", Box.A4));
-    Throws<NotSupportedException>(() => reader.GetPageBox(1));
+    Throws<InvalidDataException>(() => reader.GetPageBox(1));
 }
 
 static void DefaultArea()

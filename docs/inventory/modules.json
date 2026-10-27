@@ -15,10 +15,10 @@
       "test_java_files": 87,
       "non_java_src_files": 0,
       "status": "Partial",
-      "notes": "Initial .NET XML/value/document/page/text/font-resource subset. Most of the 174 upstream files remain unported; no Java API parity claim.",
+      "notes": "XML/value/document/page/text/resource foundation plus selected affine/path/image/area/template models. Full style cascade, clipping, actions and remaining core types pending.",
       "file_status_counts": {
-        "Pending": 154,
-        "Partial": 20,
+        "Pending": 138,
+        "Partial": 36,
         "Complete": 0
       },
       "direct_internal_dependencies": [
@@ -109,10 +109,10 @@
       "test_java_files": 12,
       "non_java_src_files": 14,
       "status": "Partial",
-      "notes": "Initial document/page metadata, package resource paths and direct text extraction. Templates, signatures, annotations, images and advanced extraction remain pending.",
+      "notes": "Metadata, direct/template text, area inheritance, scoped resources/binaries and mixed page/layer sequences. No renderer/codec/signature/annotation/full API parity.",
       "file_status_counts": {
-        "Pending": 23,
-        "Partial": 4,
+        "Pending": 20,
+        "Partial": 7,
         "Complete": 0
       },
       "direct_internal_dependencies": [

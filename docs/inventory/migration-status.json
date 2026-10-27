@@ -4,7 +4,7 @@
   "modules": {
     "ofdrw-core": {
       "status": "Partial",
-      "notes": "Initial .NET XML/value/document/page/text/font-resource subset. Most of the 174 upstream files remain unported; no Java API parity claim."
+      "notes": "XML/value/document/page/text/resource foundation plus selected affine/path/image/area/template models. Full style cascade, clipping, actions and remaining core types pending."
     },
     "ofdrw-pkg": {
       "status": "Partial",
@@ -12,7 +12,7 @@
     },
     "ofdrw-reader": {
       "status": "Partial",
-      "notes": "Initial document/page metadata, package resource paths and direct text extraction. Templates, signatures, annotations, images and advanced extraction remain pending."
+      "notes": "Metadata, direct/template text, area inheritance, scoped resources/binaries and mixed page/layer sequences. No renderer/codec/signature/annotation/full API parity."
     }
   },
   "files": {
@@ -198,7 +198,7 @@
         "OfdDocument.PublicResources",
         "OfdDocument.DocumentResources"
       ],
-      "notes": "MaxUnitID, optional physical page box and resource lists. Templates, draw-parameter defaults and complete API remain pending.",
+      "notes": "MaxUnitID, full four-box default Area projection, resource lists and template declarations. Other common-data fields and complete API remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -218,7 +218,7 @@
       "target_symbols": [
         "OfdDocument.DefaultPageBox"
       ],
-      "notes": "PhysicalBox subset only; ApplicationBox/ContentBox/BleedBox and full page-area inheritance remain pending.",
+      "notes": "Physical/application/content/bleed boxes retained; effective box follows Physical→Application→Content, with explicit error for unusable present Area. Full fluent API/painting semantics pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -275,7 +275,7 @@
       "target_symbols": [
         "OfdPage"
       ],
-      "notes": "Defensive XML snapshot, optional physical box, template detection and limited text projection. Rendering/templates/general object model remain pending.",
+      "notes": "Area, templates, page resources, layers and ordered mixed objects retained in raw snapshot; actions and full object interpretation remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -315,7 +315,7 @@
       "target_symbols": [
         "OfdPage.Create"
       ],
-      "notes": "Generate one Layer ID for fixed text; no complete layer type/style/draw-parameter or Java API adaptation.",
+      "notes": "Layer ID/type/drawing-param plus mixed object ordering through nested blocks. Full style cascade/rendering remains pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -372,7 +372,7 @@
       "target_symbols": [
         "OfdResources"
       ],
-      "notes": "Fonts collection subset; BaseLoc written on creation. Other resources and full location-resolution/Java API remain pending.",
+      "notes": "Correctly namespaced font/media/draw-param/color-space/composite descriptor collections, BaseLoc and raw XML retained; full typed resources/rendering pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -451,7 +451,7 @@
       "target_symbols": [
         "OfdReader"
       ],
-      "notes": "Open/dispose packages, document/page counts/paths/boxes and resource-location lists. Templates, signatures, annotations, images, attachments and full API remain pending.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -524,6 +524,353 @@
           ]
         }
       ]
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_Pos.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Geometry.cs",
+      "target_symbols": [
+        "Point"
+      ],
+      "notes": "Finite two-coordinate values, parse/serialize and transformed points. Mutable Java API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MatrixSemantics"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_Array.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Geometry.cs",
+      "target_symbols": [
+        "AffineMatrix"
+      ],
+      "notes": "Selected six-value affine matrix lexical form, mapping and composition. General ST_Array API/compression remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MatrixSemantics"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/CT_TemplatePage.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Geometry.cs",
+      "target_symbols": [
+        "TemplateDefinition"
+      ],
+      "notes": "Template declaration ID/location/name/ZOrder. Full fluent XML API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "TemplateAreaPrecedence"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity.",
+      "related_targets": [
+        "src/Ofdrw.Core/DocumentModels.cs"
+      ]
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/Template.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "OfdPage",
+        "TemplateReference"
+      ],
+      "notes": "Template references retain optional ZOrder. Selected reader ordering matches upstream effective Body default; complete API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "TemplateAreaPrecedence",
+            "NestedTemplates",
+            "DrawingOrder"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/AbbreviatedData.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "PathData"
+      ],
+      "notes": "Validated standard S/M/L/Q/B/A/C path commands and serialization; no CM extension or rendering.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "PathCommands"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/OptVal.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "PathCommand"
+      ],
+      "notes": "Immutable operator/operand values with strict arity/finite/arc-flag checks; Java parser recovery not copied.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "PathCommands"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "PathObject",
+        "GraphicObject"
+      ],
+      "notes": "Path XML generation, raw ordered read projection, explicit stroke/fill/solid RGB. Complex colors, clipping and rendering remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MixedWriter",
+            "PathCommands"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/PathObject.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "PathObject",
+        "GraphicObject"
+      ],
+      "notes": "Selected PathObject ID/boundary/style/data representation; complete drawing behavior pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MixedWriter",
+            "NamespaceIsolation"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/image/CT_Image.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "ImageObject",
+        "GraphicObject"
+      ],
+      "notes": "ResourceID/optional mask/substitution XML and common style. No image decoding, masks/border rendering.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MixedWriter"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/ImageObject.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "ImageObject",
+        "GraphicObject"
+      ],
+      "notes": "Image XML generation and ordered snapshot; no raster decoding/rendering.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MixedWriter"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Graphics.cs",
+      "target_symbols": [
+        "GraphicStyle",
+        "GraphicObject"
+      ],
+      "notes": "CTM, DrawParam, LineWidth, Alpha, Visible and boundary mapping; other attributes/clipping/actions remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MatrixSemantics",
+            "WriterBoundaries"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/CT_MultiMedia.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/ResourceModels.cs",
+      "target_symbols": [
+        "MediaResource",
+        "ResourceDescriptor"
+      ],
+      "notes": "Media type/format/file descriptor; no audio/video/image decoding.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "ResourceErrors",
+            "MixedWriter"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "target_symbols": [
+        "ResolveDrawingParameters"
+      ],
+      "notes": "Selected Relative inheritance fields and raw color snapshots; cycle/missing/depth errors explicit. Full typed graphic resolution remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "DrawingParameterInheritance",
+            "DrawingParameterCycles",
+            "WriterParameters"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/resources/Fonts.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/ResourceModels.cs",
+      "target_symbols": [
+        "ResourceDocument"
+      ],
+      "notes": "Multiple correctly namespaced font collections indexed in order; font decoding remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "ResourceLocations",
+            "NamespaceIsolation"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/resources/MultiMedias.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/ResourceModels.cs",
+      "target_symbols": [
+        "ResourceDocument"
+      ],
+      "notes": "Media collection indexing and generation; codec behavior remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "MixedWriter"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/resources/DrawParams.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/ResourceModels.cs",
+      "target_symbols": [
+        "ResourceDocument"
+      ],
+      "notes": "DrawParam descriptor collection snapshots/indexing; full drawing pipeline pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "DrawingParameterInheritance"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "target_symbols": [
+        "ResourceCatalog"
+      ],
+      "notes": "Scoped public/document/page descriptor index, BaseLoc binary resolution, font/image raw data, selected DrawParam inheritance. Strict errors and PageRes support are explicit .NET differences; codecs and full resource rendering remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "ResourceScopes",
+            "ResourceLocations",
+            "MaliciousResources",
+            "DrawingParameterInheritance"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected implemented behavior only; Java API/rendering completeness remains pending."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/TemplatePageLocator.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/OfdReader.cs",
+      "target_symbols": [
+        "GetTemplatePath"
+      ],
+      "notes": "Document-relative template location resolution without mutable current-directory state. Full Java locator API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "TemplateAreaPrecedence"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected implemented behavior only; Java API/rendering completeness remains pending."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/PageInfo.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/OfdReader.cs",
+      "target_symbols": [
+        "GetDrawingSequence",
+        "SceneLayer"
+      ],
+      "notes": "Whole template/host ordering then stable layer ordering with source/resource scope. No complete PageInfo API or rasterization.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/IncrementTests.cs",
+          "test_functions": [
+            "DrawingOrder",
+            "NestedTemplates"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected implemented behavior only; Java API/rendering completeness remains pending."
     }
   }
 }
