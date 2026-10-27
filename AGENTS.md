@@ -7,5 +7,6 @@ This is an independent, incremental, pure .NET port of the pinned public OFDRW s
 - Implement real behavior with evidence. Do not add placeholder APIs that imply layout, conversion, merge, cryptography or signature support.
 - Record exact upstream paths, supported subsets, tests and remaining behavior in the migration inventory; complete means reviewed parity, not file-count progress.
 - Build with `dotnet build OFDRW.NET.sln -c Release`; run the standalone suite with `dotnet run --project tests/Ofdrw.Tests -c Release -- artifacts/test-results.xml`. `dotnet test` is not the suite entry point.
+- Usability acceptance also requires local publish output exercised from a fresh directory, output inspected by independent tools, explicit failure/Unsupported checks, and a recorded platform/runtime. Use `scripts/acceptance.py` and expand licensed OFD/PDF reference coverage as features land. Do not infer interoperability from the project's own reader/writer round trip; Java may be isolated test reference only. Never claim Windows acceptance without running it.
 - Keep build artifacts and toolchain installations out of Git. Do not publish NuGet packages or deploy.
 - GitHub upload is limited to this independent repository at the exact new remote verified by the parent task/user. Never push it to an existing business repository's remote.

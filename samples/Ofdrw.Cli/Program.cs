@@ -2,9 +2,32 @@ using System.Text.Json;
 using Ofdrw.Core;
 using Ofdrw.Reader;
 using Ofdrw.Writer;
+using Ofdrw.Graphics;
 
 try
 {
+    if (args.Length == 4 && args[0] == "create-measured")
+    {
+        var document = new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "Measured embedded font"));
+        using var fontInput = File.OpenRead(args[1]);
+        var font = document.AddEmbeddedFont("EmbeddedFont", Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));
+        document.AddPage().AddText(args[3], new Box(10, 10, 180, 30), font, 10);
+        document.Write(args[2]);
+        Console.WriteLine($"Created {Path.GetFullPath(args[2])}"); return 0;
+    }
+    if (args.Length == 6 && args[0] == "render-polygons")
+    {
+        using var reader = OfdReader.Open(args[1]);
+        var page = int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture);
+        var width = int.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture); var height = int.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture);
+        var png = PngEncoder.EncodeRgb(width, height, PolygonRasterizer.Render(reader, page, width, height));
+        using var output = new FileStream(args[5], FileMode.CreateNew, FileAccess.Write); output.Write(png);
+        Console.WriteLine($"Rendered filled polygon preview {Path.GetFullPath(args[5])}"); return 0;
+    }
+    if (args.Length > 0 && args[0] is "convert-pdf" or "convert-to-pdf")
+    {
+        Console.Error.WriteLine("Unsupported: PDF conversion has not been implemented."); return 3;
+    }
     if (args.Length == 2 && args[0] == "create-graphics")
     {
         var document = new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "Native mixed graphics"));
@@ -35,9 +58,16 @@ try
         return 0;
     }
 
-    if (args.Length == 2 && args[0] == "inspect")
+    if (args.Length >= 2 && args[0] == "inspect")
     {
-        using var reader = OfdReader.Open(args[1]);
+        var options = new OfdParsingOptions();
+        foreach (var option in args.Skip(2)) options = option switch
+        {
+            "--legacy-namespace" => options with { AllowLegacyNamespace = true },
+            "--strict-dates" => options with { AllowNonPaddedDates = false },
+            _ => throw new ArgumentException($"Unknown inspect option: {option}.")
+        };
+        using var reader = OfdReader.Open(args[1], parsing: options);
         var documents = Enumerable.Range(0, reader.Root.Documents.Count).Select(i => new
         {
             info = reader.Root.Documents[i].Info,
@@ -51,10 +81,10 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: Ofdrw.Cli create|create-graphics <new-file.ofd> | inspect <file.ofd>");
+    Console.Error.WriteLine("Usage: create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
-catch (Exception error) when (error is IOException or ArgumentException or InvalidOperationException or FormatException or NotSupportedException or System.Xml.XmlException)
+catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)
 {
     Console.Error.WriteLine(error.Message);
     return 1;

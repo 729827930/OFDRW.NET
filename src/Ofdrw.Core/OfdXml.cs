@@ -10,6 +10,7 @@ public static class OfdXml
 {
     public static readonly XNamespace Namespace = "http://www.ofdspec.org/2016";
     public const long DefaultMaxCharacters = 16 * 1024 * 1024;
+    public const int DefaultMaxDepth = 256;
 
     public static XElement Element(string name, params object?[] content) => new(Namespace + name, content);
 
@@ -20,10 +21,11 @@ public static class OfdXml
         return new XDocument(new XDeclaration("1.0", "utf-8", null), copy);
     }
 
-    public static XDocument Load(Stream stream, long maxCharacters = DefaultMaxCharacters)
+    public static XDocument Load(Stream stream, long maxCharacters = DefaultMaxCharacters, int maxDepth = DefaultMaxDepth)
     {
         ArgumentNullException.ThrowIfNull(stream);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxCharacters);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxDepth);
         using var reader = XmlReader.Create(stream, new XmlReaderSettings
         {
             DtdProcessing = DtdProcessing.Prohibit,
@@ -31,7 +33,8 @@ public static class OfdXml
             MaxCharactersInDocument = maxCharacters,
             CloseInput = false
         });
-        return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
+        using var bounded = new DepthLimitedXmlReader(reader, maxDepth);
+        return XDocument.Load(bounded, LoadOptions.PreserveWhitespace);
     }
 
     public static XDocument Parse(string xml, long maxCharacters = DefaultMaxCharacters)

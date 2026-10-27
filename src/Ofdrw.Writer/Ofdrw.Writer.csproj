@@ -2,6 +2,7 @@
   <PropertyGroup>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Font/Ofdrw.Font.csproj" />
     <ProjectReference Include="../Ofdrw.Core/Ofdrw.Core.csproj" />
     <ProjectReference Include="../Ofdrw.Packaging/Ofdrw.Packaging.csproj" />
   </ItemGroup>

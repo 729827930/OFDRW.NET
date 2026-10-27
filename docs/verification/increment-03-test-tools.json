@@ -1,0 +1,19 @@
+[
+  {
+    "package": "fonttools",
+    "version": "4.61.1",
+    "licenseExpression": "MIT",
+    "notices": [
+      "docs/verification/increment-03-test-tool-notices/fonttools/LICENSE",
+      "docs/verification/increment-03-test-tool-notices/fonttools/LICENSE.external"
+    ]
+  },
+  {
+    "package": "Pillow",
+    "version": "12.3.0",
+    "licenseExpression": "MIT-CMU",
+    "notices": [
+      "docs/verification/increment-03-test-tool-notices/Pillow/LICENSE"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+import org.ofdrw.core.basicStructure.ofd.docInfo.CT_DocInfo; public class DateProbe { public static void main(String[] a) { CT_DocInfo info=new CT_DocInfo(); info.setOFDEntity("CreationDate","2023-7-12"); try {System.out.println(info.getCreationDate());}catch(Exception e){System.out.println(e.getClass().getName());} } }

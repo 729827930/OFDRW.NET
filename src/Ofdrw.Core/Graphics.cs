@@ -48,7 +48,8 @@ public sealed class PathData
 }
 
 public sealed record GraphicStyle(AffineMatrix? Transform = null, OfdId? DrawParameter = null,
-    double? LineWidth = null, byte? Alpha = null, bool? Visible = null)
+    double? LineWidth = null, byte? Alpha = null, bool? Visible = null, ClipSet? Clips = null,
+    OfdColor? FillColor = null, OfdColor? StrokeColor = null)
 {
     internal void Apply(XElement element)
     {
@@ -59,13 +60,19 @@ public sealed record GraphicStyle(AffineMatrix? Transform = null, OfdId? DrawPar
         element.SetAttributeValue("LineWidth", LineWidth is { } line ? OfdXml.Number(line) : null);
         element.SetAttributeValue("Alpha", Alpha);
         element.SetAttributeValue("Visible", Visible is { } visible ? XmlConvert.ToString(visible) : null);
+        if (Clips is not null) { element.Element(OfdXml.Namespace + "Clips")?.Remove(); element.Add(Clips.ToXml()); }
+        if (FillColor is not null) { element.Element(OfdXml.Namespace + "FillColor")?.Remove(); element.Add(FillColor.ToXml("FillColor")); }
+        if (StrokeColor is not null) { element.Element(OfdXml.Namespace + "StrokeColor")?.Remove(); element.Add(StrokeColor.ToXml("StrokeColor")); }
     }
     internal static GraphicStyle Parse(XElement e) => new(
         e.Attribute("CTM") is { } matrix ? AffineMatrix.Parse(matrix.Value) : null,
         e.Attribute("DrawParam") is { } draw ? OfdId.Parse(draw.Value) : null,
         e.Attribute("LineWidth") is { } line ? OfdXml.ParseNumber(line.Value) : null,
         e.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : null,
-        e.Attribute("Visible") is { } visible ? XmlConvert.ToBoolean(visible.Value) : null);
+        e.Attribute("Visible") is { } visible ? XmlConvert.ToBoolean(visible.Value) : null,
+        e.Element(OfdXml.Namespace + "Clips") is { } clips ? new ClipSet(clips) : null,
+        e.Element(OfdXml.Namespace + "FillColor") is { } fill ? OfdColor.Parse(fill) : null,
+        e.Element(OfdXml.Namespace + "StrokeColor") is { } stroke ? OfdColor.Parse(stroke) : null);
 }
 
 public sealed record RgbColor(byte Red, byte Green, byte Blue, byte Alpha = 255)

@@ -27,7 +27,7 @@ public sealed class ResourceDescriptor
         };
         if (xml.Name.Namespace != OfdXml.Namespace) Kind = ResourceKind.Unknown;
         var fileName = Kind switch { ResourceKind.Font => "FontFile", ResourceKind.MultiMedia => "MediaFile", ResourceKind.ColorSpace => "Profile", _ => null };
-        DataFile = fileName is null ? null : (string?)xml.Element(OfdXml.Namespace + fileName);
+        DataFile = fileName is null ? null : Kind == ResourceKind.ColorSpace ? (string?)xml.Attribute("Profile") : (string?)xml.Element(OfdXml.Namespace + fileName);
         if (DataFile is not null) DataFile = DataFile.Trim();
         if (Kind == ResourceKind.Font) Font = new(Id, xml.RequireAttribute("FontName"), (string?)xml.Attribute("FamilyName"), DataFile);
         if (Kind == ResourceKind.MultiMedia) Media = new(Id, xml.RequireAttribute("Type"), xml.RequiredText("MediaFile"), (string?)xml.Attribute("Format"));

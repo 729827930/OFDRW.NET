@@ -1,5 +1,7 @@
 # Increment 02: resources, templates and mixed graphics
 
+Historical milestone at `2e4684bb0f6f4a2368c165d4197459641f6d105b`. See [INCREMENT-03.md](INCREMENT-03.md) for current font/style/clip and independent Java/native acceptance evidence.
+
 This work continues the independent repository from `208882c835c5133bad3d279480e3700fb2f3b108`. The upstream baseline remains `cfff87a210109080fbdf2bdf4025da5c3a70d3a3`; the complete .NET migration goal and the 14-module roadmap are unchanged.
 
 ## Executable behavior added

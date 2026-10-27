@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using Ofdrw.Core;
 using Ofdrw.Packaging;
+using Ofdrw.Font;
 
 namespace Ofdrw.Reader;
 
@@ -8,6 +9,8 @@ namespace Ofdrw.Reader;
 public sealed class OfdReader : IDisposable
 {
     private readonly OfdPackage package;
+    private readonly OfdParsingOptions parsing;
+    private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
     private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
     private readonly Dictionary<int, ResourceCatalog> documentResources = [];
@@ -16,15 +19,16 @@ public sealed class OfdReader : IDisposable
     private bool disposed;
     public OfdRoot Root { get; }
 
-    private OfdReader(OfdPackage package)
+    private OfdReader(OfdPackage package, OfdParsingOptions? parsing)
     {
         this.package = package;
-        try { Root = OfdRoot.Parse(package.ReadXml("OFD.xml")); }
+        this.parsing = parsing ?? new();
+        try { Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
         catch { package.Dispose(); throw; }
     }
 
-    public static OfdReader Open(string path, PackageLimits? limits = null) => new(OfdPackage.Open(path, limits));
-    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true) => new(OfdPackage.Open(stream, limits, leaveOpen));
+    public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null) => new(OfdPackage.Open(path, limits), parsing);
+    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing);
 
     public string GetDocumentPath(int documentIndex = 0)
     {
@@ -37,7 +41,7 @@ public sealed class OfdReader : IDisposable
     {
         var path = GetDocumentPath(documentIndex);
         if (documents.TryGetValue(documentIndex, out var cached)) return cached;
-        var document = OfdDocument.Parse(package.ReadXml(path));
+        var document = OfdDocument.Parse(ReadXmlPart(path));
         documents.Add(documentIndex, document);
         return document;
     }
@@ -56,7 +60,7 @@ public sealed class OfdReader : IDisposable
     {
         EnsureOpen();
         if (pages.TryGetValue(path, out var cached)) return cached;
-        var page = OfdPage.Parse(package.ReadXml(path));
+        var page = OfdPage.Parse(ReadXmlPart(path));
         pages.Add(path, page);
         return page;
     }
@@ -111,7 +115,7 @@ public sealed class OfdReader : IDisposable
     {
         EnsureOpen();
         if (resourceDocuments.TryGetValue(path, out var cached)) return cached;
-        var document = ResourceDocument.Parse(package.ReadXml(path));
+        var document = ResourceDocument.Parse(ReadXmlPart(path));
         resourceDocuments.Add(path, document);
         return document;
     }
@@ -140,7 +144,7 @@ public sealed class OfdReader : IDisposable
             Order: t.Order ?? LayerType.Body)).ToList();
         sources.Add((hostPath, false, LayerType.Body));
         return Array.AsReadOnly(sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
-            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex)))).ToArray());
+            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToArray());
     }
 
     public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(
@@ -166,7 +170,20 @@ public sealed class OfdReader : IDisposable
         return Array.AsReadOnly(doc.PublicResources.Concat(doc.DocumentResources).Select(p => PackagePath.Resolve(directory, p)).ToArray());
     }
 
-    public XDocument ReadXmlPart(string location) { EnsureOpen(); return package.ReadXml(location); }
+    public SfntFont GetFontMetrics(OfdId id, int documentIndex = 0) => LoadFont(GetResources(documentIndex), id);
+    public SfntFont GetPageFontMetrics(int pageNumber, OfdId id, int documentIndex = 0) => LoadFont(GetPageResources(pageNumber, documentIndex), id);
+    private SfntFont LoadFont(ResourceCatalog catalog, OfdId id)
+    {
+        EnsureOpen();
+        _ = catalog.GetFont(id);
+        var path = catalog.Get(id).DataPath ?? throw new InvalidOperationException("Font is referenced by name and has no embedded metrics.");
+        if (fonts.TryGetValue(path, out var cached)) return cached;
+        var font = SfntFont.Load(catalog.ReadFontData(id));
+        fonts.Add(path, font);
+        return font;
+    }
+
+    public XDocument ReadXmlPart(string location) { EnsureOpen(); return parsing.NormalizeNamespaces(package.ReadXml(location)); }
     public byte[] ReadPart(string location) { EnsureOpen(); return package.ReadPart(location); }
     public IReadOnlyList<string> Parts { get { EnsureOpen(); return package.Parts; } }
     private void EnsureOpen() => ObjectDisposedException.ThrowIf(disposed, this);

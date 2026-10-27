@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using System.Xml;
 using Ofdrw.Core;
 using Ofdrw.Packaging;
 
@@ -77,7 +78,46 @@ public sealed class ResourceCatalog
         result.Attribute("Relative")?.Remove();
         return result;
     }
+
+    public ColorSpaceDefinition GetColorSpace(OfdId id)
+    {
+        var descriptor = Get(id).Descriptor;
+        if (descriptor.Kind != ResourceKind.ColorSpace) throw new InvalidDataException($"Resource {id} is not a color space.");
+        return ColorSpaceDefinition.Parse(descriptor.ToXml());
+    }
+    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, PageLayer? layer = null, OfdId? defaultColorSpace = null, bool approximateDeviceCmyk = false)
+    {
+        if (graphic.Kind is not ("TextObject" or "PathObject" or "ImageObject")) throw new NotSupportedException($"Style resolution for {graphic.Name} is not implemented.");
+        var local = graphic.ToXml();
+        var own = graphic.Style.DrawParameter is { } ownId ? ResolveDrawingParameters(ownId) : null;
+        var fallback = layer?.DrawParameter is { } layerId ? ResolveDrawingParameters(layerId) : null;
+        string? Attribute(string name) => (string?)local.Attribute(name) ?? (string?)own?.Attribute(name) ?? (string?)fallback?.Attribute(name);
+        XElement? Color(string name) => local.Element(OfdXml.Namespace + name) ?? own?.Element(OfdXml.Namespace + name) ?? fallback?.Element(OfdXml.Namespace + name);
+        double Number(string name, double value) => Attribute(name) is { } text ? OfdXml.ParseNumber(text) : value;
+        Rgba Resolve(XElement? element, Rgba missing)
+        {
+            if (element is null) return missing;
+            var color = OfdColor.Parse(element); var cs = color.ColorSpace ?? defaultColorSpace;
+            return color.Resolve(cs is { } id ? GetColorSpace(id) : new ColorSpaceDefinition(), approximateDeviceCmyk);
+        }
+        var width = Number("LineWidth", 0.353); var miter = Number("MiterLimit", 3.528); var offset = Number("DashOffset", 0);
+        if (width < 0 || miter < 0) throw new InvalidDataException("Negative line width or miter limit.");
+        var join = Attribute("Join") ?? "Miter"; var cap = Attribute("Cap") ?? "Butt";
+        if (!new[] { "Miter", "Round", "Bevel" }.Contains(join, StringComparer.OrdinalIgnoreCase) || !new[] { "Butt", "Round", "Square" }.Contains(cap, StringComparer.OrdinalIgnoreCase))
+            throw new InvalidDataException("Unknown line join/cap.");
+        var dash = Attribute("DashPattern")?.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(OfdXml.ParseNumber).ToArray() ?? [];
+        if (dash.Any(v => v < 0) || dash.Length > 0 && dash.All(v => v == 0)) throw new InvalidDataException("Invalid dash pattern.");
+        var isText = graphic.Kind == "TextObject";
+        return new(width, join, cap, offset, Array.AsReadOnly(dash), miter,
+            Resolve(Color("FillColor"), isText ? new Rgba(0, 0, 0) : new Rgba(0, 0, 0, 0)),
+            Resolve(Color("StrokeColor"), isText ? new Rgba(0, 0, 0, 0) : new Rgba(0, 0, 0)),
+            local.Attribute("Visible") is not { } visible || XmlConvert.ToBoolean(visible.Value),
+            local.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, System.Globalization.CultureInfo.InvariantCulture) : (byte)255);
+    }
 }
 
 /// <summary>A layer's origin is retained so page-specific resource IDs remain in the correct scope.</summary>
-public sealed record SceneLayer(string PagePath, bool IsTemplate, PageLayer Layer, ResourceCatalog Resources);
+public sealed record SceneLayer(string PagePath, bool IsTemplate, PageLayer Layer, ResourceCatalog Resources, OfdId? DefaultColorSpace = null)
+{
+    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, bool approximateDeviceCmyk = false) => Resources.ResolveStyle(graphic, Layer, DefaultColorSpace, approximateDeviceCmyk);
+}

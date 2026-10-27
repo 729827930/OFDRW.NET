@@ -2,6 +2,7 @@ using System.Text;
 using System.Xml.Linq;
 using Ofdrw.Core;
 using Ofdrw.Packaging;
+using Ofdrw.Font;
 
 namespace Ofdrw.Writer;
 
@@ -10,8 +11,10 @@ public sealed class FixedDocumentBuilder
 {
     private readonly List<FixedPageBuilder> pages = [];
     private readonly List<FontResource> fonts = [];
+    private readonly Dictionary<OfdId, SfntFont> fontMetrics = [];
     private readonly List<MediaResource> media = [];
     private readonly Dictionary<OfdId, XElement> drawingParameters = [];
+    private readonly Dictionary<OfdId, XElement> colorSpaces = [];
     private readonly Dictionary<string, byte[]> binaries = new(StringComparer.Ordinal);
     private readonly List<(TemplateDefinition Definition, FixedPageBuilder Page)> templates = [];
     private uint lastId;
@@ -36,6 +39,24 @@ public sealed class FixedDocumentBuilder
         return id;
     }
 
+    /// <summary>Embeds caller-supplied font bytes; requires permissive OS/2 embedding flags. Caller must hold asset rights.</summary>
+    public OfdId AddEmbeddedFont(string fontName, ReadOnlySpan<byte> data, string? familyName = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fontName);
+        var metrics = SfntFont.Load(data);
+        if (!metrics.CanEmbedOutlines) throw new NotSupportedException("Font OS/2 embedding flags are missing, restricted or bitmap-only.");
+        var id = NextId();
+        var file = $"font-{id}.{(metrics.IsCff ? "otf" : "ttf")}";
+        fonts.Add(new(id, fontName, familyName, file));
+        fontMetrics.Add(id, metrics);
+        binaries.Add("Doc_0/Res/" + file, data.ToArray());
+        return id;
+    }
+
+    internal IReadOnlyList<double> DefaultAdvances(OfdId font, string text, double size) => fontMetrics.TryGetValue(font, out var metrics)
+        ? Array.AsReadOnly(metrics.Measure(text, size).Glyphs.SkipLast(1).Select(g => g.Advance).ToArray())
+        : Array.AsReadOnly(Enumerable.Repeat(size, Math.Max(0, text.EnumerateRunes().Count() - 1)).ToArray());
+
     public FixedPageBuilder AddPage(Box? physicalBox = null)
     {
         if (physicalBox is { } box) ValidateBox(box);
@@ -51,6 +72,20 @@ public sealed class FixedDocumentBuilder
     {
         if (style?.DrawParameter is { } id && !drawingParameters.ContainsKey(id))
             throw new ArgumentException("Drawing parameter must belong to this document.", nameof(style));
+        foreach (var color in new[] { style?.FillColor, style?.StrokeColor }.OfType<OfdColor>())
+        {
+            if (!color.IsBasic) throw new NotSupportedException("Generating pattern/gradient colors is not implemented.");
+            var space = color.ColorSpace is { } cs ? colorSpaces.TryGetValue(cs, out var xml) ? ColorSpaceDefinition.Parse(xml)
+                : throw new ArgumentException("Color space must belong to this document.", nameof(style)) : new ColorSpaceDefinition();
+            var values = color.Values ?? (color.Index is { } index ? index < space.Palette.Count ? space.Palette[index] : throw new InvalidDataException("Palette index out of range.") : new int[space.Components]);
+            space.ValidateValues(values);
+        }
+    }
+
+    public OfdId AddColorSpace(ColorSpaceDefinition definition)
+    {
+        if (definition.Profile is not null) throw new NotSupportedException("Embedding ICC profiles is not implemented.");
+        var id = NextId(); colorSpaces.Add(id, definition.ToXml(id)); return id;
     }
 
     public OfdId AddDrawingParameters(double? lineWidth = null, RgbColor? strokeColor = null, RgbColor? fillColor = null, OfdId? relative = null)
@@ -91,14 +126,15 @@ public sealed class FixedDocumentBuilder
         if (pages.Count == 0) throw new InvalidOperationException("Add at least one page before generating an OFD.");
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 && drawingParameters.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
+            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
-        if (fonts.Count > 0 || drawingParameters.Count > 0)
+        if (fonts.Count > 0 || drawingParameters.Count > 0 || colorSpaces.Count > 0)
         {
             var resources = OfdResources.CreateFonts(fonts);
             if (drawingParameters.Count > 0) resources.Root!.Add(OfdXml.Element("DrawParams", drawingParameters.Values.Select(e => new XElement(e))));
+            if (colorSpaces.Count > 0) resources.Root!.Add(OfdXml.Element("ColorSpaces", colorSpaces.Values.Select(e => new XElement(e))));
             package.AddXml("Doc_0/PublicRes.xml", resources);
         }
         if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
@@ -137,7 +173,7 @@ public sealed class FixedPageBuilder
         var scalarCount = text.EnumerateRunes().Count();
         // Missing DeltaX means zero movement in OFD. Explicit uniform one-em
         // advances are the default here; this is not font measurement.
-        advances ??= Enumerable.Repeat(size, Math.Max(0, scalarCount - 1)).ToArray();
+        advances ??= document.DefaultAdvances(font, text, size);
         if (advances is not null && advances.Count != Math.Max(0, scalarCount - 1))
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));

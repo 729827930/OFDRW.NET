@@ -1,0 +1,101 @@
+using System.Globalization;
+using System.Xml.Linq;
+
+namespace Ofdrw.Core;
+
+public enum DeviceColorSpace { GRAY, RGB, CMYK }
+public readonly record struct Rgba(byte Red, byte Green, byte Blue, byte Alpha = 255);
+
+public sealed class ColorSpaceDefinition
+{
+    public DeviceColorSpace Type { get; }
+    public int BitsPerComponent { get; }
+    public IReadOnlyList<IReadOnlyList<int>> Palette { get; }
+    public string? Profile { get; }
+    public int Components => Type switch { DeviceColorSpace.GRAY => 1, DeviceColorSpace.RGB => 3, _ => 4 };
+    public ColorSpaceDefinition(DeviceColorSpace type = DeviceColorSpace.RGB, int bitsPerComponent = 8,
+        IEnumerable<IEnumerable<int>>? palette = null, string? profile = null)
+    {
+        if (!Enum.IsDefined(type) || bitsPerComponent is not (1 or 2 or 4 or 8 or 16)) throw new ArgumentOutOfRangeException(nameof(bitsPerComponent));
+        Type = type; BitsPerComponent = bitsPerComponent; Profile = profile;
+        Palette = Array.AsReadOnly((palette ?? []).Select(p => (IReadOnlyList<int>)Array.AsReadOnly(p.ToArray())).ToArray());
+        foreach (var entry in Palette) ValidateValues(entry);
+    }
+    public void ValidateValues(IReadOnlyList<int> values)
+    {
+        if (values.Count != Components || values.Any(v => v < 0 || v > (1 << BitsPerComponent) - 1))
+            throw new InvalidDataException("Color channel count/range does not match its color space.");
+    }
+    public static ColorSpaceDefinition Parse(XElement xml)
+    {
+        if (xml.Name != OfdXml.Namespace + "ColorSpace") throw new InvalidDataException("Expected OFD ColorSpace.");
+        if (!Enum.TryParse<DeviceColorSpace>(xml.RequireAttribute("Type"), true, out var type) || !Enum.IsDefined(type)) throw new InvalidDataException("Unknown device color space.");
+        return new(type, xml.Attribute("BitsPerComponent") is { } bits ? int.Parse(bits.Value, CultureInfo.InvariantCulture) : 8,
+            xml.Element(OfdXml.Namespace + "Palette")?.Elements(OfdXml.Namespace + "CV").Select(e => OfdColor.ParseChannels(e.Value)),
+            (string?)xml.Attribute("Profile"));
+    }
+    public XElement ToXml(OfdId id)
+    {
+        id.Validate();
+        return OfdXml.Element("ColorSpace", new XAttribute("ID", id), new XAttribute("Type", Type), new XAttribute("BitsPerComponent", BitsPerComponent),
+            Profile is null ? null : new XAttribute("Profile", Profile), Palette.Count == 0 ? null : OfdXml.Element("Palette", Palette.Select(p => OfdXml.Element("CV", string.Join(' ', p)))));
+    }
+}
+
+/// <summary>Basic channels or palette index only. Gradients/patterns must not silently become solid colors.</summary>
+public sealed class OfdColor
+{
+    private readonly XElement? complex;
+    public bool IsBasic => complex is null;
+    public IReadOnlyList<int>? Values { get; }
+    public int? Index { get; }
+    public OfdId? ColorSpace { get; }
+    public byte Alpha { get; }
+    public OfdColor(IEnumerable<int>? values = null, int? index = null, OfdId? colorSpace = null, byte alpha = 255)
+    {
+        Values = values is null ? null : Array.AsReadOnly(values.ToArray());
+        if (index < 0) throw new ArgumentOutOfRangeException(nameof(index));
+        colorSpace?.Validate(); Index = index; ColorSpace = colorSpace; Alpha = alpha;
+    }
+    public static OfdColor Parse(XElement element)
+    {
+        if (element.Name.Namespace != OfdXml.Namespace) throw new InvalidDataException("Expected OFD color element.");
+        if (element.Elements().Any()) return new OfdColor(element);
+        return new(element.Attribute("Value") is { } values ? ParseChannels(values.Value) : null,
+            element.Attribute("Index") is { } index ? int.Parse(index.Value, CultureInfo.InvariantCulture) : null,
+            element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null,
+            element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255);
+    }
+    private OfdColor(XElement element)
+    {
+        complex = new(element);
+        Alpha = element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255;
+        ColorSpace = element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null;
+    }
+    internal static int[] ParseChannels(string text) => text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+        .Select(t => int.Parse(t.StartsWith('#') ? t[1..] : t, t.StartsWith('#') ? NumberStyles.AllowHexSpecifier : NumberStyles.None, CultureInfo.InvariantCulture)).ToArray();
+    public Rgba Resolve(ColorSpaceDefinition space, bool approximateDeviceCmyk = false)
+    {
+        if (!IsBasic) throw new NotSupportedException("Pattern/gradient color conversion is not implemented; raw color XML is preserved.");
+        if (space.Profile is not null) throw new NotSupportedException("ICC profile color conversion is not implemented.");
+        var values = Values ?? (Index is { } index ? index < space.Palette.Count ? space.Palette[index] : throw new InvalidDataException("Palette index is out of range.") : new int[space.Components]);
+        space.ValidateValues(values);
+        var maximum = (1 << space.BitsPerComponent) - 1d;
+        byte Scale(double v) => (byte)Math.Round(v * 255, MidpointRounding.AwayFromZero);
+        if (space.Type == DeviceColorSpace.GRAY) { var gray = Scale(values[0] / maximum); return new(gray, gray, gray, Alpha); }
+        if (space.Type == DeviceColorSpace.RGB) return new(Scale(values[0] / maximum), Scale(values[1] / maximum), Scale(values[2] / maximum), Alpha);
+        if (!approximateDeviceCmyk) throw new NotSupportedException("CMYK preview needs explicit approximateDeviceCmyk=true; ICC/print conversion is not implemented.");
+        var black = values[3] / maximum;
+        return new(Scale((1 - values[0] / maximum) * (1 - black)), Scale((1 - values[1] / maximum) * (1 - black)), Scale((1 - values[2] / maximum) * (1 - black)), Alpha);
+    }
+    public XElement ToXml(string name)
+    {
+        if (complex is not null) { var copy = new XElement(complex); copy.Name = OfdXml.Namespace + name; return copy; }
+        return OfdXml.Element(name,
+        Values is null ? null : new XAttribute("Value", string.Join(' ', Values)), Index is null ? null : new XAttribute("Index", Index),
+        ColorSpace is null ? null : new XAttribute("ColorSpace", ColorSpace), new XAttribute("Alpha", Alpha));
+    }
+}
+
+public sealed record ResolvedGraphicStyle(double LineWidth, string Join, string Cap, double DashOffset,
+    IReadOnlyList<double> DashPattern, double MiterLimit, Rgba Fill, Rgba Stroke, bool Visible, byte Alpha);

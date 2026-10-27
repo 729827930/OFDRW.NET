@@ -1,4 +1,4 @@
-# Independent foundation review
+# Independent review history
 
 Review date: 2026-10-27 UTC. Reviewer: a separate `gpt-6.1-sol` agent, as requested. It read the new project and public pinned upstream reference, and did not edit project sources or Git. Its isolated build outputs and probes were placed under `/tmp`.
 
@@ -11,7 +11,7 @@ Review date: 2026-10-27 UTC. Reviewer: a separate `gpt-6.1-sol` agent, as reques
 | P2 found during guard review: ambiguous EOCD caused guard/BCL parser disagreement | Select the same last EOCD signature and reject invalid comment extent without falling back to a different directory. `AmbiguousEndRecord` directly tests guard rejection before BCL entry allocation. |
 | CLI unsupported ZIP diagnostics | Catch `NotSupportedException`; independent ZIP64 probe returned exit 1 with a concise diagnostic and no stack trace. |
 
-After fixes, independent Release build succeeded with **0 warnings, 0 errors** and the current suite passed **36/36**. The reviewer reported no remaining actionable code findings from this review and confirmed the document cache retained index/disposal validation and immutable results. Its final JUnit report is preserved in [verification/independent-tests.xml](verification/independent-tests.xml).
+At the initial foundation milestone, independent Release build succeeded with **0 warnings, 0 errors** and the initial suite passed **36/36**. The reviewer reported no remaining actionable code findings from this review and confirmed the document cache retained index/disposal validation and immutable results. Its final JUnit report is preserved in [verification/independent-tests.xml](verification/independent-tests.xml).
 
 The reviewer also checked README/migration claims remained bounded to actual structure and literal text behavior. This review does not establish visual fidelity, exhaustive security verification, formal OFD conformance, cryptographic certification or full upstream parity. The final validation document was added after the review's documentation housekeeping note identified its missing README target.
 
@@ -26,3 +26,18 @@ A separate `gpt-6.1-sol` review compared resource, template, area, ordering, mat
 Final fresh independent Release build had **0 warnings/errors**, with **56/56 tests passed**. [JUnit evidence](verification/increment-02-independent-tests.xml). No blocking findings or unresolved previous P2 remained. Independent Python CRC/scanline checks and Pillow pixel decoding confirmed the generated two-pixel PNG. The final scope documentation was reviewed and distinguished the current increment from historical results.
 
 The review still does not establish an OFD viewer render, Java output interoperability, complete schema conformance, full font support, or complete upstream migration. The reviewer made no source or Git edits.
+
+## Increment 03 independent review and usability gate
+
+The separate `gpt-6.1-sol` reviewer inspected SFNT/cmap/hmtx bounds, owned byte data, font cache/scopes, compatibility options, color/style metadata, clip evaluation and preview resource limits. Findings were fixed and regression-tested:
+
+- Format4 final startCode/reservedPad validation was tightened.
+- Typed style parsing now retains local basic colors and raw unported gradient XML.
+- Clip Path Boundary, nested/unported children and unsupported geometry are rejected by the evaluator; unknown Rule and duplicate/missing data cannot silently become an unrestricted region.
+- CLI font imports use a preflight and actual bounded read before allocation. Seekable and nonseekable cases are tested.
+- Actual packaged acceptance found malformed ZIP caused an unhandled exception; explicit InvalidDataException/overflow/missing-resource handling now gives concise errors.
+- XML nesting is capped before LINQ graphs are built/copied; the secure inner reader retains DTD/character protections and caller stream ownership.
+
+Final fresh independent Release build had **0 warnings/errors** and **81/81 tests passed**: [JUnit](verification/increment-03-independent-tests.xml). The reviewer independently published and exercised11 apphost commands with empty PATH/clean CWD, then checked the final deep XML rejection after depth hardening. [Independent CLI](verification/increment-03-independent-cli.json), [targeted depth check](verification/increment-03-independent-depth-cli.json). No unresolved P2 or other blocking finding remained. Sources and Git were not edited by the reviewer.
+
+The reviewer checked that native acceptance, original Java reader/image decode, FontTools metrics and PDF-reference evidence supported their limited claims; they do not establish full OFD raster rendering, full font/shaping behavior or PDF conversion. Current native packaged acceptance records **23 passing steps**. Updated scope/count documentation is in [INCREMENT-03.md](INCREMENT-03.md) and [VALIDATION.md](VALIDATION.md).

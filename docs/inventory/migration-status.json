@@ -4,7 +4,7 @@
   "modules": {
     "ofdrw-core": {
       "status": "Partial",
-      "notes": "XML/value/document/page/text/resource foundation plus selected affine/path/image/area/template models. Full style cascade, clipping, actions and remaining core types pending."
+      "notes": "XML/value/page/template/resource models plus basic device colors, style metadata and selected clip grouping/coverage. Full clipping/color/graphics/actions and remaining types pending."
     },
     "ofdrw-pkg": {
       "status": "Partial",
@@ -13,6 +13,14 @@
     "ofdrw-reader": {
       "status": "Partial",
       "notes": "Metadata, direct/template text, area inheritance, scoped resources/binaries and mixed page/layer sequences. No renderer/codec/signature/annotation/full API parity."
+    },
+    "ofdrw-font": {
+      "status": "Partial",
+      "notes": "Pure managed SFNT horizontal metrics and Unicode cmap4/12, bounded input and font embedding. No outline decoding, shaping, kerning, TTC/CFF/Type1 full support or environment font discovery."
+    },
+    "ofdrw-converter": {
+      "status": "Partial",
+      "notes": "Native bounded filled straight-polygon page preview to RGB/PNG, with basic colors/alpha/polygon clipping. PDF/text/image/stroke/curve/general conversion pending."
     }
   },
   "files": {
@@ -100,7 +108,7 @@
         "OfdXml.RequireRoot",
         "OfdXml.RequireElement"
       ],
-      "notes": "Namespace-aware element construction/selection and bounded XML I/O. Java fluent DOM proxy API remains pending.",
+      "notes": "Namespace-aware selected XML operations with mandatory secure parsing. Exact legacy-URI opt-in replaces unsafe broad Java local-name/prefix matching; no full fluent proxy API.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -156,7 +164,7 @@
       "target_symbols": [
         "DocumentInfo"
       ],
-      "notes": "DocID/title/author/creator/creatorVersion/creationDate subset. Remaining metadata and Java API remain pending.",
+      "notes": "Selected metadata; default explicit nonpadded calendar dates plus strict option, raw noncanonical creation-date lexical value retained. Other optional dates/metadata and full Java getter semantics pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -411,7 +419,7 @@
         "OfdXml.Load",
         "OfdXml.Parse"
       ],
-      "notes": "Secure .NET XML reader factory equivalent with prohibited DTD/resolver and character bounds. Java SAX/dom4j API not reproduced.",
+      "notes": "Mandatory DTD prohibition, null resolver, character and nesting depth bounds before LINQ graph copies; Java customizable factory/unsafe fallback API not copied.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -419,6 +427,13 @@
             "XmlDtd",
             "XmlLimit",
             "PackageXmlLimit"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "CompatibilitySecurity",
+            "XmlDepth"
           ]
         }
       ],
@@ -714,7 +729,7 @@
         "GraphicStyle",
         "GraphicObject"
       ],
-      "notes": "CTM, DrawParam, LineWidth, Alpha, Visible and boundary mapping; other attributes/clipping/actions remain pending.",
+      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
@@ -871,6 +886,300 @@
         }
       ],
       "evidence_scope": "Selected implemented behavior only; Java API/rendering completeness remains pending."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "OfdColor"
+      ],
+      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors",
+            "StyleSnapshots"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/CT_ColorSpace.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "notes": "GRAY/RGB/CMYK BPC/palette/profile metadata; explicit approximate CMYK only, ICC unsupported. Missing BPC intentionally defaults8 rather than upstream bug1.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "DefaultColorSpace"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/Palette.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "notes": "Immutable indexed palette values with per-channel bounds; Java fluent API pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/CV.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "OfdColor"
+      ],
+      "notes": "Decimal/hex palette-channel values; complete ST_Array and fluent API pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/BitsPerComponent.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "notes": "Selected BPC1/2/4/8/16 range/normalization; Java enum/API and full color management pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/OFDColorSpaceType.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "DeviceColorSpace"
+      ],
+      "notes": "GRAY/RGB/CMYK model selection; rendering/color-management parity pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Area.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "target_symbols": [
+        "ClipSet"
+      ],
+      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipTransforms",
+            "ClipUnsupported"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/CT_Clip.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "target_symbols": [
+        "ClipSet",
+        "PolygonClip"
+      ],
+      "notes": "Area union retained/evaluated for selected polygon subset; full clip geometry/rendering pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipGroups"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "target_symbols": [
+        "ClipSet",
+        "PolygonClip"
+      ],
+      "notes": "Clip-group intersection and TransFlag for supported polygons; full path/text/stroke clipping pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipGroups",
+            "ClipTransforms",
+            "ClipUnsupported"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeFont.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "notes": "Original bounded SFNT metrics implementation from official OpenType specification, not copied font parser code; no outlines/CFF/Type1/TTC/shaping.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "FontStructure",
+            "Measurement",
+            "EmbeddedRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/CmapSubtable.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "notes": "Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "Cmap4",
+            "Cmap12",
+            "CmapMalformed"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/HorizontalMetricsTable.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphMetrics"
+      ],
+      "notes": "hmtx advances, signed bearings and final long-metric inheritance; complete Java API pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "HorizontalMetrics",
+            "Measurement"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/HorizontalHeaderTable.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "notes": "Selected hhea ascent/descent/line gap/metric count; remaining header fields/API pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "HorizontalMetrics"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/font/Font.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "notes": "Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "Measurement",
+            "EmbeddingFlags",
+            "EmbeddedRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/ImageMaker.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
+      "target_symbols": [
+        "PolygonRasterizer"
+      ],
+      "notes": "Selected per-page RGB preview for filled S/M/L/C polygons with basic colors/alpha/polygon clips. Text/image/stroke/curve/PDF/general renderer remains unsupported; no Java API parity.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "PreviewPixels",
+            "PreviewFailures"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "target_symbols": [
+        "OfdColor",
+        "ColorSpaceDefinition"
+      ],
+      "notes": "Basic Gray/RGB, explicit approximate device CMYK, palette/alpha. Gradients, patterns, ICC and exact print color conversion pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors",
+            "DefaultColorSpace"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     }
   }
 }

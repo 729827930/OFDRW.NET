@@ -11,10 +11,11 @@ public sealed record PackageLimits
     public long MaxTotalUncompressedBytes { get; init; } = 256 * 1024 * 1024;
     public int MaxEntries { get; init; } = 10_000;
     public long MaxXmlCharacters { get; init; } = OfdXml.DefaultMaxCharacters;
+    public int MaxXmlDepth { get; init; } = OfdXml.DefaultMaxDepth;
 
     internal void Validate()
     {
-        if (MaxArchiveBytes <= 0 || MaxEntryBytes <= 0 || MaxTotalUncompressedBytes <= 0 || MaxEntries <= 0 || MaxXmlCharacters <= 0)
+        if (MaxArchiveBytes <= 0 || MaxEntryBytes <= 0 || MaxTotalUncompressedBytes <= 0 || MaxEntries <= 0 || MaxXmlCharacters <= 0 || MaxXmlDepth <= 0)
             throw new ArgumentOutOfRangeException(nameof(PackageLimits), "All package limits must be positive.");
     }
 }
@@ -96,7 +97,7 @@ public sealed class OfdPackage : IDisposable
     public XDocument ReadXml(string location)
     {
         using var stream = new MemoryStream(ReadPart(location), writable: false);
-        return OfdXml.Load(stream, limits.MaxXmlCharacters);
+        return OfdXml.Load(stream, limits.MaxXmlCharacters, limits.MaxXmlDepth);
     }
 
     internal static void CopyBounded(Stream input, Stream output, long limit)

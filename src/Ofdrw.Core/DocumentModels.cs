@@ -4,7 +4,7 @@ using System.Xml.Linq;
 namespace Ofdrw.Core;
 
 public sealed record DocumentInfo(string DocId, string? Title = null, string? Author = null,
-    string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null)
+    string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null, string? OriginalCreationDate = null)
 {
     internal XElement ToElement()
     {
@@ -17,11 +17,15 @@ public sealed record DocumentInfo(string DocId, string? Title = null, string? Au
             CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion));
     }
 
-    internal static DocumentInfo Parse(XElement e) => new(e.RequiredText("DocID"),
+    internal static DocumentInfo Parse(XElement e, OfdParsingOptions options)
+    {
+        var raw = e.Element(OfdXml.Namespace + "CreationDate")?.Value.Trim();
+        var date = raw is null ? (DateOnly?)null : options.ParseDate(raw);
+        return new(e.RequiredText("DocID"),
         (string?)e.Element(OfdXml.Namespace + "Title"), (string?)e.Element(OfdXml.Namespace + "Author"),
         (string?)e.Element(OfdXml.Namespace + "Creator"), (string?)e.Element(OfdXml.Namespace + "CreatorVersion"),
-        e.Element(OfdXml.Namespace + "CreationDate") is { } date
-            ? DateOnly.ParseExact(date.Value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture) : null);
+        date, date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) == raw ? null : raw);
+    }
 }
 
 public sealed record DocumentBody(DocumentInfo Info, string DocumentRoot, string? Signatures = null);
@@ -49,11 +53,12 @@ public sealed class OfdRoot
         Documents.Select(d => OfdXml.Element("DocBody", d.Info.ToElement(), OfdXml.Element("DocRoot", d.DocumentRoot),
             d.Signatures is null ? null : OfdXml.Element("Signatures", d.Signatures)))));
 
-    public static OfdRoot Parse(XDocument xml)
+    public static OfdRoot Parse(XDocument xml, OfdParsingOptions? options = null)
     {
-        var e = OfdXml.RequireRoot(xml, "OFD");
+        options ??= new();
+        var e = OfdXml.RequireRoot(options.NormalizeNamespaces(xml), "OFD");
         return new OfdRoot(e.Elements(OfdXml.Namespace + "DocBody").Select(d => new DocumentBody(
-            DocumentInfo.Parse(d.RequireElement("DocInfo")), d.RequiredText("DocRoot"),
+            DocumentInfo.Parse(d.RequireElement("DocInfo"), options), d.RequiredText("DocRoot"),
             (string?)d.Element(OfdXml.Namespace + "Signatures"))), e.RequireAttribute("Version"), e.RequireAttribute("DocType"));
     }
 }
@@ -67,15 +72,17 @@ public sealed class OfdDocument
     public Box? DefaultPageBox { get; }
     public PageArea? DefaultArea { get; }
     public IReadOnlyList<TemplateDefinition> Templates { get; }
+    public OfdId? DefaultColorSpace { get; }
     public IReadOnlyList<PageReference> Pages { get; }
     public IReadOnlyList<string> PublicResources { get; }
     public IReadOnlyList<string> DocumentResources { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
-        IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null)
+        IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null)
     {
         MaxUnitId = maxUnitId;
+        defaultColorSpace?.Validate(); DefaultColorSpace = defaultColorSpace;
         DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
         DefaultArea?.Validate();
         DefaultPageBox = DefaultArea?.PhysicalBox;
@@ -102,6 +109,7 @@ public sealed class OfdDocument
     public XDocument ToXml() => OfdXml.Document(OfdXml.Element("Document",
         OfdXml.Element("CommonData", OfdXml.Element("MaxUnitID", MaxUnitId),
             DefaultArea?.ToElement("PageArea"),
+            DefaultColorSpace is null ? null : OfdXml.Element("DefaultCS", DefaultColorSpace),
             PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p)),
             Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
                 new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
@@ -120,6 +128,7 @@ public sealed class OfdDocument
             common.Elements(OfdXml.Namespace + "DocumentRes").Select(e => e.Value.Trim()),
             common.Elements(OfdXml.Namespace + "TemplatePage").Select(e => new TemplateDefinition(OfdId.Parse(e.RequireAttribute("ID")),
                 e.RequireAttribute("BaseLoc"), GraphicXml.ParseLayerType((string?)e.Attribute("ZOrder"), LayerType.Background), (string?)e.Attribute("Name"))),
-            PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")));
+            PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
+            common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null);
     }
 }

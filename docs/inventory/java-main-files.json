@@ -105,7 +105,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/OfdXml.cs",
-      "notes": "Namespace-aware element construction/selection and bounded XML I/O. Java fluent DOM proxy API remains pending.",
+      "notes": "Namespace-aware selected XML operations with mandatory secure parsing. Exact legacy-URI opt-in replaces unsafe broad Java local-name/prefix matching; no full fluent proxy API.",
       "target_symbols": [
         "OfdXml.Element",
         "OfdXml.RequireRoot",
@@ -897,7 +897,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/DocumentModels.cs",
-      "notes": "DocID/title/author/creator/creatorVersion/creationDate subset. Remaining metadata and Java API remain pending.",
+      "notes": "Selected metadata; default explicit nonpadded calendar dates plus strict option, raw noncanonical creation-date lexical value retained. Other optional dates/metadata and full Java getter semantics pending.",
       "target_symbols": [
         "DocumentInfo"
       ],
@@ -2528,7 +2528,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Graphics.cs",
-      "notes": "CTM, DrawParam, LineWidth, Alpha, Visible and boundary mapping; other attributes/clipping/actions remain pending.",
+      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending.",
       "target_symbols": [
         "GraphicStyle",
         "GraphicObject"
@@ -2557,9 +2557,22 @@
           "name": "Area"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation.",
+      "target_symbols": [
+        "ClipSet"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipTransforms",
+            "ClipUnsupported"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2574,9 +2587,22 @@
           "name": "CT_Clip"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "notes": "Area union retained/evaluated for selected polygon subset; full clip geometry/rendering pending.",
+      "target_symbols": [
+        "ClipSet",
+        "PolygonClip"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipGroups"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2608,9 +2634,24 @@
           "name": "Clips"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Clipping.cs",
+      "notes": "Clip-group intersection and TransFlag for supported polygons; full path/text/stroke clipping pending.",
+      "target_symbols": [
+        "ClipSet",
+        "PolygonClip"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "ClipGroups",
+            "ClipTransforms",
+            "ClipUnsupported"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2642,9 +2683,23 @@
           "name": "CT_Color"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering.",
+      "target_symbols": [
+        "OfdColor"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors",
+            "StyleSnapshots"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2812,9 +2867,22 @@
           "name": "BitsPerComponent"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "Selected BPC1/2/4/8/16 range/normalization; Java enum/API and full color management pending.",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2829,9 +2897,22 @@
           "name": "CT_ColorSpace"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "GRAY/RGB/CMYK BPC/palette/profile metadata; explicit approximate CMYK only, ICC unsupported. Missing BPC intentionally defaults8 rather than upstream bug1.",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "DefaultColorSpace"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2846,9 +2927,21 @@
           "name": "CV"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "Decimal/hex palette-channel values; complete ST_Array and fluent API pending.",
+      "target_symbols": [
+        "OfdColor"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2863,9 +2956,21 @@
           "name": "OFDColorSpaceType"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "GRAY/RGB/CMYK model selection; rendering/color-management parity pending.",
+      "target_symbols": [
+        "DeviceColorSpace"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -2880,9 +2985,22 @@
           "name": "Palette"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "Immutable indexed palette values with per-channel bounds; Java fluent API pending.",
+      "target_symbols": [
+        "ColorSpaceDefinition"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-core",
@@ -3706,7 +3824,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/OfdXml.cs",
-      "notes": "Secure .NET XML reader factory equivalent with prohibited DTD/resolver and character bounds. Java SAX/dom4j API not reproduced.",
+      "notes": "Mandatory DTD prohibition, null resolver, character and nesting depth bounds before LINQ graph copies; Java customizable factory/unsafe fallback API not copied.",
       "target_symbols": [
         "OfdXml.Load",
         "OfdXml.Parse"
@@ -3718,6 +3836,13 @@
             "XmlDtd",
             "XmlLimit",
             "PackageXmlLimit"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "CompatibilitySecurity",
+            "XmlDepth"
           ]
         }
       ],
@@ -5048,9 +5173,23 @@
           "name": "SubHeader"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "notes": "Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "Cmap4",
+            "Cmap12",
+            "CmapMalformed"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-font",
@@ -5222,9 +5361,21 @@
           "name": "HorizontalHeaderTable"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "notes": "Selected hhea ascent/descent/line gap/metric count; remaining header fields/API pending.",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "HorizontalMetrics"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-font",
@@ -5239,9 +5390,23 @@
           "name": "HorizontalMetricsTable"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "notes": "hmtx advances, signed bearings and final long-metric inheritance; complete Java API pending.",
+      "target_symbols": [
+        "SfntFont",
+        "GlyphMetrics"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "HorizontalMetrics",
+            "Measurement"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-font",
@@ -5358,9 +5523,23 @@
           "name": "TrueTypeFont"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "notes": "Original bounded SFNT metrics implementation from official OpenType specification, not copied font parser code; no outlines/CFF/Type1/TTC/shaping.",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "FontStructure",
+            "Measurement",
+            "EmbeddedRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-font",
@@ -5409,9 +5588,23 @@
           "name": "Font"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "notes": "Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirdTests.cs",
+          "test_functions": [
+            "Measurement",
+            "EmbeddingFlags",
+            "EmbeddedRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-font",
@@ -7634,9 +7827,24 @@
           "name": "ColorConvert"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Colors.cs",
+      "notes": "Basic Gray/RGB, explicit approximate device CMYK, palette/alpha. Gradients, patterns, ICC and exact print color conversion pending.",
+      "target_symbols": [
+        "OfdColor",
+        "ColorSpaceDefinition"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "Colors",
+            "ColorErrors",
+            "DefaultColorSpace"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-converter",
@@ -7727,9 +7935,22 @@
           "name": "ImageMaker"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
+      "notes": "Selected per-page RGB preview for filled S/M/L/C polygons with basic colors/alpha/polygon clips. Text/image/stroke/curve/PDF/general renderer remains unsupported; no Java API parity.",
+      "target_symbols": [
+        "PolygonRasterizer"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/DrawingTests.cs",
+          "test_functions": [
+            "PreviewPixels",
+            "PreviewFailures"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
     },
     {
       "module": "ofdrw-converter",

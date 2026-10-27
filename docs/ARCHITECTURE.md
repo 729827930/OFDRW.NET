@@ -9,11 +9,15 @@ graph TD
     Packaging --> Reader
     Core --> Writer[Ofdrw.Writer]
     Packaging --> Writer
-    Reader --> CLI[Sample CLI / regression tests]
+    Font[Ofdrw.Font] --> Reader
+    Font --> Writer
+    Reader --> Graphics[Ofdrw.Graphics]
+    Graphics --> CLI[Sample CLI / regression tests]
+    Reader --> CLI
     Writer --> CLI
 ```
 
-The arrows show foundation dependencies feeding higher layers. The four libraries are ordinary C# projects; no Java process, JVM bridge, network service or database is part of execution.
+The arrows show foundation dependencies feeding higher layers. The six libraries are ordinary C# projects; no Java process, JVM bridge, network service or database is part of execution.
 
 ## Adaptation rather than API equivalence
 
@@ -36,14 +40,18 @@ Per-file partial mappings and remaining behavior are maintained in [inventory/mi
 
 Input is copied to a bounded in-memory ZIP snapshot; a caller-owned stream remains open by default, and the reader owns its snapshot. No entries are extracted to host paths. Case-sensitive canonical ZIP names reject traversal, backslashes, drive/URI syntax and duplicate entries. OFD references support `/`, `.`, and `..` inside the package, but cannot escape its root. Nonstandard fallback or case-insensitive path searches from the Java reader are not implemented.
 
-Before `ZipArchive` materializes entries, `ZipDirectoryGuard` checks classic central-directory extent/counts, validates record boundaries, and enforces the entry-count limit. ZIP64 and multi-disk structures are explicitly unsupported. The default compressed input bound is 100 MiB, individual uncompressed entry bound 64 MiB, aggregate declared uncompressed bound 256 MiB, entry count 10,000, and XML character bound 16 Mi characters. Individual reads also enforce actual output size. These are configurable input policies, not an exact process-memory or CPU-time budget; archive buffers and parsed object graphs consume additional memory. The writer is intended for trusted constructed content and does not impose the reader's input limits.
+Before `ZipArchive` materializes entries, `ZipDirectoryGuard` checks classic central-directory extent/counts, validates record boundaries, and enforces the entry-count limit. ZIP64 and multi-disk structures are explicitly unsupported. The default compressed input bound is 100 MiB, individual uncompressed entry bound 64 MiB, aggregate declared uncompressed bound 256 MiB, entry count 10,000, XML character bound 16 Mi characters, and XML nesting depth 256. Individual reads also enforce actual output size. These are configurable input policies, not an exact process-memory or CPU-time budget; archive buffers and parsed object graphs consume additional memory. The writer is intended for trusted constructed content and does not impose the reader's input limits.
 
 XML uses `System.Xml` / LINQ to XML with `DtdProcessing.Prohibit`, null resolver and a document-character bound. Serialization preserves finite double values using decimal expansion of roundtrip-formatted values. It does not reproduce original bytes or promise canonicalization suitable for signatures.
 
 `OfdPage` stores a copied XML document and returns copies, so unknown nodes survive that page-snapshot API. Other typed models are selected projections and their serializers omit unmodeled content. There is no whole-document edit/save API yet. Resource and signature paths are exposed without resolving a renderer, validating certificates or making authenticity claims.
 
-`FixedDocumentBuilder` allocates IDs across fonts, pages, layers and text objects. Caller-provided advances are per Unicode scalar, in millimetres. Missing advances are emitted as explicit uniform one-em advances (the supplied font size), since omitted OFD DeltaX means no horizontal movement; this is not measured spacing. Font metrics/shaping/fallback are not implemented. File output completes a sibling temporary archive before moving it to the target; existing targets are protected unless the caller explicitly requests overwrite. Stream writes can leave partial output on an IO failure, as expected for an output stream API.
+`FixedDocumentBuilder` allocates IDs across fonts, pages, layers and text objects. Caller-provided advances are per Unicode scalar, in millimetres. Embedded SFNT fonts now supply measured horizontal advances; name-only fonts retain explicit uniform one-em spacing. Shaping, kerning, outlines and fallback are not implemented. File output completes a sibling temporary archive before moving it to the target; existing targets are protected unless the caller explicitly requests overwrite. Stream writes can leave partial output on an IO failure, as expected for an output stream API.
 
 ## Second increment
 
 The resource/template/graphics increment adds immutable shared resource catalogs, page overlays, relative binary paths, bounded DrawParam inheritance, four-box areas, template declaration/reference models, stable page/layer sequences, affine coordinates and ordered graphic snapshots. The writer now registers drawing parameters, emits templates and interleaved text/path/image objects, and encodes caller RGB pixels as PNG. See [INCREMENT-02.md](INCREMENT-02.md) for source semantics, deliberate differences and remaining rendering/font dependencies.
+
+## Third increment
+
+`Ofdrw.Font` is a bounded managed SFNT metrics/cmap engine; `Ofdrw.Graphics` consumes ordered reader scenes and emits RGB for a strict filled-polygon subset. Basic colors, selected style precedence and explicit polygon clip coverage are real implementations; unported draw/clip/color features fail before preview output is created. Namespace compatibility is a per-reader exact allowlist, date compatibility an explicit calendar-format list, and XML nesting is bounded before graph copies. See [INCREMENT-03.md](INCREMENT-03.md) for supported behavior, strict options, licensed assets and independent packaged/reference validation.

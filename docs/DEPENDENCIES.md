@@ -85,3 +85,11 @@ Seven standalone font files exist under upstream test resources: `simhei-cut1.tt
 ## .NET adaptation decisions still required
 
 Use the BCL for bounded XML/ZIP/filesystem/numeric work already in scope. Before adding fonts, graphics, PDF, image decoders or cryptographic providers, record the exact .NET package/native artifact and version, primary license text and notices, transitives, platform support, redistribution model and behavior evidence. iText's [AGPL/commercial model](https://itextpdf.com/how-buy) and UJMP's observed LGPLv3 text require an explicit implementation/licensing decision for any later use or derived code. No commercial entitlements or blanket third-party redistribution clearance are asserted by this foundation.
+
+## Increment03 test-only tools and fonts
+
+No NuGet or third-party runtime package was added. The managed SFNT reader and polygon pipeline are original C# implementations from format specifications/selected source semantics. The product does not link Java, FontTools, Pillow or Poppler.
+
+Independent test tools were checked separately: FontTools 4.61.1 (MIT plus its external notices), Pillow 12.3.0 (MIT-CMU), installed Poppler utilities (Debian copyright records GPL-2 or GPL-3 and listed exceptions), and unmodified Liberation Sans (SIL-OFL-1.1). Exact installed notices are retained under [increment 03test-tool-notices](verification/increment-03-test-tool-notices/). Synthetic font outlines and PDF/vector/image fixtures are authored in this project; upstream fonts with unverified rights are not imported into that fixture set. Liberation bytes are used only in ignored local test outputs and are not committed.
+
+The original Java reference runs in an isolated test directory. [Its 10 public artifact coordinates and hashes](verification/increment-03-java-dependencies.json) are separate from product dependencies; the added transitive `bcutil-jdk18on:1.85` MIT notice was read and retained. No Maven credential settings, signing keys or publish/deploy phases are used. Test-tool evidence does not establish a complete future distributable license graph or clear all upstream embedded assets.

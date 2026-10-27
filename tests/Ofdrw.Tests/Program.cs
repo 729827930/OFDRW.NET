@@ -48,7 +48,7 @@ var tests = new (string Name, Action Run)[]
     ("ZIP central directory counts are checked before entry materialization", DirectoryCounts),
     ("ZIP preflight and BCL cannot select different EOCD records", AmbiguousEndRecord),
     ("ZIP64 and multidisk ZIP are explicitly unsupported", UnsupportedZip)
-}.Concat(IncrementTests.Cases).ToArray();
+}.Concat(IncrementTests.Cases).Concat(ThirdTests.Cases).Concat(DrawingTests.Cases).ToArray();
 
 var results = new List<XElement>();
 var failed = 0;

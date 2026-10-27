@@ -1,14 +1,31 @@
 # Validation history
 
-The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record describes the initial foundation milestone, not full OFDRW compatibility.
+The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment 02 current result
+## Increment 03 current acceptance
 
-Continued from local commit `208882c835c5133bad3d279480e3700fb2f3b108`, with the same pinned upstream and SDK/runtime. Release build passed with zero warnings/errors; **56/56 regression cases passed**. [Current test evidence](verification/increment-02-tests.xml), [increment scope and semantic comparison](INCREMENT-02.md), and [review history](REVIEW.md) record the new resource/template/path/image behavior. Initial 36-case evidence is retained below as historical evidence, not the current suite size.
+Continued from `2e4684bb0f6f4a2368c165d4197459641f6d105b`: **81/81 tests passed**, eight-project Release build with zero warnings/errors, **23 packaged acceptance steps passed**, and independent `gpt-6.1-sol` review passed with 81 tests plus clean apphost/error/pixel checks. Current implementation and remaining gaps are in [INCREMENT-03.md](INCREMENT-03.md).
+
+| Independent check | Observed scope |
+| --- | --- |
+| [Published CLI](verification/increment-03-acceptance.json) | Fresh directory and empty executable PATH, no source/JVM required; generate→reopen, measured font embedding, polygon PNG output, malicious/bad input and Unsupported/error exits |
+| [Independent tests](verification/increment-03-independent-tests.xml) / [CLI](verification/increment-03-independent-cli.json) / [depth](verification/increment-03-independent-depth-cli.json) | Fresh build81/81; 11 separate apphost commands plus targeted final deep-input rejection |
+| [Pinned Java reader](verification/increment-03-java-reference.json) | Actual original source opens four generated OFDs; direct text/page/font metadata and embedded red/green PNG decode |
+| [Licensed font](verification/increment-03-licensed-font.json) | Unmodified SIL-OFL-1.1 Liberation Sans, exact embedded bytes and horizontal advances checked against FontTools |
+| [PDF reference](verification/increment-03-pdf-reference.json) | Authored two-page input baseline parsed/text-extracted/rasterized by Poppler; not a .NET PDF conversion output |
+| [Compatibility fixtures](verification/increment-03-upstream-compatibility.json) | Nonpadded date reads by default/strict option rejects; exact legacy namespace reads only by opt-in |
+
+The malformed-ZIP apphost abort found by the first packaged run was fixed; [historical resolved failure](verification/increment-03-resolved-cli-failure.json) is retained alongside passing evidence. Current regression results are [here](verification/increment-03-tests.xml). No known unresolved test failure remains in the supported gate.
+
+Locally verified platform/runtime: Debian 13 linux-x64, SDK 10.0.403 / .NET 10.0.14. Windows, complete OFD visual rendering, realistic CJK/OTF/CFF, full schema validation, PDF conversion, full upstream Java tests, cryptographic interoperability and archival certification remain unverified or unsupported. Polygon output is an actual limited preview, not a general renderer. Current inventory is **60 Partial / 510 Pending / 0 Complete**, with 5 Partial and 9 Pending modules. The historical milestones below retain their original counts and limits.
+
+## Increment 02 historical result
+
+Continued from local commit `208882c835c5133bad3d279480e3700fb2f3b108`, with the same pinned upstream and SDK/runtime. Release build passed with zero warnings/errors; **56/56 regression cases passed**. [Historical test evidence](verification/increment-02-tests.xml), [increment scope and semantic comparison](INCREMENT-02.md), and [review history](REVIEW.md) record the new resource/template/path/image behavior. Initial 36-case evidence is retained below as historical evidence, not the current suite size.
 
 Independent `gpt-6.1-sol` re-review also built the final code with zero warnings/errors and passed **56/56** cases. [Independent current JUnit](verification/increment-02-independent-tests.xml). No blocking findings or unresolved prior P2 issues remained.
 
-The `create-graphics` CLI generated a native mixed OFD. Independent Python/Pillow checks validate PNG CRCs, dimensions, decompressed RGB scanline and exact decoded pixels; these checks do not render the OFD itself. No external font asset or runtime package was added. Current per-file counts are **44 Partial / 526 Pending / 0 Complete**; all 14 modules remain incomplete.
+The `create-graphics` CLI generated a native mixed OFD. Independent Python/Pillow checks validate PNG CRCs, dimensions, decompressed RGB scanline and exact decoded pixels; these checks do not render the OFD itself. No external font asset or runtime package was added. At that milestone per-file counts were **44 Partial / 526 Pending / 0 Complete**; all 14 modules remain incomplete.
 
 The separate PNG result is [verification/increment-02-png.json](verification/increment-02-png.json).
 
@@ -57,12 +74,12 @@ The CI definition runs build and tests on Linux and Windows, but no remote CI ru
 
 ## Unverified behavior
 
-No complete schema validator, Java-reader opening of .NET-generated output, external viewer visual comparison, PDF conversion, full upstream test suite, cryptographic interoperability, archive conformance certification or cross-platform execution has been established. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
+No complete schema validator, full external OFD viewer visual comparison, PDF conversion, full upstream test suite, cryptographic interoperability, archive conformance certification or cross-platform execution has been established. Selected Java-reader opening and image decoding are now established by increment 03; they are narrower than full visual fidelity. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
 
-All 14 modules remain incomplete: 3 have foundational partial behavior and 11 remain pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
+All 14 modules remain incomplete: currently 5 Partial / 9 Pending. Historical foundation and increment 02 had 3 Partial / 11 Pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
 
 ## Repository and environment boundary
 
 No applicable `/AGENTS.md`, `/workspace/AGENTS.md`, or files in `/workspace/.agents/skills` were present at setup; no `AGENTS.md` or `.agents/skills` was found in the pinned public source. This repository now contains its own [AGENTS.md](../AGENTS.md) for follow-on work.
 
-Implementation, generated artifacts and Git history are confined to `/workspace/OFDRW.NET`. The public reference checkout is `/workspace/ofdrw-upstream-reference`; the SDK is separate under `/workspace/.toolchains/dotnet`. No unrelated application repository or its data, credentials or database services were read or copied. No NuGet publishing or deployment was performed. Initial work is prepared as a local independent Git repository; GitHub upload requires the parent task's verified exact new private repository address.
+Project implementation and Git history are confined to `/workspace/OFDRW.NET`; disposable native/Java/PDF acceptance directories are under task-specific `/tmp` paths. The public reference checkout is `/workspace/ofdrw-upstream-reference`; the SDK is separate under `/workspace/.toolchains/dotnet`. No unrelated application repository or its data, credentials or database services were read or copied. No NuGet publishing or deployment was performed. Initial work is prepared as a local independent Git repository; GitHub upload requires the parent task's verified exact new private repository address.
