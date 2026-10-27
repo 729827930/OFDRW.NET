@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "circle",
+      "cubics": 8,
+      "maximumRelativeRadiusError": 4.245260053492572e-06
+    },
+    {
+      "case": "corrected-radii",
+      "cubics": 8,
+      "maximumRelativeRadiusError": 4.245260053492572e-06
+    },
+    {
+      "case": "rotated-ellipse",
+      "cubics": 8,
+      "maximumRelativeRadiusError": 4.245260053492572e-06
+    }
+  ]
+}

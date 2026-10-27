@@ -140,7 +140,7 @@ try:
     assert hashlib.sha256((clean / "simple.ofd").read_bytes()).hexdigest() == original_hash
     cli("render-polygons", "simple.ofd", "1", "4", "4", "unsupported.png", expected=1)
     assert not (clean / "unsupported.png").exists()
-    cli("convert-pdf", "simple.ofd", "unsupported.pdf", expected=3)
+    cli("convert-pdf", "simple.ofd", "unsupported.pdf", expected=1)
     assert not (clean / "unsupported.pdf").exists()
     (clean / "malformed.ofd").write_bytes(b"not a zip")
     cli("inspect", "malformed.ofd", expected=1)

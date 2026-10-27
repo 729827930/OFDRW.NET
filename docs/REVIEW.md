@@ -60,3 +60,21 @@ Final independent suite: **99/99 passed**, [JUnit](verification/increment-04-ind
 Independent FontTools matched all commands/coordinates for26 real glyph occurrences in both the [renamed CJK fixture](verification/increment-04-independent-fixture-outlines.json) and [full original](verification/increment-04-independent-original-outlines.json); [13 real TrueType bounds](verification/increment-04-independent-ttf-bounds.json) matched. The reviewer verified the OFL provenance/hashes/renaming/copyright and final native99, packaged23, drawing16 evidence. No remaining blocking finding was reported after the scene-preflight fix.
 
 The initial2x pixel gate failure was preserved and fixed with4x sampling without lowering the threshold. Source review and independent tools support the stated drawing slice; they do not establish complete CJK language shaping, arbitrary-font safety/conformance, exact raster parity, full Java rendering, PDF conversion, Windows/macOS acceptance or complete OFDRW compatibility. Current claims and limits are in [INCREMENT-04.md](INCREMENT-04.md).
+
+
+## Increment05 independent review: searchable vector PDF
+
+The separate `gpt-6.1-sol` reviewer examined the original BCL PDF object/xref writer, Type3/ToUnicode glyph programs, text cursor/font-group changes, path/stroke/arc conversion, PNG/JPEG handling, compound clip masks, notice preservation, unsupported features and final source/evidence/docs. The reviewer made no source or Git edits. Findings addressed include:
+
+- Lossy fixed-decimal PDF numbers: lossless formatting plus explicit lower/upper bounds and physical-page bounds prevent silent zero coordinates.
+- Repeated large CharProcs: cached by font/glyph and shared across Unicode encodings; content/decoding work is charged.
+- Missing JPEG quant/Huffman tables and empty scan acceptance: table structure/reference and scan checks added. Full entropy/IDCT decoding remains explicitly outside scope.
+- PNG intrinsic SMask replacing outer clip SMask: isolated transparency image Forms preserve both, and apply object opacity once.
+- A spurious extraction space at the255-code boundary: one BT/cursor persists across Tf changes. Both pypdf and Poppler recover the independent300-code case exactly.
+- Unsupported variable/color/SVG/bitmap font appearances now reject rather than use incomplete base outlines.
+- The d1→d0 improvement is documented as an observed Poppler rendering/cache-mode difference, not a proven PDF-spec/root-cause diagnosis. Reused d0 programs preserve caller color/opacity independently. The separate blue-text-clip oracle correction is identified as a test issue.
+- ApplicationBox display clipping is applied; entirely outside clips yield blank physical pages. ContentBox/BleedBox and unported active/parent DrawParam fields reject without output.
+
+Final independent **117/117 passed**: [JUnit](verification/increment-05-independent-tests.xml). Own fresh publish passed [12 empty-PATH apphost commands](verification/increment-05-independent-cli.json) with exact CJK/ffi/TrueType text, OFL/copyright metadata, JPEG, opacity/clip pixels, font-code grouping and protected/malformed/Unsupported behavior. [Five mask probes](verification/increment-05-independent-mask-pixels.json), [colored reused-glyph pixels](verification/increment-05-independent-colored-text.json), [arc accuracy](verification/increment-05-independent-arcs.json), [font-group extraction](verification/increment-05-independent-font-shards.json), and [six final area/DrawParam probes](verification/increment-05-independent-area-parameters.json) passed.
+
+The reviewer verified copied native117/0failures, packaged23, PDF51 and prior drawing16 results and final documentation. No blocking finding remained. Final inventory68Partial/502Pending/0Complete and5Partial/9Pending modules was confirmed. The review preserves explicit limits: Type3 outlines are not binarySFNT embedding, JPEG validation is structural, and Windows/other viewers/full conformance remain unaccepted. [Current scope](INCREMENT-05.md).

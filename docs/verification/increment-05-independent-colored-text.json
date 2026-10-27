@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "opaqueBlackPixels": 9587,
+  "reusedGlyphColorAlphaPixels": 8882,
+  "expectedColor": [
+    217,
+    147,
+    127
+  ],
+  "charProcOperator": "d0",
+  "popplerStderr": ""
+}

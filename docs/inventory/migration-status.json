@@ -16,11 +16,11 @@
     },
     "ofdrw-font": {
       "status": "Partial",
-      "notes": "Bounded managed SFNT metrics/cmap4/12 plus unhinted glyf composites/CFF1 CID Type2 outlines and explicitly opt-in Latin/Han GSUB liga + GPOS kern subset. Full shaping/ccmp/locl/BiDi/marks/variations/TTC/WOFF/Type1 and environment fonts remain pending."
+      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending."
     },
     "ofdrw-converter": {
       "status": "Partial",
-      "notes": "Bounded native RGB/PNG preview for filled S/M/L/Q/B/C paths, embedded glyf/CFF text, selected CGTransform clusters and 8-bit noninterlaced PNG with style/alpha/polygon clips. Strokes/arcs/general clipping/color management/PDF conversions pending."
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, paths/strokes/arcs, filledPath/Text clip unions/intersections, PNG alpha and structurally validated JPEG DCT passthrough; native limited RGB preview retained. No PDF/A/UA, binarySFNT embedding, full JPEG entropy decoder, general visual/API parity or PDF import."
     }
   },
   "files": {
@@ -766,7 +766,7 @@
       "target_symbols": [
         "ResolveDrawingParameters"
       ],
-      "notes": "Selected Relative inheritance fields and raw color snapshots; cycle/missing/depth errors explicit. Full typed graphic resolution remains pending.",
+      "notes": "Selected Relative inheritance fields and raw color snapshots; cycle/missing/depth errors explicit. Full typed graphic resolution remains pending. Writer and PDF now apply selected Cap/Join/DashPattern/DashOffset/MiterLimit and stroked paths.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
@@ -774,6 +774,12 @@
             "DrawingParameterInheritance",
             "DrawingParameterCycles",
             "WriterParameters"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "Strokes"
           ]
         }
       ],
@@ -1000,13 +1006,20 @@
       "target_symbols": [
         "ClipSet"
       ],
-      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation.",
+      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "ClipTransforms",
             "ClipUnsupported"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "Clips",
+            "Alpha"
           ]
         }
       ],
@@ -1019,12 +1032,19 @@
         "ClipSet",
         "PolygonClip"
       ],
-      "notes": "Area union retained/evaluated for selected polygon subset; full clip geometry/rendering pending.",
+      "notes": "Area union retained/evaluated for selected polygon subset; full clip geometry/rendering pending. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
           "test_functions": [
             "ClipGroups"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "Clips",
+            "Alpha"
           ]
         }
       ],
@@ -1037,7 +1057,7 @@
         "ClipSet",
         "PolygonClip"
       ],
-      "notes": "Clip-group intersection and TransFlag for supported polygons; full path/text/stroke clipping pending.",
+      "notes": "Clip-group intersection and TransFlag for supported polygons; full path/text/stroke clipping pending. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
@@ -1045,6 +1065,13 @@
             "ClipGroups",
             "ClipTransforms",
             "ClipUnsupported"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "Clips",
+            "Alpha"
           ]
         }
       ],
@@ -1282,6 +1309,77 @@
         }
       ],
       "evidence_scope": "Selected writer/renderer adaptation, explicit scalar-boundary validation; UTF-16 is documented in INCREMENT-04.md. Not full supplementary or Java converter parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/PdfExporter.cs",
+      "target_symbols": [
+        "PdfExporter"
+      ],
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "VectorPdf",
+            "Xref",
+            "MultipleDocuments",
+            "AtomicFailure",
+            "Unsupported",
+            "FontFailures",
+            "Numbers",
+            "FontShards",
+            "Alpha",
+            "Clips",
+            "Strokes"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected real PDF output independently parsed/rendered/text/layout/pixel-checked by pypdf/Poppler/Pillow and reviewed by sol; details INCREMENT-05.md. No complete API/visual parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/export/PDFExporterPDFBox.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/PdfExporter.cs",
+      "target_symbols": [
+        "PdfExporter"
+      ],
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "VectorPdf",
+            "Xref",
+            "MultipleDocuments",
+            "AtomicFailure",
+            "Unsupported",
+            "FontFailures",
+            "Numbers",
+            "FontShards",
+            "Alpha",
+            "Clips",
+            "Strokes"
+          ]
+        }
+      ],
+      "evidence_scope": "Selected real PDF output independently parsed/rendered/text/layout/pixel-checked by pypdf/Poppler/Pillow and reviewed by sol; details INCREMENT-05.md. No complete API/visual parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/NamingTable.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target_symbols": [
+        "SfntFont"
+      ],
+      "notes": "Original specification-based bounded Unicode name lookup, preferred US English and selected copyright/license metadata. No copied Apache font parser source. Legacy encodings/full localized-name API and table mutation pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FifthTests.cs",
+          "test_functions": [
+            "FontNames"
+          ]
+        }
+      ],
+      "evidence_scope": "Audited CJK notices and malformed bounds plus PDF notice metadata independently checked. Does not treat a font declaration or OS2 flags as rights clearance."
     }
   }
 }

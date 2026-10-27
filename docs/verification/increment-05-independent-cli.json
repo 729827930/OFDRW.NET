@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "args": [
+        "create-pdf-sample",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+        "sample.ofd",
+        "/tmp/ofdrw-independent-fifth/final-clean-cli/authored.jpg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect",
+        "sample.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "sample.ofd",
+        "sample.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-independent-fifth/font-group-boundary/long.ofd",
+        "long.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "shared.ofd",
+        "shared.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "sample.ofd",
+        "sample.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "PDF target already exists."
+    },
+    {
+      "args": [
+        "create",
+        "name-only.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "name-only.ofd",
+        "name-only.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF text requires an embedded font; system fallback is unsupported."
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "annotation.ofd",
+        "annotation.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF export does not support Document property/child."
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "action.ofd",
+        "action.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF export does not support Page property/child."
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-independent-fifth/mask-jpeg-inputs/jpeg-empty-entropy.ofd",
+        "bad-jpeg.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "JPEG scan references a missing quantization table."
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "malformed.ofd",
+        "malformed.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Missing ZIP end-of-central-directory record."
+    }
+  ],
+  "texts": [
+    "中文绘制测试\nAV office",
+    "你好世界"
+  ],
+  "fontMode": "Type3 vector programs plus ToUnicode",
+  "fullOflNoticeRetained": true,
+  "page2Pixels": {
+    "(80, 280)": [
+      255,
+      255,
+      255
+    ],
+    "(180, 280)": [
+      220,
+      0,
+      0
+    ],
+    "(280, 280)": [
+      255,
+      255,
+      255
+    ],
+    "(380, 490)": [
+      255,
+      191,
+      191
+    ],
+    "(500, 490)": [
+      255,
+      255,
+      255
+    ],
+    "(100, 490)": [
+      255,
+      0,
+      0
+    ],
+    "(250, 490)": [
+      0,
+      255,
+      0
+    ]
+  },
+  "fontGroupBoundaryCharacters": 300,
+  "sharedUnicodeCodes": 300,
+  "sharedFontGroups": 2,
+  "sharedVectorPrograms": 1,
+  "pdfSha256": "824543181e7fccdccf1c030e5085c3939cda6c8f5633678e52edea08431c461d",
+  "popplerStderr": ""
+}

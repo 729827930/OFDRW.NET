@@ -4,27 +4,29 @@ using System.Text;
 
 namespace Ofdrw.Writer;
 
-/// <summary>Minimal managed RGB8 PNG encoder. No third-party codec, color management, or image decoding.</summary>
+/// <summary>Minimal managed RGB8/RGBA8 PNG encoder. No third-party codec, color management, or image decoding.</summary>
 public static class PngEncoder
 {
-    public static byte[] EncodeRgb(int width, int height, ReadOnlySpan<byte> pixels)
+    public static byte[] EncodeRgb(int width, int height, ReadOnlySpan<byte> pixels) => Encode(width,height,pixels,3);
+    public static byte[] EncodeRgba(int width, int height, ReadOnlySpan<byte> pixels) => Encode(width,height,pixels,4);
+    private static byte[] Encode(int width, int height, ReadOnlySpan<byte> pixels, int channels)
     {
         if (width <= 0 || height <= 0 || (long)width * height > 16 * 1024 * 1024)
             throw new ArgumentOutOfRangeException(nameof(width), "PNG dimensions must be positive and at most 16M pixels.");
-        if (pixels.Length != (long)width * height * 3) throw new ArgumentException("RGB buffer length must equal width * height * 3.", nameof(pixels));
+        if (pixels.Length != (long)width * height * channels) throw new ArgumentException("RGB buffer length must equal width * height * channels.", nameof(pixels));
         using var output = new MemoryStream();
         output.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
         var header = new byte[13];
         BinaryPrimitives.WriteUInt32BigEndian(header, (uint)width);
         BinaryPrimitives.WriteUInt32BigEndian(header.AsSpan(4), (uint)height);
-        header[8] = 8; header[9] = 2; // 8 bits per channel, truecolor RGB.
+        header[8] = 8; header[9] = channels==3?(byte)2:(byte)6; // 8 bits per channel, truecolor RGB.
         Chunk(output, "IHDR", header);
         using var data = new MemoryStream();
         using (var zlib = new ZLibStream(data, CompressionLevel.Optimal, true))
             for (var row = 0; row < height; row++)
             {
                 zlib.WriteByte(0); // PNG filter None.
-                zlib.Write(pixels.Slice(row * width * 3, width * 3));
+                zlib.Write(pixels.Slice(row * width * channels, width * channels));
             }
         Chunk(output, "IDAT", data.ToArray());
         Chunk(output, "IEND", []);

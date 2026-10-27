@@ -11,3 +11,5 @@ docs/verification/increment-03-test-tool-notices/** -text -whitespace
 *.otf binary
 docs/verification/increment-04-test-tool-notices/** -text -whitespace
 tests/Ofdrw.Tests/Fixtures/LicensedFonts/OFL.txt -text -whitespace
+docs/verification/increment-05-test-tool-notices/** -text -whitespace
+src/Ofdrw.Converter/Licenses/** -text -whitespace

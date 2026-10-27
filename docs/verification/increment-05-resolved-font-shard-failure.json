@@ -1,0 +1,10 @@
+{
+  "sourceLength": 300,
+  "pypdfLength": 301,
+  "pypdfExact": false,
+  "popplerExact": true,
+  "popplerLength": 300,
+  "pypdfBoundary": "'\u4efa\u4efb\u4efc\u4efd\u4efe \u4eff\u4f00\u4f01\u4f02\u4f03\u4f04\u4f05\u4f06\u4f07'",
+  "popplerBoundary": "'\u4efa\u4efb\u4efc\u4efd\u4efe\u4eff\u4f00\u4f01\u4f02\u4f03\u4f04\u4f05\u4f06\u4f07\u4f08'",
+  "fontGroups": 2
+}

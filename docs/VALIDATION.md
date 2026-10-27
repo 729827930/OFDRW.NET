@@ -2,9 +2,19 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment 04 current acceptance
+## Increment05 current acceptance
 
-Continues from `0f134a2cd301f8153a1dbdea9ce4630455c6b1ce` with the same upstream pin and toolchain. **99/99 final .NET regressions passed**, eight-project Release build zero warnings/errors; **23 existing clean packaged steps and 16 new drawing commands passed**. Current scope and reproduction are in [INCREMENT-04.md](INCREMENT-04.md).
+Continues from `e65aeaa2e7ca5ff23c52f7fcf4943afcac29e514`. Nine-project Release build zero warnings/errors; **117/117 regressions**, **23 packaged steps**, **51 PDF CLI/tool checks** and16 prior drawing regressions passed. [Current scope/reproduction](INCREMENT-05.md), [tests](verification/increment-05-tests.xml), [publish gate](verification/increment-05-acceptance.json), [PDF](verification/increment-05-pdf-acceptance.json), [drawing regression](verification/increment-05-drawing-regression.json).
+
+The clean published apphost generated/reopened real CJK OFD and exported actual PDF1.7. pypdf/Poppler independently recover exact Chinese/ffi text, dimensions and all4 pages from2 document bodies. Vector Type3 fonts carry ToUnicode and reused CharProcs; only small real image objects are present, not a page bitmap. Full pinned Noto and its licensed derivative render identically; TrueType2048-UPM also parses/renders. Chinese/Latin/text-clip mask IoUs=.984773/.964947/.966287 at unchanged≥.95 and one-pixel gates. Arc accuracy, dash phase, opposite-winding Area unions/Clip intersections, object×PNG alpha, JPEG pixels, ApplicationBox clipping, protected outputs and Unsupported/malformed inputs are checked. JPEG remains structural DCT passthrough, not entropy/IDCT decoding. Type3 outline programs are not binarySFNT embedding.
+
+[Review](REVIEW.md) records independent sol source/tests/publish/pixel checks. [Resolved findings](verification/increment-05-resolved-findings.json) preserves numeric, mask, font-group, observed glyph-mode rendering and oracle fixes. No known final supported-gate failure remains. Native `render` retains its narrower scope.
+
+Actual runtime: Debian13 linux-x64, SDK10.0.403 / .NET10.0.14. Windows/macOS/other viewers, complete OFD/schema/visual compatibility, full codecs/fonts/complex shaping, PDF/A/UA, full upstream tests and cryptographic interoperability remain unrun or unsupported. No publication/deployment/push. **68 Partial / 502 Pending / 0 Complete**,5 Partial/9 Pending modules. Historical counts/limits below apply to their own milestone.
+
+## Increment 04 historical acceptance
+
+Continues from `0f134a2cd301f8153a1dbdea9ce4630455c6b1ce` with the same upstream pin and toolchain. **99/99 final .NET regressions passed**, eight-project Release build zero warnings/errors; **23 existing clean packaged steps and 16 new drawing commands passed**. That milestone and reproduction are in [INCREMENT-04.md](INCREMENT-04.md).
 
 | Evidence | Actual scope |
 | --- | --- |
@@ -18,7 +28,7 @@ Continues from `0f134a2cd301f8153a1dbdea9ce4630455c6b1ce` with the same upstream
 
 The [first2x pixel gate failure](verification/increment-04-resolved-aa-failure.json) is preserved. Supersampling changed to4x and the threshold was kept; final gate passes. [Resolved findings](verification/increment-04-resolved-findings.json) also records the malformed test-generator issue. No known unresolved final supported-gate failure remains.
 
-Actual platform: Debian13 linux-x64, SDK10.0.403 / .NET10.0.14, framework-dependent publish. Windows/macOS, full schema/visual conformance, complete font/complex shaping, full upstream tests, PDF conversion and cryptographic/archival interoperability remain unrun or unsupported. No NuGet publication/deployment or remote push. Current inventory: **65 Partial / 505 Pending / 0 Complete**,5 Partial/9 Pending modules. Historical sections retain their original counts and limitations.
+Actual platform: Debian13 linux-x64, SDK10.0.403 / .NET10.0.14, framework-dependent publish. Windows/macOS, full schema/visual conformance, complete font/complex shaping, full upstream tests, PDF conversion and cryptographic/archival interoperability remain unrun or unsupported. No NuGet publication/deployment or remote push. At increment04 the inventory was **65 Partial / 505 Pending / 0 Complete**,5 Partial/9 Pending modules. Historical sections retain their original counts and limitations.
 
 ## Increment 03 historical acceptance
 
@@ -92,7 +102,7 @@ The CI definition runs build and tests on Linux and Windows, but no remote CI ru
 
 ## Unverified behavior
 
-No complete schema validator, full external OFD viewer visual comparison, PDF conversion, full upstream test suite, cryptographic interoperability, archive conformance certification or cross-platform execution has been established. Selected Java-reader opening and image decoding are now established by increment 03; they are narrower than full visual fidelity. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
+Complete schema/visual parity, full upstream tests, cryptographic/archive certification and cross-platform execution remain unestablished. Selected Java-reader opening/image decoding were established by increment03; selected searchable vector PDF export and independent rendering are now established by increment05. These are narrower than complete visual/API fidelity. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
 
 All 14 modules remain incomplete: currently 5 Partial / 9 Pending. Historical foundation and increment 02 had 3 Partial / 11 Pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
 

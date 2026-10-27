@@ -68,7 +68,7 @@ internal static class FourthTests
         Equal(true,run.Glyphs[0].Advance<f.GetGlyphMetrics(f.GetGlyphId('A')).AdvanceWidth);
         Equal(6000d,f.ShapeSimpleHorizontal("中文绘制测试",1000,"hani").Advance);
     }
-    private static byte[] WithTable(byte[] input,string tag,byte[] replacement)
+    internal static byte[] WithTable(byte[] input,string tag,byte[] replacement)
     {
         var tables=new SortedDictionary<string,byte[]>(StringComparer.Ordinal);var count=BinaryPrimitives.ReadUInt16BigEndian(input.AsSpan(4));
         for(var i=0;i<count;i++){var at=12+i*16;var name=System.Text.Encoding.ASCII.GetString(input,at,4);var offset=(int)BinaryPrimitives.ReadUInt32BigEndian(input.AsSpan(at+8));var length=(int)BinaryPrimitives.ReadUInt32BigEndian(input.AsSpan(at+12));tables[name]=input.AsSpan(offset,length).ToArray();}

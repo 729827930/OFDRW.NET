@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="../Ofdrw.Graphics/Ofdrw.Graphics.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Licenses/OFL-1.1.txt" /></ItemGroup>
+</Project>

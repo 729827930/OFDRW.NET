@@ -67,10 +67,10 @@
       "test_java_files": 1,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Bounded managed SFNT metrics/cmap4/12 plus unhinted glyf composites/CFF1 CID Type2 outlines and explicitly opt-in Latin/Han GSUB liga + GPOS kern subset. Full shaping/ccmp/locl/BiDi/marks/variations/TTC/WOFF/Type1 and environment fonts remain pending.",
+      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending.",
       "file_status_counts": {
-        "Pending": 14,
-        "Partial": 9,
+        "Pending": 13,
+        "Partial": 10,
         "Complete": 0
       },
       "direct_internal_dependencies": [
@@ -176,10 +176,10 @@
       "test_java_files": 51,
       "non_java_src_files": 43,
       "status": "Partial",
-      "notes": "Bounded native RGB/PNG preview for filled S/M/L/Q/B/C paths, embedded glyf/CFF text, selected CGTransform clusters and 8-bit noninterlaced PNG with style/alpha/polygon clips. Strokes/arcs/general clipping/color management/PDF conversions pending.",
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, paths/strokes/arcs, filledPath/Text clip unions/intersections, PNG alpha and structurally validated JPEG DCT passthrough; native limited RGB preview retained. No PDF/A/UA, binarySFNT embedding, full JPEG entropy decoder, general visual/API parity or PDF import.",
       "file_status_counts": {
-        "Pending": 84,
-        "Partial": 2,
+        "Pending": 82,
+        "Partial": 4,
         "Complete": 0
       },
       "direct_internal_dependencies": [

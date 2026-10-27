@@ -30,6 +30,33 @@ try
         if (args.Length == 4 && args[3] != "--shape") throw new ArgumentException("Unknown font-probe option.");
         Console.WriteLine(JsonSerializer.Serialize(new { font.UnitsPerEm, glyphs, shaped })); return 0;
     }
+    if (args.Length is 3 or 4 && args[0] == "create-pdf-sample")
+    {
+        using var fontInput = File.OpenRead(args[1]);
+        var document = new FixedDocumentBuilder(new DocumentInfo("pdf-native-sample", Title: "中文矢量 PDF"),new Box(0,0,120,80));
+        var font = document.AddEmbeddedFont("Ofdrw Test CJK",Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));
+        var image = document.AddRgbImage(2,1,[255,0,0,0,255,0]);
+        var rgba = document.AddRgbaImage(2,1,[255,0,0,128,0,255,0,128]);
+        var dashed = document.AddDrawingParameters(lineWidth:1.5,cap:"Round",join:"Round",dashPattern:[3,2],dashOffset:1);
+        document.AddPage().AddShapedText("中文绘制测试",new Box(8,4,104,20),font,10,y:13,script:"hani")
+            .AddShapedText("AV office",new Box(8,25,104,15),font,8,y:10)
+            .AddPath(PathData.Parse("M 0 10 A 10 10 0 0 1 20 10 A 10 10 0 0 1 0 10 C"),new Box(8,46,24,24),fill:true,strokeColor:new(0,0,0),fillColor:new(0,70,220),style:new(LineWidth:0.5))
+            .AddPath(PathData.Parse("M 0 2 L 30 2 L 30 15 L 0 15"),new Box(48,46,40,24),strokeColor:new(0,0,0),style:new(DrawParameter:dashed));
+        System.Xml.Linq.XElement Area(string path) => ClipSet.Polygon(PathData.Parse(path)).ToXml().Element(OfdXml.Namespace+"Clip")!.Element(OfdXml.Namespace+"Area")!;
+        var union = new ClipSet(OfdXml.Element("Clips",OfdXml.Element("Clip",Area("M 0 0 L 15 0 L 15 20 L 0 20 C"),Area("M 10 0 L 10 20 L 25 20 L 25 0 C")),OfdXml.Element("Clip",Area("M 5 0 L 30 0 L 30 20 L 5 20 C"))));
+        var textClip = new ClipSet(OfdXml.Element("Clips",OfdXml.Element("Clip",OfdXml.Element("Area",OfdXml.Element("Text",new System.Xml.Linq.XAttribute("Font",font),new System.Xml.Linq.XAttribute("Size",12),new System.Xml.Linq.XAttribute("Fill",true),new System.Xml.Linq.XAttribute("Stroke",false),OfdXml.Element("TextCode",new System.Xml.Linq.XAttribute("X",0),new System.Xml.Linq.XAttribute("Y",13),new System.Xml.Linq.XAttribute("DeltaX",12),"中文"))))));
+        var page2 = document.AddPage(new Box(20,30,120,80)).AddShapedText("你好世界",new Box(28,34,104,18),font,10,y:13,script:"hani")
+            .AddPath(PathData.Parse("M 0 0 L 40 0 L 40 20 L 0 20 C"),new Box(28,58,40,20),stroke:false,fill:true,fillColor:new(220,0,0),style:new(Clips:union))
+            .AddPath(PathData.Parse("M 0 0 L 40 0 L 40 22 L 0 22 C"),new Box(80,55,40,22),stroke:false,fill:true,fillColor:new(0,70,220),style:new(Clips:textClip))
+            .AddImage(image,new Box(28,86,30,12)).AddImage(rgba,new Box(65,86,30,12),new(Alpha:128,Clips:ClipSet.Polygon(PathData.Parse("M 0 0 L 15 0 L 15 12 L 0 12 C"))));
+        if(args.Length==4)
+        {
+            using var input=File.OpenRead(args[3]);using var imageBytes=new MemoryStream();var buffer=new byte[81920];int read;
+            while((read=input.Read(buffer))!=0){if(imageBytes.Length+read>32*1024*1024)throw new InvalidDataException("Encoded image byte limit exceeded.");imageBytes.Write(buffer,0,read);}var encoded=imageBytes.ToArray();
+            var jpeg=document.AddEncodedImage(encoded,"JPEG");page2.AddImage(jpeg,new Box(102,86,30,12));
+        }
+        document.Write(args[2]);Console.WriteLine($"Created {Path.GetFullPath(args[2])}");return 0;
+    }
     if (args.Length == 3 && args[0] == "create-drawing")
     {
         var document = new FixedDocumentBuilder(new DocumentInfo("native-cjk-drawing", Title: "中文绘制测试"), new Box(0, 0, 120, 80));
@@ -68,9 +95,12 @@ try
         using var output = new FileStream(args[5], FileMode.CreateNew, FileAccess.Write); output.Write(png);
         Console.WriteLine($"Rendered filled polygon preview {Path.GetFullPath(args[5])}"); return 0;
     }
-    if (args.Length > 0 && args[0] is "convert-pdf" or "convert-to-pdf")
+    if (args.Length >= 3 && args[0] is "convert-pdf" or "convert-to-pdf")
     {
-        Console.Error.WriteLine("Unsupported: PDF conversion has not been implemented."); return 3;
+        var parsing = new OfdParsingOptions();
+        foreach(var option in args.Skip(3))parsing=option switch {"--legacy-namespace"=>parsing with{AllowLegacyNamespace=true},"--strict-dates"=>parsing with{AllowNonPaddedDates=false},_=>throw new ArgumentException($"Unknown convert-pdf option: {option}.")};
+        using var reader = OfdReader.Open(args[1],parsing:parsing); Ofdrw.Converter.PdfExporter.Write(reader, args[2]);
+        Console.WriteLine($"Exported {Path.GetFullPath(args[2])}"); return 0;
     }
     if (args.Length == 2 && args[0] == "create-graphics")
     {
@@ -125,7 +155,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)

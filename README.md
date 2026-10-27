@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第四批真实中文轮廓、选定整形/绘制与打包验收增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第五批可搜索矢量 OFD→PDF 导出与独立验收增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -13,6 +13,7 @@
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
+| `Ofdrw.Converter` | 实际 OFD→PDF1.7：Type3 矢量字形/Unicode、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
 | `Ofdrw.Graphics` | 4 倍采样页面预览：填充直线/二次/三次曲线、内嵌字体文字、选定 PNG、样式/透明度/多边形裁剪；其余明确 Unsupported |
 | `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字 |
 
@@ -58,17 +59,18 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 ## 明确的边界
 
-尚未完成布局、完整字体/复杂整形、描边/弧线/通用图形栅格化、通用图片解码、完整裁剪/ICC/渐变、通用 PDF/图片/HTML/SVG 转换、合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
+尚未完成布局、完整字体/复杂整形、通用图形栅格化（原生预览的描边/弧线仍待实现）、通用图片解码、完整裁剪/ICC/渐变、完整 PDF 导入/导出及通用图片/HTML/SVG 转换、合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
 
 读取器默认要求 OFD 2016 命名空间；可用 `inspect --legacy-namespace` 精确接纳旧 URI `http://www.ofdspec.org`，拒绝 URI 前缀冒充、空命名空间及混杂模式。日期默认兼容非补零年月日，`--strict-dates` 保留严格模式；不做模糊区域设置解析。经典单磁盘 ZIP 可读；ZIP64、多磁盘 ZIP 和自解压/带额外尾部结构的 ZIP 不在本阶段支持范围。未知页面节点可从该页的 XML 快照取回，但高层模型不是任意文档无损编辑器；`FixedDocumentBuilder` 只生成新文档。
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 99 项回归、23 步既有与 16 个新增绘制命令的本地发布目录验收及独立复审。真实中文 CFF 字形与完整 Noto CJK OTF 已用于原生 OFD 生成/重读/PNG 绘制；FontTools、HarfBuzz、FreeType 和隔离 Java 读取器提供独立对照。当前是有像素容差的选定绘制切片；完整 OFD 视觉、复杂整形、PDF 转换、Windows、完整模式验证和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与未测范围。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 117 项回归、23 步发布目录验收、51 个 PDF CLI/独立工具检查及 16 个既有绘制回归检查。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
-- [第四批真实中文/OTF 绘制、独立验收及恢复](docs/INCREMENT-04.md)
+- [第五批可搜索矢量 PDF、实际验收及恢复](docs/INCREMENT-05.md)
+- [第四批真实中文/OTF 绘制历史](docs/INCREMENT-04.md)
 - [第三批历史范围与验收](docs/INCREMENT-03.md)
 - [第二批增量、语义差异及恢复步骤](docs/INCREMENT-02.md)
 - [上游精确来源与可复现清单](docs/UPSTREAM.md)
@@ -79,7 +81,7 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 这是全新目录、独立 Git 仓库。未混入其他业务工程、数据或凭据。仓库未配置 NuGet 发布或部署流程。
 
-`render-polygons <input.ofd> <page> <width> <height> <new.png>` 仅接受选定的无描边、纯色 S/M/L/C 多边形页面及可支持的裁剪。文字、图片、曲线、描边和复杂裁剪会返回错误并不生成输出；它不是通用 OFD 转图片器。`convert-pdf` 明确返回 Unsupported（退出码 3）。历史范围见第三批说明，当前扩展见第四批说明。
+`render-polygons <input.ofd> <page> <width> <height> <new.png>` 仅接受选定的无描边、纯色 S/M/L/C 多边形页面及可支持的裁剪。文字、图片、曲线、描边和复杂裁剪会返回错误并不生成输出；它不是通用 OFD 转图片器。`convert-pdf` 已实现下面所述的有限 PDF 导出。历史范围见第三批说明，当前 PDF 扩展见第五批说明。
 
 
 `create-drawing <licensed-font.otf> <new.ofd>` 生成真实中文/ffi 连字/字距、曲线和 PNG 的绘制样例；`render <input.ofd> <page> <width> <height> <new.png>` 绘制选定页面子集。可直接使用仓库 [OFL 测试字体](tests/Ofdrw.Tests/Fixtures/LicensedFonts/)，其版权/完整许可/固定来源和重命名派生记录单独保留，不适用代码的 MIT 许可。完整原字体也做了实际导入绘制，但未将 16 MiB 原文件提交。
@@ -90,3 +92,14 @@ dotnet run --project samples/Ofdrw.Cli -- render artifacts/drawing.ofd 1 960 640
 ```
 
 描边、弧线、复杂裁剪、未内嵌字体或缺字、JPEG 等格式会明确报错并不创建输出。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。完整可用范围与复现实验见第四批说明。
+
+
+PDF 导出可以直接运行：
+
+```sh
+dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf input.ofd artifacts/output.pdf
+dotnet run --project samples/Ofdrw.Cli -c Release -- create-pdf-sample tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf artifacts/pdf-sample.ofd
+dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/pdf-sample.ofd artifacts/pdf-sample.pdf
+```
+
+当前 PDF 保存可搜索的 Type3 矢量字形与 ToUnicode、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 以结构检查后的 DCT 数据透传，尚无完整熵/像素解码与任意损坏文件鉴别。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。完整可用范围、许可和未测项见第五批说明。

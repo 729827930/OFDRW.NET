@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/Ofdrw.Converter/Ofdrw.Converter.csproj" />
     <ProjectReference Include="../../src/Ofdrw.Graphics/Ofdrw.Graphics.csproj" />
     <ProjectReference Include="../../src/Ofdrw.Reader/Ofdrw.Reader.csproj" />
     <ProjectReference Include="../../src/Ofdrw.Writer/Ofdrw.Writer.csproj" />

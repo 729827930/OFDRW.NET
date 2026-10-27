@@ -9,7 +9,7 @@ public sealed partial class SfntFont
     public GlyphOutline GetOutline(ushort glyph)
     {
         if (glyph >= GlyphCount) throw new ArgumentOutOfRangeException(nameof(glyph));
-        if (tables.ContainsKey("fvar") || tables.ContainsKey("CFF2")) throw new NotSupportedException("Variable/CFF2 outlines are unsupported.");
+        if (new[]{"fvar","CFF2","COLR","CPAL","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Any(tables.ContainsKey)) throw new NotSupportedException("Variable/CFF2/color/SVG/bitmap font appearances are unsupported by plain outline decoding.");
         var output = new OutlineBuilder();
         if (IsCff) ReadCffOutline(glyph, output);
         else

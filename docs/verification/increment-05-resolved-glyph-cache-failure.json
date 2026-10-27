@@ -1,0 +1,101 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/pdfinfo",
+        "-v"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-05-first/published/Ofdrw.Cli",
+        "create-pdf-sample",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+        "scenario.ofd",
+        "/tmp/ofdrw-pdf-acceptance-05-first/authored.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-05-first/published/Ofdrw.Cli",
+        "inspect",
+        "scenario.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-05-first/published/Ofdrw.Cli",
+        "convert-pdf",
+        "scenario.ofd",
+        "scenario.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftotext",
+        "-layout",
+        "scenario.pdf",
+        "scenario.txt"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftotext",
+        "-bbox",
+        "scenario.pdf",
+        "bounds.html"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "scenario.pdf",
+        "scenario"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "oracles": {
+    "pypdf": "6.10.0 BSD-3-Clause",
+    "Pillow": "12.3.0 retained MIT-CMU/bundled notices",
+    "Poppler": "test-only installed tools, retained Debian notices",
+    "PopplerVersion": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+  },
+  "scope": "PDF1.7 Type3 vector outline subsets+ToUnicode, filled text, stroked/fill paths/arcs, filledPath/Text clip unions/intersections, PNG+alpha and structural JPEG passthrough; not full OFD/PDF-A/UA or binarySFNT embedding",
+  "passed": false,
+  "failure": "AssertionError((0.7898239406958133, 0.00025271670457417233))"
+}

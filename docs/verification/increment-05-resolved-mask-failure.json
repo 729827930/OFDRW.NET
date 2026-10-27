@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "case": "png128-plain",
+      "exit": 0,
+      "stderr": "",
+      "pdfCreated": true,
+      "pixels": {
+        "left": [
+          255,
+          127,
+          127
+        ],
+        "right": [
+          127,
+          255,
+          127
+        ]
+      },
+      "popplerStderr": ""
+    },
+    {
+      "case": "png128-clip",
+      "exit": 0,
+      "stderr": "",
+      "pdfCreated": true,
+      "pixels": {
+        "left": [
+          255,
+          127,
+          127
+        ],
+        "right": [
+          127,
+          255,
+          127
+        ]
+      },
+      "popplerStderr": ""
+    },
+    {
+      "case": "png255-plain",
+      "exit": 0,
+      "stderr": "",
+      "pdfCreated": true,
+      "pixels": {
+        "left": [
+          255,
+          0,
+          0
+        ],
+        "right": [
+          0,
+          255,
+          0
+        ]
+      },
+      "popplerStderr": ""
+    },
+    {
+      "case": "png255-clip",
+      "exit": 0,
+      "stderr": "",
+      "pdfCreated": true,
+      "pixels": {
+        "left": [
+          255,
+          0,
+          0
+        ],
+        "right": [
+          255,
+          255,
+          255
+        ]
+      },
+      "popplerStderr": ""
+    },
+    {
+      "case": "jpeg-empty-entropy",
+      "exit": 1,
+      "stderr": "JPEG scan references a missing quantization table.",
+      "pdfCreated": false
+    }
+  ]
+}

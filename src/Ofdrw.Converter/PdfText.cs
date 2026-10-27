@@ -1,0 +1,145 @@
+using System.Text;
+using System.Xml.Linq;
+using Ofdrw.Core;
+using Ofdrw.Font;
+using Ofdrw.Reader;
+
+namespace Ofdrw.Converter;
+
+internal sealed record PdfPlacedGlyph(ushort Id,string Text,double X,double Y);
+internal sealed record PdfTextRun(SfntFont Font,double Size,IReadOnlyList<PdfPlacedGlyph> Glyphs);
+
+internal sealed class PdfFonts(PdfFile file, Action<long> charge)
+{
+    private readonly Dictionary<string,SfntFont> fonts=new(StringComparer.Ordinal);
+    private readonly Dictionary<(SfntFont,ushort),GlyphOutline> outlines=[];
+    private sealed record GlyphProgram(int Id,double Width,double XMin,double YMin,double XMax,double YMax);
+    private readonly Dictionary<(SfntFont,ushort),GlyphProgram> programs=[];
+    private readonly Dictionary<(SfntFont,ushort,string),(FontGroup Group,int Code)> codes=[];
+    private readonly List<FontGroup> groups=[];
+    private long fontBytes;
+    private int outlineCommands,glyphInstances;
+    internal IReadOnlyList<(string Name,int Id)> Resources=>groups.Select(g=>(g.Name,g.Id)).ToArray();
+    internal IEnumerable<string> Notices()
+    {
+        foreach(var font in fonts.Values)
+        {
+            var text=new StringBuilder();foreach(var id in new ushort[]{0,1,6,13,14})if(font.GetUnicodeName(id)is{}value)text.AppendLine($"name{id}: {value}");
+            var declaration=font.GetUnicodeName(13)??"";
+            if(declaration.Contains("SIL Open Font License",StringComparison.OrdinalIgnoreCase) && declaration.Replace(" ","").Replace("\r","").Replace("\n","").Replace("\t","").Contains("Version1.1",StringComparison.OrdinalIgnoreCase))
+            {
+                using var stream=typeof(PdfFonts).Assembly.GetManifestResourceStream("Ofdrw.Converter.Licenses.OFL-1.1.txt")??throw new InvalidOperationException("Missing bundled OFL notice.");
+                using var reader=new StreamReader(stream,Encoding.UTF8);text.AppendLine(reader.ReadToEnd());
+            }
+            yield return text.ToString();
+        }
+    }
+    private sealed class FontGroup(SfntFont font,string name,int id)
+    {
+        internal readonly SfntFont Font=font;
+        internal readonly string Name=name;
+        internal readonly int Id=id;
+        internal readonly List<(int Proc,string Text,double Width)> Chars=[];
+        internal double XMin,YMin,XMax,YMax;
+    }
+    internal PdfTextRun Layout(ResourceCatalog resources,XElement xml)
+    {
+        var id=OfdId.Parse(xml.RequireAttribute("Font"));_=resources.GetFont(id);var path=resources.Get(id).DataPath;
+        if(path==null)throw new NotSupportedException("PDF text requires an embedded font; system fallback is unsupported.");
+        if(!fonts.TryGetValue(path,out var font))
+        {
+            if(fonts.Count>=32)throw new InvalidDataException("PDF font count limit exceeded.");
+            var bytes=resources.ReadFontData(id);fontBytes+=bytes.Length;if(fontBytes>64*1024*1024)throw new InvalidDataException("PDF font byte limit exceeded.");font=SfntFont.Load(bytes);
+            if(!font.CanEmbedOutlines || (font.EmbeddingFlags!.Value&0x0100)!=0)throw new NotSupportedException("PDF outline subsets require permitted OS/2 outline embedding and subsetting flags; caller must hold font rights.");
+            fonts.Add(path,font);
+        }
+        var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid PDF text size.");
+        var all=new StringBuilder();var scalars=new List<(Rune Rune,int Start,int Length,double X,double Y)>();double originX=0,originY=0;
+        foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
+        {
+            PdfExporter.Check(code,"X Y DeltaX DeltaY","");
+            if(code.Attribute("X")is{}cx)originX=OfdXml.ParseNumber(cx.Value);if(code.Attribute("Y")is{}cy)originY=OfdXml.ParseNumber(cy.Value);
+            if(code.Value.Length>32768-all.Length)throw new InvalidDataException("PDF TextCode UTF16 length limit exceeded.");
+            var runes=code.Value.EnumerateRunes().ToArray();if(scalars.Count+runes.Length>16384)throw new InvalidDataException("PDF text glyph limit exceeded.");
+            var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
+            foreach(var(i,rune)in runes.Select((r,i)=>(i,r))){var offset=all.Length;all.Append(rune.ToString());scalars.Add((rune,offset,rune.Utf16SequenceLength,x,y));if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
+        }
+        var maps=new Dictionary<int,(int Length,ushort Id)>();
+        foreach(var cg in xml.Elements(OfdXml.Namespace+"CGTransform"))
+        {
+            PdfExporter.Check(cg,"CodePosition CodeCount GlyphCount","Glyphs");var start=(int)cg.Attribute("CodePosition")!;var length=(int?)cg.Attribute("CodeCount")??1;var count=(int?)cg.Attribute("GlyphCount")??1;
+            if(count!=1)throw new NotSupportedException("PDF many-glyph CGTransform clusters are unsupported.");
+            if(start<0||length<1||(long)start+length>all.Length||cg.Elements(OfdXml.Namespace+"Glyphs").Count()!=1||!ushort.TryParse(cg.RequiredText("Glyphs"),out var gid)||gid>=font.GlyphCount||!maps.TryAdd(start,(length,gid)))throw new InvalidDataException("Invalid PDF CGTransform range/glyph.");
+        }
+        var used=new HashSet<int>();var glyphs=new List<PdfPlacedGlyph>();var text=all.ToString();
+        for(var i=0;i<scalars.Count;i++)
+        {
+            var scalar=scalars[i];var gid=font.GetGlyphId(scalar.Rune.Value);var length=scalar.Length;
+            if(maps.TryGetValue(scalar.Start,out var map))
+            {
+                used.Add(scalar.Start);gid=map.Id;length=map.Length;var end=scalar.Start+length;
+                while(i+1<scalars.Count&&scalars[i+1].Start<end){if(maps.ContainsKey(scalars[i+1].Start))throw new InvalidDataException("Overlapping PDF CGTransforms.");i++;}
+                if(scalars[i].Start+scalars[i].Length!=end)throw new InvalidDataException("PDF CGTransform splits a Unicode scalar.");
+            }
+            else if(gid==0)throw new NotSupportedException($"PDF embedded font has no glyph for U+{scalar.Rune.Value:X}.");
+            if(++glyphInstances>100000)throw new InvalidDataException("PDF document glyph-instance limit exceeded.");
+            glyphs.Add(new(gid,text.Substring(scalar.Start,length),scalar.X,scalar.Y));
+        }
+        if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,glyphs.AsReadOnly());
+    }
+    internal GlyphOutline Outline(SfntFont font,ushort id)
+    {
+        if(outlines.TryGetValue((font,id),out var outline))return outline;
+        if(outlines.Count>=4096)throw new InvalidDataException("PDF unique glyph limit exceeded.");outline=font.GetOutline(id);charge(outline.DecodingWork);outlineCommands+=outline.Commands.Count;
+        if(outlineCommands>500000)throw new InvalidDataException("PDF cached outline limit exceeded.");outlines.Add((font,id),outline);return outline;
+    }
+    internal (string Font,int Code) Register(SfntFont font,PdfPlacedGlyph glyph)
+    {
+        if(codes.TryGetValue((font,glyph.Id,glyph.Text),out var existing))return(existing.Group.Name,existing.Code);
+        if(glyph.Text.Length>256)throw new NotSupportedException("PDF Unicode clusters longer than256 UTF16 code units are unsupported.");
+        if(codes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Chars.Count<255);
+        if(group==null){group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
+        if(!programs.TryGetValue((font,glyph.Id),out var program))
+        {
+            var outline=Outline(font,glyph.Id);var builder=new StringBuilder();var width=font.GetGlyphMetrics(glyph.Id).AdvanceWidth;
+            var values=outline.Commands.SelectMany(c=>c.Values.Select((v,i)=>(Value:v,X:i%2==0))).ToArray();charge(values.Length);
+            var xmin=values.Where(v=>v.X).Select(v=>v.Value).DefaultIfEmpty(0).Min();var xmax=values.Where(v=>v.X).Select(v=>v.Value).DefaultIfEmpty(0).Max();
+            var ymin=values.Where(v=>!v.X).Select(v=>v.Value).DefaultIfEmpty(0).Min();var ymax=values.Where(v=>!v.X).Select(v=>v.Value).DefaultIfEmpty(0).Max();
+            builder.AppendLine($"{PdfFile.Number(width)} 0 d0");
+            if(outline.Commands.Count>0){PdfExporter.AppendPath(builder,new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray()))));builder.AppendLine("f");}
+            charge(builder.Length);program=new(file.Stream("",builder.ToString()),width,xmin,ymin,xmax,ymax);programs.Add((font,glyph.Id),program);
+        }
+        group.Chars.Add((program.Id,glyph.Text,program.Width));group.XMin=Math.Min(group.XMin,program.XMin);group.XMax=Math.Max(group.XMax,program.XMax);group.YMin=Math.Min(group.YMin,program.YMin);group.YMax=Math.Max(group.YMax,program.YMax);
+        var code=group.Chars.Count;codes.Add((font,glyph.Id,glyph.Text),(group,code));return(group.Name,code);
+    }
+    internal void Finish()
+    {
+        foreach(var g in groups)
+        {
+            var cmap=new StringBuilder("/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /OfdrwUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n");
+            for(var start=0;start<g.Chars.Count;start+=100)
+            {
+                var amount=Math.Min(100,g.Chars.Count-start);cmap.AppendLine($"{amount} beginbfchar");
+                for(var i=start;i<start+amount;i++)cmap.AppendLine($"<{i+1:X2}> {PdfFile.Unicode(g.Chars[i].Text,false)}");cmap.AppendLine("endbfchar");
+            }
+            cmap.Append("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");var unicode=file.Stream("",cmap.ToString());
+            var charProcs=string.Join(' ',g.Chars.Select((c,i)=>$"/g{i+1} {c.Proc} 0 R"));var differences=string.Join(' ',Enumerable.Range(1,g.Chars.Count).Select(i=>"/g"+i));var widths=string.Join(' ',g.Chars.Select(c=>PdfFile.Number(c.Width)));
+            var matrix=PdfFile.Number(1d/g.Font.UnitsPerEm);
+            file.Set(g.Id,$"<< /Type /Font /Subtype /Type3 /Name /{g.Name} /FontBBox [{PdfFile.Number(g.XMin)} {PdfFile.Number(g.YMin)} {PdfFile.Number(g.XMax)} {PdfFile.Number(g.YMax)}] /FontMatrix [{matrix} 0 0 {matrix} 0 0] /CharProcs << {charProcs} >> /Encoding << /Type /Encoding /Differences [1 {differences}] >> /FirstChar 1 /LastChar {g.Chars.Count} /Widths [{widths}] /Resources << >> /ToUnicode {unicode} 0 R >>");
+        }
+    }
+    private static double[] Deltas(string? text,int count)
+    {
+        var values=new List<double>();if(text!=null)
+        {
+            var tokens=text.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);if(tokens.Length>32768)throw new InvalidDataException("PDF text delta limit exceeded.");
+            for(var i=0;i<tokens.Length;i++)
+            {
+                var repeat=1;if(tokens[i]=="g"){if(i+2>=tokens.Length||!int.TryParse(tokens[++i],out repeat)||repeat<1||repeat>16384)throw new InvalidDataException("Invalid PDF repeated text delta.");i++;}
+                var v=OfdXml.ParseNumber(tokens[i]);if(values.Count+repeat>16384)throw new InvalidDataException("PDF text delta expansion limit exceeded.");for(var j=0;j<repeat;j++)values.Add(v);
+            }
+        }
+        while(values.Count<Math.Max(0,count-1))values.Add(values.Count==0?0:values[^1]);return values.ToArray();
+    }
+}

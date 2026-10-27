@@ -1,0 +1,257 @@
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+using Ofdrw.Core;
+using Ofdrw.Graphics;
+using Ofdrw.Reader;
+
+namespace Ofdrw.Converter;
+
+/// <summary>Bounded original PDF1.7 export: searchable Type3 vector glyphs, paths/strokes and PNG/JPEG images.
+/// Unsupported visual/document features fail before an output stream/file is written. Not PDF/A or full OFD parity.</summary>
+public static class PdfExporter
+{
+    private const double PointsPerMm=72d/25.4;
+    public static byte[] Build(OfdReader reader,int? documentIndex=null) => new Export(reader).Build(documentIndex);
+    public static void Write(OfdReader reader,Stream output,int? documentIndex=null)
+    {
+        ArgumentNullException.ThrowIfNull(output);var bytes=Build(reader,documentIndex);output.Write(bytes);
+    }
+    public static void Write(OfdReader reader,string path,int? documentIndex=null)
+    {
+        var target=Path.GetFullPath(path);if(File.Exists(target))throw new IOException("PDF target already exists.");
+        var bytes=Build(reader,documentIndex);var temporary=Path.Combine(Path.GetDirectoryName(target)!,".ofdrw-pdf-"+Guid.NewGuid().ToString("N")+".tmp");
+        try { using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))file.Write(bytes);File.Move(temporary,target,false); }
+        finally { if(File.Exists(temporary))File.Delete(temporary); }
+    }
+    internal static void Check(XElement element,string attributes,string children)
+    {
+        var attrs=attributes.Split(' ',StringSplitOptions.RemoveEmptyEntries);var names=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
+        if(element.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!attrs.Contains(a.Name.LocalName))) || element.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!names.Contains(e.Name.LocalName)))throw new NotSupportedException($"PDF export does not support {element.Name.LocalName} property/child.");
+        foreach(var name in names.Intersect(new[]{"DocInfo","DocRoot","CommonData","Pages","Content","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS","PhysicalBox","ApplicationBox","ContentBox","BleedBox"}))
+            if(element.Elements(OfdXml.Namespace+name).Skip(1).Any())throw new InvalidDataException($"Duplicate PDF source {name}.");
+    }
+    private static bool Bool(XElement e,string attr,bool fallback)=>e.Attribute(attr)is{}a?XmlConvert.ToBoolean(a.Value):fallback;
+    internal static void AppendPath(StringBuilder output,PathData path,AffineMatrix? transform=null)
+    {
+        foreach(var command in PathGeometry.ToCubics(path).Commands)
+        {
+            var values=command.Operands.ToArray();
+            if(transform is{}matrix)for(var i=0;i<values.Length;i+=2){var p=matrix.Transform(new(values[i],values[i+1]));values[i]=p.X;values[i+1]=p.Y;}
+            output.AppendLine(string.Join(' ',values.Select(PdfFile.Number))+(values.Length>0?" ":"")+(command.Operator switch { "M"=>"m", "L"=>"l", "B"=>"c", "C"=>"h", _=>throw new InvalidOperationException("Unexpected converted path.") }));
+            if(output.Length>16*1024*1024)throw new InvalidDataException("PDF content length limit exceeded.");
+        }
+    }
+    private sealed class Export
+    {
+        private readonly OfdReader reader;
+        private readonly PdfFile file=new();
+        private readonly PdfFonts fonts;
+        private readonly Dictionary<(byte Fill,byte Stroke),(string Name,int Id)> alphas=[];
+        private readonly Dictionary<string,(string Name,int Id)> images=new(StringComparer.Ordinal);
+        private readonly List<(int Page,int Content,Box Box)> pages=[];
+        private readonly List<(string Name,int Id)> clipStates=[];
+        private Box currentPageBox;
+        private long work,imagePixels;
+        private int objectCount;
+        internal Export(OfdReader reader){this.reader=reader;fonts=new(file,Charge);}
+        private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
+        internal byte[] Build(int? selected)
+        {
+            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");
+            if(reader.Root.DocType!="OFD")throw new NotSupportedException("PDF export expects an OFD document.");
+            if(selected==null&&reader.Root.Documents.Count>128)throw new InvalidDataException("PDF OFD-document count limit exceeded.");
+            var indices=selected is{}d?new[]{d}:Enumerable.Range(0,reader.Root.Documents.Count).ToArray();
+            var catalog=file.Reserve();var pageTree=file.Reserve();var metadata=new StringBuilder("/Producer "+PdfFile.Unicode("OFDRW.NET managed PDF exporter"));
+            foreach(var docIndex in indices)
+            {
+                var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);Check(body,"","DocInfo DocRoot");
+                if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
+                var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(info.ToString(SaveOptions.DisableFormatting)));
+                if(docIndex==indices[0]){var model=reader.Root.Documents[docIndex].Info;if(model.Title!=null)metadata.Append(" /Title ").Append(PdfFile.Unicode(model.Title));if(model.Author!=null)metadata.Append(" /Author ").Append(PdfFile.Unicode(model.Author));if(model.Creator!=null)metadata.Append(" /Creator ").Append(PdfFile.Unicode(model.Creator));}
+                PreflightDocument(docIndex);
+                if(document.Pages.Count>1000-pages.Count)throw new InvalidDataException("PDF page count limit exceeded.");
+                for(var number=1;number<=document.Pages.Count;number++)
+                {
+                    var box=reader.GetPageBox(number,docIndex);
+                    if(box.Width<0.01||box.Height<0.01||box.Width>5000||box.Height>5000)throw new NotSupportedException("PDF page dimensions must be0.01..5000mm.");
+                    currentPageBox=box;var output=new StringBuilder();output.AppendLine($"q {N(PointsPerMm)} 0 0 {N(-PointsPerMm)} {N(-box.X*PointsPerMm)} {N((box.Y+box.Height)*PointsPerMm)} cm");
+                    if(reader.GetPageArea(number,docIndex).ApplicationBox is{}application)output.AppendLine($"{N(application.X)} {N(application.Y)} {N(application.Width)} {N(application.Height)} re W n");
+                    var host=reader.GetPage(number,docIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("PDF template reference limit exceeded.");
+                    foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,docIndex)).Append(reader.GetPagePath(number,docIndex)).Distinct())PreflightPage(path);
+                    foreach(var source in reader.GetDrawingSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
+                    {
+                        if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,source,graphic);if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
+                    }
+                    output.AppendLine("Q");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box));
+                }
+            }
+            if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
+            var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] /Resources << {resources} >> /Contents {page.Content} 0 R >>");
+            file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
+        }
+        private void PreflightDocument(int doc)
+        {
+            var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;Check(root,"","CommonData Pages");var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
+            Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
+            var tree=root.Element(OfdXml.Namespace+"Pages")??throw new InvalidDataException("Missing Pages.");Check(tree,"","Page");foreach(var page in tree.Elements())Check(page,"ID BaseLoc","");
+        }
+        private static void PageArea(XElement area)
+        {
+            Check(area,"","PhysicalBox ApplicationBox");
+            foreach(var box in area.Elements())Check(box,"","");
+        }
+        private void PreflightPage(string path)
+        {
+            var root=reader.ReadXmlPart(path).Root!;Check(root,"","Area Template PageRes Content");if(root.Element(OfdXml.Namespace+"Area")is{}area)PageArea(area);
+            var content=root.Element(OfdXml.Namespace+"Content");if(content==null)return;Check(content,"","Layer");
+            foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject");
+            foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject");
+        }
+        private void Draw(StringBuilder output,SceneLayer source,GraphicObject graphic)
+        {
+            var xml=graphic.ToXml();
+            switch(graphic.Kind)
+            {
+                case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");break;
+                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");break;
+                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");break;
+                default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
+            }
+            foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);
+            var style=source.ResolveStyle(graphic);if(!style.Visible)return;var box=graphic.Boundary??throw new InvalidDataException("PDF graphic lacks Boundary.");
+            output.AppendLine($"q {N(box.X)} {N(box.Y)} {N(box.Width)} {N(box.Height)} re W n");
+            Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);
+            var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));output.AppendLine(Matrix(matrix)+" cm");
+            var fillAlpha=(byte)((style.Fill.Alpha*style.Alpha+127)/255);var strokeAlpha=(byte)((style.Stroke.Alpha*style.Alpha+127)/255);
+            if(graphic.Kind=="ImageObject")fillAlpha=style.Alpha;
+            if(!alphas.TryGetValue((fillAlpha,strokeAlpha),out var alpha)){alpha=("GS"+(alphas.Count+1),file.Add($"<< /Type /ExtGState /ca {N(fillAlpha/255d)} /CA {N(strokeAlpha/255d)} >>"));alphas.Add((fillAlpha,strokeAlpha),alpha);}output.AppendLine($"/{alpha.Name} gs");
+            output.AppendLine($"{Color(style.Fill)} rg {Color(style.Stroke)} RG");
+            switch(graphic.Kind)
+            {
+                case "PathObject":
+                    var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
+                    output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
+                case "TextObject":
+                    if(Bool(xml,"Stroke",false)||!Bool(xml,"Fill",true))throw new NotSupportedException("PDF text requires filled, unstroked glyphs in this Type3 subset.");
+                    var run=fonts.Layout(source.Resources,xml);
+                    var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
+                    void Flush()
+                    {
+                        if(!openRun)return;output.Append(tokens).AppendLine("] TJ");tokens.Clear();openRun=false;
+                    }
+                    output.AppendLine("BT");
+                    foreach(var glyph in run.Glyphs)
+                    {
+                        var encoded=fonts.Register(run.Font,glyph);
+                        if(currentFont!=encoded.Font||!initialized||baseline!=glyph.Y)
+                        {
+                            Flush();
+                            if(currentFont!=encoded.Font)output.AppendLine($"/{encoded.Font} {N(run.Size)} Tf");
+                            if(!initialized||baseline!=glyph.Y){output.AppendLine($"1 0 0 -1 {N(glyph.X)} {N(glyph.Y)} Tm");cursor=glyph.X;}
+                            currentFont=encoded.Font;baseline=glyph.Y;initialized=true;
+                        }
+                        if(!openRun){output.Append('[');openRun=true;}
+                        var adjustment=(cursor-glyph.X)*1000/run.Size;if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
+                        tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm);
+                    }
+                    Flush();output.AppendLine("ET");
+                    break;
+                case "ImageObject":
+                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."));output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
+            }
+            output.AppendLine("Q");
+        }
+        private void ValidateParameters(ResourceCatalog resources,OfdId id)
+        {
+            var seen=new HashSet<OfdId>();
+            while(true)
+            {
+                Charge(1);if(!seen.Add(id)||seen.Count>128)throw new InvalidDataException("PDF drawing-parameter cycle/depth limit.");
+                var descriptor=resources.Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.DrawParam)throw new InvalidDataException("PDF drawing parameter has wrong resource kind.");
+                var xml=descriptor.ToXml();Check(xml,"ID Relative LineWidth Join Cap DashOffset DashPattern MiterLimit","FillColor StrokeColor");
+                if(xml.Attribute("Relative")is not{}parent)break;id=OfdId.Parse(parent.Value);
+            }
+        }
+        private static bool Rule(XElement xml)=>((string?)xml.Attribute("Rule")??"NonZero")switch{"NonZero"=>false,"Even-Odd"=>true,_=>throw new InvalidDataException("Unknown PDF source fill rule.")};
+        private static void Stroke(StringBuilder output,ResolvedGraphicStyle style)
+        {
+            if(style.DashPattern.Count>256)throw new InvalidDataException("PDF dash count limit exceeded.");
+            if(style.Join.Equals("Miter",StringComparison.OrdinalIgnoreCase)&&style.MiterLimit<1)throw new NotSupportedException("PDF miter joins require MiterLimit >= 1.");
+            var cap=style.Cap.ToLowerInvariant()switch{"butt"=>0,"round"=>1,"square"=>2,_=>throw new InvalidDataException("Unknown cap.")};var join=style.Join.ToLowerInvariant()switch{"miter"=>0,"round"=>1,"bevel"=>2,_=>throw new InvalidDataException("Unknown join.")};
+            output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',style.DashPattern.Select(N))}] {N(style.DashOffset)} d");
+        }
+        private void Clip(StringBuilder output,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform)
+        {
+            if(set==null)return;var root=set.ToXml();Check(root,"TransFlag","Clip");if(root.Elements().Count()>128)throw new InvalidDataException("PDF clip count limit exceeded.");
+            var forms=new List<int>();
+            foreach(var clip in root.Elements())
+            {
+                Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length==0||areas.Length>128)throw new InvalidDataException("PDF Clip Area count is outside1..128.");
+                var content=new StringBuilder("1 g 1 G\n");
+                foreach(var area in areas)
+                {
+                    Check(area,"CTM","Path Text");var items=area.Elements().ToArray();if(items.Length!=1)throw new InvalidDataException("PDF clip Area needs one Path or Text.");var item=items[0];
+                    var matrix=item.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(transform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
+                    if(item.Name==OfdXml.Namespace+"Path")
+                    {
+                        Check(item,"Stroke Fill Rule CTM","AbbreviatedData");if(Bool(item,"Stroke",true)||!Bool(item,"Fill",false))throw new NotSupportedException("PDF clip Path must be explicitly filled and unstroked.");
+                        var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(content,data,matrix);content.AppendLine(Rule(item)?"f*":"f");
+                    }
+                    else
+                    {
+                        Check(item,"Font Size CTM Fill Stroke","TextCode CGTransform");if(Bool(item,"Stroke",false)||!Bool(item,"Fill",true))throw new NotSupportedException("PDF Text clips require filled unstroked glyphs.");
+                        var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
+                        {
+                            var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;
+                            var glyphMatrix=new AffineMatrix(scale,0,0,-scale,glyph.X,glyph.Y).Then(matrix);
+                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(content,data,glyphMatrix);content.AppendLine("f");
+                        }
+                    }
+                }
+                Charge(content.Length);forms.Add(MaskForm(content.ToString(),""));
+            }
+            if(forms.Count==0)return;
+            var combined=forms[0];
+            foreach(var next in forms.Skip(1))
+            {
+                var state=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {next} 0 R >> >>");
+                combined=MaskForm("/Next gs /Previous Do\n",$"/ExtGState << /Next {state} 0 R >> /XObject << /Previous {combined} 0 R >>");
+            }
+            var name="Clip"+(clipStates.Count+1);var id=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {combined} 0 R >> >>");clipStates.Add((name,id));output.AppendLine($"/{name} gs");
+        }
+        private int MaskForm(string content,string resources)
+        {
+            var b=currentPageBox;return file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [{N(b.X)} {N(b.Y)} {N(b.X+b.Width)} {N(b.Y+b.Height)}] /Group << /S /Transparency /CS /DeviceGray /I true /K false >> /Resources << {resources} >>",content);
+        }
+        private string Image(ResourceCatalog resources,OfdId id)
+        {
+            var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("PDF resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("PDF image has no data.");
+            if(images.TryGetValue(path,out var cached))return cached.Name;var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);
+            int objectId;
+            if(media.Format is{}format && !new[]{"PNG","JPEG","JPG"}.Contains(format.ToUpperInvariant()))throw new NotSupportedException("Declared PDF image format is unsupported.");
+            if(media.Format?.Equals("PNG",StringComparison.OrdinalIgnoreCase)==true && !bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}) || new[]{"JPEG","JPG"}.Contains(media.Format?.ToUpperInvariant()) && !bytes.AsSpan().StartsWith(new byte[]{255,216}))throw new InvalidDataException("Image bytes do not match declared Format.");
+            if(bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}))
+            {
+                var png=PngImage.Decode(bytes);Charge(png.Rgba.Length);imagePixels+=(long)png.Width*png.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");var rgb=new byte[png.Width*png.Height*3];var alpha=new byte[png.Width*png.Height];
+                for(var i=0;i<alpha.Length;i++){png.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=png.Rgba[i*4+3];}
+                var mask=alpha.Any(v=>v!=255)?file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceGray /BitsPerComponent 8",alpha):0;
+                objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8"+(mask==0?"":$" /SMask {mask} 0 R"),rgb);
+                if(mask!=0)
+                    objectId=file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 1 1] /Group << /S /Transparency /CS /DeviceRGB /I true /K false >> /Resources << /XObject << /RawImage {objectId} 0 R >> >>","/RawImage Do\n");
+            }
+            else if(bytes.AsSpan().StartsWith(new byte[]{255,216}))
+            {
+                var jpeg=JpegImageInfo.Read(bytes);imagePixels+=(long)jpeg.Width*jpeg.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");
+                objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /Device{(jpeg.Components==1?"Gray":"RGB")} /BitsPerComponent 8 /Filter /DCTDecode"+(jpeg.ColorTransform is{}ct?$" /DecodeParms << /ColorTransform {ct} >>":""),bytes,false);
+            }
+            else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG are implemented.");
+            var name="Im"+(images.Count+1);images.Add(path,(name,objectId));return name;
+        }
+        private static string Matrix(AffineMatrix m)=>$"{N(m.A)} {N(m.B)} {N(m.C)} {N(m.D)} {N(m.E)} {N(m.F)}";
+        private static string Color(Rgba c)=>$"{N(c.Red/255d)} {N(c.Green/255d)} {N(c.Blue/255d)}";
+        private static string N(double value)=>PdfFile.Number(value);
+    }
+}

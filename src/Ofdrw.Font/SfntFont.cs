@@ -136,6 +136,27 @@ public sealed partial class SfntFont
         }
     }
 
+    /// <summary>Reads a bounded Unicode name record, preferring US English. Other name encodings are not guessed.</summary>
+    public string? GetUnicodeName(ushort nameId)
+    {
+        if(!tables.TryGetValue("name",out var table))return null;
+        if(table.Length<6)throw new InvalidDataException("Truncated font name table.");var format=U16(table.Offset);var count=U16(table.Offset+2);var storage=U16(table.Offset+4);
+        if(format>1||count>4096||storage<6+count*12)throw new InvalidDataException("Unsupported/invalid font name directory.");Range(6,count*12,table.Length);Range(storage,0,table.Length);
+        var langCount=0;
+        if(format==1){Range(6+count*12,2,table.Length);langCount=U16(table.Offset+6+count*12);Range(8+count*12,langCount*4,table.Length);if(storage<8+count*12+langCount*4)throw new InvalidDataException("Font language-tag directory overlaps string storage.");}
+        string? result=null;var best=-1;
+        for(var i=0;i<count;i++)
+        {
+            var at=table.Offset+6+i*12;var platform=U16(at);var encoding=U16(at+2);var language=U16(at+4);var id=U16(at+6);var length=U16(at+8);var offset=U16(at+10);
+            if(id!=nameId || !(platform==0||platform==3&&encoding is 0 or 1 or 10))continue;
+            if(language>=0x8000 && (format!=1||language-0x8000>=langCount))continue;
+            if(length>8192||length%2!=0)throw new InvalidDataException("Font Unicode name length limit exceeded.");Range(storage+offset,length,table.Length);var priority=language==0x409?2:platform==0?1:0;if(priority<=best)continue;
+            try{result=new UnicodeEncoding(true,false,true).GetString(bytes,table.Offset+storage+offset,length);}
+            catch(DecoderFallbackException e){throw new InvalidDataException("Malformed font Unicode name.",e);}best=priority;
+        }
+        return result;
+    }
+
     public static SfntFont Load(ReadOnlySpan<byte> data, FontLimits? limits = null) => new(data, limits ?? new());
     public static SfntFont Load(Stream stream, FontLimits? limits = null) => Load(ReadBoundedBytes(stream, limits), limits);
     /// <summary>Reads a font with both seekable length and actual byte limits; caller retains stream ownership.</summary>

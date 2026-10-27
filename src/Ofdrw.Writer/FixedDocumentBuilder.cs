@@ -91,26 +91,39 @@ public sealed class FixedDocumentBuilder
         var id = NextId(); colorSpaces.Add(id, definition.ToXml(id)); return id;
     }
 
-    public OfdId AddDrawingParameters(double? lineWidth = null, RgbColor? strokeColor = null, RgbColor? fillColor = null, OfdId? relative = null)
+    public OfdId AddDrawingParameters(double? lineWidth = null, RgbColor? strokeColor = null, RgbColor? fillColor = null, OfdId? relative = null,
+        string? cap = null, string? join = null, IReadOnlyList<double>? dashPattern = null, double? dashOffset = null, double? miterLimit = null)
     {
         if (lineWidth is { } width && (!double.IsFinite(width) || width < 0)) throw new ArgumentOutOfRangeException(nameof(lineWidth));
         if (relative is { } parent && !drawingParameters.ContainsKey(parent)) throw new ArgumentException("Relative DrawParam must already exist in this document.", nameof(relative));
+        if (cap is not null && !new[]{"Butt","Round","Square"}.Contains(cap,StringComparer.OrdinalIgnoreCase)) throw new ArgumentException("Unknown cap.",nameof(cap));
+        if (join is not null && !new[]{"Miter","Round","Bevel"}.Contains(join,StringComparer.OrdinalIgnoreCase)) throw new ArgumentException("Unknown join.",nameof(join));
+        if (dashPattern is not null && (dashPattern.Count>256 || dashPattern.Any(v=>!double.IsFinite(v)||v<0) || dashPattern.Count>0 && dashPattern.All(v=>v==0))) throw new ArgumentException("Invalid dash pattern.",nameof(dashPattern));
+        if (dashOffset is{}offset && !double.IsFinite(offset) || miterLimit is{}limit && (!double.IsFinite(limit)||limit<1)) throw new ArgumentOutOfRangeException(nameof(miterLimit));
         var id = NextId();
         var xml = OfdXml.Element("DrawParam", new XAttribute("ID", id), relative is null ? null : new XAttribute("Relative", relative),
             lineWidth is null ? null : new XAttribute("LineWidth", OfdXml.Number(lineWidth.Value)),
+            cap is null ? null : new XAttribute("Cap",cap), join is null ? null : new XAttribute("Join",join),
+            dashPattern is null ? null : new XAttribute("DashPattern",string.Join(' ',dashPattern.Select(OfdXml.Number))),
+            dashOffset is null ? null : new XAttribute("DashOffset",OfdXml.Number(dashOffset.Value)),
+            miterLimit is null ? null : new XAttribute("MiterLimit",OfdXml.Number(miterLimit.Value)),
             strokeColor?.ToElement("StrokeColor"), fillColor?.ToElement("FillColor"));
         drawingParameters.Add(id, xml);
         return id;
     }
 
-    public OfdId AddRgbImage(int width, int height, ReadOnlySpan<byte> pixels)
+    public OfdId AddRgbImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgb(width,height,pixels),"PNG");
+    public OfdId AddRgbaImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgba(width,height,pixels),"PNG");
+
+    /// <summary>Registers caller-encoded PNG/JPEG with bounded bytes and signature checks.
+    /// Full codec validation is performed by the destination renderer/converter; this method does not decode JPEG.</summary>
+    public OfdId AddEncodedImage(ReadOnlySpan<byte> data,string format)
     {
-        var data = PngEncoder.EncodeRgb(width, height, pixels);
-        var id = NextId();
-        var file = $"image-{id}.png";
-        binaries.Add($"Doc_0/Res/{file}", data);
-        media.Add(new(id, "Image", file, "PNG"));
-        return id;
+        var normalized=format?.ToUpperInvariant();
+        if(normalized is not ("PNG" or "JPEG" or "JPG"))throw new NotSupportedException("Only PNG/JPEG image registration is implemented.");
+        if(data.Length>32*1024*1024 || (normalized=="PNG" ? !data.StartsWith(new byte[]{137,80,78,71,13,10,26,10}) : !data.StartsWith(new byte[]{255,216})))throw new InvalidDataException("Invalid/bounded encoded image signature.");
+        var id=NextId();var file=$"image-{id}.{(normalized=="PNG"?"png":"jpg")}";
+        binaries.Add($"Doc_0/Res/{file}",data.ToArray());media.Add(new(id,"Image",file,normalized=="PNG"?"PNG":"JPEG"));return id;
     }
 
     public FixedPageBuilder AddTemplate(string? name = null, Box? physicalBox = null, LayerType order = LayerType.Background)

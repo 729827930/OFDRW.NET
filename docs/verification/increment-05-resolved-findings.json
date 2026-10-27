@@ -1,0 +1,18 @@
+{
+  "numericFix": "Lossless exponent expansion, explicit nonzero minimum1e-37 and page dimensions0.01..5000mm, no rounding tiny source numbers tozero.",
+  "charProcReuse": "Cache vector CharProc by font/glyph; separate codes retain distinct Unicode strings. Shared decoding/content work charged.",
+  "jpegFix": "DQT/DHT structure/code-tree/reference checks and nonempty scans added. Full entropy/IDCT validation is still not implemented.",
+  "pngMaskFix": "Intrinsic PNG SMask overridden outer clip mask in initial output. Isolated image transparency Form fixes combination; exact RGBA128 × objectAlpha128 over white=(255,191,191), excluded halfwhite.",
+  "fontShardFix": "One BT and preserved cursor across Tf switches avoids an artificial extraction space at the255-code boundary. Independent300 and recorded260 cases pass in bothparsers.",
+  "appearanceGuard": "Variable/CFF2/color/SVG/bitmap font tables explicitly rejected by shared plain-outline API.",
+  "glyphModeObservedFix": {
+    "initialMode": "d1",
+    "initialChineseMaskIoU": 0.7898239406958133,
+    "finalMode": "d0",
+    "finalChineseMaskIoU": 0.9847734703409622,
+    "gateUnchanged": 0.95,
+    "interpretation": "Observed Poppler rendering/cache-mode difference, not a proven PDF-spec or renderer root-cause diagnosis. d0 remains vector and reused-glyph colors/opacity are independently checked."
+  },
+  "textClipOracleCorrection": "Initial reference painted black while actual mask content was blue; independent reference now uses the same blue before grayscale threshold. Threshold unchanged; finalIoU0.9662865642042637, no outside1px.",
+  "pageAndStyleGuard": "ApplicationBox is applied as display clipping; ContentBox/BleedBox remain explicitUnsupported. Active DrawParam inheritance is checked for unported attrs/children."
+}
