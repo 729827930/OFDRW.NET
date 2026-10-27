@@ -1,0 +1,14 @@
+{
+  "reviewComplete": true,
+  "delta": "FlowLimits.MaxImages default256; positive constructor validation; early AddImage image/block count check before decode; increment after successful staged addition only",
+  "finding": null,
+  "meaningfulRegression": "existing Limits case: MaxImages1 accepts first actual1x1PNG and rejects second",
+  "observedMainGates": {
+    "suiteTests": 158,
+    "suiteFailures": 0,
+    "packagedPassed": true,
+    "packagedSteps": 23
+  },
+  "scope": "No rendering or metric changes; prior native small-text diagnostic remains unaccepted",
+  "sourceSha256": "aac8c2a5aab11e6d564b9c55774f82951dc65c1fe5f904b5f3c51c9aa96bb66d"
+}

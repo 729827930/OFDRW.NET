@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "threshold": 0.95,
+  "comparison": "actual convertedPDF Poppler10px/mm againstindependent8xFreeType atFontToolsvalidatedmetrics/lineplacements",
+  "masks": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "iou": 0.9741039131864518,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "iou": 0.9724986070206161,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "iou": 0.9724986070206161,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "iou": 0.9722820236813778,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 5,
+      "iou": 0.9724622030237581,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "iou": 0.975194364503243,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "iou": 0.9741261589324645,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 3,
+      "iou": 0.9694072657743786,
+      "outsideOnePixel": 0
+    }
+  ]
+}

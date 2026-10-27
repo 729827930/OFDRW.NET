@@ -1,0 +1,55 @@
+{
+  "passed": false,
+  "reference": "separately renamedOFL derivative; FontToolsremovedhintsonly, allusedglyphoutlinesprovenidentical; FreeType no-stemdarkening; fourfoldLANCZOS",
+  "threshold": 0.95,
+  "masks": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "iou": 0.9502801706113574,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "iou": 0.9501642269169944,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "iou": 0.9501642269169944,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "iou": 0.9517762329629427,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 5,
+      "iou": 0.9667690282956789,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "iou": 0.9486794260456812,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "iou": 0.9503507957073362,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 3,
+      "iou": 0.9635006221484861,
+      "outsideOnePixel": 0
+    }
+  ]
+}

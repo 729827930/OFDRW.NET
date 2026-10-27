@@ -1,0 +1,57 @@
+{
+  "passed": false,
+  "reference": "original unchanged licensedfont; FreeType8x\u2192LANCZOS output10px/mm, nohintstrip; shapedfeaturesdisabled; baselineindependentlyverifiedFontTools; lineplacementfromreport, notindependentlinebreaker",
+  "threshold": 0.95,
+  "initialFourfoldFailureRetained": "pixel-oracle-initial-failure.json",
+  "dehintExperimentRetained": "unhinted-pixels-report.json",
+  "masks": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "iou": 0.9439900352916754,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "iou": 0.94398131368048,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "iou": 0.94398131368048,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "iou": 0.9505350513212492,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "narrow",
+      "page": 5,
+      "iou": 0.9647740947379937,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "iou": 0.9465158194176022,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "iou": 0.9445901320901321,
+      "outsideOnePixel": 0
+    },
+    {
+      "case": "wide",
+      "page": 3,
+      "iou": 0.9656364516352071,
+      "outsideOnePixel": 0
+    }
+  ]
+}

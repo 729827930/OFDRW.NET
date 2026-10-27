@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "narrow",
+      "seconds": 0.461,
+      "pages": 5,
+      "lines": 30,
+      "sourcePreserved": true,
+      "fontToolsAdvancesExact": true,
+      "bodyContained": true
+    },
+    {
+      "case": "wide",
+      "seconds": 0.435,
+      "pages": 3,
+      "lines": 18,
+      "sourcePreserved": true,
+      "fontToolsAdvancesExact": true,
+      "bodyContained": true
+    },
+    {
+      "case": "hard-breaks",
+      "seconds": 0.309,
+      "pages": 1,
+      "lines": 6,
+      "sourcePreserved": true,
+      "fontToolsAdvancesExact": true,
+      "bodyContained": true
+    },
+    {
+      "case": "repeat-output-budget",
+      "seconds": 0.246,
+      "failure": "InvalidDataException",
+      "message": "Flow emitted line/glyph budget exceeded."
+    }
+  ]
+}

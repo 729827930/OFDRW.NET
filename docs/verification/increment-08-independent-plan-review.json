@@ -1,0 +1,35 @@
+{
+  "phase": "plan and pinned-source semantics review; implementation not yet reviewed",
+  "outstandingBlockers": [],
+  "upstreamRead": [
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Paragraph.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Span.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtGlyph.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtLineBlock.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/Segment.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/SegmentationEngine.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/StreamingLayoutAnalyzer.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/ElementSplit.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/VPageParseEngine.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/render/ParagraphRender.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/PageLayout.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Img.java"
+  ],
+  "deliberateDifferences": [
+    "rune-safe embedded SFNT hmtx+hhea metrics rather than Java char/AWT-or-fontSize measurement",
+    "explicit overflow errors rather than dropped span/block/lines",
+    "preserve or explicitly document hard-break/empty-line semantics, not Java String.split trailing-empty loss",
+    "single-column paragraphs/images/basic rows rather than Java float/relative/complete box engine",
+    "new basic table row flow has no general Table counterpart in pinned layout source"
+  ],
+  "reviewPriorities": [
+    "advance widths versus actual ink/LSB bounds; baseline/ascender/descent/lineGap and clipping",
+    "Chinese punctuation, long Latin words/NBSP, control/combining/VS/ZWJ/BiDi/invalid UTF16 strict subset",
+    "linear-time wrap using one scalar cursor and bounded punctuation/word scans, guaranteed progress",
+    "whole-line page fragmentation, first-line indent once, explicit spacing/newline semantics",
+    "header+row fits fresh page, no header-only loops, blankcell/padding/column-width validation",
+    "actual intrinsic image dimensions/aspect, fresh-page fit policy, own stream/binary lifetime",
+    "aggregate emitted line/cell/header/page/object/glyph/binary/work budgets and pre-output semantic failures",
+    "independent Java generated-page opening plus FontTools advances/baselines and Poppler text/pixel geometry; variation in width should change actual wrap/pages"
+  ]
+}

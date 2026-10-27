@@ -1,0 +1,222 @@
+using System.Buffers;
+using System.Globalization;
+using System.Text;
+using Ofdrw.Core;
+using Ofdrw.Font;
+using Ofdrw.Graphics;
+using Ofdrw.Packaging;
+using Ofdrw.Writer;
+
+namespace Ofdrw.Layout;
+
+public enum FlowAlignment { Left, Center, Right }
+public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
+/// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
+/// Deliberately unshaped horizontal Latin/Han; no fallback/justification/hyphenation/BiDi.</summary>
+public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left);
+public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=1.2,FlowAlignment Alignment=FlowAlignment.Left);
+public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256);
+public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,string Text,int SourceStart,int SourceLength,bool HardBreak,double X,double Y,double Width,double Height,double Baseline);
+public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines);
+
+/// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
+/// Builds a new document; unsupported/overflow input fails before output. Not the complete Java layout API.</summary>
+public sealed class FlowDocument
+{
+    private abstract record Block;
+    private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
+    private sealed record Image(byte[] Bytes,string Format,int PixelsX,int PixelsY,double? Width,double After):Block;
+    private sealed record Table(string[][] Rows,double[] Weights,ParagraphStyle Style,double Padding,bool RepeatHeader):Block;
+    private sealed record FontData(byte[] Bytes,SfntFont Metrics,string Name);
+    private readonly List<FontData> fonts=[];
+    private readonly List<Block> blocks=[];
+    private readonly FlowPage page;
+    private readonly FlowLimits limits;
+    private readonly DocumentInfo info;
+    private long binaryBytes,imagePixels;
+    private long textUnits;
+    private int cells,imageCount;
+    public FlowDocument(FlowPage? page=null,DocumentInfo? info=null,FlowLimits? limits=null)
+    {
+        this.page=page??new();this.info=info??new(Guid.NewGuid().ToString("N"),Creator:"OFDRW.NET automatic flow");this.limits=limits??new();
+        var p=this.page;if(new[]{p.Width,p.Height,p.Left,p.Right,p.Top,p.Bottom}.Any(v=>!double.IsFinite(v))||p.Width is <1 or >5000||p.Height is <1 or >5000||p.Left<0||p.Right<0||p.Top<0||p.Bottom<0||p.Width-p.Left-p.Right<=0||p.Height-p.Top-p.Bottom<=0)throw new ArgumentException("Invalid flow page/body geometry.",nameof(page));
+        if(this.limits.MaxBlocks<=0||this.limits.MaxScalars<=0||this.limits.MaxPages<=0||this.limits.MaxLines<=0||this.limits.MaxOutputGlyphs<=0||this.limits.MaxCells<=0||this.limits.MaxGlyphs<=0||this.limits.MaxOutlineCommands<=0||this.limits.MaxWork<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxImages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+    }
+    public int AddFont(string name,ReadOnlySpan<byte> bytes)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);if(fonts.Count>=16||bytes.Length>limits.MaxBinaryBytes-binaryBytes)throw new InvalidDataException("Flow font/binary budget exceeded.");
+        var font=SfntFont.Load(bytes);if(!font.CanEmbedOutlines)throw new NotSupportedException("Flow needs a permitted embedded outline font and caller asset rights.");
+        fonts.Add(new(bytes.ToArray(),font,name));binaryBytes+=bytes.Length;return fonts.Count;
+    }
+    private void Style(ParagraphStyle s)
+    {
+        ArgumentNullException.ThrowIfNull(s);if(s.Font<1||s.Font>fonts.Count)throw new ArgumentException("Unknown flow font.");
+        if(!Enum.IsDefined(s.Alignment)||new[]{s.Size,s.LineSpacing,s.FirstLineIndent,s.Before,s.After}.Any(v=>!double.IsFinite(v))||s.Size is <.1 or >100||s.LineSpacing<1||s.LineSpacing>10||s.FirstLineIndent<0||s.Before<0||s.After<0)throw new ArgumentException("Invalid flow paragraph style.");
+    }
+    private void Text(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);if(text.Length>2L*limits.MaxScalars-textUnits)throw new InvalidDataException("Flow source text budget exceeded.");textUnits+=text.Length;
+    }
+    private void Add(Block block){if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");blocks.Add(block);}
+    public FlowDocument AddParagraph(string text,ParagraphStyle style)
+    {Style(style);if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");Text(text);Add(new Paragraph(text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n'),style));return this;}
+    public FlowDocument AddImage(ReadOnlySpan<byte> encoded,double? width=null,double after=2)
+    {
+        if(imageCount>=limits.MaxImages||blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow image/block count limit exceeded.");
+        if(width is{}w&&(!double.IsFinite(w)||w<=0)||!double.IsFinite(after)||after<0)throw new ArgumentException("Invalid flow image geometry.");
+        if(encoded.Length>32*1024*1024||encoded.Length>limits.MaxBinaryBytes-binaryBytes)throw new InvalidDataException("Flow image byte budget exceeded.");
+        int x,y;string format;
+        if(encoded.StartsWith(new byte[]{255,216})){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(encoded,new(MaxPixels:4*1024*1024));x=decoded.Width;y=decoded.Height;format="JPEG";}
+        else{var decoded=PngImage.Decode(encoded);x=decoded.Width;y=decoded.Height;format="PNG";}
+        if((long)x*y>8*1024*1024-imagePixels)throw new InvalidDataException("Flow decoded-image pixel budget exceeded.");
+        Add(new Image(encoded.ToArray(),format,x,y,width,after));binaryBytes+=encoded.Length;imagePixels+=(long)x*y;imageCount++;return this;
+    }
+    public FlowDocument AddTable(IReadOnlyList<IReadOnlyList<string>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
+    {
+        ArgumentNullException.ThrowIfNull(style);var paragraph=new ParagraphStyle(style.Font,style.Size,style.LineSpacing,After:0,Alignment:style.Alignment);Style(paragraph);ArgumentNullException.ThrowIfNull(rows);ArgumentNullException.ThrowIfNull(columnWeights);
+        if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");
+        if(columnWeights.Count is <1 or >16||rows.Count==0||!double.IsFinite(padding)||padding<0||columnWeights.Any(v=>!double.IsFinite(v)||v<=0)||!double.IsFinite(columnWeights.Sum()))throw new ArgumentException("Invalid flow table geometry.");
+        if(rows.Count>(limits.MaxCells-cells)/columnWeights.Count)throw new InvalidDataException("Flow cell budget exceeded.");
+        var nextText=textUnits;foreach(var row in rows){if(row==null||row.Count!=columnWeights.Count)throw new ArgumentException("Table row/column counts differ.");foreach(var text in row){ArgumentNullException.ThrowIfNull(text);if(text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=text.Length;}}
+        var copied=rows.Select(row=>row.Select(t=>t.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n')).ToArray()).ToArray();
+        Add(new Table(copied,columnWeights.ToArray(),paragraph,padding,repeatHeader));textUnits=nextText;cells+=rows.Count*columnWeights.Count;return this;
+    }
+    public FlowResult Build()=>new Engine(this).Build();
+    public void Write(string path)=>Build().Package.Write(path);
+    public void Write(Stream target,bool leaveOpen=true)=>Build().Package.Write(target,leaveOpen);
+
+    private sealed record Glyph(int Cp,int Start,int Length,double Advance,double MinX,double MaxX,double Up,double Down);
+    private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs);
+    private sealed class Engine
+    {
+        private readonly FlowDocument owner;
+        private readonly FixedDocumentBuilder writer;
+        private readonly OfdId[] fontIds;
+        private readonly Dictionary<(int Font,ushort Gid),(double MinX,double MaxX,double Up,double Down)> bounds=[];
+        private readonly List<FlowLine> result=[];
+        private readonly double width,height,bottom;
+        private FixedPageBuilder current=null!;
+        private double y;
+        private int pages,scalars,outputGlyphs,commands,preparedLines;
+        private long work;
+        internal Engine(FlowDocument owner)
+        {
+            this.owner=owner;var p=owner.page;width=p.Width-p.Left-p.Right;height=p.Height-p.Top-p.Bottom;bottom=p.Height-p.Bottom;
+            writer=new(owner.info,new Box(0,0,p.Width,p.Height));fontIds=owner.fonts.Select(f=>writer.AddEmbeddedFont(f.Name,f.Bytes)).ToArray();
+        }
+        private void Charge(long n){if(n<0||n>owner.limits.MaxWork-work)throw new InvalidDataException("Flow layout work budget exceeded.");work+=n;}
+        private void NewPage()
+        {
+            if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;
+        }
+        private void Ensure(double amount)
+        {
+            if(!double.IsFinite(amount)||amount>height+1e-9)throw new NotSupportedException("Flow line/block/row cannot fit a fresh page; content is not discarded.");
+            if(pages==0||y+amount>bottom+1e-9)NewPage();
+        }
+        private List<Glyph> Parse(string text,ParagraphStyle style)
+        {
+            var font=owner.fonts[style.Font-1].Metrics;var scale=style.Size/font.UnitsPerEm;var glyphs=new List<Glyph>();
+            for(var at=0;at<text.Length;)
+            {
+                if(Rune.DecodeFromUtf16(text.AsSpan(at),out var rune,out var used)!=OperationStatus.Done)throw new ArgumentException("Invalid UTF16 in flow text.");
+                if(++scalars>owner.limits.MaxScalars)throw new InvalidDataException("Flow scalar limit exceeded.");Charge(1);var cp=rune.Value;
+                if(cp==10){glyphs.Add(new(cp,at,used,0,0,0,0,0));at+=used;continue;}
+                if(!(cp is >=32 and <=0x24f or >=0x3000 and <=0x303f or >=0x3400 and <=0x9fff or >=0xff01 and <=0xff60 or >=0xffe0 and <=0xffe6 or >=0x20000 and <=0x323af)||Rune.GetUnicodeCategory(rune)is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format or UnicodeCategory.Control)throw new NotSupportedException("Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.");
+                var id=font.GetGlyphId(cp);if(id==0)throw new NotSupportedException($"Flow font has no glyph for U+{cp:X}.");
+                if(!bounds.TryGetValue((style.Font,id),out var b))
+                {
+                    if(bounds.Count>=owner.limits.MaxGlyphs)throw new InvalidDataException("Flow distinct glyph limit exceeded.");var outline=font.GetOutline(id);Charge(outline.DecodingWork+outline.Commands.Count*8L);commands+=outline.Commands.Count;if(commands>owner.limits.MaxOutlineCommands)throw new InvalidDataException("Flow outline command limit exceeded.");
+                    var min=0d;var max=0d;var up=0d;var down=0d;foreach(var command in outline.Commands)for(var j=0;j<command.Values.Count;j+=2){min=Math.Min(min,command.Values[j]);max=Math.Max(max,command.Values[j]);up=Math.Max(up,command.Values[j+1]);down=Math.Max(down,-command.Values[j+1]);}
+                    b=(min,max,up,down);bounds.Add((style.Font,id),b);
+                }
+                glyphs.Add(new(cp,at,used,font.GetGlyphMetrics(id).AdvanceWidth*scale,b.MinX*scale,b.MaxX*scale,b.Up*scale,b.Down*scale));at+=used;
+            }
+            return glyphs;
+        }
+        private const string Opening="([{（【《「『〔〈［｛｟";
+        private const string Closing=",.;:!?)]}，。．！？；：、）】》」』〕〉］｝｠％‰";
+        private static bool Has(string set,int cp)=>cp<=char.MaxValue&&set.Contains((char)cp,StringComparison.Ordinal);
+        private static bool Safe(Glyph a,Glyph b)=>a.Cp!=0xa0&&b.Cp!=0xa0&&!Has(Opening,a.Cp)&&!Has(Closing,b.Cp);
+        private static bool Preferred(Glyph a,Glyph b)=>Safe(a,b)&&(a.Cp is 32 or 45||a.Cp>=0x3000||b.Cp>=0x3000);
+        private List<Line> Wrap(string text,ParagraphStyle style,double available,bool indent)
+        {
+            if(available<=0)throw new NotSupportedException("Flow text has no available width.");var gs=Parse(text,style);var lines=new List<Line>();var at=0;var first=true;
+            while(at<gs.Count||first||gs.Count>0&&gs[^1].Cp==10&&at==gs.Count)
+            {
+                Charge(1);if(++preparedLines>owner.limits.MaxLines)throw new InvalidDataException("Flow aggregate prepared-line limit exceeded.");
+                var room=available-(indent&&first?style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Flow first-line indent leaves no room.");
+                var end=at;var advance=0d;var min=0d;var max=0d;var preferred=-1;var safe=-1;
+                while(end<gs.Count&&gs[end].Cp!=10)
+                {
+                    Charge(1);var g=gs[end];var nextMin=Math.Min(min,advance+g.MinX);var nextMax=Math.Max(max,advance+g.MaxX);var nextAdvance=advance+g.Advance;
+                    if(Math.Max(nextMax,nextAdvance)-nextMin>room+1e-9)break;
+                    min=nextMin;max=nextMax;advance=nextAdvance;end++;
+                    if(end<gs.Count&&gs[end].Cp!=10&&Safe(gs[end-1],gs[end])){safe=end;if(Preferred(gs[end-1],gs[end]))preferred=end;}
+                }
+                var hard=end<gs.Count&&gs[end].Cp==10;
+                if(!hard&&end<gs.Count)
+                {
+                    end=preferred>at?preferred:safe>at?safe:throw new NotSupportedException("Flow glyph or unbreakable punctuation/NBSP sequence exceeds line width.");
+                }
+                var startUtf=at<gs.Count?gs[at].Start:text.Length;var stopUtf=end>at?gs[end-1].Start+gs[end-1].Length:startUtf;
+                advance=0;min=0;max=0;var font=owner.fonts[style.Font-1].Metrics;var up=Math.Max(0d,font.Ascender)*(style.Size/font.UnitsPerEm);var down=Math.Max(0,-font.Descender)*(style.Size/font.UnitsPerEm);
+                for(var i=at;i<end;i++){Charge(1);var g=gs[i];min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);}
+                var h=Math.Max(style.Size*style.LineSpacing,up+down+Math.Max(0d,font.LineGap)*(style.Size/font.UnitsPerEm));
+                if(end-at>16384||stopUtf-startUtf>32768)throw new InvalidDataException("Flow line exceeds downstream text-glyph/UTF16 limit.");
+                lines.Add(new(text[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at));
+                first=false;if(end==gs.Count)break;at=hard?end+1:end;
+            }
+            return lines;
+        }
+        private void DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false)
+        {
+            if(result.Count>=owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
+            var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
+            if(line.Text.Length>0)current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline);
+            result.Add(new(pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline));
+        }
+        private void Rect(double x,double top,double w,double h,RgbColor color)
+            =>current.AddPath(PathData.Parse($"M 0 0 L {OfdXml.Number(w)} 0 L {OfdXml.Number(w)} {OfdXml.Number(h)} L 0 {OfdXml.Number(h)} C"),new Box(x,top,w,h),stroke:false,fill:true,fillColor:color);
+        private void DrawTable(Table table,int block)
+        {
+            var weights=table.Weights;var widths=weights.Select(v=>width*(v/weights.Sum())).ToArray();
+            var rows=table.Rows.Select(row=>row.Select((text,i)=>Wrap(text,table.Style,widths[i]-2*table.Padding,false)).ToArray()).ToArray();
+            var heights=rows.Select(row=>row.Max(cell=>cell.Sum(l=>l.Height))+2*table.Padding).ToArray();
+            var header=table.RepeatHeader?heights[0]:0;
+            if(heights.Any(h=>h>height)||table.RepeatHeader&&heights.Skip(1).Any(h=>h+header>height))throw new NotSupportedException("Flow table header plus unsplit row exceeds a fresh page.");
+            Ensure(heights[0]+(table.RepeatHeader&&rows.Length>1?heights[1]:0));
+            void Row(int index,bool repeated)
+            {
+                var top=y;var h=heights[index];if(table.RepeatHeader&&index==0)Rect(owner.page.Left,top,width,h,new(235,240,248));
+                // Paint the grid behind text, including the zero-padding case.
+                var border=Math.Min(.2,Math.Min(h,width)/4);Rect(owner.page.Left,top,width,border,new(50,50,50));Rect(owner.page.Left,top+h-border,width,border,new(50,50,50));var gridX=owner.page.Left;
+                for(var col=0;col<=widths.Length;col++){Rect(Math.Min(gridX,owner.page.Left+width-border),top,border,h,new(50,50,50));if(col<widths.Length)gridX+=widths[col];}
+                var x=owner.page.Left;for(var col=0;col<widths.Length;col++)
+                {
+                    var yy=top+table.Padding;foreach(var line in rows[index][col]){DrawLine(line,table.Style,x+table.Padding,yy,widths[col]-2*table.Padding,block,index,col,table.RepeatHeader&&index==0);yy+=line.Height;}x+=widths[col];
+                }
+                y+=h;
+            }
+            Row(0,false);
+            for(var i=1;i<rows.Length;i++){if(y+heights[i]>bottom+1e-9){NewPage();if(table.RepeatHeader)Row(0,true);}Row(i,false);}
+        }
+        internal FlowResult Build()
+        {
+            if(owner.blocks.Count==0)throw new InvalidOperationException("Add flow content before building.");
+            for(var index=0;index<owner.blocks.Count;index++)
+            {
+                switch(owner.blocks[index])
+                {
+                    case Paragraph p:
+                        var lines=Wrap(p.Text,p.Style,width,true);Ensure(p.Style.Before+lines[0].Height);y+=p.Style.Before;
+                        for(var i=0;i<lines.Count;i++){Ensure(lines[i].Height);var indent=i==0?p.Style.FirstLineIndent:0;DrawLine(lines[i],p.Style,owner.page.Left+indent,y,width-indent,index);y+=lines[i].Height;}y=Math.Min(bottom,y+p.Style.After);break;
+                    case Image image:
+                        var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
+                    case Table table:DrawTable(table,index);break;
+                }
+            }
+            return new(writer.BuildPackage(),pages,result.AsReadOnly());
+        }
+    }
+}

@@ -2,7 +2,17 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment07 current acceptance
+## Increment08 current acceptance
+
+Continues from `89a87977c9eacb518017d20376e2897eb43e9aee`. Twelve-project Release build zero warnings/errors; **158/158 regressions**, **23 clean publish steps**, **17 actual-layout CLI/tool checks** and prior **35/51/98/16** merge/PDF/images/drawing regressions passed. [Scope and limitations](INCREMENT-08.md), [JUnit](verification/increment-08-tests.xml), [publish](verification/increment-08-acceptance.json), [layout](verification/increment-08-layout-acceptance.json).
+
+Actual measured Chinese/Latin paragraph flow, aspect-fit image and table rows generate5pages with repeatedheaders/all12data rows; width70vs120 produces5pages/57lines vs3pages/29lines, source text intact. FontTools hmtx/ink/hhea and independent parsedPDF matrices validate placement; Java reads exact emitted text/font/image/page count. MainFreeType PDF maskIoU.962213, independent8PDFpages.96941–.97519,0outside1px. Caller input has no per-line coordinates.
+
+**Remaining failed diagnostic:** native4x smallfont raster IoU.94398–.96564 includes below.95; no waiver/rootcause claim. Native/reference/dehint reports and representative samples retained. This is not reported as a passing general renderer or complete visual acceptance. [Findings](verification/increment-08-review-findings.json), [native diagnostic](verification/increment-08-independent-eightfold-pixels-report.json), [PDF pass](verification/increment-08-independent-pdf-pixels-report.json).
+
+Actual Debian13 linux-x64/SDK10.0.403/.NET10.0.14 only; Windows/macOS, full schema/layout/Unicode/complexshaping/nativevisual, upstreamtests, signing/crypto/archive remain unaccepted. **77Partial/493Pending/0Complete**,7Partial/7Pending modules. No remote push, NuGet publication or deployment.
+
+## Increment07 historical acceptance
 
 Continues from `36032416ea357e344b4e28cc730fa33578b9fef3`. Eleven-project Release build zero warnings/errors; **144/144 regressions**, **23 packaged steps**, **35 merge/ICC/clip checks** and **51 PDF / 98 image / 16 drawing regressions** passed. [Scope/reproduction/samples](INCREMENT-07.md), [JUnit](verification/increment-07-tests.xml), [publish](verification/increment-07-acceptance.json), [new acceptance](verification/increment-07-merge-acceptance.json).
 

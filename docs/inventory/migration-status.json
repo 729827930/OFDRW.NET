@@ -25,6 +25,10 @@
     "ofdrw-tool": {
       "status": "Partial",
       "notes": "Original bounded single-document append/select merger: scope-aware ID/reference rebinding, template/resource/binary migration, page areas, SHA256 dedup, protected outputs and signed-input refusal. Mix/overlay, annotations, page deletion, full metadata/features and signature-preserving editing remain pending."
+    },
+    "ofdrw-layout": {
+      "status": "Partial",
+      "notes": "Actual bounded automatic single-column measured Latin/Han paragraph wrapping/pagination, first-line indent/alignment/spacing, aspect-fit images and basic unsplit rows/repeated table header. Unshaped scalar text with explicit Unicode/overflow limits; full spans/floats/div/canvas/typography/layout API pending."
     }
   },
   "files": {
@@ -1528,6 +1532,127 @@
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Paragraph.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowDocument",
+        "ParagraphStyle"
+      ],
+      "notes": "Automatic line wrapping/whole-line pagination, explicit first-line indent and paragraph spacing. Uses hhea+actualink safe heights, unlike Java font-size/AWT+lineSpace; preserves breaks/overflow failures. Rich mixed spans/integral/floats/full Java API pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Chinese",
+            "HardBreaks",
+            "Indent",
+            "Punctuation",
+            "Overflow"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtLineBlock.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowDocument.Engine.Wrap"
+      ],
+      "notes": "Measured rune advances and conservative outline ink extents; Latin word/CJK preferred boundaries and explicit scalar fallback. Selected punctuation/NBSP constraints, no full UAX14 or language shaping.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Punctuation",
+            "Ink",
+            "Unicode"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Span.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowDocument.Engine.Parse",
+        "ParagraphStyle"
+      ],
+      "notes": "Uniform embedded-font scalar metrics, UTF16 source ranges and DeltaX; no optional GSUB/GPOS shaping in flow. Rich spans/style runs, letterSpacing, fallback and integral semantics pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Unicode",
+            "Ink",
+            "HardBreaks"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/PageLayout.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowPage"
+      ],
+      "notes": "Physical/full ApplicationBox plus ContentBox body, configurable margins. No full pagefurniture, master pages, float areas or upstream fluent API parity.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Chinese",
+            "Images",
+            "Overflow"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/StreamingLayoutAnalyzer.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowDocument.Engine"
+      ],
+      "notes": "Single-column automatic block/line/page placement, input/output repeat budgets and strict unfit failure. Full float/relative/segment layout and callbacks pending. Basic flowing table rows are an original extension; no upstream general Table class claimed.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Tables",
+            "NoHeader",
+            "Limits"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+    },
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Img.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "target_symbols": [
+        "FlowDocument.AddImage"
+      ],
+      "notes": "Actual decoded PNG/JPEG dimensions, aspect-preserving block width/pagebody fit and cloned encoded bytes. No floats/cropping/inline pictures/general codecs.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighthTests.cs",
+          "test_functions": [
+            "Images",
+            "Overflow",
+            "Snapshots"
+          ]
+        }
+      ],
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
     }
   }
 }

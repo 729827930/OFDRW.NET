@@ -1,0 +1,38 @@
+{
+  "passed": false,
+  "reference": "initial defaultPillow/FreeTypehinting and4xLANCZOS reference",
+  "threshold": 0.95,
+  "failure": "widepage1 IoU.94895 withnooutside1px; investigatingoraclefontbehavior",
+  "results": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "iou": 0.9510885523721633
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "iou": 0.9513187886681863
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "iou": 0.9513187886681863
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "iou": 0.9561002478656018
+    },
+    {
+      "case": "narrow",
+      "page": 5,
+      "iou": 0.9641211323238973
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "iou": 0.948947965776148
+    }
+  ]
+}

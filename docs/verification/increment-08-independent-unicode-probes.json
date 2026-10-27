@@ -1,0 +1,23 @@
+[
+  {
+    "case": "halfwidth-kana",
+    "input": "ｶﾞ",
+    "exit": 0,
+    "stdout": "{\"PageCount\":1,\"Lines\":1}\n",
+    "stderr": ""
+  },
+  {
+    "case": "halfwidth-hangul",
+    "input": "ﾡﾾ",
+    "exit": 0,
+    "stdout": "{\"PageCount\":1,\"Lines\":2}\n",
+    "stderr": ""
+  },
+  {
+    "case": "fullwidth-period",
+    "input": "中文．中文．中文．",
+    "exit": 0,
+    "stdout": "{\"PageCount\":1,\"Lines\":4}\n",
+    "stderr": ""
+  }
+]

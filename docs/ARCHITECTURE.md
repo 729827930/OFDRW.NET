@@ -64,8 +64,15 @@ At increment06 the ten-project solution included eight libraries plus CLI/tests.
 HScale is an explicit text-model property: writer default physical advances and glyph outlines scale, while caller physical origins/Delta remain unchanged. ContentBox→ArtBox and BleedBox mapping changes PDF hints only; PhysicalBox sizes the page and ApplicationBox clips visible drawing. Inside-area subset/precision failures are explicit. Current semantic limits, actual independent evidence and recovery artifacts supersede the historical foundation descriptions above: [INCREMENT-06.md](INCREMENT-06.md).
 
 
-## Increment07 current merge and image flow
+## Increment07 historical merge/image snapshot
 
-The solution has eleven projects: nine libraries plus CLI/tests. Tool depends on Reader/Core/Packaging and stages a new package only after strict source checks and scope-bound rebinding. Output declares globally fresh resources, retaining each original effective binding without PageRes shadowing. Reader and package expose a per-read remaining-byte cap, applied before decompression. Signed and unported semantic inputs refuse; no edit/signature-preservation abstraction is faked.
+At increment07 the solution had eleven projects: nine libraries plus CLI/tests. Tool depends on Reader/Core/Packaging and stages a new package only after strict source checks and scope-bound rebinding. Output declares globally fresh resources, retaining each original effective binding without PageRes shadowing. Reader and package expose a per-read remaining-byte cap, applied before decompression. Signed and unported semantic inputs refuse; no edit/signature-preservation abstraction is faked.
 
 Imaging now converts the selected JPEG RGB matrix/TRC profile subset to sRGB; Converter emits those transformed pixels as a separate RGB image and retains DCT only for plain validated JPEG. PDF mask CTMs transform stroke geometry; font Size/HScale changes outlines independently of the area-space pen. See [current exact scope and evidence](INCREMENT-07.md); foundation and earlier increment descriptions above are historical.
+
+
+## Increment08 current automatic flow
+
+The twelve-project solution has ten libraries plus CLI/tests. Layout composes existing managed Font/Writer/Graphics primitives: callers provide blocks/page/margins/styles; a bounded engine measures glyph advances and safe ink extents, prepares lines, chooses pages and emits fixed OFD primitives. The emitted coordinates are layout results, not caller hard-coded line positions. Images actually decode for dimensions; tables use filled-rectangle borders and whole-row pagination/repeated headers. A separate TableTextStyle avoids pretending paragraph-only spacing options apply to cells.
+
+Source spans remain scalar-safe UTF16 ranges; source/prepared/emitted/repeatedheader budgets are separate. Unsupported/unfit input fails before stream/file semantic output. Existing merging/signature refusal and conversion safety remain unchanged. [INCREMENT-08.md](INCREMENT-08.md) records exact language/layout coverage and the unresolved native small-font raster diagnostic; successful PDF acceptance does not imply a complete raster renderer.

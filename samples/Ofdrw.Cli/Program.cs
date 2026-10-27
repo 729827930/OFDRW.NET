@@ -8,6 +8,25 @@ using Ofdrw.Packaging;
 
 try
 {
+    if(args.Length is 4 or 6&&args[0]=="layout-text")
+    {
+        using var input=File.OpenRead(args[2]);if(input.Length>1024*1024)throw new InvalidDataException("Flow UTF8 input exceeds1MiB.");var raw=new byte[(int)input.Length];input.ReadExactly(raw);if(input.ReadByte()!=-1)throw new InvalidDataException("Flow input grew during bounded read.");
+        var text=new UTF8Encoding(false,true).GetString(raw);if(text.StartsWith('\uFEFF'))text=text[1..];text=text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n');
+        var flow=new Ofdrw.Layout.FlowDocument(args.Length==6?new(OfdXml.ParseNumber(args[4]),OfdXml.ParseNumber(args[5]),8,8,8,8):null);
+        using var font=File.OpenRead(args[1]);var id=flow.AddFont("Caller licensed font",Ofdrw.Font.SfntFont.ReadBoundedBytes(font));foreach(var paragraph in text.Split("\n\n",StringSplitOptions.None))flow.AddParagraph(paragraph,new(id,FirstLineIndent:9));
+        var result=flow.Build();result.Package.Write(args[3]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
+    }
+    if(args.Length==3&&args[0]=="create-layout-sample")
+    {
+        var flow=new Ofdrw.Layout.FlowDocument(new(120,100,8,8,8,8));using var font=File.OpenRead(args[1]);var id=flow.AddFont("Ofdrw Layout CJK",Ofdrw.Font.SfntFont.ReadBoundedBytes(font));
+        using var asset=typeof(Program).Assembly.GetManifestResourceStream("Ofdrw.Cli.Assets.layout-sample.txt")!;using var reader=new StreamReader(asset,Encoding.UTF8);var paragraphs=reader.ReadToEnd().Split("\n\n",StringSplitOptions.None);
+        for(var i=0;i<paragraphs.Length;i++)
+        {
+            flow.AddParagraph(paragraphs[i],new(id,FirstLineIndent:9));if(i==1)flow.AddImage(PngEncoder.EncodeRgb(2,1,[220,40,20,20,150,210]),width:60);
+        }
+        IReadOnlyList<string>[] rows=[new[]{"编号","内容","说明"},..Enumerable.Range(1,12).Select(i=>(IReadOnlyList<string>)new[]{i.ToString(System.Globalization.CultureInfo.InvariantCulture),"中文表格自动分页，内容不能丢失。","示例项目 "+i})];
+        flow.AddTable(rows,[1,3,2],new(id,Size:4));flow.AddParagraph("分页结束。",new(id));var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
+    }
     if(args.Length>=3&&args[0]=="merge-ofd")
     {
         var names=args.Skip(2).ToArray();if(names.Length>16)throw new InvalidDataException("CLI merge input count exceeds16.");
@@ -196,7 +215,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: layout-text <font> <utf8.txt> <new.ofd> [width height] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)

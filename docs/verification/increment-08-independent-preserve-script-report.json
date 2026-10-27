@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "mode": "isolated exactscript/knownnotices copy, gitreadmocked; productionartifacts untouched",
+  "retainedHistoryEntries": 4,
+  "newFilesVerified": 27,
+  "diagnosticFailureAndPdfSuccessRetainedSeparately": true,
+  "scriptOutput": {
+    "commit": "review-sandbox-no-git-invoked",
+    "sampleDirectory": "/tmp/ofdrw-independent-eighth/preserve-sandbox/artifacts/samples/increment-08",
+    "newFiles": 27,
+    "allArchiveFiles": 32,
+    "archiveSha256": "f2c042d8bc6a56895224dbb6812d797be1db2da340ce1845e11dca399158459e"
+  }
+}

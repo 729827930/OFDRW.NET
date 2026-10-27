@@ -1,0 +1,7 @@
+这是一段用于验证自动排版的中文。程序根据字体的实际宽度决定换行，并在页面剩余高度不足时继续到下一页。改变纸张宽度以后，行数和页数应该随之变化，文字不能丢失，也不能被边界裁掉。
+
+排版需要同时考虑字体度量、标点和段落间距。开括号不应留在行尾，句号和逗号不应出现在新行开头。这里使用真实字体，不把每个汉字的固定位置提前写进样例。
+
+The text flows into the available width. Words wrap at spaces; a long word uses explicit scalar fallback. Font advances are measured without optional ligatures or kerning in this first flow engine.
+
+图片应保持原来的宽高比例。表格根据各列宽度计算单元格中的文字行数，再选择整行能够放下的页面；翻页以后重复表头。后续内容继续沿着当前页面向下流动。

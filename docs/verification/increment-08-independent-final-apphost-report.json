@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "samplePages": 5,
+  "sampleLogicalLines": 76,
+  "repeatedHeader": true,
+  "all12BodyRowsOnce": true,
+  "finalUnicodeAndPunctuationFixes": true,
+  "checks": [
+    {
+      "args": [
+        "create-layout-sample",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "sample.ofd"
+      ],
+      "exit": 0,
+      "stdout": "{\"PageCount\":5,\"Lines\":76}",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "sample.ofd",
+        "sample.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /tmp/ofdrw-independent-eighth/final-apphost/sample.pdf",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "sample.ofd",
+        "5",
+        "600",
+        "500",
+        "table-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /tmp/ofdrw-independent-eighth/final-apphost/table-native.png",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "kana.txt",
+        "kana.ofd",
+        "34",
+        "70"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji."
+    },
+    {
+      "args": [
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "hangul.txt",
+        "hangul.ofd",
+        "34",
+        "70"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji."
+    },
+    {
+      "args": [
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "punctuation.txt",
+        "punctuation.ofd",
+        "34",
+        "70"
+      ],
+      "exit": 0,
+      "stdout": "{\"PageCount\":1,\"Lines\":4}",
+      "stderr": ""
+    }
+  ]
+}

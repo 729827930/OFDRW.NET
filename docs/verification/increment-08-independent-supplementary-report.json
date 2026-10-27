@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "sourceFont": "auditedpinnedfullNoto outsideGit",
+  "supplementaryCodePoint": "U+2000B",
+  "pages": 1,
+  "lines": 4,
+  "scalarCount": 30,
+  "utf16Units": 40,
+  "sourceSpansExactAndNoSplitSurrogates": true,
+  "ofdDeltasPerScalar": true
+}

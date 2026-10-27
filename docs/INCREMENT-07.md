@@ -1,5 +1,7 @@
 # Increment07: safe append merge, RGB ICC and stroked font clips
 
+Historical milestone. [INCREMENT-08.md](INCREMENT-08.md) adds actual measured automatic paragraph/image/table flow and records the remaining native small-font accuracy diagnostic.
+
 Continues from `36032416ea357e344b4e28cc730fa33578b9fef3`. Upstream remains `cfff87a210109080fbdf2bdf4025da5c3a70d3a3`, Maven2.5.0. Root MIT copyright/license is unchanged. The eleven-project .NET10 solution adds `Ofdrw.Tool`; execution remains pure BCL C#, with no Java/native/PDF/codec runtime package.
 
 The usable path is now **multiple supported OFDs → one document with ordered pages → independently readable/renderable PDF**. Full port scope is unchanged; layout/pagination, mix/overlay, page deletion, full conversion, signing, crypto and archive modules remain incomplete. Inventory is **71 Partial / 499 Pending / 0 Complete**, **6 Partial / 8 Pending modules**. Three tool-file mappings became Partial; these counts are not a completion percentage.
