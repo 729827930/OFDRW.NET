@@ -1,5 +1,7 @@
 # Increment08: actual measured paragraph flow and pagination
 
+Historical snapshot: the failed native small-text diagnostic below is preserved unchanged. [Increment09](INCREMENT-09.md) subsequently fixes those exact inputs/references at the original gate.
+
 Continues from `89a87977c9eacb518017d20376e2897eb43e9aee`; pinned OFDRW remains `cfff87a210109080fbdf2bdf4025da5c3a70d3a3`, Maven2.5.0. Root MIT copyright/license is unchanged. The twelve-project .NET10 solution adds original managed `Ofdrw.Layout`; no Java/native layout service or third-party runtime package is used.
 
 The usable slice is **real Chinese/Latin prose + image + basic table → automatically wrapped/paginated OFD → original Java reader → independently parsed and rendered PDF**. Callers supply content, font, page size/margins and styles, not coordinates for every line. This is not full upstream layout, complex typography, editing or signing. Inventory: **77 Partial / 493 Pending / 0 Complete**, **7 Partial / 7 Pending modules**.

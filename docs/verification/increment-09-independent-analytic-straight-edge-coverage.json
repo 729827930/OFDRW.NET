@@ -1,0 +1,587 @@
+{
+  "passed": true,
+  "method": "originalsignedpolygonclippingofexactaxisaligned\u4e2dvectorcontourstooutputpixelboxes; holesretainorientation; noFT/PDFsamplingusedforanalyticcoverage",
+  "glyphOriginPixels": [
+    100,
+    108
+  ],
+  "falseNegativePixels": 71,
+  "analyticCoverageHistogram": {
+    "0.55": 14,
+    "0.595": 1,
+    "0.6": 54,
+    "0.64": 2
+  },
+  "pixelsActuallyAboveHalfCoverage": 71,
+  "pixelsAtExactlyHalfCoverage": 0,
+  "examples": [
+    {
+      "x": 109,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 123,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 110,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 119,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 111,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 112,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 113,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 114,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 115,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 116,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 117,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 118,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 119,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 120,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 120,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 121,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 122,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 122,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 105,
+      "analyticPixelCoverage": 0.64,
+      "analyticGray": 92
+    },
+    {
+      "x": 127,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 128,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 129,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 130,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 131,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 132,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 133,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 134,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 135,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 136,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 137,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 138,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 121,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 139,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 120,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 140,
+      "y": 78,
+      "nativeGray": 128,
+      "referenceGray": 122,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 108,
+      "y": 79,
+      "nativeGray": 128,
+      "referenceGray": 123,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 80,
+      "nativeGray": 128,
+      "referenceGray": 113,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 81,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 82,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 83,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 84,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 85,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 86,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 87,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 88,
+      "nativeGray": 128,
+      "referenceGray": 115,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 89,
+      "nativeGray": 128,
+      "referenceGray": 114,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 90,
+      "nativeGray": 128,
+      "referenceGray": 118,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 91,
+      "nativeGray": 128,
+      "referenceGray": 101,
+      "analyticPixelCoverage": 0.595,
+      "analyticGray": 103
+    },
+    {
+      "x": 109,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 110,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 94,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 111,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 112,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 113,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 114,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 115,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 116,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 117,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 118,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 119,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 120,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 95,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 121,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 122,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 83,
+      "analyticPixelCoverage": 0.64,
+      "analyticGray": 92
+    },
+    {
+      "x": 127,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 128,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 129,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 130,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 131,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 132,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 133,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 134,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 135,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 136,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 137,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 138,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 139,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 95,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 140,
+      "y": 95,
+      "nativeGray": 128,
+      "referenceGray": 96,
+      "analyticPixelCoverage": 0.6,
+      "analyticGray": 102
+    },
+    {
+      "x": 108,
+      "y": 96,
+      "nativeGray": 128,
+      "referenceGray": 124,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    },
+    {
+      "x": 108,
+      "y": 97,
+      "nativeGray": 128,
+      "referenceGray": 106,
+      "analyticPixelCoverage": 0.55,
+      "analyticGray": 115
+    }
+  ]
+}

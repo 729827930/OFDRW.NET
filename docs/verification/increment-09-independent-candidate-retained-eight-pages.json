@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "threshold": 0.95,
+  "comparison": "immutable8xBOXtiledcandidate snapshot againstUNCHANGEDincrement08FreeType8xreferences",
+  "sourceFileSha256AtExecution": "9398b0850bd953f35ba47c12b17576771cc6fe9323cbaa7cb2e00444adf76a6d",
+  "graphicsDllSha256": "e0de46c37d39c6243b47793fda1dec54af1f29892ac7396ecee556dcc012f842",
+  "frameBufferMaximumBytes": 50331648,
+  "masks": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "width": 450,
+      "height": 600,
+      "iou": 0.9660538656264265,
+      "outsideOnePixel": 0,
+      "seconds": 0.362,
+      "outputSha256": "3c5b2eeebfdc7e044fdd007b504550e4ac2b417ccf13e67e1e5b9a7692ecab4c",
+      "pinnedReferenceSha256": "393b5dd5d95ef362fda6c003aa947ff0a9b6d86b9e12c86a186d1bf35586bf7d"
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "width": 450,
+      "height": 600,
+      "iou": 0.9654270305079289,
+      "outsideOnePixel": 0,
+      "seconds": 0.35,
+      "outputSha256": "3a6c833f3004f4b776353d1e45e0261e0097dd344ee8b27bdb92851382d50f9c",
+      "pinnedReferenceSha256": "e8725d225854d1e561430073c470e26b3dc83bb496fcc2fbd76709bbb0c6ff52"
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "width": 450,
+      "height": 600,
+      "iou": 0.9654270305079289,
+      "outsideOnePixel": 0,
+      "seconds": 0.349,
+      "outputSha256": "3a6c833f3004f4b776353d1e45e0261e0097dd344ee8b27bdb92851382d50f9c",
+      "pinnedReferenceSha256": "e8725d225854d1e561430073c470e26b3dc83bb496fcc2fbd76709bbb0c6ff52"
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "width": 450,
+      "height": 600,
+      "iou": 0.9716981132075472,
+      "outsideOnePixel": 0,
+      "seconds": 0.34,
+      "outputSha256": "c5548c244056f9d96eeeb88c0031bfa44920a8cd75c749363b0e460088e70a16",
+      "pinnedReferenceSha256": "c2ede9d66b61a81c29c280e6bc4aef080ea388941cc0b894c8b91759e73c5f9f"
+    },
+    {
+      "case": "narrow",
+      "page": 5,
+      "width": 450,
+      "height": 600,
+      "iou": 0.9760864817645775,
+      "outsideOnePixel": 0,
+      "seconds": 0.307,
+      "outputSha256": "b56e51f5a349aeeaeb7f93032fa07bc4b704e2b76032a20b05b25694877620bb",
+      "pinnedReferenceSha256": "51ff582bd55f7aec35cf752941bb592a3e799150fc0b8a35031688e8c92ca147"
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "width": 750,
+      "height": 600,
+      "iou": 0.9715104042354678,
+      "outsideOnePixel": 0,
+      "seconds": 0.442,
+      "outputSha256": "0f13371ca95b4d3da464e6dd1740e49ad64cf65421a3fd745f28731365d56780",
+      "pinnedReferenceSha256": "b3218563047b46c9433b516d9d4f929df0e35a9536668249b18b854468409238"
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "width": 750,
+      "height": 600,
+      "iou": 0.9666238144905038,
+      "outsideOnePixel": 0,
+      "seconds": 0.444,
+      "outputSha256": "0a5af51f4f2d37f1686c831b55db129e83746e64859e0c551a69ab256c80583c",
+      "pinnedReferenceSha256": "70b9b3fab7bc0b41ebd58c53cb6f7e6deb1a86d94c741a101e7c8cb215c652a4"
+    },
+    {
+      "case": "wide",
+      "page": 3,
+      "width": 750,
+      "height": 600,
+      "iou": 0.9749586092715232,
+      "outsideOnePixel": 0,
+      "seconds": 0.385,
+      "outputSha256": "95a7ca15b86544f55bf39d618ab0a3a829b15a78f40ebdf67ecefc8979de26e1",
+      "pinnedReferenceSha256": "237b19353d456d67f1b328bb72474763f9db82a5920c4fad5760e79450e20572"
+    }
+  ]
+}

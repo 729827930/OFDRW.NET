@@ -3984,7 +3984,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -4389,7 +4389,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -4441,7 +4441,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -4507,7 +4507,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -4590,7 +4590,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -5106,7 +5106,7 @@
           ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; native small-text raster diagnostic remains unaccepted."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
     },
     {
       "module": "ofdrw-layout",
@@ -8165,7 +8165,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Selected managed4x supersampled preview: filled quadratic/cubic paths, embedded unhinted text with HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, ApplicationBox and polygon clips. Strokes/arcs/general Java rendering and complete visual fidelity pending. Selected JPEG RGB matrix/TRC ICC→sRGB decoding now shared with PDF; general ICC profiles/PNG-iCCP remain unsupported.",
+      "notes": "Selected managed8x supersampled RGB preview, bounded48MiB tile buffer with shared page budgets/caches: filled lines/quadratic/cubic/endpoint arcs, embedded unhinted text/HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, selected RGB matrix/TRC ICC, ApplicationBox/polygon clips. Original small-text4x undersampling failure is resolved on frozen references; strokes/general Java rendering, complex clips/color/ICC/PNG-iCCP and full visual fidelity pending.",
       "target_symbols": [
         "PageRasterizer"
       ],
@@ -8194,9 +8194,20 @@
             "IccPixels",
             "IccBounds"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NinthTests.cs",
+          "test_functions": [
+            "Coverage",
+            "Seams",
+            "Aspect",
+            "Budget",
+            "Arcs",
+            "Fixtures"
+          ]
         }
       ],
-      "evidence_scope": "Limited usable drawing slice, including independent Pillow JPEG pixels and FreeType/Poppler HScale/layout checks in INCREMENT-06.md. No complete API/rendering parity."
+      "evidence_scope": "INCREMENT-09.md: eight byte-identical retained OFDs/old FT8x page references, new CFF/glyf fractional phases, analytic rotated ellipses and independent PDF/Java/apphost checks. Original thresholds unchanged; no complete rendering/API parity."
     },
     {
       "module": "ofdrw-converter",

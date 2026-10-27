@@ -1,0 +1,159 @@
+{
+  "analysis": "retained isolatedglyphadvancecells; noacceptancecropping, diagnosticonly",
+  "examples": [
+    {
+      "case": "narrow",
+      "page": 1,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "narrow",
+      "page": 1,
+      "baselinePixelFraction": 0.2,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9733333333333334,
+      "FP": 0,
+      "FN": 16,
+      "FNAtGray128": 16
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "narrow",
+      "page": 2,
+      "baselinePixelFraction": 0.2,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9733333333333334,
+      "FP": 0,
+      "FN": 16,
+      "FNAtGray128": 16
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "narrow",
+      "page": 3,
+      "baselinePixelFraction": 0.2,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9733333333333334,
+      "FP": 0,
+      "FN": 16,
+      "FNAtGray128": 16
+    },
+    {
+      "case": "narrow",
+      "page": 4,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "baselinePixelFraction": 0.4,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9666666666666667,
+      "FP": 0,
+      "FN": 20,
+      "FNAtGray128": 19
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "baselinePixelFraction": 0.2,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9733333333333334,
+      "FP": 0,
+      "FN": 16,
+      "FNAtGray128": 16
+    },
+    {
+      "case": "wide",
+      "page": 1,
+      "baselinePixelFraction": 0.6,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9087719298245615,
+      "FP": 0,
+      "FN": 52,
+      "FNAtGray128": 51
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "baselinePixelFraction": 0.0,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.880672268907563,
+      "FP": 0,
+      "FN": 71,
+      "FNAtGray128": 71
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "baselinePixelFraction": 0.8,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9738805970149254,
+      "FP": 0,
+      "FN": 14,
+      "FNAtGray128": 14
+    },
+    {
+      "case": "wide",
+      "page": 2,
+      "baselinePixelFraction": 0.2,
+      "glyph": "中",
+      "curveCommands": 0,
+      "iou": 0.9733333333333334,
+      "FP": 0,
+      "FN": 16,
+      "FNAtGray128": 16
+    }
+  ]
+}

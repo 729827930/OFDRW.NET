@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第八批真实中文段落自动换行分页、基础图片和表格增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第九批原生小字采样修复与填充弧线增量，保留真实中文自动布局**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -17,10 +17,10 @@
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
 | `Ofdrw.Converter` | 实际 OFD→PDF1.7：Type3 矢量字形/Unicode、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
-| `Ofdrw.Graphics` | 4 倍采样页面预览：填充直线/二次/三次曲线、内嵌字体文字及 HScale、选定 PNG/JPEG、样式/透明度/多边形和 ApplicationBox 裁剪；其余明确 Unsupported |
+| `Ofdrw.Graphics` | 8 倍采样、48MiB 分块缓冲页面预览：填充直线/二次/三次曲线/弧线、内嵌字体文字及 HScale、选定 PNG/JPEG、样式/透明度/多边形和 ApplicationBox 裁剪；其余明确 Unsupported |
 | `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字 |
 
-写入的坐标、页面尺寸、字号和字符间距单位均为毫米。字体可按名称引用，或通过 `AddEmbeddedFont` 注册已获使用权的 SFNT 字体。内嵌字体按 cmap/hmtx 生成间距；名称引用仍使用统一一个字号的间距，不冒充字体度量。`AddShapedText` 可显式启用 Latin/Han 的 liga+kern；组合附加符号、BiDi、ccmp/locl、复杂整形和自动布局/分页尚未实现。
+写入的坐标、页面尺寸、字号和字符间距单位均为毫米。字体可按名称引用，或通过 `AddEmbeddedFont` 注册已获使用权的 SFNT 字体。内嵌字体按 cmap/hmtx 生成间距；名称引用仍使用统一一个字号的间距，不冒充字体度量。`AddShapedText` 可显式启用 Latin/Han 的 liga+kern；组合附加符号、BiDi、ccmp/locl 和复杂整形尚未实现；单栏段落/图片/基础表格可由 FlowDocument 自动布局分页。
 
 ## 构建、测试与运行
 
@@ -62,17 +62,18 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 ## 明确的边界
 
-尚未完成完整布局、完整字体/复杂整形、通用图形栅格化（原生预览的描边/弧线仍待实现）、通用图片解码、完整裁剪/通用 ICC/渐变、完整 PDF 导入/导出及通用图片/HTML/SVG 转换、通用合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
+尚未完成完整布局、完整字体/复杂整形、通用图形栅格化（原生预览的描边和复杂裁剪仍待实现）、通用图片解码、完整裁剪/通用 ICC/渐变、完整 PDF 导入/导出及通用图片/HTML/SVG 转换、通用合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
 
 读取器默认要求 OFD 2016 命名空间；可用 `inspect --legacy-namespace` 精确接纳旧 URI `http://www.ofdspec.org`，拒绝 URI 前缀冒充、空命名空间及混杂模式。日期默认兼容非补零年月日，`--strict-dates` 保留严格模式；不做模糊区域设置解析。经典单磁盘 ZIP 可读；ZIP64、多磁盘 ZIP 和自解压/带额外尾部结构的 ZIP 不在本阶段支持范围。未知页面节点可从该页的 XML 快照取回，但高层模型不是任意文档无损编辑器；`FixedDocumentBuilder` 只生成新文档。
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 158 项回归、23 步发布目录验收、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 164 项回归、23 步发布目录验收、28 个原生栅格/弧线检查、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
-- [第八批真实自动布局、验收和未通过的原生小字诊断](docs/INCREMENT-08.md)
+- [第九批原生小字修复、填充弧线及独立像素验收](docs/INCREMENT-09.md)
+- [第八批真实自动布局和原始小字失败诊断历史](docs/INCREMENT-08.md)
 - [第七批合并/ICC/裁剪历史](docs/INCREMENT-07.md)
 - [第六批 JPEG/缩放/区域历史](docs/INCREMENT-06.md)
 - [第五批可搜索矢量 PDF 历史](docs/INCREMENT-05.md)
@@ -97,7 +98,7 @@ dotnet run --project samples/Ofdrw.Cli -- create-drawing tests/Ofdrw.Tests/Fixtu
 dotnet run --project samples/Ofdrw.Cli -- render artifacts/drawing.ofd 1 960 640 artifacts/drawing.png
 ```
 
-原生 `render` 的描边、弧线、复杂裁剪、未内嵌字体或缺字仍会明确报错并不创建输出；选定 JPEG 已可实际解码绘制。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。完整可用范围与复现实验见第六批说明。
+原生 `render` 的描边、复杂裁剪、未内嵌字体或缺字仍会明确报错并不创建输出；选定 JPEG 已可实际解码绘制。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。当前可用范围与复现实验见第九批说明。原八页小字失败诊断已在完全相同输入和参考像素下通过原门槛：IoU 0.96543–0.97609，旧失败证据保留。8 倍采样保留原页级工作限制，复杂或高密度页面可能触发限制并明确失败。
 
 
 PDF 导出可以直接运行：
@@ -122,7 +123,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/merge
 
 当前合并保留页面顺序、独立作用域的字体/图片/DrawParam/模板引用和页面区域；同名文件和相同源 ID 分配独立新 ID。新文档有自己的元数据；它不是无损整库编辑器。签章输入明确拒绝；动作/注释/附件/加密等未实现内容也拒绝。合并包装二进制不等于完整字体/图片验证，导出/预览仍需实际解码。矩阵/TRC 型 RGB JPEG ICC 已实际转为 sRGB；LUT/CMYK/HDR、PNG iCCP 和矢量 ICC 仍未支持。PDF 新增带 Area DrawParam 的描边文字/路径裁剪，原生预览仍保持更窄范围。
 
-最新样品：`artifacts/samples/increment-07/merged.ofd`、`merged.pdf` 和五页 `merged-N.png`，含三个源 OFD、真实不同轮廓的许可 CJK 字体和图片。五页与源 PDF 的独立渲染像素完全一致。旧样品保留，当前样品 ZIP/完整 Git bundle/恢复 tar 包含许可和 SHA256 清单；生成与恢复方法见[第七批记录](docs/INCREMENT-07.md)。Windows/macOS、完整布局/签章/视觉兼容仍未验收。
+合并样品：`artifacts/samples/increment-07/merged.ofd`、`merged.pdf` 和五页 `merged-N.png`，含三个源 OFD、真实不同轮廓的许可 CJK 字体和图片。五页与源 PDF 的独立渲染像素完全一致。旧样品保留，当前样品 ZIP/完整 Git bundle/恢复 tar 包含许可和 SHA256 清单；合并生成方法见[第七批记录](docs/INCREMENT-07.md)。Windows/macOS、完整布局/签章/视觉兼容仍未验收。
 
 
 自动布局可直接输入段落，按字体度量换行和跨页，调用者无需指定每行坐标：
@@ -133,6 +134,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- layout-text licensed.otf pr
 dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layout.ofd artifacts/layout.pdf
 ```
 
-样品自动生成五页，包含真实中文段落、按比例放置的图片和跨页重复表头的基础表格；同样正文改变纸宽后为5页/57行与3页/29行，文字完整保留。当前流式文字是明确的未整形 Latin/Han 子集，尚无复杂整形、富文本混排、浮动、多栏和完整断行规则。`LineSpacing` 是最小字号倍率，其他尺寸用毫米。当前 OFD/PDF 布局路径通过独立验收；原生 PNG 的部分密集小字号像素诊断仍低于0.95阈值，保留失败证据、未算通过，详见第八批记录。Type3 字形/Unicode 不等于原字体二进制嵌入。
+样品自动生成五页，包含真实中文段落、按比例放置的图片和跨页重复表头的基础表格；同样正文改变纸宽后为5页/57行与3页/29行，文字完整保留。当前流式文字是明确的未整形 Latin/Han 子集，尚无复杂整形、富文本混排、浮动、多栏和完整断行规则。`LineSpacing` 是最小字号倍率，其他尺寸用毫米。OFD/PDF 布局路径通过独立验收；第八批原生小字失败诊断已在第九批通过原门槛，原输入和参考像素完全相同，旧失败证据保留。Type3 字形/Unicode 不等于原字体二进制嵌入。
 
-最新持久样品在 `artifacts/samples/increment-08/layout.ofd`、`layout.pdf` 和五页 `layout-N.png`；`diagnostics` 区分未验收的原生小字样品。旧样品全部保留。Windows/macOS、完整视觉/布局/签章互操作仍未验收。
+自动布局样品在 `artifacts/samples/increment-08/layout.ofd`、`layout.pdf` 和五页 `layout-N.png`；其 `diagnostics` 保留原始失败历史。最新修复后的持久样品在 `artifacts/samples/increment-09/`：窄版/宽版 OFD、PDF、原生 PNG 和同一 FreeType/Poppler 参考，以及填充/旋转弧线、CFF/TTF 分数像素位置样品。旧样品全部保留。Windows/macOS、完整视觉/布局/签章互操作仍未验收。

@@ -2,7 +2,15 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment08 current acceptance
+## Increment09 current acceptance
+
+Continues from `c423c32855fa0e4b5eed581b408e77581bc67b37`. Twelve-project Release build/standalone **164/164**, published **23**, new native raster/arc **28**, actual auto-layout **17**, prior merge/images/PDF/drawing **35/98/51/16** passed. [Current scope/reproduction](INCREMENT-09.md), [JUnit](verification/increment-09-tests.xml), [raster acceptance](verification/increment-09-raster-acceptance.json).
+
+The original eight small-text OFDs and FreeType8x reference pixels are unchanged. Native8x tiled output passes the original≥.95/<.005 gate at **IoU.965427–.976086**,0outside1px. Independent exact straight-glyph area analysis isolates actual4x undersampling; tighter curves and filtering are separately controlled. Original increment08 `passed:false` evidence is retained. New fractional-phase CFF/glyf and analytic rotated ellipse/hole gates pass; native ellipseIoU.999902. Buffers≤48MiB with page-wide caches/work; dense pages may hit the unchanged64Mi work limit and fail without output.
+
+Actual Chinese auto-layout width/source/table-header and five-page resource-conflict merge regressions pass. Platform remains Debian13 linux-x64 SDK10.0.403/runtime10.0.14 only. Windows/macOS, full visual/schema/layout/Unicode/complex shaping/strokes/clips/ICC and signing/crypto/archive remain unaccepted. Inventory **77Partial/493Pending/0Complete**,7Partial/7Pending modules. No remote push/package publication/deployment.
+
+## Increment08 historical acceptance
 
 Continues from `89a87977c9eacb518017d20376e2897eb43e9aee`. Twelve-project Release build zero warnings/errors; **158/158 regressions**, **23 clean publish steps**, **17 actual-layout CLI/tool checks** and prior **35/51/98/16** merge/PDF/images/drawing regressions passed. [Scope and limitations](INCREMENT-08.md), [JUnit](verification/increment-08-tests.xml), [publish](verification/increment-08-acceptance.json), [layout](verification/increment-08-layout-acceptance.json).
 
@@ -132,7 +140,7 @@ The CI definition runs build and tests on Linux and Windows, but no remote CI ru
 
 Complete schema/visual parity, full upstream tests, cryptographic/archive certification and cross-platform execution remain unestablished. Selected Java-reader opening/image decoding were established by increment03; selected searchable vector PDF export and independent rendering are now established by increment05. These are narrower than complete visual/API fidelity. Linux is the locally tested platform. The `.NET 10` target supports future cross-platform testing; that is distinct from already proving every platform.
 
-All 14 modules remain incomplete: currently 5 Partial / 9 Pending. Historical foundation and increment 02 had 3 Partial / 11 Pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
+All 14 modules remain incomplete: currently 7 Partial / 7 Pending. Historical foundation and increment 02 had 3 Partial / 11 Pending. At the initial foundation milestone the per-file inventory had 25 Partial, 545 Pending and zero Complete entries; the second increment expands the bounded mappings to 44 Partial / 526 Pending. A passing foundational suite is not a completion percentage for the full library.
 
 ## Repository and environment boundary
 
