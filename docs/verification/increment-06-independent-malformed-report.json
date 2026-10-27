@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "truncated-entropy",
+      "exit": 1,
+      "stderr": "Unexpected JPEG marker inside required entropy data.",
+      "outputExists": false
+    },
+    {
+      "case": "excess-entropy",
+      "exit": 1,
+      "stderr": "Excess JPEG entropy bytes or missing scan terminator.",
+      "outputExists": false
+    },
+    {
+      "case": "bad-padding",
+      "exit": 1,
+      "stderr": "Invalid JPEG entropy padding bits.",
+      "outputExists": false
+    },
+    {
+      "case": "wrong-restart",
+      "exit": 1,
+      "stderr": "Wrong JPEG restart sequence.",
+      "outputExists": false
+    },
+    {
+      "case": "missing-progressive-dc",
+      "exit": 1,
+      "stderr": "JPEG AC scan precedes DC.",
+      "outputExists": false
+    },
+    {
+      "case": "protected-output",
+      "exit": 1,
+      "unchanged": true
+    }
+  ],
+  "previewOnlyProgressive": {
+    "pillowLoads": true,
+    "nativeExit": 1,
+    "nativeMessage": "Incomplete JPEG coefficient scans."
+  }
+}

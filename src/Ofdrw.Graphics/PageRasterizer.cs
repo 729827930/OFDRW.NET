@@ -21,6 +21,7 @@ public static class PageRasterizer
         private readonly int w=width*4,h=height*4;
         private readonly byte[] pixels=Enumerable.Repeat((byte)255,width*height*48).ToArray();
         private long work;
+        private Box? applicationBox;
         private int objects, segments, outlineCommands;
         private long intersections, fontBytes, imagePixels;
         private readonly Dictionary<string,SfntFont> fonts=new(StringComparer.Ordinal);
@@ -30,7 +31,7 @@ public static class PageRasterizer
         private Point Device(Point p){if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Drawing coordinate limit exceeded.");return new((p.X-box.X)*w/box.Width,(p.Y-box.Y)*h/box.Height);}
         internal byte[] Draw(OfdReader reader,int page,int doc)
         {
-            var host=reader.GetPage(page,doc);
+            applicationBox=reader.GetPageArea(page,doc).ApplicationBox;var host=reader.GetPage(page,doc);
             if(host.Templates.Count>=4096)throw new InvalidDataException("Page template reference limit exceeded.");
             foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,doc)).Append(reader.GetPagePath(page,doc)).Distinct())
             {
@@ -87,9 +88,10 @@ public static class PageRasterizer
         }
         private void Text(SceneLayer source,XElement xml,AffineMatrix matrix,Box boundary,PolygonClip? clip,Rgba color)
         {
-            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");
+            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");
             if(Bool(xml,"Stroke",false))throw new NotSupportedException("Text stroke is unsupported.");if(!Bool(xml,"Fill",true))return;
             var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid text size.");
+            var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("Preview horizontal scale outside1e-6..100.");
             var id=OfdId.Parse(xml.RequireAttribute("Font"));_ = source.Resources.GetFont(id);var res=source.Resources.Get(id);
             if(res.DataPath==null)throw new NotSupportedException("Text drawing requires an embedded font; system fallback is unsupported.");
             if(!fonts.TryGetValue(res.DataPath,out var font)){if(fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");var bytes=source.Resources.ReadFontData(id);fontBytes+=bytes.Length;if(fontBytes>64*1024*1024)throw new InvalidDataException("Page font byte limit exceeded.");font=SfntFont.Load(bytes);fonts.Add(res.DataPath,font);}
@@ -129,7 +131,7 @@ public static class PageRasterizer
                 }
                 if(outline.Commands.Count==0)continue;
                 var scale=size/font.UnitsPerEm;
-                Fill(Flatten(outline.Commands,p=>Device(matrix.Transform(new(g.X+p.X*scale,g.Y-p.Y*scale)))),boundary,clip,color,false);
+                Fill(Flatten(outline.Commands,p=>Device(matrix.Transform(new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale)))),boundary,clip,color,false);
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }
@@ -187,13 +189,18 @@ public static class PageRasterizer
                 }
             }
         }
-        private bool Inside(int x,int y,Box boundary,PolygonClip?clip){var p=new Point(box.X+(x+0.5)*box.Width/w,box.Y+(y+0.5)*box.Height/h);return p.X>=boundary.X&&p.Y>=boundary.Y&&p.X<=boundary.X+boundary.Width&&p.Y<=boundary.Y+boundary.Height&&(clip==null||clip.Contains(p));}
+        private bool Inside(int x,int y,Box boundary,PolygonClip?clip){var p=new Point(box.X+(x+0.5)*box.Width/w,box.Y+(y+0.5)*box.Height/h);return p.X>=boundary.X&&p.Y>=boundary.Y&&p.X<=boundary.X+boundary.Width&&p.Y<=boundary.Y+boundary.Height&&(applicationBox is not{}app||p.X>=app.X&&p.Y>=app.Y&&p.X<=app.X+app.Width&&p.Y<=app.Y+app.Height)&&(clip==null||clip.Contains(p));}
         private void Blend(int x,int y,Rgba color){var at=(y*w+x)*3;var alpha=color.Alpha;pixels[at]=(byte)((color.Red*alpha+pixels[at]*(255-alpha)+127)/255);pixels[at+1]=(byte)((color.Green*alpha+pixels[at+1]*(255-alpha)+127)/255);pixels[at+2]=(byte)((color.Blue*alpha+pixels[at+2]*(255-alpha)+127)/255);}
         private PngImage LoadImage(ResourceCatalog resources,OfdId id)
         {
             _=resources.GetMedia(id);var path=resources.Get(id).DataPath??throw new InvalidDataException("Image has no binary data.");
             if(images.TryGetValue(path,out var image))return image;
-            var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);image=PngImage.Decode(bytes);imagePixels+=(long)image.Width*image.Height;
+            var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);
+            var format=resources.GetMedia(id).Format?.ToUpperInvariant();if(format is not(null or "PNG" or "JPEG" or "JPG"))throw new NotSupportedException("Page image format is unsupported.");
+            var jpeg=bytes.AsSpan().StartsWith(new byte[]{255,216});
+            if(format=="PNG"&&jpeg || format is "JPEG" or "JPG" && !jpeg)throw new InvalidDataException("Image bytes do not match declared Format.");
+            if(jpeg){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}else image=PngImage.Decode(bytes);
+            imagePixels+=(long)image.Width*image.Height;
             if(imagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");images.Add(path,image);return image;
         }
         private void Image(PngImage image,AffineMatrix matrix,Box boundary,PolygonClip?clip,byte alpha)

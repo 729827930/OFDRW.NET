@@ -2,7 +2,17 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment05 current acceptance
+## Increment06 current acceptance
+
+Continues from `e337b7583b005ec65700bab315f9541f73eaab57`. Ten-project Release build zero warnings/errors; **129/129 regressions**, **23 packaged steps**, **98 new image/area/HScale CLI/tool checks**, **51 PDF regressions** and **16 drawing regressions** passed. [Scope/reproduction/durable samples](INCREMENT-06.md), [JUnit](verification/increment-06-tests.xml), [publish](verification/increment-06-acceptance.json), [image acceptance](verification/increment-06-images-acceptance.json), [PDF](verification/increment-06-pdf-regression.json), [drawing](verification/increment-06-drawing-regression.json).
+
+Original BCL JPEG entropy/IDCT decoding is now required before DCT passthrough; the explicitly structural metadata API alone is insufficient. Independent Pillow72-case corpus maximum difference3/255, worst mean.390625. Known corrupt entropy fails both PDF/native pipelines without false output. Partial spectral previews, unsupported codecs/profiles and resource excess fail explicitly. CJK/Latin HScale FreeType mask IoUs.982780/.976947; page hints, nonzero physical origin, ApplicationBox and image clip×alpha checked. pypdf+Poppler recover exact2-page and2-document4-page text. Type3 outlines remain distinct from original binary-font embedding.
+
+[Resolved findings](verification/increment-06-resolved-findings.json) and [original narrow-chroma failure](verification/increment-06-resolved-narrow-chroma-failure.json) preserve errors/fixes. Independent same-model review is in [REVIEW.md](REVIEW.md). Project `artifacts/samples` now preserves authored OFD/PDF/PNG examples and notices, plus a separate portable sample ZIP; Git ignores these binary artifacts. Full Git bundle and sample archive are separately necessary for recovery.
+
+Actual Debian13 linux-x64 / SDK10.0.403 / .NET10.0.14 only. Windows/macOS, other viewers, broad real-world codecs/fonts, full complex shaping/visual/print/JPEG conformance, PDF/A/UA, all upstream tests and signature interoperability remain unaccepted. **68 Partial / 502 Pending / 0 Complete**,5 Partial/9 Pending modules. No remote push/publication/deployment. Older milestones below retain their historical scope and counts.
+
+## Increment05 historical acceptance
 
 Continues from `e65aeaa2e7ca5ff23c52f7fcf4943afcac29e514`. Nine-project Release build zero warnings/errors; **117/117 regressions**, **23 packaged steps**, **51 PDF CLI/tool checks** and16 prior drawing regressions passed. [Current scope/reproduction](INCREMENT-05.md), [tests](verification/increment-05-tests.xml), [publish gate](verification/increment-05-acceptance.json), [PDF](verification/increment-05-pdf-acceptance.json), [drawing regression](verification/increment-05-drawing-regression.json).
 

@@ -17,7 +17,7 @@ graph TD
     Writer --> CLI
 ```
 
-The arrows show foundation dependencies feeding higher layers. The six libraries are ordinary C# projects; no Java process, JVM bridge, network service or database is part of execution.
+The arrows show foundation dependencies feeding higher layers. The libraries are ordinary C# projects; no Java process, JVM bridge, network service or database is part of execution.
 
 ## Adaptation rather than API equivalence
 
@@ -55,3 +55,10 @@ The resource/template/graphics increment adds immutable shared resource catalogs
 ## Third increment
 
 `Ofdrw.Font` is a bounded managed SFNT metrics/cmap engine; `Ofdrw.Graphics` consumes ordered reader scenes and emits RGB for a strict filled-polygon subset. Basic colors, selected style precedence and explicit polygon clip coverage are real implementations; unported draw/clip/color features fail before preview output is created. Namespace compatibility is a per-reader exact allowlist, date compatibility an explicit calendar-format list, and XML nesting is bounded before graph copies. See [INCREMENT-03.md](INCREMENT-03.md) for supported behavior, strict options, licensed assets and independent packaged/reference validation.
+
+
+## Current PDF/image drawing dependencies
+
+The ten-project solution now includes eight libraries plus CLI/tests. `Ofdrw.Imaging` is a shared BCL-only JPEG dependency of Graphics (and transitively Converter); it owns bounded compressed decode rather than spawning ImageIO/native tools. Converter emits original PDF objects, Type3 vectors/Unicode, stroke/arc paths, clip transparency forms and real image objects. The structural `Ofdrw.Converter.JpegImageInfo` API delegates metadata parsing but does not pretend to decode. PDF/native pipelines must call the actual decoder.
+
+HScale is an explicit text-model property: writer default physical advances and glyph outlines scale, while caller physical origins/Delta remain unchanged. ContentBox→ArtBox and BleedBox mapping changes PDF hints only; PhysicalBox sizes the page and ApplicationBox clips visible drawing. Inside-area subset/precision failures are explicit. Current semantic limits, actual independent evidence and recovery artifacts supersede the historical foundation descriptions above: [INCREMENT-06.md](INCREMENT-06.md).

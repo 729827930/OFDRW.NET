@@ -1,0 +1,34 @@
+{
+  "resolved": true,
+  "scope": "Increment06 review and independent pixel findings, not universal JPEG/print conformance",
+  "items": [
+    {
+      "finding": "Narrow1x17 chroma upsampling differed from Pillow by up to16 with mean6.61",
+      "fix": "Replicate narrow chroma rows with sampleWidth<=2, matching the observed independent decoder narrow-image policy; retain centered bilinear interpolation otherwise.",
+      "evidence": "increment-06-resolved-narrow-chroma-failure.json; increment-06-images-acceptance.json; independent corpus-current report"
+    },
+    {
+      "finding": "Progressive DC refinement bypassed coefficient magnitude cap",
+      "fix": "Pass DC refinement through CheckedCoefficient, as DC first and AC insertion/refinement already do."
+    },
+    {
+      "finding": "DC-only progressive preview is valid in independent decoder but outside selected complete spectral coverage",
+      "fix": "Return explicit Unsupported for partial spectral coverage instead of classifying every such preview as malformed.",
+      "test": "SixthTests.UnsupportedJpeg"
+    },
+    {
+      "finding": "Whole-frame MCU sum rule rejected valid noninterleaved large sampling factors",
+      "fix": "Apply10-block cap to selected interleaved scans, not the whole frame; own3componentH4V4 noninterleaved exact-gray regression passes.",
+      "test": "SixthTests.JpegPixels"
+    },
+    {
+      "finding": "Page hint epsilon accepted a fully outside tiny box; positive interior widths could also round to zero",
+      "fix": "Reject empty representable clipped intersection before tolerance; all four sides plus width/height1e-16 regressions, and CLI rounded-empty explicit failure.",
+      "test": "SixthTests.PageHints; acceptance_images.py"
+    },
+    {
+      "finding": "Review note about PNG4M output cap was a mistaken conflation",
+      "fix": "No code fix needed: PngEncoder output16M; Graphics PNG decoder input4M. Retained distinction in documentation."
+    }
+  ]
+}

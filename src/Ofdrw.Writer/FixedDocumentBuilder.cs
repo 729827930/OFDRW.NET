@@ -169,6 +169,7 @@ public sealed class FixedPageBuilder
     private readonly FixedDocumentBuilder document;
     private readonly OfdId layerId;
     private readonly Box? physicalBox;
+    private PageArea? area;
     private readonly bool isTemplate;
     private readonly List<XElement> objects = [];
     private readonly List<TemplateReference> templates = [];
@@ -179,7 +180,7 @@ public sealed class FixedPageBuilder
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
-        IReadOnlyList<double>? advances = null, GraphicStyle? style = null)
+        IReadOnlyList<double>? advances = null, GraphicStyle? style = null, double horizontalScale = 1)
     {
         ArgumentNullException.ThrowIfNull(text);
         FixedDocumentBuilder.ValidateBox(boundary);
@@ -189,12 +190,13 @@ public sealed class FixedPageBuilder
         var scalarCount = text.EnumerateRunes().Count();
         // Missing DeltaX means zero movement in OFD. Explicit uniform one-em
         // advances are the default here; this is not font measurement.
-        advances ??= document.DefaultAdvances(font, text, size);
+        ValidateHScale(horizontalScale);
+        advances ??= document.DefaultAdvances(font, text, size).Select(v=>v*horizontalScale).ToArray();
         if (advances is not null && advances.Count != Math.Max(0, scalarCount - 1))
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));
         var item = new TextObject(document.NextId(), boundary, font, size,
-            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style);
+            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale);
         document.ValidateStyle(style);
         objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;
@@ -203,25 +205,37 @@ public sealed class FixedPageBuilder
     /// <summary>Opt-in Latin/Han liga+kern shaping; preserves UTF-16 cluster text and explicit origins.
     /// Requires an embedded font. Complex scripts, marks and full OpenType shaping are unsupported.</summary>
     public FixedPageBuilder AddShapedText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
-        GraphicStyle? style = null, string script = "latn")
+        GraphicStyle? style = null, string script = "latn", double horizontalScale = 1)
     {
         FixedDocumentBuilder.ValidateBox(boundary); document.ValidateStyle(style);
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
+        ValidateHScale(horizontalScale);
         var run = document.Shape(font, text, size, script);
         var codes = new List<TextCode>(); double cursor = x;
         foreach (var glyph in run.Glyphs)
         {
-            codes.Add(new(text.Substring(glyph.Utf16Start, glyph.Utf16Length), cursor + glyph.OffsetX, (y ?? size) - glyph.OffsetY));
-            cursor += glyph.Advance;
+            codes.Add(new(text.Substring(glyph.Utf16Start, glyph.Utf16Length), cursor + glyph.OffsetX*horizontalScale, (y ?? size) - glyph.OffsetY));
+            cursor += glyph.Advance*horizontalScale;
             if (!double.IsFinite(cursor)) throw new ArgumentOutOfRangeException(nameof(size));
         }
-        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style);
+        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style, horizontalScale);
         var xml = OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml();
         var first = xml.Element(OfdXml.Namespace + "TextCode");
         foreach (var glyph in run.Glyphs)
             first!.AddBeforeSelf(OfdXml.Element("CGTransform", new XAttribute("CodePosition", glyph.Utf16Start),
                 new XAttribute("CodeCount", glyph.Utf16Length), new XAttribute("GlyphCount", 1), OfdXml.Element("Glyphs", glyph.GlyphId)));
         objects.Add(xml); return this;
+    }
+
+    private static void ValidateHScale(double scale)
+    {
+        if(!double.IsFinite(scale)||scale<1e-6||scale>100)throw new ArgumentOutOfRangeException(nameof(scale),"Supported horizontal scale range is1e-6..100.");
+    }
+    public FixedPageBuilder SetArea(PageArea value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        if(value.PhysicalBox==null)throw new ArgumentException("A writer page area requires PhysicalBox.",nameof(value));
+        foreach(var box in new[]{value.PhysicalBox,value.ApplicationBox,value.ContentBox,value.BleedBox})box?.Validate();area=value;return this;
     }
 
     public FixedPageBuilder AddPath(PathData path, Box boundary, bool stroke = true, bool fill = false,
@@ -252,5 +266,5 @@ public sealed class FixedPageBuilder
         return this;
     }
 
-    internal OfdPage Build() => OfdPage.Create(layerId, [], physicalBox, objects, templates);
+    internal OfdPage Build() => OfdPage.Create(layerId, [], area==null?physicalBox:null, objects, templates, area);
 }

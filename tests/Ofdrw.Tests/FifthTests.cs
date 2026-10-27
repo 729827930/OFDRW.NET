@@ -20,7 +20,7 @@ internal static class FifthTests
         ("PDF failures leave stream and existing targets unchanged and retain ownership", AtomicFailure),
         ("PDF rejects signatures annotations actions unknown objects and properties", Unsupported),
         ("PDF rejects missing fonts no-subsetting flags and unsupported glyph mappings", FontFailures),
-        ("PDF applies ApplicationBox clipping and refuses unported content and bleed semantics", PageArea),
+        ("PDF applies ApplicationBox and preserves bounded content and bleed hints", PageArea),
         ("PDF preserves tiny supported numbers and rejects underflow or degenerate pages", Numbers),
         ("quadratic and degenerate arc conversion preserves exact endpoints", Geometry),
         ("elliptical arc cubics stay within declared radial tolerance and sweep direction", Arc),
@@ -93,7 +93,7 @@ internal static class FifthTests
             using var changed=RootMutation(Basic(),part,root=>root.Add(OfdXml.Element(part=="OFD.xml"?"Unknown":part.EndsWith("Document.xml",StringComparison.Ordinal)?"Annotations":"Actions")));
             Throws<NotSupportedException>(()=>PdfExporter.Build(changed));
         }
-        using var unknown=RootMutation(Basic(),"Doc_0/Pages/Page_0/Content.xml",root=>root.Descendants(OfdXml.Namespace+"TextObject").Single().SetAttributeValue("HScale",0.8));Throws<NotSupportedException>(()=>PdfExporter.Build(unknown));
+        using var unknown=RootMutation(Basic(),"Doc_0/Pages/Page_0/Content.xml",root=>root.Descendants(OfdXml.Namespace+"TextObject").Single().SetAttributeValue("ReadDirection",90));Throws<NotSupportedException>(()=>PdfExporter.Build(unknown));
         var parameters=Basic();var param=parameters.AddDrawingParameters(lineWidth:1);parameters.AddPage().AddPath(PathData.Parse("M 0 0 L 2 2"),Box.A4,style:new(DrawParameter:param));
         using var unknownParameter=RootMutation(parameters,"Doc_0/PublicRes.xml",root=>root.Descendants(OfdXml.Namespace+"DrawParam").Single().SetAttributeValue("FutureStyle",1));Throws<NotSupportedException>(()=>PdfExporter.Build(unknownParameter));
         using var signed=RootMutation(Basic(),"OFD.xml",root=>root.Element(OfdXml.Namespace+"DocBody")!.Add(OfdXml.Element("Signatures","S.xml")));Throws<NotSupportedException>(()=>PdfExporter.Build(signed));
@@ -108,7 +108,11 @@ internal static class FifthTests
     private static void PageArea()
     {
         using var application=RootMutation(Basic(),"Doc_0/Document.xml",root=>root.Descendants(OfdXml.Namespace+"PageArea").Single().Add(OfdXml.Element("ApplicationBox","1 2 30 40")));Equal(true,Streams(PdfExporter.Build(application)).Any(s=>s.Contains("1 2 30 40 re W n",StringComparison.Ordinal)));
-        foreach(var kind in new[]{"ContentBox","BleedBox"}){using var reader=RootMutation(Basic(),"Doc_0/Document.xml",root=>root.Descendants(OfdXml.Namespace+"PageArea").Single().Add(OfdXml.Element(kind,"1 2 30 40")));Throws<NotSupportedException>(()=>PdfExporter.Build(reader));}
+        foreach(var kind in new[]{"ContentBox","BleedBox"})
+        {
+            using var reader=RootMutation(Basic(),"Doc_0/Document.xml",root=>root.Descendants(OfdXml.Namespace+"PageArea").Single().Add(OfdXml.Element(kind,"1 2 30 40")));Equal(true,Raw(PdfExporter.Build(reader)).Contains(kind=="ContentBox"?"/ArtBox":"/BleedBox",StringComparison.Ordinal));
+            using var outside=RootMutation(Basic(),"Doc_0/Document.xml",root=>root.Descendants(OfdXml.Namespace+"PageArea").Single().Add(OfdXml.Element(kind,"3000 0 30 40")));Throws<NotSupportedException>(()=>PdfExporter.Build(outside));
+        }
     }
     private static void Numbers()
     {

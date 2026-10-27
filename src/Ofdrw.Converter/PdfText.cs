@@ -7,7 +7,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Converter;
 
 internal sealed record PdfPlacedGlyph(ushort Id,string Text,double X,double Y);
-internal sealed record PdfTextRun(SfntFont Font,double Size,IReadOnlyList<PdfPlacedGlyph> Glyphs);
+internal sealed record PdfTextRun(SfntFont Font,double Size,double HorizontalScale,IReadOnlyList<PdfPlacedGlyph> Glyphs);
 
 internal sealed class PdfFonts(PdfFile file, Action<long> charge)
 {
@@ -54,6 +54,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             fonts.Add(path,font);
         }
         var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid PDF text size.");
+        var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("PDF horizontal scale outside1e-6..100.");
         var all=new StringBuilder();var scalars=new List<(Rune Rune,int Start,int Length,double X,double Y)>();double originX=0,originY=0;
         foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
         {
@@ -85,7 +86,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             if(++glyphInstances>100000)throw new InvalidDataException("PDF document glyph-instance limit exceeded.");
             glyphs.Add(new(gid,text.Substring(scalar.Start,length),scalar.X,scalar.Y));
         }
-        if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,glyphs.AsReadOnly());
+        if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,horizontal,glyphs.AsReadOnly());
     }
     internal GlyphOutline Outline(SfntFont font,ushort id)
     {

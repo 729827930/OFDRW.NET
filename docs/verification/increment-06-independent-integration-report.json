@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "valid",
+      "command": "render",
+      "exit": 0,
+      "stderr": "",
+      "outputExists": true
+    },
+    {
+      "case": "valid",
+      "command": "convert-pdf",
+      "exit": 0,
+      "stderr": "",
+      "outputExists": true
+    },
+    {
+      "case": "corrupt",
+      "command": "render",
+      "exit": 1,
+      "stderr": "Unexpected JPEG marker inside required entropy data.",
+      "outputExists": false
+    },
+    {
+      "case": "corrupt",
+      "command": "convert-pdf",
+      "exit": 1,
+      "stderr": "Unexpected JPEG marker inside required entropy data.",
+      "outputExists": false
+    }
+  ],
+  "sourcePixel": [
+    237,
+    147,
+    234
+  ],
+  "nativePixel": [
+    237,
+    147,
+    234
+  ],
+  "pdfPixel": [
+    237,
+    147,
+    234
+  ],
+  "popplerStderr": ""
+}

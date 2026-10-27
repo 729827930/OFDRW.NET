@@ -1,0 +1,728 @@
+{
+  "cases": 72,
+  "failed": [],
+  "maxPixelError": 16,
+  "maximumMeanError": 6.6078431372549025,
+  "checks": [
+    {
+      "case": "0-444",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-420",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-422",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-gray",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-rgb",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-prog444",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-prog420",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "0-restart",
+      "size": [
+        1,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-444",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-420",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 16,
+      "meanError": 6.6078431372549025
+    },
+    {
+      "case": "1-422",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-gray",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-rgb",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-prog444",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "1-prog420",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 16,
+      "meanError": 6.6078431372549025
+    },
+    {
+      "case": "1-restart",
+      "size": [
+        1,
+        17
+      ],
+      "exit": 0,
+      "maxError": 16,
+      "meanError": 6.6078431372549025
+    },
+    {
+      "case": "2-444",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "2-420",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.25490196078431376
+    },
+    {
+      "case": "2-422",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.25490196078431376
+    },
+    {
+      "case": "2-gray",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "2-rgb",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "2-prog444",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "2-prog420",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.25490196078431376
+    },
+    {
+      "case": "2-restart",
+      "size": [
+        17,
+        1
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.25490196078431376
+    },
+    {
+      "case": "3-444",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.021164021164021163
+    },
+    {
+      "case": "3-420",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35978835978835977
+    },
+    {
+      "case": "3-422",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.32275132275132273
+    },
+    {
+      "case": "3-gray",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "3-rgb",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.021164021164021163
+    },
+    {
+      "case": "3-prog444",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.021164021164021163
+    },
+    {
+      "case": "3-prog420",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35978835978835977
+    },
+    {
+      "case": "3-restart",
+      "size": [
+        7,
+        9
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35978835978835977
+    },
+    {
+      "case": "4-444",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.036458333333333336
+    },
+    {
+      "case": "4-420",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.3177083333333333
+    },
+    {
+      "case": "4-422",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.2864583333333333
+    },
+    {
+      "case": "4-gray",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "4-rgb",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.010416666666666666
+    },
+    {
+      "case": "4-prog444",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.036458333333333336
+    },
+    {
+      "case": "4-prog420",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.3177083333333333
+    },
+    {
+      "case": "4-restart",
+      "size": [
+        8,
+        8
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.3177083333333333
+    },
+    {
+      "case": "5-444",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.029166666666666664
+    },
+    {
+      "case": "5-420",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.3680555555555556
+    },
+    {
+      "case": "5-422",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.3277777777777778
+    },
+    {
+      "case": "5-gray",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.016666666666666666
+    },
+    {
+      "case": "5-rgb",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.020833333333333332
+    },
+    {
+      "case": "5-prog444",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.029166666666666664
+    },
+    {
+      "case": "5-prog420",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.3680555555555556
+    },
+    {
+      "case": "5-restart",
+      "size": [
+        15,
+        16
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.3680555555555556
+    },
+    {
+      "case": "6-444",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.07352941176470588
+    },
+    {
+      "case": "6-420",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35171568627450983
+    },
+    {
+      "case": "6-422",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33088235294117646
+    },
+    {
+      "case": "6-gray",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.01838235294117647
+    },
+    {
+      "case": "6-rgb",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.022058823529411766
+    },
+    {
+      "case": "6-prog444",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.07352941176470588
+    },
+    {
+      "case": "6-prog420",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35171568627450983
+    },
+    {
+      "case": "6-restart",
+      "size": [
+        16,
+        17
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.35171568627450983
+    },
+    {
+      "case": "7-444",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 3,
+      "meanError": 0.04254324450677887
+    },
+    {
+      "case": "7-420",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33473585787751287
+    },
+    {
+      "case": "7-422",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 3,
+      "meanError": 0.38943431510051424
+    },
+    {
+      "case": "7-gray",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.023842917251051893
+    },
+    {
+      "case": "7-rgb",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.014492753623188406
+    },
+    {
+      "case": "7-prog444",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 3,
+      "meanError": 0.04254324450677887
+    },
+    {
+      "case": "7-prog420",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33473585787751287
+    },
+    {
+      "case": "7-restart",
+      "size": [
+        31,
+        23
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33473585787751287
+    },
+    {
+      "case": "8-444",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.050253292806484294
+    },
+    {
+      "case": "8-420",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33434650455927056
+    },
+    {
+      "case": "8-422",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.3548125633232016
+    },
+    {
+      "case": "8-gray",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.02370820668693009
+    },
+    {
+      "case": "8-rgb",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 1,
+      "meanError": 0.018642350557244173
+    },
+    {
+      "case": "8-prog444",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.050253292806484294
+    },
+    {
+      "case": "8-prog420",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33434650455927056
+    },
+    {
+      "case": "8-restart",
+      "size": [
+        47,
+        35
+      ],
+      "exit": 0,
+      "maxError": 2,
+      "meanError": 0.33434650455927056
+    }
+  ]
+}

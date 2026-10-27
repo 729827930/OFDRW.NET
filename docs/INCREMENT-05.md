@@ -1,5 +1,7 @@
 # Increment05: searchable vector OFD→PDF
 
+Historical milestone. Actual JPEG decoding, HScale and selected inside page hints were subsequently added in [INCREMENT-06.md](INCREMENT-06.md); structural-only JPEG and missing-feature statements below describe increment05, not the current implementation.
+
 Continues from `e65aeaa2e7ca5ff23c52f7fcf4943afcac29e514` in the same independent project. Upstream remains `cfff87a210109080fbdf2bdf4025da5c3a70d3a3`; its MIT license/copyright is unchanged. The complete pure .NET goal still covers layout, converters, merge and signatures. Inventory is **68 Partial / 502 Pending / 0 Complete**,5 Partial/9 Pending modules. Counts are scoped mappings, not a completion percentage.
 
 ## Actual usable path

@@ -564,8 +564,9 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/DocumentModels.cs",
-      "notes": "Physical/application/content/bleed boxes retained; effective box follows Physical→Application→Content, with explicit error for unusable present Area. Full fluent API/painting semantics pending.",
+      "notes": "Physical/application/content/bleed boxes retained; effective physical fallback unchanged. Writer SetArea, native ApplicationBox clipping and PDF inside ContentBox/ArtBox+BleedBox mapping work, including nonzero physical origin. Fully outside, empty-double intersections and extended print hints reject. Full fluent API/print semantics pending.",
       "target_symbols": [
+        "PageArea",
         "OfdDocument.DefaultPageBox"
       ],
       "evidence": [
@@ -576,6 +577,14 @@
             "WriterRoundTrip",
             "DefaultArea",
             "TemplateArea"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixthTests.cs",
+          "test_functions": [
+            "PageHints",
+            "NativeApplication",
+            "WriterAreaBounds"
           ]
         }
       ],
@@ -1317,7 +1326,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/PageModels.cs",
-      "notes": "ID, boundary, font, size and TextCode projection/serialization. Transforms, clipping, color, shaping and other attributes remain pending.",
+      "notes": "ID, boundary, font, size and TextCode projection/serialization. Transforms, clipping, color, shaping and other attributes remain pending. HScale is parsed/emitted and scales glyph outlines/default advances; explicit physical TextCode origins/deltas retain their meaning. No general complex-text attributes/shaping parity.",
       "target_symbols": [
         "TextObject",
         "OfdPage"
@@ -1330,6 +1339,15 @@
             "WriterStructure",
             "WriterRoundTrip",
             "WriterValidation"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixthTests.cs",
+          "test_functions": [
+            "HorizontalModel",
+            "ShapedScale",
+            "HorizontalDrawing",
+            "ScaleBounds"
           ]
         }
       ],
@@ -8050,7 +8068,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Selected managed 4x supersampled page drawing slice: filled quadratic/cubic paths, embedded unhinted text, PNG and polygon clips. Strokes/arcs/PDF/general Java rendering and complete visual fidelity pending.",
+      "notes": "Selected managed4x supersampled preview: filled quadratic/cubic paths, embedded unhinted text with HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, ApplicationBox and polygon clips. Strokes/arcs/general Java rendering and complete visual fidelity pending.",
       "target_symbols": [
         "PageRasterizer"
       ],
@@ -8064,9 +8082,17 @@
             "TextPositions",
             "BadText"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixthTests.cs",
+          "test_functions": [
+            "ImagePipeline",
+            "NativeApplication",
+            "HorizontalDrawing"
+          ]
         }
       ],
-      "evidence_scope": "Limited usable drawing slice with independent FontTools/HarfBuzz/FreeType and clean publish evidence in INCREMENT-04.md, not complete API/rendering parity."
+      "evidence_scope": "Limited usable drawing slice, including independent Pillow JPEG pixels and FreeType/Poppler HScale/layout checks in INCREMENT-06.md. No complete API/rendering parity."
     },
     {
       "module": "ofdrw-converter",
@@ -8100,7 +8126,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8120,9 +8146,21 @@
             "Clips",
             "Strokes"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixthTests.cs",
+          "test_functions": [
+            "JpegPixels",
+            "CorruptEntropy",
+            "DecodeLimits",
+            "UnsupportedJpeg",
+            "ImagePipeline",
+            "HorizontalDrawing",
+            "PageHints"
+          ]
         }
       ],
-      "evidence_scope": "Selected real PDF output independently parsed/rendered/text/layout/pixel-checked by pypdf/Poppler/Pillow and reviewed by sol; details INCREMENT-05.md. No complete API/visual parity."
+      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance."
     },
     {
       "module": "ofdrw-converter",
@@ -8326,7 +8364,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8346,9 +8384,21 @@
             "Clips",
             "Strokes"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixthTests.cs",
+          "test_functions": [
+            "JpegPixels",
+            "CorruptEntropy",
+            "DecodeLimits",
+            "UnsupportedJpeg",
+            "ImagePipeline",
+            "HorizontalDrawing",
+            "PageHints"
+          ]
         }
       ],
-      "evidence_scope": "Selected real PDF output independently parsed/rendered/text/layout/pixel-checked by pypdf/Poppler/Pillow and reviewed by sol; details INCREMENT-05.md. No complete API/visual parity."
+      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance."
     },
     {
       "module": "ofdrw-converter",

@@ -176,7 +176,7 @@
       "test_java_files": 51,
       "non_java_src_files": 43,
       "status": "Partial",
-      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, paths/strokes/arcs, filledPath/Text clip unions/intersections, PNG alpha and structurally validated JPEG DCT passthrough; native limited RGB preview retained. No PDF/A/UA, binarySFNT embedding, full JPEG entropy decoder, general visual/API parity or PDF import.",
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending.",
       "file_status_counts": {
         "Pending": 82,
         "Partial": 4,

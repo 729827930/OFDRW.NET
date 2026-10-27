@@ -17,7 +17,7 @@ The current work establishes a .NET foundation for namespace-aware OFD XML, pack
 | `ofdrw-sign` | 36 | 23 | Pending | Signing/verification containers, signature byte ranges, incremental updates, seal appearance, algorithms, providers and interoperable validation. |
 | `ofdrw-gv` | 1 | 0 | Pending | `GlobalVar` reports 2.4.0 while root Maven version is 2.5.0. Define .NET assembly/package version policy explicitly; do not advertise Java global-version parity. |
 | `ofdrw-gm` | 51 | 11 | Pending | Certificates, PEM/PKCS#12, SM2/SM3/SM4, ASN.1 and SES v1/v4/v5. Requires byte-level known-answer vectors and provider/version review. |
-| `ofdrw-converter` | 86 | 51 | Partial | Native4x RGB preview retains its filled-curve/text/PNG scope. Original BCL PDF1.7 now exports searchable Type3 glyphs, strokes/arcs, filled compound clips and PNG/JPEG. General codecs, complex fonts/clips, binarySFNT embedding, full PDF import/export, HTML/SVG and ICC/gradients remain pending. |
+| `ofdrw-converter` | 86 | 51 | Partial | Native4x RGB preview supports filled curves/text/HScale, PNG/JPEG and ApplicationBox. Original BCL PDF1.7 now exports searchable Type3 glyphs, strokes/arcs, filled compound clips and PNG/JPEG. General codecs, complex fonts/clips, binarySFNT embedding, full PDF import/export, HTML/SVG and ICC/gradients remain pending. |
 | `ofdrw-crypto` | 17 | 5 | Pending | Document encryption, decryption/protection, provider interfaces and cryptographic packaging. Separate these from ZIP encryption. |
 | `ofdrw-tool` | 6 | 4 | Pending | Merge and delete pages, rebase IDs and locations, deduplicate resources, preserve document references and handle invalidated signatures. |
 | `ofdrw-graphics2d` | 7 | 4 | Pending | Java AWT `Graphics2D` recording semantics, transforms, curves, clipping, paint, strokes, compositing and text metrics need a platform-neutral .NET drawing model. |
@@ -26,7 +26,7 @@ The current work establishes a .NET foundation for namespace-aware OFD XML, pack
 
 The [per-file JSON](inventory/java-main-files.json) and [CSV](inventory/java-main-files.csv) enumerate every main file, including repeated names in different Java packages. Initial .NET types may combine or split upstream concepts, so file counts are not a completion metric. Upstream tests are indexed for later adaptation; they have not all been translated or run by the inventory audit.
 
-The 68 partial entries include selected core/package/reader behavior, ten font files and four converter concepts. Exact targets, remaining scope and test evidence are in [migration-status.json](inventory/migration-status.json). [INCREMENT-05.md](INCREMENT-05.md) records searchable vector PDF, strokes/arcs/clips/images and actual independent parse/text/layout/render checks; none establishes full Java API or renderer parity.
+The 68 partial entries include selected core/package/reader behavior, ten font files and four converter concepts. Increment06 extends existing Partial mappings with actual bounded JPEG dependency adaptation, HScale and selected PDF page hints; no status is promoted to Complete. Exact targets, remaining scope and test evidence are in [migration-status.json](inventory/migration-status.json). [INCREMENT-05.md](INCREMENT-05.md) records searchable vector PDF, strokes/arcs/clips/images and actual independent parse/text/layout/render checks; none establishes full Java API or renderer parity.
 
 ## Foundation boundary
 

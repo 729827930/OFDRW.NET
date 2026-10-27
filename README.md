@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第五批可搜索矢量 OFD→PDF 导出与独立验收增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第六批实际 JPEG 解码、文字缩放和页面区域增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -11,10 +11,11 @@
 | `Ofdrw.Core` | OFD 命名空间、受限 XML 解析、`ST_Box` / ID、文档元数据、页树、四类页面区域、模板、文字/路径/图片快照、仿射矩阵和选定资源描述 |
 | `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压 |
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
+| `Ofdrw.Imaging` | 实际受限 8 位 Huffman 基线/渐进 JPEG 熵解码、IDCT、重启标记和灰度/RGB/YCbCr 像素重建；其余明确失败 |
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
 | `Ofdrw.Converter` | 实际 OFD→PDF1.7：Type3 矢量字形/Unicode、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
-| `Ofdrw.Graphics` | 4 倍采样页面预览：填充直线/二次/三次曲线、内嵌字体文字、选定 PNG、样式/透明度/多边形裁剪；其余明确 Unsupported |
+| `Ofdrw.Graphics` | 4 倍采样页面预览：填充直线/二次/三次曲线、内嵌字体文字及 HScale、选定 PNG/JPEG、样式/透明度/多边形和 ApplicationBox 裁剪；其余明确 Unsupported |
 | `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字 |
 
 写入的坐标、页面尺寸、字号和字符间距单位均为毫米。字体可按名称引用，或通过 `AddEmbeddedFont` 注册已获使用权的 SFNT 字体。内嵌字体按 cmap/hmtx 生成间距；名称引用仍使用统一一个字号的间距，不冒充字体度量。`AddShapedText` 可显式启用 Latin/Han 的 liga+kern；组合附加符号、BiDi、ccmp/locl、复杂整形和自动布局/分页尚未实现。
@@ -65,11 +66,12 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 117 项回归、23 步发布目录验收、51 个 PDF CLI/独立工具检查及 16 个既有绘制回归检查。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 129 项回归、23 步发布目录验收、98 个新增图片/缩放/区域检查、51 个 PDF 检查及 16 个绘制回归检查。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
-- [第五批可搜索矢量 PDF、实际验收及恢复](docs/INCREMENT-05.md)
+- [第六批实际 JPEG、文字缩放、区域和持久样品](docs/INCREMENT-06.md)
+- [第五批可搜索矢量 PDF 历史](docs/INCREMENT-05.md)
 - [第四批真实中文/OTF 绘制历史](docs/INCREMENT-04.md)
 - [第三批历史范围与验收](docs/INCREMENT-03.md)
 - [第二批增量、语义差异及恢复步骤](docs/INCREMENT-02.md)
@@ -91,7 +93,7 @@ dotnet run --project samples/Ofdrw.Cli -- create-drawing tests/Ofdrw.Tests/Fixtu
 dotnet run --project samples/Ofdrw.Cli -- render artifacts/drawing.ofd 1 960 640 artifacts/drawing.png
 ```
 
-描边、弧线、复杂裁剪、未内嵌字体或缺字、JPEG 等格式会明确报错并不创建输出。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。完整可用范围与复现实验见第四批说明。
+原生 `render` 的描边、弧线、复杂裁剪、未内嵌字体或缺字仍会明确报错并不创建输出；选定 JPEG 已可实际解码绘制。`render-polygons` 保留更窄的直线预览接口。所有输出名称默认保护已有文件。完整可用范围与复现实验见第六批说明。
 
 
 PDF 导出可以直接运行：
@@ -102,4 +104,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- create-pdf-sample tests/Ofd
 dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/pdf-sample.ofd artifacts/pdf-sample.pdf
 ```
 
-当前 PDF 保存可搜索的 Type3 矢量字形与 ToUnicode、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 以结构检查后的 DCT 数据透传，尚无完整熵/像素解码与任意损坏文件鉴别。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。完整可用范围、许可和未测项见第五批说明。
+当前 PDF 保存可搜索的 Type3 矢量字形与 ToUnicode、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 必须在资源限制内实际熵解码和像素重建成功后才保留 DCT 数据；不宣称任意 JPEG 完整有效或所有损坏均可识别。HScale、ApplicationBox、物理页内的 ContentBox/ArtBox 与 BleedBox 已支持，扩展印刷区域仍拒绝。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。当前范围、许可和未测项见第六批说明。
+
+本地可展示样品已保全在 `artifacts/samples/increment-06/image-sample.pdf`、`image-sample-1.png`、`image-sample-2.png` 和多文档 `multi.pdf`，完整样品包为 `artifacts/OFDRW.NET.samples.zip`。这些产物不会自动包含在 Git 中；运行 [样品保全脚本](scripts/preserve_samples.py) 可从通过的验收目录重新生成，版权/OFL/来源和 SHA256 随包保留。它们仅含本项目自制内容和许可字体。

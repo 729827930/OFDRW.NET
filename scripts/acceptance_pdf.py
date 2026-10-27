@@ -9,7 +9,7 @@ p=argparse.ArgumentParser();p.add_argument('--published',required=True);p.add_ar
 root=pathlib.Path(__file__).resolve().parent.parent;work=pathlib.Path(a.work_dir).resolve();work.mkdir(parents=True,exist_ok=False);assets=pathlib.Path(a.test_assets).resolve()
 assert importlib.metadata.version('pypdf')=='6.10.0';assert importlib.metadata.version('Pillow')=='12.3.0'
 font=root/'tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf';cli=pathlib.Path(a.published).resolve()/'Ofdrw.Cli';empty=work/'empty-path';empty.mkdir();env={'DOTNET_ROOT':str(pathlib.Path(a.dotnet_root).resolve()),'PATH':str(empty),'LANG':'C.UTF-8','DOTNET_CLI_TELEMETRY_OPTOUT':'1'}
-report={'platform':platform.platform(),'windowsTested':False,'checks':[],'oracles':{'pypdf':'6.10.0 BSD-3-Clause','Pillow':'12.3.0 retained MIT-CMU/bundled notices','Poppler':'test-only installed tools, retained Debian notices'},'scope':'PDF1.7 Type3 vector outline subsets+ToUnicode, filled text, stroked/fill paths/arcs, filledPath/Text clip unions/intersections, PNG+alpha and structural JPEG passthrough; not full OFD/PDF-A/UA or binarySFNT embedding'}
+report={'platform':platform.platform(),'windowsTested':False,'checks':[],'oracles':{'pypdf':'6.10.0 BSD-3-Clause','Pillow':'12.3.0 retained MIT-CMU/bundled notices','Poppler':'test-only installed tools, retained Debian notices'},'scope':'PDF1.7 Type3 vector outline subsets+ToUnicode, filled text, stroked/fill paths/arcs, filledPath/Text clip unions/intersections, PNG+alpha and actually decoded JPEG passthrough; not full OFD/PDF-A/UA or binarySFNT embedding'}
 ns={'o':'http://www.ofdspec.org/2016'};uri=ns['o']
 def run(command,expected=0,native=True):
  args=[str(cli),*map(str,command)]if native else list(map(str,command));r=subprocess.run(args,cwd=work,env=env if native else os.environ,capture_output=True,text=True,timeout=60)
@@ -138,7 +138,7 @@ try:
  def date(r):r.find('.//o:DocInfo',ns).append(ET.fromstring('<CreationDate xmlns="'+uri+'">2023-7-12</CreationDate>'))
  change_xml(work/'drawing.ofd',work/'date.ofd','OFD.xml',date);run(['convert-pdf','date.ofd','date.pdf']);run(['convert-pdf','date.ofd','strict.pdf','--strict-dates'],1);assert not(work/'strict.pdf').exists()
  rewrite(work/'drawing.ofd',work/'legacy.ofd',lambda n,d:d.replace(uri.encode(),b'http://www.ofdspec.org')if n.endswith('.xml')else d);run(['convert-pdf','legacy.ofd','legacy-default.pdf'],1);run(['convert-pdf','legacy.ofd','legacy.pdf','--legacy-namespace']);assert not(work/'legacy-default.pdf').exists()
- report['jpegBoundary']='DCT bytes preserved, marker/quant/Huffman references and nonempty scans checked; no full entropy or IDCT decoding/sanitization. Only owned independently decoded JPEGs form usability acceptance.'
+ report['jpegBoundary']='DCT bytes preserved only after managed entropy/IDCT decode succeeds within limits. Bounded8-bit Huffman baseline/progressive gray/RGB/YCbCr subset; not universal JPEG conformance or a guarantee to detect every semantically valid bit corruption. Detailed corpus and failures: acceptance_images.py.'
  report['passed']=True
 except Exception as e:report['passed']=False;report['failure']=repr(e);raise
 finally:(work/'acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

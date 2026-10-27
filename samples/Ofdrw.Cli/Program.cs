@@ -7,6 +7,13 @@ using Ofdrw.Graphics;
 
 try
 {
+    if(args.Length==3 && args[0]=="decode-jpeg")
+    {
+        using var input=File.OpenRead(args[1]);using var data=new MemoryStream();var buffer=new byte[81920];int read;
+        while((read=input.Read(buffer))!=0){if(data.Length+read>32*1024*1024)throw new InvalidDataException("JPEG byte limit exceeded.");data.Write(buffer,0,read);}
+        var decoded=Ofdrw.Imaging.JpegDecoder.Decode(data.ToArray());var png=PngEncoder.EncodeRgba(decoded.Width,decoded.Height,decoded.Rgba);
+        using var output=new FileStream(args[2],FileMode.CreateNew,FileAccess.Write);output.Write(png);Console.WriteLine($"Decoded {decoded.Width}x{decoded.Height} JPEG to {Path.GetFullPath(args[2])}");return 0;
+    }
     if (args.Length is 3 or 4 && args[0] == "font-probe")
     {
         using var input = File.OpenRead(args[1]); var font = Ofdrw.Font.SfntFont.Load(input);
@@ -29,6 +36,21 @@ try
         var shaped = args.Length == 4 && args[3] == "--shape" ? font.ShapeSimpleHorizontal(args[2], font.UnitsPerEm) : null;
         if (args.Length == 4 && args[3] != "--shape") throw new ArgumentException("Unknown font-probe option.");
         Console.WriteLine(JsonSerializer.Serialize(new { font.UnitsPerEm, glyphs, shaped })); return 0;
+    }
+    if(args.Length==4 && args[0]=="create-image-sample")
+    {
+        using var fontInput=File.OpenRead(args[1]);using var imageInput=File.OpenRead(args[2]);using var data=new MemoryStream();var buffer=new byte[81920];int read;
+        while((read=imageInput.Read(buffer))!=0){if(data.Length+read>32*1024*1024)throw new InvalidDataException("Encoded image byte limit exceeded.");data.Write(buffer,0,read);}
+        var document=new FixedDocumentBuilder(new DocumentInfo("decoded-image-sample",Title:"中文图片与字形缩放"),new Box(0,0,120,80));
+        var font=document.AddEmbeddedFont("Ofdrw Test CJK",Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));var image=document.AddEncodedImage(data.ToArray(),"JPEG");
+        document.AddPage().SetArea(new(new Box(0,0,120,80),new Box(0,0,120,80),new Box(4,4,112,72),new Box(1,1,118,78)))
+            .AddShapedText("中文绘制测试",new Box(8,4,104,20),font,10,y:13,script:"hani",horizontalScale:.75)
+            .AddShapedText("AV office",new Box(8,25,104,15),font,8,y:10,horizontalScale:1.2)
+            .AddImage(image,new Box(8,45,50,27));
+        document.AddPage().SetArea(new(new Box(20,30,120,80),new Box(25,35,100,65),new Box(30,40,90,55),new Box(21,31,118,78)))
+            .AddShapedText("你好世界",new Box(28,36,104,18),font,10,y:13,script:"hani",horizontalScale:.6)
+            .AddImage(image,new Box(23,65,60,25),new(Alpha:192,Clips:ClipSet.Polygon(PathData.Parse("M 0 0 L 40 0 L 40 25 L 0 25 C"))));
+        document.Write(args[3]);Console.WriteLine($"Created {Path.GetFullPath(args[3])}");return 0;
     }
     if (args.Length is 3 or 4 && args[0] == "create-pdf-sample")
     {
@@ -155,7 +177,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)

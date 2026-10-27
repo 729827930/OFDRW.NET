@@ -4,7 +4,7 @@ namespace Ofdrw.Core;
 
 // Omitted X/Y remain null: inherited text positions require text metrics and are not resolved here.
 public sealed record TextCode(string Text, double? X, double? Y, string? DeltaX = null, string? DeltaY = null);
-public sealed record TextObject(OfdId Id, Box Boundary, OfdId Font, double Size, IReadOnlyList<TextCode> Codes, GraphicStyle? Style = null);
+public sealed record TextObject(OfdId Id, Box Boundary, OfdId Font, double Size, IReadOnlyList<TextCode> Codes, GraphicStyle? Style = null, double HorizontalScale = 1);
 public sealed record FontResource(OfdId Id, string FontName, string? FamilyName = null, string? FontFile = null);
 
 /// <summary>A page XML snapshot. Raw XML retains unported objects; TextObjects is a limited projection.</summary>
@@ -42,16 +42,17 @@ public sealed class OfdPage
             Array.AsReadOnly(t.Elements(OfdXml.Namespace + "TextCode").Select(c => new TextCode(c.Value,
                 (string?)c.Attribute("X") is { } x ? OfdXml.ParseNumber(x) : null,
                 (string?)c.Attribute("Y") is { } y ? OfdXml.ParseNumber(y) : null,
-                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t))).ToArray());
+                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1)).ToArray());
     }
 
     public static OfdPage Parse(XDocument document) => new(document);
 
     public static OfdPage Create(OfdId layerId, IEnumerable<TextObject> textObjects, Box? physicalBox = null,
-        IEnumerable<XElement>? additionalObjects = null, IEnumerable<TemplateReference>? templates = null)
+        IEnumerable<XElement>? additionalObjects = null, IEnumerable<TemplateReference>? templates = null, PageArea? pageArea = null)
     {
         layerId.Validate();
-        physicalBox?.Validate();
+        physicalBox?.Validate();pageArea?.Validate();
+        if(pageArea!=null&&physicalBox!=null)throw new ArgumentException("Specify pageArea or physicalBox, not both.");
         var layer = OfdXml.Element("Layer", new XAttribute("ID", layerId));
         foreach (var text in textObjects)
         {
@@ -59,8 +60,10 @@ public sealed class OfdPage
             text.Font.Validate();
             text.Boundary.Validate();
             if (!double.IsFinite(text.Size) || text.Size <= 0) throw new ArgumentOutOfRangeException(nameof(textObjects), "Text size must be positive and finite.");
+            if(!double.IsFinite(text.HorizontalScale)||text.HorizontalScale<=0)throw new ArgumentOutOfRangeException(nameof(textObjects),"Horizontal scale must be positive and finite.");
             layer.Add(OfdXml.Element("TextObject", new XAttribute("ID", text.Id), new XAttribute("Boundary", text.Boundary),
                 new XAttribute("Font", text.Font), new XAttribute("Size", OfdXml.Number(text.Size)),
+                text.HorizontalScale==1?null:new XAttribute("HScale",OfdXml.Number(text.HorizontalScale)),
                 text.Codes.Select(c => OfdXml.Element("TextCode",
                     c.X is null ? null : new XAttribute("X", OfdXml.Number(c.X.Value)),
                     c.Y is null ? null : new XAttribute("Y", OfdXml.Number(c.Y.Value)),
@@ -70,7 +73,7 @@ public sealed class OfdPage
         }
         if (additionalObjects is not null) layer.Add(additionalObjects.Select(e => new XElement(e)));
         return new OfdPage(OfdXml.Document(OfdXml.Element("Page",
-            physicalBox is null ? null : OfdXml.Element("Area", OfdXml.Element("PhysicalBox", physicalBox)),
+            pageArea?.ToElement("Area") ?? (physicalBox is null ? null : OfdXml.Element("Area", OfdXml.Element("PhysicalBox", physicalBox))),
             templates?.Select(t => OfdXml.Element("Template", new XAttribute("TemplateID", t.Id), t.Order is null ? null : new XAttribute("ZOrder", t.Order))),
             OfdXml.Element("Content", layer))));
     }

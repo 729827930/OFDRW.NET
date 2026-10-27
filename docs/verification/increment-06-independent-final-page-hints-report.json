@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "case": "inside",
+      "exit": 0,
+      "stderr": "",
+      "pdfCreated": true,
+      "MediaBox": [
+        0.0,
+        0.0,
+        113.38582677165356,
+        56.69291338582678
+      ],
+      "ArtBox": [
+        14.173228346456694,
+        14.173228346456694,
+        28.34645669291339,
+        42.51968503937008
+      ],
+      "BleedBox": [
+        2.834645669291339,
+        2.834645669291339,
+        110.55118110236222,
+        53.85826771653544
+      ],
+      "sourceAreaSnapshot": "PhysicalBox=20 30 40 20;ApplicationBox=;ContentBox=25 35 5 10;BleedBox=21 31 38 18"
+    },
+    {
+      "case": "epsilon-outside",
+      "exit": 1,
+      "stderr": "Unsupported: PDF ContentBox/BleedBox extending outside PhysicalBox needs further print-semantics handling.",
+      "pdfCreated": false
+    },
+    {
+      "case": "rounded-width",
+      "exit": 1,
+      "stderr": "Unsupported: PDF ContentBox/BleedBox extending outside PhysicalBox needs further print-semantics handling.",
+      "pdfCreated": false
+    },
+    {
+      "case": "rounded-height",
+      "exit": 1,
+      "stderr": "Unsupported: PDF ContentBox/BleedBox extending outside PhysicalBox needs further print-semantics handling.",
+      "pdfCreated": false
+    }
+  ]
+}
