@@ -2,7 +2,17 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment09 current acceptance
+## Increment10 current acceptance
+
+Continues from `355d6008b4ce0e19fc5e9133ac6685333a77352d`. Release **178/178**, clean publish **23**, new native pen/clip/pagination/merge **49** checks passed. Historical raster/layout/merge/images/PDF/drawing **28/17/35/98/51/16** remain passing. [Scope](INCREMENT-10.md), [JUnit](verification/increment-10-tests.xml), [new acceptance](verification/increment-10-strokes-acceptance.json). Original small-text inputs/reference pixels/gray128 thresholds and resource limits are unchanged.
+
+Real640×480 pen/curved-mask/CJK+CGTransform/HScale stroke-text clipping: seven Cairo page comparisons IoU.99215–.99734 at documented colored-ink245/MAE2 gate, zero outside1px. Three merged native and PDF page pixels equal source pages. Managed paragraph policies9lines/4capacity/O3W3 yield3/3/3; font/line measurements, page constraints and same source reflow widths70/120 produce5/3pages,57/29lines. Independent PDF origin maxerror2.14e-14mm; Java reads exact emitted text/resources/pages. Independent sol178/178,1,200 exhaustive-reference randomized layouts, original eight masks, JavaBasicStroke seam and separate scalar-by-scalar FreeType comparisons pass.
+
+Explicit limits/diagnostics remain: stroked complex glyph mask800×600 hits unchanged work budget/nooutput;640×480 works. Low-resolution Cairo1x Type3正文 IoU.90426/.87735 is below.95 and **not accepted**; native/Splash/Cairo8x against independent FT8x pass. Splash closed-dash square/bevel seam differs, while analytic/Java/Cairo agree. Original diagnostic reports and resolved PDF scalar validation failure remain in verification. [Findings](verification/increment-10-resolved-findings.json). No unsupported input silently succeeds.
+
+Only Debian13 linux-x64/SDK10.0.403/runtime10.0.14 was run. Windows/macOS/full visual/schema/rich layout/complex shaping/signing remain unverified. Inventory remains77Partial/493Pending/0Complete,7Partial/7Pending modules. No GitHub push without verified new remote, no NuGet publication/deployment.
+
+## Increment09 historical acceptance
 
 Continues from `c423c32855fa0e4b5eed581b408e77581bc67b37`. Twelve-project Release build/standalone **164/164**, published **23**, new native raster/arc **28**, actual auto-layout **17**, prior merge/images/PDF/drawing **35/98/51/16** passed. [Current scope/reproduction](INCREMENT-09.md), [JUnit](verification/increment-09-tests.xml), [raster acceptance](verification/increment-09-raster-acceptance.json).
 

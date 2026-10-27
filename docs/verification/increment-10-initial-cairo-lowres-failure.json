@@ -1,0 +1,501 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-v"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-strokes.ofd",
+        "native-strokes.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-strokes.pdf",
+        "native-strokes-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-strokes.pdf",
+        "native-strokes-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-strokes.ofd",
+        "1",
+        "640",
+        "480",
+        "native-strokes-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-stroke-clips.ofd",
+        "native-stroke-clips.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-stroke-clips.pdf",
+        "native-stroke-clips-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-stroke-clips.pdf",
+        "native-stroke-clips-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-stroke-clips.ofd",
+        "1",
+        "640",
+        "480",
+        "native-stroke-clips-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-stroke-clips.ofd",
+        "2",
+        "640",
+        "480",
+        "native-stroke-clips-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-text-clips.ofd",
+        "native-text-clips.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-text-clips.pdf",
+        "native-text-clips-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-text-clips.pdf",
+        "native-text-clips-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-text-clips.ofd",
+        "1",
+        "640",
+        "480",
+        "native-text-clips-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "native-stroke-clips.ofd",
+        "native-text-clips.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "merged.pdf",
+        "merged-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "merged.pdf",
+        "merged-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "1",
+        "640",
+        "480",
+        "merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "2",
+        "640",
+        "480",
+        "merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "3",
+        "640",
+        "480",
+        "merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "policy-narrow.ofd",
+        "70",
+        "100",
+        "--orphans",
+        "3",
+        "--widows",
+        "3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "policy-narrow.ofd",
+        "policy-narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "560",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "policy-narrow.pdf",
+        "policy-narrow-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "policy-narrow.ofd",
+        "1",
+        "560",
+        "800",
+        "policy-narrow-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "pages": [
+    {
+      "case": "native-strokes",
+      "page": 1,
+      "cairo": {
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-stroke-clips",
+      "page": 1,
+      "cairo": {
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-stroke-clips",
+      "page": 2,
+      "cairo": {
+        "iou": 0.9921503330161751,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.010531684027777778,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9931214421252372,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.01915256076388889,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-text-clips",
+      "page": 1,
+      "cairo": {
+        "iou": 0.9964775443452006,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.937048611111111,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9885950620378493,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.05313693576388889,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 1,
+      "cairo": {
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 2,
+      "cairo": {
+        "iou": 0.9921503330161751,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.010531684027777778,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9931214421252372,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.01915256076388889,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 3,
+      "cairo": {
+        "iou": 0.9964775443452006,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.937048611111111,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "iou": 0.9885950620378493,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.05313693576388889,
+        "passed": true
+      }
+    }
+  ],
+  "scope": "positive nonzero pens, caps/joins/positive dashes; path/text clip Area union and group intersection; managed pagination policies. Not full OFD/complex shaping.",
+  "tools": {
+    "pdftocairo": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+    "fonts": "retained renamed Noto CJK OFL subset",
+    "pdf": "independent pypdf strict parsing; Type3 outlines/Unicode, not original SFNT embedding"
+  },
+  "canonicalDashOperatorsVerified": true,
+  "mergeSourcePixelsIdentical": true,
+  "passed": false,
+  "failure": "AssertionError({'iou': 0.9206796372920152, 'outsideOnePixelFraction': 0.0, 'rgbMeanAbsoluteError': 2.8764397321428574, 'passed': False})"
+}

@@ -1,0 +1,1032 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-v"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-strokes.ofd",
+        "native-strokes.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-strokes.pdf",
+        "native-strokes-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-strokes.pdf",
+        "native-strokes-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-strokes.ofd",
+        "1",
+        "640",
+        "480",
+        "native-strokes-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-stroke-clips.ofd",
+        "native-stroke-clips.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-stroke-clips.pdf",
+        "native-stroke-clips-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-stroke-clips.pdf",
+        "native-stroke-clips-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-stroke-clips.ofd",
+        "1",
+        "640",
+        "480",
+        "native-stroke-clips-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-stroke-clips.ofd",
+        "2",
+        "640",
+        "480",
+        "native-stroke-clips-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "native-text-clips.ofd",
+        "native-text-clips.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-text-clips.pdf",
+        "native-text-clips-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "native-text-clips.pdf",
+        "native-text-clips-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-text-clips.ofd",
+        "1",
+        "640",
+        "480",
+        "native-text-clips-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "native-stroke-clips.ofd",
+        "native-text-clips.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "merged.pdf",
+        "merged-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "480",
+        "-png",
+        "merged.pdf",
+        "merged-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "1",
+        "640",
+        "480",
+        "merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "2",
+        "640",
+        "480",
+        "merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "3",
+        "640",
+        "480",
+        "merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "policy-narrow.ofd",
+        "70",
+        "100",
+        "--orphans",
+        "3",
+        "--widows",
+        "3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "policy-narrow.ofd",
+        "policy-narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "560",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "policy-narrow.pdf",
+        "policy-narrow-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "policy-narrow.ofd",
+        "1",
+        "560",
+        "800",
+        "policy-narrow-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "560",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "policy-narrow.pdf",
+        "policy-narrow-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "4480",
+        "-scale-to-y",
+        "6400",
+        "-png",
+        "policy-narrow.pdf",
+        "policy-narrow-cairo8x"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "policy-wide.ofd",
+        "120",
+        "100",
+        "--orphans",
+        "3",
+        "--widows",
+        "3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "policy-wide.ofd",
+        "policy-wide.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "policy-wide.pdf",
+        "policy-wide-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "policy-wide.ofd",
+        "1",
+        "960",
+        "800",
+        "policy-wide-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "policy-wide.pdf",
+        "policy-wide-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "7680",
+        "-scale-to-y",
+        "6400",
+        "-png",
+        "policy-wide.pdf",
+        "policy-wide-cairo8x"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "nine.ofd",
+        "70",
+        "44",
+        "--orphans",
+        "3",
+        "--widows",
+        "3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "together.txt",
+        "together.ofd",
+        "70",
+        "44",
+        "--keep-together"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "/tmp/ofdrw-java-reference/classes:/tmp/ofdrw-java-reference/lib/bcpkix-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/bcprov-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/bcutil-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/commons-compress-1.28.0.jar:/tmp/ofdrw-java-reference/lib/commons-io-2.16.1.jar:/tmp/ofdrw-java-reference/lib/dom4j-2.1.4.jar:/tmp/ofdrw-java-reference/lib/jaxen-1.2.0.jar:/tmp/ofdrw-java-reference/lib/jbig2-imageio-3.0.3.jar:/tmp/ofdrw-java-reference/lib/slf4j-api-1.7.36.jar:/tmp/ofdrw-java-reference/lib/zip4j-2.11.3.jar",
+        "ReferenceRead",
+        "/tmp/ofdrw-tenth/strokes-release/native-stroke-clips.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/native-text-clips.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/merged.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/policy-narrow.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/policy-wide.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/nine.ofd",
+        "/tmp/ofdrw-tenth/strokes-release/together.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--keep-together"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow line/block/row cannot fit a fresh page; content is not discarded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--orphans",
+        "0"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Layout line minima must be1..1000. (Parameter 'args')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--widows",
+        "1001"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Layout line minima must be1..1000. (Parameter 'args')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--widows"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown or incomplete layout-text option: --widows",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--keep-together",
+        "--keep-together"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate layout-text option: --keep-together",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "nine.txt",
+        "bad-policy.ofd",
+        "70",
+        "44",
+        "--unknown"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown or incomplete layout-text option: --unknown",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-dash-budget.ofd",
+        "1",
+        "100",
+        "75",
+        "budget.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Flattened page segment limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-text-clips.ofd",
+        "1",
+        "800",
+        "600",
+        "dense-mask.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Page drawing work limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "zero-dash.ofd",
+        "1",
+        "800",
+        "600",
+        "zero-dash.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Native dash patterns require positive entries; zero-length dotted dashes are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "hairline.ofd",
+        "1",
+        "800",
+        "600",
+        "hairline.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Native zero-width hairline strokes are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "unknown-leaf.ofd",
+        "1",
+        "800",
+        "600",
+        "unknown-leaf.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported AbbreviatedData property/child.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "corrupt.ofd",
+        "1",
+        "100",
+        "75",
+        "corrupt.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "native-strokes.ofd",
+        "1",
+        "800",
+        "600",
+        "protected.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/tmp/ofdrw-tenth/strokes-release/protected.png' already exists.",
+      "passed": true
+    }
+  ],
+  "pages": [
+    {
+      "case": "native-strokes",
+      "page": 1,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-stroke-clips",
+      "page": 1,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-stroke-clips",
+      "page": 2,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9921503330161751,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.010531684027777778,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9931214421252372,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.01915256076388889,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "native-text-clips",
+      "page": 1,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9964775443452006,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.937048611111111,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9885950620378493,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.05313693576388889,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 1,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9973361282152059,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.041379123263888894,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9762444891495099,
+        "outsideOnePixelFraction": 0.0001712108890125412,
+        "rgbMeanAbsoluteError": 0.17798177083333333,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 2,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9921503330161751,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.010531684027777778,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9931214421252372,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.01915256076388889,
+        "maeGate": 2,
+        "passed": true
+      }
+    },
+    {
+      "case": "merged",
+      "page": 3,
+      "cairo": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9964775443452006,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.937048611111111,
+        "maeGate": 2,
+        "passed": true
+      },
+      "splashDiagnostic": {
+        "maskGrayThreshold": 245,
+        "iou": 0.9885950620378493,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 0.05313693576388889,
+        "maeGate": 2,
+        "passed": true
+      }
+    }
+  ],
+  "scope": "positive nonzero pens, caps/joins/positive dashes; path/text clip Area union and group intersection; managed pagination policies. Not full OFD/complex shaping.",
+  "pythonTestTools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "tools": {
+    "pdftocairo": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+    "fonts": "retained renamed Noto CJK OFL subset",
+    "pdf": "independent pypdf strict parsing; Type3 outlines/Unicode, not original SFNT embedding"
+  },
+  "canonicalDashOperatorsVerified": true,
+  "mergeSourcePixelsIdentical": true,
+  "paginationReflow": [
+    {
+      "widthMm": 70,
+      "pages": 5,
+      "lines": 57,
+      "allTextPreserved": true,
+      "maximumPdfOriginErrorMm": 2.1316282072803006e-14,
+      "firstPageFreeType8x": {
+        "native": {
+          "maskGrayThreshold": 128,
+          "iou": 0.959271327014218,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.2536026785714285,
+          "maeGate": null,
+          "passed": true
+        },
+        "splash": {
+          "maskGrayThreshold": 128,
+          "iou": 0.9638021265991028,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 2.383296875,
+          "maeGate": null,
+          "passed": true
+        },
+        "cairo8x": {
+          "maskGrayThreshold": 128,
+          "iou": 0.9755453020134228,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 0.7751071428571429,
+          "maeGate": null,
+          "passed": true
+        },
+        "cairo1xDiagnostic": {
+          "maskGrayThreshold": 128,
+          "iou": 0.9042643321095736,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 3.1116138392857144,
+          "maeGate": null,
+          "passed": false
+        }
+      },
+      "lowResolutionCairoNote": "1x Type3 backend diagnostic retained, including below-gate results; same PDF at8x passes against independent FreeType. No native/legacy threshold change."
+    },
+    {
+      "widthMm": 120,
+      "pages": 3,
+      "lines": 29,
+      "allTextPreserved": true,
+      "maximumPdfOriginErrorMm": 2.1316282072803006e-14,
+      "firstPageFreeType8x": {
+        "native": {
+          "maskGrayThreshold": 128,
+          "iou": 0.961999637746785,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.2330729166666667,
+          "maeGate": null,
+          "passed": true
+        },
+        "splash": {
+          "maskGrayThreshold": 128,
+          "iou": 0.9599621503341416,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 2.454736979166667,
+          "maeGate": null,
+          "passed": true
+        },
+        "cairo8x": {
+          "maskGrayThreshold": 128,
+          "iou": 0.9755239314909456,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 0.6732135416666667,
+          "maeGate": null,
+          "passed": true
+        },
+        "cairo1xDiagnostic": {
+          "maskGrayThreshold": 128,
+          "iou": 0.8773459737137543,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 3.7626497395833334,
+          "maeGate": null,
+          "passed": false
+        }
+      },
+      "lowResolutionCairoNote": "1x Type3 backend diagnostic retained, including below-gate results; same PDF at8x passes against independent FreeType. No native/legacy threshold change."
+    }
+  ],
+  "nonGreedyNineLineFragments": [
+    3,
+    3,
+    3
+  ],
+  "originalJavaReader": {
+    "stdout": "OK\tnative-stroke-clips.ofd\t2\t\t26\nFONTS\t1\nIMAGE\t2\t1\tffdc1e28\tff14a046\nOK\tnative-text-clips.ofd\t1\t\t6\nFONTS\t1\nIMAGE\t2\t1\tffdc1e28\tff14a046\nOK\tmerged.ofd\t3\t\t32\nFONTS\t1\nOK\tpolicy-narrow.ofd\t5\t6L+Z5piv5LiA5q6155So5LqO6aqM6K+B6Ieq5YqofOaOkueJiOeahOS4reaWh+OAgueoi+W6j+agueaNruWtl+S9k3znmoTlrp7pmYXlrr3luqblhrPlrprmjaLooYzvvIzlubblnKh86aG16Z2i5Ymp5L2Z6auY5bqm5LiN6Laz5pe257un57ut5YiwfOS4i+S4gOmhteOAguaUueWPmOe6uOW8oOWuveW6puS7pXzlkI7vvIzooYzmlbDlkozpobXmlbDlupTor6Xpmo/kuYvlj5h85YyW77yM5paH5a2X5LiN6IO95Lii5aSx77yM5Lmf5LiN6IO9fOiiq+i+ueeVjOijgeaOieOAgiAg5o6S54mI6ZyA6KaB5ZCMfOaXtuiAg+iZkeWtl+S9k+W6pumHj+OAgeagh+eCueWSjOautXzokL3pl7Tot53jgILlvIDmi6zlj7fkuI3lupTnlZnlnKjooYx85bC+77yM5Y+l5Y+35ZKM6YCX5Y+35LiN5bqU5Ye6546w5ZyofOaWsOihjOW8gOWktOOAgui/memHjOS9v+eUqOecn+WunuWtl3zkvZPvvIzkuI3miormr4/kuKrmsYnlrZfnmoTlm7rlrprkvY18572u5o+Q5YmN5YaZ6L+b5qC35L6L44CCICBUaGUgfHRleHQgZmxvd3MgaW50byB0aGUgfGF2YWlsYWJsZSB3aWR0aC4gV29yZHMgfHdyYXAgYXQgc3BhY2VzOyBhIGxvbmcgfHdvcmQgdXNlcyBleHBsaWNpdCBzY2FsYXIgfGZhbGxiYWNrLiBGb250IGFkdmFuY2VzIHxhcmUgbWVhc3VyZWQgd2l0aG91dCB8b3B0aW9uYWwgbGlnYXR1cmVzIG9yIHxrZXJuaW5nIGluIHRoaXMgZmlyc3QgZmxvdyB8ZW5naW5lLiAg5Zu+54mH5bqU5L+d5oyB5Y6f5p2l55qEfOWuvemrmOavlOS+i+OAguihqOagvOagueaNruWQhOWIl+WuvXzluqborqHnrpfljZXlhYPmoLzkuK3nmoTmloflrZfooYx85pWw77yM5YaN6YCJ5oup5pW06KGM6IO95aSf5pS+5LiL55qEfOmhtemdou+8m+e/u+mhteS7peWQjumHjeWkjeihqOWktOOAgnzlkI7nu63lhoXlrrnnu6fnu63msr/nnYDlvZPliY3pobXpnaJ85ZCR5LiL5rWB5Yqo44CCIOi/meaYr+S4gOauteeUqOS6jnzpqozor4Hoh6rliqjmjpLniYjnmoTkuK3mlofjgILnqIvluo985qC55o2u5a2X5L2T55qE5a6e6ZmF5a695bqm5Yaz5a6a5o2ifOihjO+8jOW5tuWcqOmhtemdouWJqeS9memrmOW6puS4jei2s3zml7bnu6fnu63liLDkuIvkuIDpobXjgILmlLnlj5jnurjlvKB85a695bqm5Lul5ZCO77yM6KGM5pWw5ZKM6aG15pWw5bqU6K+lfOmaj+S5i+WPmOWMlu+8jOaWh+Wtl+S4jeiDveS4ouWkse+8jHzkuZ/kuI3og73ooqvovrnnlYzoo4HmjonjgIIgIOaOkueJiHzpnIDopoHlkIzml7bogIPomZHlrZfkvZPluqbph4/jgIHmoId854K55ZKM5q616JC96Ze06Led44CC5byA5ous5Y+35LiN5bqUfOeVmeWcqOihjOWwvu+8jOWPpeWPt+WSjOmAl+WPt+S4jeW6lHzlh7rnjrDlnKjmlrDooYzlvIDlpLTjgILov5nph4zkvb/nlKh855yf5a6e5a2X5L2T77yM5LiN5oqK5q+P5Liq5rGJ5a2X55qEfOWbuuWumuS9jee9ruaPkOWJjeWGmei/m+agt+S+i+OAgiAgfFRoZSB0ZXh0IGZsb3dzIGludG8gdGhlIHxhdmFpbGFibGUgd2lkdGguIFdvcmRzIHx3cmFwIGF0IHNwYWNlczsgYSBsb25nIHx3b3JkIHVzZXMgZXhwbGljaXQgc2NhbGFyIHxmYWxsYmFjay4gRm9udCBhZHZhbmNlcyB8YXJlIG1lYXN1cmVkIHdpdGhvdXQgfG9wdGlvbmFsIGxpZ2F0dXJlcyBvciB8a2VybmluZyBpbiB0aGlzIGZpcnN0IGZsb3cgfGVuZ2luZS4gIOWbvueJh+W6lOS/neaMgeWOn+adpeeahHzlrr3pq5jmr5TkvovjgILooajmoLzmoLnmja7lkITliJflrr185bqm6K6h566X5Y2V5YWD5qC85Lit55qE5paH5a2X6KGMfOaVsO+8jOWGjemAieaLqeaVtOihjOiDveWkn+aUvuS4i+eahHzpobXpnaLvvJvnv7vpobXku6XlkI7ph43lpI3ooajlpLTjgIJ85ZCO57ut5YaF5a6557un57ut5rK/552A5b2T5YmN6aG16Z2ifOWQkeS4i+a1geWKqOOAgiA=\t68\nFONTS\t1\nOK\tpolicy-wide.ofd\t3\t6L+Z5piv5LiA5q6155So5LqO6aqM6K+B6Ieq5Yqo5o6S54mI55qE5Lit5paH44CC56iL5bqP5qC55o2u5a2XfOS9k+eahOWunumZheWuveW6puWGs+WumuaNouihjO+8jOW5tuWcqOmhtemdouWJqeS9memrmOW6puS4jei2s+aXtue7p3znu63liLDkuIvkuIDpobXjgILmlLnlj5jnurjlvKDlrr3luqbku6XlkI7vvIzooYzmlbDlkozpobXmlbDlupTor6Xpmo985LmL5Y+Y5YyW77yM5paH5a2X5LiN6IO95Lii5aSx77yM5Lmf5LiN6IO96KKr6L6555WM6KOB5o6J44CCICDmjpLniYh86ZyA6KaB5ZCM5pe26ICD6JmR5a2X5L2T5bqm6YeP44CB5qCH54K55ZKM5q616JC96Ze06Led44CC5byA5ous5Y+35LiNfOW6lOeVmeWcqOihjOWwvu+8jOWPpeWPt+WSjOmAl+WPt+S4jeW6lOWHuueOsOWcqOaWsOihjOW8gOWktOOAgui/memHjHzkvb/nlKjnnJ/lrp7lrZfkvZPvvIzkuI3miormr4/kuKrmsYnlrZfnmoTlm7rlrprkvY3nva7mj5DliY3lhpnov5vmoLd85L6L44CCICBUaGUgdGV4dCBmbG93cyBpbnRvIHRoZSBhdmFpbGFibGUgd2lkdGguIHxXb3JkcyB3cmFwIGF0IHNwYWNlczsgYSBsb25nIHdvcmQgdXNlcyBleHBsaWNpdCB8c2NhbGFyIGZhbGxiYWNrLiBGb250IGFkdmFuY2VzIGFyZSBtZWFzdXJlZCB8d2l0aG91dCBvcHRpb25hbCBsaWdhdHVyZXMgb3Iga2VybmluZyBpbiB0aGlzIGZpcnN0IHxmbG93IGVuZ2luZS4gIOWbvueJh+W6lOS/neaMgeWOn+adpeeahOWuvemrmOavlOS+i+OAguihqOagvOaguXzmja7lkITliJflrr3luqborqHnrpfljZXlhYPmoLzkuK3nmoTmloflrZfooYzmlbDvvIzlho3pgInmi6nmlbTooYzog7185aSf5pS+5LiL55qE6aG16Z2i77yb57+76aG15Lul5ZCO6YeN5aSN6KGo5aS044CC5ZCO57ut5YaF5a6557un57ut5rK/fOedgOW9k+WJjemhtemdouWQkeS4i+a1geWKqOOAgiDov5nmmK/kuIDmrrXnlKjkuo7pqozor4Hoh6rliqjmjpLniYh855qE5Lit5paH44CC56iL5bqP5qC55o2u5a2X5L2T55qE5a6e6ZmF5a695bqm5Yaz5a6a5o2i6KGM77yM5bm25Zyo6aG1fOmdouWJqeS9memrmOW6puS4jei2s+aXtue7p+e7reWIsOS4i+S4gOmhteOAguaUueWPmOe6uOW8oOWuveW6puS7pXzlkI7vvIzooYzmlbDlkozpobXmlbDlupTor6Xpmo/kuYvlj5jljJbvvIzmloflrZfkuI3og73kuKLlpLHvvIzkuZ/kuI186IO96KKr6L6555WM6KOB5o6J44CCICDmjpLniYjpnIDopoHlkIzml7bogIPomZHlrZfkvZPluqbph4/jgIHmoIfngrl85ZKM5q616JC96Ze06Led44CC5byA5ous5Y+35LiN5bqU55WZ5Zyo6KGM5bC+77yM5Y+l5Y+35ZKM6YCX5Y+35LiN5bqUfOWHuueOsOWcqOaWsOihjOW8gOWktOOAgui/memHjOS9v+eUqOecn+WunuWtl+S9k++8jOS4jeaKiuavj+S4quaxieWtl3znmoTlm7rlrprkvY3nva7mj5DliY3lhpnov5vmoLfkvovjgIIgIFRoZSB0ZXh0IGZsb3dzIGludG8gdGhlIHxhdmFpbGFibGUgd2lkdGguIFdvcmRzIHdyYXAgYXQgc3BhY2VzOyBhIGxvbmcgfHdvcmQgdXNlcyBleHBsaWNpdCBzY2FsYXIgZmFsbGJhY2suIEZvbnQgYWR2YW5jZXMgfGFyZSBtZWFzdXJlZCB3aXRob3V0IG9wdGlvbmFsIGxpZ2F0dXJlcyBvciB8a2VybmluZyBpbiB0aGlzIGZpcnN0IGZsb3cgZW5naW5lLiAg5Zu+54mH5bqU5L+d5oyB5Y6f5p2l55qEfOWuvemrmOavlOS+i+OAguihqOagvOagueaNruWQhOWIl+WuveW6puiuoeeul+WNleWFg+agvOS4reeahOaWh+Wtl+ihjHzmlbDvvIzlho3pgInmi6nmlbTooYzog73lpJ/mlL7kuIvnmoTpobXpnaLvvJvnv7vpobXku6XlkI7ph43lpI3ooah85aS044CC5ZCO57ut5YaF5a6557un57ut5rK/552A5b2T5YmN6aG16Z2i5ZCR5LiL5rWB5Yqo44CCIA==\t36\nFONTS\t1\nOK\tnine.ofd\t3\t5Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEF85Lit5paH5rWL6K+VIEE=\t16\nFONTS\t1\nOK\ttogether.ofd\t2\t5Lit5paHfOS4reaWh3zkuK3mlod85Lit5paHfOS4reaWhw==\t10\n",
+    "scope": "exact pages/literal TextObject text/font resource/ImageIO; new clip rendering independently checked with Cairo, not Java AWTMaker"
+  },
+  "passed": true
+}

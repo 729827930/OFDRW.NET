@@ -1,0 +1,26 @@
+[
+  {
+    "file": "foreign-glyph-leaf.ofd",
+    "mode": "native",
+    "accepted": false,
+    "error": "NotSupportedException: Unsupported Glyphs property/child."
+  },
+  {
+    "file": "foreign-glyph-leaf.ofd",
+    "mode": "pdf",
+    "accepted": true,
+    "error": ""
+  },
+  {
+    "file": "duplicate-path-data.ofd",
+    "mode": "native",
+    "accepted": false,
+    "error": "InvalidDataException: Path requires one AbbreviatedData."
+  },
+  {
+    "file": "duplicate-path-data.ofd",
+    "mode": "pdf",
+    "accepted": false,
+    "error": "InvalidDataException: Duplicate PDF source AbbreviatedData."
+  }
+]

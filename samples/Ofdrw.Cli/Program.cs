@@ -8,12 +8,25 @@ using Ofdrw.Packaging;
 
 try
 {
-    if(args.Length is 4 or 6&&args[0]=="layout-text")
+    if(args.Length>=4&&args[0]=="layout-text")
     {
+        var next=4;Ofdrw.Layout.FlowPage? page=null;
+        if(next<args.Length&&!args[next].StartsWith("--",StringComparison.Ordinal))
+        {
+            if(next+1>=args.Length)throw new ArgumentException("layout-text width requires height.");page=new(OfdXml.ParseNumber(args[next]),OfdXml.ParseNumber(args[next+1]),8,8,8,8);next+=2;
+        }
+        var keep=false;var orphans=1;var widows=1;var options=new HashSet<string>(StringComparer.Ordinal);
+        while(next<args.Length)
+        {
+            var flag=args[next++];if(!options.Add(flag))throw new ArgumentException("Duplicate layout-text option: "+flag);
+            if(flag=="--keep-together"){keep=true;continue;}
+            if(flag is not("--orphans" or "--widows")||next>=args.Length)throw new ArgumentException("Unknown or incomplete layout-text option: "+flag);
+            var value=int.Parse(args[next++],System.Globalization.CultureInfo.InvariantCulture);if(value is <1 or >1000)throw new ArgumentOutOfRangeException(nameof(args),"Layout line minima must be1..1000.");if(flag=="--orphans")orphans=value;else widows=value;
+        }
         using var input=File.OpenRead(args[2]);if(input.Length>1024*1024)throw new InvalidDataException("Flow UTF8 input exceeds1MiB.");var raw=new byte[(int)input.Length];input.ReadExactly(raw);if(input.ReadByte()!=-1)throw new InvalidDataException("Flow input grew during bounded read.");
         var text=new UTF8Encoding(false,true).GetString(raw);if(text.StartsWith('\uFEFF'))text=text[1..];text=text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n');
-        var flow=new Ofdrw.Layout.FlowDocument(args.Length==6?new(OfdXml.ParseNumber(args[4]),OfdXml.ParseNumber(args[5]),8,8,8,8):null);
-        using var font=File.OpenRead(args[1]);var id=flow.AddFont("Caller licensed font",Ofdrw.Font.SfntFont.ReadBoundedBytes(font));foreach(var paragraph in text.Split("\n\n",StringSplitOptions.None))flow.AddParagraph(paragraph,new(id,FirstLineIndent:9));
+        var flow=new Ofdrw.Layout.FlowDocument(page);
+        using var font=File.OpenRead(args[1]);var id=flow.AddFont("Caller licensed font",Ofdrw.Font.SfntFont.ReadBoundedBytes(font));foreach(var paragraph in text.Split("\n\n",StringSplitOptions.None))flow.AddParagraph(paragraph,new(id,FirstLineIndent:9,KeepTogether:keep,OrphanLines:orphans,WidowLines:widows));
         var result=flow.Build();result.Package.Write(args[3]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }
     if(args.Length==3&&args[0]=="create-layout-sample")
@@ -215,7 +228,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: layout-text <font> <utf8.txt> <new.ofd> [width height] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "script_source_sha256": "02b8dad96ab4877b50578b55e293e52316e14b0200f6b796b5e60dc19b9a9975",
+  "exact_script_copy": true,
+  "known_new_files": 53,
+  "all_prior_entries_preserved": 146,
+  "archive_entries": 200,
+  "preserved_false_reports": [
+    "increment-08/diagnostics/eightfold-pixels-report.json"
+  ],
+  "new_cairo1x_diagnostics_still_false": true,
+  "all_manifest_hashes_match": true,
+  "manifest_commit": "review-sandbox-no-git-invoked",
+  "mocked_local_git_reads": 1,
+  "actual_git_commands": 0,
+  "product_or_main_artifacts_edited": false,
+  "script_summary": {
+    "newFiles": 53,
+    "priorFilesPreserved": 146,
+    "allArchiveFiles": 200,
+    "sha256": "7a8c8d8259178ec3d96f59d051d4128924113618311a417083d15a05712f1f3b"
+  },
+  "source_work_directory": "/tmp/ofdrw-tenth/strokes-release"
+}

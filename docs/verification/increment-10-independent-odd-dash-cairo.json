@@ -1,0 +1,6 @@
+{
+  "iou": 0.9993386243386243,
+  "outside_one_pixel": 0,
+  "mae": 0.0026324074074074075,
+  "reference": "Same unmodified product odd-array negative-phase PDF through Poppler pdftocairo"
+}

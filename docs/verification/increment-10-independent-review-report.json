@@ -1,0 +1,200 @@
+{
+  "stage": "increment10 final independent source/runtime/docs/preservation review",
+  "result": "PASS for documented selected subset; no open P1/P2/P3 findings.",
+  "reviewer": "Explicitly requested gpt-6.1-sol independent review; read-only project/upstream, owned temporary harnesses only.",
+  "product_source_sha256": {
+    "src/Ofdrw.Layout/FlowDocument.cs": "a3a3d9c1cefa2d3207cccb006046d0159724cd63bfc90d0a59448c3a23fcb22a",
+    "src/Ofdrw.Graphics/StrokeGeometry.cs": "20c972f42556470633023c38e0744dc8a814ee37349672f2ce8770e2017e1824",
+    "src/Ofdrw.Graphics/PageRasterizer.cs": "5201420cda47ddcd89cb54d7eab67e8b71c23c887d8d1120a0a4bb455c8f8e79",
+    "src/Ofdrw.Converter/PdfExporter.cs": "55622d031790ebc530fdda50e1c4bbfa5bcb16a3da8d20913c4b5e95b870d6b1",
+    "src/Ofdrw.Converter/PdfText.cs": "dfa1665b3366f6399f5c11b50c5a672542b3f560363cb4401f657096e141c7e7",
+    "samples/Ofdrw.Cli/Program.cs": "91acfa6279e5969f08f9a3c7d5d998c7a7b0e4552d3c584e72f7817eb11c3eeb",
+    "tests/Ofdrw.Tests/TenthTests.cs": "0a54b8136e196673e03e4b9e206648dd180b3be4f7cee8405b68c482058f4026",
+    "scripts/acceptance_strokes.py": "943d3a55ce71226a5d8aeef360fc6d1cbd77ca9a72ad12295c1d9083e11bd8d0",
+    "scripts/preserve_stroke_samples.py": "02b8dad96ab4877b50578b55e293e52316e14b0200f6b796b5e60dc19b9a9975",
+    "scripts/reference/StrokeRef.java": "fc0797451cb026890af6d80be534015c2088d8cec19a60d2ec6dd768c4ec8a8d"
+  },
+  "published_binaries_sha256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.dll": "ba8f2bb4e736347193ff345342decf3b0b875b31074a8634744fd8e2fdb3c3cd",
+    "Ofdrw.Layout.dll": "b6e2cb1fa27b19fdfa6390df76190d35c629ad6a817f718ad9a2a0172a171467",
+    "Ofdrw.Graphics.dll": "b806e9f2d63f66dcc6d2ca2b3464dcfc68eb451428cd2edd61b3a005b16cd1ec",
+    "Ofdrw.Converter.dll": "a239b6e042a6842e01463dd2fe6c00c40301ff785277886fcfc91f77bd2ef1da"
+  },
+  "evidence": {
+    "standalone_suite": {
+      "tests": 178,
+      "failures": 0,
+      "seconds": 3.876303,
+      "path": "/tmp/ofdrw-independent-tenth/final-tests/tests.xml"
+    },
+    "randomized_pagination": {
+      "cases": 1200,
+      "mismatches": 0,
+      "path": "/tmp/ofdrw-independent-tenth/final-pagination-probe.json",
+      "reference": "Exhaustive recursive feasibility oracle versus actual FlowDocument builds; variable measured1/2mm heights, partial pages, Before, asymmetric minima, KeepTogether; source order/fragment counts/body containment checked."
+    },
+    "fresh_apphost": {
+      "commands": 23,
+      "passed": true,
+      "path": "/tmp/ofdrw-independent-tenth/fresh-apphost-rerun/acceptance.json",
+      "scope": "Fresh CWD/emptyPATH, old8masks, five regenerated stroke PDFs, malformed scalar/duplicate-data no-output negatives, real3page policy, impossible/invalid policy no-output negatives."
+    },
+    "original_eight": {
+      "minimum_iou": 0.9654270305079289,
+      "maximum_iou": 0.9760864817645775,
+      "outside_one_pixel": 0,
+      "thresholds": "Original gray<128/IoU>=.95/zero outside1px unchanged. Original source OFDs and reference images unchanged.",
+      "regenerated_source_equality": "/tmp/ofdrw-independent-tenth/retained-source-equality.json"
+    },
+    "stroke_geometry_and_new_pdf": {
+      "cases": 5,
+      "passed": true,
+      "path": "/tmp/ofdrw-independent-tenth/fresh-apphost-rerun/stroke-comparison.json",
+      "all_native_pixels_unchanged": true,
+      "canonical_pdf_dash": {
+        "pattern": [
+          3.0,
+          2.0,
+          1.0,
+          3.0,
+          2.0,
+          1.0
+        ],
+        "phase": 11.3
+      },
+      "cairo_minimum_iou": 0.9976507439310884,
+      "scope": "Closed seam, odd negative phase, reflected curve pen, alpha self-intersection, acute miter. Actual native source unchanged while portable PDF odd-cycle rendering improved."
+    },
+    "real_curve_and_text_clips": {
+      "commands": 9,
+      "page_comparisons": 4,
+      "passed": true,
+      "path": "/tmp/ofdrw-independent-tenth/complex-clips/comparison.json",
+      "minimum_visible_ink_iou": 0.9928909952606635,
+      "maximum_rgb_mae": 0.9370486111111112,
+      "text_clip_halfcoverage_iou": 0.9677200596772007,
+      "scope": "Explicit color245/RGBMAE2 gate separate from retained black-text gate; extra known-image color/alpha inverse-halfcoverage check.800x600 dense mask and tiny dash guard no-output negatives."
+    },
+    "independent_new_small_text": {
+      "passed": true,
+      "path": "/tmp/ofdrw-independent-tenth/policy-oracle/comparison.json",
+      "method": "Independent per Unicode scalar FreeType8x via Pillow BASIC; positions/deltas read directly from OFD XML, no source layout engine. Font bytes taken from same owned source. DownsampleLANCZOS; historical gray128 and IoU.95 unchanged.",
+      "glyphs": 142,
+      "metrics": {
+        "native": {
+          "iou": 0.959271327014218,
+          "outside_one_pixel": 0
+        },
+        "splash1x": {
+          "iou": 0.9638021265991028,
+          "outside_one_pixel": 0
+        },
+        "cairo1x": {
+          "iou": 0.9042643321095736,
+          "outside_one_pixel": 0
+        },
+        "cairo8x": {
+          "iou": 0.9755453020134228,
+          "outside_one_pixel": 0
+        }
+      },
+      "reference_equivalence": "Independent per-scalar BASIC draw produces the same per-backend metrics as parent line-level RAQM features-disabled reference."
+    },
+    "java_and_primary_seam_resolution": {
+      "path": "/tmp/ofdrw-independent-tenth/closed-dash-resolution.json",
+      "java_report": "/tmp/ofdrw-independent-tenth/java-stroke-reference/comparison.json",
+      "repository_reference_replay": "docs/verification/increment-10-java-reference-replay.json",
+      "repository_helper_sha256": "fc0797451cb026890af6d80be534015c2088d8cec19a60d2ec6dd768c4ec8a8d",
+      "source": "https://pdfa.org/norm-refs/PLRM.pdf",
+      "scope": "Primary connected/open-end semantics, exact analytic dash on-run, isolated JDK8x geometric coverage, and Cairo agree. Splash corner remains diagnostic."
+    },
+    "main_gates_checked": {
+      "suite": 178,
+      "publish_checks": 23,
+      "new_stroke_policy_merge_checks": 49,
+      "historical_raster_layout_merge_images_pdf_drawing": [
+        28,
+        17,
+        35,
+        98,
+        51,
+        16
+      ],
+      "new_report": "/tmp/ofdrw-tenth/strokes-release/acceptance.json",
+      "note": "Main gate results inspected; own independent gates listed separately."
+    },
+    "preservation_sandbox": {
+      "passed": true,
+      "path": "/tmp/ofdrw-independent-tenth/preserve-script-report.json",
+      "actual_work_directory": "/tmp/ofdrw-tenth/strokes-release",
+      "known_new_files": 53,
+      "all_prior_entries_preserved": 146,
+      "archive_entries": 200,
+      "includes_historical_false": true,
+      "includes_new_cairo1x_false": true,
+      "actual_git_commands": 0,
+      "main_artifacts_edited": false
+    }
+  },
+  "resolved_findings": [
+    {
+      "issue": "Dashed zero-length source bypassed Unsupported policy",
+      "resolution": "Source validated before Dash; new actual tests cover Round dashed collapsed source."
+    },
+    {
+      "issue": "AbbreviatedData/Glyphs scalar leaf attributes/foreign children silently ignored",
+      "resolution": "Native main/clip and PDF main/clip scalar structure checked; foreign Glyphs fresh apphost rejects with no output. Duplicate AbbreviatedData also rejected."
+    },
+    {
+      "issue": "Circular preflight done for unused round geometry",
+      "resolution": "Lazy Circle geometry limit."
+    },
+    {
+      "issue": "Mask pairs per Canvas rather than reused across tiles",
+      "resolution": "PageState owns two max4MiB reusable masks; original48MiB sample RGB and shared64Miwork/200kpoints/2Mintersections preserved."
+    },
+    {
+      "issue": "Odd raw dash PDF backend disagreement",
+      "resolution": "Even-cycle and nonnegative phase canonicalization improves Splash interoperability. Original PDF invalidity was not established; Cairo original matched native."
+    },
+    {
+      "issue": "Suspected explicit Fill=true/missing FillColor defect",
+      "resolution": "Not a defect: pinned CT_Path and modern StyleResolver independently confirm transparent path default; regression retains it."
+    }
+  ],
+  "retained_diagnostics_and_limits": [
+    "Cairo1x Type3 small text .904264 against unchanged independent FT reference remains below threshold/unaccepted. Native .959271, Splash .963802 and same PDF Cairo8x .975545 pass; resolution-dependent backend effect isolated, exact internal hint/cache cause unknown.",
+    "Splash closed Square/Bevel dashed corner adds120 pixels outside1px; analytic merged run, JDK and Cairo support current native geometry. No threshold waiver or native deformation.",
+    "Complex stroked CJK/office clip accepted640x480;800x600 exceeds unchanged work guard, no output.1M output size is a ceiling, not success guarantee.",
+    "Native width0, zero-entry dotted dashes, zero-length sources, post-close drawing without moveto, ordinary TextObject stroke, Boundary/nested clip shapes remain explicitly Unsupported.",
+    "Managed widow/orphan controls are extensions, not upstream Java API parity. Rich spans/columns/shaping/full codec/color/editing/crypto/signature/schema and Windows/macOS acceptance remain pending."
+  ],
+  "driver_failures_separate_from_product": [
+    {
+      "path": "/tmp/ofdrw-independent-tenth/fresh-apphost/acceptance.json",
+      "kind": "Resolved reviewer expectation: assumed historical error exit3, actual documented CLI handled exit1; no output and correct Unsupported diagnostic."
+    },
+    {
+      "kind": "Sandbox reviewer snippet initially had Python syntax error before any execution; corrected checker ran exact script successfully; no main-file mutation."
+    },
+    {
+      "kind": "Main retained missing-glyph fixture, budget-diagnostic expectation and XDG/NuGet mutex setup failures separately documented. Not treated as product rendering regressions."
+    }
+  ],
+  "docs_review": {
+    "files": [
+      "README.md",
+      "docs/INCREMENT-10.md",
+      "docs/VALIDATION.md",
+      "docs/MIGRATION.md",
+      "docs/DEPENDENCIES.md",
+      "docs/ARCHITECTURE.md"
+    ],
+    "result": "Subset and backend/budget failures explicit; odd-array PDF described as portability not proven invalid; inventory77Partial493Pending0Complete and7Partial7Pending unchanged; emptyClips no-op limit wording corrected. Source/reference rights and test-only Java/Cairo remain separate from BCL product runtime.",
+    "delivery_pending": "Production sample archive generation/commit/bundle/clone/restored build and artifact verification are parent post-review delivery actions; sandbox is not their completion."
+  },
+  "outstanding_findings": [],
+  "blocked_actions": [],
+  "safety": "No project edits/Git commands, remotes/publish/deploy, credentials/database/HanXing reads, notification/login/browser UI. Only explicitly requested primary-standard web read and isolated local test tools."
+}

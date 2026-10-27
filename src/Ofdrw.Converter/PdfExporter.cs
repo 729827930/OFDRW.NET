@@ -144,6 +144,8 @@ public static class PdfExporter
             switch(graphic.Kind)
             {
                 case "PathObject":
+                    if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF Path requires one AbbreviatedData.");
+                    Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
                     var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
                     output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
                 case "TextObject":
@@ -188,12 +190,24 @@ public static class PdfExporter
             }
         }
         private static bool Rule(XElement xml)=>((string?)xml.Attribute("Rule")??"NonZero")switch{"NonZero"=>false,"Even-Odd"=>true,_=>throw new InvalidDataException("Unknown PDF source fill rule.")};
-        private static void Stroke(StringBuilder output,ResolvedGraphicStyle style)
+        private void Stroke(StringBuilder output,ResolvedGraphicStyle style)
         {
             if(style.DashPattern.Count>256)throw new InvalidDataException("PDF dash count limit exceeded.");
+            Charge(style.DashPattern.Count+1);
+            // Spell out an odd array's full alternating cycle. This is equivalent PDF
+            // semantics and avoids backend differences for odd arrays/negative phase.
+            var pattern=style.DashPattern.ToArray();
+            if(pattern.Any(v=>!double.IsFinite(v)||v<0)||!double.IsFinite(style.DashOffset))throw new InvalidDataException("Invalid PDF dash pattern/phase.");
+            if(pattern.Length%2!=0)pattern=pattern.Concat(pattern).ToArray();
+            var phase=0d;
+            if(pattern.Length!=0)
+            {
+                var period=pattern.Sum();if(!double.IsFinite(period)||period<=0)throw new InvalidDataException("Invalid PDF dash period.");
+                phase=style.DashOffset%period;if(phase<0)phase+=period;if(phase==period)phase=0;
+            }
             if(style.Join.Equals("Miter",StringComparison.OrdinalIgnoreCase)&&style.MiterLimit<1)throw new NotSupportedException("PDF miter joins require MiterLimit >= 1.");
             var cap=style.Cap.ToLowerInvariant()switch{"butt"=>0,"round"=>1,"square"=>2,_=>throw new InvalidDataException("Unknown cap.")};var join=style.Join.ToLowerInvariant()switch{"miter"=>0,"round"=>1,"bevel"=>2,_=>throw new InvalidDataException("Unknown join.")};
-            output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',style.DashPattern.Select(N))}] {N(style.DashOffset)} d");
+            output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',pattern.Select(N))}] {N(phase)} d");
         }
         private void Clip(StringBuilder output,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform)
         {
@@ -216,6 +230,8 @@ public static class PdfExporter
                     if(item.Name==OfdXml.Namespace+"Path")
                     {
                         Check(item,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");
+                        if(item.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF clip Path requires one AbbreviatedData.");
+                        Check(item.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
                         var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(content,data,AffineMatrix.Identity);PaintClip(content,Bool(item,"Stroke",true),Bool(item,"Fill",false),Rule(item));
                     }
                     else

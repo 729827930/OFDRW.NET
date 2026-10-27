@@ -71,6 +71,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             PdfExporter.Check(cg,"CodePosition CodeCount GlyphCount","Glyphs");var start=(int)cg.Attribute("CodePosition")!;var length=(int?)cg.Attribute("CodeCount")??1;var count=(int?)cg.Attribute("GlyphCount")??1;
             if(count!=1)throw new NotSupportedException("PDF many-glyph CGTransform clusters are unsupported.");
             if(start<0||length<1||(long)start+length>all.Length||cg.Elements(OfdXml.Namespace+"Glyphs").Count()!=1||!ushort.TryParse(cg.RequiredText("Glyphs"),out var gid)||gid>=font.GlyphCount||!maps.TryAdd(start,(length,gid)))throw new InvalidDataException("Invalid PDF CGTransform range/glyph.");
+            PdfExporter.Check(cg.Element(OfdXml.Namespace+"Glyphs")!,"","");
         }
         var used=new HashSet<int>();var glyphs=new List<PdfPlacedGlyph>();var text=all.ToString();
         for(var i=0;i<scalars.Count;i++)

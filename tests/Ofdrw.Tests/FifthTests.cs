@@ -152,7 +152,7 @@ internal static class FifthTests
     }
     private static void Strokes()
     {
-        var d=new FixedDocumentBuilder();var p=d.AddDrawingParameters(lineWidth:1,cap:"Round",join:"Bevel",dashPattern:[3,2],dashOffset:-1,miterLimit:4);d.AddPage().AddPath(PathData.Parse("M 0 0 L 20 10"),Box.A4,style:new(DrawParameter:p));using var r=Open(d);Equal(true,Streams(PdfExporter.Build(r)).Any(s=>s.Contains("1 w 1 J 2 j 4 M [3 2] -1 d",StringComparison.Ordinal)));Throws<ArgumentException>(()=>d.AddDrawingParameters(dashPattern:[0,0]));Throws<ArgumentException>(()=>d.AddDrawingParameters(cap:"Invalid"));
+        var d=new FixedDocumentBuilder();var p=d.AddDrawingParameters(lineWidth:1,cap:"Round",join:"Bevel",dashPattern:[3,2],dashOffset:-1,miterLimit:4);d.AddPage().AddPath(PathData.Parse("M 0 0 L 20 10"),Box.A4,style:new(DrawParameter:p));using var r=Open(d);Equal(true,Streams(PdfExporter.Build(r)).Any(s=>s.Contains("1 w 1 J 2 j 4 M [3 2] 4 d",StringComparison.Ordinal)));Throws<ArgumentException>(()=>d.AddDrawingParameters(dashPattern:[0,0]));Throws<ArgumentException>(()=>d.AddDrawingParameters(cap:"Invalid"));
     }
     private static void JpegBounds()
     {

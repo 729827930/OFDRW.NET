@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "deterministicInventoryFiles": 10,
+  "fileStatusCounts": {
+    "Pending": 493,
+    "Partial": 77,
+    "Complete": 0
+  },
+  "mappedFileStatusCounts": {
+    "Partial": 77
+  },
+  "licenseMatchesPinnedUpstream": true,
+  "runtimeDependenciesAdded": false,
+  "windowsTested": false,
+  "macosTested": false
+}

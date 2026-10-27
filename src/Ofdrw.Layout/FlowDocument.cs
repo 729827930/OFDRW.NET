@@ -13,7 +13,7 @@ public enum FlowAlignment { Left, Center, Right }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
 /// Deliberately unshaped horizontal Latin/Han; no fallback/justification/hyphenation/BiDi.</summary>
-public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left);
+public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1);
 public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=1.2,FlowAlignment Alignment=FlowAlignment.Left);
 public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256);
 public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,string Text,int SourceStart,int SourceLength,bool HardBreak,double X,double Y,double Width,double Height,double Baseline);
@@ -51,7 +51,7 @@ public sealed class FlowDocument
     private void Style(ParagraphStyle s)
     {
         ArgumentNullException.ThrowIfNull(s);if(s.Font<1||s.Font>fonts.Count)throw new ArgumentException("Unknown flow font.");
-        if(!Enum.IsDefined(s.Alignment)||new[]{s.Size,s.LineSpacing,s.FirstLineIndent,s.Before,s.After}.Any(v=>!double.IsFinite(v))||s.Size is <.1 or >100||s.LineSpacing<1||s.LineSpacing>10||s.FirstLineIndent<0||s.Before<0||s.After<0)throw new ArgumentException("Invalid flow paragraph style.");
+        if(!Enum.IsDefined(s.Alignment)||new[]{s.Size,s.LineSpacing,s.FirstLineIndent,s.Before,s.After}.Any(v=>!double.IsFinite(v))||s.Size is <.1 or >100||s.LineSpacing<1||s.LineSpacing>10||s.FirstLineIndent<0||s.Before<0||s.After<0||s.OrphanLines is <1 or >1000||s.WidowLines is <1 or >1000)throw new ArgumentException("Invalid flow paragraph style.");
     }
     private void Text(string text)
     {
@@ -201,6 +201,49 @@ public sealed class FlowDocument
             Row(0,false);
             for(var i=1;i<rows.Length;i++){if(y+heights[i]>bottom+1e-9){NewPage();if(table.RepeatHeader)Row(0,true);}Row(i,false);}
         }
+        private void DrawParagraph(Paragraph paragraph,int block)
+        {
+            var style=paragraph.Style;var lines=Wrap(paragraph.Text,style,width,true);var prefix=new double[lines.Count+1];
+            for(var i=0;i<lines.Count;i++){Charge(1);prefix[i+1]=prefix[i]+lines[i].Height;}
+            if(style.KeepTogether)
+            {
+                Ensure(style.Before+prefix[^1]);y+=style.Before;
+                for(var i=0;i<lines.Count;i++)Draw(i);
+            }
+            else
+            {
+                // Can a suffix fit fresh pages? O(n log n), including variable measured line heights.
+                // Every nonfinal fragment needs OrphanLines; the final continuation needs WidowLines.
+                // A short unsplit paragraph remains legal. Prefix/suffix counts avoid quadratic search.
+                int Fit(int at,double room)
+                {
+                    var lo=at;var hi=lines.Count;
+                    while(lo<hi){Charge(1);var mid=lo+(hi-lo+1)/2;if(prefix[mid]-prefix[at]<=room+1e-9)lo=mid;else hi=mid-1;}return lo;
+                }
+                var possible=new bool[lines.Count];var suffix=new int[lines.Count+1];
+                for(var i=lines.Count-1;i>=0;i--)
+                {
+                    Charge(1);var last=Fit(i,height);var first=i+style.OrphanLines;var end=Math.Min(last,lines.Count-1);
+                    possible[i]=last==lines.Count&&(i==0||lines.Count-i>=style.WidowLines)||first<=end&&suffix[first]>suffix[end+1];suffix[i]=suffix[i+1]+(possible[i]?1:0);
+                }
+                var previous=new int[lines.Count];var good=-1;
+                for(var i=0;i<lines.Count;i++){Charge(1);if(possible[i])good=i;previous[i]=good;}
+                Ensure(style.Before+lines[0].Height);var fresh=Math.Abs(y-owner.page.Top)<1e-9;y+=style.Before;var at=0;
+                while(at<lines.Count)
+                {
+                    Charge(1);var last=Fit(at,bottom-y);var end=last==lines.Count&&(at==0||lines.Count-at>=style.WidowLines)?last:previous[Math.Min(last,lines.Count-1)];
+                    if(end<=at||end<lines.Count&&end-at<style.OrphanLines)
+                    {
+                        if(fresh)throw new NotSupportedException("Flow orphan/widow constraints cannot fit fresh pages; content is not discarded.");
+                        NewPage();fresh=true;if(at==0)y+=style.Before;continue;
+                    }
+                    for(var i=at;i<end;i++)Draw(i);at=end;
+                    if(at<lines.Count){NewPage();fresh=true;}
+                }
+            }
+            y=Math.Min(bottom,y+style.After);
+            void Draw(int i){var indent=i==0?style.FirstLineIndent:0;DrawLine(lines[i],style,owner.page.Left+indent,y,width-indent,block);y+=lines[i].Height;}
+        }
         internal FlowResult Build()
         {
             if(owner.blocks.Count==0)throw new InvalidOperationException("Add flow content before building.");
@@ -209,8 +252,7 @@ public sealed class FlowDocument
                 switch(owner.blocks[index])
                 {
                     case Paragraph p:
-                        var lines=Wrap(p.Text,p.Style,width,true);Ensure(p.Style.Before+lines[0].Height);y+=p.Style.Before;
-                        for(var i=0;i<lines.Count;i++){Ensure(lines[i].Height);var indent=i==0?p.Style.FirstLineIndent:0;DrawLine(lines[i],p.Style,owner.page.Left+indent,y,width-indent,index);y+=lines[i].Height;}y=Math.Min(bottom,y+p.Style.After);break;
+                        DrawParagraph(p,index);break;
                     case Image image:
                         var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;

@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "dash-closed",
+      "native_previous_pixels_unchanged": true,
+      "native_png_sha256": "a98eff04e45e3f5deae718c94c2ec6d59133a486e1875ececc2098577f23d7bd",
+      "pdftoppm": {
+        "iou": 0.9953683281870314,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.022389814814814814
+      },
+      "pdftocairo": {
+        "iou": 0.9993386243386243,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.0026324074074074075
+      },
+      "accepted_cairo": true,
+      "splash_diagnostic_only": false
+    },
+    {
+      "case": "dash-seam",
+      "native_previous_pixels_unchanged": true,
+      "native_png_sha256": "d13d5cf42a7919533d0f12668777926b836aba9140ad0d07eb55f81bb8844879",
+      "pdftoppm": {
+        "iou": 0.9926041261191125,
+        "outside_one_pixel": 120,
+        "rgb_mae": 0.045425
+      },
+      "pdftocairo": {
+        "iou": 0.9976507439310884,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.0015666666666666667
+      },
+      "accepted_cairo": true,
+      "splash_diagnostic_only": true
+    },
+    {
+      "case": "reflect",
+      "native_previous_pixels_unchanged": true,
+      "native_png_sha256": "5c58e8819f7b026fc60458327f593f12e62c8848d0e85a0e73b8073e1821bb32",
+      "pdftoppm": {
+        "iou": 0.9982304883099281,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.03034259259259259
+      },
+      "pdftocairo": {
+        "iou": 0.9986817325800377,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.009660185185185185
+      },
+      "accepted_cairo": true,
+      "splash_diagnostic_only": false
+    },
+    {
+      "case": "self-alpha",
+      "native_previous_pixels_unchanged": true,
+      "native_png_sha256": "17e49737240ee27424f383176f596f99d92a6447336b2bca63b8f973ec91d4c7",
+      "pdftoppm": {
+        "iou": 1.0,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.07838425925925926
+      },
+      "pdftocairo": {
+        "iou": 1.0,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.008000925925925925
+      },
+      "accepted_cairo": true,
+      "splash_diagnostic_only": false
+    },
+    {
+      "case": "acute-miter",
+      "native_previous_pixels_unchanged": true,
+      "native_png_sha256": "c8086b4f38ffa97802799cd3e894fb7c7ab64bda57fbe1473445859890d0317b",
+      "pdftoppm": {
+        "iou": 0.9974527052270489,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.02988425925925926
+      },
+      "pdftocairo": {
+        "iou": 0.9999659504920154,
+        "outside_one_pixel": 0,
+        "rgb_mae": 0.004498148148148148
+      },
+      "accepted_cairo": true,
+      "splash_diagnostic_only": false
+    }
+  ],
+  "canonical_pdf_dash": {
+    "pattern": [
+      3.0,
+      2.0,
+      1.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "phase": 11.3
+  },
+  "oracle": "Authored paths and unchanged alpha: red coverage>0.5 threshold196 for these colored alpha128 cases, separate from unchanged historical black-text gray128 gate.",
+  "closure": "Raw Splash seam diagnostic retained; independent JavaBasicStroke and Cairo on same valid PDF support native bevel. No threshold waiver.",
+  "commands": 5
+}

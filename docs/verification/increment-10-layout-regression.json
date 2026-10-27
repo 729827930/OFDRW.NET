@@ -1,0 +1,297 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/pdfinfo",
+        "-v"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "create-layout-sample",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "layout.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "inspect",
+        "layout.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "layout.ofd",
+        "layout.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "layout.pdf",
+        "layout"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "narrow.ofd",
+        "70",
+        "100"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "narrow.ofd",
+        "narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "wide.ofd",
+        "120",
+        "100"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "wide.ofd",
+        "wide.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "/tmp/ofdrw-java-reference/classes:/tmp/ofdrw-java-reference/lib/bcpkix-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/bcprov-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/bcutil-jdk18on-1.85.jar:/tmp/ofdrw-java-reference/lib/commons-compress-1.28.0.jar:/tmp/ofdrw-java-reference/lib/commons-io-2.16.1.jar:/tmp/ofdrw-java-reference/lib/dom4j-2.1.4.jar:/tmp/ofdrw-java-reference/lib/jaxen-1.2.0.jar:/tmp/ofdrw-java-reference/lib/jbig2-imageio-3.0.3.jar:/tmp/ofdrw-java-reference/lib/slf4j-api-1.7.36.jar:/tmp/ofdrw-java-reference/lib/zip4j-2.11.3.jar",
+        "ReferenceRead",
+        "/tmp/ofdrw-tenth/regression-layout/layout.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "emoji.txt",
+        "emoji.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "mark.txt",
+        "mark.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "kana.txt",
+        "kana.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "hangul.txt",
+        "hangul.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "invalid.txt",
+        "invalid.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unable to translate bytes [FF] at index 0 from specified code page to Unicode.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "protected.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/tmp/ofdrw-tenth/regression-layout/protected.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-tenth/packaged-final/published/Ofdrw.Cli",
+        "layout-text",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "prose.txt",
+        "unfit.ofd",
+        "17",
+        "17"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow first-line indent leaves no room.",
+      "passed": true
+    }
+  ],
+  "scope": "automatic single-column unshaped Latin/Han paragraphs, aspect-fit images, unsplit basic table rows/repeated first header; not complete Java layout/UAX14/complex shaping",
+  "oracles": {
+    "FontTools": "4.61.1 MIT",
+    "Pillow": "12.3.0 retained licenses, FreeType/RAQM test only",
+    "pypdf": "6.10.0 BSD3",
+    "Poppler": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+  },
+  "pdfPositions": {
+    "lines": 75,
+    "maximumBaselineOrXErrorMm": 1.4210854715202004e-14
+  },
+  "sample": {
+    "pages": 5,
+    "textLines": 75,
+    "tableHeaderPages": [
+      3,
+      4,
+      5
+    ],
+    "all12DataRowsOnce": true,
+    "imagePage": 2,
+    "imageBoundary": [
+      8.0,
+      8.0,
+      60.0,
+      30.0
+    ],
+    "fontSha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+  },
+  "freeTypePixels": {
+    "maskIoU": 0.9622134215020165,
+    "outsideOnePixelFraction": 0.0,
+    "scale": 8,
+    "boxes": [
+      [
+        65,
+        75,
+        891,
+        489
+      ],
+      [
+        65,
+        75,
+        891,
+        490
+      ]
+    ]
+  },
+  "reflow": [
+    {
+      "widthMm": 70,
+      "pages": 5,
+      "lines": 57,
+      "allSourceCharactersInOrder": true,
+      "lineHeightMm": 6.516
+    },
+    {
+      "widthMm": 120,
+      "pages": 3,
+      "lines": 29,
+      "allSourceCharactersInOrder": true,
+      "lineHeightMm": 6.516
+    }
+  ],
+  "javaReference": {
+    "stdout": "FONTS\t1\nIMAGE\t2\t1\tffdc2814\tff1496d2\nOK\tlayout.ofd\t5\t6L+Z5piv5LiA5q6155So5LqO6aqM6K+B6Ieq5Yqo5o6S54mI55qE5Lit5paH44CC56iL5bqP5qC55o2u5a2XfOS9k+eahOWunumZheWuveW6puWGs+WumuaNouihjO+8jOW5tuWcqOmhtemdouWJqeS9memrmOW6puS4jei2s+aXtue7p3znu63liLDkuIvkuIDpobXjgILmlLnlj5jnurjlvKDlrr3luqbku6XlkI7vvIzooYzmlbDlkozpobXmlbDlupTor6Xpmo985LmL5Y+Y5YyW77yM5paH5a2X5LiN6IO95Lii5aSx77yM5Lmf5LiN6IO96KKr6L6555WM6KOB5o6J44CCfOaOkueJiOmcgOimgeWQjOaXtuiAg+iZkeWtl+S9k+W6pumHj+OAgeagh+eCueWSjOauteiQvemXtOi3neOAgnzlvIDmi6zlj7fkuI3lupTnlZnlnKjooYzlsL7vvIzlj6Xlj7flkozpgJflj7fkuI3lupTlh7rnjrDlnKjmlrDooYzlvIB85aS044CC6L+Z6YeM5L2/55So55yf5a6e5a2X5L2T77yM5LiN5oqK5q+P5Liq5rGJ5a2X55qE5Zu65a6a5L2N572u5o+QfOWJjeWGmei/m+agt+S+i+OAgnxUaGUgdGV4dCBmbG93cyBpbnRvIHRoZSBhdmFpbGFibGUgd2lkdGguIHxXb3JkcyB3cmFwIGF0IHNwYWNlczsgYSBsb25nIHdvcmQgdXNlcyBleHBsaWNpdCB8c2NhbGFyIGZhbGxiYWNrLiBGb250IGFkdmFuY2VzIGFyZSBtZWFzdXJlZCB8d2l0aG91dCBvcHRpb25hbCBsaWdhdHVyZXMgb3Iga2VybmluZyBpbiB0aGlzIGZpcnN0IHxmbG93IGVuZ2luZS585Zu+54mH5bqU5L+d5oyB5Y6f5p2l55qE5a696auY5q+U5L6L44CC6KGo5qC85qC55o2u5ZCE5YiX5a695bqmfOiuoeeul+WNleWFg+agvOS4reeahOaWh+Wtl+ihjOaVsO+8jOWGjemAieaLqeaVtOihjOiDveWkn+aUvuS4i+eahOmhtXzpnaLvvJvnv7vpobXku6XlkI7ph43lpI3ooajlpLTjgILlkI7nu63lhoXlrrnnu6fnu63msr/nnYDlvZPliY3pobXpnaJ85ZCR5LiL5rWB5Yqo44CCfOe8luWPt3zlhoXlrrl86K+05piOfDF85Lit5paH6KGo5qC86Ieq5Yqo5YiG6aG177yM5YaF5a655LiNfOiDveS4ouWkseOAgnznpLrkvovpobnnm64gMXwyfOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDJ8M3zkuK3mlofooajmoLzoh6rliqjliIbpobXvvIzlhoXlrrnkuI186IO95Lii5aSx44CCfOekuuS+i+mhueebriAzfOe8luWPt3zlhoXlrrl86K+05piOfDR85Lit5paH6KGo5qC86Ieq5Yqo5YiG6aG177yM5YaF5a655LiNfOiDveS4ouWkseOAgnznpLrkvovpobnnm64gNHw1fOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDV8NnzkuK3mlofooajmoLzoh6rliqjliIbpobXvvIzlhoXlrrnkuI186IO95Lii5aSx44CCfOekuuS+i+mhueebriA2fDd85Lit5paH6KGo5qC86Ieq5Yqo5YiG6aG177yM5YaF5a655LiNfOiDveS4ouWkseOAgnznpLrkvovpobnnm64gN3w4fOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDh857yW5Y+3fOWGheWuuXzor7TmmI58OXzkuK3mlofooajmoLzoh6rliqjliIbpobXvvIzlhoXlrrnkuI186IO95Lii5aSx44CCfOekuuS+i+mhueebriA5fDEwfOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDEwfDExfOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDExfDEyfOS4reaWh+ihqOagvOiHquWKqOWIhumhte+8jOWGheWuueS4jXzog73kuKLlpLHjgIJ856S65L6L6aG555uuIDEyfOWIhumhtee7k+adn+OAgg==\t181",
+    "scope": "pinned original reader exact literal source lines/page/font/ImageIO; no Java page renderer"
+  },
+  "passed": true
+}

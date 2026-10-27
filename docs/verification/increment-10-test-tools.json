@@ -1,0 +1,47 @@
+{
+  "role": "existing installed independent test-only PDF renderer; no new installation/link/runtime dependency or library source copied",
+  "packages": [
+    {
+      "name": "poppler-utils",
+      "version": "25.03.0-5+deb13u4",
+      "licenseEvidence": "../increment-03-test-tool-notices/poppler-utils/copyright",
+      "use": "pdftocairo/pdftoppm independently parse/export PNG"
+    },
+    {
+      "name": "libcairo2",
+      "version": "1.18.4-1+b1",
+      "license": "LGPL2.1 or MPL1.1, some more liberal per-file terms",
+      "notices": [
+        "cairo/copyright",
+        "cairo/LGPL-2.1"
+      ]
+    },
+    {
+      "name": "libpixman-1-0",
+      "version": "0.44.0-3",
+      "license": "MIT, exact copyright holders retained",
+      "notices": [
+        "pixman/copyright"
+      ]
+    }
+  ],
+  "fontAssetAdded": false,
+  "productBclOnly": true,
+  "copiedNotices": [
+    {
+      "path": "cairo/LGPL-2.1",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "path": "cairo/copyright",
+      "bytes": 28461,
+      "sha256": "408fb9e704e875cd42d432e7c9b3b378f568e3c89db2b5c5ef3d11c025319574"
+    },
+    {
+      "path": "pixman/copyright",
+      "bytes": 2247,
+      "sha256": "1b3fb5690861e15ca4fd6640fd4def4b2576617942eec04b6fcb7d8bc6c4c9da"
+    }
+  ]
+}

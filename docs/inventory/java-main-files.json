@@ -2577,7 +2577,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Clipping.cs",
-      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower. PDF backend now resolves bounded Area DrawParam stroke fields and paints filled/stroked Path/Text areas under composed CTMs; native polygon evaluator remains narrower.",
+      "notes": "Core PolygonClip evaluator stays narrow. PDF and native PageRasterizer separately evaluate selected boundaryless filled/stroked Path/Text Areas with Area DrawParam pens and correct child→Area→conditional-object CTM. Areas union; groups intersect; general/nested/Boundary clipping and complete schema/API parity remain pending.",
       "target_symbols": [
         "ClipSet"
       ],
@@ -2601,9 +2601,19 @@
           "test_functions": [
             "StrokeClips"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "ClipGroups",
+            "ClipTransforms",
+            "TextClips",
+            "Unsupported",
+            "Leaves"
+          ]
         }
       ],
-      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-core",
@@ -2620,7 +2630,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Clipping.cs",
-      "notes": "Area union retained/evaluated for selected polygon subset; full clip geometry/rendering pending. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
+      "notes": "Core PolygonClip evaluator stays narrow. PDF and native PageRasterizer separately evaluate selected boundaryless filled/stroked Path/Text Areas with Area DrawParam pens and correct child→Area→conditional-object CTM. Areas union; groups intersect; general/nested/Boundary clipping and complete schema/API parity remain pending.",
       "target_symbols": [
         "ClipSet",
         "PolygonClip"
@@ -2638,9 +2648,19 @@
             "Clips",
             "Alpha"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "ClipGroups",
+            "ClipTransforms",
+            "TextClips",
+            "Unsupported",
+            "Leaves"
+          ]
         }
       ],
-      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-core",
@@ -2674,7 +2694,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Clipping.cs",
-      "notes": "Clip-group intersection and TransFlag for supported polygons; full path/text/stroke clipping pending. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
+      "notes": "Core PolygonClip evaluator stays narrow. PDF and native PageRasterizer separately evaluate selected boundaryless filled/stroked Path/Text Areas with Area DrawParam pens and correct child→Area→conditional-object CTM. Areas union; groups intersect; general/nested/Boundary clipping and complete schema/API parity remain pending.",
       "target_symbols": [
         "ClipSet",
         "PolygonClip"
@@ -2694,9 +2714,19 @@
             "Clips",
             "Alpha"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "ClipGroups",
+            "ClipTransforms",
+            "TextClips",
+            "Unsupported",
+            "Leaves"
+          ]
         }
       ],
-      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
+      "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-core",
@@ -4423,7 +4453,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/FlowDocument.cs",
-      "notes": "Automatic line wrapping/whole-line pagination, explicit first-line indent and paragraph spacing. Uses hhea+actualink safe heights, unlike Java font-size/AWT+lineSpace; preserves breaks/overflow failures. Rich mixed spans/integral/floats/full Java API pending.",
+      "notes": "Automatic measured wrapping/pagination, first-line indent/spacing, KeepTogether with atomic infeasibility, and explicit managed orphan/widow minima across pages using suffix feasibility. Variable glyph ink heights tested; defaults preserve original archives. Widow/orphan are C# extensions absent in pinned Paragraph API. Rich mixed spans/floats/integral/full Java API parity pending.",
       "target_symbols": [
         "FlowDocument",
         "ParagraphStyle"
@@ -4439,9 +4469,18 @@
             "Punctuation",
             "Overflow"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "Policies",
+            "Together",
+            "Variable",
+            "Impossible"
+          ]
         }
       ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
+      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-layout",
@@ -8165,7 +8204,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Selected managed8x supersampled RGB preview, bounded48MiB tile buffer with shared page budgets/caches: filled lines/quadratic/cubic/endpoint arcs, embedded unhinted text/HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, selected RGB matrix/TRC ICC, ApplicationBox/polygon clips. Original small-text4x undersampling failure is resolved on frozen references; strokes/general Java rendering, complex clips/color/ICC/PNG-iCCP and full visual fidelity pending.",
+      "notes": "Selected managed8x RGB preview with reusable48MiB RGB tile plus up to4MiB shared clip bit masks and unchanged page budgets. Adds source-coordinate positive-width path caps/joins/miter/positive dashes, affine curves/arcs, Area union/group intersection with child/Area/conditional-object CTMs and filled/stroked embedded glyph clip silhouettes. Hairline/zero-entry/zero-length/native ordinary text strokes, Boundary/nested clips, general Java renderer/color/ICC/PNG-iCCP parity remain unsupported. Original eight small-text sources/references/gates unchanged.",
       "target_symbols": [
         "PageRasterizer"
       ],
@@ -8205,9 +8244,24 @@
             "Arcs",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "Caps",
+            "Dashes",
+            "Seams",
+            "ClipGroups",
+            "ClipTransforms",
+            "TextClips",
+            "Unsupported",
+            "Leaves",
+            "Bounds",
+            "Fixtures"
+          ]
         }
       ],
-      "evidence_scope": "INCREMENT-09.md: eight byte-identical retained OFDs/old FT8x page references, new CFF/glyf fractional phases, analytic rotated ellipses and independent PDF/Java/apphost checks. Original thresholds unchanged; no complete rendering/API parity."
+      "evidence_scope": "INCREMENT-09.md: eight byte-identical retained OFDs/old FT8x page references, new CFF/glyf fractional phases, analytic rotated ellipses and independent PDF/Java/apphost checks. Original thresholds unchanged; no complete rendering/API parity. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-converter",
@@ -8241,7 +8295,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8281,9 +8335,16 @@
             "IccBounds",
             "StrokeClips"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "Dashes",
+            "Leaves"
+          ]
         }
       ],
-      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance."
+      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-converter",
@@ -8487,7 +8548,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8527,9 +8588,16 @@
             "IccBounds",
             "StrokeClips"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TenthTests.cs",
+          "test_functions": [
+            "Dashes",
+            "Leaves"
+          ]
         }
       ],
-      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance."
+      "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
     },
     {
       "module": "ofdrw-converter",

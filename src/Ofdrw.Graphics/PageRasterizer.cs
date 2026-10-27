@@ -9,7 +9,7 @@ namespace Ofdrw.Graphics;
 
 /// <summary>Managed 8x supersampled RGB preview: filled paths, embedded unhinted glyf/CFF
 /// text and supported PNG/JPEG images. Bounded tiles share page budgets and resource caches.
-/// Strokes and complex clips fail explicitly.</summary>
+/// Positive-width path strokes are expanded in source coordinates; unsupported semantics fail explicitly.</summary>
 public static class PageRasterizer
 {
     private const int Samples=8;
@@ -25,13 +25,15 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var state=new PageState(reader,pageNumber,documentIndex);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
-        var pixels=new byte[tiles.Max(t=>t.Width*t.Height)*Samples*Samples*3];
+        var pixels=new byte[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
         foreach(var tile in tiles)new Canvas(state,width,height,tile.X,tile.Y,tile.Width,tile.Height,pixels).Draw(result);
         return result;
     }
+    private sealed record MaskShape(List<List<Point>> Contours,bool EvenOdd);
+    private sealed record ClipPlan(List<List<MaskShape>> Groups);
     private sealed class PageState
     {
         internal readonly Box Box;
@@ -42,9 +44,14 @@ public static class PageRasterizer
         internal readonly Dictionary<string,SfntFont> Fonts=new(StringComparer.Ordinal);
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
         internal readonly Dictionary<string,PngImage> Images=new(StringComparer.Ordinal);
+        internal readonly Dictionary<GraphicObject,List<List<Point>>> Strokes=[];
+        internal readonly Dictionary<GraphicObject,ClipPlan> Clips=[];
+        internal readonly int MaskWords;
+        internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords)
         {
+            MaskWords=maskWords;
             Box=reader.GetPageBox(page,doc);ApplicationBox=reader.GetPageArea(page,doc).ApplicationBox;var host=reader.GetPage(page,doc);
             if(host.Templates.Count>=4096)throw new InvalidDataException("Page template reference limit exceeded.");
             foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,doc)).Append(reader.GetPagePath(page,doc)).Distinct())
@@ -64,6 +71,15 @@ public static class PageRasterizer
     {
         private readonly int w=width*Samples,h=height*Samples;
         private void Charge(long n=1)=>state.Charge(n);
+        private void CountPoint(){if(++state.Segments>200000)throw new InvalidDataException("Flattened page segment limit exceeded.");Charge();}
+        private double DeviceScale(AffineMatrix matrix)
+        {
+            var sx=fullWidth*Samples/state.Box.Width;var sy=fullHeight*Samples/state.Box.Height;
+            var values=new[]{matrix.A*sx,matrix.B*sy,matrix.C*sx,matrix.D*sy};var max=values.Max(v=>Math.Abs(v));
+            if(!double.IsFinite(max))throw new InvalidDataException("Stroke device scale is numerically unstable.");
+            return max==0?0:max*Math.Sqrt(values.Sum(v=>Math.Pow(v/max,2)));
+        }
+        private List<List<Point>> ToDevice(List<List<Point>> contours)=>contours.Select(c=>c.Select(p=>{Charge();return Device(p);}).ToList()).ToList();
         private Point Device(Point p)
         {
             if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Drawing coordinate limit exceeded.");
@@ -78,24 +94,31 @@ public static class PageRasterizer
             foreach(var source in state.Sources)
                 foreach(var graphic in source.Layer.Objects)
                 {
-                    Charge();var style=source.ResolveStyle(graphic);if(!style.Visible)continue;
+                    Charge();if(source.Layer.DrawParameter is{}layerPen)ValidateParameters(source.Resources,layerPen);if(graphic.Style.DrawParameter is{}ownPen)ValidateParameters(source.Resources,ownPen);var style=source.ResolveStyle(graphic);if(!style.Visible)continue;
                     var xml=graphic.ToXml();var boundary=graphic.Boundary??throw new InvalidDataException("Graphic has no Boundary.");
                     var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,boundary.X,boundary.Y));
-                    var clip=graphic.Style.Clips?.Compile(boundary,graphic.Style.Transform);
-                    if(clip?.EvaluationCost>4096)throw new InvalidDataException("Drawing clip complexity limit exceeded.");
+                    var clip=CompileClip(source.Resources,graphic,boundary,graphic.Style.Transform);
                     var color=style.Fill with{Alpha=(byte)((style.Fill.Alpha*style.Alpha+127)/255)};
                     switch(graphic.Kind)
                     {
                         case "PathObject":
-                            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule","AbbreviatedData FillColor StrokeColor Clips");
-                            if(Bool(xml,"Stroke",true))throw new NotSupportedException("Page drawing strokes are unsupported.");
-                            if(!Bool(xml,"Fill",false))break;
+                            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");
                             var rule=(string?)xml.Attribute("Rule")??"NonZero";if(rule is not("NonZero" or "Even-Odd"))throw new InvalidDataException("Unknown path fill rule.");
                             if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("Path requires one AbbreviatedData.");
+                            Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
                             var path=graphic.Path!;
                             if(path.Commands.Any(c=>c.Operator=="A")){Charge(path.Commands.Count);path=PathGeometry.ToCubics(path);}
                             var commands=path.Commands.Select(c=>new OutlineCommand(c.Operator=="S"?'M':c.Operator[0],c.Operands));
-                            Fill(Flatten(commands,p=>Device(matrix.Transform(p))),boundary,clip,color,rule=="Even-Odd");break;
+                            if(Bool(xml,"Fill",false))Fill(Flatten(commands,p=>Device(matrix.Transform(p))),boundary,clip,color,rule=="Even-Odd");
+                            if(Bool(xml,"Stroke",true))
+                            {
+                                if(!state.Strokes.TryGetValue(graphic,out var contours))
+                                {
+                                    contours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList();state.Strokes.Add(graphic,contours);
+                                }
+                                Fill(ToDevice(contours),boundary,clip,style.Stroke with{Alpha=(byte)((style.Stroke.Alpha*style.Alpha+127)/255)},false);
+                            }
+                            break;
                         case "TextObject":Text(source,xml,matrix,boundary,clip,color);break;
                         case "ImageObject":
                             Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");
@@ -115,19 +138,104 @@ public static class PageRasterizer
             var allowedAttrs=attrs.Split(' ');var allowedChildren=children.Split(' ');
             if(e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!allowedAttrs.Contains(a.Name.LocalName)))||e.Elements().Any(c=>c.Name.Namespace!=OfdXml.Namespace||!allowedChildren.Contains(c.Name.LocalName)))throw new NotSupportedException($"Unsupported {e.Name.LocalName} property/child.");
         }
-        private void Text(SceneLayer source,XElement xml,AffineMatrix matrix,Box boundary,PolygonClip? clip,Rgba color)
+        private void ValidateParameters(ResourceCatalog resources,OfdId id)
+        {
+            var seen=new HashSet<OfdId>();
+            while(true)
+            {
+                Charge();if(!seen.Add(id)||seen.Count>128)throw new InvalidDataException("Native drawing-parameter cycle/depth limit.");
+                var descriptor=resources.Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.DrawParam)throw new InvalidDataException("Native drawing parameter has wrong resource kind.");
+                var xml=descriptor.ToXml();Check(xml,"ID Relative LineWidth Join Cap DashOffset DashPattern MiterLimit","FillColor StrokeColor");
+                if(xml.Attribute("Relative")is not{}parent)break;id=OfdId.Parse(parent.Value);
+            }
+        }
+        private uint[]? CompileClip(ResourceCatalog resources,GraphicObject graphic,Box boundary,AffineMatrix? objectTransform)
+        {
+            var set=graphic.Style.Clips;if(set==null)return null;
+            if(!state.Clips.TryGetValue(graphic,out var plan))
+            {
+                var root=set.ToXml();Check(root,"TransFlag","Clip");if(root.Elements().Count()>128)throw new InvalidDataException("Native clip group count exceeded.");
+                var groups=new List<List<MaskShape>>();
+                foreach(var group in root.Elements())
+                {
+                    Charge();Check(group,"","Area");var areas=group.Elements().ToArray();if(areas.Length is <1 or >128)throw new InvalidDataException("Native clip Area count outside1..128.");var shapes=new List<MaskShape>();
+                    foreach(var area in areas)
+                    {
+                        Charge();Check(area,"CTM DrawParam","Path Text");var items=area.Elements().ToArray();if(items.Length!=1)throw new InvalidDataException("Clip Area needs one Path or Text.");var item=items[0];
+                        var matrix=item.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;
+                        if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(objectTransform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
+                        XElement? parameters=null;if(area.Attribute("DrawParam")is{}dp){var id=OfdId.Parse(dp.Value);ValidateParameters(resources,id);parameters=resources.ResolveDrawingParameters(id);}
+                        var style=ClipStyle(item,parameters);
+                        void Paint(IEnumerable<OutlineCommand> commands,Func<Point,Point> map,bool fill,bool stroke,bool evenOdd)
+                        {
+                            if(fill)shapes.Add(new(Flatten(commands,p=>matrix.Transform(map(p)),Device),evenOdd));
+                            if(stroke)shapes.Add(new(StrokeGeometry.Create(commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList(),false));
+                        }
+                        if(item.Name==OfdXml.Namespace+"Path")
+                        {
+                            Check(item,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");
+                            if(item.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("Clip Path needs one AbbreviatedData.");
+                            Check(item.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
+                            var data=PathData.Parse(item.RequiredText("AbbreviatedData"));if(data.Commands.Any(c=>c.Operator=="A")){Charge(data.Commands.Count);data=PathGeometry.ToCubics(data);}
+                            var rule=(string?)item.Attribute("Rule")??"NonZero";if(rule is not("NonZero" or "Even-Odd"))throw new InvalidDataException("Unknown clip fill rule.");
+                            Paint(data.Commands.Select(c=>new OutlineCommand(c.Operator=="S"?'M':c.Operator[0],c.Operands)),p=>p,Bool(item,"Fill",false),Bool(item,"Stroke",true),rule=="Even-Odd");
+                        }
+                        else
+                        {
+                            Check(item,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                            // Glyph size/HScale is applied before the millimetre pen; Area/object CTMs follow it.
+                            GlyphOutlines(resources,item,(outline,map)=>Paint(outline.Commands,map,Bool(item,"Fill",true),Bool(item,"Stroke",false),false));
+                        }
+                    }
+                    groups.Add(shapes);
+                }
+                plan=new(groups);state.Clips.Add(graphic,plan);
+            }
+            if(plan.Groups.Count==0)return null;
+            var length=(w*h+31)/32;var maskTotal=state.MaskTotal??=new uint[state.MaskWords];var maskGroup=state.MaskGroup??=new uint[state.MaskWords];Charge(length);Array.Fill(maskTotal,uint.MaxValue,0,length);
+            foreach(var group in plan.Groups)
+            {
+                Charge(length);Array.Clear(maskGroup,0,length);
+                foreach(var shape in group)
+                    Scan(ToDevice(shape.Contours),shape.EvenOdd,(y,first,last)=>
+                    {
+                        Charge(last-first);SetBits(maskGroup,y*w+first,last-first);
+                    });
+                Charge(length);for(var i=0;i<length;i++)maskTotal[i]&=maskGroup[i];
+            }
+            return maskTotal;
+        }
+        private static void SetBits(uint[] bits,int start,int count)
+        {
+            var end=start+count;while(start<end){var take=Math.Min(end-start,32-(start&31));var mask=take==32?uint.MaxValue:((1u<<take)-1)<<(start&31);bits[start>>5]|=mask;start+=take;}
+        }
+        private static ResolvedGraphicStyle ClipStyle(XElement shape,XElement? parameters)
+        {
+            string? A(string name)=>(string?)shape.Attribute(name)??(string?)parameters?.Attribute(name);
+            double Number(string name,double fallback)=>A(name)is{}v?OfdXml.ParseNumber(v):fallback;
+            var width=Number("LineWidth",.353);var miter=Number("MiterLimit",3.528);var offset=Number("DashOffset",0);var dash=A("DashPattern")?.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).Select(OfdXml.ParseNumber).ToArray()??[];
+            if(width<0||miter<0||dash.Any(v=>v<0)||dash.Length>0&&dash.All(v=>v==0))throw new InvalidDataException("Invalid native clip pen parameters.");
+            var cap=A("Cap")??"Butt";var join=A("Join")??"Miter";
+            if(!new[]{"Butt","Round","Square"}.Contains(cap,StringComparer.OrdinalIgnoreCase)||!new[]{"Miter","Round","Bevel"}.Contains(join,StringComparer.OrdinalIgnoreCase))throw new InvalidDataException("Unknown native clip pen cap/join.");
+            return new(width,join,cap,offset,Array.AsReadOnly(dash),miter,new(255,255,255),new(255,255,255),true,255);
+        }
+        private void Text(SceneLayer source,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,Rgba color)
         {
             Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");
             if(Bool(xml,"Stroke",false))throw new NotSupportedException("Text stroke is unsupported.");if(!Bool(xml,"Fill",true))return;
+            GlyphOutlines(source.Resources,xml,(outline,map)=>Fill(Flatten(outline.Commands,p=>Device(matrix.Transform(map(p)))),boundary,clip,color,false));
+        }
+        private void GlyphOutlines(ResourceCatalog resources,XElement xml,Action<GlyphOutline,Func<Point,Point>> paint)
+        {
             var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid text size.");
             var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("Preview horizontal scale outside1e-6..100.");
-            var id=OfdId.Parse(xml.RequireAttribute("Font"));_ = source.Resources.GetFont(id);var res=source.Resources.Get(id);
+            var id=OfdId.Parse(xml.RequireAttribute("Font"));_ = resources.GetFont(id);var res=resources.Get(id);
             if(res.DataPath==null)throw new NotSupportedException("Text drawing requires an embedded font; system fallback is unsupported.");
-            if(!state.Fonts.TryGetValue(res.DataPath,out var font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");var bytes=source.Resources.ReadFontData(id);state.FontBytes+=bytes.Length;if(state.FontBytes>64*1024*1024)throw new InvalidDataException("Page font byte limit exceeded.");font=SfntFont.Load(bytes);state.Fonts.Add(res.DataPath,font);}
+            if(!state.Fonts.TryGetValue(res.DataPath,out var font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");var bytes=resources.ReadFontData(id);state.FontBytes+=bytes.Length;if(state.FontBytes>64*1024*1024)throw new InvalidDataException("Page font byte limit exceeded.");font=SfntFont.Load(bytes);state.Fonts.Add(res.DataPath,font);}
             var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y)>();int offset=0;double originX=0,originY=0;
             foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
             {
-                Check(code,"X Y DeltaX DeltaY","");if(code.HasElements)throw new NotSupportedException("Nested TextCode content is unsupported.");
+                Charge();Check(code,"X Y DeltaX DeltaY","");if(code.Value.Length>32768)throw new InvalidDataException("TextCode UTF16 limit exceeded.");if(code.HasElements)throw new NotSupportedException("Nested TextCode content is unsupported.");
                 if(code.Attribute("X")is{}cx)originX=OfdXml.ParseNumber(cx.Value);if(code.Attribute("Y")is{}cy)originY=OfdXml.ParseNumber(cy.Value);
                 var runes=code.Value.EnumerateRunes().ToArray();if(glyphs.Count+runes.Length>16384)throw new InvalidDataException("Text glyph limit exceeded.");
                 var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
@@ -139,6 +247,7 @@ public static class PageRasterizer
                 Check(cg,"CodePosition CodeCount GlyphCount","Glyphs");var start=int.Parse(cg.RequireAttribute("CodePosition"),System.Globalization.CultureInfo.InvariantCulture);var length=(int?)cg.Attribute("CodeCount")??1;var count=(int?)cg.Attribute("GlyphCount")??1;
                 if(count!=1)throw new NotSupportedException("Drawing many-glyph CGTransforms is unsupported.");
                 if(start<0||length<=0||(long)start+length>offset||cg.Elements(OfdXml.Namespace+"Glyphs").Count()!=1||!ushort.TryParse(cg.RequiredText("Glyphs"),out var mapped)||mapped>=font.GlyphCount||!maps.TryAdd(start,(length,mapped)))throw new InvalidDataException("Invalid CGTransform range/glyph.");
+                Check(cg.Element(OfdXml.Namespace+"Glyphs")!,"","");
             }
             var used=new HashSet<int>();
             for(var i=0;i<glyphs.Count;i++)
@@ -160,7 +269,7 @@ public static class PageRasterizer
                 }
                 if(outline.Commands.Count==0)continue;
                 var scale=size/font.UnitsPerEm;
-                Fill(Flatten(outline.Commands,p=>Device(matrix.Transform(new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale)))),boundary,clip,color,false);
+                paint(outline,p=>new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale));
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }
@@ -177,12 +286,13 @@ public static class PageRasterizer
             }
             while(result.Count<Math.Max(0,count-1))result.Add(result.Count==0?0:result[^1]);return result.ToArray();
         }
-        private List<List<Point>> Flatten(IEnumerable<OutlineCommand>commands,Func<Point,Point>transform)
+        private List<List<Point>> Flatten(IEnumerable<OutlineCommand>commands,Func<Point,Point>transform,Func<Point,Point>? metric=null)
         {
             var contours=new List<List<Point>>();List<Point>? current=null;Point position=default,start=default;
-            void Add(Point p){if(++state.Segments>200000)throw new InvalidDataException("Flattened page segment limit exceeded.");Charge();current!.Add(p);}
-            void Quad(Point a,Point b,Point c,int depth){if(depth>16)throw new InvalidDataException("Curve flattening depth exceeded.");if(Distance(b,a,c)<=0.15){Add(c);return;}var ab=Mid(a,b);var bc=Mid(b,c);var m=Mid(ab,bc);Quad(a,ab,m,depth+1);Quad(m,bc,c,depth+1);}
-            void Cubic(Point a,Point b,Point c,Point d,int depth){if(depth>16)throw new InvalidDataException("Curve flattening depth exceeded.");if(Math.Max(Distance(b,a,d),Distance(c,a,d))<=0.15){Add(d);return;}var ab=Mid(a,b);var bc=Mid(b,c);var cd=Mid(c,d);var x=Mid(ab,bc);var y=Mid(bc,cd);var m=Mid(x,y);Cubic(a,ab,x,m,depth+1);Cubic(m,y,cd,d,depth+1);}
+            void Add(Point p){CountPoint();if(metric!=null)_=metric(p);current!.Add(p);}
+            Point Metric(Point p)=>metric==null?p:metric(p);
+            void Quad(Point a,Point b,Point c,int depth){if(depth>16)throw new InvalidDataException("Curve flattening depth exceeded.");if(Distance(Metric(b),Metric(a),Metric(c))<=0.15){Add(c);return;}var ab=Mid(a,b);var bc=Mid(b,c);var m=Mid(ab,bc);Quad(a,ab,m,depth+1);Quad(m,bc,c,depth+1);}
+            void Cubic(Point a,Point b,Point c,Point d,int depth){if(depth>16)throw new InvalidDataException("Curve flattening depth exceeded.");if(Math.Max(Distance(Metric(b),Metric(a),Metric(d)),Distance(Metric(c),Metric(a),Metric(d)))<=0.15){Add(d);return;}var ab=Mid(a,b);var bc=Mid(b,c);var cd=Mid(c,d);var x=Mid(ab,bc);var y=Mid(bc,cd);var m=Mid(x,y);Cubic(a,ab,x,m,depth+1);Cubic(m,y,cd,d,depth+1);}
             foreach(var cmd in commands)
             {
                 Charge();var v=cmd.Values;Point P(int i)=>transform(new(v[i],v[i+1]));
@@ -194,7 +304,15 @@ public static class PageRasterizer
         }
         private static Point Mid(Point a,Point b)=>new((a.X+b.X)/2,(a.Y+b.Y)/2);
         private static double Distance(Point p,Point a,Point b){var dx=b.X-a.X;var dy=b.Y-a.Y;var n=dx*dx+dy*dy;if(n==0)return Math.Sqrt((p.X-a.X)*(p.X-a.X)+(p.Y-a.Y)*(p.Y-a.Y));var t=Math.Clamp(((p.X-a.X)*dx+(p.Y-a.Y)*dy)/n,0,1);return Math.Sqrt(Math.Pow(p.X-a.X-t*dx,2)+Math.Pow(p.Y-a.Y-t*dy,2));}
-        private void Fill(List<List<Point>>contours,Box boundary,PolygonClip?clip,Rgba color,bool evenOdd)
+        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,bool evenOdd)
+        {
+            Scan(contours,evenOdd,(y,first,last)=>
+            {
+                Charge((long)(last-first)*(1+(clip==null?0:1)));
+                for(var x=first;x<last;x++)if(Inside(x,y,boundary,clip))Blend(x,y,color);
+            });
+        }
+        private void Scan(List<List<Point>>contours,bool evenOdd,Action<int,int,int> paint)
         {
             var points=contours.SelectMany(c=>c).ToArray();if(points.Length==0)return;
             var rowStart=(int)Math.Clamp(Math.Ceiling(points.Min(p=>p.Y)-0.5),0,h);var rowEnd=(int)Math.Clamp(Math.Ceiling(points.Max(p=>p.Y)-0.5),0,h);
@@ -214,14 +332,13 @@ public static class PageRasterizer
                 {
                     if(evenOdd?winding%2!=0:winding!=0)
                     {
-                        var first=(int)Math.Clamp(Math.Ceiling(previous-0.5),0,w);var last=(int)Math.Clamp(Math.Ceiling(hit.X-0.5),0,w);Charge((long)(last-first)*(1+(clip?.EvaluationCost??0)));
-                        for(var x=first;x<last;x++)if(Inside(x,y,boundary,clip))Blend(x,y,color);
+                        var first=(int)Math.Clamp(Math.Ceiling(previous-0.5),0,w);var last=(int)Math.Clamp(Math.Ceiling(hit.X-0.5),0,w);if(last>first)paint(y,first,last);
                     }
                     winding+=evenOdd?1:hit.Winding;previous=hit.X;
                 }
             }
         }
-        private bool Inside(int x,int y,Box boundary,PolygonClip?clip){var p=World(x,y);return p.X>=boundary.X&&p.Y>=boundary.Y&&p.X<=boundary.X+boundary.Width&&p.Y<=boundary.Y+boundary.Height&&(state.ApplicationBox is not{}app||p.X>=app.X&&p.Y>=app.Y&&p.X<=app.X+app.Width&&p.Y<=app.Y+app.Height)&&(clip==null||clip.Contains(p));}
+        private bool Inside(int x,int y,Box boundary,uint[]?clip){var p=World(x,y);return p.X>=boundary.X&&p.Y>=boundary.Y&&p.X<=boundary.X+boundary.Width&&p.Y<=boundary.Y+boundary.Height&&(state.ApplicationBox is not{}app||p.X>=app.X&&p.Y>=app.Y&&p.X<=app.X+app.Width&&p.Y<=app.Y+app.Height)&&(clip==null||(clip[(y*w+x)>>5]&(1u<<((y*w+x)&31)))!=0);}
         private void Blend(int x,int y,Rgba color){var at=(y*w+x)*3;var alpha=color.Alpha;pixels[at]=(byte)((color.Red*alpha+pixels[at]*(255-alpha)+127)/255);pixels[at+1]=(byte)((color.Green*alpha+pixels[at+1]*(255-alpha)+127)/255);pixels[at+2]=(byte)((color.Blue*alpha+pixels[at+2]*(255-alpha)+127)/255);}
         private PngImage LoadImage(ResourceCatalog resources,OfdId id)
         {
@@ -235,11 +352,11 @@ public static class PageRasterizer
             state.ImagePixels+=(long)image.Width*image.Height;
             if(state.ImagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");state.Images.Add(path,image);return image;
         }
-        private void Image(PngImage image,AffineMatrix matrix,Box boundary,PolygonClip?clip,byte alpha)
+        private void Image(PngImage image,AffineMatrix matrix,Box boundary,uint[]?clip,byte alpha)
         {
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(determinant==0)return;
             var corners=new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}.Select(p=>Device(matrix.Transform(p))).ToArray();
-            var x0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.X)),0,w);var x1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.X)),0,w);var y0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.Y)),0,h);var y1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.Y)),0,h);Charge((long)(x1-x0)*(y1-y0)*(1+(clip?.EvaluationCost??0)));
+            var x0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.X)),0,w);var x1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.X)),0,w);var y0=(int)Math.Clamp(Math.Floor(corners.Min(p=>p.Y)),0,h);var y1=(int)Math.Clamp(Math.Ceiling(corners.Max(p=>p.Y)),0,h);Charge((long)(x1-x0)*(y1-y0)*(1+(clip==null?0:1)));
             for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++)
             {
                 if(!Inside(x,y,boundary,clip))continue;var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var u=(matrix.D*px-matrix.C*py)/determinant;var v=(-matrix.B*px+matrix.A*py)/determinant;if(u<0||u>=1||v<0||v>=1)continue;

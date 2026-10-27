@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "method": "Independent per Unicode scalar FreeType8x via Pillow BASIC; positions/deltas read directly from OFD XML, no source layout engine. Font bytes taken from same owned source. DownsampleLANCZOS; historical gray128 and IoU.95 unchanged.",
+  "glyphs": 142,
+  "source_sha256": "783bec1b12ee8af974159f772bad579c416a9a6ea07b1377fca66027aa3d1209",
+  "font_sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "metrics_own_reference": {
+    "native": {
+      "iou": 0.959271327014218,
+      "outside_one_pixel": 0
+    },
+    "splash1x": {
+      "iou": 0.9638021265991028,
+      "outside_one_pixel": 0
+    },
+    "cairo1x": {
+      "iou": 0.9042643321095736,
+      "outside_one_pixel": 0
+    },
+    "cairo8x": {
+      "iou": 0.9755453020134228,
+      "outside_one_pixel": 0
+    }
+  },
+  "metrics_parent_freetype_reference": {
+    "native": {
+      "iou": 0.959271327014218,
+      "outside_one_pixel": 0
+    },
+    "splash1x": {
+      "iou": 0.9638021265991028,
+      "outside_one_pixel": 0
+    },
+    "cairo1x": {
+      "iou": 0.9042643321095736,
+      "outside_one_pixel": 0
+    },
+    "cairo8x": {
+      "iou": 0.9755453020134228,
+      "outside_one_pixel": 0
+    }
+  },
+  "cairo1x_diagnostic": true,
+  "causality": "Same PDF at8x and Splash1x agree with independent FreeType while Cairo1x differs. Backend-resolution effect isolated; no claim of exact internal cause/cache/hint implementation."
+}
