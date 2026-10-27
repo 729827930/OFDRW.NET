@@ -1,0 +1,45 @@
+# Foundation architecture
+
+Dependency flow:
+
+```mermaid
+graph TD
+    Core[Ofdrw.Core] --> Packaging[Ofdrw.Packaging]
+    Core --> Reader[Ofdrw.Reader]
+    Packaging --> Reader
+    Core --> Writer[Ofdrw.Writer]
+    Packaging --> Writer
+    Reader --> CLI[Sample CLI / regression tests]
+    Writer --> CLI
+```
+
+The arrows show foundation dependencies feeding higher layers. The four libraries are ordinary C# projects; no Java process, JVM bridge, network service or database is part of execution.
+
+## Adaptation rather than API equivalence
+
+The C# names and immutable models do not mirror dom4j fluent wrappers one for one. Serialization follows the selected OFD structures observed in the pinned upstream source. Java's inconsistent validation is not copied as a compatibility requirement: box dimensions must be positive and finite, object IDs positive, and namespace matching strict. `MaxUnitID` may be zero separately from a valid object ID. .NET object IDs currently use `uint`; wider or nonstandard upstream lexical values are outside this subset.
+
+| C# surface | Source concepts consulted | Current boundary |
+| --- | --- | --- |
+| `OfdXml` | `Const`, `OFDElement`, `SAXReaderFactory` | 2016 namespace; no DTD/entity resolution; bounded XML; invariant decimal numbers |
+| `Box`, `OfdId` | `ST_Box`, `ST_ID`, `ST_RefID` | Immutable selected scalar types, stronger validation |
+| `OfdRoot`, `DocumentBody`, `DocumentInfo` | `OFD`, `DocBody`, `CT_DocInfo` | Ordered entries and selected metadata; signatures path is metadata only |
+| `OfdDocument` | `Document`, `CT_CommonData`, `CT_PageArea`, page-tree `Pages/Page` | Page references, physical default box, max ID, public/document resource paths |
+| `OfdPage`, text/resource records | page-object `Page`, `Content`, `CT_Layer`, `TextObject`, `TextCode`, font resource structures | Raw page XML snapshot and direct text projection; resource descriptions, no font decoder |
+| `PackagePath`, `OfdPackage`, `OfdPackageBuilder` | `ST_Loc`, `ResourceLocator`, `ZipUtil`, package directory/container concepts | OS-independent package resolution and bounded classic ZIP; no virtual directory parity |
+| `OfdReader` | `OFDReader`, `ContentExtractor` | Metadata, one-based pages, selected physical-box fallback, literal direct text, raw parts |
+| `FixedDocumentBuilder` | Basic document/page/text/resource structures, `OFDDoc` output organization | New fixed-position documents, not upstream pagination/layout |
+
+Per-file partial mappings and remaining behavior are maintained in [inventory/migration-status.json](inventory/migration-status.json). No class-level or module-level completeness follows from the conceptual table above.
+
+## Package and XML boundaries
+
+Input is copied to a bounded in-memory ZIP snapshot; a caller-owned stream remains open by default, and the reader owns its snapshot. No entries are extracted to host paths. Case-sensitive canonical ZIP names reject traversal, backslashes, drive/URI syntax and duplicate entries. OFD references support `/`, `.`, and `..` inside the package, but cannot escape its root. Nonstandard fallback or case-insensitive path searches from the Java reader are not implemented.
+
+Before `ZipArchive` materializes entries, `ZipDirectoryGuard` checks classic central-directory extent/counts, validates record boundaries, and enforces the entry-count limit. ZIP64 and multi-disk structures are explicitly unsupported. The default compressed input bound is 100 MiB, individual uncompressed entry bound 64 MiB, aggregate declared uncompressed bound 256 MiB, entry count 10,000, and XML character bound 16 Mi characters. Individual reads also enforce actual output size. These are configurable input policies, not an exact process-memory or CPU-time budget; archive buffers and parsed object graphs consume additional memory. The writer is intended for trusted constructed content and does not impose the reader's input limits.
+
+XML uses `System.Xml` / LINQ to XML with `DtdProcessing.Prohibit`, null resolver and a document-character bound. Serialization preserves finite double values using decimal expansion of roundtrip-formatted values. It does not reproduce original bytes or promise canonicalization suitable for signatures.
+
+`OfdPage` stores a copied XML document and returns copies, so unknown nodes survive that page-snapshot API. Other typed models are selected projections and their serializers omit unmodeled content. There is no whole-document edit/save API yet. Resource and signature paths are exposed without resolving a renderer, validating certificates or making authenticity claims.
+
+`FixedDocumentBuilder` allocates IDs across fonts, pages, layers and text objects. Caller-provided advances are per Unicode scalar, in millimetres. Missing advances leave placement to the viewer; font metrics/shaping/fallback are not implemented. File output completes a sibling temporary archive before moving it to the target; existing targets are protected unless the caller explicitly requests overwrite. Stream writes can leave partial output on an IO failure, as expected for an output stream API.

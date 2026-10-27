@@ -1,0 +1,1875 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "audit_date_utc": "2026-10-27",
+  "direct_or_plugin_records": [
+    {
+      "coordinate": "com.itextpdf:font-asian:7.2.6",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "com.itextpdf:font-asian:7.2.6",
+        "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/font-asian/7.2.6/font-asian-7.2.6.pom",
+        "status": "published_pom_fetched",
+        "sha256": "baeafb6ddc2ea27b4dff1b603c805c738ea80ba93bd34ef37d7ff39a8d329ecb",
+        "evidence_file": "license-evidence/poms/com.itextpdf.font-asian-7.2.6.pom",
+        "declared_licenses": [
+          {
+            "name": "Various licenses (see individual files)",
+            "url": null,
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "parent_coordinate": "com.itextpdf:root:7.2.6",
+        "effective_licenses": [
+          {
+            "name": "Various licenses (see individual files)",
+            "url": null,
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "com.itextpdf:font-asian:7.2.6"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/com/itextpdf/font-asian/7.2.6/font-asian-7.2.6-sources.jar",
+      "source_notice_status": "Source JAR fetch/parse failed: HTTP Error 404: Not Found",
+      "binary_notice_audit": {
+        "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/font-asian/7.2.6/font-asian-7.2.6.jar",
+        "notice_texts": [],
+        "jar_sha256": "41a041977186e6f14f33ebf936100bad078ca43af21dfa55bba970be9c647e94",
+        "status": "Only notice text retained; binary not incorporated."
+      }
+    },
+    {
+      "coordinate": "com.itextpdf:kernel:7.2.6",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "com.itextpdf:kernel:7.2.6",
+        "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/kernel/7.2.6/kernel-7.2.6.pom",
+        "status": "published_pom_fetched",
+        "sha256": "0719499337e904a96e4a02b4d5534ca86725ac5de42b0978497285274021de09",
+        "evidence_file": "license-evidence/poms/com.itextpdf.kernel-7.2.6.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "com.itextpdf:root:7.2.6",
+        "effective_licenses": [
+          {
+            "name": "GNU Affero General Public License v3",
+            "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "com.itextpdf:root:7.2.6"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "com/itextpdf/kernel/utils/IdleOutputStream.java",
+          "file": "license-evidence/headers/com.itextpdf_kernel_7.2.6.txt",
+          "sha256": "0107bc24b99341d6a4bdb223c6ee5c390f5df8e806951f22f1ac72ee4f497270",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/com/itextpdf/kernel/7.2.6/kernel-7.2.6-sources.jar",
+      "source_jar_sha256": "959ee2045c9cf516f38b72ed8457613670d714a4fce83413527299ab34c0f2fd",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "com.itextpdf:layout:7.2.6",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "com.itextpdf:layout:7.2.6",
+        "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/layout/7.2.6/layout-7.2.6.pom",
+        "status": "published_pom_fetched",
+        "sha256": "69a5f68714b2324265a0fb64e09818b617c6645bd06bce463dcaacbae9e3a5b8",
+        "evidence_file": "license-evidence/poms/com.itextpdf.layout-7.2.6.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "com.itextpdf:root:7.2.6",
+        "effective_licenses": [
+          {
+            "name": "GNU Affero General Public License v3",
+            "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "com.itextpdf:root:7.2.6"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "com/itextpdf/layout/exceptions/LayoutExceptionMessageConstant.java",
+          "file": "license-evidence/headers/com.itextpdf_layout_7.2.6.txt",
+          "sha256": "0107bc24b99341d6a4bdb223c6ee5c390f5df8e806951f22f1ac72ee4f497270",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/com/itextpdf/layout/7.2.6/layout-7.2.6-sources.jar",
+      "source_jar_sha256": "ba5a4580257dd46ee7154dac05df47ec643a4a3ddbeeb11d74db1bf4cde03997",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "com.twelvemonkeys.imageio:imageio-tiff:3.13.0",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "com.twelvemonkeys.imageio:imageio-tiff:3.13.0",
+        "source_url": "https://repo.maven.apache.org/maven2/com/twelvemonkeys/imageio/imageio-tiff/3.13.0/imageio-tiff-3.13.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "3c68f1a87d486f778cad786d50a8b13eaff76d74e9c41befbcdccf7cd617a4af",
+        "evidence_file": "license-evidence/poms/com.twelvemonkeys.imageio.imageio-tiff-3.13.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "com.twelvemonkeys.imageio:imageio:3.13.0",
+        "effective_licenses": [
+          {
+            "name": "The BSD License",
+            "url": "https://github.com/haraldk/TwelveMonkeys#license",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "com.twelvemonkeys:twelvemonkeys:3.13.0"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "com/twelvemonkeys/imageio/plugins/tiff/TIFFImageMetadata.java",
+          "file": "license-evidence/headers/com.twelvemonkeys.imageio_imageio-tiff_3.13.0.txt",
+          "sha256": "964908485d7f8698630a030cdf17844f68cca97dfe2431bc9f9023a78cb38073",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/com/twelvemonkeys/imageio/imageio-tiff/3.13.0/imageio-tiff-3.13.0-sources.jar",
+      "source_jar_sha256": "be0910b9167a4a807bea4288a65c49f99784a48bfeb1c5563b8c3d3c4cc49fec",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "commons-io:commons-io:2.16.1",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "commons-io:commons-io:2.16.1",
+        "source_url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom",
+        "status": "published_pom_fetched",
+        "sha256": "5777d292251c7895c04a4c57015683ec3b353a12486c9b3e7178e9b0b3c38fff",
+        "evidence_file": "license-evidence/poms/commons-io.commons-io-2.16.1.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.commons:commons-parent:69",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:31"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE.txt",
+          "file": "license-evidence/notices/commons-io_commons-io_2.16.1/META-INF/LICENSE.txt",
+          "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+          "size_bytes": 11359
+        },
+        {
+          "jar_entry": "META-INF/NOTICE.txt",
+          "file": "license-evidence/notices/commons-io_commons-io_2.16.1/META-INF/NOTICE.txt",
+          "sha256": "67c72e54966f6545bd78b068b6f8ab1cabb5dd040d8a299e5ce00401ebdd030c",
+          "size_bytes": 172
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1-sources.jar",
+      "source_jar_sha256": "fcfe84e39fb44e38a0ea0ab0815b53adea6fff89c7b72535bc42495f400cb9a1",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "jaxen:jaxen:1.2.0",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "jaxen:jaxen:1.2.0",
+        "source_url": "https://repo.maven.apache.org/maven2/jaxen/jaxen/1.2.0/jaxen-1.2.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "cc482bfaa22a5507a96fa5b3a2b615911443ad3f7364e02004d190b067f3b07f",
+        "evidence_file": "license-evidence/poms/jaxen.jaxen-1.2.0.pom",
+        "declared_licenses": [
+          {
+            "name": "BSD License 2.0",
+            "url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/master/LICENSE.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "effective_licenses": [
+          {
+            "name": "BSD License 2.0",
+            "url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/master/LICENSE.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "jaxen:jaxen:1.2.0"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "org/jaxen/BaseXPath.java",
+          "file": "license-evidence/headers/jaxen_jaxen_1.2.0.txt",
+          "sha256": "fd7b89ba5c91080049ee7a7e0d75316cfb0912a13ea1bc66a9500e5707191f4c",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/jaxen/jaxen/1.2.0/jaxen-1.2.0-sources.jar",
+      "source_jar_sha256": "b028d7872b7cb61b2b3a9227c2f8bd83a180a3550a3e8d6cc6d5e3afd39ca94b",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "net.lingala.zip4j:zip4j:2.11.3",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "net.lingala.zip4j:zip4j:2.11.3",
+        "source_url": "https://repo.maven.apache.org/maven2/net/lingala/zip4j/zip4j/2.11.3/zip4j-2.11.3.pom",
+        "status": "published_pom_fetched",
+        "sha256": "e04267e0cc46bcf80f904bfabdc1621644c46186e4ea906c0677dc53d6f1f736",
+        "evidence_file": "license-evidence/poms/net.lingala.zip4j.zip4j-2.11.3.pom",
+        "declared_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "effective_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "net.lingala.zip4j:zip4j:2.11.3"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "net/lingala/zip4j/crypto/AESEncrypter.java",
+          "file": "license-evidence/headers/net.lingala.zip4j_zip4j_2.11.3.txt",
+          "sha256": "f9c5efb41a796634f5d07a47824b253507939910845aeb4f77ec5ab867da18ba",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/net/lingala/zip4j/zip4j/2.11.3/zip4j-2.11.3-sources.jar",
+      "source_jar_sha256": "a2b98127366ffe12bca9248c7e8b7cf44458d2f3aacba6cc626fcf82a0685614",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "org.apache.commons:commons-compress:1.28.0",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.commons:commons-compress:1.28.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "033f4c78d632da88d0eb8ead974fc14a264392cebf12ab6c68d6cea7adf0c64a",
+        "evidence_file": "license-evidence/poms/org.apache.commons.commons-compress-1.28.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.commons:commons-parent:85",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:35"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE.txt",
+          "file": "license-evidence/notices/org.apache.commons_commons-compress_1.28.0/META-INF/LICENSE.txt",
+          "sha256": "51b88fd3e9e24edcdce1dd145a4fca2dcd12911407f00b06dfa6ff600f9733c1",
+          "size_bytes": 11358
+        },
+        {
+          "jar_entry": "META-INF/NOTICE.txt",
+          "file": "license-evidence/notices/org.apache.commons_commons-compress_1.28.0/META-INF/NOTICE.txt",
+          "sha256": "0d98967f0ab328af8d9d536aa9a5c684b5dd665657245f6ee6b5915affe811c0",
+          "size_bytes": 178
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0-sources.jar",
+      "source_jar_sha256": "6de9de4559f12bba6d41789c72f6a2a424514f2d2a3f7f49e2a3c52414db9632",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-slf4j-impl:2.16.0",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.logging.log4j:log4j-slf4j-impl:2.16.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j-impl/2.16.0/log4j-slf4j-impl-2.16.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "3adc30c272e8e1c82c4e4294b9fe7d0ea15c0c50e7df41c3b850bec01659ed90",
+        "evidence_file": "license-evidence/poms/org.apache.logging.log4j.log4j-slf4j-impl-2.16.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.logging.log4j:log4j:2.16.0",
+        "effective_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:23"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE",
+          "file": "license-evidence/notices/org.apache.logging.log4j_log4j-slf4j-impl_2.16.0/META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size_bytes": 11358
+        },
+        {
+          "jar_entry": "META-INF/NOTICE",
+          "file": "license-evidence/notices/org.apache.logging.log4j_log4j-slf4j-impl_2.16.0/META-INF/NOTICE",
+          "sha256": "ce93c3846e54fc66405a88970d5fd5139550b8429798022d59347b3d4e0f8a72",
+          "size_bytes": 183
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j-impl/2.16.0/log4j-slf4j-impl-2.16.0-sources.jar",
+      "source_jar_sha256": "00de64078142f1958c78cad922d58b26eb7e5abc8ad7f96646b0993fa95af66d",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-compiler-plugin:3.12.1",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.apache.maven.plugins:maven-compiler-plugin:3.12.1",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.12.1/maven-compiler-plugin-3.12.1.pom",
+        "status": "published_pom_fetched",
+        "sha256": "9aa23e44a843062fc1c65ac3b7b7628b13fa5c19511e9ed169c0754804aea853",
+        "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-compiler-plugin-3.12.1.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.maven.plugins:maven-plugins:41",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:31"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-gpg-plugin:3.1.0",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.apache.maven.plugins:maven-gpg-plugin:3.1.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-gpg-plugin/3.1.0/maven-gpg-plugin-3.1.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "7ec1e0aac91358fe7cfe1b26f62b275e95ade4aa923a2d46672f94dc55416451",
+        "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-gpg-plugin-3.1.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.maven.plugins:maven-plugins:39",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:29"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-javadoc-plugin:3.6.3",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.apache.maven.plugins:maven-javadoc-plugin:3.6.3",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-javadoc-plugin/3.6.3/maven-javadoc-plugin-3.6.3.pom",
+        "status": "published_pom_fetched",
+        "sha256": "0a6adbc712ac0d8ef751f0f39f875a0d2f31b517327305f3ae3010914e9ad97d",
+        "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-javadoc-plugin-3.6.3.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.maven.plugins:maven-plugins:41",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:31"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-source-plugin:3.3.0",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.apache.maven.plugins:maven-source-plugin:3.3.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-source-plugin/3.3.0/maven-source-plugin-3.3.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "e88223fa1a5925fdd21c999ca23995b10e61b64addd7cb7f5c0f924ec7f10d99",
+        "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-source-plugin-3.3.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.maven.plugins:maven-plugins:39",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:29"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-surefire-plugin:3.2.5",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.apache.maven.plugins:maven-surefire-plugin:3.2.5",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.2.5/maven-surefire-plugin-3.2.5.pom",
+        "status": "published_pom_fetched",
+        "sha256": "284c61ddc929bbc9eeba3c8c11213f1f0f7bf0f8aa558067e0f9be3b90c8ddc0",
+        "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-surefire-plugin-3.2.5.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.maven.surefire:surefire:3.2.5",
+        "effective_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:31"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.apache.pdfbox:fontbox:2.0.27",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.pdfbox:fontbox:2.0.27",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/fontbox/2.0.27/fontbox-2.0.27.pom",
+        "status": "published_pom_fetched",
+        "sha256": "abf98d0c685445825a06ce6aeb00ebb35a91920ae19ced46125d5a7e10283106",
+        "evidence_file": "license-evidence/poms/org.apache.pdfbox.fontbox-2.0.27.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.pdfbox:pdfbox-parent:2.0.27",
+        "effective_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:19"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE",
+          "file": "license-evidence/notices/org.apache.pdfbox_fontbox_2.0.27/META-INF/LICENSE",
+          "sha256": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+          "size_bytes": 17796
+        },
+        {
+          "jar_entry": "META-INF/NOTICE",
+          "file": "license-evidence/notices/org.apache.pdfbox_fontbox_2.0.27/META-INF/NOTICE",
+          "sha256": "d60516ecd293eccbe4ce78b2e374513fe8c247496f560f6e1acd0b1169b1994e",
+          "size_bytes": 358
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/fontbox/2.0.27/fontbox-2.0.27-sources.jar",
+      "source_jar_sha256": "842ad9d8908688272f9b735f64ba663f0a12bcc25183596c9859bbf944bb536e",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.apache.pdfbox:jbig2-imageio:3.0.3",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.pdfbox:jbig2-imageio:3.0.3",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/jbig2-imageio/3.0.3/jbig2-imageio-3.0.3.pom",
+        "status": "published_pom_fetched",
+        "sha256": "31dbb0ab1a0fdd9c4e454510108e83160fab2487b3a7e0df994c264cfa54a8b6",
+        "evidence_file": "license-evidence/poms/org.apache.pdfbox.jbig2-imageio-3.0.3.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache:apache:18",
+        "effective_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:18"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE",
+          "file": "license-evidence/notices/org.apache.pdfbox_jbig2-imageio_3.0.3/META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size_bytes": 11358
+        },
+        {
+          "jar_entry": "META-INF/NOTICE",
+          "file": "license-evidence/notices/org.apache.pdfbox_jbig2-imageio_3.0.3/META-INF/NOTICE",
+          "sha256": "18b805dde0656ab36b321245b03b5e22760341ef0381cc95bc6db1a340c70083",
+          "size_bytes": 179
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/jbig2-imageio/3.0.3/jbig2-imageio-3.0.3-sources.jar",
+      "source_jar_sha256": "9ba4fa5f60d43c64c3bf13f03994c173c1b32325e35e2899aaa53522dc02f91a",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.apache.pdfbox:pdfbox:2.0.27",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.pdfbox:pdfbox:2.0.27",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/pdfbox/2.0.27/pdfbox-2.0.27.pom",
+        "status": "published_pom_fetched",
+        "sha256": "6ca157727aff6342026d46e4b4b7afefeae7ac5e4824c94d7f6fa1de42007f10",
+        "evidence_file": "license-evidence/poms/org.apache.pdfbox.pdfbox-2.0.27.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.pdfbox:pdfbox-parent:2.0.27",
+        "effective_licenses": [
+          {
+            "name": "Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache:apache:19"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE",
+          "file": "license-evidence/notices/org.apache.pdfbox_pdfbox_2.0.27/META-INF/LICENSE",
+          "sha256": "fdbdd8a9b58893fbd1cb59a4a2fa043e332900a4f7ff3b2f0b9e379762a37a50",
+          "size_bytes": 23477
+        },
+        {
+          "jar_entry": "META-INF/NOTICE",
+          "file": "license-evidence/notices/org.apache.pdfbox_pdfbox_2.0.27/META-INF/NOTICE",
+          "sha256": "50957376d27ef4fd523b3ab233b8239661a4c4ebb1d20f21cbfae47887771e0f",
+          "size_bytes": 638
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/pdfbox/2.0.27/pdfbox-2.0.27-sources.jar",
+      "source_jar_sha256": "28acb4279c51100e99225c92178a3a39b1a80e670302181aa8c23c1780b917e2",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.apache.xmlgraphics:batik-all:1.19",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.apache.xmlgraphics:batik-all:1.19",
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/xmlgraphics/batik-all/1.19/batik-all-1.19.pom",
+        "status": "published_pom_fetched",
+        "sha256": "c68db43f0e655cca676ad37269f7ebd95e7316dc9cdefbfae4f28d9176c65b8b",
+        "evidence_file": "license-evidence/poms/org.apache.xmlgraphics.batik-all-1.19.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.apache.xmlgraphics:batik:1.19",
+        "effective_licenses": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.apache.xmlgraphics:batik:1.19"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/apache/xmlgraphics/batik-all/1.19/batik-all-1.19-sources.jar",
+      "source_notice_status": "Source JAR fetch/parse failed: HTTP Error 404: Not Found",
+      "binary_notice_audit": {
+        "source_url": "https://repo.maven.apache.org/maven2/org/apache/xmlgraphics/batik-all/1.19/batik-all-1.19.jar",
+        "notice_texts": [
+          {
+            "jar_entry": "META-INF/NOTICE",
+            "file": "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/META-INF/NOTICE",
+            "sha256": "5bf623383a96228ce3d9d15b093768e31fb0f865c75fd850a9a6f00422b30f18"
+          },
+          {
+            "jar_entry": "META-INF/LICENSE",
+            "file": "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/META-INF/LICENSE",
+            "sha256": "d92a946963232d6d81e81b4617cb9754b0acfaf3f8d24d2357bba9bdb90a825d"
+          },
+          {
+            "jar_entry": "org/apache/batik/apps/svgbrowser/resources/LICENSE.icons.txt",
+            "file": "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/org/apache/batik/apps/svgbrowser/resources/LICENSE.icons.txt",
+            "sha256": "e52d7bc0f0d49bf74c85dfa1537a1ce1ee2df5c33f1fa68d55eb51e2f53e72a5"
+          }
+        ],
+        "jar_sha256": "5dc32d73d586b12b6c4a545b83eb537e5e3c2cd820a873730b073b2e94dcf525",
+        "status": "Only notice text retained; binary not incorporated."
+      }
+    },
+    {
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+        "source_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom",
+        "status": "published_pom_fetched",
+        "sha256": "9b052b0cb85cb7d8bb0956afcc74f31c814f1c67e03498e1ca74f8fe8611d957",
+        "evidence_file": "license-evidence/poms/org.bouncycastle.bcpkix-jdk18on-1.85.pom",
+        "declared_licenses": [],
+        "effective_licenses": [],
+        "license_declaration_source": null
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE.md",
+          "file": "license-evidence/notices/org.bouncycastle_bcpkix-jdk18on_1.85/META-INF/LICENSE.md",
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd",
+          "size_bytes": 1171
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85-sources.jar",
+      "source_jar_sha256": "e5331f467331aba29bda6ddfb0df0da6d568928e29c2b0f20ea2fe123d802d20",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+        "source_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom",
+        "status": "published_pom_fetched",
+        "sha256": "a48e978d6b24c183c4832f5c49d71c1f84156b99c6fa9a410aafb373a254be7c",
+        "evidence_file": "license-evidence/poms/org.bouncycastle.bcprov-jdk18on-1.85.pom",
+        "declared_licenses": [],
+        "effective_licenses": [],
+        "license_declaration_source": null
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "org/bouncycastle/LICENSE.java",
+          "file": "license-evidence/notices/org.bouncycastle_bcprov-jdk18on_1.85/org/bouncycastle/LICENSE.java",
+          "sha256": "4329601171ae4473f51e71c2e7f7ad873085ef3487828845cf760e39d6948715",
+          "size_bytes": 3270
+        },
+        {
+          "jar_entry": "META-INF/LICENSE.md",
+          "file": "license-evidence/notices/org.bouncycastle_bcprov-jdk18on_1.85/META-INF/LICENSE.md",
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd",
+          "size_bytes": 1171
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85-sources.jar",
+      "source_jar_sha256": "fa5a81c8b91f299712edcf917788f6293482240a46ec6d095ac6512ae257f007",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.dom4j:dom4j:2.1.4",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.dom4j:dom4j:2.1.4",
+        "source_url": "https://repo.maven.apache.org/maven2/org/dom4j/dom4j/2.1.4/dom4j-2.1.4.pom",
+        "status": "published_pom_fetched",
+        "sha256": "eb70b1955591738da98569744cbdae702cffad48558d2d8b42a68640f71aa4aa",
+        "evidence_file": "license-evidence/poms/org.dom4j.dom4j-2.1.4.pom",
+        "declared_licenses": [
+          {
+            "name": "Plexus",
+            "url": "https://github.com/dom4j/dom4j/blob/master/LICENSE",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "effective_licenses": [
+          {
+            "name": "Plexus",
+            "url": "https://github.com/dom4j/dom4j/blob/master/LICENSE",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.dom4j:dom4j:2.1.4"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "org/dom4j/tree/NamespaceCache.java",
+          "file": "license-evidence/headers/org.dom4j_dom4j_2.1.4.txt",
+          "sha256": "985f133b8b172c70035d8aa3c1ee39846700e8b2f80ea3e0aecd51387f75b637",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/dom4j/dom4j/2.1.4/dom4j-2.1.4-sources.jar",
+      "source_jar_sha256": "7c9764c17d9db06b550c726ff4476a2d8670b7258f41bb29d43fa37bc8b26b0f",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-api:5.5.2",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.junit.jupiter:junit-jupiter-api:5.5.2",
+        "source_url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2.pom",
+        "status": "published_pom_fetched",
+        "sha256": "76a15d80d8587a1a5a3a5b142d2ceb37304fbd91198ba425486e57f76d088860",
+        "evidence_file": "license-evidence/poms/org.junit.jupiter.junit-jupiter-api-5.5.2.pom",
+        "declared_licenses": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "effective_licenses": [
+          {
+            "name": "Eclipse Public License v2.0",
+            "url": "https://www.eclipse.org/legal/epl-v20.html",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.junit.jupiter:junit-jupiter-api:5.5.2"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/LICENSE.md",
+          "file": "license-evidence/notices/org.junit.jupiter_junit-jupiter-api_5.5.2/META-INF/LICENSE.md",
+          "sha256": "5aa4cd44c111add178d1c2e2fe36d58a484012c80167df925f826cd64d411bf0",
+          "size_bytes": 14235
+        },
+        {
+          "jar_entry": "META-INF/LICENSE-notice.md",
+          "file": "license-evidence/notices/org.junit.jupiter_junit-jupiter-api_5.5.2/META-INF/LICENSE-notice.md",
+          "sha256": "c7d843e0faf8a251278c9220f6b5326a42a01f08b855c1ec871bcef6211a7e2a",
+          "size_bytes": 316
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2-sources.jar",
+      "source_jar_sha256": "b39ddf0e11156e49c50dea09c1b26e2a69020c256cce628c85cd30d9ebc413f2",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:1.7.36",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.slf4j:slf4j-api:1.7.36",
+        "source_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom",
+        "status": "published_pom_fetched",
+        "sha256": "fb046a9c229437928bb11c2d27c8b5d773eb8a25e60cbd253d985210dedc2684",
+        "evidence_file": "license-evidence/poms/org.slf4j.slf4j-api-1.7.36.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.slf4j:slf4j-parent:1.7.36",
+        "effective_licenses": [
+          {
+            "name": "MIT License",
+            "url": "http://www.opensource.org/licenses/mit-license.php",
+            "distribution": "repo",
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.slf4j:slf4j-parent:1.7.36"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [
+        {
+          "jar_entry": "org/slf4j/ILoggerFactory.java",
+          "file": "license-evidence/headers/org.slf4j_slf4j-api_1.7.36.txt",
+          "sha256": "615ad1d091a53c601e1dd58ba233842e748c0ff7857f1e855098fb20499128f2",
+          "scope": "One source-file license header; does not cover all archive contents."
+        }
+      ],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36-sources.jar",
+      "source_jar_sha256": "15bc04357a3725b7a5153f132db71379f95e83b7b8590a86cc6d4ad77bfc150a",
+      "source_notice_status": "Source JAR fetched; no matching notice entry found."
+    },
+    {
+      "coordinate": "org.sonatype.central:central-publishing-maven-plugin:0.12.0",
+      "usage": "build_plugin",
+      "pom_audit": {
+        "coordinate": "org.sonatype.central:central-publishing-maven-plugin:0.12.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/sonatype/central/central-publishing-maven-plugin/0.12.0/central-publishing-maven-plugin-0.12.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "2dad5934b6dc03d6cc2de0d1683c5da4b3d6877c64931b0e86e6ea43be5dacf9",
+        "evidence_file": "license-evidence/poms/org.sonatype.central.central-publishing-maven-plugin-0.12.0.pom",
+        "declared_licenses": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "effective_licenses": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.sonatype.central:central-publishing-maven-plugin:0.12.0"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification."
+    },
+    {
+      "coordinate": "org.ujmp:ujmp-core:0.3.0",
+      "usage": "direct_dependency",
+      "pom_audit": {
+        "coordinate": "org.ujmp:ujmp-core:0.3.0",
+        "source_url": "https://repo.maven.apache.org/maven2/org/ujmp/ujmp-core/0.3.0/ujmp-core-0.3.0.pom",
+        "status": "published_pom_fetched",
+        "sha256": "363f518b6ddc8b7a8f7c4835e638a56ab87c63e0901957938285caa573af111c",
+        "evidence_file": "license-evidence/poms/org.ujmp.ujmp-core-0.3.0.pom",
+        "declared_licenses": [],
+        "parent_coordinate": "org.ujmp:ujmp:0.3.0",
+        "effective_licenses": [
+          {
+            "name": "GNU LESSER GENERAL PUBLIC LICENSE",
+            "url": "http://www.gnu.org/licenses/lgpl-3.0",
+            "distribution": null,
+            "comments": null
+          }
+        ],
+        "license_declaration_source": "org.ujmp:ujmp:0.3.0"
+      },
+      "verification_scope": "Exact publisher POM metadata and source-JAR notice text where present. Full code provenance, binary/embedded content and transitive graph not audited.",
+      "source_notice_texts": [
+        {
+          "jar_entry": "META-INF/NOTICE.TXT",
+          "file": "license-evidence/notices/org.ujmp_ujmp-core_0.3.0/META-INF/NOTICE.TXT",
+          "sha256": "51b7b40151dea178a57fdd7ec716f6ba9f293aff5a4f2c528b2e842f95a7d4a6",
+          "size_bytes": 959
+        },
+        {
+          "jar_entry": "META-INF/LICENSE.TXT",
+          "file": "license-evidence/notices/org.ujmp_ujmp-core_0.3.0/META-INF/LICENSE.TXT",
+          "sha256": "f4a3f1002d2c14172a3b003153c12a9294f1877f01a6297c138878f0673592cb",
+          "size_bytes": 7652
+        }
+      ],
+      "source_license_header_samples": [],
+      "independent_license_review": "Pending; metadata is a declaration, not a full legal/provenance verification.",
+      "source_jar_url": "https://repo.maven.apache.org/maven2/org/ujmp/ujmp-core/0.3.0/ujmp-core-0.3.0-sources.jar",
+      "source_jar_sha256": "25602f2d44b64e9560eb47bd59c516795140ad7a2a353da5fff5ba78a2078270",
+      "source_notice_status": "Notice text extracted; SPDX interpretation requires review."
+    }
+  ],
+  "published_pom_records": [
+    {
+      "coordinate": "com.itextpdf:font-asian:7.2.6",
+      "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/font-asian/7.2.6/font-asian-7.2.6.pom",
+      "status": "published_pom_fetched",
+      "sha256": "baeafb6ddc2ea27b4dff1b603c805c738ea80ba93bd34ef37d7ff39a8d329ecb",
+      "evidence_file": "license-evidence/poms/com.itextpdf.font-asian-7.2.6.pom",
+      "declared_licenses": [
+        {
+          "name": "Various licenses (see individual files)",
+          "url": null,
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "parent_coordinate": "com.itextpdf:root:7.2.6",
+      "effective_licenses": [
+        {
+          "name": "Various licenses (see individual files)",
+          "url": null,
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.itextpdf:font-asian:7.2.6"
+    },
+    {
+      "coordinate": "com.itextpdf:root:7.2.6",
+      "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/root/7.2.6/root-7.2.6.pom",
+      "status": "published_pom_fetched",
+      "sha256": "8dee335801ff85bebb2f1df162e717dfabf475ae441ed1de033bebd464838801",
+      "evidence_file": "license-evidence/poms/com.itextpdf.root-7.2.6.pom",
+      "declared_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.itextpdf:root:7.2.6"
+    },
+    {
+      "coordinate": "com.itextpdf:kernel:7.2.6",
+      "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/kernel/7.2.6/kernel-7.2.6.pom",
+      "status": "published_pom_fetched",
+      "sha256": "0719499337e904a96e4a02b4d5534ca86725ac5de42b0978497285274021de09",
+      "evidence_file": "license-evidence/poms/com.itextpdf.kernel-7.2.6.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "com.itextpdf:root:7.2.6",
+      "effective_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.itextpdf:root:7.2.6"
+    },
+    {
+      "coordinate": "com.itextpdf:layout:7.2.6",
+      "source_url": "https://repo.maven.apache.org/maven2/com/itextpdf/layout/7.2.6/layout-7.2.6.pom",
+      "status": "published_pom_fetched",
+      "sha256": "69a5f68714b2324265a0fb64e09818b617c6645bd06bce463dcaacbae9e3a5b8",
+      "evidence_file": "license-evidence/poms/com.itextpdf.layout-7.2.6.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "com.itextpdf:root:7.2.6",
+      "effective_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.itextpdf:root:7.2.6"
+    },
+    {
+      "coordinate": "com.twelvemonkeys.imageio:imageio-tiff:3.13.0",
+      "source_url": "https://repo.maven.apache.org/maven2/com/twelvemonkeys/imageio/imageio-tiff/3.13.0/imageio-tiff-3.13.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "3c68f1a87d486f778cad786d50a8b13eaff76d74e9c41befbcdccf7cd617a4af",
+      "evidence_file": "license-evidence/poms/com.twelvemonkeys.imageio.imageio-tiff-3.13.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "com.twelvemonkeys.imageio:imageio:3.13.0",
+      "effective_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "https://github.com/haraldk/TwelveMonkeys#license",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.twelvemonkeys:twelvemonkeys:3.13.0"
+    },
+    {
+      "coordinate": "com.twelvemonkeys.imageio:imageio:3.13.0",
+      "source_url": "https://repo.maven.apache.org/maven2/com/twelvemonkeys/imageio/imageio/3.13.0/imageio-3.13.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "aa259805c082b0097170fe9fa3cd2820fccbf76b49e0dd329cd08baaf12ed4bf",
+      "evidence_file": "license-evidence/poms/com.twelvemonkeys.imageio.imageio-3.13.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "com.twelvemonkeys:twelvemonkeys:3.13.0",
+      "effective_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "https://github.com/haraldk/TwelveMonkeys#license",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.twelvemonkeys:twelvemonkeys:3.13.0"
+    },
+    {
+      "coordinate": "com.twelvemonkeys:twelvemonkeys:3.13.0",
+      "source_url": "https://repo.maven.apache.org/maven2/com/twelvemonkeys/twelvemonkeys/3.13.0/twelvemonkeys-3.13.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "3654592787b797968e822b0a29ae398bbbfa2ddd75ff6e2774d4d75b730abb89",
+      "evidence_file": "license-evidence/poms/com.twelvemonkeys.twelvemonkeys-3.13.0.pom",
+      "declared_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "https://github.com/haraldk/TwelveMonkeys#license",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "https://github.com/haraldk/TwelveMonkeys#license",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "com.twelvemonkeys:twelvemonkeys:3.13.0"
+    },
+    {
+      "coordinate": "commons-io:commons-io:2.16.1",
+      "source_url": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom",
+      "status": "published_pom_fetched",
+      "sha256": "5777d292251c7895c04a4c57015683ec3b353a12486c9b3e7178e9b0b3c38fff",
+      "evidence_file": "license-evidence/poms/commons-io.commons-io-2.16.1.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.commons:commons-parent:69",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.commons:commons-parent:69",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/69/commons-parent-69.pom",
+      "status": "published_pom_fetched",
+      "sha256": "d50da9c39bdca823d618d1b4a03b73f196497fcb8616fd0da727c8623592a9bb",
+      "evidence_file": "license-evidence/poms/org.apache.commons.commons-parent-69.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:31",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache:apache:31",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/31/apache-31.pom",
+      "status": "published_pom_fetched",
+      "sha256": "555d0c9eaa69c042aff924927b9381e8f8174136d355eead445224452e6291cc",
+      "evidence_file": "license-evidence/poms/org.apache.apache-31.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "jaxen:jaxen:1.2.0",
+      "source_url": "https://repo.maven.apache.org/maven2/jaxen/jaxen/1.2.0/jaxen-1.2.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "cc482bfaa22a5507a96fa5b3a2b615911443ad3f7364e02004d190b067f3b07f",
+      "evidence_file": "license-evidence/poms/jaxen.jaxen-1.2.0.pom",
+      "declared_licenses": [
+        {
+          "name": "BSD License 2.0",
+          "url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/master/LICENSE.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "BSD License 2.0",
+          "url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/master/LICENSE.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "jaxen:jaxen:1.2.0"
+    },
+    {
+      "coordinate": "net.lingala.zip4j:zip4j:2.11.3",
+      "source_url": "https://repo.maven.apache.org/maven2/net/lingala/zip4j/zip4j/2.11.3/zip4j-2.11.3.pom",
+      "status": "published_pom_fetched",
+      "sha256": "e04267e0cc46bcf80f904bfabdc1621644c46186e4ea906c0677dc53d6f1f736",
+      "evidence_file": "license-evidence/poms/net.lingala.zip4j.zip4j-2.11.3.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "net.lingala.zip4j:zip4j:2.11.3"
+    },
+    {
+      "coordinate": "org.apache.commons:commons-compress:1.28.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "033f4c78d632da88d0eb8ead974fc14a264392cebf12ab6c68d6cea7adf0c64a",
+      "evidence_file": "license-evidence/poms/org.apache.commons.commons-compress-1.28.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.commons:commons-parent:85",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:35"
+    },
+    {
+      "coordinate": "org.apache.commons:commons-parent:85",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/85/commons-parent-85.pom",
+      "status": "published_pom_fetched",
+      "sha256": "d189ff2c0027e96bb65d31e6f227ed2af966169b36af1e973dd5ba08926dc7b5",
+      "evidence_file": "license-evidence/poms/org.apache.commons.commons-parent-85.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:35",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:35"
+    },
+    {
+      "coordinate": "org.apache:apache:35",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom",
+      "status": "published_pom_fetched",
+      "sha256": "ea297dcd114136e8b8e8b630230d52a76c2fc69f6c5db25d672b1857000728b8",
+      "evidence_file": "license-evidence/poms/org.apache.apache-35.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:35"
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-slf4j-impl:2.16.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j-impl/2.16.0/log4j-slf4j-impl-2.16.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "3adc30c272e8e1c82c4e4294b9fe7d0ea15c0c50e7df41c3b850bec01659ed90",
+      "evidence_file": "license-evidence/poms/org.apache.logging.log4j.log4j-slf4j-impl-2.16.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.logging.log4j:log4j:2.16.0",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:23"
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j:2.16.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j/2.16.0/log4j-2.16.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "77eca06a931212772002825df0db0bc80d1c62372334062eb29973f82b4950bb",
+      "evidence_file": "license-evidence/poms/org.apache.logging.log4j.log4j-2.16.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.logging:logging-parent:3",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:23"
+    },
+    {
+      "coordinate": "org.apache.logging:logging-parent:3",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/logging/logging-parent/3/logging-parent-3.pom",
+      "status": "published_pom_fetched",
+      "sha256": "763a2ec2b8094d4161deb6c264b1262085b9be30bf3a31c2ce137242e57722a7",
+      "evidence_file": "license-evidence/poms/org.apache.logging.logging-parent-3.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:23",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:23"
+    },
+    {
+      "coordinate": "org.apache:apache:23",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/23/apache-23.pom",
+      "status": "published_pom_fetched",
+      "sha256": "bc10624e0623f36577fac5639ca2936d3240ed152fb6d8d533ab4d270543491c",
+      "evidence_file": "license-evidence/poms/org.apache.apache-23.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:23"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-compiler-plugin:3.12.1",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-compiler-plugin/3.12.1/maven-compiler-plugin-3.12.1.pom",
+      "status": "published_pom_fetched",
+      "sha256": "9aa23e44a843062fc1c65ac3b7b7628b13fa5c19511e9ed169c0754804aea853",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-compiler-plugin-3.12.1.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven.plugins:maven-plugins:41",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-plugins:41",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/41/maven-plugins-41.pom",
+      "status": "published_pom_fetched",
+      "sha256": "9e64593239bb69d80b2db9e595d8c0fc3cb44cf2aa5c1ed547718b4cfd732efe",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-plugins-41.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven:maven-parent:41",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.maven:maven-parent:41",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/41/maven-parent-41.pom",
+      "status": "published_pom_fetched",
+      "sha256": "762fcdd4ce8621c5fa0a2cf6495ad26972a8093eb432aa3e402bc2d4e2500c53",
+      "evidence_file": "license-evidence/poms/org.apache.maven.maven-parent-41.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:31",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-gpg-plugin:3.1.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-gpg-plugin/3.1.0/maven-gpg-plugin-3.1.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "7ec1e0aac91358fe7cfe1b26f62b275e95ade4aa923a2d46672f94dc55416451",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-gpg-plugin-3.1.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven.plugins:maven-plugins:39",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:29"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-plugins:39",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/39/maven-plugins-39.pom",
+      "status": "published_pom_fetched",
+      "sha256": "18085afbef3a17942b442135a3f0e77018cda66edd33c6b18fd18440661bc29e",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-plugins-39.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven:maven-parent:39",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:29"
+    },
+    {
+      "coordinate": "org.apache.maven:maven-parent:39",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/39/maven-parent-39.pom",
+      "status": "published_pom_fetched",
+      "sha256": "cfe4820aa1d96ae51d1dc5b0e2a9dc582c42478c24c95ca8238f547e60bef721",
+      "evidence_file": "license-evidence/poms/org.apache.maven.maven-parent-39.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:29",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:29"
+    },
+    {
+      "coordinate": "org.apache:apache:29",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/29/apache-29.pom",
+      "status": "published_pom_fetched",
+      "sha256": "3e49037174820bbd0df63420a977255886398954c2a06291fa61f727ac35b377",
+      "evidence_file": "license-evidence/poms/org.apache.apache-29.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:29"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-javadoc-plugin:3.6.3",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-javadoc-plugin/3.6.3/maven-javadoc-plugin-3.6.3.pom",
+      "status": "published_pom_fetched",
+      "sha256": "0a6adbc712ac0d8ef751f0f39f875a0d2f31b517327305f3ae3010914e9ad97d",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-javadoc-plugin-3.6.3.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven.plugins:maven-plugins:41",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-source-plugin:3.3.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-source-plugin/3.3.0/maven-source-plugin-3.3.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "e88223fa1a5925fdd21c999ca23995b10e61b64addd7cb7f5c0f924ec7f10d99",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-source-plugin-3.3.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven.plugins:maven-plugins:39",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:29"
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-surefire-plugin:3.2.5",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-surefire-plugin/3.2.5/maven-surefire-plugin-3.2.5.pom",
+      "status": "published_pom_fetched",
+      "sha256": "284c61ddc929bbc9eeba3c8c11213f1f0f7bf0f8aa558067e0f9be3b90c8ddc0",
+      "evidence_file": "license-evidence/poms/org.apache.maven.plugins.maven-surefire-plugin-3.2.5.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven.surefire:surefire:3.2.5",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.maven.surefire:surefire:3.2.5",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/maven/surefire/surefire/3.2.5/surefire-3.2.5.pom",
+      "status": "published_pom_fetched",
+      "sha256": "c70e0ba22e3ea026bc46a47028a07375cb9124d1748d84af9d4fa33d85820379",
+      "evidence_file": "license-evidence/poms/org.apache.maven.surefire.surefire-3.2.5.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.maven:maven-parent:41",
+      "effective_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:31"
+    },
+    {
+      "coordinate": "org.apache.pdfbox:fontbox:2.0.27",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/fontbox/2.0.27/fontbox-2.0.27.pom",
+      "status": "published_pom_fetched",
+      "sha256": "abf98d0c685445825a06ce6aeb00ebb35a91920ae19ced46125d5a7e10283106",
+      "evidence_file": "license-evidence/poms/org.apache.pdfbox.fontbox-2.0.27.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.pdfbox:pdfbox-parent:2.0.27",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:19"
+    },
+    {
+      "coordinate": "org.apache.pdfbox:pdfbox-parent:2.0.27",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/pdfbox-parent/2.0.27/pdfbox-parent-2.0.27.pom",
+      "status": "published_pom_fetched",
+      "sha256": "e266df0d2492ef5f89a29510ae4bf7e5bd115bcd9dbb0167f9b65a3d9cc1dcfa",
+      "evidence_file": "license-evidence/poms/org.apache.pdfbox.pdfbox-parent-2.0.27.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:19",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:19"
+    },
+    {
+      "coordinate": "org.apache:apache:19",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/19/apache-19.pom",
+      "status": "published_pom_fetched",
+      "sha256": "91f7a33096ea69bac2cbaf6d01feb934cac002c48d8c8cfa9c240b40f1ec21df",
+      "evidence_file": "license-evidence/poms/org.apache.apache-19.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:19"
+    },
+    {
+      "coordinate": "org.apache.pdfbox:jbig2-imageio:3.0.3",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/jbig2-imageio/3.0.3/jbig2-imageio-3.0.3.pom",
+      "status": "published_pom_fetched",
+      "sha256": "31dbb0ab1a0fdd9c4e454510108e83160fab2487b3a7e0df994c264cfa54a8b6",
+      "evidence_file": "license-evidence/poms/org.apache.pdfbox.jbig2-imageio-3.0.3.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache:apache:18",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:18"
+    },
+    {
+      "coordinate": "org.apache:apache:18",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/apache/18/apache-18.pom",
+      "status": "published_pom_fetched",
+      "sha256": "7831307285fd475bbc36b20ae38e7882f11c3153b1d5930f852d44eda8f33c17",
+      "evidence_file": "license-evidence/poms/org.apache.apache-18.pom",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:18"
+    },
+    {
+      "coordinate": "org.apache.pdfbox:pdfbox:2.0.27",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/pdfbox/pdfbox/2.0.27/pdfbox-2.0.27.pom",
+      "status": "published_pom_fetched",
+      "sha256": "6ca157727aff6342026d46e4b4b7afefeae7ac5e4824c94d7f6fa1de42007f10",
+      "evidence_file": "license-evidence/poms/org.apache.pdfbox.pdfbox-2.0.27.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.pdfbox:pdfbox-parent:2.0.27",
+      "effective_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache:apache:19"
+    },
+    {
+      "coordinate": "org.apache.xmlgraphics:batik-all:1.19",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/xmlgraphics/batik-all/1.19/batik-all-1.19.pom",
+      "status": "published_pom_fetched",
+      "sha256": "c68db43f0e655cca676ad37269f7ebd95e7316dc9cdefbfae4f28d9176c65b8b",
+      "evidence_file": "license-evidence/poms/org.apache.xmlgraphics.batik-all-1.19.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.apache.xmlgraphics:batik:1.19",
+      "effective_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache.xmlgraphics:batik:1.19"
+    },
+    {
+      "coordinate": "org.apache.xmlgraphics:batik:1.19",
+      "source_url": "https://repo.maven.apache.org/maven2/org/apache/xmlgraphics/batik/1.19/batik-1.19.pom",
+      "status": "published_pom_fetched",
+      "sha256": "1d1a4d5d91780e3442841a790e1058780546882eae5f835288b1098c686f298e",
+      "evidence_file": "license-evidence/poms/org.apache.xmlgraphics.batik-1.19.pom",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.apache.xmlgraphics:batik:1.19"
+    },
+    {
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "source_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom",
+      "status": "published_pom_fetched",
+      "sha256": "9b052b0cb85cb7d8bb0956afcc74f31c814f1c67e03498e1ca74f8fe8611d957",
+      "evidence_file": "license-evidence/poms/org.bouncycastle.bcpkix-jdk18on-1.85.pom",
+      "declared_licenses": [],
+      "effective_licenses": [],
+      "license_declaration_source": null
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "source_url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom",
+      "status": "published_pom_fetched",
+      "sha256": "a48e978d6b24c183c4832f5c49d71c1f84156b99c6fa9a410aafb373a254be7c",
+      "evidence_file": "license-evidence/poms/org.bouncycastle.bcprov-jdk18on-1.85.pom",
+      "declared_licenses": [],
+      "effective_licenses": [],
+      "license_declaration_source": null
+    },
+    {
+      "coordinate": "org.dom4j:dom4j:2.1.4",
+      "source_url": "https://repo.maven.apache.org/maven2/org/dom4j/dom4j/2.1.4/dom4j-2.1.4.pom",
+      "status": "published_pom_fetched",
+      "sha256": "eb70b1955591738da98569744cbdae702cffad48558d2d8b42a68640f71aa4aa",
+      "evidence_file": "license-evidence/poms/org.dom4j.dom4j-2.1.4.pom",
+      "declared_licenses": [
+        {
+          "name": "Plexus",
+          "url": "https://github.com/dom4j/dom4j/blob/master/LICENSE",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Plexus",
+          "url": "https://github.com/dom4j/dom4j/blob/master/LICENSE",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.dom4j:dom4j:2.1.4"
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-api:5.5.2",
+      "source_url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2.pom",
+      "status": "published_pom_fetched",
+      "sha256": "76a15d80d8587a1a5a3a5b142d2ceb37304fbd91198ba425486e57f76d088860",
+      "evidence_file": "license-evidence/poms/org.junit.jupiter.junit-jupiter-api-5.5.2.pom",
+      "declared_licenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.junit.jupiter:junit-jupiter-api:5.5.2"
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:1.7.36",
+      "source_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom",
+      "status": "published_pom_fetched",
+      "sha256": "fb046a9c229437928bb11c2d27c8b5d773eb8a25e60cbd253d985210dedc2684",
+      "evidence_file": "license-evidence/poms/org.slf4j.slf4j-api-1.7.36.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.slf4j:slf4j-parent:1.7.36",
+      "effective_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.slf4j:slf4j-parent:1.7.36"
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-parent:1.7.36",
+      "source_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.36/slf4j-parent-1.7.36.pom",
+      "status": "published_pom_fetched",
+      "sha256": "bb388d37fbcdd3cde64c3cede21838693218dc451f04040c5df360a78ed7e812",
+      "evidence_file": "license-evidence/poms/org.slf4j.slf4j-parent-1.7.36.pom",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.slf4j:slf4j-parent:1.7.36"
+    },
+    {
+      "coordinate": "org.sonatype.central:central-publishing-maven-plugin:0.12.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/sonatype/central/central-publishing-maven-plugin/0.12.0/central-publishing-maven-plugin-0.12.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "2dad5934b6dc03d6cc2de0d1683c5da4b3d6877c64931b0e86e6ea43be5dacf9",
+      "evidence_file": "license-evidence/poms/org.sonatype.central.central-publishing-maven-plugin-0.12.0.pom",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.sonatype.central:central-publishing-maven-plugin:0.12.0"
+    },
+    {
+      "coordinate": "org.ujmp:ujmp-core:0.3.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/ujmp/ujmp-core/0.3.0/ujmp-core-0.3.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "363f518b6ddc8b7a8f7c4835e638a56ab87c63e0901957938285caa573af111c",
+      "evidence_file": "license-evidence/poms/org.ujmp.ujmp-core-0.3.0.pom",
+      "declared_licenses": [],
+      "parent_coordinate": "org.ujmp:ujmp:0.3.0",
+      "effective_licenses": [
+        {
+          "name": "GNU LESSER GENERAL PUBLIC LICENSE",
+          "url": "http://www.gnu.org/licenses/lgpl-3.0",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.ujmp:ujmp:0.3.0"
+    },
+    {
+      "coordinate": "org.ujmp:ujmp:0.3.0",
+      "source_url": "https://repo.maven.apache.org/maven2/org/ujmp/ujmp/0.3.0/ujmp-0.3.0.pom",
+      "status": "published_pom_fetched",
+      "sha256": "a68325b2eb0cbb5dab179a9ae27ff5424ea74e0f9bae2f19d9d9efc14837daf4",
+      "evidence_file": "license-evidence/poms/org.ujmp.ujmp-0.3.0.pom",
+      "declared_licenses": [
+        {
+          "name": "GNU LESSER GENERAL PUBLIC LICENSE",
+          "url": "http://www.gnu.org/licenses/lgpl-3.0",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "effective_licenses": [
+        {
+          "name": "GNU LESSER GENERAL PUBLIC LICENSE",
+          "url": "http://www.gnu.org/licenses/lgpl-3.0",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "license_declaration_source": "org.ujmp:ujmp:0.3.0"
+    }
+  ],
+  "limitations": [
+    "Not a resolved transitive SBOM.",
+    "POM declaration and source-JAR notices do not establish the license of every binary or bundled font/data file.",
+    "No third-party Java runtime or .NET replacement is incorporated by this audit.",
+    "Current upstream Java coordinates are audit inputs, not approved .NET dependencies."
+  ]
+}

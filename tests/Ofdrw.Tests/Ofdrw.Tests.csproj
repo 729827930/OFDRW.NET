@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Ofdrw.Reader/Ofdrw.Reader.csproj" />
+    <ProjectReference Include="../../src/Ofdrw.Writer/Ofdrw.Writer.csproj" />
+  </ItemGroup>
+  <ItemGroup><None Include="Fixtures/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build OFDRW.NET.sln --configuration Release --nologo
+      - run: dotnet run --project tests/Ofdrw.Tests --configuration Release --no-build -- artifacts/test-results.xml

@@ -1,0 +1,972 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "files": [
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/Content.xml",
+      "size_bytes": 2277,
+      "sha256": "64bb206bb1457edf6309373797fd202ec8fe295f12a776d039f04a966ea9369f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/Document.xml",
+      "size_bytes": 657,
+      "sha256": "b9273a2bacea12af350698d20bcc3062dc9b4de99af8bd99389cbcd915417623",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/NotoSerifCJKsc-Medium.otf",
+      "size_bytes": 23889040,
+      "sha256": "3405a99c1fc545672b919d55acc61ff749dd54e577a893b43a4dc99d11b4c6cf",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/StampImg.png",
+      "size_bytes": 15693,
+      "sha256": "f7923fa914f8c9ae3d78569c5e18d8ef8e5d4a1ad2a893bf692798c84967728d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/namespace_case.xml",
+      "size_bytes": 458,
+      "sha256": "70c764aaf77e305e0e76f0c14ab58086994e21b1cfdc44def2e7aefd4f60901f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-pkg",
+      "path": "ofdrw-pkg/src/test/resources/testimg.png",
+      "size_bytes": 11692,
+      "sha256": "279ef5996c8e2deea0051707721c22f3bf8cda65c1d0cb25eec356fa32b15169",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/java/org/ofdrw/layout/.keep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/1-1.ofd",
+      "size_bytes": 3608,
+      "sha256": "2be07ec79d05c702b1b11bc49122019ce0d7f8646949a2d3c19448850e8fe7ac",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/ASCII字体宽度测量.html",
+      "size_bytes": 1280,
+      "sha256": "a659d6faacaa98c2862802e8fc0f02c5fb930a14a38566986703de766b36b620",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/AddAttachment.ofd",
+      "size_bytes": 38670,
+      "sha256": "089e05d5953fd893dca5777f668f08dde9c568aff5c8cf380479e9f2db3f1a91",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/AddAttachment_relativepathversion.ofd",
+      "size_bytes": 38720,
+      "sha256": "284c4d43fbc70494eb05f5689f69a018417d050890553e239982074fd694630c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/AddWatermarkAnnot.ofd",
+      "size_bytes": 49181,
+      "sha256": "dfed483fa08c30d0ee1326cff1b7bd158a5cc29a8dffa9c8425d5a830f21a125",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/NotoSerifCJKsc-Regular.otf",
+      "size_bytes": 23613224,
+      "sha256": "efa5e49879a789c1ecad8f07e1813c7f9aa6c4b951fdbb5791d85d67345632d7",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/Page5.ofd",
+      "size_bytes": 4110,
+      "sha256": "ad57abde3dafc7fd0d2845e42b3767ba0eb900514148e1cce2205da2d97b89c0",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/SplitParagraph.ofd",
+      "size_bytes": 4089,
+      "sha256": "d11082ad3307a91e586a546ee3ba3982acbc6219d2e860956e676c3fbbd6bd3e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/StampImg.png",
+      "size_bytes": 15693,
+      "sha256": "f7923fa914f8c9ae3d78569c5e18d8ef8e5d4a1ad2a893bf692798c84967728d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/ano.ofd",
+      "size_bytes": 594524,
+      "sha256": "c7398b2984e8a9a42f6fd736ca6f3b4006a45e115ab78f46559859463de9a817",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/areaholder_fields.ofd",
+      "size_bytes": 2310,
+      "sha256": "09cff60df3e503a25f8f9c008ba72596051b0e91264211ba8a0123c59d826a02",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/asf-logo.tif",
+      "size_bytes": 34726,
+      "sha256": "a6d1fd28dda37accac0395d2996860eda8b85929dd1ff4bf80f21212cbde4f7e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/canvas.html",
+      "size_bytes": 580,
+      "sha256": "ffa347168c372df1a1b3c32068953233744caf751d014945984f4afecf5490c3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/eg_tulip.jpg",
+      "size_bytes": 36494,
+      "sha256": "48443d235b7ba9c7d7e7a3dcca434ba2e33bf77b6dfc55d709026d6dde7a815c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/fptpl.ofd",
+      "size_bytes": 12760,
+      "sha256": "247b54077c806b2e60df9f15f0118813d8d09f48fb718480360b3e8f7174fbbb",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/helloworld.ofd",
+      "size_bytes": 19123010,
+      "sha256": "d66bf574b27b020076d0c45139832a441747798697a2237256e411c35d0a1430",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/img-CMYK.jpg",
+      "size_bytes": 4381252,
+      "sha256": "1d87aa670b91b0c9ce97222b750a0db5fe395bca0da30d1905696cfcfd5e5502",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/keyword.ofd",
+      "size_bytes": 114993,
+      "sha256": "1bd9c65727beee5f66b69bb1cfc998874bdc3e2a6eea2e14335f1a1d2d70841c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/keyword2.ofd",
+      "size_bytes": 14095,
+      "sha256": "bff244b1133ad553648537c395db97baa4f35d9a959afc7c938735a3f8b2b8a1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/lamp.jpg",
+      "size_bytes": 653,
+      "sha256": "81f80834ade6f38b37eff6cefe388afb78fdd9f0cd8eb89e9e5ea24a1facf2d1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/no_page_container.ofd",
+      "size_bytes": 7707,
+      "sha256": "e7cac8d149ef0d5f836f12f902ec913b470c20a48d54629d6efe7a4903c0fe47",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/rhino.jpg",
+      "size_bytes": 17994,
+      "sha256": "afc9d2fb159dc1985f7ac37b4a2b580580ccb1eb03eebec252ce4105b0eaab9a",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/simhei-cut1.ttf",
+      "size_bytes": 5304,
+      "sha256": "c5b8ddb21c254fd15ef4a2f008550e27326f19fa9038a9ac763718abbe57084b",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/testimg.png",
+      "size_bytes": 11692,
+      "sha256": "279ef5996c8e2deea0051707721c22f3bf8cda65c1d0cb25eec356fa32b15169",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/仿宋_GB2312_subset.ttf",
+      "size_bytes": 9108,
+      "sha256": "8927431da60a38383542140ba3372e076f6f824a646d657a535a364d4f2635b0",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-layout",
+      "path": "ofdrw-layout/src/test/resources/拿来主义_page6.ofd",
+      "size_bytes": 5226,
+      "sha256": "1df1080b49774a4084a2b42b18e6cb866eb514d6ad158613c6b389b16eb4136c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-font",
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/README.md",
+      "size_bytes": 1971,
+      "sha256": "66e59ab00750bf8a0c0de0909df79e287fc9c9e0ccd61ea5aef3215c8a3a7656",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/AddAttachment.ofd",
+      "size_bytes": 38670,
+      "sha256": "089e05d5953fd893dca5777f668f08dde9c568aff5c8cf380479e9f2db3f1a91",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/DOC_0.zip",
+      "size_bytes": 816,
+      "sha256": "e4e82b0978d644887ff9c68e636e53f38a34788aab77d3e4d4a5d2dd534431d7",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/SESV4SignDoc.ofd",
+      "size_bytes": 35814,
+      "sha256": "fac9e5a186917e203de2f9ebd916ac8510d53a633724f0f4c9b9b6ea71b2e119",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/chineseDir.ofd",
+      "size_bytes": 2097,
+      "sha256": "c6defec84b241c74679a0d424634ff4a8605ccecc480d9736ef89218d806ac09",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/helloworld.ofd",
+      "size_bytes": 1652,
+      "sha256": "edaf7b227ebff5d7621e05fefc251e572bffa6cb24e9ab1485988b39ba8d4429",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/helloworld_with_pageblock.ofd",
+      "size_bytes": 1974,
+      "sha256": "8b122bd9de7647b911189ca99212e07f7db151b58482b22495c35534d129c91e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/keyword.ofd",
+      "size_bytes": 114993,
+      "sha256": "1bd9c65727beee5f66b69bb1cfc998874bdc3e2a6eea2e14335f1a1d2d70841c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/keyword2.ofd",
+      "size_bytes": 2991,
+      "sha256": "0513fdb8d410f41f6b2c45ee23ce4ee58c62306ebddb1fe8d7d65cd389138f06",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/multiKeywordInTextCode.ofd",
+      "size_bytes": 1928,
+      "sha256": "7a75782bb2ee91f84f999101fbcee7cde85c24f2abcc3ea98467509b97329c7e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/namespace_case.xml",
+      "size_bytes": 458,
+      "sha256": "70c764aaf77e305e0e76f0c14ab58086994e21b1cfdc44def2e7aefd4f60901f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/path_unstd.ofd",
+      "size_bytes": 8200,
+      "sha256": "fcb3a8488704e354a0736d60750264d3dac0d1fd9847ffbc1e39da34859baf5d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/sfx_prefix_manual.ofd",
+      "size_bytes": 19901,
+      "sha256": "d2b89507fb3859f0e937293cd3a5e2b330e973ff99abcbc90d1d3cd38c055c79",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/template_case_mismatch.ofd",
+      "size_bytes": 4737,
+      "sha256": "801277822ba3ad1ef963b57318a7d15b38c9176f251a1fc1a32077f1025e260a",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-reader",
+      "path": "ofdrw-reader/src/test/resources/发票示例.ofd",
+      "size_bytes": 46091,
+      "sha256": "757c576d18e5f2278b42a7a6c99c4e5ec2b4196e1f7ed129db4f614acfccdfdc",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/main/resources/.keep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/java/.keep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/DigitalSign.ofd",
+      "size_bytes": 3041,
+      "sha256": "5b5bec16c539aa041ef3784d47a5665c03cf7f2e228551df87f13ee28d122989",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/SESealData.DER",
+      "size_bytes": 8260,
+      "sha256": "e52b164451ebddd48e01ed466546e5b248572588d2dd8c255a987efa7393b9be",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/USER.p12",
+      "size_bytes": 1166,
+      "sha256": "d745143810d3a3c1d33b269c998615ff0e50f51798d996dd15411690d05ce444",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/UserV1.esl",
+      "size_bytes": 17004,
+      "sha256": "305df82d82b0111a55702aaca7ccea05b412e4cd80b78cc7086aa675ef46f8f3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/UserV4.esl",
+      "size_bytes": 17011,
+      "sha256": "b73dd33ec01c66a99ce9b99f898027363553ebccfe0bd1cb85bec36e6c3e05fd",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/UserV5.esl",
+      "size_bytes": 17016,
+      "sha256": "675d471ac56d633d8db2267a1569f9bd728c34bae7c8604a566acc7b4d637968",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/VPage7.ofd",
+      "size_bytes": 4777,
+      "sha256": "c2cedf3f88a9826510f16efa99edfc6b630527f02ed29591954f06e64fc997ac",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/allprotected.ofd",
+      "size_bytes": 35862,
+      "sha256": "c46847b171d10896e636e14408b1ea19f344a6ad87ccf86393f1b90e0941c53a",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/doc1File.ofd",
+      "size_bytes": 230918,
+      "sha256": "92a655b3966aae0b44dc9ca666849f68ee26028e12f537669e58489271f06f95",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/helloworld.ofd",
+      "size_bytes": 1656,
+      "sha256": "74b53c91d6911df820456661ded8a22154b8aed28e30c3403d44aa91c738e146",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/namespace_no_std.ofd",
+      "size_bytes": 1943,
+      "sha256": "dd5b7b92933e0e2e9c97d9ece8cc03b8988f05e579bb13b02aad98f76a30bde1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/sign_cert.pem",
+      "size_bytes": 769,
+      "sha256": "48c54cf2756a6ac6002a92bc322baab4ada2d051e2a62f7e0cda6ac0a448bbed",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/sign_key.pem",
+      "size_bytes": 227,
+      "sha256": "d3ba4c1a47f8507efd8a8895d6d7f9584771e7c4adbdda065fd6c18a710cec0d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/signedFile.ofd",
+      "size_bytes": 14095,
+      "sha256": "bff244b1133ad553648537c395db97baa4f35d9a959afc7c938735a3f8b2b8a1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-sign",
+      "path": "ofdrw-sign/src/test/resources/v4signed.ofd",
+      "size_bytes": 13841,
+      "sha256": "8d9baae6f5f6f52a51f3402eef4cbf373c1e601950772d880819b42970e704f3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gv",
+      "path": "ofdrw-gv/src/README.md",
+      "size_bytes": 101,
+      "sha256": "07524c38d401f30ddb0843e4e4cc70c938c3b941d226195e64ece0ceb1d3d895",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/main/resources/ROOT.p12",
+      "size_bytes": 1176,
+      "sha256": "85b76b6565c4a57b04271780c2654c999642f68fa1ce3ce2a8bd10443d32f9d1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/SealBuilder.p12",
+      "size_bytes": 1166,
+      "sha256": "6a1b5bf3531e76a64e806aa5b2291b6fa93fdaa08eb5684e2b3e2dafc3ea4dce",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/Signature.xml",
+      "size_bytes": 468,
+      "sha256": "bd84df88e4639c8d8b06a3d72a131fddf8ec1cd722ad3c2f7c3829520d27cb32",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/SignedValueV4.dat",
+      "size_bytes": 17726,
+      "sha256": "cab69f8e4b270116b6344737db465e85e51a4475287b1890a0882a26338b2f46",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/SignedValueV5.dat",
+      "size_bytes": 17729,
+      "sha256": "917eeeeadf7b3f0421f5e096053e27a0b9fc03192f065d96c644b0f269f5da4b",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/StampImg.png",
+      "size_bytes": 15693,
+      "sha256": "f7923fa914f8c9ae3d78569c5e18d8ef8e5d4a1ad2a893bf692798c84967728d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/USER.p12",
+      "size_bytes": 1166,
+      "sha256": "d745143810d3a3c1d33b269c998615ff0e50f51798d996dd15411690d05ce444",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/UserV1.esl",
+      "size_bytes": 17004,
+      "sha256": "305df82d82b0111a55702aaca7ccea05b412e4cd80b78cc7086aa675ef46f8f3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/UserV4.esl",
+      "size_bytes": 17011,
+      "sha256": "b73dd33ec01c66a99ce9b99f898027363553ebccfe0bd1cb85bec36e6c3e05fd",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/UserV5.esl",
+      "size_bytes": 17016,
+      "sha256": "675d471ac56d633d8db2267a1569f9bd728c34bae7c8604a566acc7b4d637968",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/UserV5_ts.esl",
+      "size_bytes": 17022,
+      "sha256": "152c7a1c242bceda9d16793cdc5b10291de3bec46cbe0c4e658b14689f1e388c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/sign_cert.pem",
+      "size_bytes": 769,
+      "sha256": "48c54cf2756a6ac6002a92bc322baab4ada2d051e2a62f7e0cda6ac0a448bbed",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-gm",
+      "path": "ofdrw-gm/src/test/resources/sign_key.pem",
+      "size_bytes": 227,
+      "sha256": "d3ba4c1a47f8507efd8a8895d6d7f9584771e7c4adbdda065fd6c18a710cec0d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/font/README.md",
+      "size_bytes": 654,
+      "sha256": "b714f0f75f1240145c9298f644c08af6d18e0c8a8c5bf0be90084f068fa75056",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/1.ofd",
+      "size_bytes": 16048,
+      "sha256": "bf41627e626a0cd194c19c37e258f6d9b74b56d8e66541e82f543ae047ab8ad9",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/20240531141733.ofd",
+      "size_bytes": 46091,
+      "sha256": "757c576d18e5f2278b42a7a6c99c4e5ec2b4196e1f7ed129db4f614acfccdfdc",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/999.ofd",
+      "size_bytes": 29752,
+      "sha256": "a2b9080ae35184135160c48ce45fb609c35d5ecfdb538ebc16132c48a2186a80",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/SignScaleError.ofd",
+      "size_bytes": 17438,
+      "sha256": "7999a96a8426eecde425e020dfcab7ed4bfa5e2d00f24482418e12596b4247c3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/Test.pdf",
+      "size_bytes": 590522,
+      "sha256": "c600405c631ba148ea4a5f48b0a7c16cc05c6ee77ec4898cf93a6cbee515cd13",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/Test3.pdf",
+      "size_bytes": 86459,
+      "sha256": "68aac125da63353abea0dfe64b8501604c206f3d1a45892887ac1744e6f960b2",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/V4RideRight.ofd",
+      "size_bytes": 39170,
+      "sha256": "3011c7b0c3c73f74433d0068a3e67c3b5d71b077627b2fb54933f0a66eba0473",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/ano.ofd",
+      "size_bytes": 718318,
+      "sha256": "f80678d13582927311018a6bbdb9c3cc62b8721ee862f0899d14d7bb92c22435",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/containsJPEG.ofd",
+      "size_bytes": 898382,
+      "sha256": "2cb4f2c28b2593a803f7f2516fc100ba6277a48816c4175e8636e0ed25c800bb",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/draw_param_ref.ofd",
+      "size_bytes": 33402,
+      "sha256": "525eba2e09a4d7ac01a05bc176146ee9ecf5b1184fa3b909cc15599803493700",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/ff.pdf",
+      "size_bytes": 27115,
+      "sha256": "37536a644d67c22ecae458a822c61fcf379f7e7e4775f331b8f38edcebd13aa1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/font_10.ttf",
+      "size_bytes": 83361,
+      "sha256": "26bc5b134c42a74d0a882f488bb7e5d8f5df30b1b2e73c64d9752607d2ee7bdb",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/font_13132_0_edit.ttf",
+      "size_bytes": 328052,
+      "sha256": "04df3190d1154659efe5e30117633d03bda0245104512249826848ff3e75eda2",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/font_bare_cff_0402.cff",
+      "size_bytes": 684,
+      "sha256": "7c4e99d74461ad49f03fd84a27beaf67f032bb6c70059872f4b3913bd791e7cc",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/h.ofd",
+      "size_bytes": 73148,
+      "sha256": "76fd71cbcab2bcdd582fc24fcf32c7f1a2575af1bd11fcd7b3e88319b42c37c1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/helloworld.ofd",
+      "size_bytes": 1651,
+      "sha256": "a7b6f9eceb7ca4eafc73a318ac06f5476af6010d0dbcc99337912049748e141e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/img.jpg",
+      "size_bytes": 36494,
+      "sha256": "48443d235b7ba9c7d7e7a3dcca434ba2e33bf77b6dfc55d709026d6dde7a815c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/intro-数科.ofd",
+      "size_bytes": 7490390,
+      "sha256": "df7bf847df8c6e6416180ee5cbcfdc13b3bf6ab5314b12958588c709329374f3",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/log4j2.xml",
+      "size_bytes": 395,
+      "sha256": "0546b869f42df24ee0bc8be9fa7fd98e737177ad83cc968fcc0f0f9709ac10f1",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/n.html",
+      "size_bytes": 286981,
+      "sha256": "2ee93eb4a8fa465430bca75d72427b7261453e1e846da281f0367dbf1eecbabf",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/n.ofd",
+      "size_bytes": 39835,
+      "sha256": "306dba9b790fe29af0cd1b365ef259c427319e0ba39c3a5f08dc8eaa2d63147c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/ofd2html.jpg",
+      "size_bytes": 221655,
+      "sha256": "b9942689301396e8d3c6d5ed468f4cdb48f8c9d92377c953ec392b2366bddce2",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/pattern_watermark_nofont.ofd",
+      "size_bytes": 3441,
+      "sha256": "96d918325f474f7f998d9e54ee8df6e29ad42865bfbb13c1760c5fb8d181644b",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/pattern类型.ofd",
+      "size_bytes": 490897,
+      "sha256": "580b21a5e3ad52844eef70a3cfd4e073f4f42882f29206ca45f863e80f78ddaf",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/signout.ofd",
+      "size_bytes": 158072,
+      "sha256": "ed321ed91a2b27c875ec60dcab5e409715a3d7d51735bd06616ba14a64866abb",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/testImageNotFound.ofd",
+      "size_bytes": 173623,
+      "sha256": "1fbdf67be374c2b453ef8a07051a697dcbbb32117cc7835d2639552101ca953c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/testImageOverridePage.ofd",
+      "size_bytes": 255199,
+      "sha256": "2ea354ac77289de7baf0170dd96dc8505577b00f6807898a50c1776cd44fd217",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/testPathClip.ofd",
+      "size_bytes": 784902,
+      "sha256": "ecfb92f9ab4d394cd574713f5efe2b8836d9ad60de616c043e7b4c702244f87e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/testPathFillOpacity.ofd",
+      "size_bytes": 65178,
+      "sha256": "054a863d6791867589235fa5b4e7ecd79f13edcae7c0d8f919c74672fcfad7bf",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/type1_cff.otf",
+      "size_bytes": 29872,
+      "sha256": "9e1722fb7d5ff8e20bcfde0e8b8bb160d32ca9fd2516f60c9ddfdb6cf6025f0a",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/xbrl-001.pdf",
+      "size_bytes": 124985,
+      "sha256": "97884afd93c805fc4ece633257268fb3b3cc1ae54a105dde91e64fba3bc28d13",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/y.ofd",
+      "size_bytes": 2209020,
+      "sha256": "c1a8c3b55335fbbb8a71ff5aef2844cc0883cdf571727a1a74f1f9bd0a928d48",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/z.ofd",
+      "size_bytes": 39704,
+      "sha256": "ae942157e68402aced7c604d0d17b6421f276cadbab363fa781fea5f948b3596",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/zsbk.ofd",
+      "size_bytes": 1557477,
+      "sha256": "c010c33b10ad91786eaad2de63f9a18ef4a91f96b5e41ba731505fcde9073845",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/不规范资源路径.ofd",
+      "size_bytes": 627373,
+      "sha256": "11e999be300882eebb730e68ef96666b921a15e8f624380bf8b302d2ad729830",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/发票监制章-数科.ofd",
+      "size_bytes": 19424,
+      "sha256": "6cf19b83504d726c6e410a1dc1932110796273cb008712a798d605e644a75f2e",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/发票示例.ofd",
+      "size_bytes": 13584,
+      "sha256": "f52f1df911c3d84943a7699fc517a528560e9e492082e72ee65d5ef5df8ad976",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/文字横向-数科.ofd",
+      "size_bytes": 49003,
+      "sha256": "af966418d8dbab115e97efcb6f0ba58e684441bdca148315eaf59b1bcf239956",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/转图片效果.png",
+      "size_bytes": 127749,
+      "sha256": "526609a77646d9bcf3daddebd9323a61a4b9f67fcf6cf386f0d74f1b78c5c306",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/转换结果.svg",
+      "size_bytes": 537795,
+      "sha256": "102bcda3e3a967b8b2989bf8aa343073838c71a05c0e64b10c2d9fe8967143c5",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/转换结果截图.jpg",
+      "size_bytes": 155899,
+      "sha256": "499ac149cf07d4ed28a369d3cf01db66443245d2963c3f1ae155e4312cb28cd9",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-converter",
+      "path": "ofdrw-converter/src/test/resources/透明度文字.ofd",
+      "size_bytes": 3763,
+      "sha256": "ccdb9dbfc0ff35f6dfee3270add0b1bb774f1286efe63b04e6d0b80078590d69",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-crypto",
+      "path": "ofdrw-crypto/src/test/resources/byte16.bin",
+      "size_bytes": 16,
+      "sha256": "2125b2c332b1113aae9bfc5e9f7e3b4c91d828cb942c2df1eeb02502eccae9e9",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-crypto",
+      "path": "ofdrw-crypto/src/test/resources/hello-integrity.ofd",
+      "size_bytes": 6273,
+      "sha256": "d1a6c278e04e26108dc8efaf75fb728bc6a92cf01b289d27f5c630bf7653c91f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-crypto",
+      "path": "ofdrw-crypto/src/test/resources/hello.ofd",
+      "size_bytes": 5226,
+      "sha256": "1df1080b49774a4084a2b42b18e6cb866eb514d6ad158613c6b389b16eb4136c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-crypto",
+      "path": "ofdrw-crypto/src/test/resources/sign_cert.pem",
+      "size_bytes": 769,
+      "sha256": "48c54cf2756a6ac6002a92bc322baab4ada2d051e2a62f7e0cda6ac0a448bbed",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-crypto",
+      "path": "ofdrw-crypto/src/test/resources/sign_key.pem",
+      "size_bytes": 227,
+      "sha256": "d3ba4c1a47f8507efd8a8895d6d7f9584771e7c4adbdda065fd6c18a710cec0d",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/Content.xml",
+      "size_bytes": 1074720,
+      "sha256": "60353878779f981b2c5b70784f12bb5d835d90cba1741c24577e5a48dec36801",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/Page5.ofd",
+      "size_bytes": 4110,
+      "sha256": "ad57abde3dafc7fd0d2845e42b3767ba0eb900514148e1cce2205da2d97b89c0",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/hello_watermark.ofd",
+      "size_bytes": 3540,
+      "sha256": "8d75dc0ff61af4146d13ee62b03d7000b7c6c330e6ec94e0a42eaf2f5843f30f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/page1.ofd",
+      "size_bytes": 1753,
+      "sha256": "5bee1ff9836f5ebbff49a3136e4cf9d9cb0c8292220d9f9af185d521f082351f",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/page2.ofd",
+      "size_bytes": 1757,
+      "sha256": "a55a1d3837d3c2cb6834c247c685bd94df871efd867cd1c08f64b20ce0636727",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/page3.ofd",
+      "size_bytes": 1754,
+      "sha256": "0d60255d2815a9b29f8448f12c07326ab432bca43ba0aebd9e4f4d210c0647fa",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-tool",
+      "path": "ofdrw-tool/src/test/resources/page_content.xml",
+      "size_bytes": 6602,
+      "sha256": "8d3b905334247151dcfc3cd9eeac4a3a474feba5bface7cf59815ce85c9b4231",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-graphics2d",
+      "path": "ofdrw-graphics2d/src/test/resources/eg_tulip.jpg",
+      "size_bytes": 36494,
+      "sha256": "48443d235b7ba9c7d7e7a3dcca434ba2e33bf77b6dfc55d709026d6dde7a815c",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-graphics2d",
+      "path": "ofdrw-graphics2d/src/test/resources/empty.png",
+      "size_bytes": 5911,
+      "sha256": "9c2c16bfbc3f6c4bacd047d4c20615f438b047e58d928188892755162f6a125b",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    },
+    {
+      "module": "ofdrw-archive",
+      "path": "ofdrw-archive/src/test/resources/test-ofda.ofd",
+      "size_bytes": 1629,
+      "sha256": "48493a64c5cd63d36e793e7f7c31524322df4342e7746b700c3617b0a0a066c9",
+      "license_verification": "Unverified asset; root MIT is not evidence of third-party font/data rights."
+    }
+  ]
+}

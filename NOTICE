@@ -1,0 +1,18 @@
+OFDRW.NET is an incremental C# adaptation of OFD Reader and Writer.
+Upstream: https://github.com/ofdrw/ofdrw
+Baseline: cfff87a210109080fbdf2bdf4025da5c3a70d3a3
+Copyright (c) 2020 Quan guanyu
+
+The upstream MIT license is preserved in LICENSE.
+The current runtime implementation uses only the .NET base class library.
+Third-party Java license evidence in docs/inventory/license-evidence records
+audited upstream dependencies; it does not mean those libraries are linked
+into or redistributed as runtime binaries by this project.
+
+The four XML test fixtures are extracted, without font binaries, from the
+pinned upstream ofdrw-layout/src/test/resources/helloworld.ofd.
+Original archive and extracted XML hashes are in tests/Ofdrw.Tests/Fixtures/provenance.json.
+
+Future ports of font/PDF/graphics/crypto code must retain applicable original
+file-specific notices and satisfy their separate licenses; root MIT alone is
+not a clearance for those sources or bundled font assets.

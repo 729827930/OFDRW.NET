@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "modules": [
+    {
+      "module": "ofdrw-core",
+      "main_java_files": 174,
+      "test_java_files": 87,
+      "non_java_src_files": 0,
+      "status": "Partial",
+      "notes": "Initial .NET XML/value/document/page/text/font-resource subset. Most of the 174 upstream files remain unported; no Java API parity claim.",
+      "file_status_counts": {
+        "Pending": 154,
+        "Partial": 20,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-gv"
+      ]
+    },
+    {
+      "module": "ofdrw-pkg",
+      "main_java_files": 14,
+      "test_java_files": 15,
+      "non_java_src_files": 6,
+      "status": "Partial",
+      "notes": "Initial safe ZIP/package-path/building foundation. Upstream virtual-container hierarchy remains pending.",
+      "file_status_counts": {
+        "Pending": 13,
+        "Partial": 1,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-core",
+        "ofdrw-gv"
+      ]
+    },
+    {
+      "module": "ofdrw-layout",
+      "main_java_files": 76,
+      "test_java_files": 38,
+      "non_java_src_files": 27,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 76,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-font",
+        "ofdrw-gv",
+        "ofdrw-pkg",
+        "ofdrw-reader"
+      ]
+    },
+    {
+      "module": "ofdrw-font",
+      "main_java_files": 23,
+      "test_java_files": 1,
+      "non_java_src_files": 1,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 23,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-gv"
+      ]
+    },
+    {
+      "module": "ofdrw-full",
+      "main_java_files": 1,
+      "test_java_files": 0,
+      "non_java_src_files": 0,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 1,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-converter",
+        "ofdrw-core",
+        "ofdrw-font",
+        "ofdrw-gm",
+        "ofdrw-graphics2d",
+        "ofdrw-gv",
+        "ofdrw-layout",
+        "ofdrw-pkg",
+        "ofdrw-reader",
+        "ofdrw-sign",
+        "ofdrw-tool"
+      ]
+    },
+    {
+      "module": "ofdrw-reader",
+      "main_java_files": 27,
+      "test_java_files": 12,
+      "non_java_src_files": 14,
+      "status": "Partial",
+      "notes": "Initial document/page metadata, package resource paths and direct text extraction. Templates, signatures, annotations, images and advanced extraction remain pending.",
+      "file_status_counts": {
+        "Pending": 23,
+        "Partial": 4,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-core",
+        "ofdrw-gm",
+        "ofdrw-gv",
+        "ofdrw-pkg"
+      ]
+    },
+    {
+      "module": "ofdrw-sign",
+      "main_java_files": 36,
+      "test_java_files": 23,
+      "non_java_src_files": 17,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 36,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-gm",
+        "ofdrw-gv",
+        "ofdrw-reader"
+      ]
+    },
+    {
+      "module": "ofdrw-gv",
+      "main_java_files": 1,
+      "test_java_files": 0,
+      "non_java_src_files": 1,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 1,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": []
+    },
+    {
+      "module": "ofdrw-gm",
+      "main_java_files": 51,
+      "test_java_files": 11,
+      "non_java_src_files": 13,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 51,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-gv"
+      ]
+    },
+    {
+      "module": "ofdrw-converter",
+      "main_java_files": 86,
+      "test_java_files": 51,
+      "non_java_src_files": 43,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 86,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-font",
+        "ofdrw-gm",
+        "ofdrw-graphics2d",
+        "ofdrw-gv",
+        "ofdrw-layout",
+        "ofdrw-reader"
+      ]
+    },
+    {
+      "module": "ofdrw-crypto",
+      "main_java_files": 17,
+      "test_java_files": 5,
+      "non_java_src_files": 5,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 17,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-gm",
+        "ofdrw-gv",
+        "ofdrw-reader"
+      ]
+    },
+    {
+      "module": "ofdrw-tool",
+      "main_java_files": 6,
+      "test_java_files": 4,
+      "non_java_src_files": 7,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 6,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-layout",
+        "ofdrw-reader"
+      ]
+    },
+    {
+      "module": "ofdrw-graphics2d",
+      "main_java_files": 7,
+      "test_java_files": 4,
+      "non_java_src_files": 2,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 7,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-core",
+        "ofdrw-gv",
+        "ofdrw-pkg"
+      ]
+    },
+    {
+      "module": "ofdrw-archive",
+      "main_java_files": 51,
+      "test_java_files": 7,
+      "non_java_src_files": 1,
+      "status": "Pending",
+      "notes": "Port and behavior validation pending.",
+      "file_status_counts": {
+        "Pending": 51,
+        "Partial": 0,
+        "Complete": 0
+      },
+      "direct_internal_dependencies": [
+        "ofdrw-crypto",
+        "ofdrw-reader"
+      ]
+    }
+  ]
+}

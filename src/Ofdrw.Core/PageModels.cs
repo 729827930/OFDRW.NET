@@ -1,0 +1,83 @@
+using System.Xml.Linq;
+
+namespace Ofdrw.Core;
+
+// Omitted X/Y remain null: inherited text positions require text metrics and are not resolved here.
+public sealed record TextCode(string Text, double? X, double? Y, string? DeltaX = null, string? DeltaY = null);
+public sealed record TextObject(OfdId Id, Box Boundary, OfdId Font, double Size, IReadOnlyList<TextCode> Codes);
+public sealed record FontResource(OfdId Id, string FontName, string? FamilyName = null, string? FontFile = null);
+
+/// <summary>A page XML snapshot. Raw XML retains unported objects; TextObjects is a limited projection.</summary>
+public sealed class OfdPage
+{
+    private readonly XDocument xml;
+    public XDocument ToXml() => new(xml);
+    public Box? PhysicalBox { get; }
+    public IReadOnlyList<TextObject> TextObjects { get; }
+    public bool HasTemplates { get; }
+
+    private OfdPage(XDocument document)
+    {
+        xml = new XDocument(document);
+        var root = OfdXml.RequireRoot(xml, "Page");
+        var box = root.Element(OfdXml.Namespace + "Area")?.Element(OfdXml.Namespace + "PhysicalBox");
+        PhysicalBox = box is null ? null : Box.Parse(box.Value);
+        HasTemplates = root.Elements(OfdXml.Namespace + "Template").Any();
+        var content = root.Element(OfdXml.Namespace + "Content");
+        TextObjects = Array.AsReadOnly(content?.Descendants(OfdXml.Namespace + "TextObject").Select(t => new TextObject(
+            OfdId.Parse(t.RequireAttribute("ID")), Box.Parse(t.RequireAttribute("Boundary")), OfdId.Parse(t.RequireAttribute("Font")),
+            OfdXml.ParseNumber(t.RequireAttribute("Size")),
+            Array.AsReadOnly(t.Elements(OfdXml.Namespace + "TextCode").Select(c => new TextCode(c.Value,
+                (string?)c.Attribute("X") is { } x ? OfdXml.ParseNumber(x) : null,
+                (string?)c.Attribute("Y") is { } y ? OfdXml.ParseNumber(y) : null,
+                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()))).ToArray() ?? []);
+    }
+
+    public static OfdPage Parse(XDocument document) => new(document);
+
+    public static OfdPage Create(OfdId layerId, IEnumerable<TextObject> textObjects, Box? physicalBox = null)
+    {
+        layerId.Validate();
+        physicalBox?.Validate();
+        var layer = OfdXml.Element("Layer", new XAttribute("ID", layerId));
+        foreach (var text in textObjects)
+        {
+            text.Id.Validate();
+            text.Font.Validate();
+            text.Boundary.Validate();
+            if (!double.IsFinite(text.Size) || text.Size <= 0) throw new ArgumentOutOfRangeException(nameof(textObjects), "Text size must be positive and finite.");
+            layer.Add(OfdXml.Element("TextObject", new XAttribute("ID", text.Id), new XAttribute("Boundary", text.Boundary),
+                new XAttribute("Font", text.Font), new XAttribute("Size", OfdXml.Number(text.Size)),
+                text.Codes.Select(c => OfdXml.Element("TextCode",
+                    c.X is null ? null : new XAttribute("X", OfdXml.Number(c.X.Value)),
+                    c.Y is null ? null : new XAttribute("Y", OfdXml.Number(c.Y.Value)),
+                    c.DeltaX is null ? null : new XAttribute("DeltaX", c.DeltaX),
+                    c.DeltaY is null ? null : new XAttribute("DeltaY", c.DeltaY), c.Text))));
+        }
+        return new OfdPage(OfdXml.Document(OfdXml.Element("Page",
+            physicalBox is null ? null : OfdXml.Element("Area", OfdXml.Element("PhysicalBox", physicalBox)),
+            OfdXml.Element("Content", layer))));
+    }
+}
+
+public static class OfdResources
+{
+    public static XDocument CreateFonts(IEnumerable<FontResource> fonts, string baseLocation = "Res")
+    {
+        var items = fonts.ToArray();
+        foreach (var font in items)
+        {
+            font.Id.Validate();
+            ArgumentException.ThrowIfNullOrWhiteSpace(font.FontName);
+        }
+        return OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", baseLocation), OfdXml.Element("Fonts", items.Select(f =>
+            OfdXml.Element("Font", new XAttribute("ID", f.Id), new XAttribute("FontName", f.FontName),
+                f.FamilyName is null ? null : new XAttribute("FamilyName", f.FamilyName),
+                f.FontFile is null ? null : OfdXml.Element("FontFile", f.FontFile))))));
+    }
+
+    public static IReadOnlyList<FontResource> ReadFonts(XDocument document) => Array.AsReadOnly(
+        OfdXml.RequireRoot(document, "Res").Element(OfdXml.Namespace + "Fonts")?.Elements(OfdXml.Namespace + "Font")
+            .Select(f => new FontResource(OfdId.Parse(f.RequireAttribute("ID")), f.RequireAttribute("FontName"),
+                (string?)f.Attribute("FamilyName"), (string?)f.Element(OfdXml.Namespace + "FontFile"))).ToArray() ?? []);
+}

@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "note": "Reviewed bounded per-file adaptations. No Complete status. Test-function evidence identifies scope; Java API/behavior parity remains pending.",
+  "modules": {
+    "ofdrw-core": {
+      "status": "Partial",
+      "notes": "Initial .NET XML/value/document/page/text/font-resource subset. Most of the 174 upstream files remain unported; no Java API parity claim."
+    },
+    "ofdrw-pkg": {
+      "status": "Partial",
+      "notes": "Initial safe ZIP/package-path/building foundation. Upstream virtual-container hierarchy remains pending."
+    },
+    "ofdrw-reader": {
+      "status": "Partial",
+      "notes": "Initial document/page metadata, package resource paths and direct text extraction. Templates, signatures, annotations, images and advanced extraction remain pending."
+    }
+  },
+  "files": {
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_Box.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/BasicTypes.cs",
+      "target_symbols": [
+        "Box"
+      ],
+      "notes": "Finite positive-size rectangular values and invariant lexical conversion. Mutable Java API, unions and complete ST_Box behavior remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "BoxCulture",
+            "InvalidBasicTypes",
+            "NumberPrecision",
+            "DefaultValueTypes"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_ID.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/BasicTypes.cs",
+      "target_symbols": [
+        "OfdId"
+      ],
+      "notes": "Positive uint IDs and lexical parsing. Upstream mutable/inheritance API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "InvalidBasicTypes",
+            "DefaultValueTypes",
+            "WriterStructure"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_RefID.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/BasicTypes.cs",
+      "target_symbols": [
+        "OfdId"
+      ],
+      "notes": "References reuse positive OfdId; separate Java ST_RefID type/API and complete reference semantics remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "InvalidBasicTypes",
+            "WriterStructure",
+            "DefaultValueTypes"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/Const.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/OfdXml.cs",
+      "target_symbols": [
+        "OfdXml.Namespace"
+      ],
+      "notes": "Only OFD 2016 namespace constant adapted. Other upstream constants remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "XmlNamespace",
+            "RootModel"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/OFDElement.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/OfdXml.cs",
+      "target_symbols": [
+        "OfdXml.Element",
+        "OfdXml.RequireRoot",
+        "OfdXml.RequireElement"
+      ],
+      "notes": "Namespace-aware element construction/selection and bounded XML I/O. Java fluent DOM proxy API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "XmlNamespace",
+            "RootModel",
+            "PageSnapshot"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/OFD.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "OfdRoot"
+      ],
+      "notes": "OFD version/type and ordered document entries. Full fluent API and arbitrary extension serialization remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "RootModel",
+            "UpstreamFixture",
+            "MultipleDocuments"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/DocBody.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "DocumentBody"
+      ],
+      "notes": "DocumentInfo, DocRoot and optional Signatures location. Signature processing and remaining fields/API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "RootModel",
+            "MultipleDocuments"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/CT_DocInfo.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "DocumentInfo"
+      ],
+      "notes": "DocID/title/author/creator/creatorVersion/creationDate subset. Remaining metadata and Java API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "RootModel",
+            "UpstreamFixture",
+            "WriterRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/Document.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "OfdDocument"
+      ],
+      "notes": "CommonData subset and ordered page/resource locations. Remaining document structures and Java API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "MultipleDocuments",
+            "WriterStructure",
+            "IncompleteDocuments"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_CommonData.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "OfdDocument.MaxUnitId",
+        "OfdDocument.DefaultPageBox",
+        "OfdDocument.PublicResources",
+        "OfdDocument.DocumentResources"
+      ],
+      "notes": "MaxUnitID, optional physical page box and resource lists. Templates, draw-parameter defaults and complete API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "WriterStructure",
+            "DefaultArea",
+            "TemplateArea"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_PageArea.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "OfdDocument.DefaultPageBox"
+      ],
+      "notes": "PhysicalBox subset only; ApplicationBox/ContentBox/BleedBox and full page-area inheritance remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "WriterRoundTrip",
+            "DefaultArea",
+            "TemplateArea"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageTree/Pages.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "OfdDocument.Pages"
+      ],
+      "notes": "Ordered page-reference list with duplicate-ID validation. Java container mutation API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "MultipleDocuments",
+            "WriterStructure",
+            "ReaderIndexes"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageTree/Page.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "PageReference"
+      ],
+      "notes": "ID and BaseLoc fields only; complete Java element API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "MultipleDocuments",
+            "WriterStructure"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/Page.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "OfdPage"
+      ],
+      "notes": "Defensive XML snapshot, optional physical box, template detection and limited text projection. Rendering/templates/general object model remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "PageSnapshot",
+            "NestedPageText",
+            "TemplateArea",
+            "WriterRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/Content.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "OfdPage.Create",
+        "OfdPage.TextObjects"
+      ],
+      "notes": "Create one text layer and enumerate text under Content in XML order. General content/layer mutation API remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "NestedPageText",
+            "BlankPage",
+            "WriterStructure"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/CT_Layer.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "OfdPage.Create"
+      ],
+      "notes": "Generate one Layer ID for fixed text; no complete layer type/style/draw-parameter or Java API adaptation.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "WriterStructure",
+            "NestedPageText"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/TextObject.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "TextObject",
+        "OfdPage"
+      ],
+      "notes": "ID, boundary, font, size and TextCode projection/serialization. Transforms, clipping, color, shaping and other attributes remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "NestedPageText",
+            "WriterStructure",
+            "WriterRoundTrip",
+            "WriterValidation"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/text/TextCode.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "TextCode"
+      ],
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "NestedPageText",
+            "WriterRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/Res.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "OfdResources"
+      ],
+      "notes": "Fonts collection subset; BaseLoc written on creation. Other resources and full location-resolution/Java API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "WriterStructure"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/text/font/CT_Font.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageModels.cs",
+      "target_symbols": [
+        "FontResource",
+        "OfdResources"
+      ],
+      "notes": "ID, FontName, FamilyName and FontFile metadata only. Embedded font parsing, metrics/flags and other font fields remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "WriterStructure",
+            "DefaultValueTypes"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-pkg/src/main/java/org/ofdrw/pkg/tool/SAXReaderFactory.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/OfdXml.cs",
+      "target_symbols": [
+        "OfdXml.Load",
+        "OfdXml.Parse"
+      ],
+      "notes": "Secure .NET XML reader factory equivalent with prohibited DTD/resolver and character bounds. Java SAX/dom4j API not reproduced.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "XmlDtd",
+            "XmlLimit",
+            "PackageXmlLimit"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceLocator.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Packaging/PackagePath.cs",
+      "target_symbols": [
+        "PackagePath.Resolve",
+        "PackagePath.Directory"
+      ],
+      "notes": "Bounded package-relative/absolute path semantics used by OfdReader. Complete stateful upstream locator/container navigation remains pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "RelativePaths",
+            "UnsafePaths",
+            "MultipleDocuments",
+            "UpstreamFixture"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/OfdReader.cs",
+      "target_symbols": [
+        "OfdReader"
+      ],
+      "notes": "Open/dispose packages, document/page counts/paths/boxes and resource-location lists. Templates, signatures, annotations, images, attachments and full API remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "MultipleDocuments",
+            "ReaderIndexes",
+            "TemplateArea",
+            "IncompleteDocuments"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ContentExtractor.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/OfdReader.cs",
+      "target_symbols": [
+        "OfdReader.GetPageText",
+        "OfdReader.ExtractText"
+      ],
+      "notes": "Direct TextCode values in XML order. Region/keyword/layout/semantic reading order and image extraction remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UpstreamFixture",
+            "NestedPageText",
+            "BlankPage",
+            "WriterRoundTrip"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ZipUtil.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs",
+      "target_symbols": [
+        "OfdPackage",
+        "PackageLimits"
+      ],
+      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/Program.cs",
+          "test_functions": [
+            "UnsafeZipEntries",
+            "DuplicateZip",
+            "EntryLimits",
+            "ArchiveLimit",
+            "DirectoryCounts",
+            "BuilderParts",
+            "DeterministicOutput"
+          ]
+        }
+      ],
+      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity.",
+      "additional_targets": [
+        {
+          "path": "src/Ofdrw.Packaging/ZipDirectoryGuard.cs",
+          "symbols": [
+            "ZipDirectoryGuard"
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Packaging/OfdPackageBuilder.cs",
+          "symbols": [
+            "OfdPackageBuilder"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "plugins": [
+    {
+      "pom": "pom.xml",
+      "group_id": "org.apache.maven.plugins",
+      "artifact_id": "maven-source-plugin",
+      "version_declared": "3.3.0",
+      "version_effective": "3.3.0",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.maven.plugins",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "maven-source-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.3.0",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "executions",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "execution",
+                "text": "",
+                "attributes": {},
+                "children": [
+                  {
+                    "tag": "id",
+                    "text": "attach-sources",
+                    "attributes": {},
+                    "children": []
+                  },
+                  {
+                    "tag": "goals",
+                    "text": "",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "tag": "goal",
+                        "text": "jar-no-fork",
+                        "attributes": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "group_id": "org.apache.maven.plugins",
+      "artifact_id": "maven-javadoc-plugin",
+      "version_declared": "3.6.3",
+      "version_effective": "3.6.3",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.maven.plugins",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "maven-javadoc-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.6.3",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "executions",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "execution",
+                "text": "",
+                "attributes": {},
+                "children": [
+                  {
+                    "tag": "id",
+                    "text": "attach-javadocs",
+                    "attributes": {},
+                    "children": []
+                  },
+                  {
+                    "tag": "goals",
+                    "text": "",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "tag": "goal",
+                        "text": "jar",
+                        "attributes": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "configuration",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "doclint",
+                "text": "none",
+                "attributes": {},
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "group_id": "org.apache.maven.plugins",
+      "artifact_id": "maven-gpg-plugin",
+      "version_declared": "3.1.0",
+      "version_effective": "3.1.0",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.maven.plugins",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "maven-gpg-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.1.0",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "executions",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "execution",
+                "text": "",
+                "attributes": {},
+                "children": [
+                  {
+                    "tag": "id",
+                    "text": "sign-artifacts",
+                    "attributes": {},
+                    "children": []
+                  },
+                  {
+                    "tag": "phase",
+                    "text": "verify",
+                    "attributes": {},
+                    "children": []
+                  },
+                  {
+                    "tag": "goals",
+                    "text": "",
+                    "attributes": {},
+                    "children": [
+                      {
+                        "tag": "goal",
+                        "text": "sign",
+                        "attributes": {},
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "configuration",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "passphraseServerId",
+                "text": "gpg.passphrase",
+                "attributes": {},
+                "children": []
+              },
+              {
+                "tag": "gpgArguments",
+                "text": "",
+                "attributes": {},
+                "children": [
+                  {
+                    "tag": "arg",
+                    "text": "--pinentry-mode",
+                    "attributes": {},
+                    "children": []
+                  },
+                  {
+                    "tag": "arg",
+                    "text": "loopback",
+                    "attributes": {},
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "group_id": "org.apache.maven.plugins",
+      "artifact_id": "maven-surefire-plugin",
+      "version_declared": "3.2.5",
+      "version_effective": "3.2.5",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.maven.plugins",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "maven-surefire-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.2.5",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "configuration",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "skipTests",
+                "text": "${skipTests}",
+                "attributes": {},
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "group_id": "org.apache.maven.plugins",
+      "artifact_id": "maven-compiler-plugin",
+      "version_declared": "3.12.1",
+      "version_effective": "3.12.1",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.maven.plugins",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "maven-compiler-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.12.1",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "configuration",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "source",
+                "text": "${maven.compiler.source}",
+                "attributes": {},
+                "children": []
+              },
+              {
+                "tag": "target",
+                "text": "${maven.compiler.target}",
+                "attributes": {},
+                "children": []
+              },
+              {
+                "tag": "encoding",
+                "text": "${project.build.sourceEncoding}",
+                "attributes": {},
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "group_id": "org.sonatype.central",
+      "artifact_id": "central-publishing-maven-plugin",
+      "version_declared": "0.12.0",
+      "version_effective": "0.12.0",
+      "xml_path": "/project/build/plugins/plugin",
+      "xml_tree": {
+        "tag": "plugin",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.sonatype.central",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "central-publishing-maven-plugin",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "0.12.0",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "extensions",
+            "text": "true",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "configuration",
+            "text": "",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "publishingServerId",
+                "text": "central",
+                "attributes": {},
+                "children": []
+              },
+              {
+                "tag": "autoPublish",
+                "text": "true",
+                "attributes": {},
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

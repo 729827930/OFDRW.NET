@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "counts": {
+    "modules": 14,
+    "main_java_files": 570,
+    "test_java_files": 258,
+    "non_java_src_files": 137,
+    "pom_files": 15,
+    "dependency_declarations": 92,
+    "build_plugin_declarations": 6,
+    "profile_declarations": 0,
+    "main_file_status_counts": {
+      "Pending": 545,
+      "Partial": 25,
+      "Complete": 0
+    },
+    "external_direct_coordinates": [
+      "com.itextpdf:font-asian:7.2.6",
+      "com.itextpdf:kernel:7.2.6",
+      "com.itextpdf:layout:7.2.6",
+      "com.twelvemonkeys.imageio:imageio-tiff:3.13.0",
+      "commons-io:commons-io:2.16.1",
+      "jaxen:jaxen:1.2.0",
+      "net.lingala.zip4j:zip4j:2.11.3",
+      "org.apache.commons:commons-compress:1.28.0",
+      "org.apache.logging.log4j:log4j-slf4j-impl:2.16.0",
+      "org.apache.pdfbox:fontbox:2.0.27",
+      "org.apache.pdfbox:jbig2-imageio:3.0.3",
+      "org.apache.pdfbox:pdfbox:2.0.27",
+      "org.apache.xmlgraphics:batik-all:1.19",
+      "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "org.bouncycastle:bcprov-jdk18on:1.85",
+      "org.dom4j:dom4j:2.1.4",
+      "org.junit.jupiter:junit-jupiter-api:5.5.2",
+      "org.slf4j:slf4j-api:1.7.36",
+      "org.ujmp:ujmp-core:0.3.0"
+    ]
+  }
+}

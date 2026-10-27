@@ -1,0 +1,87 @@
+# Dependency and license audit
+
+The current .NET runtime implementation uses the .NET base class library and has no external NuGet runtime dependencies. The Java coordinates below describe the pinned upstream baseline; they are not dependencies selected for the .NET port. Audit tooling uses Python standard-library modules and public Maven Central URLs.
+
+Audit date: 2026-10-27 UTC. Baseline: `cfff87a210109080fbdf2bdf4025da5c3a70d3a3`, root POM version 2.5.0. [All POM declarations](inventory/pom-dependencies.json), [complete POM structures/properties](inventory/poms.json), [published POM/license evidence](inventory/dependency-licenses.json) and [structured review findings](inventory/license-review.json) are retained for inspection.
+
+## Evidence levels
+
+“Declared” is the exact published POM's license metadata, following its published parent when necessary. “Text observed” means a license/notice or sample source-file header was independently fetched from the exact artifact and read; it is stronger than metadata, but does not establish rights for every file, bundled font, transitive dependency or modified copy. Sample headers cover the named source file only. A license identifier in this document is an audit classification, not a claim that the full dependency graph or a future redistribution has been approved.
+
+All 19 direct external coordinates and six build plugins had published POMs retrieved, including parent inheritance (47 distinct POMs total). The audit does **not** resolve Maven transitives, run vulnerability scanning, inspect every class's provenance, or produce a complete distributable SBOM. Full transitive and chosen .NET replacement audits remain pending.
+
+## All direct external Java coordinates
+
+Module names below omit the `ofdrw-` prefix. Scope is `compile` unless marked `test`. Raw version expressions, effective versions, optionality and declaration source are recorded per POM in the machine inventory. `font-asian` needs per-file review; it must not be simplified to one blanket license based on iText branding.
+
+| Exact coordinate | Declared license | Independently observed evidence / outstanding review | Direct modules and scope |
+| --- | --- | --- | --- |
+| `com.itextpdf:font-asian:7.2.6` | Various licenses (see individual files) | POM retrieved; source JAR URL 404; binary inspected for named notice entries and none found. Individual data/font licenses remain **unverified**. | converter |
+| `com.itextpdf:kernel:7.2.6` | GNU AGPL v3 | Exact source header states AGPL/commercial choice; [iText's own licensing explanation](https://itextpdf.com/how-buy/AGPLv3-license) corroborates the model. No commercial license was checked or acquired. | converter; font (**optional**) |
+| `com.itextpdf:layout:7.2.6` | GNU AGPL v3 | Exact source header states AGPL/commercial choice; full redistribution review pending. | converter |
+| `com.twelvemonkeys.imageio:imageio-tiff:3.13.0` | The BSD License | Exact source header has BSD-style three-condition text. Full bundle/transitives pending. | layout |
+| `commons-io:commons-io:2.16.1` | Apache-2.0 | Exact source JAR `LICENSE.txt` and `NOTICE.txt` retained. Additional included notices need preservation when applicable. | pkg, font, full, reader, archive |
+| `jaxen:jaxen:1.2.0` | BSD License 2.0 (publisher's label) | Exact source header and [tagged project license](https://github.com/jaxen-xpath/jaxen/blob/v1.2.0/LICENSE.txt) show BSD-style terms including non-endorsement; do not infer “BSD-2-Clause” from the POM label. | core |
+| `net.lingala.zip4j:zip4j:2.11.3` | Apache License 2.0 | Exact source header names Apache-2.0; full bundle review pending. | pkg |
+| `org.apache.commons:commons-compress:1.28.0` | Apache-2.0 | Exact source JAR license and notice text retained. Included third-party notices require review. | reader |
+| `org.apache.logging.log4j:log4j-slf4j-impl:2.16.0` | Apache License 2.0 | Exact source JAR license and notice text retained. Historical version recorded, no current security clearance implied. | converter (**test**) |
+| `org.apache.pdfbox:fontbox:2.0.27` | Apache License 2.0 | Exact source JAR license and notice retained. This is distinct from copied parser source described as PDFBox 3.0.0. | font, converter |
+| `org.apache.pdfbox:jbig2-imageio:3.0.3` | Apache License 2.0 | Exact source JAR license and notice retained; decoder behavior/native replacement review pending. | reader |
+| `org.apache.pdfbox:pdfbox:2.0.27` | Apache License 2.0 | Exact source JAR license and notice retained; fonts/data/transitive notices require review. | converter |
+| `org.apache.xmlgraphics:batik-all:1.19` | Apache License 2.0 | Source JAR URL 404; exact binary JAR license/notice and icon-license text retained separately. Binary not incorporated into the port. | converter |
+| `org.bouncycastle:bcpkix-jdk18on:1.85` | No POM license declaration found | Exact source JAR `META-INF/LICENSE.md` is MIT; publisher [license text](https://www.bouncycastle.org/license.html) corroborates this. | gm |
+| `org.bouncycastle:bcprov-jdk18on:1.85` | No POM license declaration found | Exact source JAR MIT notice plus `org/bouncycastle/LICENSE.java` retained. Full provider provenance/algorithm coverage pending. | core, sign, gm, converter, crypto |
+| `org.dom4j:dom4j:2.1.4` | “Plexus” (publisher's label) | [Exact tagged project license](https://github.com/dom4j/dom4j/blob/version-2.1.4/LICENSE) contains custom DOM4J terms, including naming/credit conditions. Do not relabel as MIT/Apache based on metadata. | core |
+| `org.junit.jupiter:junit-jupiter-api:5.5.2` | Eclipse Public License v2.0 | Exact source JAR EPL-2.0 and subcomponent notice text retained. | core, pkg, layout, font, reader, sign, gm, converter, crypto, tool, graphics2d, archive (**all test**) |
+| `org.slf4j:slf4j-api:1.7.36` | MIT | Exact source header includes MIT grant and disclaimer. | layout, font, reader |
+| `org.ujmp:ujmp-core:0.3.0` | GNU Lesser General Public License; URL names v3 | Exact source JAR `LICENSE.TXT` contains LGPL v3 and `NOTICE.TXT` is retained. An alternative implementation of the required matrix operations is a concrete option; no replacement was selected. | converter |
+
+The converter's iText `kernel`, `layout` and `font-asian` dependencies are mandatory compile dependencies. Only the font module's `kernel` dependency is optional. Maven optionality does not grant a license exemption. JUnit in the reader POM omits its scope locally but inherits `test` from root dependency management.
+
+## Dependency management and properties
+
+The root declares these six managed coordinates. Managed declarations alone do not add dependencies; child declarations opt into them.
+
+| Managed coordinate | Raw version | Effective version | Managed scope |
+| --- | --- | --- | --- |
+| `org.junit.jupiter:junit-jupiter-api` | `5.5.2` | 5.5.2 | test |
+| `org.bouncycastle:bcprov-jdk18on` | `${bc.version}` | 1.85 | compile default |
+| `org.bouncycastle:bcpkix-jdk18on` | `${bc.version}` | 1.85 | compile default |
+| `commons-io:commons-io` | `2.16.1` | 2.16.1 | compile default |
+| `org.apache.pdfbox:fontbox` | `${fontbox.version}` | 2.0.27 | compile default |
+| `org.slf4j:slf4j-api` | `${slf4j.version}` | 1.7.36 | compile default |
+
+Root properties are `project.build.sourceEncoding=UTF-8`, `maven.compiler.encoding=UTF-8`, `java.version=1.8`, `maven.compiler.source=1.8`, `maven.compiler.target=1.8`, `bc.version=1.85`, `fontbox.version=2.0.27`, `slf4j.version=1.7.36`, and `skipTests=true`. Converter adds `pdfbox.version=2.0.27` and `itext.version=7.2.6`; font adds `itext.version=7.2.6`; layout restates UTF-8 and Java 1.8; crypto/tool/graphics2d restate Java 8. Every raw/effective property is retained in `poms.json`. Internal module dependencies resolve `${project.version}` to 2.5.0; 44 internal direct declarations are recorded, including a test-only layout dependency in archive.
+
+There are no profile, exclusion, system-path, classifier or plugin-dependency declarations in the audited POMs. The generator records these fields explicitly so later upstream additions are visible. This is a source-POM model for this fixed tree, not an invocation of Maven's effective-POM builder with environment/settings/super-POM defaults.
+
+## All Java build plugins
+
+All six are declared in the root build and inherited by children under Maven rules. Each exact published plugin POM declares Apache-2.0 (directly or through its parent); full plugin transitives and source/binary notices remain pending. These plugins are Java build/release tooling, not .NET runtime dependencies.
+
+| Coordinate | Role |
+| --- | --- |
+| `org.apache.maven.plugins:maven-source-plugin:3.3.0` | Attach source JAR (`jar-no-fork`) |
+| `org.apache.maven.plugins:maven-javadoc-plugin:3.6.3` | Attach Javadocs, doclint disabled |
+| `org.apache.maven.plugins:maven-gpg-plugin:3.1.0` | Sign artifacts during verify; references Maven server configuration, which this audit does not read |
+| `org.apache.maven.plugins:maven-surefire-plugin:3.2.5` | Test execution configured from `${skipTests}`, default **true** |
+| `org.apache.maven.plugins:maven-compiler-plugin:3.12.1` | Java source/target/encoding |
+| `org.sonatype.central:central-publishing-maven-plugin:0.12.0` | Publishing extension, `autoPublish=true`; never invoked by the inventory audit |
+
+Because upstream skips tests by default, an upstream build success alone would not establish upstream test success. No Java release/publishing plugin is invoked here.
+
+## Copied source and fixture rights
+
+Preserve the upstream MIT [LICENSE](../LICENSE) and `Copyright (c) 2020 Quan guanyu`. Keep third-party notices separate; do not replace them with the root MIT license.
+
+The following source-level evidence affects later migration even if the corresponding Maven dependency is removed:
+
+- The font parser [README at the pinned commit](https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-font/src/main/java/org/ofdrw/converter/font/README.md) says it is adapted from PDFBox v3.0.0. Multiple classes retain Apache headers, and several explicitly mention Batik-derived glyph code.
+- `ItextOpenTypeParser.java` and `ItextTrueTypeFont.java` in converter explicitly identify iText 7.1.13 source as their origin. The declared runtime dependency is 7.2.6. Their exact copied-code provenance, original notices and licensing must be reviewed before adaptation; removing the Maven declaration does not resolve copied-code provenance.
+- `OFDGraphics2DDrawParam.java` identifies a Batik-derived font-render-context method. `Type1SegSplitParser.java` identifies a Guava-derived helper. Exact origins/versions and applicable notices remain pending. The complete observed header/copied-code hint list is [source-provenance.json](inventory/source-provenance.json); it is a targeted text scan, not proof that no other copied code exists.
+
+Seven standalone font files exist under upstream test resources: `simhei-cut1.ttf`, `NotoSerifCJKsc-Regular.otf`, `仿宋_GB2312_subset.ttf`, `NotoSerifCJKsc-Medium.otf`, `font_10.ttf`, `font_13132_0_edit.ttf`, and `type1_cff.otf`. Their paths and hashes are in [source-assets.json](inventory/source-assets.json). No per-file font license was found in the audited upstream tree. Names alone do not prove identity or embedding/redistribution rights. These files are not copied into the initial .NET fixtures. Embedded fonts/images in OFD/PDF fixture archives have not been exhaustively inspected and remain unverified.
+
+## .NET adaptation decisions still required
+
+Use the BCL for bounded XML/ZIP/filesystem/numeric work already in scope. Before adding fonts, graphics, PDF, image decoders or cryptographic providers, record the exact .NET package/native artifact and version, primary license text and notices, transitives, platform support, redistribution model and behavior evidence. iText's [AGPL/commercial model](https://itextpdf.com/how-buy) and UJMP's observed LGPLv3 text require an explicit implementation/licensing decision for any later use or derived code. No commercial entitlements or blanket third-party redistribution clearance are asserted by this foundation.

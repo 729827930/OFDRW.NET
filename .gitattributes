@@ -1,0 +1,8 @@
+* text=auto
+*.sln text eol=lf
+*.cs text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.csv text eol=lf
+# Published license/POM evidence must retain publisher bytes and hashes.
+docs/inventory/license-evidence/** -text -whitespace

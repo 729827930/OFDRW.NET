@@ -1,0 +1,66 @@
+# Migration scope and roadmap
+
+The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct text extraction and writing fixed-position text. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
+
+## All upstream modules
+
+`Partial` describes a bounded foundation with substantial remaining work. `Pending` means the module's upstream behavior has not been ported and validated. No module is complete. Main and test counts are source-file counts, not feature or API percentages.
+
+| Upstream module | Main Java | Test Java | Status | .NET adaptation and remaining work |
+| --- | ---: | ---: | --- | --- |
+| `ofdrw-core` | 174 | 87 | Partial | `Ofdrw.Core`: secure XML/namespace handling, value types and selected document/page/text/font-resource structures. Actions, annotations, attachments, outlines, templates, composite/image/path objects, colors, gradients, clipping, signatures, encryption, extensions, permissions and versions remain. |
+| `ofdrw-pkg` | 14 | 15 | Partial | `Ofdrw.Packaging`: package paths, safe ZIP access and building. Upstream `VirtualContainer`, directory hierarchy, element cache, namespace rewriting and specialized directories remain. |
+| `ofdrw-layout` | 76 | 38 | Pending | Rebuild pagination, line breaking, text shaping, box layout, tables, attachments, canvas, event callbacks, custom elements and resource placement. Current fixed-position writer is not the layout engine. |
+| `ofdrw-font` | 23 | 1 | Pending | Adapt font resolution, metrics, TrueType/OpenType/TTC/CFF/Type1 parsing and glyph outlines, including incomplete subset fonts. Retain Apache-derived provenance; resolve optional iText adapter policy. |
+| `ofdrw-full` | 1 | 0 | Pending | This Java module contains `Keep.java` plus aggregate dependencies. Design a .NET convenience package only after constituent packages exist. Upstream aggregate does not directly include `crypto` or `archive`; do not equate it to all 14 modules. |
+| `ofdrw-reader` | 27 | 12 | Partial | `Ofdrw.Reader`: initial metadata, resource locations and direct text extraction. Template inheritance, draw parameters, clipping/region extraction, keywords/positions, seal documents, annotations, images and complete resource management remain. |
+| `ofdrw-sign` | 36 | 23 | Pending | Signing/verification containers, signature byte ranges, incremental updates, seal appearance, algorithms, providers and interoperable validation. |
+| `ofdrw-gv` | 1 | 0 | Pending | `GlobalVar` reports 2.4.0 while root Maven version is 2.5.0. Define .NET assembly/package version policy explicitly; do not advertise Java global-version parity. |
+| `ofdrw-gm` | 51 | 11 | Pending | Certificates, PEM/PKCS#12, SM2/SM3/SM4, ASN.1 and SES v1/v4/v5. Requires byte-level known-answer vectors and provider/version review. |
+| `ofdrw-converter` | 86 | 51 | Pending | PDF import/export, image rendering, HTML/SVG, display lists, styles, blends, glyph transforms and font handling. Choose .NET rendering/PDF backends after technical and license review. |
+| `ofdrw-crypto` | 17 | 5 | Pending | Document encryption, decryption/protection, provider interfaces and cryptographic packaging. Separate these from ZIP encryption. |
+| `ofdrw-tool` | 6 | 4 | Pending | Merge and delete pages, rebase IDs and locations, deduplicate resources, preserve document references and handle invalidated signatures. |
+| `ofdrw-graphics2d` | 7 | 4 | Pending | Java AWT `Graphics2D` recording semantics, transforms, curves, clipping, paint, strokes, compositing and text metrics need a platform-neutral .NET drawing model. |
+| `ofdrw-archive` | 51 | 7 | Pending | Archival rule checking and conversion handlers, including fonts, color profiles, multimedia, layers, external resources, permissions, signatures and encryption. Rule coverage is distinct from formal conformance certification. |
+| **Total** | **570** | **258** | **3 Partial / 11 Pending** | **25 Partial / 545 Pending / 0 Complete per-file mappings.** |
+
+The [per-file JSON](inventory/java-main-files.json) and [CSV](inventory/java-main-files.csv) enumerate every main file, including repeated names in different Java packages. Initial .NET types may combine or split upstream concepts, so file counts are not a completion metric. Upstream tests are indexed for later adaptation; they have not all been translated or run by the inventory audit.
+
+The 25 partial entries cover 20 core files, package `SAXReaderFactory`, and reader `OFDReader`, `ResourceLocator`, `ContentExtractor` and `ZipUtil`. [migration-status.json](inventory/migration-status.json) records exact C# paths/symbols, bounded behavior and named test functions for each. The namespace/DOM mapping covers selected XML operations, the content/layer mapping covers fixed-text creation and projection, and the ZIP mapping covers bounded package I/O; their broader Java APIs remain pending.
+
+## Foundation boundary
+
+The initial `Ofdrw.Writer.FixedDocumentBuilder` emits selected fixed-position text and package metadata. Reading text does not prove visual fidelity, layout parity, embedded-font handling or support for every OFD text encoding. Resource-path resolution does not implement font decoding or a renderer. Unknown/unsupported content must remain explicitly unsupported; future features require working behavior, not methods that silently return empty results.
+
+Model parsing requires the OFD namespace `http://www.ofdspec.org/2016`; unqualified or foreign-namespace roots are rejected rather than repaired. The foundation reader handles bounded classic single-disk ZIP archives. ZIP64 and multi-disk archives explicitly throw `NotSupportedException`. These restrictions differ from the broader upstream library and must remain visible to callers.
+
+The first release should document the XML elements/attributes it reads and writes, reject unsafe ZIP/XML input, and provide stable errors for invalid packages. Security limits need tests for entry traversal, duplicate normalized entries, oversized/decompression-ratio input, malformed XML, entity expansion and references escaping package boundaries. Preserving arbitrary unsupported content during read-modify-write is a separate behavior to design and test.
+
+## Phases and acceptance evidence
+
+| Phase | Work and dependency order | Acceptance evidence before calling it complete |
+| --- | --- | --- |
+| 0: audited baseline and foundation | Pin source; retain license; index all modules/files/dependencies; implement Core → Packaging → Reader and bounded fixed-text Writer. | Reproducible inventory; documented source provenance; .NET build/tests; metadata/text reading from an attributed upstream fixture; independent Java-reader opening of generated output when available. A local .NET round trip alone does not prove Java interoperability. |
+| 1: document model and package fidelity | Complete core basic types, resources, references, document/page hierarchy, templates, draw parameters, annotations and attachments; port package directory semantics and reader resource resolution. | Every migrated API linked to a per-file mapping; schema/semantic XML assertions; multi-document and nested-reference fixtures; round trips preserve supported data; deterministic error/ownership behavior. |
+| 2: fonts and drawing | Approve a platform-neutral backend; implement font metrics/shaping, path/image objects, transforms, clipping, paint, transparency and display-list semantics. | Licensed fonts plus subset/CFF/TTC/Type1 vectors; glyph-position/metrics assertions; headless Linux and Windows tests; image-diff baselines with stated tolerance, DPI and font versions. Resolve Apache/iText copied-code provenance first. |
+| 3: layout and converters | Build layout atop Phase 2; implement pagination/tables/canvas; add independent PDF, image, HTML and SVG adapters with explicit capability tables. | Golden page breaks and geometry; text extraction checks; image/PDF visual comparisons; clipped/rotated/transformed text, CJK and glyph substitutions; documented PDF backend license/redistribution decision. |
+| 4: GM, signatures and encryption | Port ASN.1/SES/certificates, then sign/verify and document encryption/protection through a reviewed provider interface. | Public deterministic test keys; SM2/SM3/SM4 known-answer vectors; DER and signed-byte equality; upstream-generated signature verification in .NET and reverse verification; tamper/expiry/algorithm tests. No claims of regulatory or cryptographic certification from these tests. |
+| 5: manipulation, archival checks and packaging | Implement merge/delete ID/resource rebasing, archival rule checking/conversion and aggregate package; release only supported functionality. | Merge/delete reference-integrity tests; explicit signature invalidation policy; rule-by-rule archival fixtures; compatibility matrix, transitive license notices, package smoke tests and independent review of completion claims. |
+
+Phase 4 can progress alongside drawing once model/package semantics are stable. It still has its own acceptance evidence. A later upstream bug fix should be assessed against the immutable baseline, adapted with a regression fixture and recorded in the per-file status evidence.
+
+## Concrete adaptation risks
+
+| Area | Evidence in pinned source | Required .NET design decision |
+| --- | --- | --- |
+| XML/object model | dom4j/Jaxen fluent element wrappers and `ST_*` serialized value types | Use secure .NET XML parsing, preserve namespace and lexical formats, define invariant numeric/date formatting and element ordering. Do not assume `XElement` serialization is byte-identical where signatures are involved. |
+| ZIP/package behavior | zip4j, Commons Compress and temporary virtual directories | BCL ZIP APIs need explicit package-relative reference normalization, archive limits and lifetime/stream ownership policy. ZIP metadata/encryption behavior is not automatically equivalent. |
+| Fonts | FontBox 2.0.27 dependency; README says parser adapted from PDFBox 3.0.0; AWT font metrics; modified iText 7.1.13 parser source | Distinguish dependency version from copied-source origin. Support malformed/subset fonts deliberately, bound table reads, define fallback/shaping behavior, and acquire per-font embedding/distribution rights. |
+| Graphics | AWT `Graphics2D`, Batik, affine transforms, paths, blends and clipping | Define units, matrix order, winding rules, stroke scaling, alpha/premultiplication, font metrics and image color conversion. Backend evaluation must include headless cross-platform execution and any native deployment/license requirements. |
+| PDF | Separate PDFBox/iText exporters and PDFBox-based import, with direct mandatory iText converter dependencies | Keep adapters independently selectable; measure import/export feature coverage. Approve an actual .NET backend and its full license graph before adding it. No PDF engine has been chosen by this foundation. |
+| Cryptography | Bouncy Castle Java ASN.1/cert APIs, GM algorithms and SES versions | C# provider APIs and available algorithms differ. Define OIDs, encodings, SM2 user ID, signed byte boundaries, certificate validation and key handling; use provider-specific interoperability tests. No Java dependency version implies a matching .NET package version. |
+| Manipulation/archival | ID/path rewriting, many archival checks and conversion handlers | Rebase all references and resources, preserve unsupported content when promised, and report signature invalidation and rule violations rather than silently claiming archival compliance. |
+
+## Status update rule
+
+Record a concrete upstream path, .NET target, supported subset, evidence path/test and remaining behavior in `inventory/migration-status.json` before promoting a file to `Partial`. Promote to `Complete` only after reviewed upstream public API and behavior coverage, including errors, serialization and relevant interoperability. Regenerate the inventories and update this module table if status counts change. Module and file statuses are deliberately separate.

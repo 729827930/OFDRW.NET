@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Core/Ofdrw.Core.csproj" />
+    <ProjectReference Include="../Ofdrw.Packaging/Ofdrw.Packaging.csproj" />
+  </ItemGroup>
+</Project>

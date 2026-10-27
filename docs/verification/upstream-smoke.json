@@ -1,0 +1,32 @@
+{
+  "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "results": [
+    {
+      "upstreamPath": "ofdrw-layout/src/test/resources/helloworld.ofd",
+      "exitCode": 0,
+      "version": "1.0",
+      "pageCount": 1,
+      "literalTextRuns": 1,
+      "independentXmlPageCount": 1,
+      "pageCountMatched": true
+    },
+    {
+      "upstreamPath": "ofdrw-layout/src/test/resources/Page5.ofd",
+      "exitCode": 0,
+      "version": "1.0",
+      "pageCount": 5,
+      "literalTextRuns": 0,
+      "independentXmlPageCount": 5,
+      "pageCountMatched": true
+    },
+    {
+      "upstreamPath": "ofdrw-layout/src/test/resources/SplitParagraph.ofd",
+      "exitCode": 0,
+      "version": "1.2",
+      "pageCount": 2,
+      "literalTextRuns": 38,
+      "independentXmlPageCount": 2,
+      "pageCountMatched": true
+    }
+  ]
+}

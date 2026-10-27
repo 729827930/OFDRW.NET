@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "audit_date_utc": "2026-10-27",
+  "review_scope": "License declaration and bounded primary-text observation; no blanket clearance, transitive SBOM, legal conclusion, or package selection.",
+  "records": [
+    {
+      "coordinate": "com.itextpdf:font-asian:7.2.6",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Various licenses (see individual files)",
+          "url": null,
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Unverified per-file licenses; POM says Various licenses (see individual files).",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "com.itextpdf:kernel:7.2.6",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "AGPL/commercial licensing stated in exact source-file header. No commercial entitlement verified.",
+      "artifact_evidence": [
+        "license-evidence/headers/com.itextpdf_kernel_7.2.6.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "com.itextpdf:layout:7.2.6",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "GNU Affero General Public License v3",
+          "url": "http://www.fsf.org/licensing/licenses/agpl-3.0.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "AGPL/commercial licensing stated in exact source-file header. No commercial entitlement verified.",
+      "artifact_evidence": [
+        "license-evidence/headers/com.itextpdf_layout_7.2.6.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "com.twelvemonkeys.imageio:imageio-tiff:3.13.0",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "The BSD License",
+          "url": "https://github.com/haraldk/TwelveMonkeys#license",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "BSD-style three-condition grant observed in exact source-file header.",
+      "artifact_evidence": [
+        "license-evidence/headers/com.twelvemonkeys.imageio_imageio-tiff_3.13.0.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "commons-io:commons-io:2.16.1",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/commons-io_commons-io_2.16.1/META-INF/LICENSE.txt",
+        "license-evidence/notices/commons-io_commons-io_2.16.1/META-INF/NOTICE.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "jaxen:jaxen:1.2.0",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "BSD License 2.0",
+          "url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/master/LICENSE.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "BSD-style terms with non-endorsement observed; POM label BSD License 2.0 is not a BSD-2-Clause determination.",
+      "artifact_evidence": [
+        "license-evidence/headers/jaxen_jaxen_1.2.0.txt"
+      ],
+      "project_license_evidence": {
+        "source_url": "https://raw.githubusercontent.com/jaxen-xpath/jaxen/v1.2.0/LICENSE.txt",
+        "file": "license-evidence/project-licenses/jaxen_jaxen_1.2.0.txt",
+        "sha256": "4659c01f23055af4ed655eae57f227e07bc69b55bb4bebc44f6221079216a7ec",
+        "scope": "Exact project tag LICENSE text observed; entire artifact provenance not established."
+      },
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "net.lingala.zip4j:zip4j:2.11.3",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/headers/net.lingala.zip4j_zip4j_2.11.3.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.commons:commons-compress:1.28.0",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.apache.commons_commons-compress_1.28.0/META-INF/LICENSE.txt",
+        "license-evidence/notices/org.apache.commons_commons-compress_1.28.0/META-INF/NOTICE.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-slf4j-impl:2.16.0",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.apache.logging.log4j_log4j-slf4j-impl_2.16.0/META-INF/LICENSE",
+        "license-evidence/notices/org.apache.logging.log4j_log4j-slf4j-impl_2.16.0/META-INF/NOTICE"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-compiler-plugin:3.12.1",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-gpg-plugin:3.1.0",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-javadoc-plugin:3.6.3",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-source-plugin:3.3.0",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.maven.plugins:maven-surefire-plugin:3.2.5",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.pdfbox:fontbox:2.0.27",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.apache.pdfbox_fontbox_2.0.27/META-INF/LICENSE",
+        "license-evidence/notices/org.apache.pdfbox_fontbox_2.0.27/META-INF/NOTICE"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.pdfbox:jbig2-imageio:3.0.3",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.apache.pdfbox_jbig2-imageio_3.0.3/META-INF/LICENSE",
+        "license-evidence/notices/org.apache.pdfbox_jbig2-imageio_3.0.3/META-INF/NOTICE"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.pdfbox:pdfbox:2.0.27",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.apache.pdfbox_pdfbox_2.0.27/META-INF/LICENSE",
+        "license-evidence/notices/org.apache.pdfbox_pdfbox_2.0.27/META-INF/NOTICE"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.apache.xmlgraphics:batik-all:1.19",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Apache-2.0 text or source header observed; additional included notices require separate review.",
+      "artifact_evidence": [
+        "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/META-INF/NOTICE",
+        "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/META-INF/LICENSE",
+        "license-evidence/binary-notices/org.apache.xmlgraphics_batik-all_1.19/org/apache/batik/apps/svgbrowser/resources/LICENSE.icons.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "usage": "direct_dependency",
+      "declared_licenses": [],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "MIT license text observed in exact source JAR.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.bouncycastle_bcpkix-jdk18on_1.85/META-INF/LICENSE.md"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "usage": "direct_dependency",
+      "declared_licenses": [],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "MIT license text observed in exact source JAR.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.bouncycastle_bcprov-jdk18on_1.85/org/bouncycastle/LICENSE.java",
+        "license-evidence/notices/org.bouncycastle_bcprov-jdk18on_1.85/META-INF/LICENSE.md"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.dom4j:dom4j:2.1.4",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Plexus",
+          "url": "https://github.com/dom4j/dom4j/blob/master/LICENSE",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "Custom DOM4J license text observed at exact project tag; POM calls it Plexus.",
+      "artifact_evidence": [
+        "license-evidence/headers/org.dom4j_dom4j_2.1.4.txt"
+      ],
+      "project_license_evidence": {
+        "source_url": "https://raw.githubusercontent.com/dom4j/dom4j/version-2.1.4/LICENSE",
+        "file": "license-evidence/project-licenses/org.dom4j_dom4j_2.1.4.txt",
+        "sha256": "8a447aae670c109596307499775d7946f9a9b875ac787f1927b99eb214021060",
+        "scope": "Exact project tag LICENSE text observed; entire artifact provenance not established."
+      },
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-api:5.5.2",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "EPL v2.0 and subcomponent notice observed in exact source JAR.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.junit.jupiter_junit-jupiter-api_5.5.2/META-INF/LICENSE.md",
+        "license-evidence/notices/org.junit.jupiter_junit-jupiter-api_5.5.2/META-INF/LICENSE-notice.md"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:1.7.36",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "MIT License",
+          "url": "http://www.opensource.org/licenses/mit-license.php",
+          "distribution": "repo",
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "MIT grant/disclaimer observed in exact source-file header.",
+      "artifact_evidence": [
+        "license-evidence/headers/org.slf4j_slf4j-api_1.7.36.txt"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.sonatype.central:central-publishing-maven-plugin:0.12.0",
+      "usage": "build_plugin",
+      "declared_licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Unverified",
+      "finding": "Published POM declaration only; license-text and transitive review pending.",
+      "artifact_evidence": [],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    },
+    {
+      "coordinate": "org.ujmp:ujmp-core:0.3.0",
+      "usage": "direct_dependency",
+      "declared_licenses": [
+        {
+          "name": "GNU LESSER GENERAL PUBLIC LICENSE",
+          "url": "http://www.gnu.org/licenses/lgpl-3.0",
+          "distribution": null,
+          "comments": null
+        }
+      ],
+      "metadata_status": "published_pom_fetched",
+      "license_text_status": "Observed within documented scope",
+      "finding": "LGPL v3 text observed in exact source JAR.",
+      "artifact_evidence": [
+        "license-evidence/notices/org.ujmp_ujmp-core_0.3.0/META-INF/NOTICE.TXT",
+        "license-evidence/notices/org.ujmp_ujmp-core_0.3.0/META-INF/LICENSE.TXT"
+      ],
+      "project_license_evidence": null,
+      "full_provenance_and_redistribution_review": "Pending",
+      "incorporated_into_dotnet_runtime": false
+    }
+  ],
+  "upstream_assets": "Seven standalone test fonts and embedded document assets unverified; not copied by inventory tooling.",
+  "upstream_copied_source": "Apache/PDFBox/Batik/Guava/iText provenance hints recorded in source-provenance.json; exact adaptation and notice review pending."
+}

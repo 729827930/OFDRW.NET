@@ -1,0 +1,122 @@
+using System.IO.Compression;
+using System.Xml.Linq;
+using Ofdrw.Core;
+
+namespace Ofdrw.Packaging;
+
+public sealed record PackageLimits
+{
+    public long MaxArchiveBytes { get; init; } = 100 * 1024 * 1024;
+    public long MaxEntryBytes { get; init; } = 64 * 1024 * 1024;
+    public long MaxTotalUncompressedBytes { get; init; } = 256 * 1024 * 1024;
+    public int MaxEntries { get; init; } = 10_000;
+    public long MaxXmlCharacters { get; init; } = OfdXml.DefaultMaxCharacters;
+
+    internal void Validate()
+    {
+        if (MaxArchiveBytes <= 0 || MaxEntryBytes <= 0 || MaxTotalUncompressedBytes <= 0 || MaxEntries <= 0 || MaxXmlCharacters <= 0)
+            throw new ArgumentOutOfRangeException(nameof(PackageLimits), "All package limits must be positive.");
+    }
+}
+
+/// <summary>Bounded ZIP-backed package. Reads parts without extracting any files.</summary>
+public sealed class OfdPackage : IDisposable
+{
+    private readonly ZipArchive archive;
+    private readonly Dictionary<string, ZipArchiveEntry> entries = new(StringComparer.Ordinal);
+    private readonly PackageLimits limits;
+    private bool disposed;
+
+    private OfdPackage(MemoryStream source, PackageLimits limits)
+    {
+        this.limits = limits;
+        ZipDirectoryGuard.Validate(source, limits.MaxEntries);
+        archive = new ZipArchive(source, ZipArchiveMode.Read, leaveOpen: false);
+        try
+        {
+            if (archive.Entries.Count > limits.MaxEntries) throw new InvalidDataException("ZIP entry count limit exceeded.");
+            long total = 0;
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var entry in archive.Entries)
+            {
+                var directory = entry.FullName.EndsWith('/');
+                var name = PackagePath.ValidateEntryName(directory ? entry.FullName[..^1] : entry.FullName);
+                if (!names.Add(name)) throw new InvalidDataException($"Duplicate ZIP entry: {name}.");
+                if (entry.Length > limits.MaxEntryBytes) throw new InvalidDataException($"ZIP entry size limit exceeded: {name}.");
+                if (entry.Length > limits.MaxTotalUncompressedBytes - total) throw new InvalidDataException("ZIP total uncompressed size limit exceeded.");
+                total += entry.Length;
+                if (!directory) entries.Add(name, entry);
+            }
+        }
+        catch { archive.Dispose(); throw; }
+    }
+
+    public static OfdPackage Open(string path, PackageLimits? limits = null)
+    {
+        using var stream = File.OpenRead(path);
+        return Open(stream, limits);
+    }
+
+    /// <summary>Copies the input with a size bound. The caller retains stream ownership by default.</summary>
+    public static OfdPackage Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true)
+    {
+        ArgumentNullException.ThrowIfNull(stream);
+        var effective = limits ?? new PackageLimits();
+        effective.Validate();
+        var buffer = new MemoryStream();
+        try
+        {
+            CopyBounded(stream, buffer, effective.MaxArchiveBytes);
+            buffer.Position = 0;
+            return new OfdPackage(buffer, effective);
+        }
+        catch { buffer.Dispose(); throw; }
+        finally { if (!leaveOpen) stream.Dispose(); }
+    }
+
+    public IReadOnlyList<string> Parts
+    {
+        get { EnsureOpen(); return Array.AsReadOnly(entries.Keys.Order(StringComparer.Ordinal).ToArray()); }
+    }
+
+    public bool Contains(string location) { EnsureOpen(); return entries.ContainsKey(PackagePath.Resolve("", location)); }
+
+    public byte[] ReadPart(string location)
+    {
+        EnsureOpen();
+        var name = PackagePath.Resolve("", location);
+        if (!entries.TryGetValue(name, out var entry)) throw new FileNotFoundException($"Missing package part: {name}.", name);
+        using var input = entry.Open();
+        using var output = new MemoryStream();
+        CopyBounded(input, output, limits.MaxEntryBytes);
+        if (output.Length != entry.Length) throw new InvalidDataException($"ZIP entry length mismatch: {name}.");
+        return output.ToArray();
+    }
+
+    public XDocument ReadXml(string location)
+    {
+        using var stream = new MemoryStream(ReadPart(location), writable: false);
+        return OfdXml.Load(stream, limits.MaxXmlCharacters);
+    }
+
+    internal static void CopyBounded(Stream input, Stream output, long limit)
+    {
+        var buffer = new byte[81920];
+        long total = 0;
+        int read;
+        while ((read = input.Read(buffer)) != 0)
+        {
+            if (read > limit - total) throw new InvalidDataException("Stream size limit exceeded.");
+            output.Write(buffer, 0, read);
+            total += read;
+        }
+    }
+
+    private void EnsureOpen() => ObjectDisposedException.ThrowIf(disposed, this);
+    public void Dispose()
+    {
+        if (disposed) return;
+        disposed = true;
+        archive.Dispose();
+    }
+}

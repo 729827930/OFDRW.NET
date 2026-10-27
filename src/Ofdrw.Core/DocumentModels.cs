@@ -1,0 +1,108 @@
+using System.Globalization;
+using System.Xml.Linq;
+
+namespace Ofdrw.Core;
+
+public sealed record DocumentInfo(string DocId, string? Title = null, string? Author = null,
+    string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null)
+{
+    internal XElement ToElement()
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(DocId);
+        return OfdXml.Element("DocInfo", OfdXml.Element("DocID", DocId),
+            Title is null ? null : OfdXml.Element("Title", Title),
+            Author is null ? null : OfdXml.Element("Author", Author),
+            CreationDate is null ? null : OfdXml.Element("CreationDate", CreationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
+            Creator is null ? null : OfdXml.Element("Creator", Creator),
+            CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion));
+    }
+
+    internal static DocumentInfo Parse(XElement e) => new(e.RequiredText("DocID"),
+        (string?)e.Element(OfdXml.Namespace + "Title"), (string?)e.Element(OfdXml.Namespace + "Author"),
+        (string?)e.Element(OfdXml.Namespace + "Creator"), (string?)e.Element(OfdXml.Namespace + "CreatorVersion"),
+        e.Element(OfdXml.Namespace + "CreationDate") is { } date
+            ? DateOnly.ParseExact(date.Value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture) : null);
+}
+
+public sealed record DocumentBody(DocumentInfo Info, string DocumentRoot, string? Signatures = null);
+
+/// <summary>OFD.xml document entries; version/doc type are read from the document, not hard-coded on read.</summary>
+public sealed class OfdRoot
+{
+    public string Version { get; }
+    public string DocType { get; }
+    public IReadOnlyList<DocumentBody> Documents { get; }
+
+    public OfdRoot(IEnumerable<DocumentBody> documents, string version = "1.2", string docType = "OFD")
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(version);
+        ArgumentException.ThrowIfNullOrWhiteSpace(docType);
+        Version = version;
+        DocType = docType;
+        Documents = Array.AsReadOnly(documents.ToArray());
+        if (Documents.Count == 0) throw new InvalidDataException("OFD requires a DocBody.");
+        foreach (var document in Documents) ArgumentException.ThrowIfNullOrWhiteSpace(document.DocumentRoot);
+    }
+
+    public XDocument ToXml() => OfdXml.Document(OfdXml.Element("OFD",
+        new XAttribute("Version", Version), new XAttribute("DocType", DocType),
+        Documents.Select(d => OfdXml.Element("DocBody", d.Info.ToElement(), OfdXml.Element("DocRoot", d.DocumentRoot),
+            d.Signatures is null ? null : OfdXml.Element("Signatures", d.Signatures)))));
+
+    public static OfdRoot Parse(XDocument xml)
+    {
+        var e = OfdXml.RequireRoot(xml, "OFD");
+        return new OfdRoot(e.Elements(OfdXml.Namespace + "DocBody").Select(d => new DocumentBody(
+            DocumentInfo.Parse(d.RequireElement("DocInfo")), d.RequiredText("DocRoot"),
+            (string?)d.Element(OfdXml.Namespace + "Signatures"))), e.RequireAttribute("Version"), e.RequireAttribute("DocType"));
+    }
+}
+
+public sealed record PageReference(OfdId Id, string BaseLocation);
+
+/// <summary>Document.xml foundation: common data, resources and ordered page tree.</summary>
+public sealed class OfdDocument
+{
+    public uint MaxUnitId { get; }
+    public Box? DefaultPageBox { get; }
+    public IReadOnlyList<PageReference> Pages { get; }
+    public IReadOnlyList<string> PublicResources { get; }
+    public IReadOnlyList<string> DocumentResources { get; }
+
+    public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
+        IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null)
+    {
+        MaxUnitId = maxUnitId;
+        DefaultPageBox = defaultPageBox;
+        Pages = Array.AsReadOnly(pages.ToArray());
+        PublicResources = Array.AsReadOnly(publicResources?.ToArray() ?? []);
+        DocumentResources = Array.AsReadOnly(documentResources?.ToArray() ?? []);
+        DefaultPageBox?.Validate();
+        foreach (var page in Pages)
+        {
+            page.Id.Validate();
+            ArgumentException.ThrowIfNullOrWhiteSpace(page.BaseLocation);
+        }
+        if (Pages.Select(p => p.Id).Distinct().Count() != Pages.Count)
+            throw new InvalidDataException("Duplicate page IDs.");
+    }
+
+    public XDocument ToXml() => OfdXml.Document(OfdXml.Element("Document",
+        OfdXml.Element("CommonData", OfdXml.Element("MaxUnitID", MaxUnitId),
+            DefaultPageBox is null ? null : OfdXml.Element("PageArea", OfdXml.Element("PhysicalBox", DefaultPageBox)),
+            PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p))),
+        OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation))))));
+
+    public static OfdDocument Parse(XDocument xml)
+    {
+        var root = OfdXml.RequireRoot(xml, "Document");
+        var common = root.RequireElement("CommonData");
+        var box = common.Element(OfdXml.Namespace + "PageArea")?.Element(OfdXml.Namespace + "PhysicalBox");
+        return new OfdDocument(uint.Parse(common.RequiredText("MaxUnitID"), CultureInfo.InvariantCulture),
+            box is null ? null : Box.Parse(box.Value),
+            root.RequireElement("Pages").Elements(OfdXml.Namespace + "Page").Select(p => new PageReference(
+                OfdId.Parse(p.RequireAttribute("ID")), p.RequireAttribute("BaseLoc"))),
+            common.Elements(OfdXml.Namespace + "PublicRes").Select(e => e.Value.Trim()),
+            common.Elements(OfdXml.Namespace + "DocumentRes").Select(e => e.Value.Trim()));
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "source": "ofdrw-layout/src/test/resources/helloworld.ofd",
+  "sourceSha256": "d66bf574b27b020076d0c45139832a441747798697a2237256e411c35d0a1430",
+  "description": "XML-only subset, font binary intentionally not redistributed. Not a complete rendering fixture.",
+  "files": {
+    "Doc_0/Document.xml": "1639d2f76f612726c7137c881f3d84b290e2f9d338c6c77da6257a48a0ab1dab",
+    "Doc_0/Pages/Page_0/Content.xml": "3a788ec6a212a92cf210dc5cc2354b990a0448774ebf22db2305a008226cb0ac",
+    "Doc_0/PublicRes.xml": "a3dd98052ea6d2def2c7980febea78ad477032be9bb78620a0f8b3a55e3be0b7",
+    "OFD.xml": "8f5c1b726d345be73e2438d0f41d42bfc5019325aec0392392262a2b50f7cf92"
+  }
+}

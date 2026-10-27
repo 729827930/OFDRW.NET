@@ -1,0 +1,4173 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "dependencies": [
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": "5.5.2",
+      "version_effective": "5.5.2",
+      "version_source": "declared",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "5.5.2",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": "${bc.version}",
+      "version_effective": "1.85",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${bc.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcpkix-jdk18on",
+      "version_declared": "${bc.version}",
+      "version_effective": "1.85",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcpkix-jdk18on",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${bc.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": "2.16.1",
+      "version_effective": "2.16.1",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "2.16.1",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.pdfbox",
+      "artifact_id": "fontbox",
+      "version_declared": "${fontbox.version}",
+      "version_effective": "2.0.27",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "fontbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${fontbox.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "pom.xml",
+      "module": "ofdrw",
+      "kind": "managed_dependency",
+      "xml_path": "/project/dependencyManagement/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.slf4j",
+      "artifact_id": "slf4j-api",
+      "version_declared": "${slf4j.version}",
+      "version_effective": "1.7.36",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.slf4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "slf4j-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${slf4j.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-core/pom.xml",
+      "module": "ofdrw-core",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-core/pom.xml",
+      "module": "ofdrw-core",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-core/pom.xml",
+      "module": "ofdrw-core",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-core/pom.xml",
+      "module": "ofdrw-core",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "jaxen",
+      "artifact_id": "jaxen",
+      "version_declared": "1.2.0",
+      "version_effective": "1.2.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "jaxen",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "jaxen",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "1.2.0",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-core/pom.xml",
+      "module": "ofdrw-core",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.dom4j",
+      "artifact_id": "dom4j",
+      "version_declared": "2.1.4",
+      "version_effective": "2.1.4",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.dom4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "dom4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "2.1.4",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-pkg/pom.xml",
+      "module": "ofdrw-pkg",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-pkg/pom.xml",
+      "module": "ofdrw-pkg",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "net.lingala.zip4j",
+      "artifact_id": "zip4j",
+      "version_declared": "2.11.3",
+      "version_effective": "2.11.3",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "net.lingala.zip4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "zip4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "2.11.3",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-pkg/pom.xml",
+      "module": "ofdrw-pkg",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-core",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-core",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-pkg/pom.xml",
+      "module": "ofdrw-pkg",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": null,
+      "version_effective": "2.16.1",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-pkg/pom.xml",
+      "module": "ofdrw-pkg",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "com.twelvemonkeys.imageio",
+      "artifact_id": "imageio-tiff",
+      "version_declared": "3.13.0",
+      "version_effective": "3.13.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "com.twelvemonkeys.imageio",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "imageio-tiff",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.13.0",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-pkg",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-pkg",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-font",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-font",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-layout/pom.xml",
+      "module": "ofdrw-layout",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.slf4j",
+      "artifact_id": "slf4j-api",
+      "version_declared": null,
+      "version_effective": "1.7.36",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.slf4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "slf4j-api",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": null,
+      "version_effective": "2.16.1",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.slf4j",
+      "artifact_id": "slf4j-api",
+      "version_declared": null,
+      "version_effective": "1.7.36",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.slf4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "slf4j-api",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.pdfbox",
+      "artifact_id": "fontbox",
+      "version_declared": null,
+      "version_effective": "2.0.27",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "fontbox",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "com.itextpdf",
+      "artifact_id": "kernel",
+      "version_declared": "${itext.version}",
+      "version_effective": "7.2.6",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "true",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "com.itextpdf",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "kernel",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${itext.version}",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "optional",
+            "text": "true",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-font/pom.xml",
+      "module": "ofdrw-font",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-core",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-core",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-layout",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-layout",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-pkg",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-pkg",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-font",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-font",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gm",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gm",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-sign",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-sign",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-converter",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-converter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-tool",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-tool",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-graphics2d",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-graphics2d",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-full/pom.xml",
+      "module": "ofdrw-full",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": null,
+      "version_effective": "2.16.1",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.commons",
+      "artifact_id": "commons-compress",
+      "version_declared": "1.28.0",
+      "version_effective": "1.28.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.commons",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-compress",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "1.28.0",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "test",
+      "scope_source": "root_dependency_management",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-pkg",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-pkg",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": null,
+      "version_effective": "2.16.1",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-core",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-core",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gm",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gm",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.pdfbox",
+      "artifact_id": "jbig2-imageio",
+      "version_declared": "3.0.3",
+      "version_effective": "3.0.3",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "jbig2-imageio",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "3.0.3",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-reader/pom.xml",
+      "module": "ofdrw-reader",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.slf4j",
+      "artifact_id": "slf4j-api",
+      "version_declared": null,
+      "version_effective": "1.7.36",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.slf4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "slf4j-api",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-sign/pom.xml",
+      "module": "ofdrw-sign",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-sign/pom.xml",
+      "module": "ofdrw-sign",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-sign/pom.xml",
+      "module": "ofdrw-sign",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gm",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gm",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-sign/pom.xml",
+      "module": "ofdrw-sign",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-sign/pom.xml",
+      "module": "ofdrw-sign",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-gm/pom.xml",
+      "module": "ofdrw-gm",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-gm/pom.xml",
+      "module": "ofdrw-gm",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-gm/pom.xml",
+      "module": "ofdrw-gm",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcpkix-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcpkix-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-gm/pom.xml",
+      "module": "ofdrw-gm",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gm",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gm",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-layout",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-layout",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-graphics2d",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-graphics2d",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-font",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-font",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.pdfbox",
+      "artifact_id": "fontbox",
+      "version_declared": "${pdfbox.version}",
+      "version_effective": "2.0.27",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "fontbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${pdfbox.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.pdfbox",
+      "artifact_id": "pdfbox",
+      "version_declared": "${pdfbox.version}",
+      "version_effective": "2.0.27",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "pdfbox",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${pdfbox.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ujmp",
+      "artifact_id": "ujmp-core",
+      "version_declared": "0.3.0",
+      "version_effective": "0.3.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ujmp",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ujmp-core",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "0.3.0",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.logging.log4j",
+      "artifact_id": "log4j-slf4j-impl",
+      "version_declared": "2.16.0",
+      "version_effective": "2.16.0",
+      "version_source": "declared",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.logging.log4j",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "log4j-slf4j-impl",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "2.16.0",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "com.itextpdf",
+      "artifact_id": "kernel",
+      "version_declared": "${itext.version}",
+      "version_effective": "7.2.6",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "com.itextpdf",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "kernel",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${itext.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "com.itextpdf",
+      "artifact_id": "layout",
+      "version_declared": "${itext.version}",
+      "version_effective": "7.2.6",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "com.itextpdf",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "layout",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${itext.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "com.itextpdf",
+      "artifact_id": "font-asian",
+      "version_declared": "${itext.version}",
+      "version_effective": "7.2.6",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "com.itextpdf",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "font-asian",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${itext.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-converter/pom.xml",
+      "module": "ofdrw-converter",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.apache.xmlgraphics",
+      "artifact_id": "batik-all",
+      "version_declared": "1.19",
+      "version_effective": "1.19",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.apache.xmlgraphics",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "batik-all",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "1.19",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-crypto/pom.xml",
+      "module": "ofdrw-crypto",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-crypto/pom.xml",
+      "module": "ofdrw-crypto",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.bouncycastle",
+      "artifact_id": "bcprov-jdk18on",
+      "version_declared": null,
+      "version_effective": "1.85",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.bouncycastle",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "bcprov-jdk18on",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-crypto/pom.xml",
+      "module": "ofdrw-crypto",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-crypto/pom.xml",
+      "module": "ofdrw-crypto",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gm",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gm",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-crypto/pom.xml",
+      "module": "ofdrw-crypto",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-tool/pom.xml",
+      "module": "ofdrw-tool",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-tool/pom.xml",
+      "module": "ofdrw-tool",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-tool/pom.xml",
+      "module": "ofdrw-tool",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-layout",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-layout",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-graphics2d/pom.xml",
+      "module": "ofdrw-graphics2d",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-gv",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-gv",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-graphics2d/pom.xml",
+      "module": "ofdrw-graphics2d",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-pkg",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-pkg",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-graphics2d/pom.xml",
+      "module": "ofdrw-graphics2d",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-core",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-core",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-graphics2d/pom.xml",
+      "module": "ofdrw-graphics2d",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-archive/pom.xml",
+      "module": "ofdrw-archive",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-reader",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-reader",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-archive/pom.xml",
+      "module": "ofdrw-archive",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-crypto",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-crypto",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-archive/pom.xml",
+      "module": "ofdrw-archive",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.ofdrw",
+      "artifact_id": "ofdrw-layout",
+      "version_declared": "${project.version}",
+      "version_effective": "2.5.0",
+      "version_source": "declared",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": true,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.ofdrw",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "ofdrw-layout",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "version",
+            "text": "${project.version}",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-archive/pom.xml",
+      "module": "ofdrw-archive",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "org.junit.jupiter",
+      "artifact_id": "junit-jupiter-api",
+      "version_declared": null,
+      "version_effective": "5.5.2",
+      "version_source": "root_dependency_management",
+      "scope_declared": "test",
+      "scope_effective": "test",
+      "scope_source": "declared",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "org.junit.jupiter",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "junit-jupiter-api",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "scope",
+            "text": "test",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "pom": "ofdrw-archive/pom.xml",
+      "module": "ofdrw-archive",
+      "kind": "direct_dependency",
+      "xml_path": "/project/dependencies/dependency",
+      "profile": false,
+      "group_id": "commons-io",
+      "artifact_id": "commons-io",
+      "version_declared": null,
+      "version_effective": "2.16.1",
+      "version_source": "root_dependency_management",
+      "scope_declared": null,
+      "scope_effective": "compile",
+      "scope_source": "maven_default",
+      "optional": "false",
+      "type": "jar",
+      "classifier": null,
+      "system_path": null,
+      "exclusions": [],
+      "internal": false,
+      "xml_tree": {
+        "tag": "dependency",
+        "text": "",
+        "attributes": {},
+        "children": [
+          {
+            "tag": "groupId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          },
+          {
+            "tag": "artifactId",
+            "text": "commons-io",
+            "attributes": {},
+            "children": []
+          }
+        ]
+      }
+    }
+  ]
+}

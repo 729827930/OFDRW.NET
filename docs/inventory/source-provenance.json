@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/ofdrw/ofdrw",
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream_version": "2.5.0",
+  "status_semantics": {
+    "Pending": "No complete class parity claim; may have a planned target.",
+    "Partial": "Specific bounded behavior adapted; upstream API/behavior parity remains pending.",
+    "Complete": "Reserved for reviewed API and behavior parity with recorded evidence; unused initially."
+  },
+  "files": [
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/CmapSubtable.java",
+      "sha256": "bb6c97a235413bf8af5ccf466daf8b91c76d1d353adfe263c2489f1cd287c5db",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyfCompositeComp.java",
+      "sha256": "2d958a11181c9ae50fbe7e397b84134c70f407e7919b48f58bce129f80ce3d1b",
+      "hints": [
+        "Apache-2.0 source header present",
+        {
+          "line": 24,
+          "text": "* This class is based on code from Apache Batik a subproject of Apache XMLGraphics. see"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyfCompositeDescript.java",
+      "sha256": "9552415d3bed403180004dba1ac44a68e2ba71195950606236e5b65f7af7b299",
+      "hints": [
+        "Apache-2.0 source header present",
+        {
+          "line": 36,
+          "text": "* This class is based on code from Apache Batik a subproject of Apache"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyfDescript.java",
+      "sha256": "059f94534a2d19ad42187942254b2240cea340a736df133a1f3291051998ab8a",
+      "hints": [
+        "Apache-2.0 source header present",
+        {
+          "line": 26,
+          "text": "* This class is based on code from Apache Batik a subproject of Apache XMLGraphics."
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyfSimpleDescript.java",
+      "sha256": "7dfaea643ccce4ca9a7215ee62b0eddee8a37a8935cad56c0f8289708f517b78",
+      "hints": [
+        "Apache-2.0 source header present",
+        {
+          "line": 26,
+          "text": "* This class is based on code from Apache Batik a subproject of Apache XMLGraphics. see"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyphData.java",
+      "sha256": "7ed6ac0b7180646dd03e9b4130f2e1eafe163e35e9e0df3af8d2f083ae095576",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/GlyphRenderer.java",
+      "sha256": "defd85d27aa3029778228bcc4f509b31c768079061efb50f4e5ef4d73dd94401",
+      "hints": [
+        "Apache-2.0 source header present",
+        {
+          "line": 31,
+          "text": "* Based on code from Apache Batik, a subproject of Apache XMLGraphics."
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/HorizontalHeaderTable.java",
+      "sha256": "a5bb9bcd9dc29b84fac13d0cf5c343b088382a6f5b40704d769b9346bf8cbc69",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/HorizontalMetricsTable.java",
+      "sha256": "fe8ffb849b160565c42462045e21498e9d44539fa8bb973a3fc5dd5da6ce102c",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/MemoryTTFDataStream.java",
+      "sha256": "03ae0c623d7aea9555ea5aa3172be290bb886ff292770fa98d5dfa84a9e520f6",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/NameRecord.java",
+      "sha256": "c81e0b256871a1cba15ad039fa7e25d80ac0a4ba98af6c2cc053db7216acfaed",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/NamingTable.java",
+      "sha256": "cc4a4b4119f52742e1af8984ad2f0f2d22a5488d69d180a99fcdfa4c8bf26a31",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TTFDataStream.java",
+      "sha256": "82e498d4d71336bc3bad5e29f504f58cc4d957e5a77b60dab86f6e0268d66832",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java",
+      "sha256": "adf2158bc0c83e14f228f56b502e95c2d2009d5c792bf9b062c7a5c2faba9808",
+      "hints": [
+        "Apache-2.0 source header present"
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/type1/Type1SegSplitParser.java",
+      "sha256": "e7ec4ac6f4f375cade80166c235afb409eeeef3dd13a5d5c5c60ffa8d1f99c53",
+      "hints": [
+        {
+          "line": 114,
+          "text": "* copy from guava from com.google.common.primitives.Bytes"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/com/itextpdf/io/font/ItextOpenTypeParser.java",
+      "sha256": "69409093a99b73df092ecfe1d1c13114ef331d7ea2ad3c4d81cc68b0bb81e87e",
+      "hints": [
+        {
+          "line": 20,
+          "text": "* 源码来自于Itext 7.1.13 的OpenTypeParser类"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/com/itextpdf/io/font/ItextTrueTypeFont.java",
+      "sha256": "3e5e6512347e775a4d07e768c1e1c15a36c4d594c004b5eaf71bcb44e271464e",
+      "hints": [
+        {
+          "line": 24,
+          "text": "* 源码来自于Itext 7.1.13 的TrueTypeFont类"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    },
+    {
+      "path": "ofdrw-graphics2d/src/main/java/org/ofdrw/graphics2d/OFDGraphics2DDrawParam.java",
+      "sha256": "0e7075cf53dcf899bcab69505b6dc1dcfc8080778f8d258023c8eb2bef223ae2",
+      "hints": [
+        {
+          "line": 432,
+          "text": "* code from apache batik: org.apache.batik.ext.awt.g2d.AbstractGraphics2D#getFontRenderContext"
+        }
+      ],
+      "status": "Source declaration observed; exact provenance and required notices need review before porting."
+    }
+  ]
+}
