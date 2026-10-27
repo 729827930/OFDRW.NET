@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "outstandingFindings": [],
+  "sourceDelta": "Tool required graphic ID/Boundary/font/size/image reference/path checks and length-framed SHA256 input reviewed; PDF/imaging unchanged from earlier independent review",
+  "targetedChecks": "/tmp/ofdrw-independent-seventh/final-source-delta-report.json",
+  "samplePreservationDryRun": "/tmp/ofdrw-independent-seventh/preserve-script-report.json",
+  "docsReviewed": [
+    "README.md",
+    "docs/INCREMENT-07.md",
+    "docs/VALIDATION.md",
+    "docs/MIGRATION.md",
+    "docs/DEPENDENCIES.md",
+    "docs/ARCHITECTURE.md",
+    "docs/REVIEW.md"
+  ],
+  "verifiedGates": {
+    "nativeTests": 144,
+    "packagedSteps": 23,
+    "mergeChecks": 35,
+    "pdfRegression": 51,
+    "imageRegression": 98,
+    "drawingRegression": 16
+  },
+  "verifiedInventory": {
+    "partial": 71,
+    "pending": 499,
+    "complete": 0,
+    "partialModules": 6,
+    "pendingModules": 8
+  },
+  "deliveryStepNotYetVerified": "Actual postcommit production sample ZIP/bundle/recovery-tar generation and restored-artifact checks are parent delivery work; sandbox check does not stand in for that",
+  "sourceSha256": {
+    "src/Ofdrw.Tool/OfdMerger.cs": "4f897ec3f354acbcdc0db7a1fb24962f998d7e970fc8ed479b1dc0882af60875",
+    "src/Ofdrw.Imaging/IccRgbProfile.cs": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252",
+    "src/Ofdrw.Converter/PdfExporter.cs": "0676db3c46efdf0ef225fd18859cb3796473a6f8d497ea8de7e621069ba39769",
+    "scripts/preserve_merge_samples.py": "9b77dc7dd9b6fdb9d8228599aab3e66cf33749f63c8ff280ee51e1f125383195"
+  }
+}

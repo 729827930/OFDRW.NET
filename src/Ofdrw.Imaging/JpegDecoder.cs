@@ -6,7 +6,8 @@ public sealed record JpegDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=16
     long MaxCoefficientBytes=96*1024*1024,long MaxWork=128*1024*1024,int MaxScans=256);
 public sealed record JpegDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits,JpegImageInfo Info);
 
-/// <summary>Original managed 8-bit Huffman sequential/progressive DCT decoder. No arithmetic/lossless/hierarchical/CMYK/ICC modes.</summary>
+/// <summary>Original managed8-bit Huffman sequential/progressive DCT and selected RGB matrix/TRC ICC decoding.
+/// No arithmetic/lossless/hierarchical/CMYK or general ICC LUT/HDR modes.</summary>
 public static class JpegDecoder
 {
     public static JpegDecodedImage Decode(ReadOnlySpan<byte> bytes,JpegDecodeLimits? limits=null)
@@ -126,6 +127,7 @@ public static class JpegDecoder
                 else{var second=Sample(components[1],x,y);var third=Sample(components[2],x,y);if(info.ColorTransform==0){r=a;g=second;b=third;}else{var cb=second-128;var cr=third-128;r=a+1.402*cr;g=a-0.344136286*cb-0.714136286*cr;b=a+1.772*cb;}}
                 var at=(y*info.Width+x)*4;rgba[at]=Byte(r);rgba[at+1]=Byte(g);rgba[at+2]=Byte(b);rgba[at+3]=255;
             }
+            if(info.Profile is{}profile)profile.ConvertRgba(rgba);
             return new(info.Width,info.Height,rgba,work,info);
         }
         private void Frame(ReadOnlySpan<byte> data,bool progressive)
@@ -140,7 +142,7 @@ public static class JpegDecoder
                 coefficientBytes+=(long)c.PaddedX*c.PaddedY*64*sizeof(int);
             }
             if(coefficientBytes>limits.MaxCoefficientBytes)throw new InvalidDataException("JPEG coefficient memory limit exceeded.");
-            Charge(coefficientBytes/sizeof(int)+(long)info.Width*info.Height*(components.Count==1?2:components.Any(c=>c.H!=maxH||c.V!=maxV)?24:8));
+            Charge(coefficientBytes/sizeof(int)+(long)info.Width*info.Height*((components.Count==1?2:components.Any(c=>c.H!=maxH||c.V!=maxV)?24:8)+(info.Profile==null?0:32)));
             foreach(var c in components)c.Coefficients=new int[checked(c.PaddedX*c.PaddedY*64)];
         }
         private void Quantization(ReadOnlySpan<byte> data)

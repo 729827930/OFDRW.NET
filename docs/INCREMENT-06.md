@@ -1,5 +1,7 @@
 # Increment06: actual JPEG decoding, page areas and horizontal font scaling
 
+Historical milestone. [INCREMENT-07.md](INCREMENT-07.md) adds actual append merge, selected JPEG RGB ICC and stroked Path/Text clip handling; older unsupported statements below describe increment06.
+
 Continues from `e337b7583b005ec65700bab315f9541f73eaab57`. The immutable OFDRW source remains `cfff87a210109080fbdf2bdf4025da5c3a70d3a3` (Maven2.5.0). Ten C# projects target supported .NET10 and have no third-party NuGet/runtime codec/PDF dependency. Root MIT copyright/license is unchanged; fonts retain separate OFL notices.
 
 This is a usable extension of the supported OFD→PDF path. It is not a full port, universal JPEG validator, complete printing implementation, binary font embedding, or full font/shaping compatibility. Inventory remains **68 Partial / 502 Pending / 0 Complete**, **5 Partial / 9 Pending modules**.

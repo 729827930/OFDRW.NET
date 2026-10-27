@@ -1,0 +1,55 @@
+{
+  "codeReview": "complete",
+  "outstandingFindings": [],
+  "documentationReview": "not performed; increment07 documentation not yet available",
+  "tests": {
+    "total": 144,
+    "failures": 0,
+    "junit": "/tmp/ofdrw-independent-seventh/independent-final-144-tests.xml"
+  },
+  "fixedFindings": [
+    {
+      "severity": "P2",
+      "issue": "template without Area inherited new output default instead of source document area",
+      "verified": "source document/A4 effective template area materialized; unit regression and independent scoped pixel fixture"
+    },
+    {
+      "severity": "P2",
+      "issue": "new merged DocID emitted64characters rather than32character UUID",
+      "verified": "SHA256-derived UUIDv8 withRFCvariant; current apphost XML parsed and checked"
+    },
+    {
+      "severity": "P3",
+      "issue": "IncrementalHash disposal skipped by early argument validation",
+      "verified": "validation now inside try/finally"
+    }
+  ],
+  "evidence": [
+    "/tmp/ofdrw-independent-seventh/final-apphost-report.json",
+    "/tmp/ofdrw-independent-seventh/scoped-resources-report.json",
+    "/tmp/ofdrw-independent-seventh/icc-oracle-report.json",
+    "/tmp/ofdrw-independent-seventh/icc-malformed-report.json",
+    "/tmp/ofdrw-independent-seventh/stroked-clip-oracle-report.json",
+    "/tmp/ofdrw-independent-seventh/stroked-text-oracle-report.json"
+  ],
+  "independentProbes": {
+    "scopedMerge": "document/page/template overrides, Relative parents and implicit DefaultCS, output pixel identical on2pages",
+    "icc": "16authored accepted profiles vsLCMS relative colorimetric/noBPC; maximum1channel level;14malformed/unsupported fail/nooutput",
+    "pathStrokeClip": "scale, shear/reflection, object CTM; IoU>=.99784, no mismatch beyond1px",
+    "textStrokeClip": "FontTools glyph outlines+LSB offset, Size10/HScale.5 andSize20/HScale.25; IoU>=.99536, no mismatch beyond1px",
+    "publishedApphost": "own --no-build publish; merge/convert/render with emptyPATH;32hexUUIDv8 and absolutePublicRes checked"
+  },
+  "scopeLimits": [
+    "strict supported XML merge only; signed/unported source semantics refuse",
+    "selected RGB matrix/TRC ICC v2/v4 torelative-colorimetric sRGB; no full ICC/BPC/LUT/HDR/CMYK claim",
+    "selected PDF path/text stroke clips; no general native stroke renderer or full layout/merge compatibility claim"
+  ],
+  "sourceSha256": {
+    "src/Ofdrw.Tool/OfdMerger.cs": "a425a0b302b475c20e7e0bfb17abb514faf3ca2bf8a5cf75e8bd826f04426da3",
+    "src/Ofdrw.Imaging/IccRgbProfile.cs": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252",
+    "src/Ofdrw.Imaging/JpegImageInfo.cs": "7086da286d608de6475fd508a2e9f7560d5a5ea7792d98ad10c732375f9a5ab1",
+    "src/Ofdrw.Imaging/JpegDecoder.cs": "41fc75861939fe8e967d2a0279938b43adf5d76d443146091927a75ce44de04d",
+    "src/Ofdrw.Converter/PdfExporter.cs": "0676db3c46efdf0ef225fd18859cb3796473a6f8d497ea8de7e621069ba39769",
+    "samples/Ofdrw.Cli/Program.cs": "a913e84aee1464e7520c3701c456355234493ad2faa9ab3f3a2562895247e15e"
+  }
+}

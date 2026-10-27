@@ -2,7 +2,15 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment06 current acceptance
+## Increment07 current acceptance
+
+Continues from `36032416ea357e344b4e28cc730fa33578b9fef3`. Eleven-project Release build zero warnings/errors; **144/144 regressions**, **23 packaged steps**, **35 merge/ICC/clip checks** and **51 PDF / 98 image / 16 drawing regressions** passed. [Scope/reproduction/samples](INCREMENT-07.md), [JUnit](verification/increment-07-tests.xml), [publish](verification/increment-07-acceptance.json), [new acceptance](verification/increment-07-merge-acceptance.json).
+
+Three licensed/generated real OFDs merge into one5-page document. Two inputs share basename/DocID/IDs/locations with different CJK outlines/metrics, template/page scopes and color defaults. pypdf and Poppler each preserve their source text order; all five source/merged page images are byte-identical, source ZIP hashes unchanged. Original Java independently reads host text/fonts/images after canonical-prefix/absolute-resource output fixes. This is not a Java full-page-rendering claim. Stroked CJK clip FreeType IoU.977112, unchanged≥.95/1px gate; ICC transforms independently match LCMS within1channel level. [Independent sol evidence](REVIEW.md).
+
+Known failures/fixes and limitations are retained in the seventh-increment record. New default document UUID, template fallback areas, bounds and signature refusal have real regressions. Only Debian13 linux-x64 SDK10.0.403/runtime10.0.14 was run. Windows/macOS, full visual/schema/ICC/complex typography, layout, broad merge/edit and cryptographic/archive interoperability remain unaccepted. Inventory **71Partial/499Pending/0Complete**,6Partial/8Pending modules. No remote push, package publication or deployment.
+
+## Increment06 historical acceptance
 
 Continues from `e337b7583b005ec65700bab315f9541f73eaab57`. Ten-project Release build zero warnings/errors; **129/129 regressions**, **23 packaged steps**, **98 new image/area/HScale CLI/tool checks**, **51 PDF regressions** and **16 drawing regressions** passed. [Scope/reproduction/durable samples](INCREMENT-06.md), [JUnit](verification/increment-06-tests.xml), [publish](verification/increment-06-acceptance.json), [image acceptance](verification/increment-06-images-acceptance.json), [PDF](verification/increment-06-pdf-regression.json), [drawing](verification/increment-06-drawing-regression.json).
 

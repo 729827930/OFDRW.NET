@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged.ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.ofd"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.ofd",
+        "1",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source-1.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.ofd",
+        "2",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source-2.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged.ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged.ofd",
+        "1",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-1.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged.ofd",
+        "2",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-2.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "sameNativePixels": true,
+  "templateBlue": true,
+  "page1Green": true,
+  "page2Red": true,
+  "sourceUnchanged": true
+}

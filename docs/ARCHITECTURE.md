@@ -57,8 +57,15 @@ The resource/template/graphics increment adds immutable shared resource catalogs
 `Ofdrw.Font` is a bounded managed SFNT metrics/cmap engine; `Ofdrw.Graphics` consumes ordered reader scenes and emits RGB for a strict filled-polygon subset. Basic colors, selected style precedence and explicit polygon clip coverage are real implementations; unported draw/clip/color features fail before preview output is created. Namespace compatibility is a per-reader exact allowlist, date compatibility an explicit calendar-format list, and XML nesting is bounded before graph copies. See [INCREMENT-03.md](INCREMENT-03.md) for supported behavior, strict options, licensed assets and independent packaged/reference validation.
 
 
-## Current PDF/image drawing dependencies
+## Increment06 historical PDF/image dependencies
 
-The ten-project solution now includes eight libraries plus CLI/tests. `Ofdrw.Imaging` is a shared BCL-only JPEG dependency of Graphics (and transitively Converter); it owns bounded compressed decode rather than spawning ImageIO/native tools. Converter emits original PDF objects, Type3 vectors/Unicode, stroke/arc paths, clip transparency forms and real image objects. The structural `Ofdrw.Converter.JpegImageInfo` API delegates metadata parsing but does not pretend to decode. PDF/native pipelines must call the actual decoder.
+At increment06 the ten-project solution included eight libraries plus CLI/tests. `Ofdrw.Imaging` is a shared BCL-only JPEG dependency of Graphics (and transitively Converter); it owns bounded compressed decode rather than spawning ImageIO/native tools. Converter emits original PDF objects, Type3 vectors/Unicode, stroke/arc paths, clip transparency forms and real image objects. The structural `Ofdrw.Converter.JpegImageInfo` API delegates metadata parsing but does not pretend to decode. PDF/native pipelines must call the actual decoder.
 
 HScale is an explicit text-model property: writer default physical advances and glyph outlines scale, while caller physical origins/Delta remain unchanged. ContentBox→ArtBox and BleedBox mapping changes PDF hints only; PhysicalBox sizes the page and ApplicationBox clips visible drawing. Inside-area subset/precision failures are explicit. Current semantic limits, actual independent evidence and recovery artifacts supersede the historical foundation descriptions above: [INCREMENT-06.md](INCREMENT-06.md).
+
+
+## Increment07 current merge and image flow
+
+The solution has eleven projects: nine libraries plus CLI/tests. Tool depends on Reader/Core/Packaging and stages a new package only after strict source checks and scope-bound rebinding. Output declares globally fresh resources, retaining each original effective binding without PageRes shadowing. Reader and package expose a per-read remaining-byte cap, applied before decompression. Signed and unported semantic inputs refuse; no edit/signature-preservation abstraction is faked.
+
+Imaging now converts the selected JPEG RGB matrix/TRC profile subset to sRGB; Converter emits those transformed pixels as a separate RGB image and retains DCT only for plain validated JPEG. PDF mask CTMs transform stroke geometry; font Size/HScale changes outlines independently of the area-space pen. See [current exact scope and evidence](INCREMENT-07.md); foundation and earlier increment descriptions above are historical.

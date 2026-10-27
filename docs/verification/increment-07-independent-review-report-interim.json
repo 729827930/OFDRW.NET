@@ -1,0 +1,41 @@
+{
+  "status": "interim; awaits final rebuilt source and documentation",
+  "suite": {
+    "passed": 144,
+    "total": 144,
+    "junit": "/tmp/ofdrw-independent-seventh/independent-current-tests.xml",
+    "note": "Before the later argument-disposal, extra descriptor, CLI snapshot and default-DocID fixes"
+  },
+  "evidence": [
+    "/tmp/ofdrw-independent-seventh/scoped-resources-report.json",
+    "/tmp/ofdrw-independent-seventh/icc-oracle-report.json",
+    "/tmp/ofdrw-independent-seventh/icc-malformed-report.json",
+    "/tmp/ofdrw-independent-seventh/stroked-clip-oracle-report.json",
+    "/tmp/ofdrw-independent-seventh/stroked-text-oracle-report.json"
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "subject": "template without Area must materialize source document area",
+      "status": "fixed and scope pixel oracle passes"
+    },
+    {
+      "severity": "P3",
+      "subject": "hash disposal on invalid argument paths",
+      "status": "source fix verified, awaits final rebuilt suite"
+    },
+    {
+      "severity": "P2",
+      "subject": "default merged DocID must be a32character UUID rather than64character SHA256 hex",
+      "status": "sent to parent; pending"
+    }
+  ],
+  "sourceSha256": {
+    "src/Ofdrw.Tool/OfdMerger.cs": "59b0af3516e4200e4ec26074a29cac094acd7d7c7cba7b814957e476bfb6a5bf",
+    "src/Ofdrw.Imaging/IccRgbProfile.cs": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252",
+    "src/Ofdrw.Imaging/JpegImageInfo.cs": "7086da286d608de6475fd508a2e9f7560d5a5ea7792d98ad10c732375f9a5ab1",
+    "src/Ofdrw.Imaging/JpegDecoder.cs": "41fc75861939fe8e967d2a0279938b43adf5d76d443146091927a75ce44de04d",
+    "src/Ofdrw.Converter/PdfExporter.cs": "0676db3c46efdf0ef225fd18859cb3796473a6f8d497ea8de7e621069ba39769",
+    "samples/Ofdrw.Cli/Program.cs": "fcf879b480f1f4a1039e733eab6464dec8c68a69e0aef0e6eb0480634a6f0825"
+  }
+}

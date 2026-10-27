@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第六批实际 JPEG 解码、文字缩放和页面区域增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，已完成第七批实际 OFD 合并、受限 ICC 和描边文字裁剪增量**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -11,7 +11,8 @@
 | `Ofdrw.Core` | OFD 命名空间、受限 XML 解析、`ST_Box` / ID、文档元数据、页树、四类页面区域、模板、文字/路径/图片快照、仿射矩阵和选定资源描述 |
 | `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压 |
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
-| `Ofdrw.Imaging` | 实际受限 8 位 Huffman 基线/渐进 JPEG 熵解码、IDCT、重启标记和灰度/RGB/YCbCr 像素重建；其余明确失败 |
+| `Ofdrw.Imaging` | 实际受限 8 位 JPEG 解码及 RGB matrix/TRC ICC→sRGB；其余明确失败 |
+| `Ofdrw.Tool` | 多 OFD 严格追加/选页合并为单文档，作用域资源/模板/ID/路径重绑定和二进制去重；签章或未实现语义明确拒绝 |
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
 | `Ofdrw.Converter` | 实际 OFD→PDF1.7：Type3 矢量字形/Unicode、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
@@ -60,17 +61,18 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 ## 明确的边界
 
-尚未完成布局、完整字体/复杂整形、通用图形栅格化（原生预览的描边/弧线仍待实现）、通用图片解码、完整裁剪/ICC/渐变、完整 PDF 导入/导出及通用图片/HTML/SVG 转换、合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
+尚未完成布局、完整字体/复杂整形、通用图形栅格化（原生预览的描边/弧线仍待实现）、通用图片解码、完整裁剪/通用 ICC/渐变、完整 PDF 导入/导出及通用图片/HTML/SVG 转换、通用合并/删除页面、签章/验签、国密算法、文档加密与长期保存校验。没有为这些功能提供空实现，也不宣称可一键转换或完全兼容。
 
 读取器默认要求 OFD 2016 命名空间；可用 `inspect --legacy-namespace` 精确接纳旧 URI `http://www.ofdspec.org`，拒绝 URI 前缀冒充、空命名空间及混杂模式。日期默认兼容非补零年月日，`--strict-dates` 保留严格模式；不做模糊区域设置解析。经典单磁盘 ZIP 可读；ZIP64、多磁盘 ZIP 和自解压/带额外尾部结构的 ZIP 不在本阶段支持范围。未知页面节点可从该页的 XML 快照取回，但高层模型不是任意文档无损编辑器；`FixedDocumentBuilder` 只生成新文档。
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 129 项回归、23 步发布目录验收、98 个新增图片/缩放/区域检查、51 个 PDF 检查及 16 个绘制回归检查。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 144 项回归、23 步发布目录验收、35 个新增合并/ICC/裁剪检查、98 个图片检查、51 个 PDF 检查及 16 个绘制回归检查。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
-- [第六批实际 JPEG、文字缩放、区域和持久样品](docs/INCREMENT-06.md)
+- [第七批实际合并、受限 ICC、描边字体裁剪和恢复](docs/INCREMENT-07.md)
+- [第六批 JPEG/缩放/区域历史](docs/INCREMENT-06.md)
 - [第五批可搜索矢量 PDF 历史](docs/INCREMENT-05.md)
 - [第四批真实中文/OTF 绘制历史](docs/INCREMENT-04.md)
 - [第三批历史范围与验收](docs/INCREMENT-03.md)
@@ -107,3 +109,15 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/pdf-s
 当前 PDF 保存可搜索的 Type3 矢量字形与 ToUnicode、矢量路径和独立图片对象，不是全页截图。它保存已用字形轮廓，不嵌入原始 TTF/OTF 二进制字体程序。需要已内嵌且允许轮廓嵌入/子集的字体；无字体、缺字、复杂文字属性、签章/注释/动作、未支持的裁剪/颜色/页面区域等会在输出前报错。JPEG 必须在资源限制内实际熵解码和像素重建成功后才保留 DCT 数据；不宣称任意 JPEG 完整有效或所有损坏均可识别。HScale、ApplicationBox、物理页内的 ContentBox/ArtBox 与 BleedBox 已支持，扩展印刷区域仍拒绝。输入/Unsupported 返回1，参数用法错误返回2，已有文件不会覆盖。`--legacy-namespace` / `--strict-dates` 也可用于 PDF 转换。当前范围、许可和未测项见第六批说明。
 
 本地可展示样品已保全在 `artifacts/samples/increment-06/image-sample.pdf`、`image-sample-1.png`、`image-sample-2.png` 和多文档 `multi.pdf`，完整样品包为 `artifacts/OFDRW.NET.samples.zip`。这些产物不会自动包含在 Git 中；运行 [样品保全脚本](scripts/preserve_samples.py) 可从通过的验收目录重新生成，版权/OFL/来源和 SHA256 随包保留。它们仅含本项目自制内容和许可字体。
+
+
+可直接合并受支持的 OFD，再导出真实 PDF：
+
+```sh
+dotnet run --project samples/Ofdrw.Cli -c Release -- merge-ofd artifacts/merged.ofd first.ofd second.ofd
+dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/merged.ofd artifacts/merged.pdf
+```
+
+当前合并保留页面顺序、独立作用域的字体/图片/DrawParam/模板引用和页面区域；同名文件和相同源 ID 分配独立新 ID。新文档有自己的元数据；它不是无损整库编辑器。签章输入明确拒绝；动作/注释/附件/加密等未实现内容也拒绝。合并包装二进制不等于完整字体/图片验证，导出/预览仍需实际解码。矩阵/TRC 型 RGB JPEG ICC 已实际转为 sRGB；LUT/CMYK/HDR、PNG iCCP 和矢量 ICC 仍未支持。PDF 新增带 Area DrawParam 的描边文字/路径裁剪，原生预览仍保持更窄范围。
+
+最新样品：`artifacts/samples/increment-07/merged.ofd`、`merged.pdf` 和五页 `merged-N.png`，含三个源 OFD、真实不同轮廓的许可 CJK 字体和图片。五页与源 PDF 的独立渲染像素完全一致。旧样品保留，当前样品 ZIP/完整 Git bundle/恢复 tar 包含许可和 SHA256 清单；生成与恢复方法见[第七批记录](docs/INCREMENT-07.md)。Windows/macOS、完整布局/签章/视觉兼容仍未验收。

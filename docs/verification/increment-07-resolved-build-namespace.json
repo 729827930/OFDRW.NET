@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "workDirectory": "/tmp/ofdrw-acceptance-07-release",
+  "checks": [
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": false
+    }
+  ],
+  "windowsTested": false,
+  "passed": false,
+  "failure": "Unexpected exit 1: [PosixPath('/workspace/.toolchains/dotnet/dotnet'), 'build', 'OFDRW.NET.sln', '-c', 'Release', '--nologo']\n  Determining projects to restore...\n  All projects are up-to-date for restore.\n  Ofdrw.Font -> /workspace/OFDRW.NET/src/Ofdrw.Font/bin/Release/net10.0/Ofdrw.Font.dll\n  Ofdrw.Imaging -> /workspace/OFDRW.NET/src/Ofdrw.Imaging/bin/Release/net10.0/Ofdrw.Imaging.dll\n  Ofdrw.Core -> /workspace/OFDRW.NET/src/Ofdrw.Core/bin/Release/net10.0/Ofdrw.Core.dll\n  Ofdrw.Packaging -> /workspace/OFDRW.NET/src/Ofdrw.Packaging/bin/Release/net10.0/Ofdrw.Packaging.dll\n  Ofdrw.Writer -> /workspace/OFDRW.NET/src/Ofdrw.Writer/bin/Release/net10.0/Ofdrw.Writer.dll\n  Ofdrw.Reader -> /workspace/OFDRW.NET/src/Ofdrw.Reader/bin/Release/net10.0/Ofdrw.Reader.dll\n  Ofdrw.Tool -> /workspace/OFDRW.NET/src/Ofdrw.Tool/bin/Release/net10.0/Ofdrw.Tool.dll\n  Ofdrw.Graphics -> /workspace/OFDRW.NET/src/Ofdrw.Graphics/bin/Release/net10.0/Ofdrw.Graphics.dll\n  Ofdrw.Converter -> /workspace/OFDRW.NET/src/Ofdrw.Converter/bin/Release/net10.0/Ofdrw.Converter.dll\n/workspace/OFDRW.NET/samples/Ofdrw.Cli/Program.cs(21,54): error CS0246: The type or namespace name 'PackageLimits' could not be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/samples/Ofdrw.Cli/Ofdrw.Cli.csproj]\n  Ofdrw.Tests -> /workspace/OFDRW.NET/tests/Ofdrw.Tests/bin/Release/net10.0/Ofdrw.Tests.dll\n\nBuild FAILED.\n\n/workspace/OFDRW.NET/samples/Ofdrw.Cli/Program.cs(21,54): error CS0246: The type or namespace name 'PackageLimits' could not be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/samples/Ofdrw.Cli/Ofdrw.Cli.csproj]\n    0 Warning(s)\n    1 Error(s)\n\nTime Elapsed 00:00:01.53\n\n"
+}

@@ -205,23 +205,30 @@ public static class PdfExporter
                 var content=new StringBuilder("1 g 1 G\n");
                 foreach(var area in areas)
                 {
-                    Check(area,"CTM","Path Text");var items=area.Elements().ToArray();if(items.Length!=1)throw new InvalidDataException("PDF clip Area needs one Path or Text.");var item=items[0];
+                    Check(area,"CTM DrawParam","Path Text");var items=area.Elements().ToArray();if(items.Length!=1)throw new InvalidDataException("PDF clip Area needs one Path or Text.");var item=items[0];
                     var matrix=item.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(transform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
+                    XElement? parameters=null;if(area.Attribute("DrawParam")is{}dp){var penId=OfdId.Parse(dp.Value);ValidateParameters(resources,penId);parameters=resources.ResolveDrawingParameters(penId);}
+                    if(matrix.A*matrix.D-matrix.B*matrix.C==0)continue; // A collapsed area paints no region.
+                    var style=ClipStroke(item,parameters);content.AppendLine($"q {N(matrix.A)} {N(matrix.B)} {N(matrix.C)} {N(matrix.D)} {N(matrix.E)} {N(matrix.F)} cm");
+                    // Stroke in area coordinates; PDF's CTM transforms its geometry as well as its centerline.
+                    // Glyph size/HScale is already applied to outlines, but never to the millimetre pen width.
+                    Stroke(content,style);
                     if(item.Name==OfdXml.Namespace+"Path")
                     {
-                        Check(item,"Stroke Fill Rule CTM","AbbreviatedData");if(Bool(item,"Stroke",true)||!Bool(item,"Fill",false))throw new NotSupportedException("PDF clip Path must be explicitly filled and unstroked.");
-                        var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(content,data,matrix);content.AppendLine(Rule(item)?"f*":"f");
+                        Check(item,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");
+                        var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(content,data,AffineMatrix.Identity);PaintClip(content,Bool(item,"Stroke",true),Bool(item,"Fill",false),Rule(item));
                     }
                     else
                     {
-                        Check(item,"Font Size HScale CTM Fill Stroke","TextCode CGTransform");if(Bool(item,"Stroke",false)||!Bool(item,"Fill",true))throw new NotSupportedException("PDF Text clips require filled unstroked glyphs.");
+                        Check(item,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                         var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;
-                            var glyphMatrix=new AffineMatrix(scale*run.HorizontalScale,0,0,-scale,glyph.X,glyph.Y).Then(matrix);
-                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(content,data,glyphMatrix);content.AppendLine("f");
+                            var glyphMatrix=new AffineMatrix(scale*run.HorizontalScale,0,0,-scale,glyph.X,glyph.Y);
+                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(content,data,glyphMatrix);PaintClip(content,Bool(item,"Stroke",false),Bool(item,"Fill",true),false);
                         }
                     }
+                    content.AppendLine("Q");
                 }
                 Charge(content.Length);forms.Add(MaskForm(content.ToString(),""));
             }
@@ -233,6 +240,19 @@ public static class PdfExporter
                 combined=MaskForm("/Next gs /Previous Do\n",$"/ExtGState << /Next {state} 0 R >> /XObject << /Previous {combined} 0 R >>");
             }
             var name="Clip"+(clipStates.Count+1);var id=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {combined} 0 R >> >>");clipStates.Add((name,id));output.AppendLine($"/{name} gs");
+        }
+        private static void PaintClip(StringBuilder output,bool stroke,bool fill,bool evenOdd)
+        {
+            if(stroke&&fill)output.AppendLine(evenOdd?"B*":"B");else if(stroke)output.AppendLine("S");else if(fill)output.AppendLine(evenOdd?"f*":"f");else output.AppendLine("n");
+        }
+        private static ResolvedGraphicStyle ClipStroke(XElement shape,XElement? parameters)
+        {
+            string? A(string name)=>(string?)shape.Attribute(name)??(string?)parameters?.Attribute(name);
+            double Number(string name,double fallback)=>A(name)is{}v?OfdXml.ParseNumber(v):fallback;
+            var width=Number("LineWidth",.353);var miter=Number("MiterLimit",3.528);var offset=Number("DashOffset",0);
+            var dash=A("DashPattern")?.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries).Select(OfdXml.ParseNumber).ToArray()??[];
+            if(width<0||miter<0||dash.Any(v=>v<0)||dash.Length>0&&dash.All(v=>v==0))throw new InvalidDataException("Invalid PDF clip stroke parameters.");
+            return new(width,A("Join")??"Miter",A("Cap")??"Butt",offset,Array.AsReadOnly(dash),miter,new(255,255,255),new(255,255,255),true,255);
         }
         private int MaskForm(string content,string resources)
         {
@@ -257,7 +277,12 @@ public static class PdfExporter
             else if(bytes.AsSpan().StartsWith(new byte[]{255,216}))
             {
                 var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);var jpeg=decoded.Info;imagePixels+=(long)jpeg.Width*jpeg.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");
-                objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /Device{(jpeg.Components==1?"Gray":"RGB")} /BitsPerComponent 8 /Filter /DCTDecode"+(jpeg.ColorTransform is{}ct?$" /DecodeParms << /ColorTransform {ct} >>":""),bytes,false);
+                if(jpeg.Profile==null)objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /Device{(jpeg.Components==1?"Gray":"RGB")} /BitsPerComponent 8 /Filter /DCTDecode"+(jpeg.ColorTransform is{}ct?$" /DecodeParms << /ColorTransform {ct} >>":""),bytes,false);
+                else
+                {
+                    var rgb=new byte[checked(jpeg.Width*jpeg.Height*3)];for(var i=0;i<jpeg.Width*jpeg.Height;i++)decoded.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3,3));Charge(rgb.Length);
+                    objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Intent /RelativeColorimetric",rgb);
+                }
             }
             else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG are implemented.");
             var name="Im"+(images.Count+1);images.Add(path,(name,objectId));return name;

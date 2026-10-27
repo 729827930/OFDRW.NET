@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "size",
+      "exit": 1,
+      "stderr": "Invalid ICC header size/signature.",
+      "noOutput": true
+    },
+    {
+      "case": "huge-count",
+      "exit": 1,
+      "stderr": "ICC tag count/table extent exceeded.",
+      "noOutput": true
+    },
+    {
+      "case": "tag-inside-table",
+      "exit": 1,
+      "stderr": "Invalid ICC tag extent/alignment.",
+      "noOutput": true
+    },
+    {
+      "case": "unaligned-tag",
+      "exit": 1,
+      "stderr": "Invalid ICC tag extent/alignment.",
+      "noOutput": true
+    },
+    {
+      "case": "overrun-tag",
+      "exit": 1,
+      "stderr": "Invalid ICC tag extent/alignment.",
+      "noOutput": true
+    },
+    {
+      "case": "duplicate-signature",
+      "exit": 1,
+      "stderr": "Duplicate ICC tag signature.",
+      "noOutput": true
+    },
+    {
+      "case": "overlap",
+      "exit": 1,
+      "stderr": "Partially overlapping ICC tag data.",
+      "noOutput": true
+    },
+    {
+      "case": "missing-blue-trc",
+      "exit": 1,
+      "stderr": "ICC matrix profile is missing bTRC.",
+      "noOutput": true
+    },
+    {
+      "case": "unsupported-lut",
+      "exit": 1,
+      "stderr": "Unsupported: ICC LUT/multiprocess/HDR/calibration profiles are unsupported.",
+      "noOutput": true
+    },
+    {
+      "case": "curve-count",
+      "exit": 1,
+      "stderr": "ICC curve sample count/extent limit.",
+      "noOutput": true
+    },
+    {
+      "case": "zero-gamma",
+      "exit": 1,
+      "stderr": "Unsupported: ICC gamma outside0.1..10.",
+      "noOutput": true
+    },
+    {
+      "case": "not-d50",
+      "exit": 1,
+      "stderr": "Unsupported: ICC PCS illuminant must be D50.",
+      "noOutput": true
+    },
+    {
+      "case": "unsupported-profile-class",
+      "exit": 1,
+      "stderr": "Unsupported: ICC supports v2/v4 RGB input/display matrix/TRC XYZ profiles only.",
+      "noOutput": true
+    },
+    {
+      "case": "unsupported-channel-space",
+      "exit": 1,
+      "stderr": "Unsupported: ICC supports v2/v4 RGB input/display matrix/TRC XYZ profiles only.",
+      "noOutput": true
+    }
+  ]
+}

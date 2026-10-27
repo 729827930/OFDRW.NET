@@ -3,12 +3,13 @@ using System.Buffers.Binary;
 namespace Ofdrw.Imaging;
 
 /// <summary>Bounded JPEG marker/metadata validation for PDF DCT passthrough. Does not decode entropy/IDCT pixels.</summary>
-public sealed record JpegImageInfo(int Width,int Height,int Components,int? ColorTransform)
+public sealed record JpegImageInfo(int Width,int Height,int Components,int? ColorTransform,IccRgbProfile? Profile=null)
 {
     public static JpegImageInfo Read(ReadOnlySpan<byte> bytes)
     {
         if(bytes.Length<4||bytes.Length>32*1024*1024||bytes[0]!=255||bytes[1]!=216)throw new InvalidDataException("Invalid/bounded JPEG SOI.");
         var at=2;var width=0;var height=0;var components=0;var progressive=false;var scans=0;var markers=0;int? adobe=null;var rgbIds=false;byte[] ids=[];byte[] quantSelectors=[];var quant=new HashSet<int>();var huffman=new HashSet<(int Class,int Id)>();var scanned=new HashSet<byte>();
+        var icc=new SortedDictionary<int,byte[]>();var iccCount=0;var iccBytes=0;
         while(at<bytes.Length)
         {
             if(++markers>65536)throw new InvalidDataException("JPEG marker limit exceeded.");
@@ -17,7 +18,13 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
             if(marker==217)
             {
                 if(scans==0||width==0||at!=bytes.Length||scanned.Count!=components)throw new InvalidDataException("Invalid/trailing JPEG EOI.");
-                return new(width,height,components,components==1?null:adobe??(rgbIds?0:1));
+                IccRgbProfile? profile=null;
+                if(iccCount>0)
+                {
+                    if(icc.Count!=iccCount)throw new InvalidDataException("Incomplete JPEG ICC segment sequence.");if(components!=3)throw new NotSupportedException("JPEG ICC supports RGB profiles with3 image components only.");
+                    var joined=new byte[iccBytes];var offset=0;foreach(var part in icc.Values){part.CopyTo(joined,offset);offset+=part.Length;}profile=IccRgbProfile.Load(joined);
+                }
+                return new(width,height,components,components==1?null:adobe??(rgbIds?0:1),profile);
             }
             if(marker is 0 or 216 or 1 or >=208 and <=215)throw new InvalidDataException("Unexpected standalone JPEG marker.");
             if(at+2>bytes.Length)throw new InvalidDataException("Truncated JPEG segment.");var length=BinaryPrimitives.ReadUInt16BigEndian(bytes[at..]);if(length<2||length>bytes.Length-at)throw new InvalidDataException("Invalid JPEG segment extent.");var data=bytes.Slice(at+2,length-2);at+=length;
@@ -78,7 +85,12 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
                 if(!found||entropy==0)throw new InvalidDataException("JPEG entropy is empty or lacks terminating marker.");
             }
             else if(marker==225 && data.StartsWith("Exif\0\0"u8))Exif(data[6..]);
-            else if(marker==226 && data.StartsWith("ICC_PROFILE\0"u8))throw new NotSupportedException("JPEG ICC profile processing is unsupported.");
+            else if(marker==226 && data.StartsWith("ICC_PROFILE\0"u8))
+            {
+                if(data.Length<=14||data[13]==0||data[12]==0||data[12]>data[13]||iccCount>0&&iccCount!=data[13])throw new InvalidDataException("Invalid JPEG ICC segment sequence/count.");
+                iccCount=data[13];if(data.Length-14>IccRgbProfile.MaxBytes-iccBytes)throw new InvalidDataException("JPEG ICC profile byte limit exceeded.");iccBytes+=data.Length-14;
+                if(!icc.TryAdd(data[12],data[14..].ToArray()))throw new InvalidDataException("Duplicate JPEG ICC segment.");
+            }
             else if(marker==238 && data.StartsWith("Adobe"u8))
             {
                 if(data.Length!=12||data[11]>1)throw new NotSupportedException("Unsupported Adobe JPEG color transform.");adobe=data[11];

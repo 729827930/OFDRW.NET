@@ -1,0 +1,255 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/usr/bin/pdfinfo",
+        "-v"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "decode-jpeg",
+        "/tmp/ofdrw-merge-acceptance-07-initial/plain.jpg",
+        "plain.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "decode-jpeg",
+        "/tmp/ofdrw-merge-acceptance-07-initial/linear-profile.jpg",
+        "linear-profile.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "create-image-sample",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+        "/tmp/ofdrw-merge-acceptance-07-initial/plain.jpg",
+        "/tmp/ofdrw-merge-acceptance-07-initial/a/same.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "create-image-sample",
+        "/tmp/ofdrw-merge-acceptance-07-initial/OfdrwMergeCJK-Regular.otf",
+        "/tmp/ofdrw-merge-acceptance-07-initial/linear-profile.jpg",
+        "/tmp/ofdrw-merge-acceptance-07-initial/b/same.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "create-drawing",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+        "cjk-clip.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-merge-acceptance-07-initial/a/same.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-0.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-0.pdf",
+        "source-0"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-merge-acceptance-07-initial/b/same.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-1.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-1.pdf",
+        "source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-merge-acceptance-07-initial/cjk-clip.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-2.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "/tmp/ofdrw-merge-acceptance-07-initial/source-2.pdf",
+        "source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/a/same.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/b/same.ofd",
+        "/tmp/ofdrw-merge-acceptance-07-initial/cjk-clip.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "inspect",
+        "merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-acceptance-07-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "merged.pdf",
+        "merged"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftotext",
+        "-layout",
+        "merged.pdf",
+        "merged.txt"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "scope": "strict single-document page/template/resource merge, RGB matrix/TRC JPEG→sRGB, path/text stroke clips; not full layout/ICC/merge/signature parity",
+  "oracles": {
+    "Pillow": "12.3.0",
+    "LCMS": "2.19",
+    "FontTools": "4.61.1",
+    "pypdf": "6.10.0",
+    "Poppler": "pdfinfo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+  },
+  "licensedFont": {
+    "sourceSha256": "3ea63d50cde657ce78dd45ea0de964f05b54efa2ae04267d7c98c1afcef82a2a",
+    "derivativeSha256": "551103343d1be8c0c452f590b8a70ca8e439e753fefcb25df5a584ea4c1298f2",
+    "license": "retained Adobe copyright/OFL1.1 from fixture; renamed derivative generated by this script"
+  },
+  "icc": [
+    {
+      "case": "plain",
+      "maxChannelError": 0,
+      "meanError": 0.0
+    },
+    {
+      "case": "linear-profile",
+      "maxChannelError": 0,
+      "meanError": 0.0
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError()"
+}

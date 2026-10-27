@@ -4,9 +4,28 @@ using Ofdrw.Core;
 using Ofdrw.Reader;
 using Ofdrw.Writer;
 using Ofdrw.Graphics;
+using Ofdrw.Packaging;
 
 try
 {
+    if(args.Length>=3&&args[0]=="merge-ofd")
+    {
+        var names=args.Skip(2).ToArray();if(names.Length>16)throw new InvalidDataException("CLI merge input count exceeds16.");
+        long bytes=0;foreach(var name in names){var length=new FileInfo(name).Length;if(length>128*1024*1024-bytes)throw new InvalidDataException("CLI merge total compressed input exceeds128MiB.");bytes+=length;}
+        var readers=new List<OfdReader>();
+        try
+        {
+            long copiedInput=0;
+            foreach(var name in names)
+            {
+                using var input=File.OpenRead(name);var remaining=128*1024*1024-copiedInput;if(remaining<=0)throw new InvalidDataException("CLI merge compressed-input budget exhausted.");
+                readers.Add(OfdReader.Open(input,new PackageLimits{MaxArchiveBytes=Math.Min(100*1024*1024,remaining)}));copiedInput+=input.Position;
+            }
+            Ofdrw.Tool.OfdMerger.Write(readers.SelectMany(r=>Enumerable.Range(0,r.Root.Documents.Count).Select(i=>new Ofdrw.Tool.MergeSource(r,i))),args[1]);
+            Console.WriteLine($"Merged {names.Length} input(s) into {Path.GetFullPath(args[1])}");return 0;
+        }
+        finally{foreach(var reader in readers)reader.Dispose();}
+    }
     if(args.Length==3 && args[0]=="decode-jpeg")
     {
         using var input=File.OpenRead(args[1]);using var data=new MemoryStream();var buffer=new byte[81920];int read;
@@ -41,7 +60,7 @@ try
     {
         using var fontInput=File.OpenRead(args[1]);using var imageInput=File.OpenRead(args[2]);using var data=new MemoryStream();var buffer=new byte[81920];int read;
         while((read=imageInput.Read(buffer))!=0){if(data.Length+read>32*1024*1024)throw new InvalidDataException("Encoded image byte limit exceeded.");data.Write(buffer,0,read);}
-        var document=new FixedDocumentBuilder(new DocumentInfo("decoded-image-sample",Title:"中文图片与字形缩放"),new Box(0,0,120,80));
+        var document=new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"),Title:"中文图片与字形缩放"),new Box(0,0,120,80));
         var font=document.AddEmbeddedFont("Ofdrw Test CJK",Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));var image=document.AddEncodedImage(data.ToArray(),"JPEG");
         document.AddPage().SetArea(new(new Box(0,0,120,80),new Box(0,0,120,80),new Box(4,4,112,72),new Box(1,1,118,78)))
             .AddShapedText("中文绘制测试",new Box(8,4,104,20),font,10,y:13,script:"hani",horizontalScale:.75)
@@ -55,7 +74,7 @@ try
     if (args.Length is 3 or 4 && args[0] == "create-pdf-sample")
     {
         using var fontInput = File.OpenRead(args[1]);
-        var document = new FixedDocumentBuilder(new DocumentInfo("pdf-native-sample", Title: "中文矢量 PDF"),new Box(0,0,120,80));
+        var document = new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "中文矢量 PDF"),new Box(0,0,120,80));
         var font = document.AddEmbeddedFont("Ofdrw Test CJK",Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));
         var image = document.AddRgbImage(2,1,[255,0,0,0,255,0]);
         var rgba = document.AddRgbaImage(2,1,[255,0,0,128,0,255,0,128]);
@@ -81,7 +100,7 @@ try
     }
     if (args.Length == 3 && args[0] == "create-drawing")
     {
-        var document = new FixedDocumentBuilder(new DocumentInfo("native-cjk-drawing", Title: "中文绘制测试"), new Box(0, 0, 120, 80));
+        var document = new FixedDocumentBuilder(new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "中文绘制测试"), new Box(0, 0, 120, 80));
         using var fontInput = File.OpenRead(args[1]); var font = document.AddEmbeddedFont("OfdrwTestCJK-Regular", Ofdrw.Font.SfntFont.ReadBoundedBytes(fontInput));
         var image = document.AddRgbImage(2, 1, [255, 0, 0, 0, 255, 0]);
         document.AddPage().AddShapedText("中文绘制测试", new Box(8, 4, 104, 20), font, 10, y: 13, script: "hani")
@@ -177,7 +196,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException)

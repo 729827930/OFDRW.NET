@@ -2577,7 +2577,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Clipping.cs",
-      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower.",
+      "notes": "Area XML/CTM preserved and filled straight boundaryless path coverage compiled. Text/DrawParam/nested/Boundary clips explicitly unsupported for evaluation. PDF backend now evaluates filled curved Path/Text Areas via vector alpha forms, Areas union and Clip intersection. Area DrawParam/Boundary-bearing/stroked/nested clips remain unsupported; core polygon evaluator stays narrower. PDF backend now resolves bounded Area DrawParam stroke fields and paints filled/stroked Path/Text areas under composed CTMs; native polygon evaluator remains narrower.",
       "target_symbols": [
         "ClipSet"
       ],
@@ -2594,6 +2594,12 @@
           "test_functions": [
             "Clips",
             "Alpha"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "StrokeClips"
           ]
         }
       ],
@@ -8068,7 +8074,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Selected managed4x supersampled preview: filled quadratic/cubic paths, embedded unhinted text with HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, ApplicationBox and polygon clips. Strokes/arcs/general Java rendering and complete visual fidelity pending.",
+      "notes": "Selected managed4x supersampled preview: filled quadratic/cubic paths, embedded unhinted text with HScale, PNG and actually decoded8-bit Huffman baseline/progressive JPEG, ApplicationBox and polygon clips. Strokes/arcs/general Java rendering and complete visual fidelity pending. Selected JPEG RGB matrix/TRC ICC→sRGB decoding now shared with PDF; general ICC profiles/PNG-iCCP remain unsupported.",
       "target_symbols": [
         "PageRasterizer"
       ],
@@ -8089,6 +8095,13 @@
             "ImagePipeline",
             "NativeApplication",
             "HorizontalDrawing"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "IccPixels",
+            "IccBounds"
           ]
         }
       ],
@@ -8126,7 +8139,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8157,6 +8170,14 @@
             "ImagePipeline",
             "HorizontalDrawing",
             "PageHints"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "IccPixels",
+            "IccBounds",
+            "StrokeClips"
           ]
         }
       ],
@@ -8364,7 +8385,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -8395,6 +8416,14 @@
             "ImagePipeline",
             "HorizontalDrawing",
             "PageHints"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "IccPixels",
+            "IccBounds",
+            "StrokeClips"
           ]
         }
       ],
@@ -9772,9 +9801,24 @@
           "name": "DocContext"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdMerger.cs",
+      "notes": "Caller-owned reader/document context with scoped resource and template caches; source identity is reader+document+effective catalog, not filename basename. Full DocContext/resource/default behavior remains partial.",
+      "target_symbols": [
+        "OfdMerger.Context",
+        "OfdMerger.CopyScope"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "ScopedResources",
+            "Defaults",
+            "TemplateArea"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
     },
     {
       "module": "ofdrw-tool",
@@ -9806,9 +9850,31 @@
           "name": "OFDMerger"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdMerger.cs",
+      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending.",
+      "target_symbols": [
+        "OfdMerger"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "Collisions",
+            "Selections",
+            "ScopedResources",
+            "Defaults",
+            "Unsupported",
+            "BadReferences",
+            "ResourceXml",
+            "Deterministic",
+            "Limits",
+            "Files",
+            "TemplateArea"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
     },
     {
       "module": "ofdrw-tool",
@@ -9840,9 +9906,22 @@
           "name": "PageEntry"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdMerger.cs",
+      "notes": "Explicit document selection and ordered one-based page list, repeats included. Single-document output, templates copied; per-page mixing and annotation/copy flags not ported.",
+      "target_symbols": [
+        "MergeSource"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SeventhTests.cs",
+          "test_functions": [
+            "Selections",
+            "Collisions"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
     },
     {
       "module": "ofdrw-graphics2d",

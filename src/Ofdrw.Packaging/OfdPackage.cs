@@ -82,14 +82,19 @@ public sealed class OfdPackage : IDisposable
 
     public bool Contains(string location) { EnsureOpen(); return entries.ContainsKey(PackagePath.Resolve("", location)); }
 
-    public byte[] ReadPart(string location)
+    public byte[] ReadPart(string location)=>ReadPart(location,limits.MaxEntryBytes);
+
+    /// <summary>Applies a caller's remaining budget before opening/decompressing a part.</summary>
+    public byte[] ReadPart(string location,long maxBytes)
     {
         EnsureOpen();
+        if(maxBytes<0)throw new ArgumentOutOfRangeException(nameof(maxBytes));
         var name = PackagePath.Resolve("", location);
         if (!entries.TryGetValue(name, out var entry)) throw new FileNotFoundException($"Missing package part: {name}.", name);
+        var bound=Math.Min(maxBytes,limits.MaxEntryBytes);if(entry.Length>bound)throw new InvalidDataException("Part exceeds caller's remaining byte budget.");
         using var input = entry.Open();
         using var output = new MemoryStream();
-        CopyBounded(input, output, limits.MaxEntryBytes);
+        CopyBounded(input, output, bound);
         if (output.Length != entry.Length) throw new InvalidDataException($"ZIP entry length mismatch: {name}.");
         return output.ToArray();
     }

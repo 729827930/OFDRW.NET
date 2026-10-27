@@ -130,6 +130,8 @@ public sealed class OfdReader : IDisposable
     }
 
     public ResourceCatalog GetPageResources(int pageNumber, int documentIndex = 0) => ResourcesForPage(GetPagePath(pageNumber, documentIndex), documentIndex);
+    public OfdPage GetTemplate(OfdId id,int documentIndex=0)=>LoadPage(GetTemplatePath(id,documentIndex));
+    public ResourceCatalog GetTemplateResources(OfdId id,int documentIndex=0)=>ResourcesForPage(GetTemplatePath(id,documentIndex),documentIndex);
 
     private ResourceCatalog ResourcesForPage(string path, int documentIndex)
     {
@@ -205,6 +207,7 @@ public sealed class OfdReader : IDisposable
 
     public XDocument ReadXmlPart(string location) { EnsureOpen(); return parsing.NormalizeNamespaces(package.ReadXml(location)); }
     public byte[] ReadPart(string location) { EnsureOpen(); return package.ReadPart(location); }
+    public byte[] ReadPart(string location,long maxBytes) { EnsureOpen(); return package.ReadPart(location,maxBytes); }
     public IReadOnlyList<string> Parts { get { EnsureOpen(); return package.Parts; } }
     private void EnsureOpen() => ObjectDisposedException.ThrowIf(disposed, this);
     public void Dispose()

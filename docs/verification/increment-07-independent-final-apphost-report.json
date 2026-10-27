@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final.ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/source.ofd"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final.ofd",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final.ofd",
+        "1",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final-1.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final.ofd",
+        "2",
+        "300",
+        "300",
+        "/tmp/ofdrw-independent-seventh/scoped-resources/merged-final-2.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "sameNativePixels": true,
+  "docId": "a92f7d178f7185d284a91cd086cd835f",
+  "uuidVersion": 8,
+  "uuidVariant": "specified in RFC 4122",
+  "absolutePublicRes": [
+    "/Doc_0/Resources/Scope_0.xml",
+    "/Doc_0/Resources/Scope_1.xml",
+    "/Doc_0/Resources/Scope_2.xml"
+  ],
+  "apphostSha256": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e"
+}
