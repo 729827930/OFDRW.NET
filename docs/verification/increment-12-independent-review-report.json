@@ -1,0 +1,397 @@
+{
+  "status": "Final independent source/product/docs and exact preservation-helper sandbox review complete",
+  "productionFindings": [],
+  "standaloneTests": {
+    "tests": 202,
+    "failures": 0
+  },
+  "plainPagination": {
+    "kind": "plain",
+    "passed": 1200,
+    "mismatch": 0,
+    "cases": 1200,
+    "scope": "Independent exhaustive suffix feasibility/page assignment using unconstrained measured line heights, not a second metrics implementation",
+    "errors": []
+  },
+  "richPagination": {
+    "kind": "rich",
+    "passed": 1200,
+    "mismatch": 0,
+    "cases": 1200,
+    "scope": "Independent exhaustive suffix feasibility/page assignment using unconstrained measured line heights, not a second metrics implementation",
+    "errors": []
+  },
+  "editor": {
+    "passed": true,
+    "randomCases": 200,
+    "operationsPerCase": 20,
+    "cropExactPixels": true,
+    "metadataIdentityBound": true,
+    "callerReadersStillOpen": true
+  },
+  "publishedToolCommands": 43,
+  "oldEightCairoIoURange": [
+    0.9753436700767263,
+    0.9864982578397212
+  ],
+  "oldEightNativePixelsExact": true,
+  "optimized800MaskPixelsExact": true,
+  "knownRichWideSplash1x": {
+    "iou": 0.9430892125931396,
+    "outsideOnePixelFraction": 0.0,
+    "mae": 1.9779982638888889,
+    "threshold": 128,
+    "passed": false
+  },
+  "overallNewRichVisualPassed": false,
+  "textSelection": {
+    "sourceExactCases": [
+      "own2page/template/ffi/alpha/CTM/cropped-invisible text",
+      "own4page twoDocBodies",
+      "rich4page728scalars including spaces",
+      "260ToUnicode codes across2fontgroups"
+    ],
+    "noVisibleFormBT_TJ_ActualText": true,
+    "pageQueueNoVisibleDoAfterLogicalText": true,
+    "pypdfRichWhitespaceExactlyHistoricalLegacyD0": true,
+    "CairoSplashRGBExactlyHistoricalInterleavedPDF": true,
+    "PopplerAllPageRawLayoutBBoxExactlyHistorical": true,
+    "sourceBoundaryWordCentersAndBaselines": 9,
+    "guiSelectionTested": false,
+    "taggedPDF_UAClaim": false
+  },
+  "cropNumericThresholdControl": {
+    "scope": "Authored raw classic PDF rebuild preserves all original dictionary/object bytes and full precision MediaBox. Only page2 global content x translation changes; zero variant exactly matches original Splash RGB. No pypdf reserialization of numbers.",
+    "zeroRGBExactOriginal": true,
+    "records": [
+      {
+        "label": "minus1e-10",
+        "translationPointsDelta": -1e-10,
+        "x239y250": [
+          86,
+          146,
+          214
+        ],
+        "maxChannelVsZero": 150,
+        "pixelsOver1": 381,
+        "bbox": [
+          48,
+          61,
+          400,
+          319
+        ]
+      },
+      {
+        "label": "minus1e-12",
+        "translationPointsDelta": -1e-12,
+        "x239y250": [
+          86,
+          146,
+          214
+        ],
+        "maxChannelVsZero": 150,
+        "pixelsOver1": 381,
+        "bbox": [
+          48,
+          61,
+          400,
+          319
+        ]
+      },
+      {
+        "label": "zero",
+        "translationPointsDelta": 0,
+        "x239y250": [
+          236,
+          79,
+          86
+        ],
+        "maxChannelVsZero": 0,
+        "pixelsOver1": 0,
+        "bbox": null
+      },
+      {
+        "label": "plus1e-12",
+        "translationPointsDelta": 1e-12,
+        "x239y250": [
+          236,
+          79,
+          86
+        ],
+        "maxChannelVsZero": 0,
+        "pixelsOver1": 0,
+        "bbox": null
+      },
+      {
+        "label": "plus1e-10",
+        "translationPointsDelta": 1e-10,
+        "x239y250": [
+          236,
+          79,
+          86
+        ],
+        "maxChannelVsZero": 0,
+        "pixelsOver1": 0,
+        "bbox": null
+      }
+    ],
+    "minus1e12PointsExactlyMatchesSourceWindowRGB": true,
+    "interpretation": "Moving only the PDF global x translation by -1e-12point reproduces every381 changed pixel and exactly matches original source-window Splash RGB. This establishes a renderer numeric phase/edge and image sampling threshold effect for this fixture; no editor geometry/resource corruption. Product is unchanged. Native source-window exact, Cairo max1; Splash max-channel<=1 is unsuitable here; original rich-wide .95 failure remains unaccepted."
+  },
+  "coverageControl": {
+    "scope": "Authored straight-edge vector PDF, no font/image/curve/Type3 code. Original rich failure threshold/reference/input unchanged.",
+    "cases": 40,
+    "fourColorsIncludingAlpha191": true,
+    "genericInsetRectangleGammaMaxError": 1,
+    "cairoLinearAreaMaxError": 1,
+    "splashLinearAreaMaxError": 32,
+    "triangleModelMaxError": 79,
+    "interpretation": "The selected generic-path controls reproduce discrete nonlinear backend coverage independently of fonts, glyph cache and curve geometry. This is a demonstrated contributor, not proof of the complete internal rasterizer algorithm. Triangle prediction fails and direct microrect fastpath behaves differently; both controls retained. Do not geometrically bias/darken correct PDF to compensate one renderer.",
+    "historicalRichWideSplashAccepted": false
+  },
+  "negativeChecks": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "signed-base",
+        "exit": 1,
+        "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+        "noOutput": true
+      },
+      {
+        "case": "signed-unused-input",
+        "exit": 1,
+        "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+        "noOutput": true
+      },
+      {
+        "case": "unsupported-doc-actions",
+        "exit": 1,
+        "stderr": "Unsupported: Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.",
+        "noOutput": true
+      },
+      {
+        "case": "bad-utf8",
+        "exit": 1,
+        "stderr": "Unable to translate bytes [FF] at index 0 from specified code page to Unicode.",
+        "noOutput": true
+      },
+      {
+        "case": "unknown-metadata",
+        "exit": 1,
+        "stderr": "Unknown/duplicate edit property: signatures",
+        "noOutput": true
+      },
+      {
+        "case": "duplicate-operation-property",
+        "exit": 1,
+        "stderr": "Duplicate property 'to' encountered during deserialization.",
+        "noOutput": true
+      },
+      {
+        "case": "nested-plan-depth",
+        "exit": 1,
+        "stderr": "The maximum configured depth of 32 has been exceeded. Cannot read next JSON array. Path: $.operations[0] | LineNumber: 0 | BytePositionInLine: 45.",
+        "noOutput": true
+      },
+      {
+        "case": "large-plan",
+        "exit": 1,
+        "stderr": "Edit JSON input exceeds1MiB.",
+        "noOutput": true
+      },
+      {
+        "case": "unchanged-global64Mi-work-cap",
+        "stderr": "Page drawing work limit exceeded.",
+        "noOutput": true
+      }
+    ]
+  },
+  "java": {
+    "passed": true,
+    "command": [
+      "/usr/bin/java",
+      "-Djava.awt.headless=true",
+      "-cp",
+      "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+      "ReferenceRead",
+      "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/selection.ofd",
+      "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/cli-edited.ofd"
+    ],
+    "stdout": "FONTS\t2\nOK\tselection.ofd\t2\tSE9TVCDkuK3mlod8b3xmZml8Y3xlfEFMUEhBfENMSVBQRUR8SElEREVOfFNFQ09ORA==\t15\nFONTS\t2\nOK\tcli-edited.ofd\t6\tQTR8QTF8QjJ8QjF8QTN8QTE=\t20\n",
+    "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n",
+    "decodedHostRuns": [
+      "HOST 中文|o|ffi|c|e|ALPHA|CLIPPED|HIDDEN|SECOND",
+      "A4|A1|B2|B1|A3|A1"
+    ],
+    "onlyHarnessPipeSeparatorsRemoved": true,
+    "exactHostText": [
+      "HOST 中文officeALPHACLIPPEDHIDDENSECOND",
+      "A4A1B2B1A3A1"
+    ],
+    "scope": "Restored pinned Java reader opens own generated2/6pages, exact host literal text including spaces/ffi and fonts; no Java page rendering or complete Java build claim."
+  },
+  "docsReview": "Final INCREMENT12/README/VALIDATION/MIGRATION/ARCHITECTURE/DEPENDENCIES/REVIEW consistently state202/78edit/79Partial491Pending0Complete, strict1-based managed vs Java0-based, date-only precision and fixedUTC/explicit date policy, viewport not redaction, no GUI/PDFUA, original rich-wideSplashfalse. Historical11 header now historical. Sample archive integrity is separate from visual acceptance; main post-commit clone/bundle/rebuild/recovery is not preclaimed by reviewer.",
+  "remainingLimits": [
+    "Original wide-rich Splash1x .943089<.95 remains unaccepted; controlled backend coverage evidence is not a threshold waiver.",
+    "Untagged PDF; conservative word boxes and structural extraction do not establish GUI selection or screenreader/PDFUA accessibility.",
+    "Crop/deletion not redaction; unused catalog binaries/clip-hidden/alpha-zero text can remain.",
+    "Strict unsigned supported-subset editing; no rotation, generic object editing, signatures, arbitrary schema/typography/color/visual parity.",
+    "Windows/macOS not run.",
+    "No repository build repeated by reviewer; standalone suite --no-build and independent harness builds against frozen published DLLs."
+  ],
+  "sourceSHA256": {
+    "src/Ofdrw.Tool/OfdEditor.cs": "03f282151a8c6c33794879d72800d7a4da53540b364d25693293db0c873095f9",
+    "src/Ofdrw.Tool/OfdMerger.cs": "6efe1e680680de7678747c88e810bd5db1f7b5a17c71208e738fc9b15e73550c",
+    "samples/Ofdrw.Cli/EditCommands.cs": "36b178f524dd7565ba3569561a4346a2fe6a45c6f2630e99c531590982d2bec3",
+    "src/Ofdrw.Core/DocumentModels.cs": "e08ec3334da35502f2be5adec616384e36feb70458bf559879de1baae534ae64",
+    "src/Ofdrw.Converter/PdfExporter.cs": "f1623e881bce32f0b1f830747452439bcdbc8ca076444c1840c6bad6732633b7",
+    "tests/Ofdrw.Tests/TwelfthTests.cs": "c2edcb2ec5c5c79be93e53fc522bb5d84d166dae97b67356d5c584838ed154bb"
+  },
+  "publishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Converter.dll": "49bd16a85a5d1fce72b869564486b62f0c2bbb9b3844c316b1eaaa7c963d0607",
+    "Ofdrw.Tool.dll": "c3ced33c966e6727b798834ea102ef7d638d9fde3a69ee5e394d3abc23ba718e",
+    "Ofdrw.Core.dll": "65651b2f383dc056f722a1304aa38e4ce55f36ea6f2386749e051634224cdb0d"
+  },
+  "readOnlyReview": true,
+  "sourceFindings": [],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "toolVersions": {
+    "pypdf": "6.10.0",
+    "Pillow": "12.3.0",
+    "fonttools": "4.61.1",
+    "numpy": "2.3.5"
+  },
+  "preservation": {
+    "passed": true,
+    "exactScriptSHA256": "cd6f896bf258ce364947dcff458f2b2eac89955d1b6a768b88eb9ef5444f7d0a",
+    "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/preserve-sandbox",
+    "actualGitExecuted": false,
+    "gitSourceCommitLookup": "Exact expected rev-parse request mocked by narrow shim to known baseline; no Git command executed.",
+    "historicalEntriesSHA256Preserved": 248,
+    "newManifestFiles": 65,
+    "finalEntries": 314,
+    "richVisualAcceptancePassed": false,
+    "unresolvedVisualDiagnostics": [
+      {
+        "case": "rich-wide",
+        "renderer": "Splash1x",
+        "metric": {
+          "threshold": 128,
+          "iou": 0.9430892125931396,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.9779982638888889,
+          "passed": false
+        }
+      }
+    ],
+    "scriptStdout": "{\"priorEntriesPreserved\": 248, \"newManifestFiles\": 65, \"archiveEntries\": 314, \"richVisualAcceptancePassed\": false, \"sha256\": \"dd0e0679ff7bf28af72f8728018a7dcff7a3c6bf4e0d78004a29b57a310b08d2\"}\n",
+    "scope": "Exact script in isolated copied root/archive, explicit owned/OFL allowlists and notices; main sample files/archive never mutated by reviewer. No network/installation/discovery of user files.",
+    "mainArchiveSHA256ReadOnly": "b7b316afd2623e4390f52509e1f22e6c180c41d237eb41e1444329c8c69d0361"
+  },
+  "parentExecutedRegressionReportsRead": {
+    "packaged": {
+      "passed": true,
+      "checks": 23,
+      "functionalChecksPassed": null,
+      "sha256": "5b8bef456c35cecd6132d69a48c1647f7555fa0536e1189d0b922b798de09cf5",
+      "reviewerReranThisDriver": false
+    },
+    "raster-complete-retained": {
+      "passed": true,
+      "checks": 28,
+      "functionalChecksPassed": null,
+      "sha256": "1e08cab1e3f8ee7b689ddb7fe5bc9c61fec27b6152740bf5a0c97db57eed94a9",
+      "reviewerReranThisDriver": false
+    },
+    "layout": {
+      "passed": true,
+      "checks": 17,
+      "functionalChecksPassed": null,
+      "sha256": "7fbd9b4fb9a586de492981eb5ed86ed0700a2feb172392c5849a88d069be4ddd",
+      "reviewerReranThisDriver": false
+    },
+    "merge": {
+      "passed": true,
+      "checks": 35,
+      "functionalChecksPassed": null,
+      "sha256": "2286bea86576a5ddc75ddff2214da43ad1808f77e1295eb982fbbc377eeda4dc",
+      "reviewerReranThisDriver": false
+    },
+    "images": {
+      "passed": true,
+      "checks": 98,
+      "functionalChecksPassed": null,
+      "sha256": "918631ec035ec5e15c90dec6d1a708edf4aba445b0d411bfcb74f789b5526906",
+      "reviewerReranThisDriver": false
+    },
+    "pdf": {
+      "passed": true,
+      "checks": 51,
+      "functionalChecksPassed": null,
+      "sha256": "341b03a3e5a70cf941964fa60056f1262bd193f28e7cd5b0e1a1e83fdd9f6dde",
+      "reviewerReranThisDriver": false
+    },
+    "drawing": {
+      "passed": true,
+      "checks": 16,
+      "functionalChecksPassed": null,
+      "sha256": "15097637d1e15f3cb229dd1c970ef1702834e15970cb2b73c88bffdd8e94c5df",
+      "reviewerReranThisDriver": false
+    },
+    "strokes": {
+      "passed": true,
+      "checks": 49,
+      "functionalChecksPassed": null,
+      "sha256": "d3e0f873321beff97f52477ea33b15fa4492fc319fdd4d9e856f8ad41ccfb851",
+      "reviewerReranThisDriver": false
+    },
+    "rich-resolved-reference": {
+      "passed": false,
+      "checks": 28,
+      "functionalChecksPassed": true,
+      "sha256": "dde9ebcd367f79d4788e68b801ee2439acc3daab302e2fa35ef4e8a045ffff43",
+      "reviewerReranThisDriver": false
+    },
+    "edit-final": {
+      "passed": true,
+      "checks": 78,
+      "functionalChecksPassed": null,
+      "sha256": "d548d1eebe3a134f04d875e91f38895cd850b05f75f91a8d8167832d715bb671",
+      "reviewerReranThisDriver": false
+    }
+  },
+  "blockers": [],
+  "remainingVisualGate": "Original wide-rich Splash1x .9430892125931396 < unchanged .95; unresolved/unaccepted. This is an explicit compatibility limit, not reported as a full visual pass.",
+  "authoredProbeSources": [
+    "harness/Program.cs",
+    "harness/Probe.csproj",
+    "editor-harness/Program.cs",
+    "editor-harness/Probe.csproj",
+    "checks.py",
+    "selection_geometry.py",
+    "coverage.py",
+    "crop_geometry.py",
+    "crop_phase.py",
+    "crop_phase_expanded.py",
+    "crop_phase_exact.py",
+    "additional_negatives.py",
+    "preserve_sandbox.py"
+  ],
+  "probeSourceSHA256": {
+    "harness/Program.cs": "533edb5c21836d8ba0dc33eb1292fab2e5a3764715d9124749b3fb68c1a10e3f",
+    "harness/Probe.csproj": "80c700f4511fab1f3949d6cb6d3732d7e99d8dd819e45da93348c689382fab4f",
+    "editor-harness/Program.cs": "162ceea0bb68238955615bbac3fe3950f3ba64671a77d1542c9790f0cb1d493d",
+    "editor-harness/Probe.csproj": "80c700f4511fab1f3949d6cb6d3732d7e99d8dd819e45da93348c689382fab4f",
+    "checks.py": "b8eb4662914b1b7f6da81f207558f4c34a9e8c8ae8c5ca7d9f4e79c57c431082",
+    "selection_geometry.py": "a12dc06b33c450f27e21a09f1e11c5e8a1242c448f0f90be13358d59d13aaffa",
+    "coverage.py": "1361dd86820c7a1eda7174c2afffbdba7ce013e151ef18e4979ce6c8ddf55451",
+    "crop_geometry.py": "8231ad557fd4da79793b1354172be4dc4a2624b4961adec8e4e46667a2971185",
+    "crop_phase.py": "d488390172314f8e5bc207f2b75a5aad9f77546d84a0adaac9e5cd65b6de87fb",
+    "crop_phase_expanded.py": "f733c0cba154a02b5b196d444e9b7312659854287f755b9d52da657d6edf932d",
+    "crop_phase_exact.py": "f3db44cb39d324781703a3d193def8e7d991bc9b66fc5f04e480907802764755",
+    "additional_negatives.py": "12bda2f62c12205a31eb5e7f02a23714cc12504d1dd213949c475c23cc20157a",
+    "preserve_sandbox.py": "cbbc0d6bcf77cece82f56850cbf8cd136be563205637367b4291df7cb4e1fbfe"
+  }
+}

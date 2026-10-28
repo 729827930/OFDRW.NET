@@ -906,7 +906,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/DocumentModels.cs",
-      "notes": "Selected metadata; default explicit nonpadded calendar dates plus strict option, raw noncanonical creation-date lexical value retained. Other optional dates/metadata and full Java getter semantics pending.",
+      "notes": "Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
       "target_symbols": [
         "DocumentInfo"
       ],
@@ -917,6 +917,13 @@
             "RootModel",
             "UpstreamFixture",
             "WriterRoundTrip"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwelfthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Dates"
           ]
         }
       ],
@@ -10153,9 +10160,40 @@
           "name": "OFDPageDeleter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdEditor.cs",
+      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending.",
+      "target_symbols": [
+        "OfdEditor",
+        "RemovePages",
+        "Build"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwelfthTests.cs",
+          "test_functions": [
+            "Remove",
+            "Order",
+            "Insert",
+            "Metadata",
+            "Crop",
+            "CropBounds",
+            "Inherited",
+            "Unsupported",
+            "Bounds",
+            "Ownership",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_edit.py",
+          "test_functions": [
+            "read",
+            "edit"
+          ]
+        }
+      ],
+      "evidence_scope": "Reviewed bounded behavior with real owned CJK/template/image source, strict CLI, independent ZIP/XML/PDF/pixel/Java checks. Partial only; not general edit/API parity."
     },
     {
       "module": "ofdrw-tool",

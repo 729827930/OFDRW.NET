@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "signed-base",
+      "exit": 1,
+      "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+      "noOutput": true
+    },
+    {
+      "case": "signed-unused-input",
+      "exit": 1,
+      "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+      "noOutput": true
+    },
+    {
+      "case": "unsupported-doc-actions",
+      "exit": 1,
+      "stderr": "Unsupported: Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.",
+      "noOutput": true
+    },
+    {
+      "case": "bad-utf8",
+      "exit": 1,
+      "stderr": "Unable to translate bytes [FF] at index 0 from specified code page to Unicode.",
+      "noOutput": true
+    },
+    {
+      "case": "unknown-metadata",
+      "exit": 1,
+      "stderr": "Unknown/duplicate edit property: signatures",
+      "noOutput": true
+    },
+    {
+      "case": "duplicate-operation-property",
+      "exit": 1,
+      "stderr": "Duplicate property 'to' encountered during deserialization.",
+      "noOutput": true
+    },
+    {
+      "case": "nested-plan-depth",
+      "exit": 1,
+      "stderr": "The maximum configured depth of 32 has been exceeded. Cannot read next JSON array. Path: $.operations[0] | LineNumber: 0 | BytePositionInLine: 45.",
+      "noOutput": true
+    },
+    {
+      "case": "large-plan",
+      "exit": 1,
+      "stderr": "Edit JSON input exceeds1MiB.",
+      "noOutput": true
+    },
+    {
+      "case": "unchanged-global64Mi-work-cap",
+      "stderr": "Page drawing work limit exceeded.",
+      "noOutput": true
+    }
+  ]
+}

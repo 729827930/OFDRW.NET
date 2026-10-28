@@ -18,6 +18,8 @@ public sealed record MergeLimits(int MaxSources=128,int MaxPages=1000,int MaxTem
 /// No input reader is disposed, source edited, signature preserved as valid or system path extracted.</summary>
 public static class OfdMerger
 {
+    internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits)
+        =>new Merge(limits).Build(sources,null,crops,metadata);
     public static OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info=null,MergeLimits? limits=null)
         =>new Merge(limits??new()).Build(sources,info);
     public static void Write(IEnumerable<MergeSource> sources,string path,DocumentInfo? info=null,MergeLimits? limits=null)
@@ -62,7 +64,7 @@ public static class OfdMerger
             var root=new XElement(xml.Root!);root.DescendantsAndSelf().Attributes().Where(a=>a.IsNamespaceDeclaration).Remove();
             Add(path,OfdXml.Serialize(OfdXml.Document(root)));
         }
-        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info)
+        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null)
         {
             try
             {
@@ -84,13 +86,26 @@ public static class OfdMerger
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
                         var model=context.Reader.GetPage(number,context.Index);var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
                         var path=$"Doc_0/Pages/Page_{pages.Count}/Content.xml";var page=CopyPage(context,model,context.Reader.GetPagePath(number,context.Index),context.Reader.GetPageResources(number,context.Index),area,false);
+                        if(crops!=null)
+                        {
+                            if(pages.Count>=crops.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
+                            if(crops[pages.Count]is{}crop)OfdEditor.ApplyCrop(page,crop);
+                        }
                         pages.Add(new(Next(),path[6..]));AddXml(path,page);
                     }
                 }
                 if(pages.Count==0)throw new InvalidDataException("Merge requires at least one selected page.");
+                if(crops!=null&&crops.Count!=pages.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
                 AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates).ToXml());
+                if(editedMetadata!=null)
+                {
+                    // Domain-separated metadata contributes to the new content identity.
+                    var metadata=OfdXml.Serialize(new OfdRoot([new(editedMetadata with{DocId="edited-metadata"},"Doc_0/Document.xml")]).ToXml());
+                    fingerprint.AppendData("OFDRW.NET edited metadata v1"u8);Span<byte> length=stackalloc byte[4];BinaryPrimitives.WriteInt32BigEndian(length,metadata.Length);fingerprint.AppendData(length);fingerprint.AppendData(metadata);
+                }
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
-                var docInfo=info??new DocumentInfo(Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant(),Title:"Merged OFD",Creator:"OFDRW.NET");
+                var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
+                var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
                 AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());return output;
             }
             finally{fingerprint.Dispose();}
@@ -114,9 +129,9 @@ public static class OfdMerger
             foreach(var body in root.Elements())
             {
                 Check(body,"","DocInfo DocRoot");Unique(body,"DocInfo","DocRoot");
-                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate");
+                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate ModDate");
                 foreach(var entry in body.RequireElement("DocInfo").Elements())Check(entry,"","");
-                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate");Check(body.RequireElement("DocRoot"),"","");
+                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate");Check(body.RequireElement("DocRoot"),"","");
             }
         }
         private void PreflightDocument(Context c)

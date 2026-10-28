@@ -4,7 +4,8 @@ using System.Xml.Linq;
 namespace Ofdrw.Core;
 
 public sealed record DocumentInfo(string DocId, string? Title = null, string? Author = null,
-    string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null, string? OriginalCreationDate = null)
+    string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null, string? OriginalCreationDate = null,
+    DateOnly? ModificationDate = null, string? OriginalModificationDate = null)
 {
     internal XElement ToElement()
     {
@@ -13,6 +14,7 @@ public sealed record DocumentInfo(string DocId, string? Title = null, string? Au
             Title is null ? null : OfdXml.Element("Title", Title),
             Author is null ? null : OfdXml.Element("Author", Author),
             CreationDate is null ? null : OfdXml.Element("CreationDate", CreationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
+            ModificationDate is null ? null : OfdXml.Element("ModDate", ModificationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
             Creator is null ? null : OfdXml.Element("Creator", Creator),
             CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion));
     }
@@ -21,10 +23,13 @@ public sealed record DocumentInfo(string DocId, string? Title = null, string? Au
     {
         var raw = e.Element(OfdXml.Namespace + "CreationDate")?.Value.Trim();
         var date = raw is null ? (DateOnly?)null : options.ParseDate(raw);
+        var rawModified=e.Element(OfdXml.Namespace+"ModDate")?.Value.Trim();
+        var modified=rawModified is null?(DateOnly?)null:options.ParseDate(rawModified);
         return new(e.RequiredText("DocID"),
         (string?)e.Element(OfdXml.Namespace + "Title"), (string?)e.Element(OfdXml.Namespace + "Author"),
         (string?)e.Element(OfdXml.Namespace + "Creator"), (string?)e.Element(OfdXml.Namespace + "CreatorVersion"),
-        date, date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) == raw ? null : raw);
+        date, date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) == raw ? null : raw,
+        modified,modified?.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)==rawModified?null:rawModified);
     }
 }
 

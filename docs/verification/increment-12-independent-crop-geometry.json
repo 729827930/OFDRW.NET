@@ -1,0 +1,80 @@
+{
+  "source": {
+    "mediaBox": [
+      0.0,
+      0.0,
+      340.15748031496065,
+      226.7716535433071
+    ],
+    "deviceScale": [
+      2.822222222222222,
+      2.822222222222222
+    ],
+    "imageObjects": [
+      {
+        "name": "/Im1",
+        "matrix": [
+          113.38582677165356,
+          0.0,
+          0.0,
+          42.51968503937008,
+          56.69291338582678,
+          85.03937007874018
+        ],
+        "pixelXStart": 80.0,
+        "pixelXMid": 240.0,
+        "pixelXEnd": 400.0,
+        "pixelYTop": 200.0,
+        "sha256Pixels": "70fb433b3e57b440a830fe7128f04d02d688f76b687534f6403abc0dfadd80ee"
+      }
+    ]
+  },
+  "edited": {
+    "mediaBox": [
+      0.0,
+      0.0,
+      226.7716535433071,
+      141.73228346456693
+    ],
+    "deviceScale": [
+      2.822222222222222,
+      2.822222222222222
+    ],
+    "imageObjects": [
+      {
+        "name": "/Im1",
+        "matrix": [
+          113.38582677165356,
+          0.0,
+          0.0,
+          42.51968503937008,
+          28.346456692913392,
+          28.346456692913385
+        ],
+        "pixelXStart": 80.00000000000001,
+        "pixelXMid": 240.00000000000003,
+        "pixelXEnd": 400.0,
+        "pixelYTop": 200.0,
+        "sha256Pixels": "70fb433b3e57b440a830fe7128f04d02d688f76b687534f6403abc0dfadd80ee"
+      }
+    ]
+  },
+  "differentPixelsOver1": 381,
+  "maxChannel": 150,
+  "rgbMAE": 0.06984505208333333,
+  "bbox": [
+    48,
+    61,
+    400,
+    319
+  ],
+  "largeDifferencePixels": 121,
+  "largeDifferenceX": [
+    239
+  ],
+  "largeDifferenceYRange": [
+    199,
+    319
+  ],
+  "observation": "Max150 occurs along internal2-pixel image color seam x239,y199..319, not crop viewport edge or general glyph displacement. Remaining glyph edge channel changes are sparse. Device-space image transform infinitesimal phase differences need isolated PDF control before asserting a complete backend cause."
+}

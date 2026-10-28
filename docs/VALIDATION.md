@@ -2,7 +2,29 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment11 current partial acceptance
+## Increment12 current unsigned editing/text queue
+
+Debian13 linux-x64, .NET SDK10.0.403/runtime10.0.14. The container restarted: uncommitted source was preserved, vanished/tmp evidence was rerun under ignored `artifacts/local-increment-12`. Runtime stays BCL-only; isolated Java267source + already-audited hash-pinned artifacts and original licensed Noto were reconstructed for reference tests.
+
+| Gate | Actual result |
+| --- | --- |
+| Release build / standalone / independent suite | No warnings/errors;202/202 each |
+| Publish into fresh directory, empty executable PATH |23checks pass |
+| Existing raster/layout/merge/images/PDF/drawing/strokes |28/17/35/98/51/16/49 pass |
+| Real unsigned edit CLI, independent ZIP/XML/resources/PDF/Cairo/Splash/Java + negatives |78checks pass;6pages with correct order and metadata |
+| Independent editor oracle |200random cases×20operations, exact native crop and metadata identity pass |
+| Plain/rich pagination independent exhaustive oracles |1,200cases each pass |
+| Original eight Cairo1x / original native / bounded800×600mask |Original FT gates pass; native/historical pixels exact |
+| PDF rich copy/space/newline, source order, ffi/shards, transforms/clip/no duplicate visible Form text |Independent parser/Poppler checks pass; GUI selection/accessibility untested |
+| Rich acceptance |28functional/tool checks pass; overallfalse/exit1 because unchanged wide Splash IoU.943089<.95 |
+
+[Main edit report](verification/increment-12-edit-acceptance.json), [main publish](verification/increment-12-acceptance.json), [JUnit](verification/increment-12-tests.xml), [rich failure](verification/increment-12-rich-acceptance.json), [coverage diagnosis](verification/increment-12-independent-coverage-diagnosis.json), [crop numerical phase](verification/increment-12-independent-crop-exact-phase.json). Generic polygon coverage/alpha controls isolate a renderer contributor without changing inputs, references or thresholds; triangle/rectangle fastpath countercontrols remain. The separate crop maxchannel≤1 expectation failed. Raw full-precision PDF±1e−12point controls isolate Splash numeric image/edge sampling:−1e−12 reproduces the exact source window. Production coordinates stay unchanged. Crop final source-window gate uses established gray128 IoU≥.95/outside1px<.005 plus meanRGB≤.5, records byteIdenticalfalse/max150; uncropped source pages and all native windows remain byte-identical. This is not a waiver of the rich failure.
+
+Final edit output preserves fonts/images/templates/scoped IDs, source bytes and supported metadata, including canonical ModDate/new DocID. Multi-DocBody source selection and insertion are independently read. Invalid/duplicate/delete-all/unknown plans, malformed/bounded JSON, invalid ZIP/XML/traversal, declared signatures (even unused CLI input), unsupported document actions and protected outputs return handled1/no partial file. Initial driver absolute-BaseLoc and wrong historical directory failures remain separately recorded. Deletion/crop do not remove unused binaries and are not redaction; invisible/clipped Unicode can remain copyable. Source order can differ from spatial reading order. No PDF/UA/GUI/screenreader, Windows/macOS, complex shaping/full visual, arbitrary editing, signature/crypto/archive or complete migration acceptance.
+
+Persistent owned/OFL samples are `artifacts/samples/increment-12`, including the actual6pagePDF/OFD, per-page native/Cairo/Splash PNGs, new queued rich PDFs, still-failed rich Splash PNG, generic path/crop controls and retained licenses/manifests.65new manifested files+manifest extend the archive to314entries; all248historical entries remain byte-for-byte. Complete source history plus samples and restore/rebuild receipts remain underartifacts. Recovery integrity does not turn richvisualfalse into a pass. [INCREMENT-12.md](INCREMENT-12.md) gives CLI/schema, deliberate upstream differences and exact remaining scope.
+
+## Increment11 historical partial acceptance
 
 Release **189/189**, clean publish **23**, retained raster/layout/merge/images/PDF/drawing/strokes **28/17/35/98/51/16/49** pass. [Full scope](INCREMENT-11.md), [JUnit](verification/increment-11-tests.xml). Shared visible glyph Forms plus unchanged invisible Type3/Unicode operators fix Cairo fractional-origin quantization: all original eight unchanged FreeType references now give Cairo1xIoU.97534–.98650, outside1px0. Native/Splash old gates and1,200 pagination cases remain passing. No threshold/reference/darkening rule changed.
 

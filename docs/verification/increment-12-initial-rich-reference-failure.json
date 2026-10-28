@@ -1,0 +1,254 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "layout-rich",
+        "rich-narrow.json",
+        "rich-narrow.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rich-narrow.ofd",
+        "rich-narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "rich-narrow.ofd",
+        "1",
+        "560",
+        "800",
+        "rich-narrow-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "560",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "rich-narrow.pdf",
+        "rich-narrow-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "560",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "rich-narrow.pdf",
+        "rich-narrow-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "layout-rich",
+        "rich-wide.json",
+        "rich-wide.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rich-wide.ofd",
+        "rich-wide.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "rich-wide.ofd",
+        "1",
+        "960",
+        "800",
+        "rich-wide-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "rich-wide.pdf",
+        "rich-wide-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "800",
+        "-png",
+        "rich-wide.pdf",
+        "rich-wide-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "scope": "unshaped Latin/Han rich paragraph spans, explicit fonts/sizes/RGBA/spacing, measured common baselines/pagination; selected vector glyph Forms+invisible Unicode text; not complete Java layout/fonts/PDF/signing",
+  "testTools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "rich": [
+    {
+      "pages": 6,
+      "lines": 64,
+      "textObjects": 88,
+      "glyphs": 728,
+      "fontHashes": {
+        "1": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "2": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3"
+      },
+      "commonBaselines": true,
+      "allSourceStyleAndLetterSpacingVerified": true,
+      "maximumPdfOriginErrorMm": 1.4210854715202004e-14,
+      "sharedForms": 70,
+      "pixels": {
+        "native": {
+          "threshold": 128,
+          "iou": 0.967304625199362,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.0344099702380953,
+          "passed": true
+        },
+        "cairo": {
+          "threshold": 128,
+          "iou": 0.9735440811507602,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.001047619047619,
+          "passed": true
+        },
+        "splash": {
+          "threshold": 128,
+          "iou": 0.9546767489373694,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.8765461309523808,
+          "passed": true
+        }
+      }
+    },
+    {
+      "pages": 4,
+      "lines": 32,
+      "textObjects": 48,
+      "glyphs": 728,
+      "fontHashes": {
+        "1": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "2": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3"
+      },
+      "commonBaselines": true,
+      "allSourceStyleAndLetterSpacingVerified": true,
+      "maximumPdfOriginErrorMm": 1.4210854715202004e-14,
+      "sharedForms": 70,
+      "pixels": {
+        "native": {
+          "threshold": 128,
+          "iou": 0.9647535957185862,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.1010772569444445,
+          "passed": true
+        },
+        "cairo": {
+          "threshold": 128,
+          "iou": 0.9705315149076682,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.0587044270833335,
+          "passed": true
+        },
+        "splash": {
+          "threshold": 128,
+          "iou": 0.9430892125931396,
+          "outsideOnePixelFraction": 0.0,
+          "rgbMeanAbsoluteError": 1.9779982638888889,
+          "passed": false
+        }
+      }
+    }
+  ],
+  "oldEightCairo1x": [],
+  "passed": false,
+  "failure": "FileNotFoundError(2, 'No such file or directory')"
+}

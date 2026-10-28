@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "exactScriptSHA256": "cd6f896bf258ce364947dcff458f2b2eac89955d1b6a768b88eb9ef5444f7d0a",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/preserve-sandbox",
+  "actualGitExecuted": false,
+  "gitSourceCommitLookup": "Exact expected rev-parse request mocked by narrow shim to known baseline; no Git command executed.",
+  "historicalEntriesSHA256Preserved": 248,
+  "newManifestFiles": 65,
+  "finalEntries": 314,
+  "richVisualAcceptancePassed": false,
+  "unresolvedVisualDiagnostics": [
+    {
+      "case": "rich-wide",
+      "renderer": "Splash1x",
+      "metric": {
+        "threshold": 128,
+        "iou": 0.9430892125931396,
+        "outsideOnePixelFraction": 0.0,
+        "rgbMeanAbsoluteError": 1.9779982638888889,
+        "passed": false
+      }
+    }
+  ],
+  "scriptStdout": "{\"priorEntriesPreserved\": 248, \"newManifestFiles\": 65, \"archiveEntries\": 314, \"richVisualAcceptancePassed\": false, \"sha256\": \"dd0e0679ff7bf28af72f8728018a7dcff7a3c6bf4e0d78004a29b57a310b08d2\"}\n",
+  "scope": "Exact script in isolated copied root/archive, explicit owned/OFL allowlists and notices; main sample files/archive never mutated by reviewer. No network/installation/discovery of user files.",
+  "mainArchiveSHA256ReadOnly": "b7b316afd2623e4390f52509e1f22e6c180c41d237eb41e1444329c8c69d0361"
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "command": [
+    "/usr/bin/java",
+    "-Djava.awt.headless=true",
+    "-cp",
+    "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+    "ReferenceRead",
+    "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/selection.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-12/independent/cli-edited.ofd"
+  ],
+  "stdout": "FONTS\t2\nOK\tselection.ofd\t2\tSE9TVCDkuK3mlod8b3xmZml8Y3xlfEFMUEhBfENMSVBQRUR8SElEREVOfFNFQ09ORA==\t15\nFONTS\t2\nOK\tcli-edited.ofd\t6\tQTR8QTF8QjJ8QjF8QTN8QTE=\t20\n",
+  "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n",
+  "decodedHostRuns": [
+    "HOST 中文|o|ffi|c|e|ALPHA|CLIPPED|HIDDEN|SECOND",
+    "A4|A1|B2|B1|A3|A1"
+  ],
+  "onlyHarnessPipeSeparatorsRemoved": true,
+  "exactHostText": [
+    "HOST 中文officeALPHACLIPPEDHIDDENSECOND",
+    "A4A1B2B1A3A1"
+  ],
+  "scope": "Restored pinned Java reader opens own generated2/6pages, exact host literal text including spaces/ffi and fonts; no Java page rendering or complete Java build claim."
+}

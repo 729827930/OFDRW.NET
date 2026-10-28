@@ -1,0 +1,134 @@
+{
+  "scope": "Equivalent copied edited PDF with only global x translation perturbed by1e-12/1e-10point. All variants equally pypdf reencoded, raw content numeric prefix retained. No product changes.",
+  "records": [
+    {
+      "label": "minus1e-6",
+      "translationPointsDelta": -1e-06,
+      "x239y250": [
+        86,
+        146,
+        214
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 0,
+      "pixelsOver1": 0,
+      "bbox": null
+    },
+    {
+      "label": "minus1e-7",
+      "translationPointsDelta": -1e-07,
+      "x239y250": [
+        86,
+        146,
+        214
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 0,
+      "pixelsOver1": 0,
+      "bbox": null
+    },
+    {
+      "label": "minus1e-8",
+      "translationPointsDelta": -1e-08,
+      "x239y250": [
+        86,
+        146,
+        214
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 0,
+      "pixelsOver1": 0,
+      "bbox": null
+    },
+    {
+      "label": "zero",
+      "translationPointsDelta": 0,
+      "x239y250": [
+        86,
+        146,
+        214
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 0,
+      "pixelsOver1": 0,
+      "bbox": null
+    },
+    {
+      "label": "plus1e-8",
+      "translationPointsDelta": 1e-08,
+      "x239y250": [
+        86,
+        146,
+        214
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 0,
+      "pixelsOver1": 0,
+      "bbox": null
+    },
+    {
+      "label": "plus1e-7",
+      "translationPointsDelta": 1e-07,
+      "x239y250": [
+        236,
+        79,
+        86
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 150,
+      "pixelsOver1": 260,
+      "bbox": [
+        48,
+        61,
+        239,
+        319
+      ]
+    },
+    {
+      "label": "plus1e-6",
+      "translationPointsDelta": 1e-06,
+      "x239y250": [
+        236,
+        79,
+        86
+      ],
+      "x240y250": [
+        86,
+        146,
+        214
+      ],
+      "maxChannelVsZero": 150,
+      "pixelsOver1": 381,
+      "bbox": [
+        48,
+        61,
+        400,
+        319
+      ]
+    }
+  ]
+}

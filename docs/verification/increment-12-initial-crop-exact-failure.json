@@ -1,0 +1,350 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "edited.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "repeat.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "renamed.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "inspect",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-a.ofd",
+        "source-a.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-a.pdf",
+        "source-a-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-a.pdf",
+        "source-a-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-b.ofd",
+        "source-b.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-b.pdf",
+        "source-b-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-b.pdf",
+        "source-b-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "4",
+        "960",
+        "640",
+        "source-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "960",
+        "640",
+        "edited-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-1-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-1-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "1",
+        "960",
+        "640",
+        "source-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/packaged/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "640",
+        "400",
+        "edited-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "400",
+        "-png",
+        "edited.pdf",
+        "edited-2-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "400",
+        "-png",
+        "edited.pdf",
+        "edited-2-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "scope": "strict unsigned page/metadata editing; source-order searchable Unicode; viewport crop is not redaction; no general object edit, tagged PDF or signing acceptance",
+  "tools": {
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "edited": {
+    "pages": 6,
+    "hostTextInOrder": [
+      "中文D",
+      "中文A",
+      "测试B",
+      "测试A",
+      "中文C",
+      "中文A"
+    ],
+    "newDocId": "698e69f032f4812c8d609b1cd1ac42b0",
+    "deterministicContentAndMetadataIdentity": true,
+    "binaryResourcesPreserved": true
+  },
+  "pagePixels": [
+    {
+      "page": 1,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 1,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 2,
+      "renderer": "cairo",
+      "maxChannelError": 1,
+      "dimensions": [
+        640,
+        400
+      ]
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError((2, 'splash', 150))"
+}

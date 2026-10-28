@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "words": [
+    {
+      "word": "HOST",
+      "boundsWorldMm": [
+        24.99999987777778,
+        35.08400014722222,
+        38.32500003888889,
+        44.547999930555555
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "中文",
+      "boundsWorldMm": [
+        39.444999986111114,
+        35.08400014722222,
+        49.44500009444444,
+        44.547999930555555
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "office",
+      "boundsWorldMm": [
+        24.99999987777778,
+        43.70079986388889,
+        40.38399988611111,
+        55.057599886111106
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "ALPH",
+      "boundsWorldMm": [
+        21.8612993,
+        57.44206616111111,
+        34.47776222777778,
+        67.82900105
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": null
+    },
+    {
+      "word": "A",
+      "boundsWorldMm": [
+        34.47776222777778,
+        60.82263718055556,
+        37.699086888888885,
+        68.76355524444443
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": null
+    },
+    {
+      "word": "TPL",
+      "boundsWorldMm": [
+        24.99999987777778,
+        68.19702165,
+        34.16992198888889,
+        76.13793936111111
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "CLIPPED",
+      "boundsWorldMm": [
+        24.99999987777778,
+        81.35761713611112,
+        42.11718758333333,
+        87.71035151666666
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "HIDDEN",
+      "boundsWorldMm": [
+        54.99999985,
+        81.35761713611112,
+        70.33398443611111,
+        87.71035151666666
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    },
+    {
+      "word": "SECOND",
+      "boundsWorldMm": [
+        24.99999987777778,
+        36.197021444444445,
+        46.39160153611111,
+        44.13793950833333
+      ],
+      "centerWithinSourceBoundary": true,
+      "baselineWithinTextBounds": true
+    }
+  ],
+  "scope": "Programmatic Poppler conservative word bounds and source baseline/Boundary centers; not exact ink or GUI drag-selection acceptance. Clipped and alpha-zero words remain extractable."
+}

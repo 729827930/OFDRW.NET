@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "reason": "Reviewer initially assumed ReferenceRead joins no separators. It actually uses literal | between ContentExtractor runs, including ffi clusters. Product/reference execution succeeded; only own assertion incorrect.",
+  "decodedRaw": [
+    "HOST 中文|o|ffi|c|e|ALPHA|CLIPPED|HIDDEN|SECOND",
+    "A4|A1|B2|B1|A3|A1"
+  ]
+}

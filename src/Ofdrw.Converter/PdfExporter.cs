@@ -70,21 +70,27 @@ public static class PdfExporter
                 if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
                 var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(info.ToString(SaveOptions.DisableFormatting)));
                 if(docIndex==indices[0]){var model=reader.Root.Documents[docIndex].Info;if(model.Title!=null)metadata.Append(" /Title ").Append(PdfFile.Unicode(model.Title));if(model.Author!=null)metadata.Append(" /Author ").Append(PdfFile.Unicode(model.Author));if(model.Creator!=null)metadata.Append(" /Creator ").Append(PdfFile.Unicode(model.Creator));}
+                if(docIndex==indices[0])
+                {
+                    var model=reader.Root.Documents[docIndex].Info;
+                    if(model.CreationDate is{}created)metadata.Append(" /CreationDate (D:").Append(created.ToString("yyyyMMdd",System.Globalization.CultureInfo.InvariantCulture)).Append(')');
+                    if(model.ModificationDate is{}modified)metadata.Append(" /ModDate (D:").Append(modified.ToString("yyyyMMdd",System.Globalization.CultureInfo.InvariantCulture)).Append(')');
+                }
                 PreflightDocument(docIndex);
                 if(document.Pages.Count>1000-pages.Count)throw new InvalidDataException("PDF page count limit exceeded.");
                 for(var number=1;number<=document.Pages.Count;number++)
                 {
                     var box=reader.GetPageBox(number,docIndex);var selectedArea=reader.GetPageArea(number,docIndex);ValidateHint(selectedArea.ContentBox,box);ValidateHint(selectedArea.BleedBox,box);
                     if(box.Width<0.01||box.Height<0.01||box.Width>5000||box.Height>5000)throw new NotSupportedException("PDF page dimensions must be0.01..5000mm.");
-                    currentPageBox=box;var output=new StringBuilder();output.AppendLine($"q {N(PointsPerMm)} 0 0 {N(-PointsPerMm)} {N(-box.X*PointsPerMm)} {N((box.Y+box.Height)*PointsPerMm)} cm");
+                    currentPageBox=box;var output=new StringBuilder();var textLayer=new StringBuilder();output.AppendLine($"q {N(PointsPerMm)} 0 0 {N(-PointsPerMm)} {N(-box.X*PointsPerMm)} {N((box.Y+box.Height)*PointsPerMm)} cm");
                     if(reader.GetPageArea(number,docIndex).ApplicationBox is{}application)output.AppendLine($"{N(application.X)} {N(application.Y)} {N(application.Width)} {N(application.Height)} re W n");
                     var host=reader.GetPage(number,docIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("PDF template reference limit exceeded.");
                     foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,docIndex)).Append(reader.GetPagePath(number,docIndex)).Distinct())PreflightPage(path);
                     foreach(var source in reader.GetDrawingSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
                     {
-                        if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,source,graphic);if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
+                        if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
                     }
-                    output.AppendLine("Q");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));
+                    output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));
                 }
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
@@ -123,7 +129,7 @@ public static class PdfExporter
             foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject");
             foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject");
         }
-        private void Draw(StringBuilder output,SceneLayer source,GraphicObject graphic)
+        private void Draw(StringBuilder output,StringBuilder textLayer,SceneLayer source,GraphicObject graphic)
         {
             var xml=graphic.ToXml();
             switch(graphic.Kind)
@@ -135,6 +141,7 @@ public static class PdfExporter
             }
             foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);
             var style=source.ResolveStyle(graphic);if(!style.Visible)return;var box=graphic.Boundary??throw new InvalidDataException("PDF graphic lacks Boundary.");
+            var prefixStart=output.Length;
             output.AppendLine($"q {N(box.X)} {N(box.Y)} {N(box.Width)} {N(box.Height)} re W n");
             Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);
             var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));output.AppendLine(Matrix(matrix)+" cm");
@@ -152,9 +159,10 @@ public static class PdfExporter
                 case "TextObject":
                     if(Bool(xml,"Stroke",false)||!Bool(xml,"Fill",true))throw new NotSupportedException("PDF text requires filled, unstroked glyphs in this Type3 subset.");
                     var run=fonts.Layout(source.Resources,xml);
-                    // Draw the same outlines as shared vector Forms before the original text
-                    // operators. This avoids low-resolution colored-Type3 backend rasterization,
-                    // while preserving exact text order/positions/ToUnicode without visible duplication.
+                    var prefix=output.ToString(prefixStart,output.Length-prefixStart);Charge(prefix.Length);textLayer.Append(prefix);
+                    // Preserve visible z-order; queue the original invisible text objects in
+                    // source order after all page graphics. Interleaved Form Do calls otherwise
+                    // make some extractors insert spurious line breaks between inline styles.
                     foreach(var glyph in run.Glyphs)
                     {
                         Charge(1);if(fonts.OutlineForm(run.Font,glyph)is not{}form)continue;
@@ -163,24 +171,24 @@ public static class PdfExporter
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()
                     {
-                        if(!openRun)return;output.Append(tokens).AppendLine("] TJ");tokens.Clear();openRun=false;
+                        if(!openRun)return;textLayer.Append(tokens).AppendLine("] TJ");tokens.Clear();openRun=false;
                     }
-                    output.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
+                    textLayer.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
                     foreach(var glyph in run.Glyphs)
                     {
                         var encoded=fonts.Register(run.Font,glyph);
                         if(currentFont!=encoded.Font||!initialized||baseline!=glyph.Y)
                         {
                             Flush();
-                            if(currentFont!=encoded.Font)output.AppendLine($"/{encoded.Font} {N(run.Size)} Tf");
-                            if(!initialized||baseline!=glyph.Y){output.AppendLine($"1 0 0 -1 {N(glyph.X)} {N(glyph.Y)} Tm");cursor=glyph.X;}
+                            if(currentFont!=encoded.Font)textLayer.AppendLine($"/{encoded.Font} {N(run.Size)} Tf");
+                            if(!initialized||baseline!=glyph.Y){textLayer.AppendLine($"1 0 0 -1 {N(glyph.X)} {N(glyph.Y)} Tm");cursor=glyph.X;}
                             currentFont=encoded.Font;baseline=glyph.Y;initialized=true;
                         }
-                        if(!openRun){output.Append('[');openRun=true;}
+                        if(!openRun){textLayer.Append('[');openRun=true;}
                         var adjustment=(cursor-glyph.X)*1000/(run.Size*run.HorizontalScale);if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
                         tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm)*run.HorizontalScale;
                     }
-                    Flush();output.AppendLine("0 Tr ET");
+                    Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
                 case "ImageObject":
                     var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."));output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
