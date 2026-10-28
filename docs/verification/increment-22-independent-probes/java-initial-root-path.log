@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/java_image_control.py", line 4, in <module>
+    D=Path(__file__).resolve().parent;R=D.parents[3];W=D/'original-java-image';N='{http://www.ofdspec.org/2016}';E.register_namespace('ofd',N[1:-1]);cp=(R/'artifacts/local-increment-18/awt-reference/classpath.txt').read_text().strip();(W/'home').mkdir(exist_ok=True);(W/'tmp').mkdir(exist_ok=True)
+                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/artifacts/local-increment-18/awt-reference/classpath.txt'

@@ -1,0 +1,70 @@
+[
+  {
+    "file": "interpolate-default-clip.pdf",
+    "strictParse": true,
+    "pageBox": [
+      0.0,
+      0.0,
+      283.46456692913387,
+      226.7716535433071
+    ],
+    "imageSize": [
+      2,
+      3
+    ],
+    "hasSMask": true,
+    "fontResourcesPresent": false,
+    "sha256": "d700a3e7efe91f86fd68d51ec7176cd1ccad0eb68c31c70d72684f9997def74d"
+  },
+  {
+    "file": "interpolate-default-noclip.pdf",
+    "strictParse": true,
+    "pageBox": [
+      0.0,
+      0.0,
+      283.46456692913387,
+      226.7716535433071
+    ],
+    "imageSize": [
+      2,
+      3
+    ],
+    "hasSMask": true,
+    "fontResourcesPresent": false,
+    "sha256": "3938ae2a73933653dfb0cc1c3081feba9ee265b0a2707a00ea29ecde35fc41f3"
+  },
+  {
+    "file": "interpolate-false-clip.pdf",
+    "strictParse": true,
+    "pageBox": [
+      0.0,
+      0.0,
+      283.46456692913387,
+      226.7716535433071
+    ],
+    "imageSize": [
+      2,
+      3
+    ],
+    "hasSMask": true,
+    "fontResourcesPresent": false,
+    "sha256": "3c5ac466b148b3bd449e6eff6d923be702e8d1a937c365a725cd0c48560fbe28"
+  },
+  {
+    "file": "interpolate-false-noclip.pdf",
+    "strictParse": true,
+    "pageBox": [
+      0.0,
+      0.0,
+      283.46456692913387,
+      226.7716535433071
+    ],
+    "imageSize": [
+      2,
+      3
+    ],
+    "hasSMask": true,
+    "fontResourcesPresent": false,
+    "sha256": "4aa4320f51aa3bcd49323788a8ab9d606e71c725a488f07862fd9b3a1a53fcb9"
+  }
+]

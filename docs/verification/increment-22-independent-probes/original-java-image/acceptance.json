@@ -1,0 +1,809 @@
+{
+  "commands": [
+    {
+      "args": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/IndependentImageAwt.java"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "IndependentImageAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-0.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-0"
+      ],
+      "exit": 0,
+      "stdout": "PAGE\t1\t800\t640\nFONT_CACHE\t0\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "args": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "IndependentImageAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-90.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-90"
+      ],
+      "exit": 0,
+      "stdout": "PAGE\t1\t800\t640\nFONT_CACHE\t0\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "args": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "IndependentImageAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-180.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-180"
+      ],
+      "exit": 0,
+      "stdout": "PAGE\t1\t800\t640\nFONT_CACHE\t0\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "args": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "IndependentImageAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-270.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/original-java-image/image-only-270"
+      ],
+      "exit": 0,
+      "stdout": "PAGE\t1\t800\t640\nFONT_CACHE\t0\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    }
+  ],
+  "controls": {
+    "0": {
+      "noFonts": true,
+      "size": [
+        800,
+        640
+      ],
+      "sixCenters": [
+        {
+          "point": [
+            480,
+            176
+          ],
+          "actual": [
+            255,
+            97,
+            96
+          ],
+          "expected": [
+            255,
+            95,
+            95
+          ],
+          "maxError": 2
+        },
+        {
+          "point": [
+            576,
+            176
+          ],
+          "actual": [
+            176,
+            255,
+            175
+          ],
+          "expected": [
+            175,
+            255,
+            175
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            480,
+            272
+          ],
+          "actual": [
+            216,
+            216,
+            255
+          ],
+          "expected": [
+            215,
+            215,
+            255
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            576,
+            272
+          ],
+          "actual": [
+            254,
+            255,
+            96
+          ],
+          "expected": [
+            255,
+            255,
+            95
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            480,
+            368
+          ],
+          "actual": [
+            254,
+            255,
+            255
+          ],
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            576,
+            368
+          ],
+          "actual": [
+            135,
+            255,
+            255
+          ],
+          "expected": [
+            135,
+            255,
+            255
+          ],
+          "maxError": 0
+        }
+      ],
+      "centerGatePassed": false,
+      "rawCenterRGBA": [
+        [
+          255,
+          2,
+          0,
+          159
+        ],
+        [
+          3,
+          255,
+          0,
+          80
+        ],
+        [
+          6,
+          6,
+          255,
+          40
+        ],
+        [
+          253,
+          255,
+          2,
+          160
+        ],
+        [
+          0,
+          255,
+          255,
+          1
+        ],
+        [
+          0,
+          255,
+          255,
+          120
+        ]
+      ],
+      "rawBackgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullBufferMaxChannelError": 119,
+      "fullBufferGatePassed": false,
+      "sourceSHA256": "d2d0ce4bb374aef1f5619b626a87381e72f19cd154eecb92f789fa2fb8791bbc",
+      "rawAlphaCenterErrors": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "correctCellOrientationAt0_90_270": true
+    },
+    "90": {
+      "noFonts": true,
+      "size": [
+        800,
+        640
+      ],
+      "sixCenters": [
+        {
+          "point": [
+            592,
+            200
+          ],
+          "actual": [
+            255,
+            95,
+            95
+          ],
+          "expected": [
+            255,
+            95,
+            95
+          ],
+          "maxError": 0
+        },
+        {
+          "point": [
+            592,
+            344
+          ],
+          "actual": [
+            175,
+            255,
+            175
+          ],
+          "expected": [
+            175,
+            255,
+            175
+          ],
+          "maxError": 0
+        },
+        {
+          "point": [
+            528,
+            200
+          ],
+          "actual": [
+            215,
+            214,
+            254
+          ],
+          "expected": [
+            215,
+            215,
+            255
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            528,
+            344
+          ],
+          "actual": [
+            255,
+            255,
+            96
+          ],
+          "expected": [
+            255,
+            255,
+            95
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            464,
+            200
+          ],
+          "actual": [
+            254,
+            254,
+            255
+          ],
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            464,
+            344
+          ],
+          "actual": [
+            136,
+            255,
+            255
+          ],
+          "expected": [
+            135,
+            255,
+            255
+          ],
+          "maxError": 1
+        }
+      ],
+      "centerGatePassed": true,
+      "rawCenterRGBA": [
+        [
+          255,
+          0,
+          0,
+          160
+        ],
+        [
+          0,
+          255,
+          0,
+          80
+        ],
+        [
+          6,
+          0,
+          249,
+          41
+        ],
+        [
+          255,
+          255,
+          0,
+          159
+        ],
+        [
+          0,
+          0,
+          255,
+          1
+        ],
+        [
+          2,
+          255,
+          255,
+          120
+        ]
+      ],
+      "rawBackgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullBufferMaxChannelError": 120,
+      "fullBufferGatePassed": false,
+      "sourceSHA256": "dc6b0d8047e108b1356c44cca05189e4fed8bde19bf08bf9d0823bd5b18dcc10",
+      "rawAlphaCenterErrors": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "correctCellOrientationAt0_90_270": true
+    },
+    "180": {
+      "noFonts": true,
+      "size": [
+        800,
+        640
+      ],
+      "sixCenters": [
+        {
+          "point": [
+            576,
+            368
+          ],
+          "actual": [
+            135,
+            255,
+            255
+          ],
+          "expected": [
+            255,
+            95,
+            95
+          ],
+          "maxError": 160
+        },
+        {
+          "point": [
+            480,
+            368
+          ],
+          "actual": [
+            254,
+            255,
+            255
+          ],
+          "expected": [
+            175,
+            255,
+            175
+          ],
+          "maxError": 80
+        },
+        {
+          "point": [
+            576,
+            272
+          ],
+          "actual": [
+            254,
+            255,
+            96
+          ],
+          "expected": [
+            215,
+            215,
+            255
+          ],
+          "maxError": 159
+        },
+        {
+          "point": [
+            480,
+            272
+          ],
+          "actual": [
+            216,
+            216,
+            255
+          ],
+          "expected": [
+            255,
+            255,
+            95
+          ],
+          "maxError": 160
+        },
+        {
+          "point": [
+            576,
+            176
+          ],
+          "actual": [
+            176,
+            255,
+            175
+          ],
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "maxError": 80
+        },
+        {
+          "point": [
+            480,
+            176
+          ],
+          "actual": [
+            255,
+            97,
+            96
+          ],
+          "expected": [
+            135,
+            255,
+            255
+          ],
+          "maxError": 159
+        }
+      ],
+      "centerGatePassed": false,
+      "rawCenterRGBA": [
+        [
+          0,
+          255,
+          255,
+          120
+        ],
+        [
+          0,
+          255,
+          255,
+          1
+        ],
+        [
+          253,
+          255,
+          2,
+          160
+        ],
+        [
+          6,
+          6,
+          255,
+          40
+        ],
+        [
+          3,
+          255,
+          0,
+          80
+        ],
+        [
+          255,
+          2,
+          0,
+          159
+        ]
+      ],
+      "rawBackgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullBufferMaxChannelError": 160,
+      "fullBufferGatePassed": false,
+      "sourceSHA256": "a6d6758a8028a8353b91267d3d288d75ce2949d23de999dd550d5b7a537ba20f",
+      "rawAlphaCenterErrors": [
+        40,
+        79,
+        120,
+        120,
+        80,
+        39
+      ],
+      "correctCellOrientationAt0_90_270": false
+    },
+    "270": {
+      "noFonts": true,
+      "size": [
+        800,
+        640
+      ],
+      "sixCenters": [
+        {
+          "point": [
+            464,
+            344
+          ],
+          "actual": [
+            255,
+            96,
+            97
+          ],
+          "expected": [
+            255,
+            95,
+            95
+          ],
+          "maxError": 2
+        },
+        {
+          "point": [
+            464,
+            200
+          ],
+          "actual": [
+            176,
+            254,
+            174
+          ],
+          "expected": [
+            175,
+            255,
+            175
+          ],
+          "maxError": 1
+        },
+        {
+          "point": [
+            528,
+            344
+          ],
+          "actual": [
+            215,
+            215,
+            255
+          ],
+          "expected": [
+            215,
+            215,
+            255
+          ],
+          "maxError": 0
+        },
+        {
+          "point": [
+            528,
+            200
+          ],
+          "actual": [
+            254,
+            255,
+            97
+          ],
+          "expected": [
+            255,
+            255,
+            95
+          ],
+          "maxError": 2
+        },
+        {
+          "point": [
+            592,
+            344
+          ],
+          "actual": [
+            255,
+            255,
+            255
+          ],
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "maxError": 0
+        },
+        {
+          "point": [
+            592,
+            200
+          ],
+          "actual": [
+            135,
+            255,
+            255
+          ],
+          "expected": [
+            135,
+            255,
+            255
+          ],
+          "maxError": 0
+        }
+      ],
+      "centerGatePassed": false,
+      "rawCenterRGBA": [
+        [
+          255,
+          0,
+          2,
+          159
+        ],
+        [
+          6,
+          252,
+          0,
+          81
+        ],
+        [
+          0,
+          0,
+          255,
+          40
+        ],
+        [
+          253,
+          255,
+          2,
+          159
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          255,
+          255,
+          120
+        ]
+      ],
+      "rawBackgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullBufferMaxChannelError": 120,
+      "fullBufferGatePassed": false,
+      "sourceSHA256": "be7c971d98e24d95e1c474b8f3acf563de7381ea91f437157297603efc347206",
+      "rawAlphaCenterErrors": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "correctCellOrientationAt0_90_270": true
+    }
+  },
+  "reference": "Unmodified pinned org.ofdrw.converter.canvas.CanvasImageMaker, existing previously audited isolated classpath, no new downloads/dependencies",
+  "pixelsPerMm": 8,
+  "allCenterGatesPassed": false,
+  "fullVisualGatePassed": false,
+  "referenceBoundary": {
+    "zeroAnd180RawPixelBuffersByteExact": true,
+    "orientation180Discarded": true,
+    "wholeImageFullBufferGateRemainsFalse": true,
+    "interpolation": "Pinned AWTMaker calls renderer.drawImage(... smoothing=true), Graphics2DRenderer uses bilinear interpolation; nearest-cell reference remains unchanged",
+    "whiteCompositeRequired": "Original CanvasImageMaker output is transparent RGBA; source-over-white composite used for comparison; dropping alpha was invalid initial harness setup",
+    "sourceEvidence": {
+      "AWTMaker.java": {
+        "ctmMatchesBoundaryAbsDimensions": [
+          768,
+          784,
+          785
+        ],
+        "ctmRotatedOnlyOffDiagonals": [
+          842,
+          844
+        ],
+        "positiveBoundaryScaleBranch": [
+          846,
+          850,
+          888,
+          891
+        ],
+        "drawImageSmoothingTrue": 906
+      },
+      "Graphics2DRenderer.java": {
+        "drawImageBilinear": [
+          682,
+          693,
+          701
+        ]
+      }
+    }
+  },
+  "setupFailures": [
+    {
+      "file": "initial-rgb-drop-invalid.json",
+      "reason": "Initial owned analysis discarded Java Canvas RGBA transparency with convertRGB; invalid result preserved and corrected with explicit alpha-composite over white."
+    },
+    {
+      "file": "../java-initial-root-path.log",
+      "reason": "Owned script initially resolved repository root one parent too high; failed before rendering, corrected harness only."
+    }
+  ],
+  "classification": "Actual original no-font Java renderer, not full parity acceptance. 0/90/270 cell placement and alpha are consistent within observed bilinear/quantization differences; original <=1 center/fullbuffer gates remain false where exceeded. 180 sign is discarded by pinned source and its output equals0 exactly. No runtime or reference adjustment."
+}

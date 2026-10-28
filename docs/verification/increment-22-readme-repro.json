@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "arguments": [
+        "edit-annots",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/add-plan.json",
+        "source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/base.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/corners.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0
+    },
+    {
+      "arguments": [
+        "inspect-annots",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0
+    },
+    {
+      "arguments": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/edit-plan.json",
+        "edited.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0
+    },
+    {
+      "arguments": [
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0
+    },
+    {
+      "arguments": [
+        "render",
+        "edited.ofd",
+        "1",
+        "320",
+        "400",
+        "native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0
+    },
+    {
+      "arguments": [
+        "convert-pdf",
+        "edited.ofd",
+        "no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1
+    },
+    {
+      "arguments": [
+        "edit-annots",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/add-plan.json",
+        "source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/base.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/corners.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1
+    }
+  ],
+  "ofdPdfBytesExact": true,
+  "nativePixelsExact": true,
+  "pages": 3,
+  "fullVisualPassed": false,
+  "sampleBytes": 357887,
+  "windowsTested": false
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/runtime_controls.py", line 24, in <module>
+    run(['convert-pdf',D/'cli-image.ofd',D/'cli-default.pdf'],3);check('no default PDF output',not(D/'cli-default.pdf').exists())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/runtime_controls.py", line 15, in run
+    check('CLI '+str(args[0]),p.returncode==expected)
+  File "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/runtime_controls.py", line 11, in check
+    if not value: raise AssertionError(name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CLI convert-pdf

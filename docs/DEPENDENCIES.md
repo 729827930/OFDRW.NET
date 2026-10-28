@@ -179,3 +179,5 @@ The isolated original AWT oracle additionally uses exact UJMP0.3.0(LGPLv3),FontB
 ## Increment19
 
 Increment19 adds original BCL resource budget/cache and supported annotation copying; no runtime or test dependency is added/fetched. Real samples reuse the exact audited unchanged embedded LayoutCJK OFL font and owned pixels. Original Java reader/AWT classpaths reuse prior audited test-only jars and no fallback font; no JAR is committed or product-linked.
+
+Increment22 introduces no external package, copied third-party source, new font or native runtime. The already owned managed PNG decoder moved from Graphics to the existing Imaging project with a compatibility facade and early pixel budget. New asymmetric2×3RGBA assets are self-generated. Existing OFL CJK subsets/embedded samples keep their original audited license/source; Java/Poppler/Pillow/pypdf remain isolated verification tools. PNG annotation acceptance does not establish arbitrary codec/ICC or font rights.

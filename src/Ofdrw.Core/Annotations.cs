@@ -20,20 +20,25 @@ public sealed record RectangleAnnotation(Box Boundary, Rgba Color, string Creato
 }
 
 /// <summary>Immutable original Annot snapshot. Only the supported rectangle appearance is exposed as drawable content.</summary>
-public sealed class PathAnnotation
+public sealed class PathAnnotation : AnnotationAppearance
 {
     private readonly XElement xml;
-    public OfdId Id { get; }
-    public OfdId GraphicId { get; }
+    public override OfdId Id { get; }
+    public override OfdId GraphicId { get; }
     public RectangleAnnotation Rectangle { get; }
-    public XElement ToXml()=>new(xml);
-    public PathAnnotation WithLastModificationDate(DateOnly date)
+    public override Box Boundary=>Rectangle.Boundary;
+    public override Box? Viewport=>Rectangle.Viewport;
+    public override bool AppearanceVisible=>Rectangle.AppearanceVisible;
+    public override string AnnotationType=>"Path";
+    public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform)=>Reframe(id,graphicId,boundary,viewport,appearanceVisible);
+    public override XElement ToXml()=>new(xml);
+    public override PathAnnotation WithLastModificationDate(DateOnly date)
     {var copy=ToXml();copy.SetAttributeValue("LastModDate",date.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture));return new(copy,Rectangle with{LastModificationDate=date});}
-    public GraphicObject DrawingObject
+    public override GraphicObject DrawingObject
     {
         get {var p=new XElement(xml.RequireElement("Appearance").RequireElement("PathObject"));p.SetAttributeValue("Boundary",Rectangle.Boundary);return new(p);}
     }
-    private PathAnnotation(XElement xml,RectangleAnnotation rectangle)
+    private PathAnnotation(XElement xml,RectangleAnnotation rectangle) : base(new(rectangle.Creator,rectangle.LastModificationDate,rectangle.Remark,rectangle.Visible,rectangle.ReadOnly))
     {this.xml=new(xml);Id=OfdId.Parse(xml.RequireAttribute("ID"));GraphicId=OfdId.Parse(xml.RequireElement("Appearance").RequireElement("PathObject").RequireAttribute("ID"));Rectangle=rectangle;}
     public static PathAnnotation Create(OfdId id,OfdId graphicId,OfdId rgbColorSpace,RectangleAnnotation rectangle)
     {
@@ -62,13 +67,14 @@ public sealed class PathAnnotation
         var data=new PathData([new("M",b.X,b.Y),new("L",b.X+b.Width,b.Y),new("L",b.X+b.Width,b.Y+b.Height),new("L",b.X,b.Y+b.Height),new("C")]);
         if(data.ToString().Length>1024)throw new InvalidDataException("Annotation path length limit exceeded.");return data;
     }
-    private static ClipSet? ViewportClip(RectangleAnnotation rectangle)
+    private static ClipSet? ViewportClip(RectangleAnnotation rectangle)=>ViewportClip(rectangle.Boundary,rectangle.Viewport);
+    internal static ClipSet? ViewportClip(Box boundary,Box? viewport)
     {
-        if(rectangle.Viewport is not{}v)return null;var x=v.X-rectangle.Boundary.X;var y=v.Y-rectangle.Boundary.Y;
+        if(viewport is not{}v)return null;var x=v.X-boundary.X;var y=v.Y-boundary.Y;
         if(v.X+v.Width<=v.X||v.Y+v.Height<=v.Y||x+v.Width<=x||y+v.Height<=y)throw new InvalidDataException("Annotation viewport endpoints collapse at supported numeric precision.");
         return ClipSet.Polygon(RectanglePath(new(x,y,v.Width,v.Height)));
     }
-    private static Box ParseViewport(XElement clips,Box boundary)
+    internal static Box ParseViewport(XElement clips,Box boundary)
     {
         Check(clips,"TransFlag","Clip");if(clips.Attribute("TransFlag")is{}flag)_=XmlConvert.ToBoolean(flag.Value);var group=clips.RequireElement("Clip");Check(group,"","Area");var area=group.RequireElement("Area");Check(area,"","Path");var path=area.RequireElement("Path");Check(path,"Stroke Fill Rule","AbbreviatedData");
         if(Bool(path,"Stroke",true)||!Bool(path,"Fill",false)||(string?)path.Attribute("Rule")is not(null or "NonZero"))throw new NotSupportedException("Annotation viewport requires a filled unstroked rectangle clip.");

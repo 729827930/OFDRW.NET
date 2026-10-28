@@ -1,0 +1,19 @@
+[
+  {
+    "name": "normal",
+    "accepted": true,
+    "count": 1
+  },
+  {
+    "name": "leaf-attribute",
+    "accepted": false,
+    "error": "NotSupportedException",
+    "message": "Unsupported annotation XML on {http://www.ofdspec.org/2016}MediaFile."
+  },
+  {
+    "name": "leaf-nested",
+    "accepted": false,
+    "error": "NotSupportedException",
+    "message": "Unsupported annotation XML on {http://www.ofdspec.org/2016}MediaFile."
+  }
+]

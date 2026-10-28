@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "manifestFileHashesValidated": 9,
+  "sourceEditedOfdPdfByteExact": true,
+  "ownedAndOflLicenseMatchesExistingFixture": true,
+  "sampleVisualPassedFalseRetained": true,
+  "freshEmptyPathCLICommands": [
+    {
+      "args": [
+        "edit-annots",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/add-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/base.ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/corners.png"
+      ],
+      "exit": 0,
+      "stdout": "{\"AddedIds\":[23,25]}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/source.ofd"
+      ],
+      "exit": 0,
+      "stdout": "[{\"Document\":0,\"Pages\":[{\"PageID\":6,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Page-6.xml\",\"Annotations\":[{\"ID\":16,\"GraphicID\":17,\"Type\":\"Path\",\"Rectangle\":{\"Boundary\":{\"X\":12,\"Y\":35,\"Width\":28,\"Height\":12},\"Color\":{\"Red\":240,\"Green\":100,\"Blue\":20,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u7B2C\\u4E00\\u6761 \\u4E2D\\u6587\\u6CE8\\u91CA\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":18,\"GraphicID\":19,\"Type\":\"Path\",\"Rectangle\":{\"Boundary\":{\"X\":24,\"Y\":39,\"Width\":25,\"Height\":12},\"Color\":{\"Red\":60,\"Green\":210,\"Blue\":80,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u7B2C\\u4E8C\\u6761 rectangle order\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":23,\"GraphicID\":24,\"Type\":\"Watermark\",\"Image\":{\"Boundary\":{\"X\":54,\"Y\":16,\"Width\":24,\"Height\":36},\"Alpha\":160,\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"\\u56FE\\u7247\\u6C34\\u5370 first\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":0},\"ResourceID\":22,\"ImageInfo\":{\"Width\":2,\"Height\":3,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Image-22.png\"}}]},{\"PageID\":11,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Page-11.xml\",\"Annotations\":[{\"ID\":20,\"GraphicID\":21,\"Type\":\"Path\",\"Rectangle\":{\"Boundary\":{\"X\":32,\"Y\":65,\"Width\":30,\"Height\":13},\"Color\":{\"Red\":70,\"Green\":60,\"Blue\":240,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u975E\\u96F6\\u9875\\u9762\\u539F\\u70B9\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":25,\"GraphicID\":26,\"Type\":\"Watermark\",\"Image\":{\"Boundary\":{\"X\":72,\"Y\":62,\"Width\":24,\"Height\":36},\"Alpha\":160,\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"\\u56FE\\u7247\\u6C34\\u5370 second\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":90},\"ResourceID\":22,\"ImageInfo\":{\"Width\":2,\"Height\":3,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Image-22.png\"}}]}]}]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/image-annotations/edit-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/source.ofd"
+      ],
+      "exit": 0,
+      "stdout": "{\"PageCount\":3}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.pdf\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.ofd",
+        "1",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/native.png\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/sample-replay/no-consent.pdf"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    }
+  ],
+  "hashes": {
+    "README.md": "248bff4509fba29434ddb0eff5eae86f9e8b4fc09586a73224be78c62ceb0d83",
+    "manifest.json": "e1556e02d22957d4eb6c132abfbbee971255bf9da541b9146296146742ee0615",
+    "add-plan.json": "cce5ef2439c12dbd55442eca1521da006bba61b68296539dba6b2d726c51bd0b",
+    "corners.png": "9f082aa7ca4f7d0607f2f76794ddf02269d65eee45d568049c18e82850ac5221",
+    "preview.png": "59a39ad366f092ba14008dea9cdd2080cbfbe23d4ee3ac68372f08f932163454",
+    "edited.ofd": "d1137e84913f7981b06456606250b922c0026cc12d8f5a8c55fdb3af81ffb564",
+    "FONT-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "base.ofd": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918",
+    "edit-plan.json": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+    "edited.pdf": "15af732d31ccb865d505a33295864f5431b1b1a0cf15d66098da537bc7b1f572",
+    "source.ofd": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688"
+  },
+  "nativeSize": [
+    320,
+    400
+  ],
+  "scriptSubstitution": "README dotnet run dispatch replaced by exact frozen apphost; no product build/source changes"
+}

@@ -1,0 +1,17 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "Pillow": "12.3.0",
+  "pypdf": "6.10.0",
+  "tools": {
+    "pdftocairo": {
+      "invokedPath": "/usr/bin/pdftocairo",
+      "realPath": "/usr/bin/pdftocairo",
+      "version": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC\n"
+    },
+    "pdftoppm": {
+      "invokedPath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+      "realPath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+      "version": "pdftoppm version 26.05.0\nCopyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC\n"
+    }
+  }
+}

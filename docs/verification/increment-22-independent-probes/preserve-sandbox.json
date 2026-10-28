@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scriptSHA256": "d456b751218492ec949a5d768450946d361c57d89d92c031008e37aa939a481f",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-22/preserve-sandbox",
+  "metadataOnlyGitShim": "Exact rev-parse HEAD query only returns recorded base commit; no project Git command or mutation",
+  "priorPayloadHashesPreserved": 1689,
+  "mainArchiveUnchangedSHA256": "f2e3b000bfa34c904cf2e51263186d9412585946cc034d276b97c7871511da29",
+  "archiveEntries": 2020,
+  "manifestFiles": 330,
+  "allNewManifestHashesMatch": true,
+  "noDllJarClassCacheOrSuiteAssets": true,
+  "knownFalseMainSplashRawPDFOriginalJavaAndSetupDiagnosticsRetained": true,
+  "helperStdout": {
+    "priorEntriesPreserved": 1689,
+    "manifestFiles": 330,
+    "archiveEntries": 2020,
+    "functionalPassed": true,
+    "visualAcceptancePassed": false,
+    "archiveSHA256": "0dffbf3490cbe5066185abdb4ef90705e7a0de1d2b163842c16b01ed9aef2eb6"
+  },
+  "sandboxArchiveSHA256": "0dffbf3490cbe5066185abdb4ef90705e7a0de1d2b163842c16b01ed9aef2eb6"
+}

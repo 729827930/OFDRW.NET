@@ -1,0 +1,20 @@
+[
+  {
+    "name": "annotations",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final.log"
+  },
+  {
+    "name": "annotated_pages",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-22/annotated_pages-regression-final.log"
+  },
+  {
+    "name": "annotation_composition",
+    "exitCode": 1,
+    "expected": 1,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-22/annotation_composition-regression-final.log"
+  }
+]

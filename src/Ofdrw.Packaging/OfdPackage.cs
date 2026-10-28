@@ -83,6 +83,12 @@ public sealed class OfdPackage : IDisposable
     public bool Contains(string location) { EnsureOpen(); return entries.ContainsKey(PackagePath.Resolve("", location)); }
 
     public byte[] ReadPart(string location)=>ReadPart(location,limits.MaxEntryBytes);
+    /// <summary>Validated central-directory uncompressed length for reserving budgets; ReadPart still validates actual output length.</summary>
+    public long GetPartLength(string location)
+    {
+        ObjectDisposedException.ThrowIf(disposed,this);var name=PackagePath.Resolve("",location);
+        return entries.TryGetValue(name,out var entry)?entry.Length:throw new FileNotFoundException("OFD package part not found.",name);
+    }
 
     /// <summary>Applies a caller's remaining budget before opening/decompressing a part.</summary>
     public byte[] ReadPart(string location,long maxBytes)

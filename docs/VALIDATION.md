@@ -243,3 +243,7 @@ Increment20: see [INCREMENT-20.md](INCREMENT-20.md) and verification/increment-2
 
 
 Increment21 adds exact rational native64sample controls and reproducible minimal actual/independent-PDF alpha failures. `diagnosticChecksPassed:true` is separate from `passed:false` and expected exit1. Product candidates are rejected; original frozen references/thresholds, runtime sources and user outputs remain unchanged. See [INCREMENT-21.md](INCREMENT-21.md).
+
+## Increment22: PNG Watermark annotations
+
+See [scope and evidence](INCREMENT-22.md).284 standalone cases,23 fresh published apphost checks,183 actual image annotation commands and independent resource/text parsing pass functionally. Every Native/Cairo new full pixel buffer is within unchanged channel1; Splash image/cell boundary full-buffer gates fail and remain false/exit1. The independent raw classic PDF reproduces that contribution without managed code/OFD/fonts. Older rich Splash, nativeTTF, composedCairo2>1 and Java AWT origin gates remain false. Linux only; no Windows/macOS/GUI/PDFUA acceptance. No new dependency/font or Library retry.

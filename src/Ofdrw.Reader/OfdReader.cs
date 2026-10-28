@@ -180,8 +180,8 @@ public sealed partial class OfdReader : IDisposable
         var result=sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
             .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToList();
         var pageId=GetDocument(documentIndex).Pages[pageNumber-1].Id;
-        foreach(var page in GetAnnotations(documentIndex).Where(p=>p.PageId==pageId))
-            foreach(var annotation in page.Annotations.Where(a=>a.Rectangle.Visible))
+        foreach(var page in GetAnnotationAppearances(documentIndex).Where(p=>p.PageId==pageId))
+            foreach(var annotation in page.Annotations.Where(a=>a.Metadata.Visible))
             {
                 if(++layerCount>4096||++objectCount>100000)throw new InvalidDataException("Expanded annotation scene limit exceeded.");
                 result.Add(new(page.PartPath,false,new(annotation.Id,LayerType.Foreground,null,Array.AsReadOnly(new[]{annotation.DrawingObject})),GetResources(documentIndex),GetDocument(documentIndex).DefaultColorSpace,true));
@@ -232,6 +232,7 @@ public sealed partial class OfdReader : IDisposable
 
     public XDocument ReadXmlPart(string location) { EnsureOpen(); return parsing.NormalizeNamespaces(package.ReadXml(location)); }
     public byte[] ReadPart(string location) { EnsureOpen(); return package.ReadPart(location); }
+    public long GetPartLength(string location) { EnsureOpen(); return package.GetPartLength(location); }
     public byte[] ReadPart(string location,long maxBytes) { EnsureOpen(); return package.ReadPart(location,maxBytes); }
     public IReadOnlyList<string> Parts { get { EnsureOpen(); return package.Parts; } }
     private void EnsureOpen() => ObjectDisposedException.ThrowIf(disposed, this);

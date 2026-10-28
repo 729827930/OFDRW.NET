@@ -105,7 +105,7 @@ public static class PdfExporter
         {
             var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;
             if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
-            Check(root,"",flattenAnnotations?"CommonData Pages Annotations":"CommonData Pages");_=reader.GetAnnotations(doc);
+            Check(root,"",flattenAnnotations?"CommonData Pages Annotations":"CommonData Pages");_=reader.GetAnnotationAppearances(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
             var tree=root.Element(OfdXml.Namespace+"Pages")??throw new InvalidDataException("Missing Pages.");Check(tree,"","Page");foreach(var page in tree.Elements())Check(page,"ID BaseLoc","");

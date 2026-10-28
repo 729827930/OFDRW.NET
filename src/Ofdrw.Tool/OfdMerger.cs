@@ -35,7 +35,7 @@ public static class OfdMerger
         internal readonly int Index=index;
         internal OfdDocument Document=reader.GetDocument(index);
         internal readonly Dictionary<OfdId,OfdId> Templates=[];
-        internal IReadOnlyDictionary<OfdId,AnnotationPage> Annotations=new Dictionary<OfdId,AnnotationPage>();
+        internal IReadOnlyDictionary<OfdId,AnnotationAppearancePage> Annotations=new Dictionary<OfdId,AnnotationAppearancePage>();
     }
     private sealed record Scope(string Path,IReadOnlyDictionary<OfdId,OfdId> Map);
     private sealed class Merge(MergeLimits limits)
@@ -85,7 +85,7 @@ public static class OfdMerger
                     if(!contexts.TryGetValue(key,out var context))
                     {
                         PreflightRoot(source.Reader);context=new(source.Reader,source.DocumentIndex);PreflightDocument(context,true);
-                        context.Annotations=context.Reader.GetAnnotations(context.Index).ToDictionary(p=>p.PageId);contexts.Add(key,context);
+                        context.Annotations=context.Reader.GetAnnotationAppearances(context.Index).ToDictionary(p=>p.PageId);contexts.Add(key,context);
                     }
                     var numbers=source.Pages??Enumerable.Range(1,context.Document.Pages.Count).ToArray();
                     foreach(var number in numbers)
@@ -172,7 +172,7 @@ public static class OfdMerger
         {
             if(!c.Annotations.TryGetValue(oldPage,out var input)||input.Annotations.Count==0)return;
             if(input.Annotations.Count>limits.MaxAnnotationsPerPage||input.Annotations.Count>limits.MaxAnnotations-annotationCount)throw new InvalidDataException("Merge annotation instance budget exceeded.");
-            var chars=input.Annotations.Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0));
+            var chars=input.Annotations.Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0));
             if(chars>limits.MaxAnnotationCharacters-annotationCharacters)throw new InvalidDataException("Merge annotation metadata budget exceeded.");
             // Annotation appearance resources use document scope, independently of page overrides/layers.
             var catalog=c.Reader.GetResources(c.Index);var scope=CopyScope(c,catalog);var root=OfdXml.Element("PageAnnot");

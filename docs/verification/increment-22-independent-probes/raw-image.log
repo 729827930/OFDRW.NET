@@ -1,0 +1,347 @@
+{
+  "geometry": {
+    "pageMm": [
+      100,
+      80
+    ],
+    "imageMm": [
+      54,
+      16,
+      24,
+      36
+    ],
+    "expectedPixels": [
+      216,
+      64,
+      96,
+      144
+    ],
+    "pointsPerMm": 2.834645669291339,
+    "constantAlpha": 160,
+    "pixelRGBA": [
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        255,
+        0,
+        128
+      ],
+      [
+        0,
+        0,
+        255,
+        64
+      ],
+      [
+        255,
+        255,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        255,
+        0
+      ],
+      [
+        0,
+        255,
+        255,
+        192
+      ]
+    ]
+  },
+  "controls": {
+    "interpolate-default-noclip": {
+      "Cairo": {
+        "maxChannelError": 0,
+        "pixelsAbove1": 0,
+        "fullBufferGatePassed": true,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          216,
+          264,
+          312
+        ],
+        "sha256": "2cc72cc9e31a1a9a891e1f798ee1f9229df3c5e77f629bfa0bb7fb7637390163"
+      },
+      "Splash": {
+        "maxChannelError": 160,
+        "pixelsAbove1": 289,
+        "fullBufferGatePassed": false,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          215,
+          263,
+          312
+        ],
+        "sha256": "e33306ffb7939e4dce7fc593d10ca4220923a2edae9a0e04d0c02dec898a70a6"
+      }
+    },
+    "interpolate-default-clip": {
+      "Cairo": {
+        "maxChannelError": 0,
+        "pixelsAbove1": 0,
+        "fullBufferGatePassed": true,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          216,
+          264,
+          312
+        ],
+        "sha256": "2cc72cc9e31a1a9a891e1f798ee1f9229df3c5e77f629bfa0bb7fb7637390163"
+      },
+      "Splash": {
+        "maxChannelError": 160,
+        "pixelsAbove1": 240,
+        "fullBufferGatePassed": false,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          215,
+          263,
+          312
+        ],
+        "sha256": "290c2a2665e5edefdedb7d331db1bc29131d42a23cf7549f6c4e944bf0cb6abe"
+      }
+    },
+    "interpolate-false-noclip": {
+      "Cairo": {
+        "maxChannelError": 0,
+        "pixelsAbove1": 0,
+        "fullBufferGatePassed": true,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          216,
+          264,
+          312
+        ],
+        "sha256": "2cc72cc9e31a1a9a891e1f798ee1f9229df3c5e77f629bfa0bb7fb7637390163"
+      },
+      "Splash": {
+        "maxChannelError": 160,
+        "pixelsAbove1": 289,
+        "fullBufferGatePassed": false,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          215,
+          263,
+          312
+        ],
+        "sha256": "e33306ffb7939e4dce7fc593d10ca4220923a2edae9a0e04d0c02dec898a70a6"
+      }
+    },
+    "interpolate-false-clip": {
+      "Cairo": {
+        "maxChannelError": 0,
+        "pixelsAbove1": 0,
+        "fullBufferGatePassed": true,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          216,
+          264,
+          312
+        ],
+        "sha256": "2cc72cc9e31a1a9a891e1f798ee1f9229df3c5e77f629bfa0bb7fb7637390163"
+      },
+      "Splash": {
+        "maxChannelError": 160,
+        "pixelsAbove1": 240,
+        "fullBufferGatePassed": false,
+        "sixCenterErrors": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "row88Transitions": [
+          215,
+          263,
+          312
+        ],
+        "sha256": "290c2a2665e5edefdedb7d331db1bc29131d42a23cf7549f6c4e944bf0cb6abe"
+      }
+    }
+  },
+  "rendererCommands": [
+    {
+      "args": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-noclip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-noclip-Cairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-noclip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-noclip-Splash"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-clip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-clip-Cairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-clip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-default-clip-Splash"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-noclip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-noclip-Cairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-noclip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-noclip-Splash"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-clip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-clip-Cairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-clip.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/independent/raw-image/interpolate-false-clip-Splash"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "diagnosticChecksPassed": true,
+  "fullVisualGatePassed": false,
+  "classification": "Independent raw PDF with same geometry reproduces Splash image-edge quantization; interiors correct. False full-buffer gate retained; no product/reference/coordinate correction applied."
+}

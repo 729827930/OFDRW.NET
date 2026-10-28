@@ -1,0 +1,787 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "pdfUaTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "edited.json",
+        "edited.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "inspect",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "without-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source.ofd",
+        "source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source.ofd",
+        "1",
+        "800",
+        "640",
+        "source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source.pdf",
+        "source-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source.pdf",
+        "source-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "800",
+        "640",
+        "edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source.ofd",
+        "2",
+        "800",
+        "640",
+        "source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source.pdf",
+        "source-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source.pdf",
+        "source-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "800",
+        "640",
+        "edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "repeat.json",
+        "repeat.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "moved.json",
+        "moved.ofd",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "moved.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "moved.ofd",
+        "moved.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-move.json",
+        "bad-move.ofd",
+        "moved.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Annotation does not belong to the selected page.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "removed.json",
+        "removed.ofd",
+        "moved.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "removed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "removed.ofd",
+        "removed.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-remove.json",
+        "bad-remove.ofd",
+        "removed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Page has no annotations.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-0.json",
+        "bad-0.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Box coordinates must be finite and dimensions positive. (Parameter 'width')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-1.json",
+        "bad-1.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Incomplete/invalid rectangle operation.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-2.json",
+        "bad-2.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Annotation creator/remark length is invalid.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-3.json",
+        "bad-3.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "String '2026-1-2' was not recognized as a valid DateOnly.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-4.json",
+        "bad-4.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'number')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-5.json",
+        "bad-5.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON property 'Type' could not be mapped to any .NET member contained in type 'AnnotationCommands+Operation'.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-6.json",
+        "bad-6.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid move/remove operation fields.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "bad-7.json",
+        "bad-7.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid move/remove operation fields.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "duplicate.json",
+        "duplicate.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate annotation plan property.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "protected.json",
+        "protected.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Annotation target already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "edited.json",
+        "source.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Annotation target already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "locked.json",
+        "locked.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "locked.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "cannot-unlock.json",
+        "cannot-unlock.ofd",
+        "locked.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: ReadOnly annotation cannot be updated, moved or removed.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "signed-output.json",
+        "signed-output.ofd",
+        "signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Merging edits signed bytes; signed OFD inputs are refused, not retained as valid signatures.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "signed.ofd",
+        "1",
+        "800",
+        "640",
+        "signed.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Native preview of signed OFD requires signature appearance handling.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "malformed-invisible.ofd",
+        "1",
+        "800",
+        "640",
+        "malformed.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Annotation print/zoom/rotation flags require further display and print handling.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "malformed-invisible.ofd",
+        "malformed.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Annotation print/zoom/rotation flags require further display and print handling.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "empty-index.ofd",
+        "empty-index-no-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "empty-index.ofd",
+        "empty-index.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/java-home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/java-classes",
+        "/workspace/OFDRW.NET/scripts/reference/AnnotationRead.java"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "ReferenceRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-22/annotations-regression-final/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    }
+  ],
+  "scope": "one filled rectangle Path per annotation, ordered separate index/PageAnnot, explicit static PDF flatten, original annotation Reader and independent pixel/text/file oracles; not interactive PDF/general annotations/redaction",
+  "pdfText": {
+    "source": [
+      "OFDRW.NET中文测试",
+      "OFDRW.NET测试中文"
+    ],
+    "flattened": [
+      "OFDRW.NET中文测试",
+      "OFDRW.NET测试中文"
+    ],
+    "searchableBodyUnchanged": true,
+    "remarkExportedAsInteractiveComment": false
+  },
+  "annotationAlphaOrderAndOriginPixels": {
+    "1-native": {
+      "interiorChannelMaxError": 0,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    },
+    "1-pdftocairo": {
+      "interiorChannelMaxError": 1,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    },
+    "1-pdftoppm": {
+      "interiorChannelMaxError": 1,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    },
+    "2-native": {
+      "interiorChannelMaxError": 0,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    },
+    "2-pdftocairo": {
+      "interiorChannelMaxError": 1,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    },
+    "2-pdftoppm": {
+      "interiorChannelMaxError": 0,
+      "maximumAllowed": 1,
+      "oracle": "independent Pillow RGBA source-over on original renderer base control, half-open rectangles at known page-world origins; pixel interiors exclude one raster boundary pixel"
+    }
+  },
+  "originalJavaAnnotationRead": {
+    "stdout": "ANNOT\t6\t16\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTciIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSIxNSIgQWxwaGE9IjI1NSIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t6\t18\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTkiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t11\t20\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjEiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nOK\t2\t2\t3\n",
+    "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "actualAnnotationCount": 3,
+    "independentOfManagedReader": true
+  },
+  "passed": true
+}

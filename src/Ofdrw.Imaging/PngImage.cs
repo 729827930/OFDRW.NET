@@ -1,0 +1,65 @@
+using System.Buffers.Binary;
+using System.IO.Compression;
+
+namespace Ofdrw.Imaging;
+
+/// <summary>Bounded non-interlaced PNG decoder: 8-bit RGB/RGBA/gray/gray-alpha/indexed; no color management.</summary>
+public sealed record PngImage(int Width, int Height, byte[] Rgba)
+{
+    public static PngImage Decode(ReadOnlySpan<byte> bytes,int maxPixels=4*1024*1024)
+    {
+        if(maxPixels is <1 or >4*1024*1024)throw new ArgumentOutOfRangeException(nameof(maxPixels));
+        if(bytes.Length>32*1024*1024 || bytes.Length<8 || !bytes[..8].SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))throw new NotSupportedException("Only bounded PNG images are supported.");
+        var at=8;var width=0;var height=0;var channels=0;var type=-1;var done=false;var dataStarted=false;var dataEnded=false;byte[]? palette=null;byte[]? transparency=null;
+        using var compressed=new MemoryStream();
+        while(at<bytes.Length)
+        {
+            if(bytes.Length-at<12)throw new InvalidDataException("Truncated PNG chunk.");var size=BinaryPrimitives.ReadUInt32BigEndian(bytes[at..]);if(size>int.MaxValue || size>bytes.Length-at-12)throw new InvalidDataException("Invalid PNG chunk extent.");var length=(int)size;var tag=bytes.Slice(at+4,4);var data=bytes.Slice(at+8,length);var crc=BinaryPrimitives.ReadUInt32BigEndian(bytes[(at+8+length)..]);
+            if(Crc(bytes.Slice(at+4,length+4))!=crc)throw new InvalidDataException("PNG chunk CRC mismatch.");var name=System.Text.Encoding.ASCII.GetString(tag);at+=length+12;
+            if(width==0 && name!="IHDR")throw new InvalidDataException("PNG IHDR must be first.");
+            if(dataStarted && name!="IDAT")dataEnded=true;
+            switch(name)
+            {
+                case "IHDR":
+                    if(width!=0 || length!=13)throw new InvalidDataException("Invalid/duplicate PNG IHDR.");
+                    var w=BinaryPrimitives.ReadUInt32BigEndian(data);var h=BinaryPrimitives.ReadUInt32BigEndian(data[4..]);if(w==0||h==0||w>4*1024*1024||h>4*1024*1024||(long)w*h>maxPixels)throw new InvalidDataException("PNG pixel limit exceeded.");width=(int)w;height=(int)h;type=data[9];
+                    if(data[8]!=8||data[10]!=0||data[11]!=0||data[12]!=0)throw new NotSupportedException("PNG requires 8-bit samples, standard compression/filter and no interlace.");channels=type switch{0=>1,2=>3,3=>1,4=>2,6=>4,_=>throw new NotSupportedException("Unsupported PNG color type.")};break;
+                case "PLTE":if(palette!=null||dataStarted||length==0||length%3!=0||length>768)throw new InvalidDataException("Invalid PNG palette.");palette=data.ToArray();break;
+                case "tRNS":if(transparency!=null||dataStarted)throw new InvalidDataException("Invalid PNG transparency order.");transparency=data.ToArray();break;
+                case "IDAT":if(dataEnded)throw new InvalidDataException("PNG IDAT chunks must be consecutive.");dataStarted=true;compressed.Write(data);break;
+                case "IEND":if(length!=0||!dataStarted||at!=bytes.Length)throw new InvalidDataException("Invalid PNG end.");done=true;break;
+                // These chunks affect interpretation and cannot be silently ignored.
+                case "iCCP": case "gAMA": case "cHRM": case "acTL": case "fcTL": case "fdAT":throw new NotSupportedException($"PNG {name} processing is unsupported.");
+                default:if((tag[0]&32)==0)throw new NotSupportedException($"Unknown critical PNG chunk {name}.");break;
+            }
+            if(done)break;
+        }
+        if(!done)throw new InvalidDataException("PNG lacks IEND.");
+        if(type==3 && (palette==null||transparency?.Length>palette.Length/3))throw new InvalidDataException("Invalid PNG indexed palette/transparency.");
+        if(transparency!=null && (type==0?transparency.Length!=2:type==2?transparency.Length!=6:type!=3))throw new InvalidDataException("Invalid PNG tRNS.");
+        var stride=width*channels;var raw=new byte[checked((stride+1)*height)];compressed.Position=0;
+        using(var z=new ZLibStream(compressed,CompressionMode.Decompress,true)){z.ReadExactly(raw);if(z.ReadByte()!=-1)throw new InvalidDataException("PNG decompressed byte limit exceeded.");}
+        var decoded=new byte[stride*height];
+        for(var y=0;y<height;y++)
+        {
+            var filter=raw[y*(stride+1)];if(filter>4)throw new InvalidDataException("Unknown PNG filter.");
+            for(var x=0;x<stride;x++)
+            {
+                var left=x>=channels?decoded[y*stride+x-channels]:0;var up=y>0?decoded[(y-1)*stride+x]:0;var ul=y>0&&x>=channels?decoded[(y-1)*stride+x-channels]:0;
+                var predictor=filter switch{0=>0,1=>left,2=>up,3=>(left+up)/2,_=>Paeth(left,up,ul)};decoded[y*stride+x]=unchecked((byte)(raw[y*(stride+1)+1+x]+predictor));
+            }
+        }
+        var rgba=new byte[width*height*4];
+        for(var i=0;i<width*height;i++)
+        {
+            var s=i*channels;var d=i*4;byte r,g,b,a=255;
+            if(type==3){var index=decoded[s];if(index>=palette!.Length/3)throw new InvalidDataException("PNG palette index out of range.");r=palette[index*3];g=palette[index*3+1];b=palette[index*3+2];if(transparency!=null&&index<transparency.Length)a=transparency[index];}
+            else if(type is 0 or 4){r=g=b=decoded[s];if(type==4)a=decoded[s+1];else if(transparency!=null&&BinaryPrimitives.ReadUInt16BigEndian(transparency)==r)a=0;}
+            else{r=decoded[s];g=decoded[s+1];b=decoded[s+2];if(type==6)a=decoded[s+3];else if(transparency!=null&&BinaryPrimitives.ReadUInt16BigEndian(transparency)==r&&BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(2))==g&&BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(4))==b)a=0;}
+            rgba[d]=r;rgba[d+1]=g;rgba[d+2]=b;rgba[d+3]=a;
+        }
+        return new(width,height,rgba);
+    }
+    private static int Paeth(int a,int b,int c){var p=a+b-c;var x=Math.Abs(p-a);var y=Math.Abs(p-b);var z=Math.Abs(p-c);return x<=y&&x<=z?a:y<=z?b:c;}
+    private static uint Crc(ReadOnlySpan<byte> data){uint crc=0xffffffff;foreach(var b in data){crc^=b;for(var i=0;i<8;i++)crc=(crc>>1)^((crc&1)!=0?0xedb88320u:0);}return ~crc;}
+}
