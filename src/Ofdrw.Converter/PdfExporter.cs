@@ -52,6 +52,7 @@ public static class PdfExporter
         private readonly PdfFonts fonts;
         private readonly PdfAttachments attachments;
         private readonly PdfNavigation navigation;
+        private readonly PdfObjectLinks links;
         private readonly Dictionary<(byte Fill,byte Stroke),(string Name,int Id)> alphas=[];
         private readonly Dictionary<string,(string Name,int Id,bool Isolated,bool IsPng)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
@@ -60,7 +61,7 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments){this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);}
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments){this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);links=new(file,reader,navigation);}
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
         {
@@ -95,13 +96,14 @@ public static class PdfExporter
                     {
                         if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
                     }
-                    output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box);
+                    output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box);links.Page(pages[^1].Page,docIndex,number,box);
                 }
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
             var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
-            foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R >>");
+            var linkAnnotations=links.Finish();
+            foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{linkAnnotations.GetValueOrDefault(page.Page,"")} >>");
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
             file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R{names}{nav.OutlineEntry} >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
         }
@@ -111,7 +113,7 @@ public static class PdfExporter
             if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
-            Check(root,"","CommonData Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);
+            Check(root,"","CommonData Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
@@ -146,9 +148,9 @@ public static class PdfExporter
             var xml=graphic.ToXml();
             switch(graphic.Kind)
             {
-                case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");break;
-                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");break;
-                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");break;
+                case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
             foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);

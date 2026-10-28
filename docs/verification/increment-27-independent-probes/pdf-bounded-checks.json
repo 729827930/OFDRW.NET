@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "assertions": 264,
+  "files": [
+    {
+      "file": "source.pdf",
+      "sha256": "fda48585d0f0e316c62b1eaee045ea6e2091a9127433625c9d85a3ca2d52cffc",
+      "annotations": 2
+    },
+    {
+      "file": "rotate90.pdf",
+      "sha256": "5775bbfcf8ac5352919475946eb14b7aa3d6cadd4e3f309ba0c71048f18ddd2b",
+      "annotations": 2
+    },
+    {
+      "file": "rotate180.pdf",
+      "sha256": "81ecca27c457fd110ed9bf8bbbd23dbeadf508559949328440c8ecb92dd55e62",
+      "annotations": 2
+    },
+    {
+      "file": "rotate270.pdf",
+      "sha256": "e8e538eb29bb28dd9410d647fe842267989069795a5c4fe08e32b360f71763a8",
+      "annotations": 2
+    },
+    {
+      "file": "reflect.pdf",
+      "sha256": "5582cb10173958dab6499a3bd8765a1a4453bebba75b84889ce1dea17c6d006f",
+      "annotations": 2
+    },
+    {
+      "file": "clear-nav.pdf",
+      "sha256": "422c0c5dcdaa9132fcbf0454cafbd43974693144701cbedcafb50c1af5aa8e48",
+      "annotations": 2
+    },
+    {
+      "file": "repeat-first.pdf",
+      "sha256": "9d8ecb4419fe5525ae9aeb146064b36552ad7655a9b9d68dd854320529367f3d",
+      "annotations": 2
+    },
+    {
+      "file": "named-change.pdf",
+      "sha256": "ba02b3620381ebc1838b2de6f784a5567d55f8e898c467fe74b4dcc02b49fe7b",
+      "annotations": 2
+    }
+  ],
+  "maximumPointError": 2.842170943040401e-14,
+  "rationalPointsPerMm": "360/127",
+  "noGuiAcceptance": true
+}

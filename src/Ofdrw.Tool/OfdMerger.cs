@@ -22,12 +22,12 @@ public static class OfdMerger
     // Source-wise limits are insufficient after page repetition/resource aggregation. Validate the
     // completed bounded package before returning it, including shared font/glyph/image decoder quotas.
     internal static void ValidateAnnotationOutput(OfdPackageBuilder package)
-    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();_=reader.GetAttachments();_=reader.GetNavigation();}
+    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();_=reader.GetAttachments();_=reader.GetNavigation();reader.ValidateAllLinks();}
     internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
         =>new Merge(limits).Build(sources,null,crops,metadata,attachmentDocuments,preserveNavigation);
     internal static OfdPackageBuilder BuildForComposition(IEnumerable<MergeSource> sources,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments)
-        =>new Merge(limits).Build(sources,null,attachmentDocuments:attachmentDocuments,preserveNavigation:false);
+        =>new Merge(limits).Build(sources,null,attachmentDocuments:attachmentDocuments,preserveNavigation:false,preserveLinks:false);
     public static OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info=null,MergeLimits? limits=null)
         =>new Merge(limits??new()).Build(sources,info);
     public static void Write(IEnumerable<MergeSource> sources,string path,DocumentInfo? info=null,MergeLimits? limits=null)
@@ -58,6 +58,9 @@ public static class OfdMerger
         private readonly List<TemplateDefinition> templates=[];
         private readonly List<XElement> annotationIndex=[];
         private readonly NavigationCollector navigation=new();
+        private ObjectLinkCollector links=null!;
+        private readonly List<(string Path,XDocument Page,long Reservation)> linkedPages=[];
+        private long deferredBytes;private int deferredParts;
         private readonly List<OfdAttachment> attachments=[];
         private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
         private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
@@ -71,9 +74,15 @@ public static class OfdMerger
         private OfdId Next()=>new(checked(++id));
         private void Add(string path,byte[] data)
         {
-            if(++parts>limits.MaxParts||data.LongLength>limits.MaxPartBytes||data.LongLength>limits.MaxTotalBytes-bytes)throw new InvalidDataException("Merge part/byte limit exceeded.");
+            if(++parts>limits.MaxParts-deferredParts||data.LongLength>limits.MaxPartBytes||data.LongLength>limits.MaxTotalBytes-bytes-deferredBytes)throw new InvalidDataException("Merge part/byte limit exceeded.");
             bytes+=data.LongLength;var name=Encoding.UTF8.GetBytes(path);Span<byte> lengths=stackalloc byte[12];BinaryPrimitives.WriteInt32BigEndian(lengths,name.Length);BinaryPrimitives.WriteInt64BigEndian(lengths[4..],data.LongLength);
             fingerprint.AppendData(lengths);fingerprint.AppendData(name);fingerprint.AppendData(data);output.AddPart(path,data);
+        }
+        private void Defer(string path,XDocument page)
+        {
+            var reservation=OfdXml.Serialize(page).LongLength;
+            if(parts+deferredParts>=limits.MaxParts||reservation>limits.MaxPartBytes||reservation>limits.MaxTotalBytes-bytes-deferredBytes)throw new InvalidDataException("Deferred merge link-page part/byte budget exceeded before retention.");
+            deferredParts++;deferredBytes+=reservation;linkedPages.Add((path,page,reservation));
         }
         private void AddXml(string path,XDocument xml)
         {
@@ -88,8 +97,9 @@ public static class OfdMerger
             if(contexts.Count>=limits.MaxSources)throw new InvalidDataException("Merge distinct document limit exceeded.");
             PreflightRoot(reader);result=new(reader,index);PreflightDocument(result,true,true,true);_=reader.GetNavigation(index);result.Annotations=reader.GetAnnotationAppearances(index).ToDictionary(p=>p.PageId);contexts.Add(key,result);return result;
         }
-        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
+        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true,bool preserveLinks=true)
         {
+            links=new(navigation);
             try
             {
                 ArgumentNullException.ThrowIfNull(sources);
@@ -107,14 +117,22 @@ public static class OfdMerger
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
-                        var model=context.Reader.GetPage(number,context.Index);var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
+                        var model=context.Reader.GetPage(number,context.Index);var sourceLinks=context.Reader.GetPageLinks(number,context.Index);var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
                         var path=$"Doc_0/Pages/Page_{pages.Count}/Content.xml";var page=CopyPage(context,model,context.Reader.GetPagePath(number,context.Index),context.Reader.GetPageResources(number,context.Index),area,false);
                         if(crops!=null)
                         {
                             if(pages.Count>=crops.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
                             if(crops[pages.Count]is{}crop)OfdEditor.ApplyCrop(page,crop);
                         }
-                        var pageId=Next();pages.Add(new(pageId,path[6..]));AddXml(path,page);
+                        var pageId=Next();pages.Add(new(pageId,path[6..]));
+                        if(sourceLinks.Count>0)
+                        {
+                            var owners=page.Root!.Descendants().Where(e=>e.Element(OfdXml.Namespace+"Actions")!=null).ToArray();
+                            if(owners.Length!=sourceLinks.Count)throw new InvalidDataException("Copied link/object order differs.");
+                            if(preserveLinks){for(var i=0;i<owners.Length;i++)links.Add(owners[i],context.Reader,context.Index,sourceLinks[i].Destination,NavigationCollector.Area(page.Root.RequireElement("Area")));Defer(path,page);}
+                            else{foreach(var owner in owners)owner.Element(OfdXml.Namespace+"Actions")!.Remove();AddXml(path,page);}
+                        }
+                        else AddXml(path,page);
                         navigation.Target(context.Reader,context.Index,context.Document.Pages[number-1].Id,pageId,NavigationCollector.Area(page.Root!.RequireElement("Area")),AffineMatrix.Identity);
                         CopyAnnotations(context,context.Document.Pages[number-1].Id,pageId,pages.Count-1);
                     }
@@ -125,6 +143,8 @@ public static class OfdMerger
                 if(annotationIndex.Count>0)
                 {if(pages.Count>1000)throw new InvalidDataException("Annotated output exceeds the supported1000-page definition graph limit.");annotations="Annots/Annotations.xml";if(nodes>limits.MaxNodes-2)throw new InvalidDataException("Merge annotation index/XML budget exceeded.");nodes+=2;AddXml("Doc_0/"+annotations,OfdXml.Document(OfdXml.Element("Annotations",annotationIndex)));}
                 string? attachmentIndex=null;if(attachments.Count>0){attachmentIndex="Attachments/Attachments.xml";var xml=AttachmentList.ToXml(attachments);if(xml.Descendants().Count()>limits.MaxNodes-nodes)throw new InvalidDataException("Merge attachment XML node limit exceeded.");nodes+=xml.Descendants().Count();AddXml("Doc_0/"+attachmentIndex,xml);}
+                links.Finish();if(links.AdditionalXmlNodes>limits.MaxNodes-nodes)throw new InvalidDataException("Rebound link XML node budget exceeded.");nodes+=links.AdditionalXmlNodes;
+                foreach(var pending in linkedPages){deferredParts--;deferredBytes-=pending.Reservation;AddXml(pending.Path,pending.Page);}
                 var nav=navigation.Build(preserveNavigation);
                 var navNodes=nav.ToElements().Sum(e=>e.DescendantsAndSelf().Count());if(navNodes>limits.MaxNodes-nodes)throw new InvalidDataException("Merge navigation XML node budget exceeded.");nodes+=navNodes;
                 AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations,attachments:attachmentIndex,navigation:nav).ToXml());
@@ -137,7 +157,7 @@ public static class OfdMerger
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
                 var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
                 var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
-                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent)ValidateAnnotationOutput(output);return output;
+                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent||links.HasContent)ValidateAnnotationOutput(output);return output;
             }
             finally{fingerprint.Dispose();}
         }
@@ -172,7 +192,7 @@ public static class OfdMerger
                 PreflightRoot(reader);var c=new Context(reader,0);PreflightDocument(c,true);
                 if(c.Document.Pages.Count>limits.MaxPages||c.Document.Templates.Count>limits.MaxTemplates)throw new InvalidDataException("Annotation base page/template limit exceeded.");
                 foreach(var t in c.Document.Templates)Template(c,t.Id);
-                for(var i=1;i<=c.Document.Pages.Count;i++)_=CopyPage(c,reader.GetPage(i),reader.GetPagePath(i),reader.GetPageResources(i),reader.GetPageArea(i),false);
+                for(var i=1;i<=c.Document.Pages.Count;i++){if(reader.GetPage(i).Links.Count>0)throw new NotSupportedException("Leaf annotation editing of object links is not enabled; use the link/page editors.");_=CopyPage(c,reader.GetPage(i),reader.GetPagePath(i),reader.GetPageResources(i),reader.GetPageArea(i),false);}
             }
             finally{fingerprint.Dispose();}
         }
@@ -307,6 +327,7 @@ public static class OfdMerger
         }
         private XDocument CopyPage(Context c,OfdPage model,string sourcePath,ResourceCatalog catalog,PageArea? area,bool template)
         {
+            if(template&&model.Links.Count>0)throw new NotSupportedException("Template object links are unsupported.");
             if(template&&model.Templates.Count>0)throw new NotSupportedException("Nested templates are not supported by merge.");
             var xml=model.ToXml();var root=xml.Root!;Check(root,"","Area Template PageRes Content");Unique(root,"Area","Content");
             foreach(var e in root.Elements())
@@ -351,9 +372,15 @@ public static class OfdMerger
                 {
                     case"Layer":Check(e,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject");break;
                     case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject");break;
-                    case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");Unique(e,"FillColor","StrokeColor","Clips");break;
-                    case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips");break;
-                    case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");Unique(e,"Clips");break;
+                    case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");break;
+                    case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
+                    case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");Unique(e,"Clips","Actions");break;
+                    case"Actions":_=OfdObjectLink.ParseOwner(e.Parent!);Check(e,"","Action");break;
+                    case"Action":Check(e,"Event","Goto");break;
+                    case"Goto":Check(e,"","Dest Bookmark");break;
+                    case"Dest":Check(e,"Type PageID","Left Top Zoom");break;
+                    case"Bookmark":Check(e,"Name","");break;
+                    case"Left":case"Top":case"Zoom":Check(e,"","");break;
                     case"TextCode":Check(e,"X Y DeltaX DeltaY","");break;
                     case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");Unique(e,"Glyphs");break;
                     case"AbbreviatedData":case"Glyphs":Check(e,"","");break;

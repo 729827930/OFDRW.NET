@@ -71,7 +71,9 @@ public sealed partial class OfdReader : IDisposable
     {
         EnsureOpen();
         if (pages.TryGetValue(path, out var cached)) return cached;
-        var page = OfdPage.Parse(ReadXmlPart(path));
+        var length=package.GetPartLength(path);if(length>128*1024*1024-pageModelInputBytes)throw new InvalidDataException("Reader cumulative page model XML input exceeds128MiB.");pageModelInputBytes+=length;
+        var xml=ReadXmlPart(path);var pending=PreflightObjectLinks(xml);var page = OfdPage.Parse(xml);
+        if(pending>0){physicalLinkedPages++;physicalLinks+=pending;}
         pages.Add(path, page);
         return page;
     }

@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: MIT. Owned reference harness; no action is executed.
+import org.ofdrw.reader.OFDReader;import org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject;import org.ofdrw.core.action.actionType.actionGoto.*;import org.dom4j.Element;import java.nio.file.*;import java.util.*;import java.nio.charset.StandardCharsets;
+public class LinkJavaReference {
+static String b64(String s){return Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));}
+static void walk(Element e,int page){if(e.getName().equals("PathObject")&&e.element("Actions")!=null){var graphic=new PathObject(e);var actions=graphic.getActions().getActions();if(actions.size()!=1)throw new RuntimeException("actions");var a=actions.get(0);if(a.getRegion()!=null||!a.getEvent().toString().equals("CLICK"))throw new RuntimeException("unsupported action");var t=((Goto)a.getAction()).getTarget();String target;if(t instanceof CT_Dest d)target="D\t"+d.getType()+"\t"+d.getPageID()+"\t"+d.getLeft()+"\t"+d.getTop()+"\t"+d.getZoom();else target="B\t"+b64(((Bookmark)t).getBookmarkName());System.out.println("LINK\t"+page+"\t"+graphic.attributeValue("ID")+"\t"+graphic.getBoundary()+"\t"+target);}for(var c:e.elements())walk((Element)c,page);}
+public static void main(String[] args)throws Exception{try(var reader=new OFDReader(Paths.get(args[0]))){for(int p=1;p<=reader.getNumberOfPages();p++)walk(reader.getPage(p),p);}}
+}

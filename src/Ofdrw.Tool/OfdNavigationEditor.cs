@@ -34,6 +34,6 @@ public sealed class OfdNavigationEditor
         reader.ValidateNavigation(navigation);var document=Canonical(reader.GetDocumentPath());document.Root!.Elements(OfdXml.Namespace+"Outlines").Remove();document.Root.Elements(OfdXml.Namespace+"Bookmarks").Remove();var anchor=document.Root.Elements().FirstOrDefault(e=>e.Name==OfdXml.Namespace+"Annotations"||e.Name==OfdXml.Namespace+"Attachments");if(anchor==null)document.Root.Add(navigation.ToElements());else anchor.AddBeforeSelf(navigation.ToElements());
         Charge(reader.Parts.Sum(reader.GetPartLength));var output=new OfdPackageBuilder();long bytes=0;
         foreach(var part in reader.Parts){var data=part==reader.GetDocumentPath()?OfdXml.Serialize(document):reader.ReadPart(part,64*1024*1024-bytes);bytes+=data.LongLength;if(bytes>64*1024*1024)throw new InvalidDataException("Navigation output exceeds64MiB.");output.AddPart(part,data);}
-        using var stream=new MemoryStream();output.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);_=fresh.GetNavigation();return output;
+        using var stream=new MemoryStream();output.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);_=fresh.GetNavigation();fresh.ValidateAllLinks();return output;
     }
 }

@@ -1,0 +1,25 @@
+{
+  "finding": "Polygon preview omits context-dependent link validation",
+  "severity": "P2 consistency/strict-input validation",
+  "productSource": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
+  "sourceFixture": "budgets/failure-alias.ofd",
+  "targetPageId": 888,
+  "declaredPageIds": [
+    100,
+    999
+  ],
+  "command": [
+    "packaged/published/Ofdrw.Cli",
+    "render-polygons",
+    "independent/budgets/failure-alias.ofd",
+    "1",
+    "100",
+    "80",
+    "independent/polygon-invalid-target.png"
+  ],
+  "actualExitCode": 0,
+  "actualOutputExists": true,
+  "expected": "Same InvalidDataException/CLI1 as Reader.GetPageLinks, standard native renderer and PDF; no output",
+  "noActionExecuted": true,
+  "sha256": "0989db8adee5f98ccdbf103a047e639541abd2af14577fc264a9579ee6fbf841"
+}

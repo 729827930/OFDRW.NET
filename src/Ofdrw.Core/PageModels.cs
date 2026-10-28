@@ -19,12 +19,14 @@ public sealed class OfdPage
     public IReadOnlyList<PageLayer> Layers { get; }
     public IReadOnlyList<GraphicObject> Objects { get; }
     public IReadOnlyList<TextObject> TextObjects { get; }
+    public IReadOnlyList<OfdObjectLink> Links { get; }
     public bool HasTemplates => Templates.Count > 0;
 
     private OfdPage(XDocument document)
     {
         xml = new XDocument(document);
         var root = OfdXml.RequireRoot(xml, "Page");
+        Links = OfdObjectLink.ParsePage(xml);
         Area = PageArea.Parse(root.Element(OfdXml.Namespace + "Area"));
         PhysicalBox = Area?.PhysicalBox;
         Templates = Array.AsReadOnly(root.Elements(OfdXml.Namespace + "Template").Select(t => new TemplateReference(

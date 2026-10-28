@@ -1,0 +1,24 @@
+{
+  "Operations": [
+    {
+      "Page": 1,
+      "Object": 98,
+      "Remove": true
+    },
+    {
+      "Page": 1,
+      "Object": 99,
+      "Remove": true
+    },
+    {
+      "Page": 2,
+      "Object": 111,
+      "Remove": true
+    },
+    {
+      "Page": 3,
+      "Object": 127,
+      "Remove": true
+    }
+  ]
+}

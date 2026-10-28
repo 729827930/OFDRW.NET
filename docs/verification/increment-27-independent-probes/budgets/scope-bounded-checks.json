@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "assertions": 4100,
+  "before": {
+    "PhysicalLinkedPages": 0,
+    "PhysicalLinks": 0,
+    "ValidatedScopes": 4096,
+    "CachedFailures": 0,
+    "ResolvedLinks": 0,
+    "PageModelInputBytes": 51
+  },
+  "after": {
+    "PhysicalLinkedPages": 0,
+    "PhysicalLinks": 0,
+    "ValidatedScopes": 4096,
+    "CachedFailures": 0,
+    "ResolvedLinks": 0,
+    "PageModelInputBytes": 51
+  }
+}

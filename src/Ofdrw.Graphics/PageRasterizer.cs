@@ -53,6 +53,7 @@ public static class PageRasterizer
         internal PageState(OfdReader reader,int page,int doc,int maskWords)
         {
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
+            _=reader.GetPageLinks(page,doc);
             MaskWords=maskWords;
             Box=reader.GetPageBox(page,doc);ApplicationBox=reader.GetPageArea(page,doc).ApplicationBox;var host=reader.GetPage(page,doc);
             if(host.Templates.Count>=4096)throw new InvalidDataException("Page template reference limit exceeded.");
@@ -104,7 +105,7 @@ public static class PageRasterizer
                     switch(graphic.Kind)
                     {
                         case "PathObject":
-                            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");
+                            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");
                             var rule=(string?)xml.Attribute("Rule")??"NonZero";if(rule is not("NonZero" or "Even-Odd"))throw new InvalidDataException("Unknown path fill rule.");
                             if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("Path requires one AbbreviatedData.");
                             Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
@@ -123,7 +124,7 @@ public static class PageRasterizer
                             break;
                         case "TextObject":Text(source,xml,matrix,boundary,clip,color);break;
                         case "ImageObject":
-                            Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");
+                            Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");
                             Image(LoadImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("Image has no ResourceID.")),matrix,boundary,clip,style.Alpha);break;
                         default:throw new NotSupportedException($"Page drawing does not support {graphic.Name}.");
                     }
@@ -242,7 +243,7 @@ public static class PageRasterizer
         }
         private void Text(SceneLayer source,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,Rgba color)
         {
-            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");
+            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
             if(Bool(xml,"Stroke",false))throw new NotSupportedException("Text stroke is unsupported.");if(!Bool(xml,"Fill",true))return;
             GlyphOutlines(source.Resources,xml,(outline,map)=>Fill(Flatten(outline.Commands,p=>Device(matrix.Transform(map(p)))),boundary,clip,color,false));
         }

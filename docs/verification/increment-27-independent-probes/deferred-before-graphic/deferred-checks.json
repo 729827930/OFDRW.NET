@@ -1,0 +1,28 @@
+{
+  "phase": "before-reservations-retained-graphic",
+  "sourceBytes": 8692,
+  "byteLimit": 17484,
+  "partsLimit": 3,
+  "results": [
+    {
+      "kind": "bytes",
+      "accepted": false,
+      "yielded": 4,
+      "type": "Exception",
+      "message": "OWN_SENTINEL_FIFTH_SOURCE_REQUESTED"
+    },
+    {
+      "kind": "parts",
+      "accepted": false,
+      "yielded": 4,
+      "type": "Exception",
+      "message": "OWN_SENTINEL_FIFTH_SOURCE_REQUESTED"
+    },
+    {
+      "kind": "composition",
+      "accepted": false,
+      "type": "InvalidDataException",
+      "message": "Composition part/byte limit exceeded."
+    }
+  ]
+}

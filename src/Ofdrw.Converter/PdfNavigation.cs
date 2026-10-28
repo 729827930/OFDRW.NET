@@ -15,7 +15,7 @@ internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
         bookmarks.AddRange(nav.Bookmarks);outlines.AddRange(nav.Outlines);_=new OfdNavigation(bookmarks,outlines);documents.Add(document,nav);
     }
     internal void Page(int document,OfdId id,int pdfPage,Box box)=>pages.Add((document,id),(pdfPage,box));
-    private string Destination(int document,OfdDestination destination)
+    internal string Destination(int document,OfdDestination destination)
     {
         if(!pages.TryGetValue((document,destination.PageId),out var page))throw new InvalidDataException("PDF navigation target page is not exported.");
         if(destination.Kind==DestinationKind.Fit)return $"[{page.Page} 0 R /Fit]";

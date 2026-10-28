@@ -49,7 +49,7 @@ public sealed class OfdEditor
     {if(operations>=limits.MaxOperations||n>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/work limit exceeded.");operations++;work+=n;}
     private void ApplyComposition(int index,Page page,PageComposition value,int baseWork)
     {
-        var cost=baseWork+value.TextValidationWork+value.AnnotationValidationWork;if(operations>=limits.MaxOperations||cost>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/replacement/annotation work limit exceeded.");value.ValidateAnnotations(merge);value.ValidateTextFits();Charge((int)cost);pages[index]=page with{Composition=value,Crop=null};
+        var cost=baseWork+value.TextValidationWork+value.AnnotationValidationWork;if(operations>=limits.MaxOperations||cost>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/replacement/annotation work limit exceeded.");value.ValidateAnnotations(merge);value.ValidateTextFits();value.ValidateLinks();Charge((int)cost);pages[index]=page with{Composition=value,Crop=null};
     }
     private int Index(int page)
     {if(page<1||page>pages.Count)throw new ArgumentOutOfRangeException(nameof(page),"Editor pages start at one.");return page-1;}

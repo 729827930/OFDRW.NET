@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/samples/documents/links/link-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/navigation/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/links/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/samples/documents/links/remove-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/removed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/edited.ofd",
+        "2",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/readme-repro-final/edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "manifestFilesVerified": 8,
+  "allFourProductOutputsExact": true,
+  "pages": 7,
+  "links": 6,
+  "attachmentsExtracted": 5,
+  "publishReused": "packaged-verified final354/23fresh-publish",
+  "runtimeDllSha256": {
+    "Ofdrw.Tool.dll": "4b5eeaf1bdcfdb8b37182ade13a37095a3074c53f5e4cb7d44dd7c52fd7830b9",
+    "Ofdrw.Font.dll": "9de72fb9de233ebaa9c0fd7022d9ce217cd4a6f52bfeea29bddb151a7ddd1c16",
+    "Ofdrw.Cli.dll": "1d89d71a38672614a27094289c9b7ba3b39a3e0c0802bb0779601065d468e934",
+    "Ofdrw.Writer.dll": "9b98889fca070786d12d95ae7e0ccb8410ae39cb82a9ae17bf765276d28d24e3",
+    "Ofdrw.Converter.dll": "070034da73247d8db54e27c102975bafc6c2b42aaf2b5d1e2bafa76695dc0568",
+    "Ofdrw.Core.dll": "79b10da1cc4f47e84de8b44062415d00cb4915882423382fc78734b9360b9ca8",
+    "Ofdrw.Reader.dll": "d73ff77bce8f82546b03b570d404f50ccf7ce0faa6d5c4eb23a899f4e3e8e39e",
+    "Ofdrw.Packaging.dll": "1b4de3ad44f6251a68a2598072562f122199e496bc09575af3db874241914403",
+    "Ofdrw.Graphics.dll": "a3ae85756cadc91e711964a80582479acee34f92c42893fe192a67e501f7acc4",
+    "Ofdrw.Imaging.dll": "c00d53419d52ef13b46ea26fb22b97cc77314b5b163e55773941fc33590160fc",
+    "Ofdrw.Layout.dll": "72859ee32036cc6641c2a7354e49689f9094968b762b0b0e666ec3fc0d6c228c"
+  }
+}

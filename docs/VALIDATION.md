@@ -2,6 +2,10 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
+## Increment27 current internal object links
+
+354standalone cases/23fresh-published checks and58actual new CLI/tool calls cover bounded defaultBoundary CLICK links and6/7/12page real CJK files. Independent PDF readers verify source rectangles/actual destination page references/coordinates/zoom; Poppler payloads, Unicode and same-renderer Cairo/Splash/native body pixels remain exact. Failed external/automatic/region/unknown links and destructive edits refuse before output. Independent reviewer and recovery receipts remain distinct. Current103Partial/467Pending/0Complete; GUI clicking/Windows/macOS/full format/action/region/PDFUA/signature parity unverified; all historical visual false gates retained. See INCREMENT-27.md.
+
 ## Increment26 current document navigation
 
 336standalone cases/23fresh published checks pass. New41actualCLI/tool calls cover6/7/9pageCJK/navigation/PDF and5attachments together, original-part/target/coordinate/count/payload checks, source mutation/CRC/brokenZIP/protected output failures and actual same-backend body pixels. Independent review detected retained-model amplification from canonical document aliases; shared interning/validation and preflight aggregate budgets repair it while keeping DocBody metadata separate. Original failing file retained. Exact final independent/recovery receipts are separate from parent-suite evidence. Counts101Partial/469Pending/0Complete; no full model/module certification. Existing visual failures and Windows/macOS/GUI/PDFUA/signature limits remain. See INCREMENT-26.md.

@@ -17,17 +17,18 @@ internal sealed class NavigationCollector
         if(sources.Count>=128)throw new InvalidDataException("Navigation source document limit exceeded.");sources.Add((reader,document,nav));
     }
     internal void Target(OfdReader reader,int document,OfdId oldId,OfdId newId,PageArea area,AffineMatrix matrix)=>targets.TryAdd((reader,document,oldId),(newId,area,matrix));
+    internal OfdDestination MapDestination(OfdReader reader,int document,OfdDestination d)
+    {
+        if(!targets.TryGetValue((reader,document,d.PageId),out var target))throw new NotSupportedException("Navigation/link target page was removed/not selected; explicitly remove its links/navigation before editing.");
+        var point=d.Kind==DestinationKind.XYZ?target.Matrix.Transform(new(d.Left!.Value,d.Top!.Value)):default;
+        var result=d with{PageId=target.Id,Left=d.Kind==DestinationKind.XYZ?point.X:null,Top=d.Kind==DestinationKind.XYZ?point.Y:null};OfdNavigation.ValidateDestination(result,target.Area);return result;
+    }
     internal OfdNavigation Build(bool preserve=true)
     {
         if(!preserve)return OfdNavigation.Empty;var bookmarks=new List<OfdBookmark>();var outlines=new List<OfdOutline>();var names=new HashSet<string>(StringComparer.Ordinal);
         foreach(var source in sources)
         {
-            OfdDestination Map(OfdDestination d)
-            {
-                if(!targets.TryGetValue((source.Reader,source.Document,d.PageId),out var target))throw new NotSupportedException("Navigation target page was removed/not selected; explicitly clear navigation before editing.");
-                var point=d.Kind==DestinationKind.XYZ?target.Matrix.Transform(new(d.Left!.Value,d.Top!.Value)):default;
-                var result=d with{PageId=target.Id,Left=d.Kind==DestinationKind.XYZ?point.X:null,Top=d.Kind==DestinationKind.XYZ?point.Y:null};OfdNavigation.ValidateDestination(result,target.Area);return result;
-            }
+            OfdDestination Map(OfdDestination d)=>MapDestination(source.Reader,source.Document,d);
             var mapped=source.Navigation.Map(Map);foreach(var bookmark in mapped.Bookmarks){if(!names.Add(bookmark.Name))throw new NotSupportedException("Cross-document bookmark Name collision; explicitly rename source bookmarks before merging.");bookmarks.Add(bookmark);}outlines.AddRange(mapped.Outlines);
             // Bound aggregate occurrences/text while adding documents, not only after an unbounded copy.
             _=new OfdNavigation(bookmarks,outlines);

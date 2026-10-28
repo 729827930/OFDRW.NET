@@ -1,10 +1,10 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十六批加入书签、大纲及内部跳转的读取/编辑/重绑定和 PDF 导出；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十七批加入正文矩形页内链接及页面编辑、合并和 PDF 重绑定；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十六批说明](docs/INCREMENT-26.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十七批说明](docs/INCREMENT-27.md)。
 
 ## 当前可运行的功能
 
@@ -205,7 +205,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 已可按精确字符串 ID 读取、增改删、显式导出中文文本/PDF/零字节附件；[可复现小样例](samples/documents/attachments/README.md) 与 [完整范围及测试证据](docs/INCREMENT-24.md)。附件不执行、不自动解包，显示名称不作为输出路径。第二十四批曾拒绝附件合并/PDF；当前第二十五批已支持上述有界保留与显式嵌入。未启用嵌入选项、同 ID 冲突或无载荷元数据等情况仍明确拒绝，绝不是脱敏。独立审查发现并修复了 STORED/DEFLATED ZIP 内容与 CRC 不符仍能导出的缺陷；CRC 只检测损坏，不是签章。
 
-固定570份上游主源码当前映射为 **101 Partial / 469 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增的四个 Partial 对应附件模型、列表、作者包装及 OFDDoc 的附件行为；本批新增八个导航相关映射。两者均不代表完整 API 或模块完成；详见清单逐项目标/剩余行为。
+固定570份上游主源码当前映射为 **103 Partial / 467 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增的四个 Partial 对应附件模型、列表、作者包装及 OFDDoc 的附件行为；第二十六批新增八个导航相关映射，第二十七批新增两个有限动作包装映射。两者均不代表完整 API 或模块完成；详见清单逐项目标/剩余行为。
 
 ## 附件合并与 PDF 嵌入
 
@@ -213,4 +213,11 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 ## 书签、大纲与内部跳转
 
-[七页 OFD/PDF 与复现命令](samples/documents/navigation/README.md)包含中英文标题、Fit/完整 XYZ、命名书签、展开/折叠层级，以及五个附件。`edit-navigation` 整体替换/清除两组导航；`inspect-navigation` 读取。合并/页面重排与旋转保留引用，重复页绑定首个输出实例；删掉目标页或裁剪排除目标点会拒绝，可显式 `clear-navigation` 后操作。暂不支持带导航叠加、外部/自动/Region 动作和一般页内点击区域。独审发现并修复多 DocBody 别名重复缓存导航树的资源放大问题。资料限制、未验平台及旧视觉失败仍保留，完整迁移未完成。
+[七页 OFD/PDF 与复现命令](samples/documents/navigation/README.md)包含中英文标题、Fit/完整 XYZ、命名书签、展开/折叠层级，以及五个附件。`edit-navigation` 整体替换/清除两组导航；`inspect-navigation` 读取。合并/页面重排与旋转保留引用，重复页绑定首个输出实例；删掉目标页或裁剪排除目标点会拒绝，可显式 `clear-navigation` 后操作。暂不支持带导航叠加、外部/自动/Region 动作和一般页内点击区域；第二十七批新增下述默认外接矩形子集。独审发现并修复多 DocBody 别名重复缓存导航树的资源放大问题。资料限制、未验平台及旧视觉失败仍保留，完整迁移未完成。
+
+
+### 第二十七批：正文矩形页内链接
+
+[七页可复现 OFD/PDF](samples/documents/links/README.md)支持正文 Text/Path/Image 对象的单个 CLICK/Goto：默认外接矩形、直接 Fit/完整 XYZ 或命名书签。`edit-links` 增改移除、`inspect-links` 检查；页面重排、复制、直角旋转和合并重新绑定实际页 ID/目标点，重复目标绑定首个输出实例，PDF 输出真实 Link 注释。附件、原有注释和文档导航同时保留。链接不会执行任何动作或访问网络。
+
+删除仍被链接的目标页会拒绝；先显式移除链接再操作。部分裁剪点击区域、隐藏链接对象、斜切/任意角度变换、链接叠加、模板链接、显式 Region、页面打开/外部动作均未支持。GUI 点击、Windows/macOS、PDFUA 和完整标准/Java API 兼容没有验收；旧视觉失败仍保留。见 [本批证据与边界](docs/INCREMENT-27.md)。

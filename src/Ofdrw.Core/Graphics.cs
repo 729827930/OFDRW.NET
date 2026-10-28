@@ -119,6 +119,7 @@ public sealed class GraphicObject
     public OfdId? Id => xml.Attribute("ID") is { } id ? OfdId.Parse(id.Value) : null;
     public Box? Boundary => xml.Attribute("Boundary") is { } box ? Box.Parse(box.Value) : null;
     public GraphicStyle Style => GraphicStyle.Parse(xml);
+    public OfdObjectLink? Link => OfdObjectLink.ParseOwner(xml);
     public OfdId? ResourceId => xml.Attribute("ResourceID") is { } id ? OfdId.Parse(id.Value) : null;
     public PathData? Path => Kind == "PathObject" ? PathData.Parse(xml.RequiredText("AbbreviatedData")) : null;
     public XElement ToXml() => new(xml);

@@ -1,0 +1,46 @@
+{
+  "source": "Owned MIT plans/link data and prior licensed MIT/OFL mixed navigation body; no personal data/new font.",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 123710,
+      "sha256": "19f7c3442da1014bc0fa36b1941c7c063f3e1dec03deb9b6e48e8da7f154877d"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 84878,
+      "sha256": "6e62a5e68a679065c922af0d1222c865d3667db8a1f1bc37e37afb7b589137cd"
+    },
+    {
+      "path": "link-plan.json",
+      "bytes": 481,
+      "sha256": "f8f66ef6126aec36e9431a7f39dfe249d5d7992c1d29987dbc0473116f24de59"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 421,
+      "sha256": "6026a1e303adba3adf0b607a8817f8ffb8cf8261d5c0509ca232b0d7b7d6f941"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 5487,
+      "sha256": "2a41e5c9e214d3fb980e8eb6a1c788a21ccf704150f9b801c65d8e06ba085394"
+    },
+    {
+      "path": "remove-plan.json",
+      "bytes": 311,
+      "sha256": "fda686145980a711cc2631ac874e21afead35e64df3a699fa7d3daa19965414e"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 122029,
+      "sha256": "9b01a090bf40587dfd4c7248fd59f2309fe22bbac8af1ae65135b661f3740b90"
+    }
+  ]
+}

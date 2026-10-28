@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "commands": 27,
+  "assertions": 48,
+  "cwd": "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/fresh-cwd",
+  "emptyPath": "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/empty-path",
+  "sourceSha256": "10a63368920f6a73490c7cfedb4a56b7a3f99dccd74ce5a7e5c5ae5105694c64",
+  "calls": [
+    {
+      "name": "inspect-source",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "[\n  {\n    \"Page\": 1,\n    \"Links\": [\n      {\n        \"ObjectId\": {\n          \"Value\": 3\n        },\n        \"Boundary\": {\n          \"X\": 40,\n          \"Y\": 45,\n          \"Width\": 20,\n          \"Height\": 10\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 4\n          },\n          \"Kind\": \"XYZ\",\n          \"Left\": 5,\n          \"Top\": 30,\n          \"Zoom\": 0\n        }\n      },\n      {\n        \"ObjectId\": {\n          \"Value\": 900\n        },\n        \"Boundary\": {\n          \"X\": 70,\n          \"Y\": 60,\n          \"Width\": 10,\n          \"Height\": 15\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      }\n    ]\n  },\n  {\n    \"Page\": 2,\n    \"Links\": []\n  },\n  {\n    \"Page\": 3,\n    \"Links\": []\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "name": "noop",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/noop.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/noop.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/noop.ofd\n",
+      "stderr": ""
+    },
+    {
+      "name": "inspect-noop",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/noop.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "[\n  {\n    \"Page\": 1,\n    \"Links\": [\n      {\n        \"ObjectId\": {\n          \"Value\": 3\n        },\n        \"Boundary\": {\n          \"X\": 40,\n          \"Y\": 45,\n          \"Width\": 20,\n          \"Height\": 10\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 4\n          },\n          \"Kind\": \"XYZ\",\n          \"Left\": 5,\n          \"Top\": 30,\n          \"Zoom\": 0\n        }\n      },\n      {\n        \"ObjectId\": {\n          \"Value\": 900\n        },\n        \"Boundary\": {\n          \"X\": 70,\n          \"Y\": 60,\n          \"Width\": 10,\n          \"Height\": 15\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      }\n    ]\n  },\n  {\n    \"Page\": 2,\n    \"Links\": []\n  },\n  {\n    \"Page\": 3,\n    \"Links\": []\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "name": "target-Fit",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-Fit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-Fit.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-Fit.ofd\n",
+      "stderr": ""
+    },
+    {
+      "name": "inspect-target-Fit",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-Fit.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "[\n  {\n    \"Page\": 1,\n    \"Links\": [\n      {\n        \"ObjectId\": {\n          \"Value\": 3\n        },\n        \"Boundary\": {\n          \"X\": 40,\n          \"Y\": 45,\n          \"Width\": 20,\n          \"Height\": 10\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      },\n      {\n        \"ObjectId\": {\n          \"Value\": 900\n        },\n        \"Boundary\": {\n          \"X\": 70,\n          \"Y\": 60,\n          \"Width\": 10,\n          \"Height\": 15\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      }\n    ]\n  },\n  {\n    \"Page\": 2,\n    \"Links\": []\n  },\n  {\n    \"Page\": 3,\n    \"Links\": []\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "name": "target-XYZ",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-XYZ.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-XYZ.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-XYZ.ofd\n",
+      "stderr": ""
+    },
+    {
+      "name": "inspect-target-XYZ",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/target-XYZ.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "[\n  {\n    \"Page\": 1,\n    \"Links\": [\n      {\n        \"ObjectId\": {\n          \"Value\": 3\n        },\n        \"Boundary\": {\n          \"X\": 40,\n          \"Y\": 45,\n          \"Width\": 20,\n          \"Height\": 10\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 4\n          },\n          \"Kind\": \"XYZ\",\n          \"Left\": 5,\n          \"Top\": 30,\n          \"Zoom\": 0\n        }\n      },\n      {\n        \"ObjectId\": {\n          \"Value\": 900\n        },\n        \"Boundary\": {\n          \"X\": 70,\n          \"Y\": 60,\n          \"Width\": 10,\n          \"Height\": 15\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      }\n    ]\n  },\n  {\n    \"Page\": 2,\n    \"Links\": []\n  },\n  {\n    \"Page\": 3,\n    \"Links\": []\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "name": "remove",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove.ofd\n",
+      "stderr": ""
+    },
+    {
+      "name": "inspect-remove",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove.ofd"
+      ],
+      "exitCode": 0,
+      "expectedCode": 0,
+      "stdout": "[\n  {\n    \"Page\": 1,\n    \"Links\": [\n      {\n        \"ObjectId\": {\n          \"Value\": 900\n        },\n        \"Boundary\": {\n          \"X\": 70,\n          \"Y\": 60,\n          \"Width\": 10,\n          \"Height\": 15\n        },\n        \"Destination\": {\n          \"PageId\": {\n            \"Value\": 6\n          },\n          \"Kind\": \"Fit\",\n          \"Left\": null,\n          \"Top\": null,\n          \"Zoom\": null\n        }\n      }\n    ]\n  },\n  {\n    \"Page\": 2,\n    \"Links\": []\n  },\n  {\n    \"Page\": 3,\n    \"Links\": []\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "name": "unknown-root",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/unknown-root.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/unknown-root.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "The JSON property 'Unknown' could not be mapped to any .NET member contained in type 'LinkCommands+Plan'.\n"
+    },
+    {
+      "name": "unknown-operation",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/unknown-operation.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/unknown-operation.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "The JSON property 'Unknown' could not be mapped to any .NET member contained in type 'LinkCommands+LinkSpec'.\n"
+    },
+    {
+      "name": "negative-page",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/negative-page.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/negative-page.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Page numbers start at one. (Parameter 'pageNumber')\n"
+    },
+    {
+      "name": "zero-id",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/zero-id.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/zero-id.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "value ('0') must be a non-zero value. (Parameter 'value')\nActual value was 0.\n"
+    },
+    {
+      "name": "both-targets",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/both-targets.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/both-targets.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Set requires exactly one DestinationPage or Bookmark.\n"
+    },
+    {
+      "name": "remove-with-target",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove-with-target.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/remove-with-target.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Remove cannot carry target fields.\n"
+    },
+    {
+      "name": "xyz-missing-axis",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/xyz-missing-axis.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/xyz-missing-axis.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: XYZ requires explicit Left and Top; partial axis retention is unsupported.\n"
+    },
+    {
+      "name": "fit-with-coords",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/fit-with-coords.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/fit-with-coords.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Fit destinations cannot carry XYZ coordinates in this subset.\n"
+    },
+    {
+      "name": "null-entry",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/null-entry.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/null-entry.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Null link operation.\n"
+    },
+    {
+      "name": "missing-object",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/missing-object.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/missing-object.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "JSON deserialization for type 'LinkCommands+LinkSpec' was missing required properties including: 'Object'.\n"
+    },
+    {
+      "name": "auto-type",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/auto-type.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/auto-type.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Only Fit/complete XYZ internal targets are supported.\n"
+    },
+    {
+      "name": "bookmark-coords",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/bookmark-coords.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/bookmark-coords.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Bookmark targets cannot carry direct coordinate fields.\n"
+    },
+    {
+      "name": "undefined-bookmark",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/undefined-bookmark.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/undefined-bookmark.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Object link references an undeclared bookmark.\n"
+    },
+    {
+      "name": "duplicate-json",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/duplicate-json.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/duplicate-json.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Duplicate property 'Operations' encountered during deserialization of type 'LinkCommands+Plan'.\n"
+    },
+    {
+      "name": "uri-inspect",
+      "args": [
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/external-uri.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "name": "uri-pdf",
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/external-uri.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/uri.pdf"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "name": "uri-native",
+      "args": [
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/external-uri.ofd",
+        "1",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/uri.png"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "name": "no-overwrite",
+      "args": [
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/noop.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/protected.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-27/independent/runtime-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedCode": 1,
+      "stdout": "",
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-27/independent/cli-bounded/protected.ofd' already exists.\n"
+    }
+  ]
+}

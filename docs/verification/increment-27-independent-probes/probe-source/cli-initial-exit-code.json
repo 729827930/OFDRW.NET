@@ -1,0 +1,8 @@
+{
+  "productDefect": false,
+  "failedControl": "URI inspect",
+  "actualExit": 1,
+  "stderr": "Unsupported: Unsupported navigation XML property/child.",
+  "harnessExpected": 3,
+  "reason": "Own harness used obsolete historical Unsupported exit3; current Program catches NotSupportedException and returns1. All prior valid/invalid plan checks completed; original output files retained under cli/. Also corrected native argument order to current documented interface before execution."
+}

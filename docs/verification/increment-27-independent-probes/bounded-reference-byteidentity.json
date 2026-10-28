@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "file": "rotate270.pdf",
+      "sha256": "e8e538eb29bb28dd9410d647fe842267989069795a5c4fe08e32b360f71763a8"
+    },
+    {
+      "file": "rotate90.pdf",
+      "sha256": "5775bbfcf8ac5352919475946eb14b7aa3d6cadd4e3f309ba0c71048f18ddd2b"
+    },
+    {
+      "file": "reflect.pdf",
+      "sha256": "5582cb10173958dab6499a3bd8765a1a4453bebba75b84889ce1dea17c6d006f"
+    },
+    {
+      "file": "rotate180.pdf",
+      "sha256": "81ecca27c457fd110ed9bf8bbbd23dbeadf508559949328440c8ecb92dd55e62"
+    },
+    {
+      "file": "repeat-first.pdf",
+      "sha256": "9d8ecb4419fe5525ae9aeb146064b36552ad7655a9b9d68dd854320529367f3d"
+    },
+    {
+      "file": "clear-nav.pdf",
+      "sha256": "422c0c5dcdaa9132fcbf0454cafbd43974693144701cbedcafb50c1af5aa8e48"
+    },
+    {
+      "file": "named-change.pdf",
+      "sha256": "ba02b3620381ebc1838b2de6f784a5567d55f8e898c467fe74b4dcc02b49fe7b"
+    },
+    {
+      "file": "source.pdf",
+      "sha256": "fda48585d0f0e316c62b1eaee045ea6e2091a9127433625c9d85a3ca2d52cffc"
+    },
+    {
+      "file": "rotate90.ofd",
+      "sha256": "501c5bb0ff3dcd591d30c823c902b7e19b4a3b389261d7d3820eb20b303516eb"
+    },
+    {
+      "file": "clear-nav.ofd",
+      "sha256": "3165c5bd10835bb4ca01b4b16e0fdea1dd318e9021454cc48450d9e6a32753ab"
+    },
+    {
+      "file": "reflect.ofd",
+      "sha256": "ec8a8a4212f0ea42685d87de95d6dc73f2a68c2b63ccaa3c253f7c9c721ddad0"
+    },
+    {
+      "file": "rotate270.ofd",
+      "sha256": "6c4fc288e0bd97ae20f65d707baed73d74ef81dd3c6e9094531b79447dcc69c4"
+    },
+    {
+      "file": "rotate180.ofd",
+      "sha256": "c4f11a43356a02c91995b3d23b61d95e29d24a6df63e0059cf8d9286e80d5668"
+    },
+    {
+      "file": "repeat-first.ofd",
+      "sha256": "f7e7a92adc802b66eca5d9184ff3f021d4071442b9d0af0d1652f33d168b9350"
+    },
+    {
+      "file": "named-change.ofd",
+      "sha256": "3371667baae713a31a0dcb93d3c8d3a62601896fba6157414c7806a970426e97"
+    },
+    {
+      "file": "source.ofd",
+      "sha256": "10a63368920f6a73490c7cfedb4a56b7a3f99dccd74ce5a7e5c5ae5105694c64"
+    }
+  ],
+  "scope": "All8 final runtime-bounded PDFs and their8OFDs byte-identical earlier independently pypdf/Java/PDFBox controls. No reference/gate changes."
+}
