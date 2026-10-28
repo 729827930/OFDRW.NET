@@ -1,0 +1,1307 @@
+{
+  "passed": true,
+  "claims": "actual pypdf strict+strict zlib streams+Poppler+existing PDFBox extraction; no formalISO/PDF-A/UA/interactive or fullvisual claim",
+  "checks": [
+    {
+      "name": "exit /workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+      "passed": true
+    },
+    {
+      "name": "CLI PDF exact API bytes",
+      "passed": true
+    },
+    {
+      "name": "exit /workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+      "passed": true
+    },
+    {
+      "name": "default refuses nooutput",
+      "passed": true
+    },
+    {
+      "name": "exit /workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+      "passed": true
+    },
+    {
+      "name": "stored source CRC nooutput",
+      "passed": true
+    },
+    {
+      "name": "exit /workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+      "passed": true
+    },
+    {
+      "name": "deflated source CRC nooutput",
+      "passed": true
+    },
+    {
+      "name": "source-a no actions/AF",
+      "passed": true
+    },
+    {
+      "name": "source-a no page icons",
+      "passed": true
+    },
+    {
+      "name": "source-a keys encoded byte sorted and unique",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf no duplicate name aliases",
+      "passed": true
+    },
+    {
+      "name": "source-a whole ordered records count",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "source-a Poppler all files count",
+      "passed": true
+    },
+    {
+      "name": "source-a EF F/UF same reference0",
+      "passed": true
+    },
+    {
+      "name": "source-a Filespec/stream typed0",
+      "passed": true
+    },
+    {
+      "name": "source-a strict actual zlib stream0",
+      "passed": true
+    },
+    {
+      "name": "source-a actual byte size 0",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "source-a safe filename/name-tree key0",
+      "passed": true
+    },
+    {
+      "name": "source-a generated F0",
+      "passed": true
+    },
+    {
+      "name": "source-a Poppler extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf high level attachment single bytes0",
+      "passed": true
+    },
+    {
+      "name": "source-a original ID/name retained0",
+      "passed": true
+    },
+    {
+      "name": "source-a source document provenance0",
+      "passed": true
+    },
+    {
+      "name": "source-a arbitrary Format not MIME guessed0",
+      "passed": true
+    },
+    {
+      "name": "source-a original desc name retained0",
+      "passed": true
+    },
+    {
+      "name": "source-a EF F/UF same reference1",
+      "passed": true
+    },
+    {
+      "name": "source-a Filespec/stream typed1",
+      "passed": true
+    },
+    {
+      "name": "source-a unfiltered raw stream1",
+      "passed": true
+    },
+    {
+      "name": "source-a actual byte size 1",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "source-a safe filename/name-tree key1",
+      "passed": true
+    },
+    {
+      "name": "source-a generated F1",
+      "passed": true
+    },
+    {
+      "name": "source-a Poppler extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf high level attachment single bytes1",
+      "passed": true
+    },
+    {
+      "name": "source-a original ID/name retained1",
+      "passed": true
+    },
+    {
+      "name": "source-a source document provenance1",
+      "passed": true
+    },
+    {
+      "name": "source-a arbitrary Format not MIME guessed1",
+      "passed": true
+    },
+    {
+      "name": "source-a original desc name retained1",
+      "passed": true
+    },
+    {
+      "name": "source-a EF F/UF same reference2",
+      "passed": true
+    },
+    {
+      "name": "source-a Filespec/stream typed2",
+      "passed": true
+    },
+    {
+      "name": "source-a strict actual zlib stream2",
+      "passed": true
+    },
+    {
+      "name": "source-a actual byte size 2",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "source-a safe filename/name-tree key2",
+      "passed": true
+    },
+    {
+      "name": "source-a generated F2",
+      "passed": true
+    },
+    {
+      "name": "source-a Poppler extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "source-a pypdf high level attachment single bytes2",
+      "passed": true
+    },
+    {
+      "name": "source-a original ID/name retained2",
+      "passed": true
+    },
+    {
+      "name": "source-a source document provenance2",
+      "passed": true
+    },
+    {
+      "name": "source-a arbitrary Format not MIME guessed2",
+      "passed": true
+    },
+    {
+      "name": "source-a original desc name retained2",
+      "passed": true
+    },
+    {
+      "name": "merged no actions/AF",
+      "passed": true
+    },
+    {
+      "name": "merged no page icons",
+      "passed": true
+    },
+    {
+      "name": "merged keys encoded byte sorted and unique",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf no duplicate name aliases",
+      "passed": true
+    },
+    {
+      "name": "merged whole ordered records count",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler all files count",
+      "passed": true
+    },
+    {
+      "name": "merged EF F/UF same reference0",
+      "passed": true
+    },
+    {
+      "name": "merged Filespec/stream typed0",
+      "passed": true
+    },
+    {
+      "name": "merged strict actual zlib stream0",
+      "passed": true
+    },
+    {
+      "name": "merged actual byte size 0",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "merged safe filename/name-tree key0",
+      "passed": true
+    },
+    {
+      "name": "merged generated F0",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf high level attachment single bytes0",
+      "passed": true
+    },
+    {
+      "name": "merged original ID/name retained0",
+      "passed": true
+    },
+    {
+      "name": "merged source document provenance0",
+      "passed": true
+    },
+    {
+      "name": "merged arbitrary Format not MIME guessed0",
+      "passed": true
+    },
+    {
+      "name": "merged original desc name retained0",
+      "passed": true
+    },
+    {
+      "name": "merged EF F/UF same reference1",
+      "passed": true
+    },
+    {
+      "name": "merged Filespec/stream typed1",
+      "passed": true
+    },
+    {
+      "name": "merged strict actual zlib stream1",
+      "passed": true
+    },
+    {
+      "name": "merged actual byte size 1",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "merged safe filename/name-tree key1",
+      "passed": true
+    },
+    {
+      "name": "merged generated F1",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf high level attachment single bytes1",
+      "passed": true
+    },
+    {
+      "name": "merged original ID/name retained1",
+      "passed": true
+    },
+    {
+      "name": "merged source document provenance1",
+      "passed": true
+    },
+    {
+      "name": "merged arbitrary Format not MIME guessed1",
+      "passed": true
+    },
+    {
+      "name": "merged original desc name retained1",
+      "passed": true
+    },
+    {
+      "name": "merged EF F/UF same reference2",
+      "passed": true
+    },
+    {
+      "name": "merged Filespec/stream typed2",
+      "passed": true
+    },
+    {
+      "name": "merged strict actual zlib stream2",
+      "passed": true
+    },
+    {
+      "name": "merged actual byte size 2",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "merged safe filename/name-tree key2",
+      "passed": true
+    },
+    {
+      "name": "merged generated F2",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf high level attachment single bytes2",
+      "passed": true
+    },
+    {
+      "name": "merged original ID/name retained2",
+      "passed": true
+    },
+    {
+      "name": "merged source document provenance2",
+      "passed": true
+    },
+    {
+      "name": "merged arbitrary Format not MIME guessed2",
+      "passed": true
+    },
+    {
+      "name": "merged original desc name retained2",
+      "passed": true
+    },
+    {
+      "name": "merged EF F/UF same reference3",
+      "passed": true
+    },
+    {
+      "name": "merged Filespec/stream typed3",
+      "passed": true
+    },
+    {
+      "name": "merged unfiltered raw stream3",
+      "passed": true
+    },
+    {
+      "name": "merged actual byte size 3",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf extracted bytes3",
+      "passed": true
+    },
+    {
+      "name": "merged safe filename/name-tree key3",
+      "passed": true
+    },
+    {
+      "name": "merged generated F3",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler extracted bytes3",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf high level attachment single bytes3",
+      "passed": true
+    },
+    {
+      "name": "merged original ID/name retained3",
+      "passed": true
+    },
+    {
+      "name": "merged source document provenance3",
+      "passed": true
+    },
+    {
+      "name": "merged arbitrary Format not MIME guessed3",
+      "passed": true
+    },
+    {
+      "name": "merged original desc name retained3",
+      "passed": true
+    },
+    {
+      "name": "merged EF F/UF same reference4",
+      "passed": true
+    },
+    {
+      "name": "merged Filespec/stream typed4",
+      "passed": true
+    },
+    {
+      "name": "merged strict actual zlib stream4",
+      "passed": true
+    },
+    {
+      "name": "merged actual byte size 4",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf extracted bytes4",
+      "passed": true
+    },
+    {
+      "name": "merged safe filename/name-tree key4",
+      "passed": true
+    },
+    {
+      "name": "merged generated F4",
+      "passed": true
+    },
+    {
+      "name": "merged Poppler extracted bytes4",
+      "passed": true
+    },
+    {
+      "name": "merged pypdf high level attachment single bytes4",
+      "passed": true
+    },
+    {
+      "name": "merged original ID/name retained4",
+      "passed": true
+    },
+    {
+      "name": "merged source document provenance4",
+      "passed": true
+    },
+    {
+      "name": "merged arbitrary Format not MIME guessed4",
+      "passed": true
+    },
+    {
+      "name": "merged original desc name retained4",
+      "passed": true
+    },
+    {
+      "name": "duplicate payload shares one stream",
+      "passed": true
+    },
+    {
+      "name": "composed no actions/AF",
+      "passed": true
+    },
+    {
+      "name": "composed no page icons",
+      "passed": true
+    },
+    {
+      "name": "composed keys encoded byte sorted and unique",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf no duplicate name aliases",
+      "passed": true
+    },
+    {
+      "name": "composed whole ordered records count",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler all files count",
+      "passed": true
+    },
+    {
+      "name": "composed EF F/UF same reference0",
+      "passed": true
+    },
+    {
+      "name": "composed Filespec/stream typed0",
+      "passed": true
+    },
+    {
+      "name": "composed strict actual zlib stream0",
+      "passed": true
+    },
+    {
+      "name": "composed actual byte size 0",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "composed safe filename/name-tree key0",
+      "passed": true
+    },
+    {
+      "name": "composed generated F0",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf high level attachment single bytes0",
+      "passed": true
+    },
+    {
+      "name": "composed original ID/name retained0",
+      "passed": true
+    },
+    {
+      "name": "composed source document provenance0",
+      "passed": true
+    },
+    {
+      "name": "composed arbitrary Format not MIME guessed0",
+      "passed": true
+    },
+    {
+      "name": "composed original desc name retained0",
+      "passed": true
+    },
+    {
+      "name": "composed EF F/UF same reference1",
+      "passed": true
+    },
+    {
+      "name": "composed Filespec/stream typed1",
+      "passed": true
+    },
+    {
+      "name": "composed unfiltered raw stream1",
+      "passed": true
+    },
+    {
+      "name": "composed actual byte size 1",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "composed safe filename/name-tree key1",
+      "passed": true
+    },
+    {
+      "name": "composed generated F1",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler extracted bytes1",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf high level attachment single bytes1",
+      "passed": true
+    },
+    {
+      "name": "composed original ID/name retained1",
+      "passed": true
+    },
+    {
+      "name": "composed source document provenance1",
+      "passed": true
+    },
+    {
+      "name": "composed arbitrary Format not MIME guessed1",
+      "passed": true
+    },
+    {
+      "name": "composed original desc name retained1",
+      "passed": true
+    },
+    {
+      "name": "composed EF F/UF same reference2",
+      "passed": true
+    },
+    {
+      "name": "composed Filespec/stream typed2",
+      "passed": true
+    },
+    {
+      "name": "composed strict actual zlib stream2",
+      "passed": true
+    },
+    {
+      "name": "composed actual byte size 2",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "composed safe filename/name-tree key2",
+      "passed": true
+    },
+    {
+      "name": "composed generated F2",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler extracted bytes2",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf high level attachment single bytes2",
+      "passed": true
+    },
+    {
+      "name": "composed original ID/name retained2",
+      "passed": true
+    },
+    {
+      "name": "composed source document provenance2",
+      "passed": true
+    },
+    {
+      "name": "composed arbitrary Format not MIME guessed2",
+      "passed": true
+    },
+    {
+      "name": "composed original desc name retained2",
+      "passed": true
+    },
+    {
+      "name": "composed EF F/UF same reference3",
+      "passed": true
+    },
+    {
+      "name": "composed Filespec/stream typed3",
+      "passed": true
+    },
+    {
+      "name": "composed strict actual zlib stream3",
+      "passed": true
+    },
+    {
+      "name": "composed actual byte size 3",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf extracted bytes3",
+      "passed": true
+    },
+    {
+      "name": "composed safe filename/name-tree key3",
+      "passed": true
+    },
+    {
+      "name": "composed generated F3",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler extracted bytes3",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf high level attachment single bytes3",
+      "passed": true
+    },
+    {
+      "name": "composed original ID/name retained3",
+      "passed": true
+    },
+    {
+      "name": "composed source document provenance3",
+      "passed": true
+    },
+    {
+      "name": "composed arbitrary Format not MIME guessed3",
+      "passed": true
+    },
+    {
+      "name": "composed original desc name retained3",
+      "passed": true
+    },
+    {
+      "name": "composed EF F/UF same reference4",
+      "passed": true
+    },
+    {
+      "name": "composed Filespec/stream typed4",
+      "passed": true
+    },
+    {
+      "name": "composed strict actual zlib stream4",
+      "passed": true
+    },
+    {
+      "name": "composed actual byte size 4",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf extracted bytes4",
+      "passed": true
+    },
+    {
+      "name": "composed safe filename/name-tree key4",
+      "passed": true
+    },
+    {
+      "name": "composed generated F4",
+      "passed": true
+    },
+    {
+      "name": "composed Poppler extracted bytes4",
+      "passed": true
+    },
+    {
+      "name": "composed pypdf high level attachment single bytes4",
+      "passed": true
+    },
+    {
+      "name": "composed original ID/name retained4",
+      "passed": true
+    },
+    {
+      "name": "composed source document provenance4",
+      "passed": true
+    },
+    {
+      "name": "composed arbitrary Format not MIME guessed4",
+      "passed": true
+    },
+    {
+      "name": "composed original desc name retained4",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 no actions/AF",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 no page icons",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 keys encoded byte sorted and unique",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 pypdf no duplicate name aliases",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 whole ordered records count",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdfdetach",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 Poppler all files count",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 EF F/UF same reference0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 Filespec/stream typed0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 strict actual zlib stream0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 actual byte size 0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 pypdf extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 safe filename/name-tree key0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 generated F0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 Poppler extracted bytes0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 pypdf high level attachment single bytes0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 original ID/name retained0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 source document provenance0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 arbitrary Format not MIME guessed0",
+      "passed": true
+    },
+    {
+      "name": "selected-doc1 original desc name retained0",
+      "passed": true
+    },
+    {
+      "name": "page content exact excluding attachment tree",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdftocairo",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdftocairo",
+      "passed": true
+    },
+    {
+      "name": "pdftocairo body pixels exact page1",
+      "passed": true
+    },
+    {
+      "name": "pdftocairo body pixels exact page2",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdftoppm",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/pdftoppm",
+      "passed": true
+    },
+    {
+      "name": "pdftoppm body pixels exact page1",
+      "passed": true
+    },
+    {
+      "name": "pdftoppm body pixels exact page2",
+      "passed": true
+    },
+    {
+      "name": "exit /usr/bin/java",
+      "passed": true
+    },
+    {
+      "name": "existing audited PDFBox five actual payloads incl empty",
+      "passed": true
+    },
+    {
+      "name": "PDFBox all actual payload lengths/SHA",
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/cli-merged.pdf",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/cli-merged.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/no-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "Unsupported: PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/stored-stale-crc.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/stored-bad.pdf",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/published-fixed/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/deflated-stale-crc.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/deflated-bad.pdf",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-list",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/source-a.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "3 embedded files\n1: 0001-_同名 report.pdf\n2: 0002-_empty__\n3: 0003-original page.xml\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/source-a-poppler-all",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/source-a.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-list",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "5 embedded files\n1: 0001-_同名 report.pdf\n2: 0002-inert.pdf\n3: 0003-_同名 report.pdf\n4: 0004-_empty__\n5: 0005-original page.xml\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/merged-poppler-all",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-list",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/composed.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "5 embedded files\n1: 0001-_同名 report.pdf\n2: 0002-_empty__\n3: 0003-original page.xml\n4: 0004-_同名 report.pdf\n5: 0005-inert.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/composed-poppler-all",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/composed.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-list",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/selected-doc1.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "1 embedded files\n1: 0001-same-name\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/selected-doc1-poppler-all",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/selected-doc1.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-r",
+        "101.6",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/bare-a.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/bare-a-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-r",
+        "101.6",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/source-a.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/source-a-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-r",
+        "101.6",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/bare-a.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/bare-a-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-r",
+        "101.6",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/source-a.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/pdf-fixed/source-a-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/java",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/probe-source/PdfAttachmentReference.java",
+        "/workspace/OFDRW.NET/artifacts/local-increment-25/independent/runtime-fixed/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expected": 0,
+      "stdout": "OK\tMDAwMS1f5ZCM5ZCNIHJlcG9ydC5wZGY=\tMDAwMS1f5ZCM5ZCNIHJlcG9ydC5wZGY=\t22\tef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70\nOK\tMDAwMi1pbmVydC5wZGY=\tMDAwMi1pbmVydC5wZGY=\t2754\t08d93e2eb4a342ea6dc5e50a0959593eec042dffe2ccfc9281f68d58f8b04c91\nOK\tMDAwMy1f5ZCM5ZCNIHJlcG9ydC5wZGY=\tMDAwMy1f5ZCM5ZCNIHJlcG9ydC5wZGY=\t22\tef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70\nOK\tMDAwNC1fZW1wdHlfXw==\tMDAwNC1fZW1wdHlfXw==\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nOK\tMDAwNS1vcmlnaW5hbCBwYWdlLnhtbA==\tMDAwNS1vcmlnaW5hbCBwYWdlLnhtbA==\t446\td05328cb5df3e368439afab72edcf7f56a4e9150149a07af71b19f8bbc8281f1\n",
+      "stderr": ""
+    }
+  ],
+  "records": [
+    {
+      "PDF": "source-a",
+      "records": [
+        {
+          "name": "0001-_同名 report.pdf",
+          "ID": "base:报告/1",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        },
+        {
+          "name": "0002-_empty__",
+          "ID": "empty",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "streamId": 5
+        },
+        {
+          "name": "0003-original page.xml",
+          "ID": "original-page",
+          "bytes": 446,
+          "sha256": "d05328cb5df3e368439afab72edcf7f56a4e9150149a07af71b19f8bbc8281f1",
+          "streamId": 7
+        }
+      ],
+      "uniqueStreams": 3,
+      "PopplerAllExit": 0
+    },
+    {
+      "PDF": "merged",
+      "records": [
+        {
+          "name": "0001-_同名 report.pdf",
+          "ID": "insert:2",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        },
+        {
+          "name": "0002-inert.pdf",
+          "ID": "pdf",
+          "bytes": 2754,
+          "sha256": "08d93e2eb4a342ea6dc5e50a0959593eec042dffe2ccfc9281f68d58f8b04c91",
+          "streamId": 5
+        },
+        {
+          "name": "0003-_同名 report.pdf",
+          "ID": "base:报告/1",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        },
+        {
+          "name": "0004-_empty__",
+          "ID": "empty",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "streamId": 8
+        },
+        {
+          "name": "0005-original page.xml",
+          "ID": "original-page",
+          "bytes": 446,
+          "sha256": "d05328cb5df3e368439afab72edcf7f56a4e9150149a07af71b19f8bbc8281f1",
+          "streamId": 10
+        }
+      ],
+      "uniqueStreams": 4,
+      "PopplerAllExit": 0
+    },
+    {
+      "PDF": "composed",
+      "records": [
+        {
+          "name": "0001-_同名 report.pdf",
+          "ID": "base:报告/1",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        },
+        {
+          "name": "0002-_empty__",
+          "ID": "empty",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "streamId": 5
+        },
+        {
+          "name": "0003-original page.xml",
+          "ID": "original-page",
+          "bytes": 446,
+          "sha256": "d05328cb5df3e368439afab72edcf7f56a4e9150149a07af71b19f8bbc8281f1",
+          "streamId": 7
+        },
+        {
+          "name": "0004-_同名 report.pdf",
+          "ID": "insert:2",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        },
+        {
+          "name": "0005-inert.pdf",
+          "ID": "pdf",
+          "bytes": 2754,
+          "sha256": "08d93e2eb4a342ea6dc5e50a0959593eec042dffe2ccfc9281f68d58f8b04c91",
+          "streamId": 10
+        }
+      ],
+      "uniqueStreams": 4,
+      "PopplerAllExit": 0
+    },
+    {
+      "PDF": "selected-doc1",
+      "records": [
+        {
+          "name": "0001-same-name",
+          "ID": "second-body",
+          "bytes": 22,
+          "sha256": "ef6759ab3a4c4f1b7e8329f6761833d7d3245dac02e858f589bd61fd4d8c1d70",
+          "streamId": 3
+        }
+      ],
+      "uniqueStreams": 1,
+      "PopplerAllExit": 0
+    }
+  ],
+  "PdfBoxDependency": "existing audited Apache PDFBox2.0.27 test only; no new download/product link",
+  "oldProductZeroFlateDefectRetained": "zero-stream-before/zero-stream-before.json",
+  "publishedHashes": {
+    "Ofdrw.Tool.dll": "649fdc187ab83c19829d58bd885e1bba449d2b2bd7a75048f2802fc2a3a14701",
+    "Ofdrw.Font.dll": "633432d04c7d4122b7b7c2a5296051adc9c54eae75d5aa14ac123841835bb10d",
+    "Ofdrw.Cli.dll": "10cbb05cbc4244f3c79515d058e03b97eb8a89698743e5f3ce6278ea6918a47d",
+    "Ofdrw.Writer.dll": "eb20f06eebe6d6c57b21b6634110554ab9a76229810a91e76926dc50a9876494",
+    "Ofdrw.Converter.dll": "cabe4731835585a4573ea7a3d9c0834abb87d7e133640dd455a1cc55be7069ad",
+    "Ofdrw.Core.dll": "0c1a58b5ca377d285243272d9742dfe3e06a84a56bf4d36401d34581ae36bb27",
+    "Ofdrw.Reader.dll": "5cec59ee5bf5142ec67d78ecfee38501149a68eae3a7460619fa41360ceaeb27",
+    "Ofdrw.Packaging.dll": "3da209bdf6a21d60278484f602cc231cefd6b3ee2716cee72da04db7672cc410",
+    "Ofdrw.Graphics.dll": "47975873cf062b3a9eb6321abbe4318335d958350d09fda54c139c5beca3a570",
+    "Ofdrw.Imaging.dll": "c73fe27dc6ebb9c6c01bcefa04075c1ccff2bcf0a97eb246097977fa00576565",
+    "Ofdrw.Layout.dll": "b6f0ba2dd89990cd79ffdd5b378f33f9ef3433cf87f8282e5cdbabe85391bc4d"
+  }
+}

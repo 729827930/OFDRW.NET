@@ -1,0 +1,26 @@
+{
+  "modificationDate": "2026-10-28",
+  "operations": [
+    {
+      "action": "duplicate",
+      "page": 1,
+      "before": 2
+    },
+    {
+      "action": "move",
+      "page": 7,
+      "to": 1
+    },
+    {
+      "action": "remove",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "action": "rotate",
+      "page": 2,
+      "degrees": 90
+    }
+  ]
+}

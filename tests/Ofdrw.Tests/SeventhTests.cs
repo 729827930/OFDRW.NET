@@ -77,7 +77,7 @@ internal static class SeventhTests
         using var source=Open(Document());
         foreach(var part in new[]{"OFD.xml","Doc_0/Document.xml","Doc_0/Pages/Page_0/Content.xml"})
         {
-            using var bad=Mutate(source,part,root=>{if(part=="OFD.xml")root.Element(OfdXml.Namespace+"DocBody")!.Add(OfdXml.Element("Signatures","Signatures.xml"));else root.Add(OfdXml.Element(part.EndsWith("Document.xml",StringComparison.Ordinal)?"Attachments":"Actions"));});
+            using var bad=Mutate(source,part,root=>{if(part=="OFD.xml")root.Element(OfdXml.Namespace+"DocBody")!.Add(OfdXml.Element("Signatures","Signatures.xml"));else root.Add(OfdXml.Element(part.EndsWith("Document.xml",StringComparison.Ordinal)?"Permissions":"Actions"));});
             using var output=new MemoryStream();output.Write([7]);Throws<NotSupportedException>(()=>OfdMerger.Write([new(bad)],output));Equal((byte)7,output.ToArray().Single());
         }
         var templatePath=source.GetTemplatePath(new(3));using var nested=Mutate(source,templatePath,r=>r.Add(OfdXml.Element("Template",new XAttribute("TemplateID",3))));Throws<NotSupportedException>(()=>OfdMerger.Build([new(nested)]));

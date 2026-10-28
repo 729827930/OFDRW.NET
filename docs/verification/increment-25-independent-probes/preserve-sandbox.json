@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scriptSHA256": "c0b11d285f25cd8fa066e63faed6e2f29b7759cf99d4a2450d72c9083e850962",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-25/preserve-sandbox-independent",
+  "canonicalArchiveUnchangedSHA256": "7d543415cc11726882d94ab2907b70440298756acec82e7ce75391192edc00cc",
+  "allPriorPayloadHashesPreserved": 2514,
+  "manifestFilesAtSnapshot": 229,
+  "archiveEntriesAtSnapshot": 2744,
+  "allNewManifestHashesValidated": true,
+  "noDllJarClassCacheBuildOrSuiteAssets": true,
+  "actualZeroFlateBeforeFalseAndPDFFilesRetained": true,
+  "fixedZeroExtractionAndInputBudgetReceiptsRetained": true,
+  "ownCompileHarnessFailuresRetainedSeparately": true,
+  "allOldFalsePayloadHashesRetained": true,
+  "onlyReferenceAccessStatusNotFullDeniedPDFCopied": true,
+  "helperStdout": {
+    "priorEntriesPreserved": 2514,
+    "manifestFiles": 229,
+    "archiveEntries": 2744,
+    "archiveSHA256": "08f483085ce3a1a1243fb64f21aa29c5095fc3d24969d114149b953e50e6ac9d",
+    "fullLibraryVisualPassed": false
+  },
+  "sandboxArchiveSHA256": "08f483085ce3a1a1243fb64f21aa29c5095fc3d24969d114149b953e50e6ac9d",
+  "scope": "Exact helper copied to separate root; canonical base inputs read only, canonical archive untouched; no product/Git/network action"
+}

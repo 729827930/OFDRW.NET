@@ -2,6 +2,10 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
+## Increment25 current attachment pipeline
+
+320standalone cases/23fresh published checks pass, plus48actual new pipeline calls (44self-contained +4oldCRC controls)/5PDFs with22logical embedded files independently extracted by pypdf and Poppler and strictzlib verified. An actual zero-byte Flate encoding defect was independently detected and fixed; invalid original evidence is retained. Independent85API/235PDFassertions/17calls and metadata/inputbudget probes pass; existingPDFBox independently extracts allpayloads. Body Unicode and full Cairo/Splash buffers are exact before/afterembedding; this is not an old visual pass. Same IDs across documents explicitly refuse, metadata-only embedding refuses, default consent remains required. Counts93Partial/477Pending/0Complete. OnlyDebian13/linux-x64/.NET10.0.14; previous false gates/platform/signature limits remain. See INCREMENT-25.md.
+
 ## Increment24 current attachment acceptance
 
 308/308 standalone cases and23fresh published apphost checks pass on Debian13 linux-x64/SDK10.0.403/runtime10.0.14. Real owned Chinese text/PDF/empty attachment lifecycle passes independent ZIP/XML/hash/native byte-preservation and explicit PDF/merge refusal checks. Existing targets, malformed XML/ZIP/paths, metadata-only reads, duplicate IDs and budgets fail explicitly. Independent review found staleCRC payload acceptance for both STORED/DEFLATED; package reads now verify actual uncompressed CRC before returning snapshots. Source Document.xml payload alias explicitly refuses lossless editing. See INCREMENT-24.md and final independent/recovery receipts for exact checks. Full-library visual acceptance remainsfalse, unchanged Splash/TTF/Cairo/Java diagnostics remain failures; Windows/macOS/GUI/PDFUA/signatures not accepted. Source mapping93Partial/477Pending/0Complete is not API completion.

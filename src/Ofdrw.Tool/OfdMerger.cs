@@ -22,10 +22,12 @@ public static class OfdMerger
     // Source-wise limits are insufficient after page repetition/resource aggregation. Validate the
     // completed bounded package before returning it, including shared font/glyph/image decoder quotas.
     internal static void ValidateAnnotationOutput(OfdPackageBuilder package)
-    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();}
+    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();_=reader.GetAttachments();}
     internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
-    internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits)
-        =>new Merge(limits).Build(sources,null,crops,metadata);
+    internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null)
+        =>new Merge(limits).Build(sources,null,crops,metadata,attachmentDocuments);
+    internal static OfdPackageBuilder BuildForComposition(IEnumerable<MergeSource> sources,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments)
+        =>new Merge(limits).Build(sources,null,attachmentDocuments:attachmentDocuments);
     public static OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info=null,MergeLimits? limits=null)
         =>new Merge(limits??new()).Build(sources,info);
     public static void Write(IEnumerable<MergeSource> sources,string path,DocumentInfo? info=null,MergeLimits? limits=null)
@@ -40,6 +42,7 @@ public static class OfdMerger
         internal OfdDocument Document=reader.GetDocument(index);
         internal readonly Dictionary<OfdId,OfdId> Templates=[];
         internal IReadOnlyDictionary<OfdId,AnnotationAppearancePage> Annotations=new Dictionary<OfdId,AnnotationAppearancePage>();
+        internal bool AttachmentsCopied;
     }
     private sealed record Scope(string Path,IReadOnlyDictionary<OfdId,OfdId> Map);
     private sealed class Merge(MergeLimits limits)
@@ -54,6 +57,9 @@ public static class OfdMerger
         private readonly List<PageReference> pages=[];
         private readonly List<TemplateDefinition> templates=[];
         private readonly List<XElement> annotationIndex=[];
+        private readonly List<OfdAttachment> attachments=[];
+        private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
+        private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
         private int annotationCount;
         private long annotationCharacters;
         private long annotationTextCharacters;
@@ -75,24 +81,28 @@ public static class OfdMerger
             var root=new XElement(xml.Root!);root.DescendantsAndSelf().Attributes().Where(a=>a.IsNamespaceDeclaration).Remove();
             Add(path,OfdXml.Serialize(OfdXml.Document(root)));
         }
-        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null)
+        private Context ContextFor(OfdReader reader,int index)
+        {
+            var key=(reader,index);if(contexts.TryGetValue(key,out var result))return result;
+            if(contexts.Count>=limits.MaxSources)throw new InvalidDataException("Merge distinct document limit exceeded.");
+            PreflightRoot(reader);result=new(reader,index);PreflightDocument(result,true,true);result.Annotations=reader.GetAnnotationAppearances(index).ToDictionary(p=>p.PageId);contexts.Add(key,result);return result;
+        }
+        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null)
         {
             try
             {
                 ArgumentNullException.ThrowIfNull(sources);
                 if(limits.MaxSources<=0||limits.MaxPages<=0||limits.MaxTemplates<=0||limits.MaxResources<=0||limits.MaxNodes<=0||limits.MaxParts<=0||limits.MaxPartBytes<=0||limits.MaxTotalBytes<=0||limits.MaxBinaryBytes<=0||limits.MaxAnnotations is <1 or >4096||limits.MaxAnnotationsPerPage is <1 or >256||limits.MaxAnnotationCharacters is <1 or >1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
+                if(attachmentDocuments!=null)
+                {if(attachmentDocuments.Count>limits.MaxSources)throw new InvalidDataException("Editor attachment document limit exceeded.");foreach(var source in attachmentDocuments)CopyAttachments(ContextFor(source.Reader,source.DocumentIndex));}
                 var count=0;
                 foreach(var source in sources)
                 {
                     if(++count>limits.MaxSources)throw new InvalidDataException("Merge source count limit exceeded.");
                     ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(source.Reader);
-                    var key=(source.Reader,source.DocumentIndex);
-                    if(!contexts.TryGetValue(key,out var context))
-                    {
-                        PreflightRoot(source.Reader);context=new(source.Reader,source.DocumentIndex);PreflightDocument(context,true);
-                        context.Annotations=context.Reader.GetAnnotationAppearances(context.Index).ToDictionary(p=>p.PageId);contexts.Add(key,context);
-                    }
+                    var context=ContextFor(source.Reader,source.DocumentIndex);
                     var numbers=source.Pages??Enumerable.Range(1,context.Document.Pages.Count).ToArray();
+                    if(numbers.Count>0)CopyAttachments(context);
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
@@ -112,7 +122,8 @@ public static class OfdMerger
                 string? annotations=null;
                 if(annotationIndex.Count>0)
                 {if(pages.Count>1000)throw new InvalidDataException("Annotated output exceeds the supported1000-page definition graph limit.");annotations="Annots/Annotations.xml";if(nodes>limits.MaxNodes-2)throw new InvalidDataException("Merge annotation index/XML budget exceeded.");nodes+=2;AddXml("Doc_0/"+annotations,OfdXml.Document(OfdXml.Element("Annotations",annotationIndex)));}
-                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations).ToXml());
+                string? attachmentIndex=null;if(attachments.Count>0){attachmentIndex="Attachments/Attachments.xml";var xml=AttachmentList.ToXml(attachments);if(xml.Descendants().Count()>limits.MaxNodes-nodes)throw new InvalidDataException("Merge attachment XML node limit exceeded.");nodes+=xml.Descendants().Count();AddXml("Doc_0/"+attachmentIndex,xml);}
+                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations,attachments:attachmentIndex).ToXml());
                 if(editedMetadata!=null)
                 {
                     // Domain-separated metadata contributes to the new content identity.
@@ -122,7 +133,7 @@ public static class OfdMerger
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
                 var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
                 var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
-                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0)ValidateAnnotationOutput(output);return output;
+                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0)ValidateAnnotationOutput(output);return output;
             }
             finally{fingerprint.Dispose();}
         }
@@ -161,10 +172,11 @@ public static class OfdMerger
             }
             finally{fingerprint.Dispose();}
         }
-        private void PreflightDocument(Context c,bool allowAnnotations=false)
+        private void PreflightDocument(Context c,bool allowAnnotations=false,bool allowAttachments=false)
         {
-            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"",allowAnnotations?"CommonData Pages Annotations":"CommonData Pages");Unique(root,"CommonData","Pages","Annotations");
+            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"","CommonData Pages"+(allowAnnotations?" Annotations":"")+(allowAttachments?" Attachments":""));Unique(root,"CommonData","Pages","Annotations","Attachments");
             if(root.Element(OfdXml.Namespace+"Annotations")is{}annotation)Check(annotation,"","");
+            if(root.Element(OfdXml.Namespace+"Attachments")is{}attachment)Check(attachment,"","");
             var common=root.RequireElement("CommonData");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");Unique(common,"MaxUnitID","PageArea","DefaultCS");
             foreach(var e in common.Elements())
             {
@@ -172,6 +184,25 @@ public static class OfdMerger
             }
             var pageRoot=root.RequireElement("Pages");Check(pageRoot,"","Page");foreach(var page in pageRoot.Elements())Check(page,"ID BaseLoc","");
             foreach(var path in c.Reader.GetResourcePaths(c.Index))PreflightResource(c.Reader,path);
+        }
+        private void CopyAttachments(Context c)
+        {
+            if(c.AttachmentsCopied)return;c.AttachmentsCopied=true;
+            foreach(var entry in c.Reader.GetAttachments(c.Index))
+            {
+                if(attachments.Count>=128)throw new InvalidDataException("Merged attachment count exceeds128.");
+                if(!attachmentIds.Add(entry.Metadata.Id))throw new NotSupportedException("Cross-document attachment ID collision; explicitly change source attachment IDs before merging. ID: "+entry.Metadata.Id);
+                var metadata=entry.Metadata;
+                if(entry.PartPath is{}path)
+                {
+                    if(!binaries.ContainsKey((c.Reader,path))){if(entry.ByteLength!.Value>128*1024*1024-attachmentInputBytes)throw new InvalidDataException("Merge cumulative attachment input-work exceeds128MiB.");attachmentInputBytes+=entry.ByteLength.Value;}
+                    var name="Doc_0/Res/"+CopyBinary(c.Reader,path);
+                    if(attachmentPaths.Add(name)){attachmentBytes+=entry.ByteLength!.Value;if(attachmentBytes>32*1024*1024)throw new InvalidDataException("Merged attachment payload total exceeds32MiB.");}
+                    metadata=metadata with{FileLocation="/"+name};
+                }
+                attachmentMetadata+=metadata.ToXml().ToString(SaveOptions.DisableFormatting).Length;
+                if(attachmentMetadata>256*1024)throw new InvalidDataException("Merged attachment metadata exceeds256KiB.");attachments.Add(metadata);
+            }
         }
         private void CopyAnnotations(Context c,OfdId oldPage,OfdId newPage,int pageOrdinal)
         {

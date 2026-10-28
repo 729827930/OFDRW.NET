@@ -28,7 +28,9 @@ internal sealed class PdfFile
     internal int Stream(string dictionary, byte[] bytes, bool compress = true)
     {
         if (bytes.Length > 32 * 1024 * 1024) throw new InvalidDataException("PDF stream byte limit exceeded.");
-        if (compress)
+        // ZLibStream may emit no zlib member for a zero-byte write. A FlateDecode
+        // stream with no member is invalid even if a tolerant reader returns empty.
+        if (compress && bytes.Length>0)
         {
             using var compressed = new MemoryStream();
             using (var z = new ZLibStream(compressed, CompressionLevel.Optimal, true)) z.Write(bytes);

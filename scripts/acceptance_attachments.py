@@ -41,7 +41,7 @@ try:
     assert (work/'base.png').read_bytes()==(work/'attached.png').read_bytes()==(work/'edited.png').read_bytes()
     remove=plan('remove-plan',[{'Action':'remove','Id':'报告/中文'},{'Action':'remove','Id':'pdf'}]);removed=work/'removed.ofd';run('edit-attachments',remove,removed,edited);assert json.loads(run('inspect-attachments',removed).stdout)==[];run('convert-pdf',removed,work/'removed.pdf','--flatten-annotations');assert (work/'removed.pdf').read_bytes()==basepdf.read_bytes();pdf=PdfReader(work/'removed.pdf',strict=True);assert len(pdf.pages)==3 and any('中文'in page.extract_text()for page in pdf.pages)
     for options in [[],['--flatten-annotations']]:run('convert-pdf',source,work/'no.pdf',*options,expected=1);assert not(work/'no.pdf').exists()
-    run('merge-ofd',work/'no-merge.ofd',source,expected=1);assert not(work/'no-merge.ofd').exists()
+    run('merge-ofd',work/'merged.ofd',source);merged_info=json.loads(run('inspect-attachments',work/'merged.ofd').stdout);assert [x['Metadata']['Id']for x in merged_info]==['报告/中文','pdf','empty']
     old=(work/'report.extracted').read_bytes();run('extract-attachment',edited,'报告/中文',work/'report.extracted',expected=1);assert(work/'report.extracted').read_bytes()==old
     run('extract-attachment',edited,'missing',work/'missing.file',expected=1);assert not(work/'missing.file').exists();run('inspect-attachments',edited,-1,expected=1)
     # Metadata-only and malicious index paths are independent ZIP mutations, not authored by the product.
