@@ -1,0 +1,712 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd"
+      ],
+      "code": 0,
+      "stdout": "[\n  {\n    \"Metadata\": {\n      \"Id\": \"opaque:../\\u4E00\",\n      \"Name\": \"../../outside.txt\",\n      \"FileLocation\": \"../data/payload.bin\",\n      \"Format\": null,\n      \"CreationDate\": \"2026/1/2 3:4:5\",\n      \"ModificationDate\": null,\n      \"SizeKiB\": 999,\n      \"Visible\": false,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Nested/data/payload.bin\",\n    \"ByteLength\": 29\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"1\",\n      \"Name\": \"same\",\n      \"FileLocation\": \"/Doc/Pages/1.xml\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Pages/1.xml\",\n    \"ByteLength\": 115\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"shared\",\n      \"Name\": \"same\",\n      \"FileLocation\": \"../data/./payload.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Nested/data/payload.bin\",\n    \"ByteLength\": 29\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"zero\",\n      \"Name\": \"zero\",\n      \"FileLocation\": \"/zero.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"zero.bin\",\n    \"ByteLength\": 0\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"meta\",\n      \"Name\": \"metadata\",\n      \"FileLocation\": null,\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": null,\n    \"ByteLength\": null\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"index\",\n      \"Name\": \"index\",\n      \"FileLocation\": \"Attachments.xml\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Nested/List/Attachments.xml\",\n    \"ByteLength\": 741\n  }\n]\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "opaque:../一",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-1.bin"
+      ],
+      "code": 0,
+      "stdout": "Extracted 29 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-1.bin\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "shared",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-2.bin"
+      ],
+      "code": 0,
+      "stdout": "Extracted 29 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-2.bin\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "1",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-3.bin"
+      ],
+      "code": 0,
+      "stdout": "Extracted 115 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-3.bin\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "zero",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-4.bin"
+      ],
+      "code": 0,
+      "stdout": "Extracted 0 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-4.bin\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "index",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-5.bin"
+      ],
+      "code": 0,
+      "stdout": "Extracted 741 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/export-5.bin\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "meta",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/no-meta.bin"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Metadata-only attachment has no payload.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "zero",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/existing.bin"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/existing.bin' already exists.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "opaque:../一",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/existing-link.bin"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/existing-link.bin' already exists.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/caller-payload.bin",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/empty.bin"
+      ],
+      "code": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-edited.ofd\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-edited.ofd"
+      ],
+      "code": 0,
+      "stdout": "[\n  {\n    \"Metadata\": {\n      \"Id\": \"opaque:../\\u4E00\",\n      \"Name\": \"\\u6539\\u540D\",\n      \"FileLocation\": \"/Doc/Nested/data/payload.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": 999,\n      \"Visible\": false,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Nested/data/payload.bin\",\n    \"ByteLength\": 29\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"1\",\n      \"Name\": \"same\",\n      \"FileLocation\": \"/Doc/Attachments/Payload-1.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": 0.009765625,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Attachments/Payload-1.bin\",\n    \"ByteLength\": 10\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"zero\",\n      \"Name\": \"zero\",\n      \"FileLocation\": \"/zero.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"zero.bin\",\n    \"ByteLength\": 0\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"meta\",\n      \"Name\": \"metadata\",\n      \"FileLocation\": null,\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": null,\n    \"ByteLength\": null\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"index\",\n      \"Name\": \"index\",\n      \"FileLocation\": \"/Doc/Nested/List/Attachments.xml\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Nested/List/Attachments.xml\",\n    \"ByteLength\": 741\n  },\n  {\n    \"Metadata\": {\n      \"Id\": \"new:2\",\n      \"Name\": \"same\",\n      \"FileLocation\": \"/Doc/Attachments/Payload-2.bin\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": 0,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Attachments/Payload-2.bin\",\n    \"ByteLength\": 0\n  }\n]\n",
+      "stderr": "",
+      "expected": 0
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/refused.pdf"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: PDF export does not support Document property/child.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/refused-merge.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/refused-edit.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "The JSON property 'Operations' could not be mapped to any .NET member contained in type 'EditCommands+Plan'.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-opaque.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Duplicate attachment ID.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-opaque.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-opaque.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Duplicate attachment ID.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/escape.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Package path escapes the archive root.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/escape.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/escape.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Package path escapes the archive root.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/uri.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Package paths cannot contain backslashes, drive/URI syntax or control characters.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/uri.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/uri.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Package paths cannot contain backslashes, drive/URI syntax or control characters.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/missing.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "OFD package part not found.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/missing.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/missing.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "OFD package part not found.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nonfinite.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Invalid OFD number: NaN.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nonfinite.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nonfinite.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Invalid OFD number: NaN.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-visible.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "The string 'TRUE' is not a valid Boolean value.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-visible.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-visible.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "The string 'TRUE' is not a valid Boolean value.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-date.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment local date/time; offsets and fractional seconds are not supported.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-date.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/bad-date.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment local date/time; offsets and fractional seconds are not supported.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/hidden-foreign.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment XML property/child.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/hidden-foreign.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/hidden-foreign.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment XML property/child.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-pointer.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Duplicate document Attachments pointer.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-pointer.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/duplicate-pointer.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Duplicate document Attachments pointer.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nested-fileloc.ofd"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment XML property/child.\n",
+      "expected": 1
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nested-fileloc.ofd",
+        "a",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/nested-fileloc.export"
+      ],
+      "code": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Unsupported attachment XML property/child.\n",
+      "expected": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "index order opaque IDs",
+      "passed": true
+    },
+    {
+      "name": "actual length not declared KiB",
+      "passed": true
+    },
+    {
+      "name": "index relative resolution",
+      "passed": true
+    },
+    {
+      "name": "metadata only",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "export bytes opaque:../一",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "export bytes shared",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "export bytes 1",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "export bytes zero",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "export bytes index",
+      "passed": true
+    },
+    {
+      "name": "display name not host path",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "metadata export no target",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "existing target unchanged",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "symlink target unchanged",
+      "passed": true
+    },
+    {
+      "name": "temporary export cleanup",
+      "passed": true
+    },
+    {
+      "name": "CLI edit-attachments exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "all source parts except Document byteexact",
+      "passed": true
+    },
+    {
+      "name": "OFD metadata/identity exact",
+      "passed": true
+    },
+    {
+      "name": "old shared payload exact",
+      "passed": true
+    },
+    {
+      "name": "aliased page retained exact",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 0
+    },
+    {
+      "name": "remove/order/add semantics",
+      "passed": true
+    },
+    {
+      "name": "same-name independent IDs",
+      "passed": true
+    },
+    {
+      "name": "CLI convert-pdf exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI merge-ofd exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI edit-ofd exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "refusal no outputs",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "duplicate-opaque no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "escape no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "uri no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "missing no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "nonfinite no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "bad-visible no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "bad-date no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "hidden-foreign no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "duplicate-pointer no output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "CLI extract-attachment exit",
+      "passed": true,
+      "code": 1
+    },
+    {
+      "name": "nested-fileloc no output",
+      "passed": true
+    },
+    {
+      "name": "remaining export temp cleanup",
+      "passed": true
+    }
+  ],
+  "source": "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-source.ofd",
+  "edited": "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/runtime/owned-edited.ofd",
+  "publishedSha256": {
+    "Ofdrw.Tool.dll": "95268106136accac9f94c778a892a7dd50a4c8bb5795620eb298381d244d9ec8",
+    "Ofdrw.Font.dll": "03743944c858219e7ad1068f9147c00e2913722bbec70d5100cf8b03d93953f8",
+    "Ofdrw.Cli.dll": "61bb5fd80134978e87f6f8817675305a2c72ef8a2b9f3793825093045bb2cd02",
+    "Ofdrw.Writer.dll": "442d7bb0f7a31528b251f8c2b41537f5671e8e0c9bcf5ee4c954924ccb7d81e5",
+    "Ofdrw.Converter.dll": "9e45fc673d45e7df6bb3d4f467225b8fe2b5af678aa23f6ebc3a270598d4c9c2",
+    "Ofdrw.Core.dll": "f3aa12fa0c94eeebe1702c09c1a36cc6c4457d1c9a60639b94c90ca59fc6e745",
+    "Ofdrw.Reader.dll": "f0a6c0b96d911905491bca4d7bc934e4639e6809dedbc57aa35adb90e450842e",
+    "Ofdrw.Packaging.dll": "ef8e9a0d037b5cd967b6f9211b5be9f9493fca99e25c36341805ff7726c9270b",
+    "Ofdrw.Graphics.dll": "b966e29b0ea052a57a3305d3a71153259f3d4665c7443bf0abf4f61af7f6c0ba",
+    "Ofdrw.Imaging.dll": "8f3ef8ab9c4e136bbcd5d91838fd43be50bd4518a18491eff7b2550ed02e91bd",
+    "Ofdrw.Layout.dll": "7e4e597e498a550fc4130d4005882f834494eaa679a431971dedbe8b82089ae8"
+  },
+  "platform": "Linux empty PATH fresh cwd",
+  "sourcePayloadSha256": "fd614bb27cea695f1bca592cb79eb9126ca72fc907a461b9c693cc769b96d135",
+  "claims": [
+    "opaque data only, no file execution",
+    "independent ZIP source preservation and explicit export checks",
+    "DocID/ModDate unchanged is explicit editor policy"
+  ],
+  "fullVisualAcceptanceClaim": false
+}

@@ -1,0 +1,1 @@
+{"Operations": [{"Action": "replace", "Id": "1", "Name": "same", "Payload": 0}, {"Action": "remove", "Id": "shared"}, {"Action": "metadata", "Id": "opaque:../一", "Name": "改名", "Visible": false}, {"Action": "add", "Id": "new:2", "Name": "same", "Payload": 1}]}

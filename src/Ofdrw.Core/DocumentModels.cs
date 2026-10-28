@@ -82,14 +82,16 @@ public sealed class OfdDocument
     public IReadOnlyList<string> PublicResources { get; }
     public IReadOnlyList<string> DocumentResources { get; }
     public string? Annotations { get; }
+    public string? Attachments { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
         IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null,
-        string? annotations = null)
+        string? annotations = null, string? attachments = null)
     {
         MaxUnitId = maxUnitId;
         Annotations = annotations;
+        Attachments = attachments;
         defaultColorSpace?.Validate(); DefaultColorSpace = defaultColorSpace;
         DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
         DefaultArea?.Validate();
@@ -122,7 +124,8 @@ public sealed class OfdDocument
             Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
                 new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
         OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation)))),
-        Annotations is null ? null : OfdXml.Element("Annotations", Annotations)));
+        Annotations is null ? null : OfdXml.Element("Annotations", Annotations),
+        Attachments is null ? null : OfdXml.Element("Attachments", Attachments)));
 
     public static OfdDocument Parse(XDocument xml)
     {
@@ -139,6 +142,7 @@ public sealed class OfdDocument
                 e.RequireAttribute("BaseLoc"), GraphicXml.ParseLayerType((string?)e.Attribute("ZOrder"), LayerType.Background), (string?)e.Attribute("Name"))),
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
             common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
-            (string?)root.Element(OfdXml.Namespace + "Annotations"));
+            (string?)root.Element(OfdXml.Namespace + "Annotations"),
+            (string?)root.Element(OfdXml.Namespace + "Attachments"));
     }
 }

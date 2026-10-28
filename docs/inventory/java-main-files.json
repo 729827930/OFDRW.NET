@@ -1053,9 +1053,34 @@
           "name": "Attachments"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Attachments.cs",
+      "notes": "Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target_symbols": [
+        "AttachmentList"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentyFourthTests.cs",
+          "test_functions": [
+            "Model",
+            "Paths",
+            "Lifecycle",
+            "Identity",
+            "Aliases",
+            "Malformed",
+            "ReadBudgets",
+            "EditBudgets",
+            "Refusals",
+            "Unsupported"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_attachments.py",
+          "scope": "Fresh published CLI, actual mixed body/annotation OFD plus Chinese/plain PDF/empty attachments, independent ZIP/XML/hash/native preservation and explicit PDF/merge refusal; detached PDF parsed."
+        }
+      ],
+      "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity."
     },
     {
       "module": "ofdrw-core",
@@ -1070,9 +1095,34 @@
           "name": "CT_Attachment"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Attachments.cs",
+      "notes": "Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target_symbols": [
+        "OfdAttachment"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentyFourthTests.cs",
+          "test_functions": [
+            "Model",
+            "Paths",
+            "Lifecycle",
+            "Identity",
+            "Aliases",
+            "Malformed",
+            "ReadBudgets",
+            "EditBudgets",
+            "Refusals",
+            "Unsupported"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_attachments.py",
+          "scope": "Fresh published CLI, actual mixed body/annotation OFD plus Chinese/plain PDF/empty attachments, independent ZIP/XML/hash/native preservation and explicit PDF/merge refusal; detached PDF parsed."
+        }
+      ],
+      "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity."
     },
     {
       "module": "ofdrw-core",
@@ -1165,7 +1215,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/DocumentModels.cs",
-      "notes": "CommonData subset and ordered page/resource locations. Remaining document structures and Java API remain pending.",
+      "notes": "CommonData subset and ordered page/resource locations. Remaining document structures and Java API remain pending. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
         "OfdDocument"
       ],
@@ -1178,6 +1228,10 @@
             "WriterStructure",
             "IncompleteDocuments"
           ]
+        },
+        {
+          "path": "src/Ofdrw.Core/DocumentModels.cs",
+          "scope": "Explicit document attachment pointer/read adapter; remaining upstream APIs pending."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -2802,9 +2856,8 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [
-            "published appearance XML/PDF/Java/analytic pixel workflow"
-          ]
+          "test_functions": [],
+          "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         }
       ],
       "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
@@ -3220,9 +3273,8 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [
-            "published appearance XML/PDF/Java/analytic pixel workflow"
-          ]
+          "test_functions": [],
+          "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         }
       ],
       "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
@@ -3458,9 +3510,8 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [
-            "published appearance XML/PDF/Java/analytic pixel workflow"
-          ]
+          "test_functions": [],
+          "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         }
       ],
       "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
@@ -4232,9 +4283,8 @@
         },
         {
           "path": "scripts/acceptance_text_edit.py",
-          "test_functions": [
-            "published actual text replacement and independent oracles"
-          ]
+          "test_functions": [],
+          "scope": "Historical workflow description: published actual text replacement and independent oracles"
         },
         {
           "path": "tests/Ofdrw.Tests/SeventeenthTests.cs",
@@ -4248,9 +4298,8 @@
         },
         {
           "path": "scripts/acceptance_multicode.py",
-          "test_functions": [
-            "independent glyph origins and real multicode files"
-          ]
+          "test_functions": [],
+          "scope": "Historical workflow description: independent glyph origins and real multicode files"
         },
         {
           "path": "src/Ofdrw.Core/TextAnnotations.cs",
@@ -4793,9 +4842,35 @@
           "name": "OFDDoc"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs",
+      "notes": "Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target_symbols": [
+        "Add",
+        "Replace"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentyFourthTests.cs",
+          "test_functions": [
+            "Model",
+            "Paths",
+            "Lifecycle",
+            "Identity",
+            "Aliases",
+            "Malformed",
+            "ReadBudgets",
+            "EditBudgets",
+            "Refusals",
+            "Unsupported"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_attachments.py",
+          "scope": "Fresh published CLI, actual mixed body/annotation OFD plus Chinese/plain PDF/empty attachments, independent ZIP/XML/hash/native preservation and explicit PDF/merge refusal; detached PDF parsed."
+        }
+      ],
+      "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity."
     },
     {
       "module": "ofdrw-layout",
@@ -5210,9 +5285,34 @@
           "name": "Attachment"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs",
+      "notes": "Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target_symbols": [
+        "OfdAttachmentEditor"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentyFourthTests.cs",
+          "test_functions": [
+            "Model",
+            "Paths",
+            "Lifecycle",
+            "Identity",
+            "Aliases",
+            "Malformed",
+            "ReadBudgets",
+            "EditBudgets",
+            "Refusals",
+            "Unsupported"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_attachments.py",
+          "scope": "Fresh published CLI, actual mixed body/annotation OFD plus Chinese/plain PDF/empty attachments, independent ZIP/XML/hash/native preservation and explicit PDF/merge refusal; detached PDF parsed."
+        }
+      ],
+      "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity."
     },
     {
       "module": "ofdrw-layout",
@@ -7075,7 +7175,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
         "OfdReader"
       ],
@@ -7165,6 +7265,10 @@
         {
           "path": "scripts/acceptance_text_annotations.py",
           "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
+        },
+        {
+          "path": "src/Ofdrw.Reader/Attachments.cs",
+          "scope": "Explicit document attachment pointer/read adapter; remaining upstream APIs pending."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -7374,7 +7478,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Packaging/OfdPackage.cs",
-      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending.",
+      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending. Increment24: every actual part read validates uncompressed ZIP CRC-32 as well as length, repairing independently reproduced STORED/DEFLATED stale-checksum export; no signature/authentication claim.",
       "target_symbols": [
         "OfdPackage",
         "PackageLimits"
@@ -7390,6 +7494,12 @@
             "DirectoryCounts",
             "BuilderParts",
             "DeterministicOutput"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyFourthTests.cs",
+          "test_functions": [
+            "Crc"
           ]
         }
       ],

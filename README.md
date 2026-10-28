@@ -1,26 +1,26 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十三批加入受限中英文文本 Watermark 注释及聚合输出预算修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十四批加入文档附件读写/安全导出及 ZIP CRC 损坏检测修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十三批说明](docs/INCREMENT-23.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十四批说明](docs/INCREMENT-24.md)。
 
 ## 当前可运行的功能
 
 | 项目 | 已实现的范围 |
 | --- | --- |
 | `Ofdrw.Core` | OFD 命名空间、受限 XML 解析、`ST_Box` / ID、文档元数据、页树、四类页面区域、模板、文字/路径/图片快照、仿射矩阵和选定资源描述 |
-| `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压 |
+| `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压，校验实际内容 CRC-32（非真实性验证） |
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
 | `Ofdrw.Imaging` | 实际受限 8 位 JPEG 解码及 RGB matrix/TRC ICC→sRGB；其余明确失败 |
 | `Ofdrw.Layout` | 真正自动单栏段落换行/分页、字体度量和外伸边界、图片等比布局、基础整行表格/重复表头、多字体字号/RGBA/字间距富文本、整段/孤行寡行分页约束；复杂排版明确未完成 |
-| `Ofdrw.Tool` | 多 OFD 合并及无签章页删除/移动/重排/复制/插入/受限裁剪、直角旋转/整页叠加、有界文字/路径/图片对象仿射变换、选定对象颜色/线宽/透明度/可见性、内嵌字体单/多TextCode文字替换及元数据更新；独立矩形 Path / PNG 图片 / 单行中英文文本 Watermark 注释新增/更新/跨页移动/删除；作用域资源/模板/ID/路径重绑定；签章或未实现语义明确拒绝 |
-| `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取；严格注释索引/页关联/矩形、受限 PNG 图片和单行文本外观 |
+| `Ofdrw.Tool` | 多 OFD 合并及无签章页删除/移动/重排/复制/插入/受限裁剪、直角旋转/整页叠加、有界文字/路径/图片对象仿射变换、选定对象颜色/线宽/透明度/可见性、内嵌字体单/多TextCode文字替换及元数据更新；独立矩形 Path / PNG 图片 / 单行中英文文本 Watermark 注释新增/更新/跨页移动/删除；作用域资源/模板/ID/路径重绑定；独立附件增改删（保留旧内容，不是脱敏）；签章或未实现语义明确拒绝 |
+| `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取；严格注释索引/页关联/矩形、受限 PNG 图片和单行文本外观；文档附件元数据/相对路径/按 ID 读取及配额 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
 | `Ofdrw.Converter` | 实际 OFD→PDF1.7：Form 矢量轮廓及隐藏 Type3/Unicode 文本、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，受支持矩形/PNG/文本注释需显式同意静态展平，未支持内容明确拒绝 |
 | `Ofdrw.Graphics` | 8 倍采样、48MiB 分块缓冲页面预览：填充直线/二次/三次曲线/弧线、内嵌字体文字及 HScale、选定 PNG/JPEG、样式/透明度、正宽路径端点/连接/正虚线、Path/Text 分组裁剪及 ApplicationBox；其余明确 Unsupported |
-| `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字 |
+| `Ofdrw.Cli` | `create` 生成两页文字样例，`create-graphics` 生成模板/文字/路径/图片样例，`inspect` 读取元数据与直接文字；`inspect-attachments` / `extract-attachment` / `edit-attachments` |
 
 写入的坐标、页面尺寸、字号和字符间距单位均为毫米。字体可按名称引用，或通过 `AddEmbeddedFont` 注册已获使用权的 SFNT 字体。内嵌字体按 cmap/hmtx 生成间距；名称引用仍使用统一一个字号的间距，不冒充字体度量。`AddShapedText` 可显式启用 Latin/Han 的 liga+kern；组合附加符号、BiDi、ccmp/locl 和复杂整形尚未实现；单栏段落/图片/基础表格可由 FlowDocument 自动布局分页。
 
@@ -200,3 +200,9 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 第二十批新增 [可复现注释组合样例](samples/documents/annotation-composition/README.md)：真实中文正文替换、路径变换/改色、90°/270°旋转、来自非零原点页面的叠加，注释保留独立结构、元数据和裁剪。`overlay` 遇到声明注释的文档必须显式设置 `annotationLayers: true`：所有正文先按来源顺序绘制，所有注释随后绘制；不能在另一来源的注释之上插入正文。功能验收通过和视觉门槛未过分别记录，完整移植仍未完成。
 
 第二十一批没有提交未经跨渲染验证的修复。Cairo2>1、原生TTF旋转3像素、宽版Splash和原JavaAWT差异仍失败；已加入 [无字体最小复现及冻结参考](samples/documents/render-reliability/README.md)。隔离组候选因破坏Splash被否决，产品源码/CLI和已有用户样例保持49e43a1的精确字节。
+
+## 文档附件切片
+
+已可按精确字符串 ID 读取、增改删、显式导出中文文本/PDF/零字节附件；[可复现小样例](samples/documents/attachments/README.md) 与 [完整范围及测试证据](docs/INCREMENT-24.md)。附件不执行、不自动解包，显示名称不作为输出路径。当前页面合并/重建与 PDF 导出不能保留附件，遇附件索引会明确拒绝；需要显式移除活动附件引用后才能转换正文，旧内容仍可能留在 OFD 内，绝不是脱敏。独立审查发现并修复了 STORED/DEFLATED ZIP 内容与 CRC 不符仍能导出的缺陷；CRC 只检测损坏，不是签章。
+
+固定570份上游主源码当前映射为 **93 Partial / 477 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。四个新增 Partial 仅对应附件模型、列表、作者包装及 OFDDoc 的附件行为，不代表完整 API 或模块完成；详见清单逐项目标/剩余行为。

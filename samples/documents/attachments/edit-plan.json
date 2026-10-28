@@ -1,0 +1,24 @@
+{
+  "Operations": [
+    {
+      "Action": "replace",
+      "Id": "报告/中文",
+      "Name": "updated.txt",
+      "Payload": 0,
+      "Format": "text/plain",
+      "ModificationDate": "2026-10-28T10:00:00"
+    },
+    {
+      "Action": "metadata",
+      "Id": "pdf",
+      "Name": "参考改名.pdf",
+      "Format": "application/pdf",
+      "Visible": false,
+      "Usage": "archive"
+    },
+    {
+      "Action": "remove",
+      "Id": "empty"
+    }
+  ]
+}

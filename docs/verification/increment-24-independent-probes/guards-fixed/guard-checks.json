@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/stored-stale-crc.ofd",
+        "crc",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/stored-must-not-export.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/stored-valid.ofd",
+        "crc",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/stored-valid-export.bin"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Extracted 1024 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/stored-valid-export.bin\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/stored-crc-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/stored-must-not-repackage.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/stored-stale-crc.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/deflated-stale-crc.ofd",
+        "crc",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/deflated-must-not-export.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/deflated-valid.ofd",
+        "crc",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/deflated-valid-export.bin"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Extracted 1024 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/deflated-valid-export.bin\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/deflated-crc-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/deflated-must-not-repackage.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/crc-before/deflated-stale-crc.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "ZIP entry CRC-32 mismatch: Doc/Nested/data/payload.bin.\n"
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-payload-alias.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "[\n  {\n    \"Metadata\": {\n      \"Id\": \"doc\",\n      \"Name\": \"document-alias\",\n      \"FileLocation\": \"/Doc/Document.xml\",\n      \"Format\": null,\n      \"CreationDate\": null,\n      \"ModificationDate\": null,\n      \"SizeKiB\": null,\n      \"Visible\": true,\n      \"Usage\": \"none\"\n    },\n    \"PartPath\": \"Doc/Document.xml\",\n    \"ByteLength\": 373\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-payload-alias.ofd",
+        "doc",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-alias-export.xml"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Extracted 373 bytes to /workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-alias-export.xml\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-alias-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-alias-no-edit.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/guards-fixed/document-payload-alias.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Attachment payload aliases the Document.xml part that this editor must rewrite; lossless editing is unsupported.\n"
+    }
+  ],
+  "checks": [
+    {
+      "name": "CLI extract-attachment",
+      "passed": true
+    },
+    {
+      "name": "stored reports actual CRC mismatch",
+      "passed": true
+    },
+    {
+      "name": "stored leaves no target",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment",
+      "passed": true
+    },
+    {
+      "name": "stored valid known A1024 bytes",
+      "passed": true
+    },
+    {
+      "name": "CLI edit-attachments",
+      "passed": true
+    },
+    {
+      "name": "stored no corrupt repackage output",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment",
+      "passed": true
+    },
+    {
+      "name": "deflated reports actual CRC mismatch",
+      "passed": true
+    },
+    {
+      "name": "deflated leaves no target",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment",
+      "passed": true
+    },
+    {
+      "name": "deflated valid known A1024 bytes",
+      "passed": true
+    },
+    {
+      "name": "CLI edit-attachments",
+      "passed": true
+    },
+    {
+      "name": "deflated no corrupt repackage output",
+      "passed": true
+    },
+    {
+      "name": "CLI inspect-attachments",
+      "passed": true
+    },
+    {
+      "name": "CLI extract-attachment",
+      "passed": true
+    },
+    {
+      "name": "document alias is readable inert payload",
+      "passed": true
+    },
+    {
+      "name": "CLI edit-attachments",
+      "passed": true
+    },
+    {
+      "name": "actively rewritten document alias explicit refusal",
+      "passed": true
+    },
+    {
+      "name": "document alias refuses before output",
+      "passed": true
+    },
+    {
+      "name": "temporary files cleaned",
+      "passed": true
+    }
+  ],
+  "resolvedFinding": "stale payload CRC accepted by BCL ReadPart before independent discovery; original archives/exports retained unchanged in crc-before",
+  "sourceSha256": {
+    "src/Ofdrw.Packaging/OfdPackage.cs": "b26344c80e51632a3ce27bb018f24b54b4486a985da34e92edfa4fe0d6052d60",
+    "src/Ofdrw.Tool/OfdAttachmentEditor.cs": "fa297a784b816193469f63d156014c093a2805e620e3f7b54be70e66ee12fa25"
+  },
+  "publishedSha256": {
+    "Ofdrw.Tool.dll": "8a5d0a97005269981b8bf1c3a036732559930adf440e12877aef8d62887edaaa",
+    "Ofdrw.Font.dll": "03743944c858219e7ad1068f9147c00e2913722bbec70d5100cf8b03d93953f8",
+    "Ofdrw.Cli.dll": "480c1f15ecf08a71d41b1025f432048f52dfc6e42280a5249eaf892d68df9f23",
+    "Ofdrw.Writer.dll": "442d7bb0f7a31528b251f8c2b41537f5671e8e0c9bcf5ee4c954924ccb7d81e5",
+    "Ofdrw.Converter.dll": "9e45fc673d45e7df6bb3d4f467225b8fe2b5af678aa23f6ebc3a270598d4c9c2",
+    "Ofdrw.Core.dll": "f3aa12fa0c94eeebe1702c09c1a36cc6c4457d1c9a60639b94c90ca59fc6e745",
+    "Ofdrw.Reader.dll": "f0a6c0b96d911905491bca4d7bc934e4639e6809dedbc57aa35adb90e450842e",
+    "Ofdrw.Packaging.dll": "34b759f5baa375c17e547d2f18f67dac8e069cff0c01b60e33e9d8ad79880c7a",
+    "Ofdrw.Graphics.dll": "b966e29b0ea052a57a3305d3a71153259f3d4665c7443bf0abf4f61af7f6c0ba",
+    "Ofdrw.Imaging.dll": "8f3ef8ab9c4e136bbcd5d91838fd43be50bd4518a18491eff7b2550ed02e91bd",
+    "Ofdrw.Layout.dll": "7e4e597e498a550fc4130d4005882f834494eaa679a431971dedbe8b82089ae8"
+  }
+}

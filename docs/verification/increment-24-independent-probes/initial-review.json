@@ -1,0 +1,32 @@
+{
+  "phase": "initial source review, not frozen acceptance",
+  "upstreamPinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstreamFacts": {
+    "ID": "opaque nonblank string, not graphical ST_ID",
+    "FileLoc": "optional; relative to Attachments index parent unless absolute package path",
+    "Size": "optional informational KiB, producer computes file bytes / 1024d",
+    "Visible": "default true, metadata only",
+    "Usage": "default none, arbitrary nonblank label",
+    "date": "canonical local yyyy-MM-ddTHH:mm:ss; Java reader also accepts date-only/nonpadded/slash forms",
+    "lookup": "Java name lookup first exact match; layout same-name replacement default; managed exact opaque ID differs deliberately",
+    "pdf": "original PDFBox and iText exporters embed files; managed converter must explicitly refuse rather than claim equivalent behavior"
+  },
+  "plannedProbes": [
+    "nested index relative/absolute/dot segments and root escape",
+    "metadata-only and hidden/zero-byte payload",
+    "duplicate names with distinct opaque IDs and scalar XML refusal",
+    "payload aliased to existing page/index and shared payload; no deletion",
+    "input snapshot and failed operation state/limits",
+    "fresh CLI explicit export path, existing target/symlink refusal, malformed read no target",
+    "empty/ordinary attachment pointer refusal in Merger/PDF/page editor/annotation editor",
+    "real payload SHA against independent ZIP/Java reader"
+  ],
+  "sourceSha256": {
+    "src/Ofdrw.Core/Attachments.cs": "d434f57b0b52f6aeab22ea77550b334397d36fc32b3e8e756b22cf8db81da205",
+    "src/Ofdrw.Reader/Attachments.cs": "58e60dce0b3bf30de098c1f8076ee1bffb90f61678293eaaaa7a01a836e45d55",
+    "src/Ofdrw.Tool/OfdAttachmentEditor.cs": "22929e6c83a42e9131d145657862983d3a524129116edb3054128978632a4580",
+    "samples/Ofdrw.Cli/AttachmentCommands.cs": "653105a1b7791635dda20d9cd14099509e916fc029ddd337d8f1df18e6267bb5"
+  },
+  "outstandingConfirmedFindings": [],
+  "runtimeAcceptancePerformed": false
+}

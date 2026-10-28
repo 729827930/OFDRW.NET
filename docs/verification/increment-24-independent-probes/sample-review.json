@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "manifestPayloads": 11,
+  "allPayloadHashesAndSizesVerified": true,
+  "sameExistingOFLNotice": true,
+  "referencePDFExactPreviouslyAuditedTextSample": true,
+  "commands": [
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/samples/documents/attachments/add-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/attached.ofd",
+        "/workspace/OFDRW.NET/samples/documents/text-annotations/edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/attachments/report.txt",
+        "/workspace/OFDRW.NET/samples/documents/attachments/reference.pdf",
+        "/workspace/OFDRW.NET/samples/documents/attachments/empty.bin"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect-attachments",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/attached.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "extract-attachment",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/attached.ofd",
+        "报告/中文",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/extracted.txt"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/samples/documents/attachments/edit-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/attached.ofd",
+        "/workspace/OFDRW.NET/samples/documents/attachments/replacement.txt"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-attachments",
+        "/workspace/OFDRW.NET/samples/documents/attachments/remove-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/removed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/edited.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/removed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/edited.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-24/independent/sample-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "apphostCalls": 7,
+  "readmeApphostCalls": 6,
+  "additionalPreviewReproductionCalls": 1,
+  "sourceEditedOFDAndRemovedPDFByteExact": true,
+  "explicitExportAndPreviewByteExact": true,
+  "pdfPages": 3,
+  "runtimeLibraryDLLsEqualReviewedCRC": true,
+  "runtimeLibrarySha256": {
+    "Ofdrw.Tool.dll": "8a5d0a97005269981b8bf1c3a036732559930adf440e12877aef8d62887edaaa",
+    "Ofdrw.Font.dll": "03743944c858219e7ad1068f9147c00e2913722bbec70d5100cf8b03d93953f8",
+    "Ofdrw.Writer.dll": "442d7bb0f7a31528b251f8c2b41537f5671e8e0c9bcf5ee4c954924ccb7d81e5",
+    "Ofdrw.Converter.dll": "9e45fc673d45e7df6bb3d4f467225b8fe2b5af678aa23f6ebc3a270598d4c9c2",
+    "Ofdrw.Core.dll": "f3aa12fa0c94eeebe1702c09c1a36cc6c4457d1c9a60639b94c90ca59fc6e745",
+    "Ofdrw.Reader.dll": "f0a6c0b96d911905491bca4d7bc934e4639e6809dedbc57aa35adb90e450842e",
+    "Ofdrw.Packaging.dll": "34b759f5baa375c17e547d2f18f67dac8e069cff0c01b60e33e9d8ad79880c7a",
+    "Ofdrw.Graphics.dll": "b966e29b0ea052a57a3305d3a71153259f3d4665c7443bf0abf4f61af7f6c0ba",
+    "Ofdrw.Imaging.dll": "8f3ef8ab9c4e136bbcd5d91838fd43be50bd4518a18491eff7b2550ed02e91bd",
+    "Ofdrw.Layout.dll": "7e4e597e498a550fc4130d4005882f834494eaa679a431971dedbe8b82089ae8"
+  },
+  "publishedCliSha256": "4172e0b48b00d6175ff11a8236d37154de2ce1b573cfe3d04836144d3099dc11",
+  "claims": "No new publish/build/suite run; frozen final apphost six README operations plus independent preview; no GUI/UA/platform or full visual claim"
+}

@@ -1,0 +1,27 @@
+{
+  "Operations": [
+    {
+      "Action": "add",
+      "Id": "报告/中文",
+      "Name": "../正文.txt",
+      "Payload": 0,
+      "Format": "text/plain",
+      "CreationDate": "2026-10-28T09:04:00",
+      "Usage": "report"
+    },
+    {
+      "Action": "add",
+      "Id": "pdf",
+      "Name": "参考.pdf",
+      "Payload": 1,
+      "Format": "application/pdf",
+      "Visible": false
+    },
+    {
+      "Action": "add",
+      "Id": "empty",
+      "Name": "empty",
+      "Payload": 2
+    }
+  ]
+}

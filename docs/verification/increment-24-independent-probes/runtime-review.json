@@ -1,0 +1,67 @@
+{
+  "boundedRuntimeReviewPassed": true,
+  "outstandingProductFindings": [],
+  "counts": {
+    "ownCurrentCLI": 34,
+    "ownCLIAssertions": 66,
+    "ownCurrentAPIAssertions": 31,
+    "ownFinalGuardCLI": 9,
+    "ownFinalGuardAssertions": 21,
+    "ownPinnedJavaPayloads": 5
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "status": "fixed and independently replayed",
+      "issue": "Stored and deflated stale CRC payloads were exported despite valid length",
+      "before": "crc-before/crc-checks.json",
+      "after": "guards-fixed/guard-checks.json",
+      "ownership": "independent authored concrete reproduction; root implemented managed CRC check; independently rerun original unchanged corrupt archives"
+    },
+    {
+      "status": "root identified and fixed; independently verified",
+      "issue": "Attachment payload aliased to actively rewritten Document.xml",
+      "after": "guards-fixed/guard-checks.json"
+    }
+  ],
+  "evidence": {
+    "CLI": "runtime-crc/cli-checks.json",
+    "API": "runtime-crc/api-checks.json",
+    "guards": "guards-fixed/guard-checks.json",
+    "Java": "original-java/reader-checks.json"
+  },
+  "explicitBoundaries": [
+    "Metadata inspection validates index/length/budgets; payload CRC validated on actual ReadAttachment/ReadPart, not asserted as eagerly scanned by GetAttachments",
+    "Editor preserves DocID/ModDate/OFD.xml intentionally; old payloads/indexes retained, not redaction",
+    "Java arbitrary Doc folder ClassCastException remains separately retained; canonical Doc_0 five payload metadata and bytes pass",
+    "Metadata-only optional FileLoc is managed support; excluded from original Java payload parity",
+    "No file execution, MIME validation, malware scan, PDF embedding, general merge/page-edit carrying attachments or signature preservation",
+    "Existing rendering false gates and references unchanged",
+    "Own API compiled directly from authored C# via existing SDK; no project/product/Git edits",
+    "No own full308-suite rerun or Windows/GUI acceptance claim"
+  ],
+  "sourceSha256": {
+    "src/Ofdrw.Core/Attachments.cs": "d434f57b0b52f6aeab22ea77550b334397d36fc32b3e8e756b22cf8db81da205",
+    "src/Ofdrw.Core/DocumentModels.cs": "0890b2ff9309231389ac98dd3e3ba235f4f6ab24a060f616b66dee736241bd4f",
+    "src/Ofdrw.Reader/Attachments.cs": "58e60dce0b3bf30de098c1f8076ee1bffb90f61678293eaaaa7a01a836e45d55",
+    "src/Ofdrw.Tool/OfdAttachmentEditor.cs": "fa297a784b816193469f63d156014c093a2805e620e3f7b54be70e66ee12fa25",
+    "src/Ofdrw.Packaging/OfdPackage.cs": "b26344c80e51632a3ce27bb018f24b54b4486a985da34e92edfa4fe0d6052d60",
+    "samples/Ofdrw.Cli/AttachmentCommands.cs": "653105a1b7791635dda20d9cd14099509e916fc029ddd337d8f1df18e6267bb5",
+    "samples/Ofdrw.Cli/Program.cs": "7d21e41bfa9dc83b7b52c0336a4c3f3c812fdb649f23d291c3fb30bade39c404"
+  },
+  "publishedSha256": {
+    "Ofdrw.Tool.dll": "8a5d0a97005269981b8bf1c3a036732559930adf440e12877aef8d62887edaaa",
+    "Ofdrw.Font.dll": "03743944c858219e7ad1068f9147c00e2913722bbec70d5100cf8b03d93953f8",
+    "Ofdrw.Cli.dll": "480c1f15ecf08a71d41b1025f432048f52dfc6e42280a5249eaf892d68df9f23",
+    "Ofdrw.Writer.dll": "442d7bb0f7a31528b251f8c2b41537f5671e8e0c9bcf5ee4c954924ccb7d81e5",
+    "Ofdrw.Converter.dll": "9e45fc673d45e7df6bb3d4f467225b8fe2b5af678aa23f6ebc3a270598d4c9c2",
+    "Ofdrw.Core.dll": "f3aa12fa0c94eeebe1702c09c1a36cc6c4457d1c9a60639b94c90ca59fc6e745",
+    "Ofdrw.Reader.dll": "f0a6c0b96d911905491bca4d7bc934e4639e6809dedbc57aa35adb90e450842e",
+    "Ofdrw.Packaging.dll": "34b759f5baa375c17e547d2f18f67dac8e069cff0c01b60e33e9d8ad79880c7a",
+    "Ofdrw.Graphics.dll": "b966e29b0ea052a57a3305d3a71153259f3d4665c7443bf0abf4f61af7f6c0ba",
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Imaging.dll": "8f3ef8ab9c4e136bbcd5d91838fd43be50bd4518a18491eff7b2550ed02e91bd",
+    "Ofdrw.Layout.dll": "7e4e597e498a550fc4130d4005882f834494eaa679a431971dedbe8b82089ae8"
+  },
+  "remainingReview": "final docs, small samples and copied-root exact preservation helper pending parent readiness"
+}

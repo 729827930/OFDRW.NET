@@ -1,0 +1,37 @@
+[
+  {
+    "path": "ofdrw-core/src/main/java/org/ofdrw/core/text/TextCode.java",
+    "evidencePath": "scripts/acceptance_text_edit.py",
+    "descriptionsMovedToScope": [
+      "published actual text replacement and independent oracles"
+    ]
+  },
+  {
+    "path": "ofdrw-core/src/main/java/org/ofdrw/core/text/TextCode.java",
+    "evidencePath": "scripts/acceptance_multicode.py",
+    "descriptionsMovedToScope": [
+      "independent glyph origins and real multicode files"
+    ]
+  },
+  {
+    "path": "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java",
+    "evidencePath": "scripts/acceptance_appearance.py",
+    "descriptionsMovedToScope": [
+      "published appearance XML/PDF/Java/analytic pixel workflow"
+    ]
+  },
+  {
+    "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+    "evidencePath": "scripts/acceptance_appearance.py",
+    "descriptionsMovedToScope": [
+      "published appearance XML/PDF/Java/analytic pixel workflow"
+    ]
+  },
+  {
+    "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+    "evidencePath": "scripts/acceptance_appearance.py",
+    "descriptionsMovedToScope": [
+      "published appearance XML/PDF/Java/analytic pixel workflow"
+    ]
+  }
+]

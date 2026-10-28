@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scriptSHA256": "65db8326d13c676bd41526ffe2aa19cc397d7595a707b21da6c153b1681b2612",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-24/preserve-sandbox-independent",
+  "command": [
+    "python3",
+    "/workspace/OFDRW.NET/artifacts/local-increment-24/preserve-sandbox-independent/scripts/preserve_attachment_samples.py",
+    "--base",
+    "/workspace/OFDRW.NET/artifacts/local-increment-24"
+  ],
+  "canonicalArchiveUntouchedSHA256": "d21b67fcca9e7459c9b8ad7f6851d29c9f941bcd37c940cfa607bfca78090a80",
+  "allPriorPayloadHashesPreserved": 2322,
+  "allManifestPayloadHashesValidated": true,
+  "manifestFiles": 188,
+  "archiveEntries": 2511,
+  "noBuildOutputsJarsDllsClassesCacheSuiteAssets": true,
+  "beforeCRCInvalidArchivesAndIncorrectExportsRetained": true,
+  "originalJavaFolderFalseRetained": true,
+  "currentJavaFivePayloadSuccessRetained": true,
+  "oldRichFalseRetained": true,
+  "helperStdout": {
+    "priorEntriesPreserved": 2322,
+    "manifestFiles": 188,
+    "archiveEntries": 2511,
+    "archiveSHA256": "6ca91efc4672a9504a6f89dd0059ed09d58710a56a3696bc51483044aa4ffc69",
+    "fullLibraryVisualPassed": false
+  },
+  "sandboxArchiveSHA256": "6ca91efc4672a9504a6f89dd0059ed09d58710a56a3696bc51483044aa4ffc69",
+  "scope": "Exact unchanged helper; copied root and archive only; original base evidence read-only; no Git/network/product action"
+}

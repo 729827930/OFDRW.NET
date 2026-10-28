@@ -2,6 +2,10 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
+## Increment24 current attachment acceptance
+
+308/308 standalone cases and23fresh published apphost checks pass on Debian13 linux-x64/SDK10.0.403/runtime10.0.14. Real owned Chinese text/PDF/empty attachment lifecycle passes independent ZIP/XML/hash/native byte-preservation and explicit PDF/merge refusal checks. Existing targets, malformed XML/ZIP/paths, metadata-only reads, duplicate IDs and budgets fail explicitly. Independent review found staleCRC payload acceptance for both STORED/DEFLATED; package reads now verify actual uncompressed CRC before returning snapshots. Source Document.xml payload alias explicitly refuses lossless editing. See INCREMENT-24.md and final independent/recovery receipts for exact checks. Full-library visual acceptance remainsfalse, unchanged Splash/TTF/Cairo/Java diagnostics remain failures; Windows/macOS/GUI/PDFUA/signatures not accepted. Source mapping93Partial/477Pending/0Complete is not API completion.
+
 ## Increment17 current multiple-code acceptance
 
 Release240/240 and23clean published-apphost checks pass. New32command actual flow verifies four original TextCodes per body, inheritedaxes/empty anchors, exact-count all-run replacement, scalar hmtx/HScale spacing, ordered ToUnicode, protected files and failure/nooutput.38independent PDF glyphpositions match originalXML+FontTools within1.42e-14mm. Native/Cairo/Splash vs newFreeTypeROI has IoU.98335/.99293/.98736,outside0 against original.95/gray128/.005gates; this does not change the old wide-rich reference.

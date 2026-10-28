@@ -1,0 +1,12 @@
+{
+  "Operations": [
+    {
+      "Action": "remove",
+      "Id": "报告/中文"
+    },
+    {
+      "Action": "remove",
+      "Id": "pdf"
+    }
+  ]
+}

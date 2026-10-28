@@ -102,8 +102,18 @@ public sealed class OfdPackage : IDisposable
         using var output = new MemoryStream();
         CopyBounded(input, output, bound);
         if (output.Length != entry.Length) throw new InvalidDataException($"ZIP entry length mismatch: {name}.");
-        return output.ToArray();
+        var bytes=output.ToArray();
+        if(Crc32(bytes)!=entry.Crc32)throw new InvalidDataException($"ZIP entry CRC-32 mismatch: {name}.");
+        return bytes;
     }
+
+    // ZIP CRC detects accidental/corrupt content; it is not authentication. BCL decompression/length
+    // checks alone accept stale CRCs for both STORED and DEFLATED entries. Original managed table.
+    private static readonly uint[] CrcTable=CreateCrcTable();
+    private static uint[] CreateCrcTable()
+    {var table=new uint[256];for(uint i=0;i<256;i++){var value=i;for(var bit=0;bit<8;bit++)value=(value&1)!=0?0xedb88320u^(value>>1):value>>1;table[i]=value;}return table;}
+    private static uint Crc32(ReadOnlySpan<byte> bytes)
+    {var crc=uint.MaxValue;foreach(var value in bytes)crc=CrcTable[(crc^value)&255]^(crc>>8);return~crc;}
 
     public XDocument ReadXml(string location)
     {

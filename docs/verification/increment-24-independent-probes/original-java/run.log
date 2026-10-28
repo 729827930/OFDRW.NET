@@ -1,0 +1,7 @@
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Exception in thread "main" java.lang.ClassCastException: class org.ofdrw.pkg.container.VirtualContainer cannot be cast to class org.ofdrw.pkg.container.DocDir (org.ofdrw.pkg.container.VirtualContainer and org.ofdrw.pkg.container.DocDir are in unnamed module of loader 'app')
+	at org.ofdrw.pkg.container.OFDDir.obtainDocDefault(OFDDir.java:250)
+	at org.ofdrw.reader.OFDReader.getAttachmentList(OFDReader.java:654)
+	at AttachmentReference.main(AttachmentReference.java:10)

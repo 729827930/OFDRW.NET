@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "immutable stable cached list",
+      "passed": true
+    },
+    {
+      "name": "read only metadata collection",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Collection is read-only."
+    },
+    {
+      "name": "payload snapshots independent",
+      "passed": true
+    },
+    {
+      "name": "name is not ID lookup",
+      "passed": true,
+      "type": "KeyNotFoundException",
+      "error": "Attachment ID not found."
+    },
+    {
+      "name": "invalid duplicate ID",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Attachment ID already exists."
+    },
+    {
+      "name": "duplicate ID does not mutate output",
+      "passed": true
+    },
+    {
+      "name": "reject caller payload path",
+      "passed": true,
+      "type": "ArgumentException",
+      "error": "Editor assigns FileLoc and Size from actual payload; omit them in metadata."
+    },
+    {
+      "name": "reject informational size injection",
+      "passed": true,
+      "type": "ArgumentException",
+      "error": "Editor assigns FileLoc and Size from actual payload; omit them in metadata."
+    },
+    {
+      "name": "bad metadata no semantic mutation",
+      "passed": true
+    },
+    {
+      "name": "Add owns payload snapshot",
+      "passed": true
+    },
+    {
+      "name": "metadata update retains actual payload",
+      "passed": true
+    },
+    {
+      "name": "metadata update retains actual size",
+      "passed": true
+    },
+    {
+      "name": "remove all clears pointer",
+      "passed": true
+    },
+    {
+      "name": "remove all retains original index as opaque part",
+      "passed": true
+    },
+    {
+      "name": "remove all retains aliased page",
+      "passed": true
+    },
+    {
+      "name": "remove all retains OFD metadata",
+      "passed": true
+    },
+    {
+      "name": "remove all valid PDF accepted",
+      "passed": true
+    },
+    {
+      "name": "part limit before semantic commit",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Attachment output part/byte budget exceeded."
+    },
+    {
+      "name": "part failure state unchanged",
+      "passed": true
+    },
+    {
+      "name": "Build counts operation work",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Attachment editor cumulative operation/input-work budget exceeded."
+    },
+    {
+      "name": "copy reserves original bytes before Build",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Attachment editor cumulative operation/input-work budget exceeded."
+    },
+    {
+      "name": "shared physical file counted once within document",
+      "passed": true
+    },
+    {
+      "name": "second physical12MiB file aggregate24MiB",
+      "passed": true
+    },
+    {
+      "name": "third unique12MiB aggregate fails",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader attachment payload total exceeds32MiB."
+    },
+    {
+      "name": "failed later document does not poison cached lists",
+      "passed": true
+    },
+    {
+      "name": "failed later doc repeat consistent",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader attachment payload total exceeds32MiB."
+    },
+    {
+      "name": "127 metadata only entries valid",
+      "passed": true
+    },
+    {
+      "name": "aggregate count across documents",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader aggregate attachment count exceeds128."
+    },
+    {
+      "name": "cached count not charged twice",
+      "passed": true
+    },
+    {
+      "name": "cached attachments respect disposal",
+      "passed": true,
+      "type": "ObjectDisposedException",
+      "error": "Cannot access a disposed object.\nObject name: \u0027Ofdrw.Reader.OfdReader\u0027."
+    },
+    {
+      "name": "payload read respects disposal",
+      "passed": true,
+      "type": "ObjectDisposedException",
+      "error": "Cannot access a disposed object.\nObject name: \u0027Ofdrw.Reader.OfdReader\u0027."
+    }
+  ]
+}
