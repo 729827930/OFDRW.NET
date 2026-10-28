@@ -1,0 +1,54 @@
+{
+  "stage": "proposal/source-contract review, before implementation freeze",
+  "baseline": "90449f4",
+  "productChangesPerformed": false,
+  "newProjectCreated": false,
+  "networkOrGitPerformed": false,
+  "upstreamEvidence": {
+    "watermarkExample": {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-layout/src/test/java/org/ofdrw/layout/cases/watermark/WatermarkTest.java",
+      "sha256": "cee0dee49b1f0ca149f04e32bf7f2f2211a2d9a53e7ce4474e80ba8f3bbcadee"
+    },
+    "fillTextProducer": {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/DrawContext.java",
+      "sha256": "2d5141b22bb0d665478d75dc2bcc048e9f0cb7b624a8d68346973edc52b3c013"
+    },
+    "utf16Measurement": {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/TextMeasureTool.java",
+      "sha256": "4d359b9f7394c89fa7e90ba72be13aa95b0c8e100730e9f67cee78e9c43e6605"
+    },
+    "anchorAndDeltaContract": {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/text/TextCode.java",
+      "sha256": "64758bacdd98cd5aef84a6ca44f9ba1f414877dca886a58414257bb0d5aa53ec"
+    }
+  },
+  "supportedSubsetAssessment": "Valid bounded Watermark subset, deliberately narrower than arbitrary text watermark example and not Java typography/render parity. No Text enum should be invented.",
+  "primaryFacts": [
+    "DrawContext.fillText728-800 creates a filled TextObject with context Boundary, Font/Size, explicit baseline X/Y and horizontal measured DeltaX; vertical directions use DeltaY.",
+    "TextMeasureTool196-221 emits text.length-1 offsets using Java UTF16 chars and font charWidth plus letterSpacing. Managed Rune cmap/hmtx is a declared extension, not exact non-BMP Java measurement parity.",
+    "DrawContext.applyDrawParam1262+ applies objectAlpha, stateCTM, DrawParam color and clips. Proposed direct RGB8/noDrawParam model is narrower.",
+    "WatermarkTest50-77 creates Watermark with many45degree transformed objects; not an acceptance fixture for single horizontal quarter-turn subset.",
+    "TextCode docs treat missing X/Y as previous anchors; proposed single explicit X/Y avoids that ambiguity."
+  ],
+  "priorityRecommendations": [
+    "Text coordinates are millimetres. For physical appearance B, odd rotations preserve logical frame (B.Height,B.Width), not image UV scaling. Canonical90=[0,1,-1,0,B.Width,0],180=[-1,0,0,-1,B.Width,B.Height],270=[0,-1,1,0,0,B.Height]. Keep source baseline and exact DX unchanged after page rotation.",
+    "Resolve Font and ColorSpace against document catalog, independent of PageRes shadows. Strict supported Font descriptor and FontFile leaf validation must precede all cache hits; generic GetFontMetrics tolerates opaque metadata and has no proposed aggregate limits.",
+    "Reader font quotas must reserve even when fonts were warmed through body GetFontMetrics. Use canonical physical paths for count/bytes, descriptor checks per reference, pre-copy length budget and per-font16MiB. Repeated glyph/controlpoint visits consume work even if outline decode is cached.",
+    "Switch strict Watermark child dispatch from currently assumed Image to exactly one supported direct ImageObject or TextObject QName; reject duplicate/mixed/foreign objects. Old Path APIs must still explicitly fail mixed docs.",
+    "Exact bounded DX expansion should match scalarCount-1; define single-scalar/empty lexical policy. Retain source explicit tracking values if accepted; producer Edit recomputes cmap/hmtx. Reject nonfinite sums/expansion counts before arrays.",
+    "Ink fit must include negative LSB and every transformed conservative control point plus initial and final actual advance endpoint, including spaces/empty outlines. Validate after reframe/viewports without clipping to manufacture fit.",
+    "Define empty/trim-empty behavior: upstream skips object creation. Managed empty metadata notes may be a documented extension but must validate actual embedded font and never silently drop an Add.",
+    "ColorAlpha and object Alpha multiply once; explicit RGB8 resource prevents DefaultCS/palette ambiguity. Unknown text styling/shaping/font simulation, glyph maps and complex scripts must fail even hidden.",
+    "Keep source ID/resource/raw metadata ordering, body bytes and ReadOnly semantics; failed glyph/font/fit/budget operations must not commit partial note/resource/identity changes. Budget work may remain consumed."
+  ],
+  "independentProbePlan": [
+    "Frozen published CLI from a fresh empty PATH directory; actual embedded audited CJK+Latin source, no system fallback. Inspect metadata only; default PDF refuses and explicit flatten produces searchable vector text.",
+    "Independent FontTools cmap/hmtx scalar advances and conservative glyf/CFF control hull baseline; negativeLSB/ascender/descender/trailing-space/one-character/non-BMP/empty-policy controls. Compare exact Unicode BT/TJ-ToUnicode once, source order and transformed baselines/coordinates.",
+    "0/90/180/270 in a nonsquare appearance, nonzero page origin, partial viewport, repeat quarterturn/reopen/merge/duplicate. Baseline/DX remain identical; PDF/native positions compared to analytic matrices without coordinate bias.",
+    "Document font/ColorSpace vs conflicting page resources, shared bytes via multiple IDs/paths, descriptor/cache warm order including body cache, malformed FontFile/unsupported font flags and actual bad outline, hidden/alpha0 validation.",
+    "Atomic Add/Update/Move/Remove/ReadOnly/kind-change refusals; missing glyph last character, invalid UTF16, controls/marks/BiDi/halfwidthKana/Hangul, missing/unembedded/wrongkind font, malformed/short/long/huge DX.",
+    "Small shared-graph budget controls:9 distinct small existing font parts exceed8, same path aliases share budget but each declaration validates; repeated glyph references/control visits consume work, no output on exhaustion.",
+    "Preserve original body/font/image/template bytes, stable resources/global IDs, metadata/raw dates/order and all historical false rendering gates; no broad JavaAWT/Windows/PDFUA claim."
+  ],
+  "notYetRun": "No new runtime/product tests before frozen implementation is supplied; no product finding asserted against unimplemented proposal."
+}

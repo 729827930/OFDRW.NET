@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "scriptSHA256": "4da3ec5a6c2ad7c07f166f9e27580f1f0bae4aa398d25319ebfdd8b56d8547e1",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-23/preserve-sandbox-final",
+  "metadataOnlyGitShim": "Only exact sandbox rev-parse HEAD answered from prior recovery manifest; no product Git action",
+  "priorPayloadHashesPreserved": 2031,
+  "allNewManifestHashesValidated": true,
+  "archiveEntries": 2320,
+  "manifestFiles": 288,
+  "mainArchiveUnchangedSHA256": "28b4fb25724a22d80b6fe59ab5281ce394454068cda7ff275bdcc09c6bb77f68",
+  "noDllJarClassCacheOrSuiteAssets": true,
+  "originalInvalidReturnedOfdAndReopenFailureRetained": true,
+  "fixedAggregateCasesRetained": true,
+  "oldAndNewJavaFalseVisualsRetained": true,
+  "fontTimestampHarnessFailureAndCliClosureRetained": true,
+  "fullCjkSupplementalFiles": [
+    "increment-23/full-cjk-acceptance.json",
+    "increment-23/full-cjk-cairo.png",
+    "increment-23/full-cjk-native.png",
+    "increment-23/full-cjk-plan.json",
+    "increment-23/full-cjk.pdf"
+  ],
+  "noFullCjkOfdOrBinaryFontAdded": true,
+  "fullCjkPixelAcceptanceFalseRetained": true,
+  "helperStdout": {
+    "priorEntriesPreserved": 2031,
+    "manifestFiles": 288,
+    "archiveEntries": 2320,
+    "functionalPassed": true,
+    "textVisualPassed": true,
+    "fullLibraryVisualPassed": false,
+    "archiveSHA256": "6aeed7a4446985303903a6f8afc624bd641c040794e706f16e5593a12dfab908"
+  },
+  "sandboxArchiveSHA256": "6aeed7a4446985303903a6f8afc624bd641c040794e706f16e5593a12dfab908"
+}

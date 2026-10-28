@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "manifestFilesVerified": 8,
+  "freshEmptyPathCommands": [
+    {
+      "args": [
+        "inspect-objects",
+        "/workspace/OFDRW.NET/samples/documents/text-annotations/base.ofd",
+        "1"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"Page\": 1,\n  \"Document\": 1,\n  \"Scope\": \"original direct host objects; templates excluded\",\n  \"Objects\": [\n    {\n      \"Id\": 8,\n      \"Kind\": \"TextObject\",\n      \"Boundary\": {\n        \"X\": 10,\n        \"Y\": 12,\n        \"Width\": 80,\n        \"Height\": 15\n      },\n      \"Transform\": null,\n      \"Font\": 1,\n      \"Resource\": null\n    },\n    {\n      \"Id\": 9,\n      \"Kind\": \"PathObject\",\n      \"Boundary\": {\n        \"X\": 10,\n        \"Y\": 35,\n        \"Width\": 60,\n        \"Height\": 15\n      },\n      \"Transform\": null,\n      \"Font\": null,\n      \"Resource\": null\n    },\n    {\n      \"Id\": 10,\n      \"Kind\": \"ImageObject\",\n      \"Boundary\": {\n        \"X\": 60,\n        \"Y\": 60,\n        \"Width\": 20,\n        \"Height\": 10\n      },\n      \"Transform\": {\n        \"A\": 20,\n        \"B\": 0,\n        \"C\": 0,\n        \"D\": 10,\n        \"E\": 0,\n        \"F\": 0\n      },\n      \"Font\": null,\n      \"Resource\": 2\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-annots",
+        "/workspace/OFDRW.NET/samples/documents/text-annotations/add-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/text-annotations/base.ofd"
+      ],
+      "exit": 0,
+      "stdout": "{\"AddedIds\":[28,30]}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/source.ofd"
+      ],
+      "exit": 0,
+      "stdout": "[{\"Document\":0,\"Pages\":[{\"PageID\":6,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Page-6.xml\",\"Annotations\":[{\"ID\":16,\"GraphicID\":17,\"Type\":\"Path\",\"AppearanceKind\":\"PathObject\",\"Rectangle\":{\"Boundary\":{\"X\":12,\"Y\":35,\"Width\":28,\"Height\":12},\"Color\":{\"Red\":240,\"Green\":100,\"Blue\":20,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u7B2C\\u4E00\\u6761 \\u4E2D\\u6587\\u6CE8\\u91CA\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":18,\"GraphicID\":19,\"Type\":\"Path\",\"AppearanceKind\":\"PathObject\",\"Rectangle\":{\"Boundary\":{\"X\":24,\"Y\":39,\"Width\":25,\"Height\":12},\"Color\":{\"Red\":60,\"Green\":210,\"Blue\":80,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u7B2C\\u4E8C\\u6761 rectangle order\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":23,\"GraphicID\":24,\"Type\":\"Watermark\",\"AppearanceKind\":\"ImageObject\",\"Image\":{\"Boundary\":{\"X\":54,\"Y\":16,\"Width\":24,\"Height\":36},\"Alpha\":160,\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"\\u56FE\\u7247\\u6C34\\u5370 first\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":0},\"ResourceID\":22,\"ImageInfo\":{\"Width\":2,\"Height\":3,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Image-22.png\"}},{\"ID\":28,\"GraphicID\":29,\"Type\":\"Watermark\",\"AppearanceKind\":\"TextObject\",\"Text\":{\"Boundary\":{\"X\":10,\"Y\":56,\"Width\":48,\"Height\":20},\"Font\":{\"Value\":1},\"Text\":\"\\u4E2D\\u6587\\u6D4B\\u8BD5 OFD\",\"Size\":4,\"X\":2,\"Y\":9,\"Color\":{\"Red\":90,\"Green\":40,\"Blue\":180,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"\\u4E2D\\u6587\\u6587\\u5B57\\u6C34\\u5370 first\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":0,\"LocalTransform\":{\"A\":1,\"B\":0,\"C\":0,\"D\":1,\"E\":0,\"F\":0}},\"FontID\":1}]},{\"PageID\":11,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Page-11.xml\",\"Annotations\":[{\"ID\":20,\"GraphicID\":21,\"Type\":\"Path\",\"AppearanceKind\":\"PathObject\",\"Rectangle\":{\"Boundary\":{\"X\":32,\"Y\":65,\"Width\":30,\"Height\":13},\"Color\":{\"Red\":70,\"Green\":60,\"Blue\":240,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2026-10-28\",\"Remark\":\"\\u975E\\u96F6\\u9875\\u9762\\u539F\\u70B9\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true}},{\"ID\":25,\"GraphicID\":26,\"Type\":\"Watermark\",\"AppearanceKind\":\"ImageObject\",\"Image\":{\"Boundary\":{\"X\":72,\"Y\":62,\"Width\":24,\"Height\":36},\"Alpha\":160,\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"\\u56FE\\u7247\\u6C34\\u5370 second\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":90},\"ResourceID\":22,\"ImageInfo\":{\"Width\":2,\"Height\":3,\"PartPath\":\"Doc_0/Annots/OfdrwNet-Image-22.png\"}},{\"ID\":30,\"GraphicID\":31,\"Type\":\"Watermark\",\"AppearanceKind\":\"TextObject\",\"Text\":{\"Boundary\":{\"X\":30,\"Y\":64,\"Width\":18,\"Height\":42},\"Font\":{\"Value\":1},\"Text\":\"OFD \\u4E2D\\u6587\\u6D4B\\u8BD5\",\"Size\":4,\"X\":2,\"Y\":10,\"Color\":{\"Red\":20,\"Green\":100,\"Blue\":40,\"Alpha\":255},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"English and Han second\",\"Visible\":true,\"ReadOnly\":false,\"AppearanceVisible\":true,\"Rotation\":90,\"LocalTransform\":{\"A\":0,\"B\":1,\"C\":-1,\"D\":0,\"E\":18,\"F\":0}},\"FontID\":1}]}]}]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/text-annotations/edit-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/source.ofd"
+      ],
+      "exit": 0,
+      "stdout": "{\"PageCount\":3}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.pdf\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.ofd",
+        "1",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/native.png\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/independent/sample-replay/no-consent.pdf"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    }
+  ],
+  "replayedReadmeUsingFrozenApphost": true,
+  "sourceEditedOfdPdfExact": true,
+  "licenseMatchesExistingAuditedOfl": true,
+  "textVisualPassedTrueFullLibraryFalse": true,
+  "nativeSize": [
+    320,
+    400
+  ],
+  "sampleHashes": {
+    "README.md": "5519f1358f4135e19418160f93eba7900bc3ee6cd25bdbae672cad23512a9a41",
+    "manifest.json": "a401869ed1c1b2cfa9f1e4844863aa83b59229d0428c73124f2ae54d94adcf9a",
+    "add-plan.json": "fd6660948415f789524d73d759a9db778b26d92269a487280742854ad67a30ed",
+    "preview.png": "536c33eb9131095205a95779d47917da65e21abe398be0870463d7a63cb28140",
+    "edited.ofd": "02f7844d06c37a78f253492c188151f899d7e29a246356b6f5a926fd2e199007",
+    "FONT-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "base.ofd": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688",
+    "edit-plan.json": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+    "edited.pdf": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645",
+    "source.ofd": "47685910690675cdf9e789611a0ca998c0c794a27ab939354d0262479544449e"
+  }
+}

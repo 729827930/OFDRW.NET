@@ -1,0 +1,56 @@
+{
+  "ModificationDate": "2026-10-28",
+  "Operations": [
+    {
+      "Action": "add-text",
+      "Page": 1,
+      "Text": "中文测试 OFD",
+      "Font": 1,
+      "Size": 4,
+      "X": 2,
+      "Y": 9,
+      "Boundary": [
+        10,
+        56,
+        48,
+        20
+      ],
+      "Color": [
+        90,
+        40,
+        180,
+        160
+      ],
+      "Creator": "OFDRW.NET contributors",
+      "LastModDate": "2020-02-03",
+      "ReadOnly": false,
+      "Remark": "中文文字水印 first"
+    },
+    {
+      "Action": "add-text",
+      "Page": 2,
+      "Text": "OFD 中文测试",
+      "Font": 1,
+      "Size": 4,
+      "X": 2,
+      "Y": 10,
+      "Boundary": [
+        30,
+        64,
+        18,
+        42
+      ],
+      "Color": [
+        20,
+        100,
+        40,
+        255
+      ],
+      "Creator": "OFDRW.NET contributors",
+      "LastModDate": "2020-02-03",
+      "ReadOnly": false,
+      "Remark": "English and Han second",
+      "Rotation": 90
+    }
+  ]
+}

@@ -190,7 +190,7 @@ public sealed partial class OfdReader : IDisposable
     }
 
     public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(
-        GetDrawingSequence(pageNumber, documentIndex).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
+        GetDrawingSequence(pageNumber, documentIndex).Where(l=>!l.IsAnnotation).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
             .Where(e => e.Name == OfdXml.Namespace + "TextObject").SelectMany(e => e.Elements(OfdXml.Namespace + "TextCode")).Select(e => e.Value).ToArray());
 
     /// <summary>Returns literal TextCode strings in XML order; does not reconstruct visual reading order or template text.</summary>

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "annotations",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/annotations-regression-final.log"
+  },
+  {
+    "name": "annotated_pages",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/annotated_pages-regression-final.log"
+  },
+  {
+    "name": "annotation_composition",
+    "exitCode": 1,
+    "expected": 1,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/annotation_composition-regression-final.log"
+  },
+  {
+    "name": "image_annotations",
+    "exitCode": 1,
+    "expected": 1,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/image_annotations-regression-final.log"
+  },
+  {
+    "name": "multicode",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/multicode-regression-final.log"
+  },
+  {
+    "name": "edit",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/edit-regression-final.log"
+  },
+  {
+    "name": "text_edit",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/text_edit-regression-final.log"
+  },
+  {
+    "name": "appearance",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/appearance-regression-final.log"
+  },
+  {
+    "name": "composition",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/composition-regression-final.log"
+  },
+  {
+    "name": "objects",
+    "exitCode": 0,
+    "expected": 0,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/objects-regression-final.log"
+  },
+  {
+    "name": "rich",
+    "exitCode": 1,
+    "expected": 1,
+    "log": "/workspace/OFDRW.NET/artifacts/local-increment-23/rich-regression-final.log"
+  }
+]

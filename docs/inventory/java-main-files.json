@@ -393,7 +393,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -454,6 +454,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -473,7 +503,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -534,6 +564,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -553,7 +613,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -615,6 +675,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -634,7 +724,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -695,6 +785,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -714,7 +834,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -776,6 +896,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -795,7 +945,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
@@ -856,6 +1006,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -4027,7 +4207,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/PageModels.cs",
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured.",
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "TextCode"
       ],
@@ -4071,6 +4251,36 @@
           "test_functions": [
             "independent glyph origins and real multicode files"
           ]
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -4137,9 +4347,34 @@
           "name": "CT_Text"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/TextAnnotations.cs",
+      "notes": "Increment23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
+      "target_symbols": [
+        "TextAnnotationDefinition",
+        "TextAnnotation"
+      ],
+      "evidence": [
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Embedded document-font actual metric/outline fit and shared budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Measure",
+            "Rotate",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Actual mixed CJK/English lifecycle and independent font/Unicode/FreeType/Java-reader checks"
+        }
+      ],
+      "evidence_scope": "Reviewed bounded semantic adaptation only; not full source-file API or interoperability parity."
     },
     {
       "module": "ofdrw-core",
@@ -4761,7 +4996,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "OfdAnnotationEditor"
       ],
@@ -4820,6 +5055,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -4839,7 +5104,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "OfdAnnotationEditor"
       ],
@@ -4898,6 +5163,36 @@
         {
           "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
           "scope": "Additional immutable AnnotationAppearance/ImageAnnotation/ImageAnnotationDefinition/AnnotationAppearancePage source mapping; existing Path API mapping retained"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
@@ -5533,9 +5828,34 @@
           "name": "DrawContext"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/TextAnnotations.cs",
+      "notes": "Increment23 adapts only a bounded fillText behavior: one existing-font plain Latin/Han line, explicit local baseline, actual cmap/hmtx gaps, filled RGB8/alpha and millimetre quarterturn. No imperative DrawContext state/API, addFont, align/baseline modes, weight/italic/direction, arbitrary45degree transforms, multi-object callback or full drawing parity. Those remaining functions are Pending.",
+      "target_symbols": [
+        "TextAnnotationDefinition",
+        "TextAnnotation"
+      ],
+      "evidence": [
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Embedded document-font actual metric/outline fit and shared budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Measure",
+            "Rotate",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Actual mixed CJK/English lifecycle and independent font/Unicode/FreeType/Java-reader checks"
+        }
+      ],
+      "evidence_scope": "Reviewed bounded semantic adaptation only; not full source-file API or interoperability parity."
     },
     {
       "module": "ofdrw-layout",
@@ -6755,7 +7075,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "OfdReader"
       ],
@@ -6815,6 +7135,36 @@
         {
           "path": "scripts/acceptance_image_annotations.py",
           "scope": "Actual published CLI, original Java reader, independent ZIP/XML/UV/text and Native/Cairo/Splash full buffers; functional true, visual false"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -10867,7 +11217,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdMerger.cs",
-      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "OfdMerger"
       ],
@@ -10955,6 +11305,36 @@
         {
           "path": "scripts/acceptance_image_annotations.py",
           "scope": "Actual published CLI, original Java reader, independent ZIP/XML/UV/text and Native/Cairo/Splash full buffers; functional true, visual false"
+        },
+        {
+          "path": "src/Ofdrw.Core/TextAnnotations.cs",
+          "scope": "Immutable plain text Watermark definition/wire/quarterturn preservation; supplementary scalar counting is managed behavior, not upstream UTF16 measure parity"
+        },
+        {
+          "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+          "scope": "Actual document font/scalar/outline/advance validation with shared decoder budgets"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Mixed",
+            "Measure",
+            "Edit",
+            "Rotate",
+            "Clip",
+            "Merge",
+            "Malformed",
+            "Unsupported",
+            "FontBudget",
+            "Atomic",
+            "OutputClosure",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_annotations.py",
+          "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."

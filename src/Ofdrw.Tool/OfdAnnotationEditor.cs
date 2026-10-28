@@ -7,7 +7,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-/// <summary>Dedicated unsigned single-document rectangle/PNG Watermark annotation editor. Body, font and image bytes/IDs remain intact.
+/// <summary>Dedicated unsigned single-document rectangle/PNG/plain text Watermark annotation editor. Body, font and image bytes/IDs remain intact.
 /// Removing annotations is not redaction; unreferenced original resources may remain in the package.</summary>
 public sealed class OfdAnnotationEditor
 {
@@ -81,6 +81,25 @@ public sealed class OfdAnnotationEditor
     public OfdAnnotationEditor UpdateRectangle(int pageNumber,OfdId id,RectangleAnnotation rectangle)
     {
         ArgumentNullException.ThrowIfNull(rectangle);rectangle.Validate();var found=Find(pageNumber,id);if(found.Item is not PathAnnotation)throw new NotSupportedException("UpdateRectangle cannot replace an image annotation; use UpdateImage.");Budget(Page(pageNumber),new(rectangle.Creator,rectangle.LastModificationDate,rectangle.Remark,rectangle.Visible,rectangle.ReadOnly),found.Item);Charge();var next=maximum;var cs=rgbId??new OfdId(checked(++next));var annotation=PathAnnotation.Create(id,found.Item.GraphicId,cs,rectangle);found.List[found.Index]=annotation;maximum=next;rgbId=cs;return this;
+    }
+    /// <summary>Add one plain text line using an existing embedded document font; actual cmap/metrics/outlines validate fit before mutation.</summary>
+    public OfdId AddText(int pageNumber,TextAnnotationDefinition definition)=>EditText(pageNumber,null,definition).Id;
+    /// <summary>Replace the complete text appearance, preserving annotation and graphic IDs. Does not reflow text or change its kind.</summary>
+    public OfdAnnotationEditor UpdateText(int pageNumber,OfdId id,TextAnnotationDefinition definition)
+    {_=EditText(pageNumber,id,definition);return this;}
+    private TextAnnotation EditText(int pageNumber,OfdId? id,TextAnnotationDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);definition.Validate();var page=Page(pageNumber);var found=id is{}old?Find(pageNumber,old):default;
+        if(id!=null&&found.Item is not TextAnnotation)throw new NotSupportedException("UpdateText requires an existing text annotation.");
+        Budget(page,new(definition.Creator,definition.LastModificationDate,definition.Remark,definition.Visible,definition.ReadOnly),found.Item,adds:id==null);Charge();
+        var advances=reader.MeasureAnnotationText(definition);var next=maximum;var cs=rgbId??new OfdId(checked(++next));var aid=id??new OfdId(checked(++next));var gid=id!=null?found.Item!.GraphicId:new OfdId(checked(++next));var annotation=TextAnnotation.Create(aid,gid,cs,definition,advances);
+        var active=pages.Values.Count(v=>v.Count>0)+(id==null&&(!pages.TryGetValue(page,out var current)||current.Count==0)?1:0);
+        var outputParts=reader.Parts.Count-originalAnnotationParts.Count+(active>0?active+1:0)+1+(imageAssets.Count>0?imageAssets.Count+1:0);
+        if(outputParts>limits.MaxParts)throw new InvalidDataException("Text annotation output part budget exceeded.");
+        long notes=pages.Values.SelectMany(v=>v).Where(a=>id==null||a.Id!=id.Value).Sum(a=>(long)a.ToXml().DescendantsAndSelf().Count());notes+=annotation.ToXml().DescendantsAndSelf().Count();
+        if(inputDefinitionNodes+notes+(active>0?2+3L*active:0)+4+(imageAssets.Count>0?3+2L*imageAssets.Count:0)>limits.MaxNodes)throw new InvalidDataException("Text annotation output XML node budget exceeded.");
+        if(id==null){if(!pages.TryGetValue(page,out var list)){list=[];pages.Add(page,list);indexOrder.Add(page);pagePaths.Add(page,Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Page-"+page+".xml"));}list.Add(annotation);}
+        else found.List[found.Index]=annotation;maximum=next;rgbId=cs;return annotation;
     }
     /// <summary>Add one validated PNG Watermark appearance. Supplied encoded bytes are snapshotted; duplicates within this editor share one new resource.</summary>
     public OfdId AddImage(int pageNumber,ImageAnnotationDefinition image,ReadOnlySpan<byte> png)

@@ -10,7 +10,8 @@ internal static class AnnotationCommands
     private sealed record Plan(string ModificationDate,Operation[] Operations);
     private sealed record Operation(string Action,int Page,uint? Id=null,int? Destination=null,double[]? Boundary=null,int[]? Color=null,
         string? Creator=null,string? LastModDate=null,string? Remark=null,bool? Visible=null,bool? ReadOnly=null,
-        int? Image=null,byte? Alpha=null,int? Rotation=null,double[]? Viewport=null,bool? AppearanceVisible=null);
+        int? Image=null,byte? Alpha=null,int? Rotation=null,double[]? Viewport=null,bool? AppearanceVisible=null,
+        string? Text=null,uint? Font=null,double? Size=null,double? X=null,double? Y=null);
     public static int Run(string[] args)
     {
         if(args[0]=="inspect-annots")
@@ -20,9 +21,9 @@ internal static class AnnotationCommands
             for(var d=0;d<r.Root.Documents.Count;d++)foreach(var page in r.GetAnnotationAppearances(d))
             {
                 chars+=page.PartPath.Length;if(++pageCount>1000||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate page/path limit exceeded.");
-                foreach(var a in page.Annotations){chars+=a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0);if(++count>4096||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate metadata limit exceeded.");}
+                foreach(var a in page.Annotations){chars+=a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0)+(a is TextAnnotation text?text.Text.Text.Length:0);if(++count>4096||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate metadata limit exceeded.");}
             }
-            var output=JsonSerializer.Serialize(Enumerable.Range(0,r.Root.Documents.Count).Select(d=>new{Document=d,Pages=r.GetAnnotationAppearances(d).Select(p=>new{PageID=p.PageId.Value,p.PartPath,Annotations=p.Annotations.Select(a=>new{ID=a.Id.Value,GraphicID=a.GraphicId.Value,Type=a.AnnotationType,Rectangle=(a as PathAnnotation)?.Rectangle,Image=(a as ImageAnnotation)?.Image,ResourceID=(a as ImageAnnotation)?.ResourceId.Value,ImageInfo=a is ImageAnnotation image?r.GetAnnotationImageInfo(image.ResourceId,d):null})})}),new JsonSerializerOptions{DefaultIgnoreCondition=JsonIgnoreCondition.WhenWritingNull});
+            var output=JsonSerializer.Serialize(Enumerable.Range(0,r.Root.Documents.Count).Select(d=>new{Document=d,Pages=r.GetAnnotationAppearances(d).Select(p=>new{PageID=p.PageId.Value,p.PartPath,Annotations=p.Annotations.Select(a=>new{ID=a.Id.Value,GraphicID=a.GraphicId.Value,Type=a.AnnotationType,AppearanceKind=a.DrawingObject.Kind,Text=(a as TextAnnotation)?.Text,FontID=(a as TextAnnotation)?.Text.Font.Value,Rectangle=(a as PathAnnotation)?.Rectangle,Image=(a as ImageAnnotation)?.Image,ResourceID=(a as ImageAnnotation)?.ResourceId.Value,ImageInfo=a is ImageAnnotation image?r.GetAnnotationImageInfo(image.ResourceId,d):null})})}),new JsonSerializerOptions{DefaultIgnoreCondition=JsonIgnoreCondition.WhenWritingNull});
             if(System.Text.Encoding.UTF8.GetByteCount(output)>2*1024*1024)throw new InvalidDataException("Annotation inspection output limit exceeded.");Console.WriteLine(output);return 0;
         }
         if(args.Length is <4 or >20)throw new ArgumentException("edit-annots plan.json output.ofd input.ofd [explicit-image.png ... up to16]");
@@ -45,20 +46,26 @@ internal static class AnnotationCommands
             if(op==null)throw new ArgumentException("Null annotation operation.");
             if(op.Action is "add" or "update")
             {
-                if(op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Destination!=null||op.Action=="add"&&op.Id!=null||op.Action=="update"&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null)throw new ArgumentException("Incomplete/invalid rectangle operation.");
+                if(op.Text!=null||op.Font!=null||op.Size!=null||op.X!=null||op.Y!=null||op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Destination!=null||op.Action=="add"&&op.Id!=null||op.Action=="update"&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null)throw new ArgumentException("Incomplete/invalid rectangle operation.");
                 var b=op.Boundary;var c=op.Color;var rectangle=new RectangleAnnotation(new(b[0],b[1],b[2],b[3]),new((byte)c[0],(byte)c[1],(byte)c[2],(byte)c[3]),op.Creator,Date(op.LastModDate),op.Remark,op.Visible??true,op.ReadOnly??true,View(op),op.AppearanceVisible??true);
                 if(op.Action=="add")added.Add(editor.AddRectangle(op.Page,rectangle).Value);else editor.UpdateRectangle(op.Page,new(op.Id!.Value),rectangle);
             }
             else if(op.Action is "add-image"or"update-image")
             {
-                if(op.Color!=null||op.Destination!=null||op.Action=="add-image"&&(op.Id!=null||op.Image==null)||op.Action=="update-image"&&op.Id==null||op.Boundary?.Length!=4||op.Creator==null||op.LastModDate==null)throw new ArgumentException("Incomplete/invalid image annotation operation.");
+                if(op.Text!=null||op.Font!=null||op.Size!=null||op.X!=null||op.Y!=null||op.Color!=null||op.Destination!=null||op.Action=="add-image"&&(op.Id!=null||op.Image==null)||op.Action=="update-image"&&op.Id==null||op.Boundary?.Length!=4||op.Creator==null||op.LastModDate==null)throw new ArgumentException("Incomplete/invalid image annotation operation.");
                 var b=op.Boundary;var definition=new ImageAnnotationDefinition(new(b[0],b[1],b[2],b[3]),op.Alpha??255,op.Creator,Date(op.LastModDate),op.Remark,op.Visible??true,op.ReadOnly??true,View(op),op.AppearanceVisible??true,op.Rotation??0);
                 if(op.Action=="add-image")added.Add(editor.AddImage(op.Page,definition,ImageData(op.Image!.Value)).Value);
                 else if(op.Image is{}number)editor.UpdateImage(op.Page,new(op.Id!.Value),definition,ImageData(number));else editor.UpdateImage(op.Page,new(op.Id!.Value),definition);
             }
+            else if(op.Action is "add-text"or"update-text")
+            {
+                if(op.Image!=null||op.Alpha!=null||op.Destination!=null||op.Action=="add-text"&&op.Id!=null||op.Action=="update-text"&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null||op.Text==null||op.Font==null||op.Size==null||op.X==null||op.Y==null)throw new ArgumentException("Incomplete/invalid text annotation operation.");
+                var b=op.Boundary;var c=op.Color;var definition=new TextAnnotationDefinition(new(b[0],b[1],b[2],b[3]),new(op.Font.Value),op.Text,op.Size.Value,op.X.Value,op.Y.Value,new((byte)c[0],(byte)c[1],(byte)c[2],(byte)c[3]),op.Creator,Date(op.LastModDate),op.Remark,op.Visible??true,op.ReadOnly??true,View(op),op.AppearanceVisible??true,op.Rotation??0);
+                if(op.Action=="add-text")added.Add(editor.AddText(op.Page,definition).Value);else editor.UpdateText(op.Page,new(op.Id!.Value),definition);
+            }
             else
             {
-                if(op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Viewport!=null||op.AppearanceVisible!=null||op.Id==null||op.Boundary!=null||op.Color!=null||op.Creator!=null||op.LastModDate!=null||op.Remark!=null||op.Visible!=null||op.ReadOnly!=null)throw new ArgumentException("Invalid move/remove operation fields.");
+                if(op.Text!=null||op.Font!=null||op.Size!=null||op.X!=null||op.Y!=null||op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Viewport!=null||op.AppearanceVisible!=null||op.Id==null||op.Boundary!=null||op.Color!=null||op.Creator!=null||op.LastModDate!=null||op.Remark!=null||op.Visible!=null||op.ReadOnly!=null)throw new ArgumentException("Invalid move/remove operation fields.");
                 if(op.Action=="move"&&op.Destination is{}destination)editor.Move(op.Page,new(op.Id.Value),destination);
                 else if(op.Action=="remove"&&op.Destination==null)editor.Remove(op.Page,new(op.Id.Value));
                 else throw new ArgumentException("Unknown/incomplete annotation operation.");

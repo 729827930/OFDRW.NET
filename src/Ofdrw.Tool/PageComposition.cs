@@ -114,6 +114,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(pages.Sum(p=>p.TextValidationWork+p.AnnotationValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement/annotation validation work limit exceeded.");foreach(var page in pages){page.ValidateTextFits();page.ValidateAnnotations(limits);}
         var totalAnnotations=pages.Sum(p=>p.Pieces.Sum(s=>(long)(s.Annotations?.Count??0)));if(totalAnnotations>limits.MaxAnnotations||totalAnnotations>4096||totalAnnotations>0&&pages.Count>1000)throw new InvalidDataException("Composed annotation/document instance budget exceeded.");
         if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0))>limits.MaxAnnotationCharacters)throw new InvalidDataException("Composed aggregate annotation metadata budget exceeded.");
+        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length)>128*1024)throw new InvalidDataException("Composed aggregate annotation text character budget exceeded.");
         var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
         foreach(var page in pages)foreach(var piece in page.Pieces)
         {
@@ -194,7 +195,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
-        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());return result;
+        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0)OfdMerger.ValidateAnnotationOutput(result);return result;
     }
     private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world)
     {

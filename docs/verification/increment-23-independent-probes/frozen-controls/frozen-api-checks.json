@@ -1,0 +1,227 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "one TextCode and scalar gaps",
+      "passed": true
+    },
+    {
+      "name": "legacy body\u002Btemplate text unchanged",
+      "passed": true
+    },
+    {
+      "name": "legacy Path-only full API",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Path-only annotation API cannot represent image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances."
+    },
+    {
+      "name": "annotation scene typed",
+      "passed": true
+    },
+    {
+      "name": "raw snapshot independent",
+      "passed": true
+    },
+    {
+      "name": "advances readonly",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Collection is read-only."
+    },
+    {
+      "name": "late missing glyph atomic",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotation font has no glyph for U\u002B9FFF."
+    },
+    {
+      "name": "font really lacks U9FFF",
+      "passed": true
+    },
+    {
+      "name": "failed glyph no mutation",
+      "passed": true
+    },
+    {
+      "name": "overflow ink or end atomic",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotation ink or advance exceeds its appearance; automatic shrink/reflow is unsupported."
+    },
+    {
+      "name": "failed fit no mutation",
+      "passed": true
+    },
+    {
+      "name": "negative LSB at zero baseline",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotation ink or advance exceeds its appearance; automatic shrink/reflow is unsupported."
+    },
+    {
+      "name": "trailing blank advance overflow",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotation ink or advance exceeds its appearance; automatic shrink/reflow is unsupported."
+    },
+    {
+      "name": "failed blank-end no mutation",
+      "passed": true
+    },
+    {
+      "name": "halfwidth Kana despite font glyph",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotations support plain printable Latin/Han only; marks, BiDi, controls and shaping are unsupported."
+    },
+    {
+      "name": "combining mark",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotations support plain printable Latin/Han only; marks, BiDi, controls and shaping are unsupported."
+    },
+    {
+      "name": "blank note",
+      "passed": true,
+      "type": "ArgumentException",
+      "error": "Text annotation requires a nonblank line of at most1024 UTF16 units."
+    },
+    {
+      "name": "move appends",
+      "passed": true
+    },
+    {
+      "name": "move date fixed",
+      "passed": true
+    },
+    {
+      "name": "readonly cannot unlock",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "ReadOnly annotation cannot be updated, moved or removed."
+    },
+    {
+      "name": "rotation 0 baseline and steps",
+      "passed": true
+    },
+    {
+      "name": "rotation 0 font bytes",
+      "passed": true
+    },
+    {
+      "name": "rotation 90 baseline and steps",
+      "passed": true
+    },
+    {
+      "name": "rotation 90 font bytes",
+      "passed": true
+    },
+    {
+      "name": "rotation 180 baseline and steps",
+      "passed": true
+    },
+    {
+      "name": "rotation 180 font bytes",
+      "passed": true
+    },
+    {
+      "name": "rotation 270 baseline and steps",
+      "passed": true
+    },
+    {
+      "name": "rotation 270 font bytes",
+      "passed": true
+    },
+    {
+      "name": "default PDF annotation consent",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported."
+    },
+    {
+      "name": "no-subsetting actual font policy",
+      "passed": true,
+      "type": "NotSupportedException",
+      "error": "Text annotation font must permit outline embedding and subsetting."
+    },
+    {
+      "name": "font input valid 0",
+      "passed": true
+    },
+    {
+      "name": "font input valid 1",
+      "passed": true
+    },
+    {
+      "name": "font input valid 2",
+      "passed": true
+    },
+    {
+      "name": "font input valid 3",
+      "passed": true
+    },
+    {
+      "name": "font input valid 4",
+      "passed": true
+    },
+    {
+      "name": "font input valid 5",
+      "passed": true
+    },
+    {
+      "name": "font input valid 6",
+      "passed": true
+    },
+    {
+      "name": "font input valid 7",
+      "passed": true
+    },
+    {
+      "name": "font input valid 8",
+      "passed": true
+    },
+    {
+      "name": "complex512CJK source valid",
+      "passed": true
+    },
+    {
+      "name": "hidden4M PNG input valid 0",
+      "passed": true
+    },
+    {
+      "name": "hidden4M PNG input valid 1",
+      "passed": true
+    },
+    {
+      "name": "hidden4M PNG input valid 2",
+      "passed": true
+    }
+  ],
+  "closures": [
+    {
+      "name": "original257repeat",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Merge annotation text character budget exceeded."
+    },
+    {
+      "name": "9 distinct font aggregation",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader annotation font count/byte budget exceeded."
+    },
+    {
+      "name": "80 copies complex CJK work aggregation",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader annotation text work budget exceeded."
+    },
+    {
+      "name": "3 unique4M PNG aggregate",
+      "passed": true,
+      "type": "InvalidDataException",
+      "error": "Reader annotation image byte/pixel budget exhausted."
+    }
+  ]
+}

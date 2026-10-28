@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "workDirectory": "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified",
+  "checks": [
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 0,
+      "stderr": "System.IO.IOException: Read-only file system : '/home/agent/.dotnet'\n   at System.IO.FileSystem.CreateDirectory(String fullPath, UnixFileMode unixCreateMode)\n   at System.IO.Directory.CreateDirectory(String path)\n   at Microsoft.Extensions.EnvironmentAbstractions.DirectoryWrapper.CreateDirectory(String path)\n   at Microsoft.DotNet.Configurer.FileSystemExtensions.<>c__DisplayClass0_0.<CreateIfNotExists>b__0()\n   at Microsoft.DotNet.Cli.Utils.FileAccessRetrier.RetryOnIOException(Action action)\n   at Microsoft.DotNet.Configurer.DotnetFirstTimeUseConfigurer.Configure()\n   at Microsoft.DotNet.Cli.Program.ConfigureDotNetForFirstTimeUse(IFirstTimeUseNoticeSentinel firstTimeUseNoticeSentinel, IAspNetCertificateSentinel aspNetCertificateSentinel, IFileSentinel toolPathSentinel, Boolean isDotnetBeingInvokedFromNativeInstaller, DotnetFirstRunConfiguration dotnetFirstRunConfiguration, IEnvironmentProvider environmentProvider, Dictionary`2 performanceMeasurements, Boolean skipFirstTimeUseCheck)\n   at Microsoft.DotNet.Cli.Program.ProcessArgs(String[] args, TimeSpan startupTime)\n   at Microsoft.DotNet.Cli.Program.Main(String[] args)",
+      "passed": false
+    }
+  ],
+  "windowsTested": false,
+  "passed": false,
+  "failure": "Unexpected exit 1: [PosixPath('/workspace/.toolchains/dotnet/dotnet'), 'build', 'OFDRW.NET.sln', '-c', 'Release', '--nologo']\n\nSystem.IO.IOException: Read-only file system : '/home/agent/.dotnet'\n   at System.IO.FileSystem.CreateDirectory(String fullPath, UnixFileMode unixCreateMode)\n   at System.IO.Directory.CreateDirectory(String path)\n   at Microsoft.Extensions.EnvironmentAbstractions.DirectoryWrapper.CreateDirectory(String path)\n   at Microsoft.DotNet.Configurer.FileSystemExtensions.<>c__DisplayClass0_0.<CreateIfNotExists>b__0()\n   at Microsoft.DotNet.Cli.Utils.FileAccessRetrier.RetryOnIOException(Action action)\n   at Microsoft.DotNet.Configurer.DotnetFirstTimeUseConfigurer.Configure()\n   at Microsoft.DotNet.Cli.Program.ConfigureDotNetForFirstTimeUse(IFirstTimeUseNoticeSentinel firstTimeUseNoticeSentinel, IAspNetCertificateSentinel aspNetCertificateSentinel, IFileSentinel toolPathSentinel, Boolean isDotnetBeingInvokedFromNativeInstaller, DotnetFirstRunConfiguration dotnetFirstRunConfiguration, IEnvironmentProvider environmentProvider, Dictionary`2 performanceMeasurements, Boolean skipFirstTimeUseCheck)\n   at Microsoft.DotNet.Cli.Program.ProcessArgs(String[] args, TimeSpan startupTime)\n   at Microsoft.DotNet.Cli.Program.Main(String[] args)\n"
+}

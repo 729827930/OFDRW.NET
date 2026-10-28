@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "scope": "Actual full16437364-byte audited Noto CJK SFNT, not only tiny Latin/synthetic/subset font",
+  "fontBytes": 16437364,
+  "fontSHA256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+  "text": "真实中文水印 Hello OFD",
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "create-measured",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/noto/NotoSansCJKsc-Regular.otf",
+        "base.ofd",
+        "中文测试 Full font"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "add.json",
+        "annotated.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "annotated.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "annotated.ofd",
+        "annotated.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "annotated.ofd",
+        "1",
+        "420",
+        "594",
+        "native.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "420",
+        "-scale-to-y",
+        "594",
+        "annotated.pdf",
+        "cairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "largeOfdsRetainedLocallyNotDuplicatedInSampleZip": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-23/full-cjk/base.ofd",
+      "bytes": 13663686,
+      "sha256": "fac7a7364fdf44a812810ef8bf459b467a323227c5eeb8629bfdfdc253831462"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-23/full-cjk/annotated.ofd",
+      "bytes": 13664889,
+      "sha256": "6527f8f89cf0dc4d47aa1c2fb8b5f9b26505fdf4802017c3641f815107c2c9ff"
+    }
+  ],
+  "independentPdfParsedUnicodeAndCairoRendered": true,
+  "fullPixelAcceptanceClaim": false
+}

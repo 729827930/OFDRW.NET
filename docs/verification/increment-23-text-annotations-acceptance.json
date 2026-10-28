@@ -1,0 +1,1916 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "source.json",
+        "source.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "repeat-source.json",
+        "repeat-source.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "updated.json",
+        "updated.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "moved.json",
+        "moved.ofd",
+        "updated.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "removed.json",
+        "removed.ofd",
+        "moved.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "edited.json",
+        "edited.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "repeat-edited.json",
+        "repeat-edited.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "overlay.json",
+        "overlay.ofd",
+        "source.ofd",
+        "updated.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "edited.ofd",
+        "updated.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "reopened.json",
+        "reopened.ofd",
+        "merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source.ofd",
+        "source-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source.ofd",
+        "source.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-body.ofd",
+        "source-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source.ofd",
+        "1",
+        "400",
+        "320",
+        "source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source.ofd",
+        "2",
+        "400",
+        "320",
+        "source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-scale-to",
+        "400",
+        "source.pdf",
+        "source-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "updated.ofd",
+        "updated-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "updated.ofd",
+        "updated.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "updated-body.ofd",
+        "updated-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "updated.ofd",
+        "1",
+        "400",
+        "320",
+        "updated-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "updated.ofd",
+        "2",
+        "400",
+        "320",
+        "updated-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "moved.ofd",
+        "moved-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "moved.ofd",
+        "moved.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "moved-body.ofd",
+        "moved-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "moved.ofd",
+        "1",
+        "400",
+        "320",
+        "moved-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "moved.ofd",
+        "2",
+        "400",
+        "320",
+        "moved-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "removed.ofd",
+        "removed-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "removed.ofd",
+        "removed.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "removed-body.ofd",
+        "removed-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "removed.ofd",
+        "1",
+        "400",
+        "320",
+        "removed-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "removed.ofd",
+        "2",
+        "400",
+        "320",
+        "removed-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited-body.ofd",
+        "edited-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "320",
+        "400",
+        "edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "280",
+        "360",
+        "edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "3",
+        "400",
+        "320",
+        "edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-scale-to",
+        "400",
+        "edited.pdf",
+        "edited-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "overlay.ofd",
+        "overlay-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "overlay.ofd",
+        "overlay.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "overlay-body.ofd",
+        "overlay-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "overlay.ofd",
+        "1",
+        "400",
+        "320",
+        "overlay-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "overlay.ofd",
+        "2",
+        "400",
+        "320",
+        "overlay-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged-body.ofd",
+        "merged-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "1",
+        "320",
+        "400",
+        "merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "2",
+        "280",
+        "360",
+        "merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "3",
+        "400",
+        "320",
+        "merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "4",
+        "400",
+        "320",
+        "merged-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "5",
+        "400",
+        "320",
+        "merged-5-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-scale-to",
+        "400",
+        "merged.pdf",
+        "merged-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "reopened.ofd",
+        "reopened-no-flatten.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "reopened.ofd",
+        "reopened.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "reopened-body.ofd",
+        "reopened-body.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "reopened.ofd",
+        "1",
+        "320",
+        "400",
+        "reopened-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "reopened.ofd",
+        "2",
+        "280",
+        "360",
+        "reopened-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "reopened.ofd",
+        "3",
+        "400",
+        "320",
+        "reopened-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "reopened.ofd",
+        "4",
+        "400",
+        "320",
+        "reopened-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "reopened.ofd",
+        "5",
+        "400",
+        "320",
+        "reopened-5-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "text-only.ofd",
+        "text-only.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "text-mask.ofd",
+        "text-mask.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-only.ofd",
+        "1",
+        "800",
+        "640",
+        "text-only-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-only.pdf",
+        "text-only-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-only.pdf",
+        "text-only-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-mask.ofd",
+        "1",
+        "800",
+        "640",
+        "text-mask-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-mask.pdf",
+        "text-mask-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-mask.pdf",
+        "text-mask-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-only.ofd",
+        "2",
+        "800",
+        "640",
+        "text-only-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-only.pdf",
+        "text-only-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-only.pdf",
+        "text-only-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-mask.ofd",
+        "2",
+        "800",
+        "640",
+        "text-mask-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-mask.pdf",
+        "text-mask-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-mask.pdf",
+        "text-mask-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "text-rotate-90.json",
+        "text-rotate-90.ofd",
+        "text-mask.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "text-rotate-90.ofd",
+        "text-rotate-90.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-rotate-90.ofd",
+        "1",
+        "640",
+        "800",
+        "text-rotate-90-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "text-rotate-90.pdf",
+        "text-rotate-90-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "text-rotate-90.pdf",
+        "text-rotate-90-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "text-rotate-180.json",
+        "text-rotate-180.ofd",
+        "text-mask.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "text-rotate-180.ofd",
+        "text-rotate-180.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-rotate-180.ofd",
+        "1",
+        "800",
+        "640",
+        "text-rotate-180-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-rotate-180.pdf",
+        "text-rotate-180-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "text-rotate-180.pdf",
+        "text-rotate-180-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "text-rotate-270.json",
+        "text-rotate-270.ofd",
+        "text-mask.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "text-rotate-270.ofd",
+        "text-rotate-270.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "text-rotate-270.ofd",
+        "1",
+        "640",
+        "800",
+        "text-rotate-270-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "text-rotate-270.pdf",
+        "text-rotate-270-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "text-rotate-270.pdf",
+        "text-rotate-270-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-classes",
+        "/workspace/OFDRW.NET/scripts/reference/AnnotationRead.java"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings\n"
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/updated.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/text/merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "font-missing.json",
+        "font-missing.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Resource 99999 was not found in this scope.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "missing-glyph.json",
+        "missing-glyph.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Text annotation font has no glyph for U+9F98.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "complex.json",
+        "complex.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Text annotations support plain printable Latin/Han only; marks, BiDi, controls and shaping are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "overflow.json",
+        "overflow.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Text annotation ink or advance exceeds its appearance; automatic shrink/reflow is unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "image-field.json",
+        "image-field.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Incomplete/invalid text annotation operation.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "fake-type.json",
+        "fake-type.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid move/remove operation fields.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "no-text.json",
+        "no-text.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Text annotation requires a nonblank line of at most1024 UTF16 units.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "locked.json",
+        "locked.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "locked.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "locked-update.json",
+        "locked-update.ofd",
+        "locked.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: ReadOnly annotation cannot be updated, moved or removed.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "wrong-kind.json",
+        "wrong-kind.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: UpdateText requires an existing text annotation.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "no-tier.json",
+        "no-tier.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "source.json",
+        "protected.ofd",
+        "base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Annotation target already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-23/packaged-verified/published/Ofdrw.Cli",
+        "edit-annots",
+        "source.json",
+        "bad.ofd",
+        "broken.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.\n"
+    }
+  ],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "pdfUaTested": false,
+  "scope": "single plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, strict RGB8 and canonical quarter turns; not generic text annotations/shaping/signatures",
+  "structure": {
+    "source": [
+      {
+        "id": "28",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "30",
+        "text": "OFD 中文测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "updated": [
+      {
+        "id": "28",
+        "text": "测试中文 NET",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "30",
+        "text": "中文 OFD测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "moved": [
+      {
+        "id": "30",
+        "text": "中文 OFD测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "28",
+        "text": "测试中文 NET",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "removed": [],
+    "edited": [
+      {
+        "id": "44",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "59",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "71",
+        "text": "OFD 中文测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "overlay": [
+      {
+        "id": "63",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "74",
+        "text": "中文 OFD测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "86",
+        "text": "OFD 中文测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "merged": [
+      {
+        "id": "19",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "34",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "46",
+        "text": "OFD 中文测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "68",
+        "text": "测试中文 NET",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "78",
+        "text": "中文 OFD测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ],
+    "reopened": [
+      {
+        "id": "25",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "40",
+        "text": "中文测试 OFD",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "52",
+        "text": "OFD 中文测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "68",
+        "text": "测试中文 NET",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      },
+      {
+        "id": "78",
+        "text": "中文 OFD测试",
+        "fontBytesSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+        "exactSourceBasedBoxAndCTM": true,
+        "fontToolsMetricGapsMatch": true
+      }
+    ]
+  },
+  "textOrder": {
+    "source": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 2
+    },
+    "updated": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 2
+    },
+    "moved": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 2
+    },
+    "removed": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 2
+    },
+    "edited": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 3
+    },
+    "overlay": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 2
+    },
+    "merged": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 5
+    },
+    "reopened": {
+      "bodyThenAnnotationSequenceNoDuplicate": true,
+      "allPages": 5
+    }
+  },
+  "leafPreservation": {
+    "source": {
+      "partsByteExact": [
+        "Doc_0/Annots/OfdrwNet-Image-22.png",
+        "Doc_0/Annots/OfdrwNet-Images.xml",
+        "Doc_0/Annots/OfdrwNet-RGB.xml",
+        "Doc_0/DocumentRes.xml",
+        "Doc_0/Pages/Page_0/Content.xml",
+        "Doc_0/Pages/Page_1/Content.xml",
+        "Doc_0/PublicRes.xml",
+        "Doc_0/Res/font-1.otf",
+        "Doc_0/Res/image-2.png",
+        "Doc_0/Templates/Template_3/Content.xml"
+      ],
+      "count": 10
+    },
+    "updated": {
+      "partsByteExact": [
+        "Doc_0/Annots/OfdrwNet-Image-22.png",
+        "Doc_0/Annots/OfdrwNet-Images.xml",
+        "Doc_0/Annots/OfdrwNet-RGB.xml",
+        "Doc_0/DocumentRes.xml",
+        "Doc_0/Pages/Page_0/Content.xml",
+        "Doc_0/Pages/Page_1/Content.xml",
+        "Doc_0/PublicRes.xml",
+        "Doc_0/Res/font-1.otf",
+        "Doc_0/Res/image-2.png",
+        "Doc_0/Templates/Template_3/Content.xml"
+      ],
+      "count": 10
+    },
+    "moved": {
+      "partsByteExact": [
+        "Doc_0/Annots/OfdrwNet-Image-22.png",
+        "Doc_0/Annots/OfdrwNet-Images.xml",
+        "Doc_0/Annots/OfdrwNet-RGB.xml",
+        "Doc_0/DocumentRes.xml",
+        "Doc_0/Pages/Page_0/Content.xml",
+        "Doc_0/Pages/Page_1/Content.xml",
+        "Doc_0/PublicRes.xml",
+        "Doc_0/Res/font-1.otf",
+        "Doc_0/Res/image-2.png",
+        "Doc_0/Templates/Template_3/Content.xml"
+      ],
+      "count": 10
+    },
+    "removed": {
+      "partsByteExact": [
+        "Doc_0/Annots/OfdrwNet-Image-22.png",
+        "Doc_0/Annots/OfdrwNet-Images.xml",
+        "Doc_0/Annots/OfdrwNet-RGB.xml",
+        "Doc_0/DocumentRes.xml",
+        "Doc_0/Pages/Page_0/Content.xml",
+        "Doc_0/Pages/Page_1/Content.xml",
+        "Doc_0/PublicRes.xml",
+        "Doc_0/Res/font-1.otf",
+        "Doc_0/Res/image-2.png",
+        "Doc_0/Templates/Template_3/Content.xml"
+      ],
+      "count": 10
+    }
+  },
+  "glyphPixels": {
+    "1-native": {
+      "threshold": 128,
+      "iou": 0.9742547425474255,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "1-pdftocairo": {
+      "threshold": 128,
+      "iou": 0.9743935309973046,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "1-pdftoppm": {
+      "threshold": 128,
+      "iou": 0.9632352941176471,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "2-native": {
+      "threshold": 128,
+      "iou": 0.979381443298969,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "2-pdftocairo": {
+      "threshold": 128,
+      "iou": 0.9767441860465116,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "2-pdftoppm": {
+      "threshold": 128,
+      "iou": 0.9615384615384616,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate90-native": {
+      "threshold": 128,
+      "iou": 0.9742547425474255,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate90-pdftocairo": {
+      "threshold": 128,
+      "iou": 0.9696561024949427,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate90-pdftoppm": {
+      "threshold": 128,
+      "iou": 0.9632352941176471,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate180-native": {
+      "threshold": 128,
+      "iou": 0.9742547425474255,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate180-pdftocairo": {
+      "threshold": 128,
+      "iou": 0.9588671611598112,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate180-pdftoppm": {
+      "threshold": 128,
+      "iou": 0.9632352941176471,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate270-native": {
+      "threshold": 128,
+      "iou": 0.9742547425474255,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate270-pdftocairo": {
+      "threshold": 128,
+      "iou": 0.9582210242587601,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    },
+    "rotate270-pdftoppm": {
+      "threshold": 128,
+      "iou": 0.9632352941176471,
+      "outsideOnePixelFraction": 0.0,
+      "passed": true
+    }
+  },
+  "colorPixels": {
+    "1-native": {
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "1-pdftocairo": {
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "1-pdftoppm": {
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "2-native": {
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "2-pdftocairo": {
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "2-pdftoppm": {
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    }
+  },
+  "sourceOriginalJavaReader": {
+    "textCodeUnicodeAndOrderExact": true,
+    "textAppearances": 2,
+    "stdout": "ANNOT\t6\t16\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTciIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSIxNSIgQWxwaGE9IjI1NSIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t6\t18\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTkiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t6\t23\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNTQgMTYgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjI0IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSIyMiIgQ1RNPSIyNCAwIDAgMzYgMCAwIiBBbHBoYT0iMTYwIi8+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t6\t28\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTAgNTYgNDggMjAiPjxvZmQ6VGV4dE9iamVjdCBJRD0iMjkiIEJvdW5kYXJ5PSIwIDAgNDggMjAiIEZvbnQ9IjEiIFNpemU9IjQiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIEFscGhhPSIxNjAiPjxvZmQ6VGV4dENvZGUgWD0iMiIgWT0iOSIgRGVsdGFYPSI0IDQgNCA0IDAuODk2IDIuOTY4IDIuMjA4Ij7kuK3mlofmtYvor5UgT0ZEPC9vZmQ6VGV4dENvZGU+PG9mZDpGaWxsQ29sb3IgVmFsdWU9IjkwIDQwIDE4MCIgQ29sb3JTcGFjZT0iMjciIEFscGhhPSIyNTUiLz48L29mZDpUZXh0T2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t11\t20\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjEiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t11\t25\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNzIgNjIgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjI2IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSIyMiIgQ1RNPSIwIDM2IC0yNCAwIDI0IDAiIEFscGhhPSIxNjAiLz48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t11\t30\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tRW5nbGlzaCBhbmQgSGFuIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzAgNjQgMTggNDIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iMzEiIEJvdW5kYXJ5PSIwIDAgMTggNDIiIEZvbnQ9IjEiIFNpemU9IjQiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIENUTT0iMCAxIC0xIDAgMTggMCIgQWxwaGE9IjI1NSI+PG9mZDpUZXh0Q29kZSBYPSIyIiBZPSIxMCIgRGVsdGFYPSIyLjk2OCAyLjIwOCAyLjc1MjAwMDAwMDAwMDAwMDIgMC44OTYgNCA0IDQiPk9GRCDkuK3mlofmtYvor5U8L29mZDpUZXh0Q29kZT48b2ZkOkZpbGxDb2xvciBWYWx1ZT0iMjAgMTAwIDQwIiBDb2xvclNwYWNlPSIyNyIgQWxwaGE9IjI1NSIvPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nOK\t2\t2\t7\n"
+  },
+  "updatedOriginalJavaReader": {
+    "textCodeUnicodeAndOrderExact": true,
+    "textAppearances": 2,
+    "stdout": "ANNOT\t6\t16\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTciIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSIxNSIgQWxwaGE9IjI1NSIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t6\t18\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTkiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t6\t23\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNTQgMTYgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjI0IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSIyMiIgQ1RNPSIyNCAwIDAgMzYgMCAwIiBBbHBoYT0iMTYwIi8+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t6\t28\tWatermark\ttrue\tfalse\t2020-03-04\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTAgNTQgNDggMjIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iMjkiIEJvdW5kYXJ5PSIwIDAgNDggMjIiIEZvbnQ9IjEiIFNpemU9IjMuNSIgRmlsbD0idHJ1ZSIgU3Ryb2tlPSJmYWxzZSIgQWxwaGE9IjEyOCI+PG9mZDpUZXh0Q29kZSBYPSIyIiBZPSIxMCIgRGVsdGFYPSIzLjUgMy41IDMuNSAzLjUgMC43ODQgMi41MzA1IDIuMDYxNSI+5rWL6K+V5Lit5paHIE5FVDwvb2ZkOlRleHRDb2RlPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIzMCAxMDAgMTcwIiBDb2xvclNwYWNlPSIzMiIgQWxwaGE9IjI1NSIvPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t11\t20\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjEiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjE1IiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t11\t25\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNzIgNjIgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjI2IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSIyMiIgQ1RNPSIwIDM2IC0yNCAwIDI0IDAiIEFscGhhPSIxNjAiLz48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t11\t30\tWatermark\ttrue\tfalse\t2020-04-05\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tRW5nbGlzaCBhbmQgSGFuIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzAgNjQgMTggNDIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iMzEiIEJvdW5kYXJ5PSIwIDAgMTggNDIiIEZvbnQ9IjEiIFNpemU9IjQiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIENUTT0iMCAtMSAxIDAgMCA0MiIgQWxwaGE9IjI1NSI+PG9mZDpUZXh0Q29kZSBYPSIyIiBZPSIxMCIgRGVsdGFYPSI0IDQgMC44OTYgMi45NjggMi4yMDggMi43NTIwMDAwMDAwMDAwMDAyIDQiPuS4reaWhyBPRkTmtYvor5U8L29mZDpUZXh0Q29kZT48b2ZkOkZpbGxDb2xvciBWYWx1ZT0iMjAgMTAwIDQwIiBDb2xvclNwYWNlPSIzMiIgQWxwaGE9IjI1NSIvPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nOK\t2\t2\t7\n"
+  },
+  "editedOriginalJavaReader": {
+    "textCodeUnicodeAndOrderExact": true,
+    "textAppearances": 3,
+    "stdout": "ANNOT\t46\t38\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzMgMTIgMTIgMjgiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMzkiIEJvdW5kYXJ5PSIwIDAgMTIgMjgiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI4IEwgMCAyOCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSIzIiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0zMyAtMTIgTCA0NyAtMTIgTCA0NyA4OCBMIC0zMyA4OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t46\t40\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjkgMjQgMTIgMjUiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDEiIEJvdW5kYXJ5PSIwIDAgMTIgMjUiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI1IEwgMCAyNSBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjMiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTI5IC0yNCBMIDUxIC0yNCBMIDUxIDc2IEwgLTI5IDc2IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t46\t42\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjggNTQgMzYgMjQiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjQzIiBCb3VuZGFyeT0iMCAwIDM2IDI0IiBSZXNvdXJjZUlEPSI0IiBDVE09IjAgMjQgLTM2IDAgMzYgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0yOCAtNTQgTCA1MiAtNTQgTCA1MiA0NiBMIC0yOCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t46\t44\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNCAxMCAyMCA0OCI+PG9mZDpUZXh0T2JqZWN0IElEPSI0NSIgQm91bmRhcnk9IjAgMCAyMCA0OCIgRm9udD0iMSIgU2l6ZT0iNCIgRmlsbD0idHJ1ZSIgU3Ryb2tlPSJmYWxzZSIgQWxwaGE9IjE2MCIgQ1RNPSIwIDEgLTEgMCAyMCAwIj48b2ZkOlRleHRDb2RlIFg9IjIiIFk9IjkiIERlbHRhWD0iNCA0IDQgNCAwLjg5NiAyLjk2OCAyLjIwOCI+5Lit5paH5rWL6K+VIE9GRDwvb2ZkOlRleHRDb2RlPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI5MCA0MCAxODAiIENvbG9yU3BhY2U9IjUiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTQgLTEwIEwgNzYgLTEwIEwgNzYgOTAgTCAtNCA5MCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t61\t53\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzMgMTIgMTIgMjgiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNTQiIEJvdW5kYXJ5PSIwIDAgMTIgMjgiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI4IEwgMCAyOCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSIzIiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0zMyAtMTIgTCA0NyAtMTIgTCA0NyA4OCBMIC0zMyA4OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t61\t55\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjkgMjQgMTIgMjUiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNTYiIEJvdW5kYXJ5PSIwIDAgMTIgMjUiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI1IEwgMCAyNSBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjMiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTI5IC0yNCBMIDUxIC0yNCBMIDUxIDc2IEwgLTI5IDc2IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t61\t57\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjggNTQgMzYgMjQiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjU4IiBCb3VuZGFyeT0iMCAwIDM2IDI0IiBSZXNvdXJjZUlEPSI0IiBDVE09IjAgMjQgLTM2IDAgMzYgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0yOCAtNTQgTCA1MiAtNTQgTCA1MiA0NiBMIC0yOCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t61\t59\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNCAxMCAyMCA0OCI+PG9mZDpUZXh0T2JqZWN0IElEPSI2MCIgQm91bmRhcnk9IjAgMCAyMCA0OCIgRm9udD0iMSIgU2l6ZT0iNCIgRmlsbD0idHJ1ZSIgU3Ryb2tlPSJmYWxzZSIgQWxwaGE9IjE2MCIgQ1RNPSIwIDEgLTEgMCAyMCAwIj48b2ZkOlRleHRDb2RlIFg9IjIiIFk9IjkiIERlbHRhWD0iNCA0IDQgNCAwLjg5NiAyLjk2OCAyLjIwOCI+5Lit5paH5rWL6K+VIE9GRDwvb2ZkOlRleHRDb2RlPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI5MCA0MCAxODAiIENvbG9yU3BhY2U9IjUiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTQgLTEwIEwgNzYgLTEwIEwgNzYgOTAgTCAtNCA5MCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t73\t67\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNjgiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjMiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTEyIC0zNSBMIDg4IC0zNSBMIDg4IDQ1IEwgLTEyIDQ1IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t73\t69\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNzIgNjIgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjcwIiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSI0IiBDVE09IjAgMzYgLTI0IDAgMjQgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC01MiAtMzIgTCA0OCAtMzIgTCA0OCA0OCBMIC01MiA0OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t73\t71\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tRW5nbGlzaCBhbmQgSGFuIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzAgNjQgMTggNDIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iNzIiIEJvdW5kYXJ5PSIwIDAgMTggNDIiIEZvbnQ9IjEiIFNpemU9IjQiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIENUTT0iMCAxIC0xIDAgMTggMCIgQWxwaGE9IjI1NSI+PG9mZDpUZXh0Q29kZSBYPSIyIiBZPSIxMCIgRGVsdGFYPSIyLjk2OCAyLjIwOCAyLjc1MjAwMDAwMDAwMDAwMDIgMC44OTYgNCA0IDQiPk9GRCDkuK3mlofmtYvor5U8L29mZDpUZXh0Q29kZT48b2ZkOkZpbGxDb2xvciBWYWx1ZT0iMjAgMTAwIDQwIiBDb2xvclNwYWNlPSI1IiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0xMCAtMzQgTCA5MCAtMzQgTCA5MCA0NiBMIC0xMCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nOK\t3\t3\t11\n"
+  },
+  "mergedOriginalJavaReader": {
+    "textCodeUnicodeAndOrderExact": true,
+    "textAppearances": 5,
+    "stdout": "ANNOT\t12\t13\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzMgMTIgMTIgMjgiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTQiIEJvdW5kYXJ5PSIwIDAgMTIgMjgiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI4IEwgMCAyOCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSI0IiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0zMyAtMTIgTCA0NyAtMTIgTCA0NyA4OCBMIC0zMyA4OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t12\t15\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjkgMjQgMTIgMjUiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTYiIEJvdW5kYXJ5PSIwIDAgMTIgMjUiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI1IEwgMCAyNSBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjQiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTI5IC0yNCBMIDUxIC0yNCBMIDUxIDc2IEwgLTI5IDc2IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t12\t17\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjggNTQgMzYgMjQiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjE4IiBCb3VuZGFyeT0iMCAwIDM2IDI0IiBSZXNvdXJjZUlEPSIzIiBDVE09IjAgMjQgLTM2IDAgMzYgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0yOCAtNTQgTCA1MiAtNTQgTCA1MiA0NiBMIC0yOCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t12\t19\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNCAxMCAyMCA0OCI+PG9mZDpUZXh0T2JqZWN0IElEPSIyMCIgQm91bmRhcnk9IjAgMCAyMCA0OCIgRm9udD0iMSIgU2l6ZT0iNCIgRmlsbD0idHJ1ZSIgU3Ryb2tlPSJmYWxzZSIgQWxwaGE9IjE2MCIgQ1RNPSIwIDEgLTEgMCAyMCAwIj48b2ZkOlRleHRDb2RlIFg9IjIiIFk9IjkiIERlbHRhWD0iNCA0IDQgNCAwLjg5NiAyLjk2OCAyLjIwOCI+5Lit5paH5rWL6K+VIE9GRDwvb2ZkOlRleHRDb2RlPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI5MCA0MCAxODAiIENvbG9yU3BhY2U9IjUiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTQgLTEwIEwgNzYgLTEwIEwgNzYgOTAgTCAtNCA5MCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t27\t28\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzMgMTIgMTIgMjgiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjkiIEJvdW5kYXJ5PSIwIDAgMTIgMjgiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI4IEwgMCAyOCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSI0IiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0zMyAtMTIgTCA0NyAtMTIgTCA0NyA4OCBMIC0zMyA4OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t27\t30\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjkgMjQgMTIgMjUiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMzEiIEJvdW5kYXJ5PSIwIDAgMTIgMjUiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMTIgMCBMIDEyIDI1IEwgMCAyNSBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjQiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTI5IC0yNCBMIDUxIC0yNCBMIDUxIDc2IEwgLTI5IDc2IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t27\t32\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjggNTQgMzYgMjQiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjMzIiBCb3VuZGFyeT0iMCAwIDM2IDI0IiBSZXNvdXJjZUlEPSIzIiBDVE09IjAgMjQgLTM2IDAgMzYgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0yOCAtNTQgTCA1MiAtNTQgTCA1MiA0NiBMIC0yOCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t27\t34\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNCAxMCAyMCA0OCI+PG9mZDpUZXh0T2JqZWN0IElEPSIzNSIgQm91bmRhcnk9IjAgMCAyMCA0OCIgRm9udD0iMSIgU2l6ZT0iNCIgRmlsbD0idHJ1ZSIgU3Ryb2tlPSJmYWxzZSIgQWxwaGE9IjE2MCIgQ1RNPSIwIDEgLTEgMCAyMCAwIj48b2ZkOlRleHRDb2RlIFg9IjIiIFk9IjkiIERlbHRhWD0iNCA0IDQgNCAwLjg5NiAyLjk2OCAyLjIwOCI+5Lit5paH5rWL6K+VIE9GRDwvb2ZkOlRleHRDb2RlPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI5MCA0MCAxODAiIENvbG9yU3BhY2U9IjUiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTQgLTEwIEwgNzYgLTEwIEwgNzYgOTAgTCAtNCA5MCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t41\t42\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDMiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjQiIEFscGhhPSIyNTUiLz48b2ZkOkNsaXBzIFRyYW5zRmxhZz0iZmFsc2UiPjxvZmQ6Q2xpcD48b2ZkOkFyZWE+PG9mZDpQYXRoIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gLTEyIC0zNSBMIDg4IC0zNSBMIDg4IDQ1IEwgLTEyIDQ1IEM8L29mZDpBYmJyZXZpYXRlZERhdGE+PC9vZmQ6UGF0aD48L29mZDpBcmVhPjwvb2ZkOkNsaXA+PC9vZmQ6Q2xpcHM+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t41\t44\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNzIgNjIgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjQ1IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSIzIiBDVE09IjAgMzYgLTI0IDAgMjQgMCIgQWxwaGE9IjE2MCI+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC01MiAtMzIgTCA0OCAtMzIgTCA0OCA0OCBMIC01MiA0OCBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOkltYWdlT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t41\t46\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tRW5nbGlzaCBhbmQgSGFuIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzAgNjQgMTggNDIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iNDciIEJvdW5kYXJ5PSIwIDAgMTggNDIiIEZvbnQ9IjEiIFNpemU9IjQiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIENUTT0iMCAxIC0xIDAgMTggMCIgQWxwaGE9IjI1NSI+PG9mZDpUZXh0Q29kZSBYPSIyIiBZPSIxMCIgRGVsdGFYPSIyLjk2OCAyLjIwOCAyLjc1MjAwMDAwMDAwMDAwMDIgMC44OTYgNCA0IDQiPk9GRCDkuK3mlofmtYvor5U8L29mZDpUZXh0Q29kZT48b2ZkOkZpbGxDb2xvciBWYWx1ZT0iMjAgMTAwIDQwIiBDb2xvclNwYWNlPSI1IiBBbHBoYT0iMjU1Ii8+PG9mZDpDbGlwcyBUcmFuc0ZsYWc9ImZhbHNlIj48b2ZkOkNsaXA+PG9mZDpBcmVhPjxvZmQ6UGF0aCBTdHJva2U9ImZhbHNlIiBGaWxsPSJ0cnVlIj48b2ZkOkFiYnJldmlhdGVkRGF0YT5NIC0xMCAtMzQgTCA5MCAtMzQgTCA5MCA0NiBMIC0xMCA0NiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjwvb2ZkOlBhdGg+PC9vZmQ6QXJlYT48L29mZDpDbGlwPjwvb2ZkOkNsaXBzPjwvb2ZkOlRleHRPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t61\t62\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LiA5p2hIOS4reaWh+azqOmHig==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNjMiIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBDb2xvclNwYWNlPSI1MCIgQWxwaGE9IjI1NSIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t61\t64\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t56ys5LqM5p2hIHJlY3RhbmdsZSBvcmRlcg==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNjUiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIENvbG9yU3BhY2U9IjUwIiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t61\t66\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNTQgMTYgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9IjY3IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSI1MSIgQ1RNPSIyNCAwIDAgMzYgMCAwIiBBbHBoYT0iMTYwIi8+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t61\t68\tWatermark\ttrue\tfalse\t2020-03-04\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Lit5paH5paH5a2X5rC05Y2wIGZpcnN0\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTAgNTQgNDggMjIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iNjkiIEJvdW5kYXJ5PSIwIDAgNDggMjIiIEZvbnQ9IjQ4IiBTaXplPSIzLjUiIEZpbGw9InRydWUiIFN0cm9rZT0iZmFsc2UiIEFscGhhPSIxMjgiPjxvZmQ6VGV4dENvZGUgWD0iMiIgWT0iMTAiIERlbHRhWD0iMy41IDMuNSAzLjUgMy41IDAuNzg0IDIuNTMwNSAyLjA2MTUiPua1i+ivleS4reaWhyBORVQ8L29mZDpUZXh0Q29kZT48b2ZkOkZpbGxDb2xvciBWYWx1ZT0iMzAgMTAwIDE3MCIgQ29sb3JTcGFjZT0iNTMiIEFscGhhPSIyNTUiLz48L29mZDpUZXh0T2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t73\t74\tPath\ttrue\tfalse\t2026-10-28\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t6Z2e6Zu26aG16Z2i5Y6f54K5\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNzUiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIENvbG9yU3BhY2U9IjUwIiBBbHBoYT0iMjU1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t73\t76\tWatermark\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\t5Zu+54mH5rC05Y2wIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iNzIgNjIgMjQgMzYiPjxvZmQ6SW1hZ2VPYmplY3QgSUQ9Ijc3IiBCb3VuZGFyeT0iMCAwIDI0IDM2IiBSZXNvdXJjZUlEPSI1MSIgQ1RNPSIwIDM2IC0yNCAwIDI0IDAiIEFscGhhPSIxNjAiLz48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t73\t78\tWatermark\ttrue\tfalse\t2020-04-05\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tRW5nbGlzaCBhbmQgSGFuIHNlY29uZA==\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzAgNjQgMTggNDIiPjxvZmQ6VGV4dE9iamVjdCBJRD0iNzkiIEJvdW5kYXJ5PSIwIDAgMTggNDIiIEZvbnQ9IjQ4IiBTaXplPSI0IiBGaWxsPSJ0cnVlIiBTdHJva2U9ImZhbHNlIiBDVE09IjAgLTEgMSAwIDAgNDIiIEFscGhhPSIyNTUiPjxvZmQ6VGV4dENvZGUgWD0iMiIgWT0iMTAiIERlbHRhWD0iNCA0IDAuODk2IDIuOTY4IDIuMjA4IDIuNzUyMDAwMDAwMDAwMDAwMiA0Ij7kuK3mlocgT0ZE5rWL6K+VPC9vZmQ6VGV4dENvZGU+PG9mZDpGaWxsQ29sb3IgVmFsdWU9IjIwIDEwMCA0MCIgQ29sb3JTcGFjZT0iNTMiIEFscGhhPSIyNTUiLz48L29mZDpUZXh0T2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nOK\t5\t5\t18\n"
+  },
+  "functionalChecksPassed": true,
+  "textVisualChecksPassed": true,
+  "passed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "historicalFailuresRetained": "wide Splash.943089<.95, nativeTTF3pixels/max13, Cairo7pixels/max2>1, Java origin/PathCTM/image180, SplashPNGedges unchanged"
+}

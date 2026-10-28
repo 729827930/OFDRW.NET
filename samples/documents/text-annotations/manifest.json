@@ -1,0 +1,48 @@
+{
+  "scope": "single plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, strict RGB8 and canonical quarter turns; not generic text annotations/shaping/signatures",
+  "selfGeneratedNoPersonalData": true,
+  "textVisualPassed": true,
+  "fullLibraryVisualPassed": false,
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "add-plan.json",
+      "bytes": 984,
+      "sha256": "fd6660948415f789524d73d759a9db778b26d92269a487280742854ad67a30ed"
+    },
+    {
+      "path": "base.ofd",
+      "bytes": 101263,
+      "sha256": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688"
+    },
+    {
+      "path": "edit-plan.json",
+      "bytes": 404,
+      "sha256": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 102912,
+      "sha256": "02f7844d06c37a78f253492c188151f899d7e29a246356b6f5a926fd2e199007"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 40399,
+      "sha256": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 7390,
+      "sha256": "536c33eb9131095205a95779d47917da65e21abe398be0870463d7a63cb28140"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 101846,
+      "sha256": "47685910690675cdf9e789611a0ca998c0c794a27ab939354d0262479544449e"
+    }
+  ]
+}

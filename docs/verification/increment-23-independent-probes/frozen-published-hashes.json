@@ -1,0 +1,14 @@
+{
+  "Ofdrw.Tool.dll": "a5f343228ed4aaf1dd1be40e564751bcc88c8b4777aaee3c67ff047e6a1a1ed4",
+  "Ofdrw.Font.dll": "1c5d134b069a135b08e46629db226544dcc2ac119eb98fcfdcc01a7840c946c8",
+  "Ofdrw.Cli.dll": "50e56b20711ecff105eb7033a38303859db7c7f070bc39e9020add8a8ddad733",
+  "Ofdrw.Writer.dll": "0da79f23a9ae2a63d5fdecdd674a3253a01f64421f0ec97e958b8e60594111e1",
+  "Ofdrw.Converter.dll": "27fdc1ff024ff9abc71bcb0196866973aeff5c0368e7d904ba397fde05cb066b",
+  "Ofdrw.Core.dll": "51df428d2bd966ea9539c17b772eb1464c04e98cf331149eb9af85537c12e007",
+  "Ofdrw.Reader.dll": "28701ab84b577690655de8d31356b1e3aafa1c04396c3c3fb184e93a9b345867",
+  "Ofdrw.Packaging.dll": "640091dd0212bd12c94586b4e259af7b9d8e41abaf05211bb69b2d5a42ab674f",
+  "Ofdrw.Graphics.dll": "2a309fcba9466361be1e5ebdbfe382c7fc354db5d5d02af6882d0fa1337b2d2f",
+  "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+  "Ofdrw.Imaging.dll": "190c7d5141e9697ec17b8cc47cfcacbe9963e536e0c23b33fd4769d80d50c77c",
+  "Ofdrw.Layout.dll": "8c873c03bceb7be42fa185756986881d1d6fe6a7d02d82b3128f8ae9094b613d"
+}

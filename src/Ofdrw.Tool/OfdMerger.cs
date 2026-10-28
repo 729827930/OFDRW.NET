@@ -19,6 +19,10 @@ public sealed record MergeLimits(int MaxSources=128,int MaxPages=1000,int MaxTem
 /// No input reader is disposed, source edited, signature preserved as valid or system path extracted.</summary>
 public static class OfdMerger
 {
+    // Source-wise limits are insufficient after page repetition/resource aggregation. Validate the
+    // completed bounded package before returning it, including shared font/glyph/image decoder quotas.
+    internal static void ValidateAnnotationOutput(OfdPackageBuilder package)
+    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();}
     internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits)
         =>new Merge(limits).Build(sources,null,crops,metadata);
@@ -52,6 +56,7 @@ public static class OfdMerger
         private readonly List<XElement> annotationIndex=[];
         private int annotationCount;
         private long annotationCharacters;
+        private long annotationTextCharacters;
         private uint id;
         private int nodes,resourceCount,parts,scopeCount;
         private long bytes,binaryBytes;
@@ -117,7 +122,7 @@ public static class OfdMerger
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
                 var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
                 var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
-                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());return output;
+                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0)ValidateAnnotationOutput(output);return output;
             }
             finally{fingerprint.Dispose();}
         }
@@ -174,6 +179,7 @@ public static class OfdMerger
             if(input.Annotations.Count>limits.MaxAnnotationsPerPage||input.Annotations.Count>limits.MaxAnnotations-annotationCount)throw new InvalidDataException("Merge annotation instance budget exceeded.");
             var chars=input.Annotations.Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0));
             if(chars>limits.MaxAnnotationCharacters-annotationCharacters)throw new InvalidDataException("Merge annotation metadata budget exceeded.");
+            var text=input.Annotations.OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length);if(text>128*1024-annotationTextCharacters)throw new InvalidDataException("Merge annotation text character budget exceeded.");annotationTextCharacters+=text;
             // Annotation appearance resources use document scope, independently of page overrides/layers.
             var catalog=c.Reader.GetResources(c.Index);var scope=CopyScope(c,catalog);var root=OfdXml.Element("PageAnnot");
             foreach(var annotation in input.Annotations)

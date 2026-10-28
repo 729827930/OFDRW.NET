@@ -1,0 +1,12 @@
+{
+  "sourceValidAnnotations": 1,
+  "selectedCopies": 257,
+  "textUTF16": 131584,
+  "outcome": {
+    "buildReturned": true,
+    "pages": 257,
+    "reopenAccepted": false,
+    "type": "InvalidDataException",
+    "error": "Reader annotation text character budget exceeded."
+  }
+}

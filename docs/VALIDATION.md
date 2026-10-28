@@ -247,3 +247,7 @@ Increment21 adds exact rational native64sample controls and reproducible minimal
 ## Increment22: PNG Watermark annotations
 
 See [scope and evidence](INCREMENT-22.md).284 standalone cases,23 fresh published apphost checks,183 actual image annotation commands and independent resource/text parsing pass functionally. Every Native/Cairo new full pixel buffer is within unchanged channel1; Splash image/cell boundary full-buffer gates fail and remain false/exit1. The independent raw classic PDF reproduces that contribution without managed code/OFD/fonts. Older rich Splash, nativeTTF, composedCairo2>1 and Java AWT origin gates remain false. Linux only; no Windows/macOS/GUI/PDFUA acceptance. No new dependency/font or Library retry.
+
+## Increment23: plain text Watermarks and output closure
+
+[Scope and results](INCREMENT-23.md):297 standalone cases,23fresh published steps,109actual text annotation commands.15FreeType8× font/position/quarterturn gates retain128/.95/.005 and pass;6RGBA calibration buffers remain≤1. Source-only aggregate checks had allowed257valid512character pages to return a fresh-reader-invalid OFD; fixed by total preflight and completed annotation package revalidation, with actual font/work/PNG counterexamples refused. Original rich/SplashPNG/composedCairo/nativeTTF/Java failures remain. No Windows/macOS/GUI/PDFUA acceptance or complete annotation/module claim.

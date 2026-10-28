@@ -33,14 +33,14 @@ public sealed partial class OfdReader
         internal IReadOnlyList<OfdId>? Ids;
     }
     private readonly Dictionary<string,PartDefinitions> partDefinitions=new(StringComparer.Ordinal);
-    /// <summary>Legacy Path-only view. Mixed/image appearances reject explicitly; use GetAnnotationAppearances for every supported kind.</summary>
+    /// <summary>Legacy Path-only view. Mixed/image/text appearances reject explicitly; use GetAnnotationAppearances for every supported kind.</summary>
     public IReadOnlyList<AnnotationPage> GetAnnotations(int documentIndex=0)
     {
         EnsureOpen();if(annotations.TryGetValue(documentIndex,out var cached))return cached;var full=GetAnnotationAppearances(documentIndex);
-        if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent image appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
+        if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
         var result=Array.AsReadOnly(full.Select(p=>new AnnotationPage(p.PageId,p.PartPath,Array.AsReadOnly(p.Annotations.Cast<PathAnnotation>().ToArray()))).ToArray());annotations.Add(documentIndex,result);return result;
     }
-    /// <summary>Every supported Path/PNG Watermark appearance in index/page order; validates all selected-document records including hidden ones.</summary>
+    /// <summary>Every supported Path/PNG/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
     public IReadOnlyList<AnnotationAppearancePage> GetAnnotationAppearances(int documentIndex=0)
     {
         EnsureOpen();if(appearances.TryGetValue(documentIndex,out var old))return old;
@@ -76,6 +76,8 @@ public sealed partial class OfdReader
                 if(list.Count>=256||++total>4096)throw new InvalidDataException("Annotation count limit exceeded.");
                 AnnotationAppearance annotation;
                 if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
+                {var text=TextAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);_=ValidateAnnotationText(text.Text,text.Advances,catalog);annotation=text;}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}
                 metadata+=annotation.Metadata.Creator.Length+(annotation.Metadata.Remark?.Length??0);if(metadata>1024*1024)throw new InvalidDataException("Annotation metadata budget exceeded.");
                 if(!ids.Add(annotation.Id)||!ids.Add(annotation.GraphicId))throw new InvalidDataException("Annotation IDs collide with document/annotation definitions.");list.Add(annotation);
