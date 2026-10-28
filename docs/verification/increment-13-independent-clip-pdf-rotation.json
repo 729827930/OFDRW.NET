@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "scope": "Current product PDF source page vs independent pixel90degree rotation; no geometric/input/reference compensation. Both clipflags with nonuniform external shear; image true clip sourceArea normalizes original image scaling to remain under existing200ksegment cap. Original unbalanced true case rejection retained separately.",
+  "records": [
+    {
+      "case": "native-stroke-clips-flag-false",
+      "sourcePage": 2,
+      "renderers": {
+        "pdftocairo": {
+          "threshold": 245,
+          "iou": 0.9964768056371109,
+          "outside1px": 0.0,
+          "rgbMAE": 0.0037222222222222223,
+          "maxChannel": 11,
+          "byteExact": false,
+          "passed": true
+        },
+        "pdftoppm": {
+          "threshold": 245,
+          "iou": 0.9994182664339732,
+          "outside1px": 0.0,
+          "rgbMAE": 0.00035833333333333333,
+          "maxChannel": 15,
+          "byteExact": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "native-stroke-clips-flag-true",
+      "sourcePage": 2,
+      "renderers": {
+        "pdftocairo": {
+          "threshold": 245,
+          "iou": 0.9970273483947681,
+          "outside1px": 0.0,
+          "rgbMAE": 0.004877777777777778,
+          "maxChannel": 21,
+          "byteExact": false,
+          "passed": true
+        },
+        "pdftoppm": {
+          "threshold": 245,
+          "iou": 1.0,
+          "outside1px": 0.0,
+          "rgbMAE": 0.0,
+          "maxChannel": 0,
+          "byteExact": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "native-text-clips-flag-false",
+      "sourcePage": 1,
+      "renderers": {
+        "pdftocairo": {
+          "threshold": 245,
+          "iou": 0.9835016835016835,
+          "outside1px": 0.0,
+          "rgbMAE": 0.010869444444444445,
+          "maxChannel": 11,
+          "byteExact": false,
+          "passed": true
+        },
+        "pdftoppm": {
+          "threshold": 245,
+          "iou": 0.9886401603742064,
+          "outside1px": 0.0003341129301703976,
+          "rgbMAE": 0.014852777777777777,
+          "maxChannel": 169,
+          "byteExact": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "case": "native-text-clips-flag-true",
+      "sourcePage": 1,
+      "renderers": {
+        "pdftocairo": {
+          "threshold": 245,
+          "iou": 0.9996874023132228,
+          "outside1px": 0.0,
+          "rgbMAE": 0.005325,
+          "maxChannel": 7,
+          "byteExact": false,
+          "passed": true
+        },
+        "pdftoppm": {
+          "threshold": 245,
+          "iou": 1.0,
+          "outside1px": 0.0,
+          "rgbMAE": 0.00035,
+          "maxChannel": 14,
+          "byteExact": false,
+          "passed": true
+        }
+      }
+    }
+  ]
+}

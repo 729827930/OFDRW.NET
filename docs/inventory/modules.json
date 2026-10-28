@@ -215,7 +215,7 @@
       "test_java_files": 4,
       "non_java_src_files": 7,
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending.",
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending.",
       "file_status_counts": {
         "Pending": 2,
         "Partial": 4,

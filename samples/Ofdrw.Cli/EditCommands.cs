@@ -50,6 +50,10 @@ internal static class EditCommands
                     case"move":Fields(operation,"action page to");editor.MovePage(Number(operation,"page"),Number(operation,"to"));break;
                     case"reorder":Fields(operation,"action pages");editor.Reorder(Pages(operation,"pages"));break;
                     case"duplicate":Fields(operation,"action page before");editor.DuplicatePage(Number(operation,"page"),Number(operation,"before"));break;
+                    case"rotate":Fields(operation,"action page degrees");editor.RotatePage(Number(operation,"page"),Number(operation,"degrees"));break;
+                    case"overlay":
+                        Fields(operation,"action page source sourcePage document dx dy behind");var overlaySource=Number(operation,"source");if(overlaySource<1||overlaySource>readers.Count)throw new ArgumentOutOfRangeException(nameof(args),"Edit source indices start at one.");
+                        editor.OverlayPage(Number(operation,"page"),readers[overlaySource-1],Number(operation,"sourcePage"),Number(operation,"document",1)-1,operation.TryGetProperty("dx",out var dx)?dx.GetDouble():0,operation.TryGetProperty("dy",out var dy)?dy.GetDouble():0,operation.TryGetProperty("behind",out var behind)&&behind.GetBoolean());break;
                     case"insert":
                         Fields(operation,"action source document pages before");var source=Number(operation,"source");if(source<1||source>readers.Count)throw new ArgumentOutOfRangeException(nameof(args),"Edit source indices start at one.");
                         editor.InsertPages(Number(operation,"before"),readers[source-1],Number(operation,"document",1)-1,operation.TryGetProperty("pages",out _)?Pages(operation,"pages"):null);break;

@@ -1,0 +1,4 @@
+{
+  "productFailure": false,
+  "reason": "Reviewer FontTools control reader failed to strip absolute BaseLoc package-root slash before ZIP lookup. Product canonical resource path is correct; corrected diagnostic resolver only."
+}

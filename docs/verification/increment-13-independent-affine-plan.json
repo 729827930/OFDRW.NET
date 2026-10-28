@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "cases": 10000,
+  "clipFlagCases": 20000,
+  "singularObjectMatrices": 1000,
+  "maximumFloatingError": 5.684341886080802e-14,
+  "scope": "Independent mathematical property checks only; no product implementation/visual gate claim. Rebase quarter-rotation to retain physical x/y, swap dimensions. Object and clips preserve world geometry under transformation without inversion.",
+  "newObjectCTM": "C.Then(Tb).Then(W).Then(TminusNewBoundaryOrigin)",
+  "canonicalFalseClipAreaCTM": "A.Then(originalTransFlag ? C : Identity).Then(Tb).Then(W).Then(TminusNewBoundaryOrigin)",
+  "retainChildCTMAndPenUnits": true
+}

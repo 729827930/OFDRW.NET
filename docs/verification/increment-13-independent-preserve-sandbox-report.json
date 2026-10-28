@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "exactScriptSHA256": "5e948891e2b789d83b6ac2fd999b7b747ca22361c63d803b3fb3bc0d72632a36",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/preserve-sandbox-final",
+  "actualGitExecuted": false,
+  "sourceCommitLookup": "Only exact expected rev-parse mocked by a narrow shim; known baseline string, no Git invocation.",
+  "historicalEntriesSHA256Preserved": 314,
+  "newManifestFiles": 93,
+  "finalEntries": 408,
+  "additionalNativeAllByteExact": false,
+  "richVisualAcceptancePassed": false,
+  "scriptStdout": "{\"priorEntriesPreserved\": 314, \"manifestFiles\": 93, \"archiveEntries\": 408, \"richVisualAcceptancePassed\": false, \"archiveSHA256\": \"835e5b0c2d5878ccb228c09df5600bcba2ba2b0a540a7b4b164d75ad884a2236\"}\n",
+  "scope": "Exact final helper isolated on copied root/archive. Known owned/OFL asset/notice/report allowlists; no implicit user-file discovery, network/upload/install, main artifacts or Git mutation. Archive integrity is distinct from visual acceptance.",
+  "mainArchiveReadOnlySHA256": "d6c1121ab03219cfbaa117d57d7b8492a34997ecac57d0d4f39f9d1af06880af"
+}

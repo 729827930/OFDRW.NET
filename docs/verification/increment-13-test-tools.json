@@ -1,0 +1,7 @@
+{
+  "numpyVersion": "2.3.5",
+  "role": "Existing test-only array/pixel/analytic probe tool; no installation or runtime/binary distribution",
+  "noticeFile": "increment-13-test-tool-notices/numpy-2.3.5-LICENSE.txt",
+  "noticeSHA256": "2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595",
+  "bytes": 47768
+}

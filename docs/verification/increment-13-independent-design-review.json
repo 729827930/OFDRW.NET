@@ -1,0 +1,56 @@
+{
+  "review": "Proposed composition design before product implementation; read-only pinned Java/currentmanaged source",
+  "upstream": [
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "addMixLines": [
+        185,
+        201,
+        211,
+        215,
+        229
+      ],
+      "mixPageLines": [
+        362,
+        382,
+        389,
+        409,
+        420,
+        424
+      ],
+      "semantics": "First valid list page supplies destination/canvas; later Content layer elements append. Templates migrate and deduplicate into one target global template set; no per-source whole-scene z-order wrapper, source viewport clipping or offset/rotation transform. Invalid nullpath/index<1 entries skipped. Context key uses basename, a Java behavior not adopted by scope-safe managed reader/document identity."
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/PageEntry.java",
+      "semantics": "copyTemplate and copyAnnotations defaulttrue; strict managed annotation/signature rejection remains a deliberate Partial subset."
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java",
+      "lines": [
+        76,
+        78,
+        97,
+        99
+      ],
+      "semantics": "TransFlag defaultsfalse; no object CTM influence unless enabled."
+    }
+  ],
+  "managedDesignConfirmed": [
+    "HostPhysical and HostApplication remain global output viewport; overlay separately clips by its own resolved physical/application area. Outside hostApp expected clipped.",
+    "Keep host Content/Bleed page hints; overlay hints are not merged/inherited. Rotate host all4boxes; source templates contribute original whole scene under resolved source-page viewport, not each templateArea individually.",
+    "Flatten source scene first; emit sameBody layerType preserving per-source original scene order and DrawParam reference to already rebased scope.",
+    "World affine/Boundary/TransFlag conversion formula avoids inverse and retains clip child CTM/pen coordinate units; source viewport gets separate Clip ANDgroup, not AreasOR.",
+    "Bound allcomponent occurrences10000,expandedobjects100000,layers,XML nodes/bytes before cloning. Unique source import does not replace occurrence expansion accounting.",
+    "No autoscale/origin normalization, no generic object editing/redaction/signature preservation. Above/below repeated-call order and laterRotate/Crop/Duplicate snapshot semantics need actual tests."
+  ],
+  "remainingChecks": [
+    "Actual generated XML/current published native/PDF/Java oracles after freeze; this is not implementation signoff.",
+    "Quarterrotation around currentorigin must explicitly define posttranslation so physicalorigin retained; width/height swap alone is not sufficient.",
+    "Existing clip128groups/128Areas limits still apply after appended viewport; negative unsupported input must fail before output."
+  ],
+  "sha256": {
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/PageEntry.java": "5f13e510c7a0ab01bf5224ea41034c70201357a3aad5d186d41f0ae54217bae8",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java": "5300938ff4c19e414263131e846501ef90de7b172f0d9857760e40666139bdd2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "case": "physical-only",
+      "nativeAnalyticMaxError": 0,
+      "pdfAnalyticInteriorMaxError": {
+        "pdftocairo": 0,
+        "pdftoppm": 1
+      },
+      "retainedHostGlobalApplication": true,
+      "sourcePhysicalAndApplicationIntersection": true,
+      "analyticalPixels": 92724
+    },
+    {
+      "case": "empty-intersection",
+      "nativeAnalyticMaxError": 0,
+      "pdfAnalyticInteriorMaxError": {
+        "pdftocairo": 0,
+        "pdftoppm": 0
+      },
+      "retainedHostGlobalApplication": true,
+      "sourcePhysicalAndApplicationIntersection": true,
+      "analyticalPixels": 92724
+    }
+  ]
+}

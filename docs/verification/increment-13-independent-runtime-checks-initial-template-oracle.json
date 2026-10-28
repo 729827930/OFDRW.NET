@@ -1,0 +1,23 @@
+{
+  "analytical": [],
+  "text": [],
+  "negatives": [],
+  "passed": false,
+  "failure": "AssertionError(('above', np.int64(210)))",
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above.ofd",
+        "1",
+        "400",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    }
+  ]
+}

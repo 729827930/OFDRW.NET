@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "scope": "Independent FontTools decoded glyph control points and actual old/newOFD clip controls; bothfonts and sourceTextCode unchanged. Correct world geometry does not imply rotation-invariant finite raster edge ties. ExtraTTF90/180exactfalse retained.",
+  "records": [
+    {
+      "angle": 90,
+      "fontBinaryAndTextCodeExact": true,
+      "glyphControlPointsChecked": 225,
+      "maxWorldGlyphControlErrorMm": 1.4210854715202004e-14,
+      "clipControlPointsChecked": 16,
+      "maxWorldClipControlErrorMm": 0,
+      "originalGray128Metric": {
+        "iou": 1.0,
+        "outside1px": 0.0,
+        "passed": true
+      },
+      "maskInterpretation": "Color-filled background dominates globalgray128mask; this does not replace the explicit nativebyteidentity failure or prove glyphquality."
+    },
+    {
+      "angle": 180,
+      "fontBinaryAndTextCodeExact": true,
+      "glyphControlPointsChecked": 225,
+      "maxWorldGlyphControlErrorMm": 1.4210854715202004e-14,
+      "clipControlPointsChecked": 16,
+      "maxWorldClipControlErrorMm": 0,
+      "originalGray128Metric": {
+        "iou": 1.0,
+        "outside1px": 0.0,
+        "passed": true
+      },
+      "maskInterpretation": "Color-filled background dominates globalgray128mask; this does not replace the explicit nativebyteidentity failure or prove glyphquality."
+    },
+    {
+      "angle": 270,
+      "fontBinaryAndTextCodeExact": true,
+      "glyphControlPointsChecked": 225,
+      "maxWorldGlyphControlErrorMm": 1.4210854715202004e-14,
+      "clipControlPointsChecked": 16,
+      "maxWorldClipControlErrorMm": 0,
+      "originalGray128Metric": {
+        "iou": 1.0,
+        "outside1px": 0.0,
+        "passed": true
+      },
+      "maskInterpretation": "Color-filled background dominates globalgray128mask; this does not replace the explicit nativebyteidentity failure or prove glyphquality."
+    }
+  ]
+}

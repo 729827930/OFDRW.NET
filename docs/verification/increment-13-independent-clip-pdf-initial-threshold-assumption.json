@@ -1,0 +1,8 @@
+{
+  "productFailure": false,
+  "reason": "Reviewer applied text gray128 mask to colored alpha clip image. Source and rotated image both have zero below128pixels, so IoU undefined; no failed geometry signal. New colored-clip comparisons use pre-existing stage10 threshold245, retaining original rich128gate unchanged.",
+  "firstSourceGrayExtrema": [
+    149,
+    255
+  ]
+}

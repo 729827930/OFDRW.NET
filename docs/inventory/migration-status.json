@@ -24,7 +24,7 @@
     },
     "ofdrw-tool": {
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending."
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending."
     },
     "ofdrw-layout": {
       "status": "Partial",
@@ -1616,7 +1616,7 @@
       "target_symbols": [
         "OfdMerger"
       ],
-      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending.",
+      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/SeventhTests.cs",
@@ -1632,6 +1632,28 @@
             "Limits",
             "Files",
             "TemplateArea"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirteenthTests.cs",
+          "test_functions": [
+            "Rotations",
+            "CropOrder",
+            "Overlay",
+            "Templates",
+            "Clips",
+            "Unsupported",
+            "Bounds",
+            "BinaryExtension",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_composition.py",
+          "test_functions": [
+            "read",
+            "metric",
+            "plan"
           ]
         }
       ],
@@ -1847,7 +1869,7 @@
         "RemovePages",
         "Build"
       ],
-      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending.",
+      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/TwelfthTests.cs",

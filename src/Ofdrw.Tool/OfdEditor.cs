@@ -5,13 +5,13 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null);
+public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000);
 /// <summary>Supported page editing into a new single-document package. Pages are1-based;
 /// readers remain caller-owned. Cropping is a viewport change, never redaction.
 /// Declared signatures and unported document semantics reject instead of being silently lost.</summary>
 public sealed class OfdEditor
 {
-    private sealed record Page(OfdReader Reader,int Document,int Number,Box? Crop=null);
+    private sealed record Page(OfdReader Reader,int Document,int Number,Box? Crop=null,PageComposition? Composition=null);
     private readonly List<Page> pages=[];
     private readonly EditLimits limits;
     private readonly MergeLimits merge;
@@ -23,7 +23,7 @@ public sealed class OfdEditor
     public OfdEditor(OfdReader source,int documentIndex=0,DateOnly? modificationDate=null,EditLimits? limits=null)
     {
         ArgumentNullException.ThrowIfNull(source);this.limits=limits??new();merge=this.limits.Merge??new();
-        if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||this.limits.MaxComponentInstances<=0||this.limits.MaxExpandedObjects<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
         Signed(source);var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
         modified=modificationDate??DateOnly.FromDateTime(DateTime.UtcNow);metadata=source.Root.Documents[documentIndex].Info with{ModificationDate=modified,OriginalModificationDate=null};ValidateMetadata(metadata);
         for(var i=1;i<=count;i++)pages.Add(new(source,documentIndex,i));
@@ -72,8 +72,26 @@ public sealed class OfdEditor
     }
     public OfdEditor CropPage(int number,Box crop)
     {
-        var index=Index(number);var page=pages[index];var area=page.Reader.GetPageArea(page.Number,page.Document);var physical=page.Crop??page.Reader.GetPageBox(page.Number,page.Document);
-        ValidateCrop(physical,crop);_=Cropped(area,crop);Charge(1);pages[index]=page with{Crop=crop};return this;
+        var index=Index(number);var page=pages[index];var area=page.Composition?.Area??page.Reader.GetPageArea(page.Number,page.Document);var physical=page.Composition?.Area.PhysicalBox??page.Crop??page.Reader.GetPageBox(page.Number,page.Document);
+        ValidateCrop(physical,crop);var cropped=Cropped(area,crop);Charge(1);pages[index]=page.Composition is{}composition?page with{Composition=composition with{Area=cropped}}:page with{Crop=crop};return this;
+    }
+    private PageComposition Composition(Page page)
+    {
+        if(page.Composition is{}value)return value;var result=PageComposition.Source(page.Reader,page.Document,page.Number);return page.Crop is{}crop?result with{Area=Cropped(result.Area,crop)}:result;
+    }
+    /// <summary>Rotate all content/templates, clip geometry and area boxes clockwise
+    /// by90/180/270degrees around the current physical top-left;90/270swap width/height.</summary>
+    public OfdEditor RotatePage(int number,int clockwiseDegrees)
+    {
+        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Count);pages[index]=pages[index]with{Composition=value,Crop=null};return this;
+    }
+    /// <summary>Stack an original source page as one complete template/content scene.
+    /// Host Physical/Application canvas and print hints remain; source viewports clip its
+    /// own objects. Original world coordinates plus dx/dy are used without fit/scale.</summary>
+    public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false)
+    {
+        var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
+        if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);Charge(result.Pieces.Count);pages[index]=pages[index]with{Composition=result,Crop=null};return this;
     }
     private static void ValidateCrop(Box physical,Box crop)
     {
@@ -97,6 +115,7 @@ public sealed class OfdEditor
     }
     public OfdPackageBuilder Build()
     {
+        if(pages.Any(p=>p.Composition!=null))return PageComposition.Build(pages.Select(Composition).ToArray(),metadata,limits,merge);
         // Adjacent selections share a source slice; interleaving remains ordered and
         // is still bounded by the unchanged merge source/group/resource budgets.
         var sources=new List<MergeSource>();var numbers=new List<int>();Page? previous=null;

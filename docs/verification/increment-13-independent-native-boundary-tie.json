@@ -1,0 +1,180 @@
+{
+  "scope": "4x4output,8xcenter samples, one black filled rectangle only. Exact binary fraction coordinates; no font, curve, opacity, image or floating irrational scale. Quarter-turn source geometry exact.",
+  "records": [
+    {
+      "case": "exact-sample-center",
+      "epsilon": 0,
+      "allCoordinatesBinaryExact": true,
+      "sourceGray": [
+        [
+          0,
+          255,
+          255,
+          255
+        ],
+        [
+          0,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "rotatedGray": [
+        [
+          255,
+          223,
+          0,
+          32
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "independentRotatedSourceGray": [
+        [
+          255,
+          255,
+          0,
+          0
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "byteExact": false,
+      "unequalPixels": 2,
+      "maxChannel": 32
+    },
+    {
+      "case": "off-center-control",
+      "epsilon": 0.0009765625,
+      "allCoordinatesBinaryExact": true,
+      "sourceGray": [
+        [
+          60,
+          227,
+          255,
+          255
+        ],
+        [
+          32,
+          223,
+          255,
+          255
+        ],
+        [
+          227,
+          251,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "rotatedGray": [
+        [
+          255,
+          227,
+          32,
+          60
+        ],
+        [
+          255,
+          251,
+          223,
+          227
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "independentRotatedSourceGray": [
+        [
+          255,
+          227,
+          32,
+          60
+        ],
+        [
+          255,
+          251,
+          223,
+          227
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "byteExact": true,
+      "unequalPixels": 0,
+      "maxChannel": 0
+    }
+  ],
+  "sourceCodeExplanation": "Scan uses Ceil(min-.5) inclusive first and exclusive last for rows/intersections. At sample-center edges, clockwise quarter-turn swaps which geometric side is inclusive, so finite point-sampled raster need not equal rotated bitmap. Off-boundary control is byteexact. This demonstrates a native boundary classification contributor; does not prove every3TTFpixel exclusively this effect.",
+  "originalExtraTTFExactControlStillFailed": true,
+  "productSourceChanged": false
+}

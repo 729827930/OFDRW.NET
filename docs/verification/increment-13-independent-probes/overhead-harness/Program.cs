@@ -1,0 +1,7 @@
+using System.Text.Json;
+using System.IO.Compression;
+using Ofdrw.Core;
+using Ofdrw.Writer;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+var root=Path.GetFullPath(args[0]);var rgb=new byte[2048*2048*3];new Random(130099).NextBytes(rgb);var writer=new FixedDocumentBuilder(new("owned-overhead",Title:"Owned incompressible RGB control"),new(0,0,128,128));var image=writer.AddRgbImage(2048,2048,rgb);writer.AddPage().AddImage(image,new(0,0,128,128));var file=Path.Combine(root,"incompressible-owned.ofd");writer.Write(file);using var reader=OfdReader.Open(file);var merged=OfdMerger.Build([new(reader)]);using var output=new MemoryStream();merged.Write(output);var compressed=output.Length;output.Position=0;using var zip=new ZipArchive(output,ZipArchiveMode.Read,true);var parts=zip.Entries.Count;var total=zip.Entries.Sum(e=>e.Length);var budget=total+256;var configured=budget+parts*512L;var r=new{scope="Owned valid RGB PNG2048x2048 through frozen stage12 writer/merger. Tests proposed staging archive arithmetic, not unfrozen rotation execution.",compressedBytes=compressed,uncompressedPartBytes=total,parts,customMaxTotalBytes=budget,proposedMaxArchiveBytes=configured,excessBytes=compressed-configured,proposedBoundTooSmall=compressed>configured};File.WriteAllText(Path.Combine(root,"staging-overhead.json"),JsonSerializer.Serialize(r,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(r));

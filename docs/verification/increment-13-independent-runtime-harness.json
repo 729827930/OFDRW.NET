@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "caseName": "above",
+      "fontHashes": [
+        "8C207ABEDB56863BBAA9C4E22EFDE6FAD5E7B6D5150568A306F19B1CD299F703",
+        "BADE59D822652F76E6941AA87B40A87C13D1CC70DB98EDEDB5011127EFAFD1D3"
+      ],
+      "allLayersBody": true,
+      "hostAreaPreserved": true,
+      "exactSourceText": "\u4e2d\u6587AV office"
+    },
+    {
+      "caseName": "behind",
+      "fontHashes": [
+        "8C207ABEDB56863BBAA9C4E22EFDE6FAD5E7B6D5150568A306F19B1CD299F703",
+        "BADE59D822652F76E6941AA87B40A87C13D1CC70DB98EDEDB5011127EFAFD1D3"
+      ],
+      "allLayersBody": true,
+      "hostAreaPreserved": true,
+      "exactSourceText": "AV office\u4e2d\u6587"
+    },
+    {
+      "caseName": "actual-tight5part-incompressible-rotation",
+      "passed": true,
+      "maxTotalBytes": 12590745
+    },
+    {
+      "caseName": "native-stroke-clips-fixture-page1-strokes-quarter-turn",
+      "unequalChannels": 0,
+      "passed": true
+    },
+    {
+      "caseName": "native-text-clips-quarter-turn",
+      "unequalChannels": 0,
+      "passed": true
+    }
+  ]
+}

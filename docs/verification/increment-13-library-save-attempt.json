@@ -1,0 +1,13 @@
+{
+  "orderedFiles": [
+    "artifacts/samples/increment-12/edited.pdf",
+    "artifacts/samples/increment-12/edited.ofd"
+  ],
+  "route": "CurrentLibrarySkillPreparedUploadHelper",
+  "result": "failed-before-preparation",
+  "reason": "hosted apps tools/list request failed: network",
+  "library_file_ids": [],
+  "directFallbackAttempted": false,
+  "otherServiceUsed": false,
+  "state": "File transfer unavailable; no confirmed library save."
+}

@@ -1,0 +1,4 @@
+{
+  "productFailure": false,
+  "reason": "Reviewer initially selected stroke-clip fixturepage1, which contains strokes but no Clips. Actual clip source ispage2. Own harness First() failed before product composition; corrected targetpage selection."
+}

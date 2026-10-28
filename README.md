@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十二批已加入无签章页编辑及整页隐藏文本顺序修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十三批已加入无签章直角旋转和整页叠加；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -13,7 +13,7 @@
 | `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
 | `Ofdrw.Imaging` | 实际受限 8 位 JPEG 解码及 RGB matrix/TRC ICC→sRGB；其余明确失败 |
 | `Ofdrw.Layout` | 真正自动单栏段落换行/分页、字体度量和外伸边界、图片等比布局、基础整行表格/重复表头、多字体字号/RGBA/字间距富文本、整段/孤行寡行分页约束；复杂排版明确未完成 |
-| `Ofdrw.Tool` | 多 OFD 合并及无签章页删除/移动/重排/复制/插入/受限裁剪、元数据更新；作用域资源/模板/ID/路径重绑定；签章或未实现语义明确拒绝 |
+| `Ofdrw.Tool` | 多 OFD 合并及无签章页删除/移动/重排/复制/插入/受限裁剪、直角旋转/整页叠加及元数据更新；作用域资源/模板/ID/路径重绑定；签章或未实现语义明确拒绝 |
 | `Ofdrw.Reader` | 多文档选择、一开始的页码、模板尺寸继承、文档/页面资源目录、字体/图片原始字节、绘制参数继承、混合对象顺序和字面文本抽取 |
 | `Ofdrw.Writer` | 新建多页 OFD、模板、固定坐标文字、路径、内嵌 RGB PNG、继承绘制参数、字体名称引用、唯一 ID 和保护已有文件 |
 | `Ofdrw.Converter` | 实际 OFD→PDF1.7：Form 矢量轮廓及隐藏 Type3/Unicode 文本、描边/弧线、选定复合裁剪、PNG/JPEG；受支持范围内可搜索，未支持内容明确拒绝 |
@@ -68,10 +68,11 @@ Console.WriteLine(string.Concat(reader.ExtractText()));
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 202 项回归、23 步发布目录验收、28 个原生栅格/弧线检查、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 211 项回归、23 步发布目录验收、28 个原生栅格/弧线检查、17 个自动布局检查，以及既有 35/98/51/16 项合并/图片/PDF/绘制回归。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
 
+- [第十三批直角旋转、整页叠加与覆盖率诊断](docs/INCREMENT-13.md)
 - [第十二批无签章页编辑、复制文本顺序修复及Splash原因对照](docs/INCREMENT-12.md)
 - [第十一批富文本、Cairo相位修复及仍未通过的Splash像素诊断](docs/INCREMENT-11.md)
 - [第十批段落分页约束、原生描边/复杂裁剪与已知渲染器差异](docs/INCREMENT-10.md)
@@ -137,7 +138,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- layout-text licensed.otf pr
 dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layout.ofd artifacts/layout.pdf
 ```
 
-样品自动生成五页，包含真实中文段落、按比例放置的图片和跨页重复表头的基础表格；同样正文改变纸宽后为5页/57行与3页/29行，文字完整保留。当前流式文字是明确的未整形 Latin/Han 子集，尚无复杂整形、富文本混排、浮动、多栏和完整断行规则。`LineSpacing` 是最小字号倍率，其他尺寸用毫米。OFD/PDF 布局路径通过独立验收；第八批原生小字失败诊断已在第九批通过原门槛，原输入和参考像素完全相同，旧失败证据保留。Type3 字形/Unicode 不等于原字体二进制嵌入。
+样品自动生成五页，包含真实中文段落、按比例放置的图片和跨页重复表头的基础表格；同样正文改变纸宽后为5页/57行与3页/29行，文字完整保留。当前流式文字是明确的未整形 Latin/Han 子集，尚无复杂整形、完整复杂排版、浮动、多栏和完整断行规则。`LineSpacing` 是最小字号倍率，其他尺寸用毫米。OFD/PDF 布局路径通过独立验收；第八批原生小字失败诊断已在第九批通过原门槛，原输入和参考像素完全相同，旧失败证据保留。Type3 字形/Unicode 不等于原字体二进制嵌入。
 
 自动布局样品在 `artifacts/samples/increment-08/layout.ofd`、`layout.pdf` 和五页 `layout-N.png`；其 `diagnostics` 保留原始失败历史。最新修复后的持久样品在 `artifacts/samples/increment-09/`：窄版/宽版 OFD、PDF、原生 PNG 和同一 FreeType/Poppler 参考，以及填充/旋转弧线、CFF/TTF 分数像素位置样品。旧样品全部保留。Windows/macOS、完整视觉/布局/签章互操作仍未验收。
 
@@ -147,3 +148,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 
 `edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...]` 已实际实现无签章页操作，JSON示例、严格页码规则、预算与验证见[第十二批](docs/INCREMENT-12.md)。输出保护已有文件；带签输入明确拒绝。裁剪/删页不是脱敏，未用资源及裁剪外文字可能仍能取回。PDF隐藏Unicode层已按整页源顺序排队，修复pypdf富文本误插换行；PDF仍未标记结构，不承诺PDF/UA或通用几何阅读顺序。宽版Splash1×仍为0.943089<0.95，报告保持false。
+
+
+`edit-ofd` 新增 `rotate`（degrees90/180/270）与 `overlay`（显式source/sourcePage、dx/dy、behind）操作。实际转动OFD对象/模板/裁剪与四类页框，整页叠放保留目标Physical/Application画布；具体坐标、上游差异和六页验证见[第十三批](docs/INCREMENT-13.md)。这仍是受限新文档编辑，不是通用对象/注释编辑或签章有效性保留。当前Library附件传递连接失败，没有确认的library_file_id；已验证PDF/OFD与恢复包保留在本地artifacts。

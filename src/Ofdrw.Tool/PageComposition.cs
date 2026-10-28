@@ -1,0 +1,136 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+using Ofdrw.Core;
+using Ofdrw.Packaging;
+using Ofdrw.Reader;
+
+namespace Ofdrw.Tool;
+
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports);
+internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
+{
+    internal static PageComposition Source(OfdReader reader,int document,int page)
+    {
+        var area=reader.GetPageArea(page,document);var physical=reader.GetPageBox(page,document);ValidateBox(physical);
+        var clips=new List<Box>{physical};if(area.ApplicationBox is{}app){ValidateBox(app);clips.Add(app);}
+        return new(area with{PhysicalBox=physical},[new(reader,document,page,AffineMatrix.Identity,clips.ToArray())]);
+    }
+    private static void ValidateBox(Box box)
+    {
+        box.Validate();if(box.Width<.01||box.Height<.01||box.Width>5000||box.Height>5000||new[]{box.X,box.Y,box.X+box.Width,box.Y+box.Height}.Any(v=>!double.IsFinite(v)||Math.Abs(v)>1e9))throw new NotSupportedException("Composed page geometry exceeds supported bounds.");
+    }
+    internal static Box Map(Box box,AffineMatrix matrix)
+    {
+        var points=new[]{new Point(box.X,box.Y),new Point(box.X+box.Width,box.Y),new Point(box.X,box.Y+box.Height),new Point(box.X+box.Width,box.Y+box.Height)}.Select(matrix.Transform).ToArray();
+        var x=points.Min(p=>p.X);var y=points.Min(p=>p.Y);var result=new Box(x,y,points.Max(p=>p.X)-x,points.Max(p=>p.Y)-y);result.Validate();return result;
+    }
+    internal PageComposition Rotate(int degrees)
+    {
+        var b=Area.PhysicalBox!.Value;
+        var matrix=degrees switch
+        {
+            90=>new AffineMatrix(0,1,-1,0,b.X+b.Y+b.Height,b.Y-b.X),
+            180=>new(-1,0,0,-1,2*b.X+b.Width,2*b.Y+b.Height),
+            270=>new(0,-1,1,0,b.X-b.Y,b.Y+b.X+b.Width),
+            _=>throw new ArgumentOutOfRangeException(nameof(degrees),"Rotation requires90,180or270clockwise degrees.")
+        };
+        Box? MapArea(Box? box)=>box is{}v?Map(v,matrix):null;
+        var area=new PageArea(MapArea(Area.PhysicalBox),MapArea(Area.ApplicationBox),MapArea(Area.ContentBox),MapArea(Area.BleedBox));ValidateBox(area.PhysicalBox!.Value);
+        return new(area,Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray()}).ToArray());
+    }
+    internal PageComposition Overlay(PageComposition source,double dx,double dy,bool behind)
+    {
+        if(!double.IsFinite(dx)||!double.IsFinite(dy)||Math.Abs(dx)>1e6||Math.Abs(dy)>1e6)throw new ArgumentOutOfRangeException(nameof(dx),"Overlay translation must be finite and bounded.");
+        var matrix=new AffineMatrix(1,0,0,1,dx,dy);var pieces=source.Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray()});
+        return new(Area,(behind?pieces.Concat(Pieces):Pieces.Concat(pieces)).ToArray());
+    }
+    internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits)
+    {
+        if(pages.Count<1||pages.Count>limits.MaxPages)throw new InvalidDataException("Composition page count limit exceeded.");
+        var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
+        foreach(var page in pages)foreach(var piece in page.Pieces)
+        {
+            if(++instances>edit.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");
+            var key=(piece.Reader,piece.Document,piece.Number);if(keys.ContainsKey(key))continue;
+            if(imports.Count>=limits.MaxPages)throw new InvalidDataException("Composition unique input page count exceeds merge limit.");keys.Add(key,imports.Count+1);imports.Add(key);
+        }
+        var sources=new List<MergeSource>();var selected=new List<int>();(OfdReader Reader,int Document,int Number)? previous=null;
+        void Flush(){if(previous is{}v){sources.Add(new(v.Reader,v.Document,selected.ToArray()));selected.Clear();}}
+        foreach(var v in imports){if(previous is{}old&&(!ReferenceEquals(old.Reader,v.Reader)||old.Document!=v.Document))Flush();selected.Add(v.Number);previous=v;}Flush();
+        var imported=OfdMerger.Build(sources,limits:limits);using var buffer=new MemoryStream();imported.Write(buffer);buffer.Position=0;
+        // Deflate may expand incompressible bytes. Staging permits bounded codec/header
+        // overhead even with small custom part counts; raw/output budgets stay unchanged.
+        var archiveLimit=checked(limits.MaxTotalBytes+limits.MaxTotalBytes/16+limits.MaxParts*1024L+65536);
+        using var reader=OfdReader.Open(buffer,new PackageLimits{MaxArchiveBytes=archiveLimit,MaxEntryBytes=limits.MaxPartBytes,MaxTotalUncompressedBytes=limits.MaxTotalBytes,MaxEntries=limits.MaxParts});
+        var document=reader.GetDocument();var id=document.MaxUnitId;OfdId Next()=>new(checked(++id));
+        var result=new OfdPackageBuilder();using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);long bytes=0;var parts=0;long nodes=0,expandedNodes=0;long objects=0,layers=0;
+        void Add(string name,byte[] data)
+        {
+            if(++parts>limits.MaxParts||data.LongLength>limits.MaxPartBytes||data.LongLength>limits.MaxTotalBytes-bytes)throw new InvalidDataException("Composition part/byte limit exceeded.");bytes+=data.LongLength;
+            var path=Encoding.UTF8.GetBytes(name);Span<byte> lengths=stackalloc byte[12];BinaryPrimitives.WriteInt32BigEndian(lengths,path.Length);BinaryPrimitives.WriteInt64BigEndian(lengths[4..],data.LongLength);hash.AppendData(lengths);hash.AppendData(path);hash.AppendData(data);result.AddPart(name,data);
+        }
+        void AddXml(string name,XDocument xml)
+        {
+            nodes+=xml.Descendants().LongCount();if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");
+            var root=new XElement(xml.Root!);root.DescendantsAndSelf().Attributes().Where(a=>a.IsNamespaceDeclaration).Remove();Add(name,OfdXml.Serialize(OfdXml.Document(root)));
+        }
+        foreach(var name in reader.Parts.Where(n=>n.StartsWith("Doc_0/Res/",StringComparison.Ordinal)||n.StartsWith("Doc_0/Resources/",StringComparison.Ordinal)))
+        {var data=reader.ReadPart(name,Math.Min(limits.MaxPartBytes,limits.MaxTotalBytes-bytes));if(name.StartsWith("Doc_0/Resources/",StringComparison.Ordinal))nodes+=reader.ReadXmlPart(name).Descendants().LongCount();if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");Add(name,data);}
+        var outputPages=new List<PageReference>();
+        foreach(var page in pages)
+        {
+            var content=OfdXml.Element("Content");
+            foreach(var piece in page.Pieces)
+            {
+                var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
+                var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
+                foreach(var source in sequence)
+                {
+                    // Fixed common Type preserves whole-source scene order after Reader's Type sort.
+                    var layer=OfdXml.Element("Layer",new XAttribute("ID",Next()),new XAttribute("Type","Body"),source.Layer.DrawParameter is{}dp?new XAttribute("DrawParam",dp):null);
+                    foreach(var graphic in source.Layer.Objects)
+                    {
+                        var xml=graphic.ToXml();expandedNodes+=xml.DescendantsAndSelf().LongCount()+piece.Viewports.Count*4L+1;if(expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition expanded XML node limit exceeded.");
+                        Transform(xml,piece);xml.SetAttributeValue("ID",Next());layer.Add(xml);
+                    }
+                    content.Add(layer);
+                }
+            }
+            var path=$"Doc_0/Pages/Page_{outputPages.Count}/Content.xml";var area=page.Area;
+            var root=OfdXml.Element("Page",OfdXml.Element("Area",area.PhysicalBox is{}pb?OfdXml.Element("PhysicalBox",pb):null,area.ApplicationBox is{}ab?OfdXml.Element("ApplicationBox",ab):null,area.ContentBox is{}cb?OfdXml.Element("ContentBox",cb):null,area.BleedBox is{}bb?OfdXml.Element("BleedBox",bb):null),content);
+            outputPages.Add(new(Next(),path[6..]));AddXml(path,OfdXml.Document(root));
+        }
+        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p)).ToXml());
+        var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
+        var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
+        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());return result;
+    }
+    private static void Transform(XElement graphic,PagePiece piece)
+    {
+        var before=Box.Parse(graphic.RequireAttribute("Boundary"));var after=Map(before,piece.Transform);var original=graphic.Attribute("CTM")is{}ctm?AffineMatrix.Parse(ctm.Value):AffineMatrix.Identity;
+        var move=new AffineMatrix(1,0,0,1,before.X,before.Y).Then(piece.Transform).Then(new(1,0,0,1,-after.X,-after.Y));
+        graphic.SetAttributeValue("Boundary",after);graphic.SetAttributeValue("CTM",original.Then(move));
+        var clips=graphic.Element(OfdXml.Namespace+"Clips");
+        if(clips==null){clips=OfdXml.Element("Clips");graphic.Add(clips);}
+        var trans=clips.Attribute("TransFlag")is{}flag&&XmlConvert.ToBoolean(flag.Value);clips.SetAttributeValue("TransFlag","false");
+        var extra=piece.Viewports.Where(b=>after.X<b.X||after.Y<b.Y||after.X+after.Width>b.X+b.Width||after.Y+after.Height>b.Y+b.Height).ToArray();
+        var groups=clips.Elements(OfdXml.Namespace+"Clip").ToArray();if(groups.Length+extra.Length>128)throw new InvalidDataException("Composition clip-group limit exceeded.");
+        foreach(var group in groups)
+        {
+            var areas=group.Elements(OfdXml.Namespace+"Area").ToArray();if(areas.Length is <1 or >128)throw new InvalidDataException("Composition clip-area count outside limits.");
+            foreach(var area in areas)
+            {
+                var matrix=area.Attribute("CTM")is{}a?AffineMatrix.Parse(a.Value):AffineMatrix.Identity;if(trans)matrix=matrix.Then(original);area.SetAttributeValue("CTM",matrix.Then(move));
+            }
+        }
+        foreach(var box in extra)
+        {
+            var x=box.X-after.X;var y=box.Y-after.Y;var path=new PathData([new("S",x,y),new("L",x+box.Width,y),new("L",x+box.Width,y+box.Height),new("L",x,y+box.Height),new("C")]);
+            clips.Add(OfdXml.Element("Clip",OfdXml.Element("Area",OfdXml.Element("Path",new XAttribute("Stroke","false"),new XAttribute("Fill","true"),OfdXml.Element("AbbreviatedData",path)))));
+        }
+        if(!clips.HasElements)clips.Remove();
+    }
+}

@@ -1,0 +1,259 @@
+{
+  "analytical": [
+    {
+      "case": "above",
+      "analyticalInteriorPixels": 91480,
+      "nativeMaxChannelError": 0,
+      "hostApplicationAndSourceApplicationClipped": true,
+      "templateForegroundZOrder": true,
+      "layerDrawParamFillRGBAResolved": true,
+      "pdftocairoAnalyticInteriorMaxError": 0,
+      "pdftoppmAnalyticInteriorMaxError": 1
+    },
+    {
+      "case": "behind",
+      "analyticalInteriorPixels": 91480,
+      "nativeMaxChannelError": 0,
+      "hostApplicationAndSourceApplicationClipped": true,
+      "templateForegroundZOrder": true,
+      "layerDrawParamFillRGBAResolved": true,
+      "pdftocairoAnalyticInteriorMaxError": 0,
+      "pdftoppmAnalyticInteriorMaxError": 0
+    }
+  ],
+  "text": [
+    {
+      "case": "above",
+      "exactLogicalIncludingSpaces": [
+        "中文AV office"
+      ],
+      "worldOrigins": [
+        [
+          28.0,
+          45.0
+        ],
+        [
+          52.0,
+          52.0
+        ]
+      ],
+      "maximumMmError": 0.0
+    },
+    {
+      "case": "behind",
+      "exactLogicalIncludingSpaces": [
+        "AV office中文"
+      ],
+      "worldOrigins": [
+        [
+          52.0,
+          52.0
+        ],
+        [
+          28.0,
+          45.0
+        ]
+      ],
+      "maximumMmError": 0.0
+    }
+  ],
+  "negatives": [
+    {
+      "index": 0,
+      "noOutput": true
+    },
+    {
+      "index": 1,
+      "noOutput": true
+    },
+    {
+      "index": 2,
+      "noOutput": true
+    },
+    {
+      "index": 3,
+      "noOutput": true
+    },
+    {
+      "index": 4,
+      "noOutput": true
+    },
+    {
+      "index": 5,
+      "noOutput": true
+    }
+  ],
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above.ofd",
+        "1",
+        "400",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/above-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind.ofd",
+        "1",
+        "400",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/behind-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-0.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Rotation requires90,180or270clockwise degrees. (Parameter 'degrees')"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-1.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Rotation requires90,180or270clockwise degrees. (Parameter 'degrees')"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-2.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "The requested operation requires an element of type 'Boolean', but the target element has type 'String'."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-3.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Overlay translation must be finite and bounded. (Parameter 'dx')"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-4.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unknown/duplicate edit property: scale"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/negative-5.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/host.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-13/independent/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')"
+    }
+  ]
+}
