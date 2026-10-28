@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "final-review.json",
+      "bytes": 10777,
+      "sha256": "e894cd2242c3fed288fb4d237337a32befe2057e38fdb0f9bf37fd18f2bab3b1"
+    },
+    {
+      "path": "runtime-source-review.json",
+      "bytes": 6701,
+      "sha256": "52a201c9c45947c66f60de67b819c42881b61c862cfce74c85176c5d06712edc"
+    },
+    {
+      "path": "preserve-script.json",
+      "bytes": 1581,
+      "sha256": "d27ffc82ee13f7a79cfb1b8b80ac8c100f7e5dd94569103a047cee1203222b1c"
+    },
+    {
+      "path": "public-sample-checks.json",
+      "bytes": 1270,
+      "sha256": "4ec03a18ed9941a69bc74f94a2913539376bf1c25f575814afc96f998b03d5a8"
+    },
+    {
+      "path": "tests-final.xml",
+      "bytes": 36607,
+      "sha256": "35a06e9aa97bb0b00bfa3eaa064f15b5c7926761034548be3c9a2c22ddfee6c3"
+    },
+    {
+      "path": "tests-final.log",
+      "bytes": 20318,
+      "sha256": "773c5fe712a71bf98842908b5fa014f6f345b545ff6e0a1d97d4667b8b0c74ff"
+    },
+    {
+      "path": "final/api-checks.json",
+      "bytes": 3312,
+      "sha256": "728bd1cb128a00b25774f738b50f6016d0739fd9aeff3b3c8eded5d46d4b45f4"
+    },
+    {
+      "path": "final/resource-fix-checks.json",
+      "bytes": 2085,
+      "sha256": "5f8b5e487060e7101a07921a09f970fafdcf06975e51e210c195f21cfbbb43c5"
+    },
+    {
+      "path": "cli-checks.json",
+      "bytes": 12392,
+      "sha256": "74235355b4a9421dfd62128f5f328eda5ed8650401e14b8ebd3b7c75032fcdae"
+    },
+    {
+      "path": "raw-graph-before.json",
+      "bytes": 247,
+      "sha256": "5f2ee1a42518c61fcf8d3dad2391fb8e2f616710021fde81a1d932bca5640dff"
+    },
+    {
+      "path": "proposal-review.json",
+      "bytes": 4536,
+      "sha256": "56b5bb52dc86f3619baa9c096b5ff56e83855b6f59998fe8dcfa25019542dc33"
+    },
+    {
+      "path": "prepare_inputs.py",
+      "bytes": 4487,
+      "sha256": "dd2c9e3871e8cca3d2ea17602d3017779eec375c3867cd24d0ebce7448c06445"
+    },
+    {
+      "path": "cli_checks.py",
+      "bytes": 2426,
+      "sha256": "180b0503768504b7366cf6a8e20fd29a6437cef3b82203ef5d106792441622de"
+    },
+    {
+      "path": "harness/Program.cs",
+      "bytes": 6265,
+      "sha256": "26f03b2e0ea591cc192aee3909fd8570d59705e55b475d628dbfd4634f7969be"
+    },
+    {
+      "path": "harness/harness.csproj",
+      "bytes": 987,
+      "sha256": "9d447ba16f727b24ae02bee7294c12a0ea111658de15638b1326b410bfa4adba"
+    },
+    {
+      "path": "harness/RawGraphBefore.cs.txt",
+      "bytes": 485,
+      "sha256": "4730588608de373f829d319feda2e86af6af28697e8642be5cdc1ba22984cbc7"
+    },
+    {
+      "path": "resource-probe/Program.cs",
+      "bytes": 1979,
+      "sha256": "c3f7b34e87a41088a20811eb295b30153fa47004eaa7952f71faa3276fa1eec8"
+    },
+    {
+      "path": "resource-probe/resource-probe.csproj",
+      "bytes": 987,
+      "sha256": "9d447ba16f727b24ae02bee7294c12a0ea111658de15638b1326b410bfa4adba"
+    },
+    {
+      "path": "authored-original/RawGraphBefore.cs",
+      "bytes": 485,
+      "sha256": "4730588608de373f829d319feda2e86af6af28697e8642be5cdc1ba22984cbc7"
+    },
+    {
+      "path": "preserve_sandbox.py",
+      "bytes": 3560,
+      "sha256": "1d6c855756abbaf710056c293e83f91db1dc6791c3c6d01d07f6f52a01e317b3"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "separate supported rectangle annotations carried by ordered merge and basic page editing; no annotation composition/rotation/general appearances/signing/redaction claim",
+  "data": "Self-generated authored text/pixels plus unchanged audited OFL LayoutCJK font; no personal data",
+  "fontSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "expectedAnnotationRemarks": [
+    [
+      "B-第一条 中文注释",
+      "B-第二条 rectangle order"
+    ],
+    [
+      "A-第一条 中文注释",
+      "A-第二条 rectangle order"
+    ],
+    [
+      "A-非零页面原点"
+    ],
+    [
+      "B-非零页面原点"
+    ]
+  ],
+  "expectedLogicalText": [
+    "OFDRW.NET中文测试",
+    "OFDRW.NET中文测试",
+    "OFDRW.NET测试中文",
+    "OFDRW.NET测试中文"
+  ],
+  "files": [
+    {
+      "path": "source-a.ofd",
+      "bytes": 100914,
+      "sha256": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5"
+    },
+    {
+      "path": "source-b.ofd",
+      "bytes": 100913,
+      "sha256": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71"
+    },
+    {
+      "path": "edit-plan.json",
+      "bytes": 711,
+      "sha256": "3221bc3394c8d94414608b9184c39733d0280e079ac910cc3fb3420372eb3321"
+    },
+    {
+      "path": "merged.ofd",
+      "bytes": 104825,
+      "sha256": "825f81a12aa6370b256521303241cdcc87bf1e320ac90d14b286a18184af6b52"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 104899,
+      "sha256": "394f07845657bed5093852e063b358c1c588312c19aaec91f0ed40d55c9015f4"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 34803,
+      "sha256": "80726227015ea8779afb5790899577002c303cd79e782d10e0e13b75cf419693"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 851,
+      "sha256": "733c2bd7121b5dd2b029a4db3cfea6a998df43fe00a772528fb205f07bc88ade"
+    },
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    }
+  ]
+}

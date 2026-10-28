@@ -7,6 +7,16 @@ namespace Ofdrw.Reader;
 public sealed partial class OfdReader
 {
     private readonly Dictionary<int,IReadOnlyList<AnnotationPage>> annotations=[];
+    private sealed record DefinitionGraph(IReadOnlyList<string> Parts,IReadOnlyList<string> Resources);
+    private readonly Dictionary<int,DefinitionGraph> definitionGraphs=[];
+    private readonly Dictionary<int,HashSet<OfdId>> definitionIds=[];
+    private sealed class PartDefinitions(long nodes,IReadOnlyList<string> rawIds)
+    {
+        internal readonly long Nodes=nodes;
+        internal readonly IReadOnlyList<string> RawIds=rawIds;
+        internal IReadOnlyList<OfdId>? Ids;
+    }
+    private readonly Dictionary<string,PartDefinitions> partDefinitions=new(StringComparer.Ordinal);
     /// <summary>Strict supported Path rectangle annotations in index and per-page drawing order. Missing/malformed parts never disappear silently.</summary>
     public IReadOnlyList<AnnotationPage> GetAnnotations(int documentIndex=0)
     {
@@ -17,12 +27,17 @@ public sealed partial class OfdReader
         if(pointers.Length==0){var none=Array.AsReadOnly(Array.Empty<AnnotationPage>());annotations.Add(documentIndex,none);return none;}
         PathAnnotation.Check(pointers[0],"","",true);
         var index=PackagePath.Resolve(PackagePath.Directory(GetDocumentPath(documentIndex)),pointers[0].Value.Trim());
-        var occupied=GetDefinitionParts(documentIndex).ToHashSet(StringComparer.Ordinal);
-        void BinaryPaths(ResourceCatalog catalog){foreach(var resource in catalog.Resources)if(resource.DataPath is{}path)occupied.Add(path);}
-        BinaryPaths(GetResources(documentIndex));for(var i=1;i<=document.Pages.Count;i++)BinaryPaths(GetPageResources(i,documentIndex));foreach(var t in document.Templates)BinaryPaths(GetTemplateResources(t.Id,documentIndex));
+        var graph=GetDefinitionGraph(documentIndex);var occupied=graph.Parts.ToHashSet(StringComparer.Ordinal);var ids=GetDefinitionIds(documentIndex);
+        // Visit raw descriptors once per physical resource part. This includes shadowed binary references
+        // without constructing/flattening every page/template scope merely to find aliases.
+        foreach(var path in graph.Resources)
+        {
+            var resources=LoadResourceDocument(path);var directory=PackagePath.Directory(path);resourceBudget.Reference(directory,resources.BaseLocation);var basis=PackagePath.ResolveDirectory(directory,resources.BaseLocation);
+            foreach(var descriptor in resources.Resources){resourceBudget.Visit(1);if(descriptor.DataFile is{}file){resourceBudget.Reference(basis,file);occupied.Add(PackagePath.Resolve(basis,file));}}
+        }
         if(index=="OFD.xml"||occupied.Contains(index))throw new InvalidDataException("Annotation index aliases a document part.");
         var xml=ReadXmlPart(index).Root!;if(xml.Name!=OfdXml.Namespace+"Annotations")throw new InvalidDataException("Expected Annotations index.");
-        Collection(xml,"Page");var pageIds=new HashSet<OfdId>();var paths=new HashSet<string>(StringComparer.Ordinal){index};var ids=GetDefinitionIds(documentIndex);var total=0;long metadata=0;
+        Collection(xml,"Page");var pageIds=new HashSet<OfdId>();var paths=new HashSet<string>(StringComparer.Ordinal){index};var total=0;long metadata=0;
         var result=new List<AnnotationPage>();var catalog=GetResources(documentIndex);
         foreach(var page in xml.Elements())
         {
@@ -50,20 +65,42 @@ public sealed partial class OfdReader
     }
     /// <summary>XML definition roles, not filename suffixes: a binary resource named .xml is never parsed as XML.</summary>
     public IReadOnlyList<string> GetDefinitionParts(int documentIndex=0)
+        =>GetDefinitionGraph(documentIndex).Parts;
+    private DefinitionGraph GetDefinitionGraph(int documentIndex)
     {
+        EnsureOpen();if(definitionGraphs.TryGetValue(documentIndex,out var old))return old;
         var document=GetDocument(documentIndex);if(document.Pages.Count>1000||document.Templates.Count>1000)throw new InvalidDataException("Annotation document page/template budget exceeded.");
-        var result=new HashSet<string>(StringComparer.Ordinal){GetDocumentPath(documentIndex)};foreach(var p in GetResourcePaths(documentIndex))result.Add(p);
+        var result=new HashSet<string>(StringComparer.Ordinal){GetDocumentPath(documentIndex)};var resources=new HashSet<string>(GetResourcePaths(documentIndex),StringComparer.Ordinal);result.UnionWith(resources);
         void Page(string path,OfdPage page)
-        {result.Add(path);foreach(var r in page.ResourcePaths)result.Add(PackagePath.Resolve(PackagePath.Directory(path),r));if(result.Count>10000)throw new InvalidDataException("Annotation definition-part limit exceeded.");}
+        {result.Add(path);foreach(var r in LocalResourcePaths(path,page)){result.Add(r);resources.Add(r);}if(result.Count>10000)throw new InvalidDataException("Annotation definition-part limit exceeded.");}
         for(var i=1;i<=document.Pages.Count;i++)Page(GetPagePath(i,documentIndex),GetPage(i,documentIndex));
-        foreach(var t in document.Templates)Page(GetTemplatePath(t.Id,documentIndex),GetTemplate(t.Id,documentIndex));return Array.AsReadOnly(result.ToArray());
+        foreach(var t in document.Templates)Page(GetTemplatePath(t.Id,documentIndex),GetTemplate(t.Id,documentIndex));
+        if(result.Count>10000)throw new InvalidDataException("Annotation definition-part limit exceeded.");
+        var graph=new DefinitionGraph(Array.AsReadOnly(result.ToArray()),Array.AsReadOnly(resources.ToArray()));definitionGraphs.Add(documentIndex,graph);return graph;
     }
     /// <summary>Known document/page/template/resource definition IDs; scoped duplicate resource IDs are retained as one occupied value.</summary>
     public HashSet<OfdId> GetDefinitionIds(int documentIndex=0)
     {
+        EnsureOpen();if(definitionIds.TryGetValue(documentIndex,out var cached)){resourceBudget.Visit(cached.Count);return new(cached);}
         var ids=new HashSet<OfdId>();long nodes=0;
-        foreach(var path in GetDefinitionParts(documentIndex))foreach(var e in ReadXmlPart(path).Root!.DescendantsAndSelf())
-        {if(++nodes>1000000)throw new InvalidDataException("Annotation XML definition budget exceeded.");if(e.Attribute("ID")is{}id)ids.Add(OfdId.Parse(id.Value));}
-        return ids;
+        var graph=GetDefinitionGraph(documentIndex);var resources=graph.Resources.ToHashSet(StringComparer.Ordinal);
+        foreach(var path in graph.Parts)
+        {
+            if(resources.Contains(path))_=LoadResourceDocument(path);
+            var part=partDefinitions.TryGetValue(path,out var old)?old:CacheDefinitionIds(path,ReadXmlPart(path),true);
+            nodes+=part.Nodes;if(nodes>1000000)throw new InvalidDataException("Annotation XML definition budget exceeded.");
+            if(part.Ids==null){resourceBudget.Visit(part.RawIds.Count);part.Ids=Array.AsReadOnly(part.RawIds.Select(OfdId.Parse).ToArray());}
+            resourceBudget.Visit(part.Ids.Count);ids.UnionWith(part.Ids);
+        }
+        resourceBudget.Visit(ids.Count);definitionIds.Add(documentIndex,ids);return new(ids);
+    }
+    private PartDefinitions CacheDefinitionIds(string path,XDocument xml,bool chargeNodes)
+    {
+        if(partDefinitions.TryGetValue(path,out var old))return old;var root=xml.Root!;var nodes=root.DescendantsAndSelf().LongCount();
+        if(chargeNodes)resourceBudget.Xml(nodes);var count=root.DescendantsAndSelf().Count(e=>e.Attribute("ID")!=null);resourceBudget.Visit(count);
+        // Keep opaque extension IDs lexical in the general resource snapshot. Numeric interpretation
+        // belongs to the explicitly requested strict OFD definition graph, not basic catalog reading.
+        var ids=Array.AsReadOnly(root.DescendantsAndSelf().Where(e=>e.Attribute("ID")!=null).Select(e=>e.RequireAttribute("ID")).ToArray());
+        var result=new PartDefinitions(nodes,ids);partDefinitions.Add(path,result);return result;
     }
 }

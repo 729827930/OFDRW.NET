@@ -1,0 +1,190 @@
+{
+  "reviewer": "same gpt-6.1-sol independent read-only",
+  "base": "4cd45b9214a884c0babd43b0ce5e669f472621e5",
+  "boundedScopeSignoff": true,
+  "outstandingActionableProductFindings": [],
+  "runtimeEvidence": {
+    "report": "runtime-source-review.json",
+    "independentTests": {
+      "passed": 261,
+      "total": 261,
+      "package": "artifacts/local-increment-19/packaged/published",
+      "latest1000PageGuardIncluded": false
+    },
+    "positiveApiAssertions": 23,
+    "typedRefusals": 11,
+    "publishedCliCommands": 18,
+    "independentAnalyticPixels": 1200,
+    "maxChannelError": 1,
+    "resourceBudgetFixAndOpaqueCompatibilityVerified": true
+  },
+  "finalDeltaReview": {
+    "sourceGuardReviewed": true,
+    "change": "Reject output with nonempty separate annotation index when page count exceeds1000, matching strict reader definition graph ceiling; no shape/position/renderer change.",
+    "currentMainTests": 261,
+    "currentMainPublishedChecks": 23,
+    "currentPackage": "artifacts/local-increment-19/final-publish/published",
+    "independentRuntimeRepeatedAfterGuard": false,
+    "note": "Existing valid runtime evidence remains applicable; added1001-page refusal was verified by main unit case, independently reviewed statically here. Do not label own earlier261 as containing that later regression.",
+    "changedSinceOwnRuntime": {
+      "src/Ofdrw.Tool/OfdMerger.cs": {
+        "earlierRuntimeSourceSHA256": "d3a07508edb92449736398fcff44d4ff27736b3517b8df9e47cda05a9bb87a53",
+        "currentSHA256": "1796a3effe9d988cfea0013e6f6e65d08331761fa56c29a9fb44ef2083cd4a52"
+      },
+      "tests/Ofdrw.Tests/NineteenthTests.cs": {
+        "earlierRuntimeSourceSHA256": "4117a85159d373cc93bc3c695f9959ddb50370d5beba311705f02f7ea0b08bf0",
+        "currentSHA256": "1d1d5a7f7d3781b77ac1adfba523b5e19694a5cd0f60cb17c4f37ef5dd4ed1af"
+      }
+    }
+  },
+  "mainEvidenceReviewed": {
+    "annotationCommands": 62,
+    "copiedOrCroppedNativeCairoSplashBuffersByteExact": 24,
+    "twoReaderVsRelocatedMultiDocBytesIdentical": true,
+    "originalJavaReaderRecordsEach4PageOutput": 6,
+    "originalJavaAwtExecutionOwner": "parent",
+    "originalJavaAwtAll12PagesActuallyRendered": true,
+    "originalJavaAwtMerge4AndEditNonCropped3SourcePixelsByteExact": true,
+    "originalJavaAwtCroppedNonzeroOriginAgreementPassed": false
+  },
+  "resolvedFindings": [
+    {
+      "severity": "P2",
+      "issue": "Raw alias/definition scan bypassed MaxDefinitionVisits;5raw descriptors accepted with DefinitionVisits0 and MaxDefinitionVisits1",
+      "before": "raw-graph-before.json",
+      "after": "final/resource-fix-checks.json",
+      "status": "Fixed in current source and frozen runtime; raw descriptors and shared bounded definition IDs/XML accounting now charged."
+    },
+    {
+      "issue": "Unconditional ID indexing risked rejecting opaque foreign extension IDs in basic resources",
+      "status": "Resolved before final runtime capture; raw IDs cached lexically, strict numeric parse only explicit definition query.",
+      "after": "final/resource-fix-checks.json"
+    }
+  ],
+  "remainingFailures": {
+    "oldRichWideSplash1xPassed": false,
+    "oldRichWideSplash1xIoU": 0.9430892125931396,
+    "oldAdditionalNativeTTFRotationAllByteExact": false,
+    "originalJavaAwtFullViewportAgreementPassed": false,
+    "noReferenceThresholdCoordinateChange": true
+  },
+  "docReview": {
+    "consistentSelectedScope": true,
+    "allPagesOfParticipatingSourceDocumentsOnlyExplicit": true,
+    "ReadOnlyMetadataCopiedNotBypassedAnnotationEditor": true,
+    "cropRetainsWorldAppearanceAndHiddenDataNotRedaction": true,
+    "compositionDeclaredAnnotationRefusalExplicit": true,
+    "resourceWorkVsUniqueCountsAndFailedAttemptCostsExplicit": true,
+    "Type3StaticFlattenNotInteractivePDFOrFullParity": true,
+    "noWinMacGuiPdfUaSignatureAcceptanceClaim": true
+  },
+  "preservationSandbox": {
+    "passed": true,
+    "helperSHA256": "280bedfef4095c3118dfcc57f8fb07091c60c8f42453d3d306ad009fb001a933",
+    "all948HistoricalPayloadSHA256Unchanged": true,
+    "allCurrentManifestHashesVerified": true,
+    "originalArchiveSHA256": "c77eadd53e55c771aeec6fe34bd11250d52c023df82281a89fbd7b23b20eb4f1",
+    "actualOriginalArchiveUnchanged": true,
+    "sandboxOutsideRecursiveInput": true,
+    "onlyMetadataGitStubNoActualGit": true,
+    "noJarDllClassOrExcludedCachesCopied": true,
+    "originalPreFixProbeSourceRetained": true,
+    "threeKnownVisualFalseStatusesRetained": true,
+    "command": [
+      "python3",
+      "/workspace/OFDRW.NET/artifacts/local-increment-19/preservation-review-sandbox/scripts/preserve_annotated_page_samples.py",
+      "--work-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-19/annotated-pages",
+      "--rich-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-19/rich-regression-final",
+      "--independent-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-19/independent",
+      "--java-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-19/original-java-awt"
+    ],
+    "result": {
+      "priorEntriesPreserved": 948,
+      "manifestFiles": 147,
+      "archiveEntries": 1096,
+      "richVisualPassed": false,
+      "nativeAllByteExact": false,
+      "originalJavaAwtFullViewportPassed": false,
+      "archiveSHA256": "117e62c052bfb905803e037d1dea3fa25db0b2331a863eea414d68dd85ac89fa"
+    },
+    "countNote": "Exact copied snapshot; adding later final reviewer reports can increase recursive current19 counts in main rerun. All948historical payloads remain invariant."
+  },
+  "publicSample": {
+    "passed": true,
+    "allPublicManifestHashesSizesVerified": true,
+    "allFourEmbeddedFontsMatchAuditedSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+    "fourPdfPages": true,
+    "folderBytes": 456891,
+    "fullOFLAndCopyrightProvenance": "FONT-LICENSE.txt plus linked fixture COPYRIGHT.txt/provenance.json",
+    "noStandaloneRawFontJarArchive": true,
+    "files": {
+      "README.md": "56b7339927d18b29fb6f9ccbb7af7e7fdc458bf3a1aad2325fc90ba856a3844e",
+      "manifest.json": "fab5f81854dd6dca3cd9d8832eed3977e485a81637ad96728a2ee6e2ea372120",
+      "source-a.ofd": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+      "preview.png": "733c2bd7121b5dd2b029a4db3cfea6a998df43fe00a772528fb205f07bc88ade",
+      "edited.ofd": "394f07845657bed5093852e063b358c1c588312c19aaec91f0ed40d55c9015f4",
+      "FONT-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "source-b.ofd": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+      "edit-plan.json": "3221bc3394c8d94414608b9184c39733d0280e079ac910cc3fb3420372eb3321",
+      "edited.pdf": "80726227015ea8779afb5790899577002c303cd79e782d10e0e13b75cf419693",
+      "merged.ofd": "825f81a12aa6370b256521303241cdcc87bf1e320ac90d14b286a18184af6b52"
+    }
+  },
+  "sourceSHA256": {
+    "src/Ofdrw.Reader/ResourceLimits.cs": "e49adecbc9166e9d398b910577ef309af932daaedb19a5c75357f146361a1827",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "5275f1ff0e8030e493c4ac7304ef9dd29c5a953371f7728388ef4a876a26fc07",
+    "src/Ofdrw.Reader/OfdReader.cs": "03db71f7a8b58ff62a7787fc3f5675c5ff9db9ca6025089780b1cd3c71cf3e61",
+    "src/Ofdrw.Reader/Annotations.cs": "f9916aed504b50df44df22e1d514a60829f139969e0338786e6c892f84a62ca9",
+    "src/Ofdrw.Tool/OfdMerger.cs": "1796a3effe9d988cfea0013e6f6e65d08331761fa56c29a9fb44ef2083cd4a52",
+    "src/Ofdrw.Tool/OfdEditor.cs": "98b9623c1d70623f652639c2a13bba39100637b6711fd8dc8af0e88ad09c61fe",
+    "src/Ofdrw.Tool/PageComposition.cs": "85e944d7ec4dec710de3dee6faca9ba710b03e4df1246fc5cab0e6590ebfec1c",
+    "src/Ofdrw.Tool/OfdAnnotationEditor.cs": "6aaeb60c17748ecd0b7b12d8579234f7ae99d1c8a22338b51d77b707e8387b92",
+    "tests/Ofdrw.Tests/NineteenthTests.cs": "1d1d5a7f7d3781b77ac1adfba523b5e19694a5cd0f60cb17c4f37ef5dd4ed1af"
+  },
+  "currentPublishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "d03de58f48bedc090e6484dbb7ae823eb4eaf7cd8d8e51391b2790bb70877dc1",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "7ddcae78f7ea9538900ee0f6af6fd2940510104f1b3090ad1441cd4163223615",
+    "Ofdrw.Core.dll": "50e11b080c866450ace935c5011d809bae9f10e916446cf16d27dca23ec22854",
+    "Ofdrw.Font.dll": "ab768cc3872c3e689a92a21656c6e90408f55bf23dd451ec5a653e4692934128",
+    "Ofdrw.Graphics.dll": "54e2ef3de1bfeb4cbe5dd58a7572526da5d42c30cfe9dcbf3caea2e55b2fbcbb",
+    "Ofdrw.Imaging.dll": "a266c4b4781390baf03431a51fb8e6ae8681356d9fdf6d9817fe1d18abf411e4",
+    "Ofdrw.Layout.dll": "45b0d8b71a8116fb8e7638a353af440b7f07f1509adff14d49b299ca51f8cadf",
+    "Ofdrw.Packaging.dll": "613d86930109315d94dd0f0659ce9004e7651c184ba81c604aaab8bb2df8fa95",
+    "Ofdrw.Reader.dll": "eeb920d691ec4fe0b025e7e4a21775b4a2a67d054a9fcdcda3284b306400576b",
+    "Ofdrw.Tool.dll": "6204b4dd57ceb7ed5e8d42480dd6b96e0118110a6b9242e06010e11dfc52ba07",
+    "Ofdrw.Writer.dll": "b07239f05fe2741a844863eac2e1cf5d2f9f1a331f34d7f5be06c33ad652ebd2"
+  },
+  "docsHelperSHA256": {
+    "README.md": "08df14e58e2b3517024a6ac07f34c8affa99916bd8b462adb49872bd6db2420f",
+    "docs/INCREMENT-19.md": "86735e173ccc4cefcd8d2bfb3cb512264cdbf82dfc852f0ba1d699a12dec8f8c",
+    "docs/VALIDATION.md": "e9cce7237913dc2223c84791b48f49f5ccd1edb6c2b39346b343ebd6c036f979",
+    "docs/MIGRATION.md": "1d090ba47fbf66df55773bdb067d047e7bda0dc19c9b8c0b164c9b028371467f",
+    "docs/ARCHITECTURE.md": "764f325edda5ca30630e9d47b72d0af911d0a4a2921b6e026cd95cbac0588e2a",
+    "docs/DEPENDENCIES.md": "8f070534a41513a8ef6cbfa2914853b1b5332dd78419a4b5649f7d5f3158431c",
+    "docs/REVIEW.md": "c2ec367f36b2d9d8da1c399b7ecc85aba661576e99f787e630a4b161fb0be706",
+    "docs/inventory/migration-status.json": "8cdaaf2c1ca021f460e10816c3aa153246663ba3f1a88994f1d8386654074969",
+    "scripts/preserve_annotated_page_samples.py": "280bedfef4095c3118dfcc57f8fb07091c60c8f42453d3d306ad009fb001a933"
+  },
+  "authoredProbes": [
+    "prepare_inputs.py",
+    "cli_checks.py",
+    "harness/Program.cs",
+    "harness/harness.csproj",
+    "harness/RawGraphBefore.cs.txt",
+    "resource-probe/Program.cs",
+    "resource-probe/resource-probe.csproj",
+    "authored-original/RawGraphBefore.cs",
+    "preserve_sandbox.py"
+  ],
+  "noNewRuntimeTestDependencyNetworkLibraryAction": true,
+  "noProductGitOldArtifactOrActualSampleMutation": true,
+  "noFutureCommitRecoveryPushClaim": true,
+  "countNote": "Sandbox snapshot147manifest files/1096archive entries. Final reviewer reports added afterward may increase recursive current19 count; all948historical payload hashes must stay unchanged."
+}

@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "literalReadmeArgumentsPassed": true,
+  "threeCommittedStageHashesExact": true,
+  "checks": [
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "--",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/merged.ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotated-pages/source-a.ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotated-pages/source-b.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "Merged 2 input(s) into /workspace/OFDRW.NET/artifacts/local-increment-19/readme/merged.ofd\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "--",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotated-pages/edit-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/merged.ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotated-pages/source-b.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"PageCount\":4}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "--",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/edited.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "[{\"Document\":0,\"Pages\":[{\"PageID\":24,\"PartPath\":\"Doc_0/Annots/Page_0/Annotations.xml\",\"Annotations\":[{\"ID\":25,\"GraphicID\":26,\"Rectangle\":{\"Boundary\":{\"X\":12,\"Y\":35,\"Width\":28,\"Height\":12},\"Color\":{\"Red\":240,\"Green\":100,\"Blue\":20,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"B-\\u7B2C\\u4E00\\u6761 \\u4E2D\\u6587\\u6CE8\\u91CA\",\"Visible\":true,\"ReadOnly\":true}},{\"ID\":27,\"GraphicID\":28,\"Rectangle\":{\"Boundary\":{\"X\":24,\"Y\":39,\"Width\":25,\"Height\":12},\"Color\":{\"Red\":60,\"Green\":210,\"Blue\":80,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"B-\\u7B2C\\u4E8C\\u6761 rectangle order\",\"Visible\":true,\"ReadOnly\":false}}]},{\"PageID\":36,\"PartPath\":\"Doc_0/Annots/Page_1/Annotations.xml\",\"Annotations\":[{\"ID\":37,\"GraphicID\":38,\"Rectangle\":{\"Boundary\":{\"X\":12,\"Y\":35,\"Width\":28,\"Height\":12},\"Color\":{\"Red\":240,\"Green\":100,\"Blue\":20,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"A-\\u7B2C\\u4E00\\u6761 \\u4E2D\\u6587\\u6CE8\\u91CA\",\"Visible\":true,\"ReadOnly\":true}},{\"ID\":39,\"GraphicID\":40,\"Rectangle\":{\"Boundary\":{\"X\":24,\"Y\":39,\"Width\":25,\"Height\":12},\"Color\":{\"Red\":60,\"Green\":210,\"Blue\":80,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"A-\\u7B2C\\u4E8C\\u6761 rectangle order\",\"Visible\":true,\"ReadOnly\":false}}]},{\"PageID\":44,\"PartPath\":\"Doc_0/Annots/Page_2/Annotations.xml\",\"Annotations\":[{\"ID\":45,\"GraphicID\":46,\"Rectangle\":{\"Boundary\":{\"X\":32,\"Y\":65,\"Width\":30,\"Height\":13},\"Color\":{\"Red\":70,\"Green\":60,\"Blue\":240,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"A-\\u975E\\u96F6\\u9875\\u9762\\u539F\\u70B9\",\"Visible\":true,\"ReadOnly\":false}}]},{\"PageID\":57,\"PartPath\":\"Doc_0/Annots/Page_3/Annotations.xml\",\"Annotations\":[{\"ID\":62,\"GraphicID\":63,\"Rectangle\":{\"Boundary\":{\"X\":32,\"Y\":65,\"Width\":30,\"Height\":13},\"Color\":{\"Red\":70,\"Green\":60,\"Blue\":240,\"Alpha\":160},\"Creator\":\"OFDRW.NET contributors\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"B-\\u975E\\u96F6\\u9875\\u9762\\u539F\\u70B9\",\"Visible\":true,\"ReadOnly\":false}}]}]}]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "--",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/readme/edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-19/readme/edited.pdf\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -232,3 +232,8 @@ Project implementation and Git history are confined to `/workspace/OFDRW.NET`; d
 Increment18:251/251 standalone,23published checks and50annotation commands pass on Debian13/.NET10.0.14. Owned real CJK/OTF two-page source preserves base bytes/IDs and searchable body while original Java reads3separate annotation records. Native/Cairo/Splash alpha-order/page-origin rectangle interiors meet independent Pillow max-channel≤1. Oldmulticode32/single33/edit78/composition69/objects38/appearance33pass; richfunctions pass butoriginalwideSplash.943089<.95 remainsfalse. ExtraTTF3pixel/max13failure remainsfalse. No newfullplatform/GUI/PDFUA/print/generalannotation/signature claim. See INCREMENT-18.md andverification/increment-18 reports.
 
 Original Java AWT is now actually compiled/rendered with the owned embedded CJK font and no fallback. Canonical PathObject.Alpha fixes a retained Color.Alpha-only wire mismatch; page1≤1 passes and6managedold/newpixels are exact. NonzeroPhysicalBox page2 originalAWT still fails max240/outside24960; its passed:false and original ColorAlpha78failure remain. No coordinates/oldgates changed.
+
+
+## Increment19
+
+Increment19:261/261 main and independent suites,23fresh publish and62annotated-page commands pass.4page merge→reopen→edit→crop→PDF preserves24native/Cairo/Splash source viewport pixel buffers exactly and original font/image bytes/Unicode/annotation metadata. Original Java reads6records in each actual4page output and renders12pages;7non-cropped output buffers match its source controls, but cropped nonzero-origin comparison remainsfalse. OldSplash/TTFfailuregates preserved; no platform/fullparity claim.

@@ -14,6 +14,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
     {
+        if(reader.GetDocument(document).Annotations!=null)throw new NotSupportedException("Annotated documents currently support basic page editing/merge only; rotation, overlays and object/text composition require annotation transform/order handling.");
         var area=reader.GetPageArea(page,document);var physical=reader.GetPageBox(page,document);ValidateBox(physical);
         var clips=new List<Box>{physical};if(area.ApplicationBox is{}app){ValidateBox(app);clips.Add(app);}
         return new(area with{PhysicalBox=physical},[new(reader,document,page,AffineMatrix.Identity,clips.ToArray())]);
@@ -128,6 +129,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             foreach(var piece in page.Pieces)
             {
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
+                if(sequence.Any(s=>s.IsAnnotation))throw new NotSupportedException("Composition must not flatten annotations into body content.");
                 var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
                 foreach(var source in sequence)

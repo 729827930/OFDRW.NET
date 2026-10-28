@@ -1,0 +1,427 @@
+{
+  "passed": true,
+  "analyticPixels": [
+    {
+      "page": 1,
+      "tool": "native",
+      "pixels": 100,
+      "expected": [
+        64,
+        192,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 1,
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expected": [
+        64,
+        192,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 1,
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expected": [
+        64,
+        192,
+        64
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "page": 2,
+      "tool": "native",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 2,
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 2,
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "page": 3,
+      "tool": "native",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 3,
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 3,
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expected": [
+        192,
+        64,
+        64
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "page": 4,
+      "tool": "native",
+      "pixels": 100,
+      "expected": [
+        64,
+        64,
+        192
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 4,
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expected": [
+        64,
+        64,
+        192
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "page": 4,
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expected": [
+        64,
+        64,
+        192
+      ],
+      "maxChannelError": 1
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/no-consent.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page1-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page1-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page1-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page1-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page2-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page2-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page2-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page2-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "3",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page3-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page3-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page3-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page3-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/final/merged.ofd",
+        "4",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page4-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page4-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page4-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/page4-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/invalid-unselected.ofd.out.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/invalid-unselected.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Only filled rectangle Path annotations are supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/signed-otherdoc.ofd.out.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/signed-otherdoc.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stdout": "",
+      "stderr": "Unsupported: Merging edits signed bytes; signed OFD inputs are refused, not retained as valid signatures.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/empty.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/cli-editor.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/scope-multidoc.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "{\"PageCount\":3}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/independent/cli-final/cli-editor.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stdout": "[{\"Document\":0,\"Pages\":[{\"PageID\":4,\"PartPath\":\"Doc_0/Annots/Page_0/Annotations.xml\",\"Annotations\":[{\"ID\":6,\"GraphicID\":7,\"Rectangle\":{\"Boundary\":{\"X\":25,\"Y\":35,\"Width\":30,\"Height\":20},\"Color\":{\"Red\":255,\"Green\":0,\"Blue\":0,\"Alpha\":128},\"Creator\":\"independent\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"owned \\u4E2D\\u6587\",\"Visible\":true,\"ReadOnly\":true}},{\"ID\":8,\"GraphicID\":9,\"Rectangle\":{\"Boundary\":{\"X\":45,\"Y\":40,\"Width\":20,\"Height\":20},\"Color\":{\"Red\":0,\"Green\":255,\"Blue\":0,\"Alpha\":128},\"Creator\":\"independent\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"owned \\u4E2D\\u6587\",\"Visible\":false,\"ReadOnly\":false}}]},{\"PageID\":15,\"PartPath\":\"Doc_0/Annots/Page_2/Annotations.xml\",\"Annotations\":[{\"ID\":16,\"GraphicID\":17,\"Rectangle\":{\"Boundary\":{\"X\":80,\"Y\":70,\"Width\":20,\"Height\":20},\"Color\":{\"Red\":0,\"Green\":255,\"Blue\":0,\"Alpha\":128},\"Creator\":\"independent\",\"LastModificationDate\":\"2020-02-03\",\"Remark\":\"p3\",\"Visible\":true,\"ReadOnly\":false}}]}]}]\n",
+      "stderr": ""
+    }
+  ],
+  "noConsentNoOutput": true,
+  "malformedSignedMergeNoOutput": true,
+  "realEmptyCliEditorRetainsAnnotations": true
+}

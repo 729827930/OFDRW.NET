@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "allPublicManifestHashesSizesVerified": true,
+  "allFourEmbeddedFontsMatchAuditedSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "fourPdfPages": true,
+  "folderBytes": 456891,
+  "fullOFLAndCopyrightProvenance": "FONT-LICENSE.txt plus linked fixture COPYRIGHT.txt/provenance.json",
+  "noStandaloneRawFontJarArchive": true,
+  "files": {
+    "README.md": "56b7339927d18b29fb6f9ccbb7af7e7fdc458bf3a1aad2325fc90ba856a3844e",
+    "manifest.json": "fab5f81854dd6dca3cd9d8832eed3977e485a81637ad96728a2ee6e2ea372120",
+    "source-a.ofd": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+    "preview.png": "733c2bd7121b5dd2b029a4db3cfea6a998df43fe00a772528fb205f07bc88ade",
+    "edited.ofd": "394f07845657bed5093852e063b358c1c588312c19aaec91f0ed40d55c9015f4",
+    "FONT-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "source-b.ofd": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+    "edit-plan.json": "3221bc3394c8d94414608b9184c39733d0280e079ac910cc3fb3420372eb3321",
+    "edited.pdf": "80726227015ea8779afb5790899577002c303cd79e782d10e0e13b75cf419693",
+    "merged.ofd": "825f81a12aa6370b256521303241cdcc87bf1e320ac90d14b286a18184af6b52"
+  }
+}

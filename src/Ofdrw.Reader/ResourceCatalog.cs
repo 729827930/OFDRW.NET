@@ -13,20 +13,34 @@ public sealed class ResourceCatalog
     private readonly Dictionary<OfdId, ResolvedResource> resources = [];
     private readonly ResourceCatalog? basis;
     private readonly Func<string, byte[]> readPart;
-    public IReadOnlyList<ResolvedResource> Resources => Array.AsReadOnly(
-        (basis?.Resources.Where(r => !resources.ContainsKey(r.Descriptor.Id)) ?? []).Concat(resources.Values).ToArray());
+    private readonly ResourceBudget budget;
+    private IReadOnlyList<ResolvedResource>? effective;
+    public IReadOnlyList<ResolvedResource> Resources
+    {
+        get
+        {
+            if(effective!=null)return effective;
+            var inherited=basis?.Resources??Array.Empty<ResolvedResource>();budget.Visit(inherited.Count+resources.Count);
+            var count=resources.Count+inherited.Count(r=>!resources.ContainsKey(r.Descriptor.Id));budget.Effective(count);
+            effective=Array.AsReadOnly(inherited.Where(r=>!resources.ContainsKey(r.Descriptor.Id)).Concat(resources.Values).ToArray());return effective;
+        }
+    }
 
-    internal ResourceCatalog(IEnumerable<string> paths, Func<string, ResourceDocument> loadDocument, Func<string, byte[]> readPart, ResourceCatalog? basis = null)
+    internal ResourceCatalog(IEnumerable<string> paths, Func<string, ResourceDocument> loadDocument, Func<string, byte[]> readPart, ResourceBudget budget, ResourceCatalog? basis = null)
     {
         this.basis = basis;
         this.readPart = readPart;
+        this.budget = budget;budget.Catalog();
         foreach (var path in paths)
         {
             var document = loadDocument(path);
             var directory = PackagePath.Directory(path);
+            budget.Reference(directory,document.BaseLocation);
             var dataDirectory = PackagePath.ResolveDirectory(directory, document.BaseLocation);
             foreach (var descriptor in document.Resources)
             {
+                budget.Visit(1);
+                if(descriptor.DataFile is{}file)budget.Reference(dataDirectory,file);
                 var dataPath = descriptor.DataFile is null ? null : PackagePath.Resolve(dataDirectory, descriptor.DataFile);
                 // Upstream loads public then document descriptors, with later entries replacing earlier entries.
                 resources[descriptor.Id] = new(descriptor, path, dataPath);

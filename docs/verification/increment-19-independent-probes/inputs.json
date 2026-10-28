@@ -1,0 +1,31 @@
+{
+  "owned": true,
+  "noExternalFontsImagesOrInputData": true,
+  "files": [
+    "scope-multidoc.ofd",
+    "invalid-unselected.ofd",
+    "signed-otherdoc.ofd",
+    "shared-scopes.ofd"
+  ],
+  "sourceParts": {
+    "A/Document.xml": "59f68d1f2447304b3288188140023c6846896aed7327ac3d0f29579e80589697",
+    "A/Res.xml": "d6474b6330f2016cf002cfd8792335c06d060f7afd9892e611911407a8c12fe3",
+    "A/PageRes.xml": "eb3c5094d87cdbd3f555477844b334958a2e51e18280afb69ac238eb80e4a608",
+    "A/P1.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "A/P2.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "A/P3.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "A/Annots/Index.xml": "8b3b3b7220f3c5ac790ec79837fc7aa54f6b27edd1d2673199e24e67c9877140",
+    "A/Annots/P1.xml": "97f187cc71dbeca09c515190ccba670e84dd273aaa050e6155064b257f57e22a",
+    "A/Annots/P3.xml": "f88d694166ec6143b5d208a7e6ce93c30d4a5fd4479323bf41131f94040bbb7d",
+    "B/Document.xml": "59f68d1f2447304b3288188140023c6846896aed7327ac3d0f29579e80589697",
+    "B/Res.xml": "d6474b6330f2016cf002cfd8792335c06d060f7afd9892e611911407a8c12fe3",
+    "B/PageRes.xml": "eb3c5094d87cdbd3f555477844b334958a2e51e18280afb69ac238eb80e4a608",
+    "B/P1.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "B/P2.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "B/P3.xml": "ac5f61434d9682468267352ce731895f1dab1d877e8447a979cc4161255bf61d",
+    "B/Annots/Index.xml": "8b3b3b7220f3c5ac790ec79837fc7aa54f6b27edd1d2673199e24e67c9877140",
+    "B/Annots/P1.xml": "d0d61173222a7134f8b2415257554fa17d5ae83c4fd5b0f095aaeb10861703c0",
+    "B/Annots/P3.xml": "f88d694166ec6143b5d208a7e6ce93c30d4a5fd4479323bf41131f94040bbb7d",
+    "OFD.xml": "5e53c6044f07e44732db9b75979f2e9803b149bf55c429d3c7fd34a37626356a"
+  }
+}

@@ -6511,7 +6511,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "OfdReader"
       ],
@@ -6524,6 +6524,30 @@
             "ReaderIndexes",
             "TemplateArea",
             "IncompleteDocuments"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NineteenthTests.cs",
+          "test_functions": [
+            "Sharing",
+            "ResourceBudgets",
+            "Opaque",
+            "RawAliases",
+            "Merge",
+            "Edit",
+            "MultiDocument",
+            "Unsupported",
+            "Limits",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotated_pages.py",
+          "test_functions": [
+            "annots",
+            "semantic",
+            "plan",
+            "run"
           ]
         }
       ],
@@ -6575,7 +6599,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Packaging/PackagePath.cs",
-      "notes": "Bounded package-relative/absolute path semantics used by OfdReader. Complete stateful upstream locator/container navigation remains pending.",
+      "notes": "Bounded package-relative/absolute path semantics used by OfdReader. Complete stateful upstream locator/container navigation remains pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "PackagePath.Resolve",
         "PackagePath.Directory"
@@ -6588,6 +6612,30 @@
             "UnsafePaths",
             "MultipleDocuments",
             "UpstreamFixture"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NineteenthTests.cs",
+          "test_functions": [
+            "Sharing",
+            "ResourceBudgets",
+            "Opaque",
+            "RawAliases",
+            "Merge",
+            "Edit",
+            "MultiDocument",
+            "Unsupported",
+            "Limits",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotated_pages.py",
+          "test_functions": [
+            "annots",
+            "semantic",
+            "plan",
+            "run"
           ]
         }
       ],
@@ -6608,7 +6656,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/ResourceCatalog.cs",
-      "notes": "Scoped public/document/page descriptor index, BaseLoc binary resolution, font/image raw data, selected DrawParam inheritance. Strict errors and PageRes support are explicit .NET differences; codecs and full resource rendering remain pending.",
+      "notes": "Scoped public/document/page descriptor index, BaseLoc binary resolution, font/image raw data, selected DrawParam inheritance. Strict errors and PageRes support are explicit .NET differences; codecs and full resource rendering remain pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "ResourceCatalog"
       ],
@@ -6620,6 +6668,30 @@
             "ResourceLocations",
             "MaliciousResources",
             "DrawingParameterInheritance"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NineteenthTests.cs",
+          "test_functions": [
+            "Sharing",
+            "ResourceBudgets",
+            "Opaque",
+            "RawAliases",
+            "Merge",
+            "Edit",
+            "MultiDocument",
+            "Unsupported",
+            "Limits",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotated_pages.py",
+          "test_functions": [
+            "annots",
+            "semantic",
+            "plan",
+            "run"
           ]
         }
       ],
@@ -10529,7 +10601,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdMerger.cs",
-      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity.",
+      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "OfdMerger"
       ],
@@ -10571,6 +10643,30 @@
             "metric",
             "plan"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NineteenthTests.cs",
+          "test_functions": [
+            "Sharing",
+            "ResourceBudgets",
+            "Opaque",
+            "RawAliases",
+            "Merge",
+            "Edit",
+            "MultiDocument",
+            "Unsupported",
+            "Limits",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotated_pages.py",
+          "test_functions": [
+            "annots",
+            "semantic",
+            "plan",
+            "run"
+          ]
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
@@ -10590,7 +10686,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdEditor.cs",
-      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path.",
+      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "OfdEditor",
         "RemovePages",
@@ -10618,6 +10714,30 @@
           "test_functions": [
             "read",
             "edit"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NineteenthTests.cs",
+          "test_functions": [
+            "Sharing",
+            "ResourceBudgets",
+            "Opaque",
+            "RawAliases",
+            "Merge",
+            "Edit",
+            "MultiDocument",
+            "Unsupported",
+            "Limits",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotated_pages.py",
+          "test_functions": [
+            "annots",
+            "semantic",
+            "plan",
+            "run"
           ]
         }
       ],

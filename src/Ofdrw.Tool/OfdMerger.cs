@@ -11,7 +11,8 @@ namespace Ofdrw.Tool;
 /// <summary>Caller-owned reader, one document body and ordered one-based pages (null means all pages).</summary>
 public sealed record MergeSource(OfdReader Reader,int DocumentIndex=0,IReadOnlyList<int>? Pages=null);
 public sealed record MergeLimits(int MaxSources=128,int MaxPages=1000,int MaxTemplates=1000,int MaxResources=100000,
-    int MaxNodes=1000000,int MaxParts=10000,long MaxPartBytes=64*1024*1024,long MaxTotalBytes=128*1024*1024,long MaxBinaryBytes=64*1024*1024);
+    int MaxNodes=1000000,int MaxParts=10000,long MaxPartBytes=64*1024*1024,long MaxTotalBytes=128*1024*1024,long MaxBinaryBytes=64*1024*1024,
+    int MaxAnnotations=4096,int MaxAnnotationsPerPage=256,int MaxAnnotationCharacters=1024*1024);
 
 /// <summary>Copies a strict page/resource/template subset into a new single-document OFD.
 /// All IDs/locations are rebound by reader/document/resource scope. Signed or unported semantic content rejects.
@@ -34,6 +35,7 @@ public static class OfdMerger
         internal readonly int Index=index;
         internal OfdDocument Document=reader.GetDocument(index);
         internal readonly Dictionary<OfdId,OfdId> Templates=[];
+        internal IReadOnlyDictionary<OfdId,AnnotationPage> Annotations=new Dictionary<OfdId,AnnotationPage>();
     }
     private sealed record Scope(string Path,IReadOnlyDictionary<OfdId,OfdId> Map);
     private sealed class Merge(MergeLimits limits)
@@ -47,6 +49,9 @@ public static class OfdMerger
         private readonly Dictionary<string,string> hashes=new(StringComparer.Ordinal);
         private readonly List<PageReference> pages=[];
         private readonly List<TemplateDefinition> templates=[];
+        private readonly List<XElement> annotationIndex=[];
+        private int annotationCount;
+        private long annotationCharacters;
         private uint id;
         private int nodes,resourceCount,parts,scopeCount;
         private long bytes,binaryBytes;
@@ -70,7 +75,7 @@ public static class OfdMerger
             try
             {
                 ArgumentNullException.ThrowIfNull(sources);
-                if(limits.MaxSources<=0||limits.MaxPages<=0||limits.MaxTemplates<=0||limits.MaxResources<=0||limits.MaxNodes<=0||limits.MaxParts<=0||limits.MaxPartBytes<=0||limits.MaxTotalBytes<=0||limits.MaxBinaryBytes<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+                if(limits.MaxSources<=0||limits.MaxPages<=0||limits.MaxTemplates<=0||limits.MaxResources<=0||limits.MaxNodes<=0||limits.MaxParts<=0||limits.MaxPartBytes<=0||limits.MaxTotalBytes<=0||limits.MaxBinaryBytes<=0||limits.MaxAnnotations is <1 or >4096||limits.MaxAnnotationsPerPage is <1 or >256||limits.MaxAnnotationCharacters is <1 or >1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
                 var count=0;
                 foreach(var source in sources)
                 {
@@ -79,7 +84,8 @@ public static class OfdMerger
                     var key=(source.Reader,source.DocumentIndex);
                     if(!contexts.TryGetValue(key,out var context))
                     {
-                        PreflightRoot(source.Reader);context=new(source.Reader,source.DocumentIndex);PreflightDocument(context);contexts.Add(key,context);
+                        PreflightRoot(source.Reader);context=new(source.Reader,source.DocumentIndex);PreflightDocument(context,true);
+                        context.Annotations=context.Reader.GetAnnotations(context.Index).ToDictionary(p=>p.PageId);contexts.Add(key,context);
                     }
                     var numbers=source.Pages??Enumerable.Range(1,context.Document.Pages.Count).ToArray();
                     foreach(var number in numbers)
@@ -92,12 +98,16 @@ public static class OfdMerger
                             if(pages.Count>=crops.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
                             if(crops[pages.Count]is{}crop)OfdEditor.ApplyCrop(page,crop);
                         }
-                        pages.Add(new(Next(),path[6..]));AddXml(path,page);
+                        var pageId=Next();pages.Add(new(pageId,path[6..]));AddXml(path,page);
+                        CopyAnnotations(context,context.Document.Pages[number-1].Id,pageId,pages.Count-1);
                     }
                 }
                 if(pages.Count==0)throw new InvalidDataException("Merge requires at least one selected page.");
                 if(crops!=null&&crops.Count!=pages.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
-                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates).ToXml());
+                string? annotations=null;
+                if(annotationIndex.Count>0)
+                {if(pages.Count>1000)throw new InvalidDataException("Annotated output exceeds the supported1000-page definition graph limit.");annotations="Annots/Annotations.xml";if(nodes>limits.MaxNodes-2)throw new InvalidDataException("Merge annotation index/XML budget exceeded.");nodes+=2;AddXml("Doc_0/"+annotations,OfdXml.Document(OfdXml.Element("Annotations",annotationIndex)));}
+                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations).ToXml());
                 if(editedMetadata!=null)
                 {
                     // Domain-separated metadata contributes to the new content identity.
@@ -157,6 +167,23 @@ public static class OfdMerger
             }
             var pageRoot=root.RequireElement("Pages");Check(pageRoot,"","Page");foreach(var page in pageRoot.Elements())Check(page,"ID BaseLoc","");
             foreach(var path in c.Reader.GetResourcePaths(c.Index))PreflightResource(c.Reader,path);
+        }
+        private void CopyAnnotations(Context c,OfdId oldPage,OfdId newPage,int pageOrdinal)
+        {
+            if(!c.Annotations.TryGetValue(oldPage,out var input)||input.Annotations.Count==0)return;
+            if(input.Annotations.Count>limits.MaxAnnotationsPerPage||input.Annotations.Count>limits.MaxAnnotations-annotationCount)throw new InvalidDataException("Merge annotation instance budget exceeded.");
+            var chars=input.Annotations.Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0));
+            if(chars>limits.MaxAnnotationCharacters-annotationCharacters)throw new InvalidDataException("Merge annotation metadata budget exceeded.");
+            // Annotation appearance resources use document scope, independently of page overrides/layers.
+            var catalog=c.Reader.GetResources(c.Index);var scope=CopyScope(c,catalog);var root=OfdXml.Element("PageAnnot");
+            foreach(var annotation in input.Annotations)
+            {
+                var xml=annotation.ToXml();var count=xml.DescendantsAndSelf().Count();if(count>limits.MaxNodes-nodes)throw new InvalidDataException("Merge annotation XML node budget exceeded.");nodes+=count;
+                Rebind(xml,catalog,scope,c.Document.DefaultColorSpace,true);root.Add(xml);
+            }
+            if(nodes>limits.MaxNodes-3)throw new InvalidDataException("Merge annotation container/index budget exceeded.");nodes+=3;annotationCount+=input.Annotations.Count;annotationCharacters+=chars;
+            var path=$"Doc_0/Annots/Page_{pageOrdinal}/Annotations.xml";AddXml(path,OfdXml.Document(root));
+            annotationIndex.Add(OfdXml.Element("Page",new XAttribute("PageID",newPage),OfdXml.Element("FileLoc","/"+path)));
         }
         private void Area(XElement e)
         {

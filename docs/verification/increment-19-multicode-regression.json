@@ -1,0 +1,484 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "inspect-objects",
+        "source.ofd",
+        "1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "inspect-objects",
+        "source.ofd",
+        "2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "edited.json",
+        "edited.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "inspect",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "800",
+        "640",
+        "edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "640",
+        "800",
+        "edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "edited.pdf",
+        "edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "edited.pdf",
+        "edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "repeat.json",
+        "repeat.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "empty.json",
+        "empty.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "empty.ofd",
+        "empty.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Replacement texts require a nonempty bounded array.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Replacement contents must match the original TextCode count exactly.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Each replacement TextCode must be a string.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Each replacement TextCode must be a string.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement supports plain printable Latin/Han only; shaping, marks and BiDi are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement supports plain printable Latin/Han only; shaping, marks and BiDi are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement supports plain printable Latin/Han only; shaping, marks and BiDi are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement supports plain printable Latin/Han only; shaping, marks and BiDi are unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Combined replacement text character limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Replacement texts require a nonempty bounded array.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement ink or advance overflows the original Boundary; automatic reflow/shrink is not implemented.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement requires supported TextCodes, first explicit X/Y and no DeltaY; ReplaceText accepts one code only.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Replacement texts require a nonempty bounded array.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown/duplicate edit property: wrap",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement would be clipped by the current physical/application/source viewport; reflow is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Replacement would be clipped by the current physical/application/source viewport; reflow is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "protected.json",
+        "protected.ofd",
+        "source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-19/multicode-regression-final/protected.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-19/multicode-regression-final/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "ReferenceRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-19/multicode-regression-final/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    }
+  ],
+  "scope": "exact-count atomic multiTextCode content edits, original optional axes/anchors and draw order, scalar measured spacing; no paragraph reflow/addremove/vertical/shaping/signature parity",
+  "independentGlyphOrigins": {
+    "glyphs": 38,
+    "maxErrorMm": 1.4210854715202004e-14,
+    "oracle": "original XML anchors + FontTools hmtx vs parsed Type3 widths/TJ/Tm/CTM; empty updates and previous anchor inheritance"
+  },
+  "newMulticodePixels": {
+    "native": {
+      "grayThreshold": 128,
+      "iou": 0.983348095659876,
+      "outsideOnePixelFraction": 0.0
+    },
+    "pdftocairo": {
+      "grayThreshold": 128,
+      "iou": 0.9929341105811694,
+      "outsideOnePixelFraction": 0.0
+    },
+    "pdftoppm": {
+      "grayThreshold": 128,
+      "iou": 0.9873573309920983,
+      "outsideOnePixelFraction": 0.0
+    }
+  },
+  "javaReader": {
+    "stdout": "FONTS\t1\nIMAGE\t2\t1\tffff0000\tff00ff00\nOK\tedited.ofd\t2\tT0ZEUlcuTkVUfOa1i+ivleS4reaWh3zkuK3mlod8TkVUfOa1i+ivlXxPRkRSVy5ORVR85Lit5paHfHxORVR85rWL6K+V5Lit5paH\t25\n",
+    "scope": "pinned original literal reader/font/ImageIO only; upstream converter missing-axis behavior differs from core contract"
+  },
+  "passed": true
+}

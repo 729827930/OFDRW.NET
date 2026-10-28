@@ -85,3 +85,8 @@ Increment17 extends the existing Partial TextCode mapping to atomic exact-count 
 ## Increment18
 
 Increment18 adds the first separate annotation chain: index/PageID/FileLoc and one filled rectangle Path appearance, immutable metadata, strict document color scope, unsigned single-document add/update/move/remove, native display and explicit static PDF flatten. General annotation types/APIs remain pending; see INCREMENT-18.md for exact semantics and actual file evidence.
+
+
+## Increment19
+
+Increment19 carries supported separate rectangle annotations through merge/basic page edits and implements shared reader resource/strict-ID work budgets. IDs/default colors/metadata/page association retain precise scopes; composition with annotations still refuses. Existing Partial mappings are extended; no new Complete count. See INCREMENT-19.md.

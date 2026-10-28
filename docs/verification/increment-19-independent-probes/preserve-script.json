@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "helperSHA256": "280bedfef4095c3118dfcc57f8fb07091c60c8f42453d3d306ad009fb001a933",
+  "all948HistoricalPayloadSHA256Unchanged": true,
+  "allCurrentManifestHashesVerified": true,
+  "originalArchiveSHA256": "c77eadd53e55c771aeec6fe34bd11250d52c023df82281a89fbd7b23b20eb4f1",
+  "actualOriginalArchiveUnchanged": true,
+  "sandboxOutsideRecursiveInput": true,
+  "onlyMetadataGitStubNoActualGit": true,
+  "noJarDllClassOrExcludedCachesCopied": true,
+  "originalPreFixProbeSourceRetained": true,
+  "threeKnownVisualFalseStatusesRetained": true,
+  "command": [
+    "python3",
+    "/workspace/OFDRW.NET/artifacts/local-increment-19/preservation-review-sandbox/scripts/preserve_annotated_page_samples.py",
+    "--work-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-19/annotated-pages",
+    "--rich-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-19/rich-regression-final",
+    "--independent-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-19/independent",
+    "--java-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-19/original-java-awt"
+  ],
+  "result": {
+    "priorEntriesPreserved": 948,
+    "manifestFiles": 147,
+    "archiveEntries": 1096,
+    "richVisualPassed": false,
+    "nativeAllByteExact": false,
+    "originalJavaAwtFullViewportPassed": false,
+    "archiveSHA256": "117e62c052bfb905803e037d1dea3fa25db0b2331a863eea414d68dd85ac89fa"
+  },
+  "countNote": "Exact copied snapshot; adding later final reviewer reports can increase recursive current19 counts in main rerun. All948historical payloads remain invariant."
+}

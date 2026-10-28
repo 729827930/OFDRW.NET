@@ -10,6 +10,10 @@ public sealed partial class OfdReader : IDisposable
 {
     private readonly OfdPackage package;
     private readonly OfdParsingOptions parsing;
+    private readonly ResourceBudget resourceBudget;
+    private readonly Dictionary<int,IReadOnlyList<string>> documentResourcePaths=[];
+    private readonly Dictionary<string,IReadOnlyList<string>> localResourcePaths=new(StringComparer.Ordinal);
+    private readonly Dictionary<(int Document,string Paths),ResourceCatalog> scopedResources=[];
     private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
     private readonly Dictionary<int, Dictionary<OfdId, TemplateDefinition>> templateDefinitions = [];
@@ -20,16 +24,17 @@ public sealed partial class OfdReader : IDisposable
     private bool disposed;
     public OfdRoot Root { get; }
 
-    private OfdReader(OfdPackage package, OfdParsingOptions? parsing)
+    private OfdReader(OfdPackage package, OfdParsingOptions? parsing,ResourceLimits? resourceLimits)
     {
         this.package = package;
         this.parsing = parsing ?? new();
-        try { Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
+        try { resourceBudget=new(resourceLimits??new());Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
         catch { package.Dispose(); throw; }
     }
 
-    public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null) => new(OfdPackage.Open(path, limits), parsing);
-    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing);
+    public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null) => new(OfdPackage.Open(path, limits), parsing,resourceLimits);
+    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing,resourceLimits);
+    public ResourceUsage ResourceUsage { get {EnsureOpen();return resourceBudget.Usage;} }
 
     public string GetDocumentPath(int documentIndex = 0)
     {
@@ -115,7 +120,7 @@ public sealed partial class OfdReader : IDisposable
     {
         EnsureOpen();
         if (documentResources.TryGetValue(documentIndex, out var cached)) return cached;
-        var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart);
+        var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart,resourceBudget);
         documentResources.Add(documentIndex, result);
         return result;
     }
@@ -124,7 +129,10 @@ public sealed partial class OfdReader : IDisposable
     {
         EnsureOpen();
         if (resourceDocuments.TryGetValue(path, out var cached)) return cached;
-        var document = ResourceDocument.Parse(ReadXmlPart(path));
+        var xml=ReadXmlPart(path);var root=OfdXml.RequireRoot(xml,"Res");
+        resourceBudget.Document(root.Elements().Sum(c=>c.Elements().Count()),root.DescendantsAndSelf().LongCount());
+        var document = ResourceDocument.Parse(xml);
+        CacheDefinitionIds(path,xml,false);
         resourceDocuments.Add(path, document);
         return document;
     }
@@ -140,8 +148,12 @@ public sealed partial class OfdReader : IDisposable
         var page = LoadPage(path);
         var basis = GetResources(documentIndex);
         if (page.ResourcePaths.Count == 0) return basis;
-        var paths = page.ResourcePaths.Select(p => PackagePath.Resolve(PackagePath.Directory(path), p));
-        var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart, basis);
+        var paths=LocalResourcePaths(path,page);
+        // NUL cannot occur in a canonical package path (PackagePath rejects all controls), so the ordered key is unambiguous.
+        var key=(documentIndex,string.Join('\0',paths));
+        if(scopedResources.TryGetValue(key,out var shared)){pageResources.Add((documentIndex,path),shared);return shared;}
+        var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart,resourceBudget,basis);
+        scopedResources.Add(key,result);
         pageResources.Add((documentIndex, path), result);
         return result;
     }
@@ -195,10 +207,15 @@ public sealed partial class OfdReader : IDisposable
 
     public IReadOnlyList<string> GetResourcePaths(int documentIndex = 0)
     {
+        EnsureOpen();if(documentResourcePaths.TryGetValue(documentIndex,out var cached))return cached;
         var directory = PackagePath.Directory(GetDocumentPath(documentIndex));
         var doc = GetDocument(documentIndex);
-        return Array.AsReadOnly(doc.PublicResources.Concat(doc.DocumentResources).Select(p => PackagePath.Resolve(directory, p)).ToArray());
+        var result=ResolveResourcePaths(directory,doc.PublicResources.Concat(doc.DocumentResources));documentResourcePaths.Add(documentIndex,result);return result;
     }
+    private IReadOnlyList<string> ResolveResourcePaths(string directory,IEnumerable<string> references)
+    {var result=new List<string>();foreach(var location in references){resourceBudget.Reference(directory,location);result.Add(PackagePath.Resolve(directory,location));}return result.AsReadOnly();}
+    private IReadOnlyList<string> LocalResourcePaths(string path,OfdPage page)
+    {if(localResourcePaths.TryGetValue(path,out var old))return old;var result=ResolveResourcePaths(PackagePath.Directory(path),page.ResourcePaths);localResourcePaths.Add(path,result);return result;}
 
     public SfntFont GetFontMetrics(OfdId id, int documentIndex = 0) => LoadFont(GetResources(documentIndex), id);
     public SfntFont GetPageFontMetrics(int pageNumber, OfdId id, int documentIndex = 0) => LoadFont(GetPageResources(pageNumber, documentIndex), id);

@@ -1,0 +1,110 @@
+{
+  "reviewer": "same gpt-6.1-sol independent read-only",
+  "base": "4cd45b9",
+  "phase": "frozen implementation/runtime review; docs/helper later",
+  "boundedScopeSignoff": true,
+  "outstandingActionableProductFindings": [],
+  "counts": {
+    "independentTestsPassed": 261,
+    "total": 261,
+    "positiveApiAssertions": 23,
+    "typedApiRefusals": 11,
+    "publishedCliCommands": 18,
+    "analyticNativeCairoSplashInteriorPixels": 1200,
+    "maxAnalyticChannelError": 1
+  },
+  "scope": "Existing selected filled-rectangle Path annotation graph carried separately through merge and basic page edits; same annotation subset, no general annotation/composition transform parity.",
+  "verification": [
+    "Document RGB defaultCS and same-ID PageGray16 alias preserved, independent RGB alpha pixels match.",
+    "Ordered selections[A3,A1,A1,B1], repeats, participating multi-document contexts yield4pages/7separate annotations with fresh IDs, visibility/readOnly/creator/date/remark/per-page order.",
+    "Crop/removal/duplicate/reorder/insert retain original world Appearance boundary and new physical viewport; annotations do not become body objects.",
+    "Unknown annotation on unselected page of participating document refuses; global declared signatures refuse even unselected DocBody.",
+    "Composition rotation and object appearance on annotated source refuse.",
+    "Same canonical ordered scopes interned, reverse order distinct and precedence correct, Resources stable cached immutable snapshot.",
+    "Max catalog/path/parsed-definition/effective-array and annotation instance/per-page/metadata caps refuse.",
+    "Fixed raw graph custom MaxDefinitionVisits1 refuses without allocating page scope; shadowed binary-role alias refuses with Catalogs0.",
+    "Foreign opaque extension IDs remain readable in basic resource snapshot; explicit strict definition query rejects non-OFD numeric identity.",
+    "Published explicit PDF flatten required; default annotated PDF, malformed input merge and signed merge return failure/no output; ordinary CLI editor retains separate annotation graph."
+  ],
+  "resolvedFindings": [
+    {
+      "severity": "P2",
+      "issue": "Raw alias/definition scan bypassed MaxDefinitionVisits;5raw descriptors accepted with DefinitionVisits0 and MaxDefinitionVisits1",
+      "before": "raw-graph-before.json",
+      "after": "final/resource-fix-checks.json",
+      "status": "Fixed in current source and frozen runtime; raw descriptors and shared bounded definition IDs/XML accounting now charged."
+    },
+    {
+      "issue": "Unconditional ID indexing risked rejecting opaque foreign extension IDs in basic resources",
+      "status": "Resolved before final runtime capture; raw IDs cached lexically, strict numeric parse only explicit definition query.",
+      "after": "final/resource-fix-checks.json"
+    }
+  ],
+  "knownUnchangedFailures": {
+    "richWideSplash1xPassed": false,
+    "richWideSplash1xIoU": 0.9430892125931396,
+    "additionalNativeTTFRotationAllByteExact": false,
+    "originalJavaAwtFullTwoPageAgreement": false,
+    "note": "No coordinates/reference/gate/runtime raster or font math changed by reviewer; these prior known failures are not accepted by new annotation tests."
+  },
+  "provenanceAndLimits": {
+    "ownedFixturesOnly": true,
+    "noNewNetworkDependencyLibraryActions": true,
+    "noProductGitOrOldSampleMutation": true,
+    "noCompleteParityWinMacGuiPdfUaSignatureClaim": true,
+    "validationScope": "All pages of each participating source document; entirely unselected DocBody annotation graph not claimed preflighted, but root signatures always refuse."
+  },
+  "sourceSHA256": {
+    "src/Ofdrw.Reader/ResourceLimits.cs": "e49adecbc9166e9d398b910577ef309af932daaedb19a5c75357f146361a1827",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "5275f1ff0e8030e493c4ac7304ef9dd29c5a953371f7728388ef4a876a26fc07",
+    "src/Ofdrw.Reader/OfdReader.cs": "03db71f7a8b58ff62a7787fc3f5675c5ff9db9ca6025089780b1cd3c71cf3e61",
+    "src/Ofdrw.Reader/Annotations.cs": "f9916aed504b50df44df22e1d514a60829f139969e0338786e6c892f84a62ca9",
+    "src/Ofdrw.Tool/OfdMerger.cs": "d3a07508edb92449736398fcff44d4ff27736b3517b8df9e47cda05a9bb87a53",
+    "src/Ofdrw.Tool/OfdEditor.cs": "98b9623c1d70623f652639c2a13bba39100637b6711fd8dc8af0e88ad09c61fe",
+    "src/Ofdrw.Tool/PageComposition.cs": "85e944d7ec4dec710de3dee6faca9ba710b03e4df1246fc5cab0e6590ebfec1c",
+    "src/Ofdrw.Tool/OfdAnnotationEditor.cs": "6aaeb60c17748ecd0b7b12d8579234f7ae99d1c8a22338b51d77b707e8387b92",
+    "tests/Ofdrw.Tests/NineteenthTests.cs": "4117a85159d373cc93bc3c695f9959ddb50370d5beba311705f02f7ea0b08bf0"
+  },
+  "publishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "d03de58f48bedc090e6484dbb7ae823eb4eaf7cd8d8e51391b2790bb70877dc1",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "7ddcae78f7ea9538900ee0f6af6fd2940510104f1b3090ad1441cd4163223615",
+    "Ofdrw.Core.dll": "50e11b080c866450ace935c5011d809bae9f10e916446cf16d27dca23ec22854",
+    "Ofdrw.Font.dll": "ab768cc3872c3e689a92a21656c6e90408f55bf23dd451ec5a653e4692934128",
+    "Ofdrw.Graphics.dll": "54e2ef3de1bfeb4cbe5dd58a7572526da5d42c30cfe9dcbf3caea2e55b2fbcbb",
+    "Ofdrw.Imaging.dll": "a266c4b4781390baf03431a51fb8e6ae8681356d9fdf6d9817fe1d18abf411e4",
+    "Ofdrw.Layout.dll": "45b0d8b71a8116fb8e7638a353af440b7f07f1509adff14d49b299ca51f8cadf",
+    "Ofdrw.Packaging.dll": "613d86930109315d94dd0f0659ce9004e7651c184ba81c604aaab8bb2df8fa95",
+    "Ofdrw.Reader.dll": "eeb920d691ec4fe0b025e7e4a21775b4a2a67d054a9fcdcda3284b306400576b",
+    "Ofdrw.Tool.dll": "c31cd5a8c1ed992f1771c43df7b64bcfb913673ea16a3abc49061cd5b00c1d1b",
+    "Ofdrw.Writer.dll": "b07239f05fe2741a844863eac2e1cf5d2f9f1a331f34d7f5be06c33ad652ebd2"
+  },
+  "evidence": [
+    "tests-final.xml",
+    "tests-final.log",
+    "final/api-checks.json",
+    "final/api-checks.log",
+    "final/resource-fix-checks.json",
+    "final/resource-fix-checks.log",
+    "cli-checks.json",
+    "proposal-review.json",
+    "raw-graph-before.json",
+    "implementation-review-interim.json"
+  ],
+  "authoredProbes": [
+    "prepare_inputs.py",
+    "cli_checks.py",
+    "harness/Program.cs",
+    "harness/harness.csproj",
+    "harness/RawGraphBefore.cs.txt",
+    "resource-probe/Program.cs",
+    "resource-probe/resource-probe.csproj"
+  ],
+  "pendingReview": [
+    "final increment19 documentation claims",
+    "preservation helper sandbox on copied archive after helper ready"
+  ],
+  "noFutureCommitRecoveryPushClaim": true
+}

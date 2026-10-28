@@ -1,10 +1,10 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十八批已加入独立矩形 Path 注释读写、编辑与显式 PDF 展平及可下载样例；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十九批已加入带矩形注释的合并和基础页编辑、资源聚合预算及可复现样例；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异及原 Java AWT 非零页面原点显示差异，当前范围见 [第十八批记录](docs/INCREMENT-18.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异及原 Java AWT 非零页面原点显示差异，当前范围见 [第十九批记录](docs/INCREMENT-19.md)。
 
 ## 当前可运行的功能
 
@@ -62,6 +62,10 @@ Console.WriteLine(reader.GetPageCount());
 Console.WriteLine(string.Concat(reader.ExtractText()));
 ```
 
+## 带注释合并和页编辑
+
+[四页真实样例及命令](samples/documents/annotated-pages/README.md) 覆盖多个 OFD 合并后再复制、插入、移动、删除、重排和裁剪，保留独立注释索引、正文/字体图片和资源作用域。裁剪不删除注释或正文数据，不构成脱敏。新增每个 reader 共享的资源遍历/解析/作用域索引预算，拒绝超预算文件；同序资源作用域共享缓存。
+
 ## 矩形注释样例与命令
 
 小型自生成样例见 [samples/documents/annotations](samples/documents/annotations/README.md)：内含原始 OFD、编辑计划、真实注释 OFD、静态展平 PDF 和预览。OFD 保留独立 `Annotations/PageAnnot` 文件及 Unicode 注释元数据；PDF 仅展平可见矩形，正文仍可搜索，不生成交互式 PDF 批注。
@@ -72,7 +76,7 @@ dotnet run --project samples/Ofdrw.Cli -- inspect-annots artifacts/annotated.ofd
 dotnet run --project samples/Ofdrw.Cli -- convert-pdf artifacts/annotated.ofd artifacts/annotated.pdf --flatten-annotations
 ```
 
-仅支持单文档、无签章、填充且无描边的矩形 `Path` 注释。支持新增、整体更新、移到目标页注释末尾、删除；`ReadOnly` 缺省为 true，样例显式设为 false。普通页编辑和合并仍拒绝带注释输入。其他注释形状/类型、参数、差异打印与缩放/旋转锁定标志明确 Unsupported。删除、隐藏和展平不构成脱敏，注释备注也不会变成 PDF 正文。
+仅支持单文档、无签章、填充且无描边的矩形 `Path` 注释。支持新增、整体更新、移到目标页注释末尾、删除；`ReadOnly` 缺省为 true，样例显式设为 false。普通合并及删页/重排/复制/插入/裁剪现可保留受支持矩形注释；旋转、叠加和对象/文字组合仍拒绝带注释文档。其他注释形状/类型、参数、差异打印与缩放/旋转锁定标志明确 Unsupported。删除、隐藏和展平不构成脱敏，注释备注也不会变成 PDF 正文。
 
 ## 明确的边界
 
@@ -82,9 +86,11 @@ dotnet run --project samples/Ofdrw.Cli -- convert-pdf artifacts/annotated.ofd ar
 
 `GetPageText` 返回页面直接 `TextObject/TextCode` 的字面内容及 XML 顺序；`GetPageTextWithTemplates` 按模板/页面/图层顺序包括模板的字面文字。二者均不解析字形映射、几何阅读顺序、签章外观或注释。缺省 `TextCode.X/Y` 在模型中保留为 `null`；选定绘制层解析继承、Delta 和单字形 CGTransform，其他高级映射明确拒绝。页面尺寸按页面区域、模板声明层序、文档区域依次继承，完全缺失区域时回退 A4。未声明的模板和恶意资源路径明确报错。
 
-本阶段在 Debian 13 / .NET 10.0.14 上通过 251 项回归、23 步发布目录验收、50 项真实注释检查及 32 项真实多段文字检查；旧编辑/页面组合/对象/外观流程的 78/69/38/33 项回归通过。此前批次的原生栅格、自动布局、合并、图片、PDF、绘制证据继续保留。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
+本阶段在 Debian 13 / .NET 10.0.14 上通过 261 项回归、23 步发布目录验收、62 项真实带注释页流程检查及 32 项真实多段文字检查；旧编辑/页面组合/对象/外观流程的 78/69/38/33 项回归通过。此前批次的原生栅格、自动布局、合并、图片、PDF、绘制证据继续保留。真实中文/连字、路径/描边/弧线、复合裁剪和图片已实际导出为 PDF，并用 pypdf、Poppler、FreeType/Pillow 核对文字、字体程序、页数、版面和像素。72 个自制 JPEG 经独立解码比对；这不等于任意 JPEG 的完整有效性保证。完整视觉/字体/图片格式、PDF/A/UA、Windows/macOS 和签章互操作尚未验收。[验证记录](docs/VALIDATION.md) 区分实际证据与限制。
 
 ## 完整移植的跟踪方式
+
+- [第十九批带注释页编辑/合并及资源聚合预算](docs/INCREMENT-19.md)
 
 - [第十八批矩形注释读写、编辑及显式展平](docs/INCREMENT-18.md)
 

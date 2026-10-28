@@ -1,0 +1,52 @@
+{
+  "modificationDate": "2026-10-28",
+  "operations": [
+    {
+      "action": "duplicate",
+      "page": 1,
+      "before": 5
+    },
+    {
+      "action": "insert",
+      "source": 2,
+      "pages": [
+        2
+      ],
+      "before": 2
+    },
+    {
+      "action": "move",
+      "page": 6,
+      "to": 1
+    },
+    {
+      "action": "remove",
+      "pages": [
+        2,
+        6
+      ]
+    },
+    {
+      "action": "reorder",
+      "pages": [
+        4,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "action": "crop",
+      "page": 1,
+      "box": [
+        25,
+        38,
+        60,
+        30
+      ]
+    }
+  ],
+  "metadata": {
+    "title": "OFDRW.NET owned annotated page workflow"
+  }
+}

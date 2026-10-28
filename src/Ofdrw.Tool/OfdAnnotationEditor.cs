@@ -28,7 +28,7 @@ public sealed class OfdAnnotationEditor
     public OfdAnnotationEditor(OfdReader reader,DateOnly modificationDate,MergeLimits? limits=null)
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;this.modificationDate=modificationDate;this.limits=limits??new();
-        if(this.limits.MaxParts is <=0 or >10000||this.limits.MaxTotalBytes is <=0 or >128*1024*1024||this.limits.MaxPartBytes is <=0 or >64*1024*1024||this.limits.MaxPages<=0||this.limits.MaxTemplates<=0||this.limits.MaxNodes<=0||this.limits.MaxResources<=0||this.limits.MaxBinaryBytes<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxParts is <=0 or >10000||this.limits.MaxTotalBytes is <=0 or >128*1024*1024||this.limits.MaxPartBytes is <=0 or >64*1024*1024||this.limits.MaxPages<=0||this.limits.MaxTemplates<=0||this.limits.MaxNodes<=0||this.limits.MaxResources<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxAnnotations is <1 or >4096||this.limits.MaxAnnotationsPerPage is <1 or >256||this.limits.MaxAnnotationCharacters is <1 or >1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(reader.Root.Documents.Count!=1)throw new NotSupportedException("Annotation editing currently requires exactly one document body.");
         OfdMerger.ValidateAnnotationBase(reader,this.limits);
         definitionParts=reader.GetDefinitionParts().ToHashSet(StringComparer.Ordinal);
@@ -47,6 +47,7 @@ public sealed class OfdAnnotationEditor
             foreach(var annotation in page.Annotations){maximum=Math.Max(maximum,Math.Max(annotation.Id.Value,annotation.GraphicId.Value));}
         }
         if(document.Annotations!=null)Canonical(indexPath);
+        if(pages.Values.Sum(p=>p.Count)>this.limits.MaxAnnotations||pages.Values.Any(p=>p.Count>this.limits.MaxAnnotationsPerPage)||pages.Values.SelectMany(p=>p).Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0))>this.limits.MaxAnnotationCharacters)throw new InvalidDataException("Input annotation count/metadata budget exceeded.");
     }
     private string Reserve(string basis)
     {basis=PackagePath.Resolve("",basis);var path=basis;for(var i=1;!reserved.Add(path);i++)path=basis+"-"+i.ToString(System.Globalization.CultureInfo.InvariantCulture);return path;}
@@ -58,8 +59,8 @@ public sealed class OfdAnnotationEditor
     private void Budget(OfdId page,RectangleAnnotation? replacement=null,PathAnnotation? removed=null,bool adds=false)
     {
         if(rgbId==null&&inputResources>=limits.MaxResources)throw new InvalidDataException("New annotation color resource exceeds output resource budget.");
-        var count=pages.Values.Sum(p=>p.Count)+(adds?1:0);if(count>4096||(pages.TryGetValue(page,out var list)?list.Count:0)+(adds?1:0)>256)throw new InvalidDataException("Annotation count limit exceeded.");
-        long chars=pages.Values.SelectMany(x=>x).Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0));if(removed!=null)chars-=removed.Rectangle.Creator.Length+(removed.Rectangle.Remark?.Length??0);if(replacement!=null)chars+=replacement.Creator.Length+(replacement.Remark?.Length??0);if(chars>1024*1024)throw new InvalidDataException("Annotation metadata budget exceeded.");
+        var count=pages.Values.Sum(p=>p.Count)+(adds?1:0);if(count>limits.MaxAnnotations||(pages.TryGetValue(page,out var list)?list.Count:0)+(adds?1:0)>limits.MaxAnnotationsPerPage)throw new InvalidDataException("Annotation count limit exceeded.");
+        long chars=pages.Values.SelectMany(x=>x).Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0));if(removed!=null)chars-=removed.Rectangle.Creator.Length+(removed.Rectangle.Remark?.Length??0);if(replacement!=null)chars+=replacement.Creator.Length+(replacement.Remark?.Length??0);if(chars>limits.MaxAnnotationCharacters)throw new InvalidDataException("Annotation metadata budget exceeded.");
     }
     public OfdId AddRectangle(int pageNumber,RectangleAnnotation rectangle)
     {
@@ -75,7 +76,7 @@ public sealed class OfdAnnotationEditor
     public OfdAnnotationEditor Move(int pageNumber,OfdId id,int destinationPage)
     {
         var found=Find(pageNumber,id);var destination=Page(destinationPage);if(Page(pageNumber)==destination)return this;
-        if(pages.TryGetValue(destination,out var target)&&target.Count>=256)throw new InvalidDataException("Destination annotation count limit exceeded.");Charge();
+        if(pages.TryGetValue(destination,out var target)&&target.Count>=limits.MaxAnnotationsPerPage)throw new InvalidDataException("Destination annotation count limit exceeded.");Charge();
         if(target==null){target=[];pages.Add(destination,target);indexOrder.Add(destination);pagePaths.Add(destination,Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Page-"+destination+".xml"));}
         found.List.RemoveAt(found.Index);target.Add(found.Item.WithLastModificationDate(modificationDate));return this;
     }

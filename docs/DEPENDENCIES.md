@@ -174,3 +174,8 @@ Increment17 introduces no runtime dependency, font source or asset license. Mult
 Increment18 runtime remains BCL-only. Annotation index/model/editing and static-vector PDF flatten add no NuGet/native dependency. Owned sample text/pixels and unchanged audited renamed LayoutCJK embedded OTF retain MIT/OFL provenance. Original pinned Java annotation-reader adapter and existing independent Pillow/pypdf/Poppler are test-only; no uncertain upstream fonts, Java service or new runtime package is incorporated.
 
 The isolated original AWT oracle additionally uses exact UJMP0.3.0(LGPLv3),FontBox/PDFBox2.0.27(Apache with included notices),CommonsLang3.18.0/CommonsLogging1.2(Apache),iTextkernel/io/commons7.2.6(AGPL per exact publisher POM/source headers). Publisher checksums, source pins/headers and available binary LICENSE/NOTICE text are retained in increment18 evidence. iText binary/source archives lack a full matching license file; official GNU full-text retrieval returned proxy403 and was stopped, not claimed obtained. This is a bounded test-only provenance/notice review, not full legal/transitive/asset clearance or an adoption decision for runtime/redistribution. No JAR/native/test-font asset from these dependencies is committed or linked into the product; the actual render asserts the existing audited embedded OFL CJK font is used without replacement.
+
+
+## Increment19
+
+Increment19 adds original BCL resource budget/cache and supported annotation copying; no runtime or test dependency is added/fetched. Real samples reuse the exact audited unchanged embedded LayoutCJK OFL font and owned pixels. Original Java reader/AWT classpaths reuse prior audited test-only jars and no fallback font; no JAR is committed or product-linked.
