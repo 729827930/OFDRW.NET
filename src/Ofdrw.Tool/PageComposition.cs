@@ -9,16 +9,16 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null,IReadOnlyList<PathAnnotation>? Annotations=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
     {
-        if(reader.GetDocument(document).Annotations!=null)throw new NotSupportedException("Annotated documents currently support basic page editing/merge only; rotation, overlays and object/text composition require annotation transform/order handling.");
         var area=reader.GetPageArea(page,document);var physical=reader.GetPageBox(page,document);ValidateBox(physical);
         var clips=new List<Box>{physical};if(area.ApplicationBox is{}app){ValidateBox(app);clips.Add(app);}
-        return new(area with{PhysicalBox=physical},[new(reader,document,page,AffineMatrix.Identity,clips.ToArray())]);
+        return new(area with{PhysicalBox=physical},[new(reader,document,page,AffineMatrix.Identity,clips.ToArray(),Annotations:reader.GetPageAnnotations(page,document))]);
     }
+    internal bool HasDeclaredAnnotations=>Pieces.Any(p=>p.Reader.GetDocument(p.Document).Annotations!=null);
     private static void ValidateBox(Box box)
     {
         box.Validate();if(box.Width<.01||box.Height<.01||box.Width>5000||box.Height>5000||new[]{box.X,box.Y,box.X+box.Width,box.Y+box.Height}.Any(v=>!double.IsFinite(v)||Math.Abs(v)>1e9))throw new NotSupportedException("Composed page geometry exceeds supported bounds.");
@@ -70,6 +70,31 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         var piece=Pieces[0];var edits=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value)??[];edits[ordinal]=replacement;return this with{Pieces=[piece with{TextReplacements=edits}]};
     }
     internal long TextValidationWork=>Pieces.Sum(p=>p.TextReplacements?.Values.Sum(v=>(long)v.SourceHull.Count)??0);
+    internal long AnnotationValidationWork=>Pieces.Sum(p=>(long)(p.Annotations?.Count??0)*(p.Viewports.Count+6));
+    private static RectangleAnnotation MapAnnotation(PathAnnotation annotation,PagePiece piece)
+    {
+        var original=annotation.Rectangle;var matrix=piece.Transform;
+        if(!(matrix.B==0&&matrix.C==0&&Math.Abs(matrix.A)==1&&Math.Abs(matrix.D)==1||matrix.A==0&&matrix.D==0&&Math.Abs(matrix.B)==1&&Math.Abs(matrix.C)==1))throw new NotSupportedException("Rectangle annotation page transforms require quarter-turns and translations.");
+        Box Exact(Box box)
+        {if(matrix==AffineMatrix.Identity)return box;var mapped=Map(box,matrix);return new(mapped.X,mapped.Y,Math.Abs(matrix.A)*box.Width+Math.Abs(matrix.C)*box.Height,Math.Abs(matrix.B)*box.Width+Math.Abs(matrix.D)*box.Height);}
+        var boundary=Exact(original.Boundary);Box? clip=original.Viewport is{}v?Exact(v):null;var visible=original.AppearanceVisible;
+        foreach(var viewport in piece.Viewports)
+        {
+            if(clip is not{}old){clip=viewport;continue;}
+            var x=Math.Max(old.X,viewport.X);var y=Math.Max(old.Y,viewport.Y);var right=Math.Min(old.X+old.Width,viewport.X+viewport.Width);var bottom=Math.Min(old.Y+old.Height,viewport.Y+viewport.Height);
+            if(right<=x||bottom<=y){visible=false;clip=null;break;}clip=new(x,y,right-x,bottom-y);
+        }
+        return original with{Boundary=boundary,Viewport=clip,AppearanceVisible=visible};
+    }
+    internal void ValidateAnnotations(MergeLimits limits)
+    {
+        var count=Pieces.Sum(p=>p.Annotations?.Count??0);if(count>limits.MaxAnnotationsPerPage||count>256)throw new InvalidDataException("Composed per-page annotation instance budget exceeded.");long characters=0;
+        foreach(var piece in Pieces)foreach(var annotation in piece.Annotations??Array.Empty<PathAnnotation>())
+        {
+            characters+=annotation.Rectangle.Creator.Length+(annotation.Rectangle.Remark?.Length??0);if(characters>limits.MaxAnnotationCharacters)throw new InvalidDataException("Composed annotation metadata budget exceeded.");
+            var mapped=MapAnnotation(annotation,piece);_=annotation.Reframe(annotation.Id,annotation.GraphicId,mapped.Boundary,mapped.Viewport,mapped.AppearanceVisible);
+        }
+    }
     internal void ValidateTextFits()
     {
         static bool Contains(Box b,Point p)=>double.IsFinite(p.X)&&double.IsFinite(p.Y)&&p.X>=b.X&&p.Y>=b.Y&&p.X<=b.X+b.Width&&p.Y<=b.Y+b.Height;
@@ -86,7 +111,9 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
     internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits)
     {
         if(pages.Count<1||pages.Count>limits.MaxPages)throw new InvalidDataException("Composition page count limit exceeded.");
-        if(pages.Sum(p=>p.TextValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement validation work limit exceeded.");foreach(var page in pages)page.ValidateTextFits();
+        if(pages.Sum(p=>p.TextValidationWork+p.AnnotationValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement/annotation validation work limit exceeded.");foreach(var page in pages){page.ValidateTextFits();page.ValidateAnnotations(limits);}
+        var totalAnnotations=pages.Sum(p=>p.Pieces.Sum(s=>(long)(s.Annotations?.Count??0)));if(totalAnnotations>limits.MaxAnnotations||totalAnnotations>4096||totalAnnotations>0&&pages.Count>1000)throw new InvalidDataException("Composed annotation/document instance budget exceeded.");
+        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<PathAnnotation>()).Sum(a=>(long)a.Rectangle.Creator.Length+(a.Rectangle.Remark?.Length??0))>limits.MaxAnnotationCharacters)throw new InvalidDataException("Composed aggregate annotation metadata budget exceeded.");
         var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
         foreach(var page in pages)foreach(var piece in page.Pieces)
         {
@@ -122,16 +149,15 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             if(reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)>=limits.MaxResources)throw new InvalidDataException("Appearance RGB resource count limit exceeded.");
             rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
         }
-        var outputPages=new List<PageReference>();
+        var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
         foreach(var page in pages)
         {
-            var content=OfdXml.Element("Content");
+            var content=OfdXml.Element("Content");var pageAnnotations=new List<PathAnnotation>();
             foreach(var piece in page.Pieces)
             {
-                var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
-                if(sequence.Any(s=>s.IsAnnotation))throw new NotSupportedException("Composition must not flatten annotations into body content.");
+                var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
                 var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
-                var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
+                var notes=reader.GetPageAnnotations(number);var visibleNotes=notes.Count(a=>a.Rectangle.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+visibleNotes;if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
                 foreach(var source in sequence)
                 {
                     // Fixed common Type preserves whole-source scene order after Reader's Type sort.
@@ -150,12 +176,22 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                     }
                     content.Add(layer);
                 }
+                foreach(var annotation in notes)
+                {
+                    var mapped=MapAnnotation(annotation,piece);pageAnnotations.Add(annotation.Reframe(Next(),Next(),mapped.Boundary,mapped.Viewport,mapped.AppearanceVisible));
+                }
             }
             var path=$"Doc_0/Pages/Page_{outputPages.Count}/Content.xml";var area=page.Area;
             var root=OfdXml.Element("Page",OfdXml.Element("Area",area.PhysicalBox is{}pb?OfdXml.Element("PhysicalBox",pb):null,area.ApplicationBox is{}ab?OfdXml.Element("ApplicationBox",ab):null,area.ContentBox is{}cb?OfdXml.Element("ContentBox",cb):null,area.BleedBox is{}bb?OfdXml.Element("BleedBox",bb):null),content);
-            outputPages.Add(new(Next(),path[6..]));AddXml(path,OfdXml.Document(root));
+            var pageId=Next();outputPages.Add(new(pageId,path[6..]));AddXml(path,OfdXml.Document(root));
+            if(pageAnnotations.Count>0)
+            {
+                var annotationPath=$"Doc_0/Annots/Page_{outputPages.Count-1}/Annotations.xml";AddXml(annotationPath,OfdXml.Document(OfdXml.Element("PageAnnot",pageAnnotations.Select(a=>a.ToXml()))));
+                annotationIndex.Add(OfdXml.Element("Page",new XAttribute("PageID",pageId),OfdXml.Element("FileLoc","/"+annotationPath)));
+            }
         }
-        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath])).ToXml());
+        string? annotations=null;if(annotationIndex.Count>0){annotations="Annots/Annotations.xml";AddXml("Doc_0/"+annotations,OfdXml.Document(OfdXml.Element("Annotations",annotationIndex)));}
+        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
         AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());return result;

@@ -1,0 +1,18 @@
+{
+  "oldOracleRoundedAfterEachLayer": true,
+  "newMathematicalOracleRoundsOnlyFinalResult": true,
+  "results": {
+    "native": {
+      "max": 1,
+      "differentPixels": 86
+    },
+    "pdftocairo": {
+      "max": 2,
+      "differentPixels": 47159
+    },
+    "pdftoppm": {
+      "max": 1,
+      "differentPixels": 19367
+    }
+  }
+}

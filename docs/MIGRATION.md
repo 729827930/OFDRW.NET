@@ -90,3 +90,8 @@ Increment18 adds the first separate annotation chain: index/PageID/FileLoc and o
 ## Increment19
 
 Increment19 carries supported separate rectangle annotations through merge/basic page edits and implements shared reader resource/strict-ID work budgets. IDs/default colors/metadata/page association retain precise scopes; composition with annotations still refuses. Existing Partial mappings are extended; no new Complete count. See INCREMENT-19.md.
+
+
+## Increment20
+
+Rectangle annotations now remain separate through quarter-turn/explicit tier overlay and original-host body text/affine/appearance editing. Exact source viewports, metadata, fresh IDs and staged limits are covered by real CJK files. General annotation appearances/signatures and all-module completion remain pending. Existing statuses are unchanged; see [INCREMENT-20.md](INCREMENT-20.md) for actual passing functions and retained visual failures.

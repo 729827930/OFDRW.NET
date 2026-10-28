@@ -237,3 +237,6 @@ Original Java AWT is now actually compiled/rendered with the owned embedded CJK 
 ## Increment19
 
 Increment19:261/261 main and independent suites,23fresh publish and62annotated-page commands pass.4page merge→reopen→edit→crop→PDF preserves24native/Cairo/Splash source viewport pixel buffers exactly and original font/image bytes/Unicode/annotation metadata. Original Java reads6records in each actual4page output and renders12pages;7non-cropped output buffers match its source controls, but cropped nonzero-origin comparison remainsfalse. OldSplash/TTFfailuregates preserved; no platform/fullparity claim.
+
+
+Increment20: see [INCREMENT-20.md](INCREMENT-20.md) and verification/increment-20-* for published real CJK annotation composition, independent original-source bounds/clips, Unicode order and analytic pixels. A true functional result does not imply a visual pass: composed Cairo has max channel2 against unchanged1, original AWT rotation comparisons and the historical Splash/TTF/origin gates remain false.

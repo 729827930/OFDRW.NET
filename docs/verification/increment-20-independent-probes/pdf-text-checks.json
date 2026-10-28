@@ -1,0 +1,338 @@
+{
+  "passed": true,
+  "noWhitespaceNormalization": true,
+  "eachHiddenGlyphDecodedViaActualToUnicode": true,
+  "noDuplicateVisibleFormText": true,
+  "sourceXmlObjectOrderAndWorldOrigins": true,
+  "notGuiSelectionOrPdfUaAcceptance": true,
+  "cases": [
+    {
+      "case": "rotate-90",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文测试",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              74.0,
+              9.0
+            ],
+            [
+              59.000000000000014,
+              12.0
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              123.99999999999999,
+              18.99999999999997
+            ],
+            [
+              79.0,
+              41.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 2.842170943040401e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "rotate-180",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文测试",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              91.00000000000001,
+              74.0
+            ],
+            [
+              88.00000000000001,
+              59.0
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              131.0,
+              134.0
+            ],
+            [
+              108.00000000000001,
+              89.0
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "rotate-270",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文测试",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              6.0,
+              91.00000000000001
+            ],
+            [
+              21.000000000000004,
+              88.0
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              -4.0,
+              141.0
+            ],
+            [
+              41.0,
+              117.99999999999999
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "above",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文测试OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 26,
+          "firstObjectOrigins": [
+            [
+              9.000000000000002,
+              6.0
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ],
+            [
+              -11.0,
+              -23.999999999999986
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              9.0,
+              5.999999999999986
+            ],
+            [
+              32.0,
+              50.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "behind",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文OFDRW.NET中文测试",
+          "hiddenGlyphCodes": 26,
+          "firstObjectOrigins": [
+            [
+              -11.0,
+              -23.999999999999986
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ],
+            [
+              9.000000000000002,
+              6.0
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              9.0,
+              5.999999999999986
+            ],
+            [
+              32.0,
+              50.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "composed",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 24,
+          "firstObjectOrigins": [
+            [
+              74.0,
+              9.0
+            ],
+            [
+              59.000000000000014,
+              12.0
+            ],
+            [
+              -11.0,
+              -24.0
+            ],
+            [
+              12.0,
+              21.0
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              -4.0,
+              141.0
+            ],
+            [
+              41.0,
+              117.99999999999999
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "body-edited",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文",
+          "hiddenGlyphCodes": 11,
+          "firstObjectOrigins": [
+            [
+              9.000000000000002,
+              6.0
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              9.0,
+              5.999999999999986
+            ],
+            [
+              32.0,
+              50.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    },
+    {
+      "case": "clipped",
+      "pages": [
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET中文测试OFDRW.NET中文测试",
+          "hiddenGlyphCodes": 26,
+          "firstObjectOrigins": [
+            [
+              9.000000000000002,
+              6.0
+            ],
+            [
+              12.0,
+              20.999999999999986
+            ],
+            [
+              -11.0,
+              6.0
+            ],
+            [
+              -8.0,
+              20.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        },
+        {
+          "exactLogicalTextIncludingSpaces": "OFDRW.NET测试中文",
+          "hiddenGlyphCodes": 13,
+          "firstObjectOrigins": [
+            [
+              9.0,
+              5.999999999999986
+            ],
+            [
+              32.0,
+              50.999999999999986
+            ]
+          ],
+          "maxOriginErrorMm": 1.4210854715202004e-14,
+          "visibleFormsContainNoText": true
+        }
+      ]
+    }
+  ]
+}

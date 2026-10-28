@@ -1,10 +1,10 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第十九批已加入带矩形注释的合并和基础页编辑、资源聚合预算及可复现样例；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十批已加入矩形注释与旋转、显式分层叠加及正文编辑的组合流程；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异及原 Java AWT 非零页面原点显示差异，当前范围见 [第十九批记录](docs/INCREMENT-19.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，当前范围见 [第二十批记录](docs/INCREMENT-20.md)。
 
 ## 当前可运行的功能
 
@@ -182,3 +182,5 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。
 
 第十七批 `ReplaceTextCodes` / CLI `replace-text-codes` 按原顺序原子替换全部固定位置TextCode，保留省略坐标和空段锚点，重新测量间距。它不自动续排、增删段或重建段落。字段和边界见 [第十七批说明](docs/INCREMENT-17.md)，同一小型样例目录已更新，旧固定提交链接与恢复样例保留。
+
+第二十批新增 [可复现注释组合样例](samples/documents/annotation-composition/README.md)：真实中文正文替换、路径变换/改色、90°/270°旋转、来自非零原点页面的叠加，注释保留独立结构、元数据和裁剪。`overlay` 遇到声明注释的文档必须显式设置 `annotationLayers: true`：所有正文先按来源顺序绘制，所有注释随后绘制；不能在另一来源的注释之上插入正文。功能验收通过和视觉门槛未过分别记录，完整移植仍未完成。

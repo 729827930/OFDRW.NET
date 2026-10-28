@@ -4,7 +4,7 @@
   "modules": {
     "ofdrw-core": {
       "status": "Partial",
-      "notes": "XML/value/page/template/resource models plus basic device colors, style metadata and selected clip grouping/coverage. Full clipping/color/graphics/actions and remaining types pending. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion."
+      "notes": "XML/value/page/template/resource models plus basic device colors, style metadata and selected clip grouping/coverage. Full clipping/color/graphics/actions and remaining types pending. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false."
     },
     "ofdrw-pkg": {
       "status": "Partial",
@@ -12,7 +12,7 @@
     },
     "ofdrw-reader": {
       "status": "Partial",
-      "notes": "Metadata, direct/template text, area inheritance, scoped resources and mixed scenes. Template indexes are cached and scene sources/layers/objects preflighted before expansion. Full annotations/signature/API parity pending. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity."
+      "notes": "Metadata, direct/template text, area inheritance, scoped resources and mixed scenes. Template indexes are cached and scene sources/layers/objects preflighted before expansion. Full annotations/signature/API parity pending. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false."
     },
     "ofdrw-font": {
       "status": "Partial",
@@ -24,7 +24,7 @@
     },
     "ofdrw-tool": {
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending. Increment15 adds immutable original-host appearance overrides with explicit RGB8 resources, source-local path pen width and separate color/object alpha; full editing/annotations remain pending. Increment16 adds bounded single plain TextCode replacement with actual cmap/hmtx/HScale advances and revalidated control-hull/viewports, preserving embedded resources; multi-run/paragraph/annotation parity pending. Increment17 adds atomic exact-count multiTextCode replacement preserving optional anchors/empty codes/run order with shared font/work/fit limits; no paragraph reflow or annotation parity. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity."
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending. Increment15 adds immutable original-host appearance overrides with explicit RGB8 resources, source-local path pen width and separate color/object alpha; full editing/annotations remain pending. Increment16 adds bounded single plain TextCode replacement with actual cmap/hmtx/HScale advances and revalidated control-hull/viewports, preserving embedded resources; multi-run/paragraph/annotation parity pending. Increment17 adds atomic exact-count multiTextCode replacement preserving optional anchors/empty codes/run order with shared font/work/fit limits; no paragraph reflow or annotation parity. Increment18 adds a strict filled rectangle Path annotation read/write/edit/display chain with separate index/PageAnnot and explicit static PDF flatten consent. Other annotation shapes/types/flags and interactive PDF remain unsupported; no whole-module completion. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false."
     },
     "ofdrw-layout": {
       "status": "Partial",
@@ -556,7 +556,7 @@
       "target_symbols": [
         "OfdReader"
       ],
-      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -591,7 +591,8 @@
             "plan",
             "run"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
     },
@@ -1794,7 +1795,7 @@
       "target_symbols": [
         "OfdMerger"
       ],
-      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
+      "notes": "Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/SeventhTests.cs",
@@ -1857,7 +1858,8 @@
             "plan",
             "run"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
     },
@@ -1887,7 +1889,7 @@
       "target_symbols": [
         "MergeSource"
       ],
-      "notes": "Explicit document selection and ordered one-based page list, repeats included. Single-document output, templates copied; per-page mixing and annotation/copy flags not ported.",
+      "notes": "Explicit document selection and ordered one-based page list, repeats included. Single-document output, templates copied; per-page mixing and annotation/copy flags not ported. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/SeventhTests.cs",
@@ -1895,7 +1897,8 @@
             "Selections",
             "Collisions"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
     },
@@ -2071,7 +2074,7 @@
         "RemovePages",
         "Build"
       ],
-      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
+      "notes": "Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/TwelfthTests.cs",
@@ -2119,7 +2122,8 @@
             "plan",
             "run"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Reviewed bounded behavior with real owned CJK/template/image source, strict CLI, independent ZIP/XML/PDF/pixel/Java checks. Partial only; not general edit/API parity."
     },
@@ -2260,7 +2264,7 @@
         "RectangleAnnotation",
         "AnnotationPage"
       ],
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
@@ -2291,7 +2295,8 @@
           "test_functions": [
             "main"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
@@ -2346,7 +2351,7 @@
         "RectangleAnnotation",
         "AnnotationPage"
       ],
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
@@ -2377,7 +2382,8 @@
           "test_functions": [
             "main"
           ]
-        }
+        },
+        "docs/INCREMENT-20.md; tests/Ofdrw.Tests/TwentiethTests.cs; scripts/acceptance_annotation_composition.py"
       ],
       "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },

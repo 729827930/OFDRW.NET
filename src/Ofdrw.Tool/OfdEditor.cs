@@ -38,7 +38,7 @@ public sealed class OfdEditor
     {if(operations>=limits.MaxOperations||n>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/work limit exceeded.");operations++;work+=n;}
     private void ApplyComposition(int index,Page page,PageComposition value,int baseWork)
     {
-        var cost=baseWork+value.TextValidationWork;if(operations>=limits.MaxOperations||cost>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/replacement work limit exceeded.");value.ValidateTextFits();Charge((int)cost);pages[index]=page with{Composition=value,Crop=null};
+        var cost=baseWork+value.TextValidationWork+value.AnnotationValidationWork;if(operations>=limits.MaxOperations||cost>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/replacement/annotation work limit exceeded.");value.ValidateAnnotations(merge);value.ValidateTextFits();Charge((int)cost);pages[index]=page with{Composition=value,Crop=null};
     }
     private int Index(int page)
     {if(page<1||page>pages.Count)throw new ArgumentOutOfRangeException(nameof(page),"Editor pages start at one.");return page-1;}
@@ -96,9 +96,10 @@ public sealed class OfdEditor
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
     /// own objects. Original world coordinates plus dx/dy are used without fit/scale.</summary>
-    public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false)
+    public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false,bool annotationLayers=false)
     {
         var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
+        if((current.HasDeclaredAnnotations||addition.HasDeclaredAnnotations)&&!annotationLayers)throw new NotSupportedException("Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.");
         if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);ApplyComposition(index,pages[index],result,result.Pieces.Count);return this;
     }
     /// <summary>Transform one original direct host object in current page-world mm.
@@ -138,7 +139,7 @@ public sealed class OfdEditor
     public OfdEditor SetObjectAppearance(int number,OfdId objectId,ObjectAppearance appearance)
     {
         ArgumentNullException.ThrowIfNull(appearance);var selected=SelectObject(number,objectId);appearance.Validate(selected.Object.Kind);
-        var result=Composition(selected.Page).SetAppearance(selected.Ordinal,appearance);Charge(selected.Count+1);pages[selected.Index]=selected.Page with{Composition=result,Crop=null};return this;
+        var result=Composition(selected.Page).SetAppearance(selected.Ordinal,appearance);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1);return this;
     }
     private (int Index,Page Page,int Ordinal,GraphicObject Object,int Count) SelectObject(int number,OfdId objectId)
     {

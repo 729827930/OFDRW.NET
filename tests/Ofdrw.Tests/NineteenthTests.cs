@@ -113,7 +113,7 @@ internal static class NineteenthTests
     {var b=new OfdPackageBuilder();foreach(var p in r.Parts){if(p==part){var x=r.ReadXmlPart(p);action(x.Root!);b.AddXml(p,x);}else b.AddPart(p,r.ReadPart(p));}return Open(b);}
     private static void Unsupported()
     {
-        using var a=Source("A");var e=new OfdEditor(a,modificationDate:Date);var before=Bytes(e.Build());Throws<NotSupportedException>(()=>e.RotatePage(1,90));Throws<NotSupportedException>(()=>e.OverlayPage(1,a,2));Throws<NotSupportedException>(()=>e.TransformObject(1,a.GetPage(1).Objects.First().Id!.Value,AffineMatrix.Identity));Equal(true,before.SequenceEqual(Bytes(e.Build())));
+        using var a=Source("A");var e=new OfdEditor(a,modificationDate:Date);var before=Bytes(e.Build());Throws<NotSupportedException>(()=>e.OverlayPage(1,a,2));Equal(true,before.SequenceEqual(Bytes(e.Build())));
         using var bad=Mutation(a,a.GetAnnotations()[0].PartPath,root=>root.Elements().First().SetAttributeValue("Type","Link"));Throws<NotSupportedException>(()=>OfdMerger.Build([new(bad,Pages:[2])]));Throws<NotSupportedException>(()=>new OfdEditor(bad).RemovePages([1]).Build());
         using var signed=Mutation(a,"OFD.xml",root=>root.RequireElement("DocBody").Add(OfdXml.Element("Signatures","missing.xml")));Throws<NotSupportedException>(()=>OfdMerger.Build([new(signed)]));
         using var empty=Mutation(a,a.GetDocumentPath(),root=>root.RequireElement("Annotations").Value="");using var stream=new MemoryStream();stream.WriteByte(7);Throws<ArgumentException>(()=>OfdMerger.Write([new(empty)],stream));Equal(1L,stream.Length);

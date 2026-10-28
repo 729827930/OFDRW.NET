@@ -1,0 +1,10 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "mainFileStatusCounts": {
+    "Pending": 483,
+    "Partial": 87,
+    "Complete": 0
+  },
+  "noComplete": true,
+  "sourceGenerationReadOnly": true
+}

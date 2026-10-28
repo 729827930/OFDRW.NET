@@ -1,0 +1,1966 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "inspect-objects",
+        "source-a.ofd",
+        "1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "body-edited.json",
+        "body-edited.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "rotate-90.json",
+        "rotate-90.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "rotate-180.json",
+        "rotate-180.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "rotate-270.json",
+        "rotate-270.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "above.json",
+        "above.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "behind.json",
+        "behind.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "composed.json",
+        "composed.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "repeat-composed.json",
+        "repeat-composed.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "body-edited.ofd",
+        "body-edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "body-edited-body.ofd",
+        "body-edited-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "body-edited.ofd",
+        "1",
+        "800",
+        "640",
+        "body-edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited.pdf",
+        "body-edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited.pdf",
+        "body-edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "body-edited-body.ofd",
+        "1",
+        "800",
+        "640",
+        "body-edited-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited-body.pdf",
+        "body-edited-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited-body.pdf",
+        "body-edited-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "body-edited.ofd",
+        "2",
+        "800",
+        "640",
+        "body-edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited.pdf",
+        "body-edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited.pdf",
+        "body-edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "body-edited-body.ofd",
+        "2",
+        "800",
+        "640",
+        "body-edited-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited-body.pdf",
+        "body-edited-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "body-edited-body.pdf",
+        "body-edited-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-90.ofd",
+        "rotate-90.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-90-body.ofd",
+        "rotate-90-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-90.ofd",
+        "1",
+        "640",
+        "800",
+        "rotate-90-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90.pdf",
+        "rotate-90-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90.pdf",
+        "rotate-90-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-90-body.ofd",
+        "1",
+        "640",
+        "800",
+        "rotate-90-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90-body.pdf",
+        "rotate-90-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90-body.pdf",
+        "rotate-90-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-90.ofd",
+        "2",
+        "640",
+        "800",
+        "rotate-90-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90.pdf",
+        "rotate-90-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90.pdf",
+        "rotate-90-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-90-body.ofd",
+        "2",
+        "640",
+        "800",
+        "rotate-90-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90-body.pdf",
+        "rotate-90-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-90-body.pdf",
+        "rotate-90-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-180.ofd",
+        "rotate-180.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-180-body.ofd",
+        "rotate-180-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-180.ofd",
+        "1",
+        "800",
+        "640",
+        "rotate-180-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180.pdf",
+        "rotate-180-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180.pdf",
+        "rotate-180-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-180-body.ofd",
+        "1",
+        "800",
+        "640",
+        "rotate-180-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180-body.pdf",
+        "rotate-180-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180-body.pdf",
+        "rotate-180-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-180.ofd",
+        "2",
+        "800",
+        "640",
+        "rotate-180-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180.pdf",
+        "rotate-180-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180.pdf",
+        "rotate-180-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-180-body.ofd",
+        "2",
+        "800",
+        "640",
+        "rotate-180-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180-body.pdf",
+        "rotate-180-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "rotate-180-body.pdf",
+        "rotate-180-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-270.ofd",
+        "rotate-270.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "rotate-270-body.ofd",
+        "rotate-270-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-270.ofd",
+        "1",
+        "640",
+        "800",
+        "rotate-270-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270.pdf",
+        "rotate-270-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270.pdf",
+        "rotate-270-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-270-body.ofd",
+        "1",
+        "640",
+        "800",
+        "rotate-270-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270-body.pdf",
+        "rotate-270-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270-body.pdf",
+        "rotate-270-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-270.ofd",
+        "2",
+        "640",
+        "800",
+        "rotate-270-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270.pdf",
+        "rotate-270-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270.pdf",
+        "rotate-270-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "rotate-270-body.ofd",
+        "2",
+        "640",
+        "800",
+        "rotate-270-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270-body.pdf",
+        "rotate-270-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "rotate-270-body.pdf",
+        "rotate-270-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "above.ofd",
+        "above.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "above-body.ofd",
+        "above-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "above.ofd",
+        "1",
+        "800",
+        "640",
+        "above-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above.pdf",
+        "above-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above.pdf",
+        "above-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "above-body.ofd",
+        "1",
+        "800",
+        "640",
+        "above-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above-body.pdf",
+        "above-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above-body.pdf",
+        "above-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "above.ofd",
+        "2",
+        "800",
+        "640",
+        "above-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above.pdf",
+        "above-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above.pdf",
+        "above-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "above-body.ofd",
+        "2",
+        "800",
+        "640",
+        "above-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above-body.pdf",
+        "above-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "above-body.pdf",
+        "above-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "behind.ofd",
+        "behind.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "behind-body.ofd",
+        "behind-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "behind.ofd",
+        "1",
+        "800",
+        "640",
+        "behind-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind.pdf",
+        "behind-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind.pdf",
+        "behind-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "behind-body.ofd",
+        "1",
+        "800",
+        "640",
+        "behind-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind-body.pdf",
+        "behind-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind-body.pdf",
+        "behind-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "behind.ofd",
+        "2",
+        "800",
+        "640",
+        "behind-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind.pdf",
+        "behind-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind.pdf",
+        "behind-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "behind-body.ofd",
+        "2",
+        "800",
+        "640",
+        "behind-body-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind-body.pdf",
+        "behind-body-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "behind-body.pdf",
+        "behind-body-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "composed.ofd",
+        "composed.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "composed-body.ofd",
+        "composed-body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "composed.ofd",
+        "1",
+        "640",
+        "800",
+        "composed-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "composed.pdf",
+        "composed-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "composed.pdf",
+        "composed-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "composed-body.ofd",
+        "1",
+        "640",
+        "800",
+        "composed-body-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "composed-body.pdf",
+        "composed-body-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "composed-body.pdf",
+        "composed-body-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "pdfUaTested": false,
+  "scope": "separate filled rectangle annotations: quarter turn, explicit body/annotation tier overlay, body object/text/color editing; no general appearances/signatures/redaction",
+  "structure": {
+    "body-edited": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "rotate-90": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "rotate-180": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "rotate-270": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "above": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "behind": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    },
+    "composed": {
+      "globallyUniqueIds": true,
+      "newPageAssociation": true,
+      "sourceDerivedBoundsMetadataClips": true,
+      "binaryHashesPreserved": true
+    }
+  },
+  "pixels": {
+    "body-edited-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "body-edited-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "body-edited-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "body-edited-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "body-edited-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "body-edited-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-90-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-180-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "rotate-270-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "above-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-1-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-2-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-2-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "behind-2-pdftoppm": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    "composed-1-native": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 1,
+      "tolerance": 1,
+      "passed": true
+    },
+    "composed-1-pdftocairo": {
+      "independentOriginalSourceRectangleOracle": true,
+      "maxChannelError": 2,
+      "tolerance": 1,
+      "passed": false
+    }
+  },
+  "passed": false,
+  "failure": "AssertionError(('composed', 1, 'pdftocairo', 2))"
+}

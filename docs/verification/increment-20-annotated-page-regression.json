@@ -1,0 +1,1104 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "from-multidoc.ofd",
+        "multidoc.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "repeat-merged.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "edited.json",
+        "edited.ofd",
+        "merged.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "repeat-edited.json",
+        "repeat-edited.ofd",
+        "merged.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged-no-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited-no-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-a.ofd",
+        "source-a.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-b.ofd",
+        "source-b.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "1",
+        "800",
+        "640",
+        "source-a-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-a.pdf",
+        "source-a-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-a.pdf",
+        "source-a-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "2",
+        "800",
+        "640",
+        "source-a-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-a.pdf",
+        "source-a-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-a.pdf",
+        "source-a-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source-b.ofd",
+        "1",
+        "800",
+        "640",
+        "source-b-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-b.pdf",
+        "source-b-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-b.pdf",
+        "source-b-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "source-b.ofd",
+        "2",
+        "800",
+        "640",
+        "source-b-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-b.pdf",
+        "source-b-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "source-b.pdf",
+        "source-b-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "1",
+        "800",
+        "640",
+        "merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "2",
+        "800",
+        "640",
+        "merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "3",
+        "800",
+        "640",
+        "merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-3-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-3-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "merged.ofd",
+        "4",
+        "800",
+        "640",
+        "merged-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-4-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "merged.pdf",
+        "merged-4-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "480",
+        "240",
+        "edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "480",
+        "-scale-to-y",
+        "240",
+        "edited.pdf",
+        "edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "480",
+        "-scale-to-y",
+        "240",
+        "edited.pdf",
+        "edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "800",
+        "640",
+        "edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "3",
+        "800",
+        "640",
+        "edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-3-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-3-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "4",
+        "800",
+        "640",
+        "edited-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-4-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "edited.pdf",
+        "edited-4-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "reopened.json",
+        "reopened.ofd",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "reopened.ofd",
+        "reopened.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "unsupported-tier-consent.json",
+        "unsupported-tier-consent.ofd",
+        "merged.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "unknown-unselected.json",
+        "unknown-unselected.ofd",
+        "unknown.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only filled rectangle Path annotations are supported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "signed-output.ofd",
+        "source-a.ofd",
+        "signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Merging edits signed bytes; signed OFD inputs are refused, not retained as valid signatures.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "protected.json",
+        "protected.ofd",
+        "merged.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/protected.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-classes",
+        "/workspace/OFDRW.NET/scripts/reference/AnnotationRead.java"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "warning: [options] bootstrap class path not set in conjunction with -source 8\nwarning: [options] source value 8 is obsolete and will be removed in a future release\nwarning: [options] target value 8 is obsolete and will be removed in a future release\nwarning: [options] To suppress warnings about obsolete options, use -Xlint:-options.\n4 warnings",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/java-classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "AnnotationRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/annotated-page-regression/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    }
+  ],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "pdfUaTested": false,
+  "scope": "separate supported rectangle annotations carried by ordered merge and basic page editing; basic page workflow regression; rectangle composition separately verified in increment20; no general appearances/signing/redaction claim",
+  "pixelPreservation": {
+    "merged-1-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-1-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-1-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-2-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-2-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-2-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-3-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-3-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-3-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-4-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-4-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "merged-4-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-1-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": [
+        200,
+        304,
+        680,
+        544
+      ]
+    },
+    "edited-1-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": [
+        200,
+        304,
+        680,
+        544
+      ]
+    },
+    "edited-1-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": [
+        200,
+        304,
+        680,
+        544
+      ]
+    },
+    "edited-2-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-2-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-2-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-3-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-3-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-3-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-4-native": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-4-pdftocairo": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    },
+    "edited-4-pdftoppm": {
+      "pixelBufferExactToOriginalSourceViewport": true,
+      "cropPixels": null
+    }
+  },
+  "sourceOfdTextFontsImagesAnnotationsPreserved": true,
+  "mergedTwoReadersEqualsOriginalMultiDocSelectionBytes": true,
+  "mergedOriginalJavaAnnotationReader": {
+    "stdout": "ANNOT\t12\t17\tPath\ttrue\ttrue\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3nrKzkuIDmnaEg5Lit5paH5rOo6YeK\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMTgiIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBBbHBoYT0iMjU1IiBDb2xvclNwYWNlPSIxNiIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t12\t19\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3nrKzkuozmnaEgcmVjdGFuZ2xlIG9yZGVy\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjAiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjE2Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t24\t25\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3pnZ7pm7bpobXpnaLljp/ngrk=\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjYiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjE2Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t38\t43\tPath\ttrue\ttrue\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3nrKzkuIDmnaEg5Lit5paH5rOo6YeK\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDQiIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBBbHBoYT0iMjU1IiBDb2xvclNwYWNlPSI0MiIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t38\t45\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3nrKzkuozmnaEgcmVjdGFuZ2xlIG9yZGVy\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDYiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjQyIi8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t50\t51\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3pnZ7pm7bpobXpnaLljp/ngrk=\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNTIiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjQyIi8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nOK\t4\t4\t6\n",
+    "count": 6
+  },
+  "editedOriginalJavaAnnotationReader": {
+    "stdout": "ANNOT\t24\t25\tPath\ttrue\ttrue\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3nrKzkuIDmnaEg5Lit5paH5rOo6YeK\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjYiIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBBbHBoYT0iMjU1IiBDb2xvclNwYWNlPSIxNSIvPjwvb2ZkOlBhdGhPYmplY3Q+PC9vZmQ6QXBwZWFyYW5jZT4=\nANNOT\t24\t27\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3nrKzkuozmnaEgcmVjdGFuZ2xlIG9yZGVy\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMjgiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjE1Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t36\t37\tPath\ttrue\ttrue\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3nrKzkuIDmnaEg5Lit5paH5rOo6YeK\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMTIgMzUgMjggMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iMzgiIEJvdW5kYXJ5PSIwIDAgMjggMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjggMCBMIDI4IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSIyNDAgMTAwIDIwIiBBbHBoYT0iMjU1IiBDb2xvclNwYWNlPSI3Ii8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nANNOT\t36\t39\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3nrKzkuozmnaEgcmVjdGFuZ2xlIG9yZGVy\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMjQgMzkgMjUgMTIiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDAiIEJvdW5kYXJ5PSIwIDAgMjUgMTIiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMjUgMCBMIDI1IDEyIEwgMCAxMiBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI2MCAyMTAgODAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjciLz48L29mZDpQYXRoT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t44\t45\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQS3pnZ7pm7bpobXpnaLljp/ngrk=\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNDYiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjciLz48L29mZDpQYXRoT2JqZWN0Pjwvb2ZkOkFwcGVhcmFuY2U+\nANNOT\t57\t62\tPath\ttrue\tfalse\t2020-02-03\tT0ZEUlcuTkVUIGNvbnRyaWJ1dG9ycw==\tQi3pnZ7pm7bpobXpnaLljp/ngrk=\tPG9mZDpBcHBlYXJhbmNlIHhtbG5zOm9mZD0iaHR0cDovL3d3dy5vZmRzcGVjLm9yZy8yMDE2IiBCb3VuZGFyeT0iMzIgNjUgMzAgMTMiPjxvZmQ6UGF0aE9iamVjdCBJRD0iNjMiIEJvdW5kYXJ5PSIwIDAgMzAgMTMiIFN0cm9rZT0iZmFsc2UiIEZpbGw9InRydWUiIFJ1bGU9Ik5vblplcm8iIEFscGhhPSIxNjAiPjxvZmQ6QWJicmV2aWF0ZWREYXRhPk0gMCAwIEwgMzAgMCBMIDMwIDEzIEwgMCAxMyBDPC9vZmQ6QWJicmV2aWF0ZWREYXRhPjxvZmQ6RmlsbENvbG9yIFZhbHVlPSI3MCA2MCAyNDAiIEFscGhhPSIyNTUiIENvbG9yU3BhY2U9IjYxIi8+PC9vZmQ6UGF0aE9iamVjdD48L29mZDpBcHBlYXJhbmNlPg==\nOK\t4\t4\t6\n",
+    "count": 6
+  },
+  "passed": true
+}

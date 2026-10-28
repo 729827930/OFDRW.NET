@@ -1,0 +1,17 @@
+<Annot ID="1" Type="Path" Creator="owned" LastModDate="2026-10-28" Visible="true" ReadOnly="true" xmlns="http://www.ofdspec.org/2016">
+  <Appearance Boundary="10 20 30 40">
+    <PathObject ID="2" Boundary="0 0 30 40" Stroke="false" Fill="true" Rule="NonZero" Alpha="255">
+      <AbbreviatedData>M 0 0 L 30 0 L 30 40 L 0 40 C</AbbreviatedData>
+      <Clips TransFlag="false">
+        <Clip>
+          <Area>
+            <Path Stroke="false" Fill="true">
+              <AbbreviatedData>M 5 5 L 5 5 L 5 6 L 5 6 C</AbbreviatedData>
+            </Path>
+          </Area>
+        </Clip>
+      </Clips>
+      <FillColor Value="10 20 30" ColorSpace="3" Alpha="255" />
+    </PathObject>
+  </Appearance>
+</Annot>

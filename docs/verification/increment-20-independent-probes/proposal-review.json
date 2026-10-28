@@ -1,0 +1,39 @@
+{
+  "phase": "increment20 early design/pinned semantics review",
+  "base": "6582fc9",
+  "reviewer": "same gpt-6.1-sol, product/Git read-only",
+  "upstream": {
+    "copyAnnotationsDefault": "PageEntry37 true",
+    "mixOrder": "OFDMerger333-349 copies host annotation first, mixPage405-410 migrates source notes then appends source Content. Multiple migrated AnnPage rows may share outputPageID; managed unique-index representation should combine them into one ordered PageAnnot.",
+    "renderTier": "AWTMaker379-407 draws all body/template layers, then stamps, then annotation appearances in index/per-page order with document annotation style scope. Explicit whole body tier + whole annotation tier matches this distinction; source-scene interleaving cannot be promised.",
+    "getByPageId": "Annotations53-61 returns first matching page row; do not copy duplicate-page-index ambiguity.",
+    "visibility": "Pinned converter source search does not implement Visible/getVisible filtering; separate original-renderer boundary for empty/hidden appearances must not be mislabeled passed."
+  },
+  "designRisks": [
+    "Overlay annotationLayers opt-in required whenever host/source declares annotation pointer, including empty index and page lacking its own annotations. All pages in participating source document still validate.",
+    "Annot.Visible and child Path.Visible/AppearanceVisible are independent metadata flags; source empty viewport cannot be resurrected by later body appearance edit/rotation/reopen.",
+    "Map full rectangle only by piece quarterturn/translation, not body-object affine override; keep original full rectangle paths and metadata/wire dual alpha, do not clip by shrinking geometry.",
+    "Viewport clip coordinates are annotation-local millimetres = worldViewport minus Appearance top-left; canonical clip no Area/Path CTM or clip Path Boundary. Child drawing Boundary becomes world exactly once.",
+    "Strict one Clips/Clip/Area/filled unstroked canonical rect Path, no nested/foreign/duplicate attributes or scalar content, bounded path/box lexical forms; validate even hidden.",
+    "Validate mapped coordinates/endpoints and clip-relative serialization before mutation, preserving previous immutable editor state on rejection.",
+    "Intersect mapped source Physical/Application and original annotation viewport per piece; final host Physical/Application remains global viewer clip. Crop retains raw world appearance, not redaction.",
+    "One output PageAnnot per outputPageID, concat per-piece annotation order with fresh page/Annot/child IDs and imported document-scoped explicit ColorSpace refs.",
+    "Combined body/template layers+visible annotation scene layers<=4096 and objects<=100000 before expansion, in addition to annotation records perpage256/total4096 and metadata/node/part caps. Two2048-layer source pieces+one visible note each demonstrate combined4098layer refusal without huge memory.",
+    "Same repeated/hidden annotation instances still count record/metadata/output budgets. No arbitrary affine annotation appearance, no general flags/shape/Java parity claim."
+  ],
+  "plannedOwnControls": [
+    "nonzero-origin90/180/270 geometry, existing viewport intersection and empty child visibility",
+    "explicit tier opt-in and behind/foreground ordering with body-over-note counterexample",
+    "body affine/appearance/text replacement leaves annotation geometry independent",
+    "repeated scoped colors/Readonly/Visible/rawdates/dualalpha and source snapshots",
+    "unported clip structures/limits/failed operation atomicity and combined scene-layer cap"
+  ],
+  "sourceSHA256": {
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/PageEntry.java": "5f13e510c7a0ab01bf5224ea41034c70201357a3aad5d186d41f0ae54217bae8",
+    "ofdrw-core/src/main/java/org/ofdrw/core/annotation/Annotations.java": "af3214581e24d9a5e8341f2452cc8d74f31dff209f5e827fb2ac784dea26dbd7",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24"
+  },
+  "noProductGitDependencyNetworkLibraryMutation": true,
+  "notYetClaimed": "implementation or runtime acceptance"
+}

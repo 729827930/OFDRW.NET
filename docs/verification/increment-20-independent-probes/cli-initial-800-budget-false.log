@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli_checks.py", line 11, in <module>
+    source=I/(name+'.ofd');run(['convert-pdf',source,W/(name+'.pdf'),'--flatten-annotations']);run(['render',source,1,width,height,W/(name+'-native.png')]);x=round((wx-10)*8);y=round((wy-20)*8)
+                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli_checks.py", line 6, in run
+    c=[str(cli),*map(str,args)]if native else list(map(str,args));p=subprocess.run(c,env=env if native else os.environ,cwd=W,capture_output=True,text=True,timeout=60);commands.append(dict(command=c,exit=p.returncode,expected=expected,stderr=p.stderr));assert p.returncode==expected,(c,p.returncode,p.stderr)
+                                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (['/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli', 'render', '/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-front.ofd', '1', '800', '640', '/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli/overlay-front-native.png'], 1, 'Page drawing work limit exceeded.\n')

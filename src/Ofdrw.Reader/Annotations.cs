@@ -7,6 +7,14 @@ namespace Ofdrw.Reader;
 public sealed partial class OfdReader
 {
     private readonly Dictionary<int,IReadOnlyList<AnnotationPage>> annotations=[];
+    private readonly Dictionary<int,IReadOnlyDictionary<OfdId,AnnotationPage>> annotationPages=[];
+    /// <summary>Ordered annotations belonging to one actual page reference; page numbers start at one.</summary>
+    public IReadOnlyList<PathAnnotation> GetPageAnnotations(int pageNumber,int documentIndex=0)
+    {
+        _=GetPagePath(pageNumber,documentIndex);_=GetAnnotations(documentIndex);
+        if(!annotationPages.TryGetValue(documentIndex,out var index)){index=GetAnnotations(documentIndex).ToDictionary(p=>p.PageId);annotationPages.Add(documentIndex,index);}
+        return index.TryGetValue(GetDocument(documentIndex).Pages[pageNumber-1].Id,out var page)?page.Annotations:Array.Empty<PathAnnotation>();
+    }
     private sealed record DefinitionGraph(IReadOnlyList<string> Parts,IReadOnlyList<string> Resources);
     private readonly Dictionary<int,DefinitionGraph> definitionGraphs=[];
     private readonly Dictionary<int,HashSet<OfdId>> definitionIds=[];

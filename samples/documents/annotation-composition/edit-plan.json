@@ -1,0 +1,54 @@
+{
+  "modificationDate": "2026-10-28",
+  "operations": [
+    {
+      "action": "replace-text",
+      "page": 1,
+      "object": 8,
+      "text": "中文"
+    },
+    {
+      "action": "transform-object",
+      "page": 1,
+      "object": 9,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "action": "set-appearance",
+      "page": 1,
+      "object": 9,
+      "fill": [
+        10,
+        20,
+        30
+      ],
+      "alpha": 150
+    },
+    {
+      "action": "rotate",
+      "page": 1,
+      "degrees": 90
+    },
+    {
+      "action": "overlay",
+      "page": 1,
+      "source": 2,
+      "sourcePage": 2,
+      "dx": -20,
+      "dy": -30,
+      "annotationLayers": true
+    },
+    {
+      "action": "rotate",
+      "page": 2,
+      "degrees": 270
+    }
+  ]
+}

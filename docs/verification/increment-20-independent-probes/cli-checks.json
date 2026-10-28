@@ -1,0 +1,625 @@
+{
+  "passed": true,
+  "analyticPixels": [
+    {
+      "case": "overlay-front",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        84,
+        36,
+        100
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "overlay-front",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        84,
+        36,
+        100
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "overlay-front",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        84,
+        36,
+        100
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "case": "overlay-behind",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        136,
+        72,
+        120
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "overlay-behind",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        136,
+        72,
+        120
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "overlay-behind",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        136,
+        72,
+        120
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "case": "empty-viewport",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        128,
+        128,
+        128
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "empty-viewport",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        128,
+        128,
+        128
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "empty-viewport",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        128,
+        128,
+        128
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate90",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate90",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate90",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "case": "rotate180",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate180",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate180",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 1
+    },
+    {
+      "case": "rotate270",
+      "tool": "native",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate270",
+      "tool": "pdftocairo",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 0
+    },
+    {
+      "case": "rotate270",
+      "tool": "pdftoppm",
+      "pixels": 100,
+      "expectedRGB": [
+        160,
+        96,
+        96
+      ],
+      "maxChannelError": 1
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-front.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-front.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-front-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-behind.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-behind.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/overlay-behind-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/empty-viewport.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/empty-viewport.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/empty-viewport-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate90.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate90.ofd",
+        "1",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate90-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate180.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate180.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate180-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate270.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/rotate270.ofd",
+        "1",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/rotate270-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/without-consent.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/without-consent.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/with-consent.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/with-consent.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/with-consent.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/final/overlay-front.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/independent/cli-supported/no-consent.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    }
+  ],
+  "explicitLayerConsentRequired": true,
+  "explicitStaticFlattenRequired": true,
+  "independentRGBOracle": "Source-over rounded byte alpha64, two-tier body/annotation order; selected constant-color interiors only, not general glyph/edge equivalence."
+}

@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "publishedEmptyPath": true,
+  "literalDocumentedArguments": true,
+  "exactCommittedOutputHashes": {
+    "edited.ofd": true,
+    "edited.pdf": true
+  },
+  "commands": [
+    {
+      "arguments": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotation-composition/edit-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/readme/edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotation-composition/source-a.ofd",
+        "/workspace/OFDRW.NET/samples/documents/annotation-composition/source-b.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/readme/edited.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/readme/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/readme/edited.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ]
+}

@@ -5,7 +5,7 @@ namespace Ofdrw.Core;
 
 /// <summary>A supported Path annotation: one filled, unstroked, local rectangle. Remark is metadata, not drawn text.</summary>
 public sealed record RectangleAnnotation(Box Boundary, Rgba Color, string Creator, DateOnly LastModificationDate,
-    string? Remark = null, bool Visible = true, bool ReadOnly = true)
+    string? Remark = null, bool Visible = true, bool ReadOnly = true,Box? Viewport=null,bool AppearanceVisible=true)
 {
     public void Validate()
     {
@@ -14,6 +14,8 @@ public sealed record RectangleAnnotation(Box Boundary, Rgba Color, string Creato
             throw new ArgumentOutOfRangeException(nameof(Boundary),"Annotation rectangle coordinates/dimensions exceed the supported range.");
         if(string.IsNullOrWhiteSpace(Creator)||Creator.Length>256||Remark?.Length>4096)throw new ArgumentException("Annotation creator/remark length is invalid.");
         XmlConvert.VerifyXmlChars(Creator);if(Remark!=null)XmlConvert.VerifyXmlChars(Remark);
+        if(Viewport is{}clip)
+        {clip.Validate();if(clip.Width>5000||clip.Height>5000||new[]{clip.X,clip.Y,clip.X+clip.Width,clip.Y+clip.Height}.Any(v=>!double.IsFinite(v)||Math.Abs(v)>1e9))throw new ArgumentOutOfRangeException(nameof(Viewport),"Annotation rectangular viewport exceeds supported bounds.");}
     }
 }
 
@@ -36,14 +38,45 @@ public sealed class PathAnnotation
     public static PathAnnotation Create(OfdId id,OfdId graphicId,OfdId rgbColorSpace,RectangleAnnotation rectangle)
     {
         id.Validate();graphicId.Validate();rgbColorSpace.Validate();rectangle.Validate();if(id==graphicId)throw new InvalidDataException("Annotation and graphic IDs must differ.");
-        var b=rectangle.Boundary;var data=new PathData([new("M",0,0),new("L",b.Width,0),new("L",b.Width,b.Height),new("L",0,b.Height),new("C")]);
-        if(data.ToString().Length>1024)throw new InvalidDataException("Annotation path length limit exceeded.");
+        var b=rectangle.Boundary;var data=RectanglePath(new(0,0,b.Width,b.Height));
         var p=new PathObject(graphicId,new(0,0,b.Width,b.Height),data,Stroke:false,Fill:true,
-            Style:new(Alpha:rectangle.Color.Alpha,FillColor:new OfdColor([rectangle.Color.Red,rectangle.Color.Green,rectangle.Color.Blue],colorSpace:rgbColorSpace))).ToXml();
+            Style:new(Alpha:rectangle.Color.Alpha,Visible:rectangle.AppearanceVisible?null:false,Clips:ViewportClip(rectangle),FillColor:new OfdColor([rectangle.Color.Red,rectangle.Color.Green,rectangle.Color.Blue],colorSpace:rgbColorSpace))).ToXml();
         return new(OfdXml.Element("Annot",new XAttribute("ID",id),new XAttribute("Type","Path"),
             new XAttribute("Creator",rectangle.Creator),new XAttribute("LastModDate",rectangle.LastModificationDate.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)),
             new XAttribute("Visible",XmlConvert.ToString(rectangle.Visible)),new XAttribute("ReadOnly",XmlConvert.ToString(rectangle.ReadOnly)),
             rectangle.Remark is null?null:OfdXml.Element("Remark",rectangle.Remark),OfdXml.Element("Appearance",new XAttribute("Boundary",b),p)),rectangle);
+    }
+    /// <summary>Creates a fresh rectangle instance under a whole-page quarter-turn/translation.
+    /// Preserves original metadata and wire color/object alpha; viewport is page-world mm, separate from the full Boundary.</summary>
+    public PathAnnotation Reframe(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible)
+    {
+        id.Validate();graphicId.Validate();if(id==graphicId)throw new InvalidDataException("Annotation and graphic IDs must differ.");
+        var definition=Rectangle with{Boundary=boundary,Viewport=viewport,AppearanceVisible=appearanceVisible};definition.Validate();var copy=ToXml();copy.SetAttributeValue("ID",id);
+        var appearance=copy.RequireElement("Appearance");appearance.SetAttributeValue("Boundary",boundary);var path=appearance.RequireElement("PathObject");path.SetAttributeValue("ID",graphicId);path.SetAttributeValue("Boundary",new Box(0,0,boundary.Width,boundary.Height));path.RequireElement("AbbreviatedData").Value=RectanglePath(new(0,0,boundary.Width,boundary.Height)).ToString();
+        path.Element(OfdXml.Namespace+"Clips")?.Remove();if(ViewportClip(definition)is{}clip)path.Add(clip.ToXml());
+        if(!appearanceVisible||path.Attribute("Visible")!=null)path.SetAttributeValue("Visible",XmlConvert.ToString(appearanceVisible));
+        return new(copy,definition);
+    }
+    private static PathData RectanglePath(Box b)
+    {
+        var data=new PathData([new("M",b.X,b.Y),new("L",b.X+b.Width,b.Y),new("L",b.X+b.Width,b.Y+b.Height),new("L",b.X,b.Y+b.Height),new("C")]);
+        if(data.ToString().Length>1024)throw new InvalidDataException("Annotation path length limit exceeded.");return data;
+    }
+    private static ClipSet? ViewportClip(RectangleAnnotation rectangle)
+    {
+        if(rectangle.Viewport is not{}v)return null;var x=v.X-rectangle.Boundary.X;var y=v.Y-rectangle.Boundary.Y;
+        if(v.X+v.Width<=v.X||v.Y+v.Height<=v.Y||x+v.Width<=x||y+v.Height<=y)throw new InvalidDataException("Annotation viewport endpoints collapse at supported numeric precision.");
+        return ClipSet.Polygon(RectanglePath(new(x,y,v.Width,v.Height)));
+    }
+    private static Box ParseViewport(XElement clips,Box boundary)
+    {
+        Check(clips,"TransFlag","Clip");if(clips.Attribute("TransFlag")is{}flag)_=XmlConvert.ToBoolean(flag.Value);var group=clips.RequireElement("Clip");Check(group,"","Area");var area=group.RequireElement("Area");Check(area,"","Path");var path=area.RequireElement("Path");Check(path,"Stroke Fill Rule","AbbreviatedData");
+        if(Bool(path,"Stroke",true)||!Bool(path,"Fill",false)||(string?)path.Attribute("Rule")is not(null or "NonZero"))throw new NotSupportedException("Annotation viewport requires a filled unstroked rectangle clip.");
+        var data=path.RequireElement("AbbreviatedData");Check(data,"","",true);if(data.Value.Length>1024)throw new InvalidDataException("Annotation viewport path limit exceeded.");var c=PathData.Parse(data.Value).Commands;
+        if(c.Count!=5||c[0].Operator is not("M"or"S")||c[1].Operator!="L"||c[2].Operator!="L"||c[3].Operator!="L"||c[4].Operator!="C")throw new NotSupportedException("Only axis-aligned annotation rectangle viewports are supported.");
+        var x=c[0].Operands[0];var y=c[0].Operands[1];var right=c[1].Operands[0];var bottom=c[2].Operands[1];
+        if(c[1].Operands[1]!=y||c[2].Operands[0]!=right||c[3].Operands[0]!=x||c[3].Operands[1]!=bottom||right<=x||bottom<=y)throw new NotSupportedException("Only positive axis-aligned annotation rectangle viewports are supported.");
+        return new(boundary.X+x,boundary.Y+y,right-x,bottom-y);
     }
     public static PathAnnotation Parse(XElement xml,Func<OfdId,ColorSpaceDefinition> colorSpace,OfdId? defaultColorSpace=null,OfdParsingOptions? options=null)
     {
@@ -53,7 +86,7 @@ public sealed class PathAnnotation
         if(!string.Equals(xml.RequireAttribute("Type"),"Path",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Only filled rectangle Path annotations are supported.");
         if(!Bool(xml,"Print",true)||Bool(xml,"NoZoom",false)||Bool(xml,"NoRotate",false))throw new NotSupportedException("Annotation print/zoom/rotation flags require further display and print handling.");
         var appearance=xml.RequireElement("Appearance");Check(appearance,"Boundary","PathObject");
-        var p=appearance.RequireElement("PathObject");Check(p,"ID Boundary Stroke Fill Rule Alpha","FillColor AbbreviatedData");
+        var p=appearance.RequireElement("PathObject");Check(p,"ID Boundary Stroke Fill Rule Alpha Visible","FillColor AbbreviatedData Clips");
         if(Bool(p,"Stroke",true)||!Bool(p,"Fill",false)||((string?)p.Attribute("Rule")) is not(null or "NonZero"))throw new NotSupportedException("Annotation requires a filled unstroked NonZero rectangle.");
         var boundary=appearance.RequireAttribute("Boundary");var localBoundary=p.RequireAttribute("Boundary");
         if(boundary.Length>4096||localBoundary.Length>4096)throw new InvalidDataException("Annotation boundary lexical limit exceeded.");
@@ -68,7 +101,7 @@ public sealed class PathAnnotation
         var remark=xml.Element(OfdXml.Namespace+"Remark");if(remark!=null)Check(remark,"","",true);
         var rgba=color.Resolve(space);var alpha=p.Attribute("Alpha")is{}a?byte.Parse(a.Value,System.Globalization.CultureInfo.InvariantCulture):(byte)255;
         rgba=rgba with{Alpha=(byte)((rgba.Alpha*alpha+127)/255)};
-        var rectangle=new RectangleAnnotation(b,rgba,xml.RequireAttribute("Creator"),options.ParseDate(xml.RequireAttribute("LastModDate")),remark?.Value,Bool(xml,"Visible",true),Bool(xml,"ReadOnly",true));rectangle.Validate();
+        var rectangle=new RectangleAnnotation(b,rgba,xml.RequireAttribute("Creator"),options.ParseDate(xml.RequireAttribute("LastModDate")),remark?.Value,Bool(xml,"Visible",true),Bool(xml,"ReadOnly",true),p.Element(OfdXml.Namespace+"Clips")is{}clips?ParseViewport(clips,b):null,Bool(p,"Visible",true));rectangle.Validate();
         var result=new PathAnnotation(xml,rectangle);if(result.Id==result.GraphicId)throw new InvalidDataException("Annotation and graphic IDs collide.");return result;
     }
     public static void Check(XElement e,string attributes,string children,bool text=false)
