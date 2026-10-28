@@ -1,0 +1,46 @@
+{
+  "replayedCurrentBaseline": true,
+  "allNativeByteExact": false,
+  "unequalPixels": 3,
+  "unequalChannels": 9,
+  "maxChannelError": 13,
+  "archivedSourceAndRotatedPngByteIdentical": {
+    "above-native.png": true,
+    "own-rotate-90.png": true
+  },
+  "all9ChannelValuesPredictedByExactRationalSampleOwnership": true,
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/ttf-controls/above.ofd",
+        "1",
+        "400",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/ttf-controls/above-native.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/ttf-controls/own-rotate-90.ofd",
+        "1",
+        "300",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/ttf-controls/own-rotate-90.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "fontSource": "Existing licensed font bytes embedded in retained owned OFD, no standalone font download/copy.",
+  "sourceOfdSHA256": {
+    "above.ofd": "bca7849150a52e04628ee24b2fd5cbb2a68be940794533ab8822a87f9f45e6cb",
+    "own-rotate-90.ofd": "f8e2441ddbb74991a3d8a374416f0f73a82f7cbaa91fafd6568f4424280bbda4"
+  },
+  "conclusion": "The retained exact failure persists. Binary-exact rectangular i-dot at sample centers is explained by current half-open Scan ownership, not CTM numeric grouping or a font/curve/position error. A changed sample boundary policy would change historical pixels and needs explicit separate validation; no epsilon or product edit made."
+}

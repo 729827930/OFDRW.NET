@@ -1,0 +1,584 @@
+{
+  "controlledInvestigationPassed": true,
+  "originalJavaFullParityPassed": false,
+  "results": {
+    "origin-zero": {
+      "bbox": {
+        "native": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "cairo": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "java": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "java-origin-adapter": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "java-parent-adapter": [
+          16,
+          16,
+          48,
+          48
+        ]
+      },
+      "nativeCairoExact": true,
+      "javaNativeExact": true,
+      "javaOriginAdapterNativeExact": true,
+      "javaParentAdapterNativeExact": true
+    },
+    "origin-shift": {
+      "bbox": {
+        "native": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "cairo": [
+          16,
+          16,
+          48,
+          48
+        ],
+        "java": [
+          96,
+          176,
+          128,
+          208
+        ],
+        "java-origin-adapter": null,
+        "java-parent-adapter": [
+          16,
+          16,
+          48,
+          48
+        ]
+      },
+      "nativeCairoExact": true,
+      "javaNativeExact": false,
+      "javaOriginAdapterNativeExact": false,
+      "javaParentAdapterNativeExact": true
+    },
+    "local-path": {
+      "bbox": {
+        "native": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "cairo": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "java": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "java-origin-adapter": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "java-parent-adapter": [
+          96,
+          40,
+          128,
+          72
+        ]
+      },
+      "nativeCairoExact": true,
+      "javaNativeExact": true,
+      "javaOriginAdapterNativeExact": true,
+      "javaParentAdapterNativeExact": true
+    },
+    "identity-ctm": {
+      "bbox": {
+        "native": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "cairo": [
+          96,
+          40,
+          128,
+          72
+        ],
+        "java": null,
+        "java-origin-adapter": null,
+        "java-parent-adapter": null
+      },
+      "nativeCairoExact": true,
+      "javaNativeExact": false,
+      "javaOriginAdapterNativeExact": false,
+      "javaParentAdapterNativeExact": false
+    },
+    "rotated": {
+      "bbox": {
+        "native": [
+          168,
+          96,
+          200,
+          128
+        ],
+        "cairo": [
+          168,
+          96,
+          200,
+          128
+        ],
+        "java": null,
+        "java-origin-adapter": null,
+        "java-parent-adapter": null
+      },
+      "nativeCairoExact": true,
+      "javaNativeExact": false,
+      "javaOriginAdapterNativeExact": false,
+      "javaParentAdapterNativeExact": false
+    }
+  },
+  "conclusions": [
+    "CanvasImageMaker sizes from physical width/height but does not subtract physical top-left; simple path origin offset is exactly(10,20)mm, removed by test-only page-parent matrix variant affecting both path and clip. Naive canvas-only translation fails and is retained as a negative control.",
+    "AWTMaker.drawPath adds Boundary translation only without CTM; inserting identity CTM makes local rectangle disappear against unchanged hard Boundary. Composition quarter-turn adds CTM and reproduces missing path.",
+    "Native and Cairo same input controls are byte-exact under physical-origin translation, absent/identity CTM and quarter-turn. No product/reference/gate edited.",
+    "These no-font/no-image path controls isolate two original Java behaviors. They explain corresponding components, not every text/image/full-page discrepancy."
+  ],
+  "pinnedSourceEvidence": {
+    "CanvasImageMaker": "makePage127+ width/height and drawPage no physical-origin translation",
+    "AWTMaker": "drawPath680-700 CTM branch omits Boundary translation; renderBoundaryAndSetClip1289-1316 only parent*ppm"
+  },
+  "actualCommands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotate.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.ofd"
+      ],
+      "exit": 0,
+      "stdout": "{\"PageCount\":1}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/MinimalAwt.java"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "-d",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/ParentAwt.java"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.ofd",
+        "1",
+        "320",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero-cairo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "MinimalAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero"
+      ],
+      "exit": 0,
+      "stdout": "OK no-font no-image 320x240\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "ParentAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-zero"
+      ],
+      "exit": 0,
+      "stdout": "TEST ONLY parent matrix variant; original renderer not modified\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.ofd",
+        "1",
+        "320",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift-cairo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "MinimalAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift"
+      ],
+      "exit": 0,
+      "stdout": "OK no-font no-image 320x240\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "ParentAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/origin-shift"
+      ],
+      "exit": 0,
+      "stdout": "TEST ONLY parent matrix variant; original renderer not modified\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.ofd",
+        "1",
+        "320",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path-cairo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "MinimalAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path"
+      ],
+      "exit": 0,
+      "stdout": "OK no-font no-image 320x240\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "ParentAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/local-path"
+      ],
+      "exit": 0,
+      "stdout": "TEST ONLY parent matrix variant; original renderer not modified\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.ofd",
+        "1",
+        "320",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm-cairo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "MinimalAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm"
+      ],
+      "exit": 0,
+      "stdout": "OK no-font no-image 320x240\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "ParentAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/identity-ctm"
+      ],
+      "exit": 0,
+      "stdout": "TEST ONLY parent matrix variant; original renderer not modified\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.ofd",
+        "1",
+        "240",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated-native.png"
+      ],
+      "exit": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated-native.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-20/packaged-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.pdf"
+      ],
+      "exit": 0,
+      "stdout": "Exported /workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.pdf\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated-cairo"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "MinimalAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated"
+      ],
+      "exit": 0,
+      "stdout": "OK no-font no-image 240x320\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+        "-Djava.awt.headless=true",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/home",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/tmp",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "ParentAwt",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/java-replay-controls/rotated"
+      ],
+      "exit": 0,
+      "stdout": "TEST ONLY parent matrix variant; original renderer not modified\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    }
+  ],
+  "newDependencyNetworkOrFontUse": false,
+  "adapterVariantOnlyNotChangedReferenceGate": true
+}

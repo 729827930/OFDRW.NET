@@ -1,0 +1,329 @@
+{
+  "passed": true,
+  "checkpoint": "49e43a142ed51d02fcb0f9a2e443e86d244a419c",
+  "allProductionSourceFilesByteExact": true,
+  "files": [
+    {
+      "path": "src/Ofdrw.Converter/JpegImageInfo.cs",
+      "sha256": "1bfc97477c8607140baf45ce155c95a64c0a4f9ae2bf6c1f2b3ccd61d19a3b07",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Converter/Licenses/OFL-1.1.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Converter/Ofdrw.Converter.csproj",
+      "sha256": "50d42a9962aa70a1f77c96f54d56488f0a9bc41a4ae470feb325ba52893f4812",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfExporter.cs",
+      "sha256": "58da87250f808e7367fde23d9a2d270a31c5d751ffcaff32dccfc82c9e7ff8a1",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfFile.cs",
+      "sha256": "7a191bdc3031942d62f285d7767faf75cf9d856cc8fe11be4bf0573a7abc93b6",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfText.cs",
+      "sha256": "8026e276fdd0ebf52f26930ee508999579df147951052d842a7c2e7633d5addc",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Annotations.cs",
+      "sha256": "af7db848fc73a14c620965f80c1e6edfdd9ca53ea33c84388e6737642cb39847",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/BasicTypes.cs",
+      "sha256": "49cfef2870b06241e6d4ae724609ecc7a6af6296440c2a422ff01ad72a46dfb4",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Clipping.cs",
+      "sha256": "98afba42f58311a19c8160e8167b5d009b7a146d85f553d6c5ca118cbdc76f6b",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Colors.cs",
+      "sha256": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/DepthLimitedXmlReader.cs",
+      "sha256": "d846937c37dcc46d36f3c62349a36c810a93fe5661c2abe1bad2a3b8421f2211",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/DocumentModels.cs",
+      "sha256": "cc997e966fd27b6cd5494ff68b478b849eda71b380256902be0b91deed80d7d9",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Geometry.cs",
+      "sha256": "1068df59e477659af9ee05dcbfa59f6bc88bb36d4729b2e587ab4ad2ee38fd09",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Graphics.cs",
+      "sha256": "905966f5c86d52d422f8f718f7ac0138f949f4e89d17be8ac470ba4bb986ae7e",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/OfdParsingOptions.cs",
+      "sha256": "89e8ac01e2725bc04d589762f78aef88fccd033d3db3154a9e175e5c4f533689",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/OfdXml.cs",
+      "sha256": "f3f9e648c644635249563772430426e691d7ec80a539b8db7af87524d910513a",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/Ofdrw.Core.csproj",
+      "sha256": "edfa9a2e2ebd3b22299a51757660747d984dade7930e7521c3e229fe9dd0b0c4",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/PageModels.cs",
+      "sha256": "927e0ec4e25cc47efde19b77c3cf7ae3c8d35ff56e73b6b290f603c689c7236f",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/PathGeometry.cs",
+      "sha256": "b27036e0cdab163c0ad3bf105dce1e1c218da8cee043e3fd5b8f52b43790c569",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Core/ResourceModels.cs",
+      "sha256": "b6a8bf8e170c64c31f350cd9e8aacab92a782eeca97c5c9098fb6da9817752f9",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Font/CffOutlines.cs",
+      "sha256": "e5acaf6db77f60a9b6260666cab0576a0ff38b3d6b6f4bf06c6e02c3d7eae47b",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Font/Ofdrw.Font.csproj",
+      "sha256": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Font/Outlines.cs",
+      "sha256": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Font/SfntFont.cs",
+      "sha256": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Font/SimpleShaping.cs",
+      "sha256": "f0db21bdd5f207f2f07f8075db37d757eb29c5e5bfe71d9ca68423b98409afee",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Graphics/Ofdrw.Graphics.csproj",
+      "sha256": "88259eaafdc03b0c4725e9965450588b109f70fa287a75117f0cb1c4f91c319b",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "sha256": "8e306ca83c1e50acb4ce4d5c4a6fcab474dc74be8e8a2dfed12a2cafc93b2a5c",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PngImage.cs",
+      "sha256": "ceab2cd10a86d2678e56282e0dfcdf4e29947233b5b28ee2ae282a90218f7304",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
+      "sha256": "4c78d12db7122705ab60aedf14fc11ce63c3012cfb31c84110c7a97bccf2d742",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Graphics/StrokeGeometry.cs",
+      "sha256": "20c972f42556470633023c38e0744dc8a814ee37349672f2ce8770e2017e1824",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Imaging/IccRgbProfile.cs",
+      "sha256": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Imaging/JpegDecoder.cs",
+      "sha256": "41fc75861939fe8e967d2a0279938b43adf5d76d443146091927a75ce44de04d",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Imaging/JpegImageInfo.cs",
+      "sha256": "7086da286d608de6475fd508a2e9f7560d5a5ea7792d98ad10c732375f9a5ab1",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Imaging/Ofdrw.Imaging.csproj",
+      "sha256": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Layout/FlowDocument.cs",
+      "sha256": "e25409b7797c3cd1a1d4e00e1fb972071198134374f1d28e7f9e6e15bc917a95",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Layout/Ofdrw.Layout.csproj",
+      "sha256": "0f1f6cd658e0e479c06a0662539e5a4090e6d9739ed46780871689f8779270f8",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Layout/RichFlow.cs",
+      "sha256": "c70af367f54b7dc9fdb5cf76aff2feea4efe8a65d731384ef9e030a0af8a1c72",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/AssemblyInfo.cs",
+      "sha256": "618ce7570d5fcbe946a634350626d0e89d13139171c642c8d1fecdd02c801b33",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/OfdPackage.cs",
+      "sha256": "e3985b090b451a44d5aac1e51a65589912e06262bdf59dd0dce9c89ce2b43097",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/OfdPackageBuilder.cs",
+      "sha256": "d91fcfe9d302938a0c999a3a0999a2314cae8411fed989b67454dfa321584cd2",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/Ofdrw.Packaging.csproj",
+      "sha256": "8777dd366aecd691a52c27c1d00b1f5c8a67abbcccd613c9ff4875e0d7b6476c",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/PackagePath.cs",
+      "sha256": "cbd6f2c5daf38beaa83da46147c72a8cb7068f0587a92f177b033c7803b10b3c",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Packaging/ZipDirectoryGuard.cs",
+      "sha256": "102ce81b01eca2018c3aedde846b5521394fe7107aa6cf57672ce66ed012a8e1",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Reader/Annotations.cs",
+      "sha256": "b06618b88755d0683e4e946d28f39a46540199bfa0cc853fe88913330a4dd761",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Reader/OfdReader.cs",
+      "sha256": "03db71f7a8b58ff62a7787fc3f5675c5ff9db9ca6025089780b1cd3c71cf3e61",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Reader/Ofdrw.Reader.csproj",
+      "sha256": "087a4e2c69ef86c1a70d47530bdb0b4625904e74b58cd522d41d162cf97baaff",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "sha256": "5275f1ff0e8030e493c4ac7304ef9dd29c5a953371f7728388ef4a876a26fc07",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceLimits.cs",
+      "sha256": "e49adecbc9166e9d398b910577ef309af932daaedb19a5c75357f146361a1827",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/ObjectAppearance.cs",
+      "sha256": "7490547b2aa354bb44470ca3985f091c29775e3194751f93e06dc6356eeabc86",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
+      "sha256": "6aaeb60c17748ecd0b7b12d8579234f7ae99d1c8a22338b51d77b707e8387b92",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdEditor.cs",
+      "sha256": "66bc6cf52554a947fe9e4d8020428c4b88d4566f2df04b04326be5543249b6b5",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdMerger.cs",
+      "sha256": "1796a3effe9d988cfea0013e6f6e65d08331761fa56c29a9fb44ef2083cd4a52",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/Ofdrw.Tool.csproj",
+      "sha256": "430cf140f92f12f6c3f2ebe80cf7d2a30a94b71877baf39fa900ef0c5db4d693",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/PageComposition.cs",
+      "sha256": "924b553fa3b6e69c7eb78eebd135c9dc1b0b5b0948e6223b3c72ba8a9c72ee18",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Tool/TextReplacement.cs",
+      "sha256": "3eec6c0c954ef9d78bad1a93833701676bf675406d3941620ecf4a276d89157d",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "sha256": "6b6f5726fbce2532cf1623f455077572cfc2ba1d4289578811477b8aae0e8363",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Writer/Ofdrw.Writer.csproj",
+      "sha256": "087a4e2c69ef86c1a70d47530bdb0b4625904e74b58cd522d41d162cf97baaff",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "src/Ofdrw.Writer/PngEncoder.cs",
+      "sha256": "66a258ae10da992ec53448b324cdfbff997c338de040e43c0a9a25287e45cb6d",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/AnnotationCommands.cs",
+      "sha256": "a6f718d7b74133b12f39dc2fc094f3630247945931eaa5f6a57ad1f5848ef7f1",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/Assets/layout-sample.txt",
+      "sha256": "6748a413c507d6e37c0b43deb4ff6b4f74b4217e41f39f0af980d0a4e43cde5f",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/EditCommands.cs",
+      "sha256": "dffb5b44b8ce3feff874c41749a09c9593ff2c14fc2f4063b214409ffb5bad3a",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/Ofdrw.Cli.csproj",
+      "sha256": "87b9898d1b8f5c3a3240f3efa6a2b82790a3eb5e7ec494bf0e50d18cb01dd3ed",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/Program.cs",
+      "sha256": "c7e4b81bf936af1f188b18b2f4de9bb949d00dc3e03c0771810211902b489054",
+      "byteExactCheckpoint": true
+    },
+    {
+      "path": "samples/Ofdrw.Cli/RichCommands.cs",
+      "sha256": "dda5c81769ef135e15009e4fc90b5c6499e84add531837230de36111a5224c8a",
+      "byteExactCheckpoint": true
+    }
+  ],
+  "sourceArchiveSHA256": "2a0777ec94efb4514795d774b7525f426d19eed3aee8277e30fe5fbd2521c817",
+  "allProductionSourceAndCliFilesByteExact": true
+}

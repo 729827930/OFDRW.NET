@@ -1,0 +1,36 @@
+{
+  "stage": "increment21 diagnosis before final PDF fix review",
+  "base": "49e43a1",
+  "nativeTtf": {
+    "freshReplay": "native-ttf-replay.json",
+    "exactProof": "ttf-exact-tie-proof.json",
+    "classification": "Product finite point-sampling boundary policy; all9changed channels of exact retained3pixel case predicted by half-open ownership. Not an arithmetic CTM/font/curve/position error.",
+    "acceptedExactGate": false,
+    "noEpsilonOrPolicyOrReferenceChange": true
+  },
+  "java": {
+    "freshActualControls": "java-path-controls.json",
+    "classification": "Two isolated original reference renderer geometry behaviors: missing physical-origin subtraction and Path CTM-present omission of Boundary translation. Native/Cairo controls are exact.",
+    "fullReferenceAccepted": false,
+    "notEveryTextImageFailureExplained": true,
+    "negativeVariantsRetained": [
+      "java-initial-docdir-cast.log: noncanonical D DocRoot original AWT ClassCastException, not product/current small sample failure",
+      "java-initial-global-adapter-false.log: canvas-only translation leaves mismatched device clip; no fix claim"
+    ],
+    "diagnosticParentMatrixVariant": "Corrects tiny body-path origin case only. Not modified original reference or an accepted global/reference fix."
+  },
+  "splash": {
+    "freshControls": "splash-controls/coverage-diagnosis.json",
+    "classification": "Font-free generic vector controls demonstrate backend-specific discrete nonlinear coverage, including alpha/color. Triangle and microrect counterexamples prevent claiming one complete gamma algorithm or full styled-page cause.",
+    "oldRichWideOriginalGateAccepted": false,
+    "noPdfGeometryOrColorCompensationJustified": true
+  },
+  "smallPublicSampleImpact": "sample-impacts.json:11OFDs,12nonzero-origin pages,2explicit body Path CTMs; exact Liberation i-dot and specific rich-wide cases absent. General point sampling/viewer differences still possible.",
+  "pending": "Frozen product fill-alpha isolatedForm runtime/security/cache/geometry review and final bounded regression after parent fix.",
+  "noProductGitDependencyNetworkMutation": true,
+  "pinnedSourceSHA256": {
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/canvas/CanvasImageMaker.java": "2467876cb8fa87e7990fe1e274c2b0d3c1439cf21972b772a45659693ec2a891",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7"
+  }
+}

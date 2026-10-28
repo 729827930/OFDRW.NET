@@ -95,3 +95,8 @@ Increment19 carries supported separate rectangle annotations through merge/basic
 ## Increment20
 
 Rectangle annotations now remain separate through quarter-turn/explicit tier overlay and original-host body text/affine/appearance editing. Exact source viewports, metadata, fresh IDs and staged limits are covered by real CJK files. General annotation appearances/signatures and all-module completion remain pending. Existing statuses are unchanged; see [INCREMENT-20.md](INCREMENT-20.md) for actual passing functions and retained visual failures.
+
+
+## Increment21
+
+Rendering reliability investigation only: no new Partial/Complete promotion and no accepted production renderer change. New no-font documents distinguish Cairo compositing quantization, native exact-boundary sample ownership and original Java origin/PathCTM behavior. All visual failure gates remain as documented in [INCREMENT-21.md](INCREMENT-21.md).

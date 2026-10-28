@@ -1,0 +1,246 @@
+{
+  "reviewer": "same gpt-6.1-sol independent read-only",
+  "base": "49e43a142ed51d02fcb0f9a2e443e86d244a419c",
+  "boundedDiagnosticReviewSignoff": true,
+  "acceptedProductFix": false,
+  "allVisualAcceptancePassed": false,
+  "outstandingNewProductSourceFindings": [],
+  "productionStatus": {
+    "all64SrcAndCliFilesByteExactCheckpoint": true,
+    "proof": "production-source-unchanged.json",
+    "noRuntimeBehaviorOrReferenceGateChanged": true
+  },
+  "tests": {
+    "independentPassed": 272,
+    "total": 272,
+    "mainFreshPublishedChecks": 23,
+    "mainDiagnosticCommands": 29,
+    "mainDiagnosticChecksPassed": true,
+    "mainExpectedExit": 1,
+    "mainVisualPassed": false
+  },
+  "independentCairoTruth": {
+    "rawStandardPdfWriterWithoutProductOrPypdfConstructor": true,
+    "minimalCairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22
+    },
+    "minimalSplash": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0
+    },
+    "frozenUserCairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 7
+    },
+    "frozenUserSplash": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0
+    },
+    "userPdfByteExactCommitted": true,
+    "gateMaxChannel": 1,
+    "scope": "Selected source-over/AA discrepancy reproduced without font/image/clip/CTM/OFD parser. Does not establish every backend internal cause or waive current gate."
+  },
+  "nativeTtf": {
+    "freshOriginalImagesByteExactArchive13": true,
+    "unequalPixels": 3,
+    "unequalChannels": 9,
+    "maxChannel": 13,
+    "all9ChannelsExactlyPredictedByRationalSampleOwnership": true,
+    "minimalNoFontTieControlAndOffTieCountercontrol": true,
+    "classification": "Retained product8x finite point-sampling half-open boundary policy is not exactly rotation invariant at sample-center ties. Geometry/font metrics/curve/CTM grouping correction is not supported by this exact case.",
+    "acceptedExactGate": false,
+    "futureFixBoundary": "Any new coverage policy would change old pixels and requires explicit independent shared-edge/hole/clip/alpha/work/buffer validation; no epsilon/candidate shipped."
+  },
+  "javaOriginal": {
+    "actualMinimalCommands": 28,
+    "noFontNoImageNoFallbackDependency": true,
+    "physicalOriginObservedOffsetMm": [
+      10,
+      20
+    ],
+    "identityCtmCanEraseLocalPath": true,
+    "nativeCairoEquivalentControlsByteExact": true,
+    "originalFullVisualAccepted": false,
+    "isolatedParentMatrixCounterfactualBodyPathOriginCorrection": true,
+    "naiveCanvasCounterfactualFailedRetained": true,
+    "scope": "Source+actual tiny controls identify missing physical-origin and CTM-present Path Boundary translation behaviors. Not all original text/image/annotation discrepancies are explained or repaired."
+  },
+  "splash": {
+    "freshStraightCases": 40,
+    "fourColorsIncludingAlpha191": true,
+    "selectedGenericGammaModelMaxError": 1,
+    "cairoLinearAreaMaxError": 1,
+    "splashLinearAreaMaxError": 32,
+    "triangleCounterexampleError": 79,
+    "classification": "Backend-specific discrete/nonlinear coverage is independently demonstrated as a contributor; direct-microrect and triangle counterexamples prohibit a universal gamma model or complete styled-page cause.",
+    "oldRichWideOriginalIoU": 0.9430892125931396,
+    "oldRichWideOriginalGateAccepted": false
+  },
+  "publicSampleImpact": {
+    "receipt": "sample-impacts.json",
+    "baselineSmallOfdsScanned": 11,
+    "nonzeroOriginPages": 12,
+    "explicitBodyPathCtmEntries": 2,
+    "specificLiberationFixturePresent": false,
+    "specificRichWideFixtureNotClaimedInSmallGroups": true,
+    "currentAnnotationCompositionPdfStillFailsCairo": true,
+    "notGeneralRotationOrCrossViewerGuarantee": true
+  },
+  "rejectedCandidates": {
+    "parentReceipt": "artifacts/local-increment-21/rejected-candidates.json",
+    "allRejectedAndNotShipping": true,
+    "broadPathIsolationStillFailsCairo": true,
+    "annotationOnlyTightLooseIntroducedSplashFringe": true,
+    "independentPreparedGroupFixtureWasNotExecutedOrAccepted": "prepare_group_controls.py/group-controls.ofd/group-oracle.json; proposal withdrawn before execution."
+  },
+  "driverAndTestReview": {
+    "exactRational64CenterTriangleNoEdgeTies": true,
+    "perSampleByteSourceOverThenBoxAverage": true,
+    "plainFullViewportNativeIdentity": true,
+    "positiveDiagnosticsSeparateFromFalseVisualExit1": true,
+    "initialBooleanObjectHelperFailureRetainedAndCurrentFixed": true,
+    "noProductFailureClaimForThatHelperError": true
+  },
+  "remainingUnaccepted": [
+    "currentCairo<=1gate",
+    "oldrichSplash>=.95gate",
+    "extraTTFrotationbyteidentity",
+    "fulloriginalJavaAWTvisualparity",
+    "Windows/macOS/GUI/PDFUA/fullfontcodecOFDparity/signatures"
+  ],
+  "evidence": [
+    "tests-final.xml",
+    "production-source-unchanged.json",
+    "cairo-truth-checks.json",
+    "native-ttf-replay.json",
+    "ttf-exact-tie-proof.json",
+    "native-boundary-tie.json",
+    "java-path-controls.json",
+    "splash-controls/coverage-diagnosis.json",
+    "sample-impacts.json",
+    "tool-versions.json",
+    "preserve-script.json",
+    "preserve-readme-final-snapshot.json",
+    "public-sample-checks.json"
+  ],
+  "authoredProbes": [
+    "cairo_truth_checks.py",
+    "native_ttf_replay.py",
+    "ttf_exact_tie_proof.py",
+    "native_boundary_tie.py",
+    "java_path_controls.py",
+    "java_path_controls_initial.py",
+    "java_path_controls_pre_adapter.py",
+    "sample_impacts.py",
+    "splash-controls/coverage.py",
+    "prepare_group_controls.py",
+    "preserve_sandbox.py",
+    "preserve_sandbox_readme_final.py"
+  ],
+  "testDriverSHA256": {
+    "tests/Ofdrw.Tests/TwentyFirstTests.cs": "38c338a7b8c7cc0cb9e97083caa497258fa01c140749e7971f3965a93591f3ae",
+    "scripts/acceptance_render_reliability.py": "dc30208c8cff96dda4436d36b1360e38e736d1b661b976e655a964fcc4b4f8bb",
+    "scripts/reference/render_alpha_pdf.py": "38b471fe24c05d08b416f259b142c55a66809c7367387e086a06063f0843b313",
+    "scripts/preserve_render_reliability_samples.py": "ef8d795eff8cf0c2be376430316f7b0954168c31ba46745a25c5206b1b258364"
+  },
+  "currentPublishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "6b40cad5f16cf5627bbbf0b2fe115d5fb12758e9402e44551635605d5cc39598",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "6f7acfa6da43c330107e70e3a91ad3c49aef75762b17dd6b75118bb5ee077653",
+    "Ofdrw.Core.dll": "51091118f3b0bee59a5ccb9cb246ba96cc2d3a4028bf57b77e4e0f2f7767f018",
+    "Ofdrw.Font.dll": "02bb49f0d3d48aa51c66aa40f27729f944389ef94f735687f5b82d7d831c7e8d",
+    "Ofdrw.Graphics.dll": "6f38840cedea100e18a16df6ac7386f06287bdd52f6d0fe579c265b30e390764",
+    "Ofdrw.Imaging.dll": "8321db98259d26a6ae5c325244a45b8fcd836af0c5feed3db0aa5a0f247a9c5e",
+    "Ofdrw.Layout.dll": "50ca1800853b540ac6eb7ffe1b10eee45a523ab9995efe415cf6467f0e8c1805",
+    "Ofdrw.Packaging.dll": "8d557edc0adc8e97a017c7edaae27b32a034666823ab9163389f2f65ff909092",
+    "Ofdrw.Reader.dll": "73ce5bd271a58ad3c3620a9bb0c5e13c30c7c9ba181e2e5918b168b00b3e93fc",
+    "Ofdrw.Tool.dll": "9968e65cbaae26fac77a5b5029d526e91461543087a60806e607a2c7c3885703",
+    "Ofdrw.Writer.dll": "13ff213847fff6e92f84e218fd7837f3c7650df75da1866101660e9dd3003028"
+  },
+  "docsSHA256": {
+    "README.md": "7fba2fbac085cb51d27b2b56ce89a2ad30b666f7d55e92d1f00da759c01e809e",
+    "docs/INCREMENT-21.md": "7043c61f61e22be2290f3485895cab0a38d956844e7df2fede88404ad944727d",
+    "docs/VALIDATION.md": "87c8f1105d2c7082fc32f8c394bf28ce4a358cd75870e515b0f0aae72991c1dc",
+    "docs/REVIEW.md": "7f9214f7fac9c113d00eb52f4a418f750ecb4176ac06d1766d479af3e68418c3",
+    "docs/DEPENDENCIES.md": "8f070534a41513a8ef6cbfa2914853b1b5332dd78419a4b5649f7d5f3158431c"
+  },
+  "noProductGitHistoricalAssetDependencyNetworkLibraryActions": true,
+  "noFutureCommitRecoveryPushClaim": true,
+  "boundedScopeSignoff": true,
+  "finalDiagnosticReceipt": {
+    "path": "artifacts/local-increment-21/readme-canonical/acceptance.json",
+    "diagnosticChecksPassed": true,
+    "visualAcceptancePassed": false,
+    "passed": false,
+    "expectedExitCode": 1,
+    "checks": 29,
+    "toolVersionsRecorded": true,
+    "independentPdfHeader": "PDF1.7",
+    "headerOnlyDeltaAll12PngBuffersByteExact": true
+  },
+  "preservationSandbox": {
+    "passed": true,
+    "helperSHA256": "ef8d795eff8cf0c2be376430316f7b0954168c31ba46745a25c5206b1b258364",
+    "all1373HistoricalPayloadHashesUnchanged": true,
+    "allCurrentManifestHashesVerified": true,
+    "originalArchiveSHA256": "6659d057faa3ad5e7c2ded0b6acdb5afdfe7fdc9b2f76f3a44172250c223dc94",
+    "actualOriginalArchiveUnchanged": true,
+    "sandboxOutsideRecursiveInput": true,
+    "onlyGitMetadataShimNoActualGit": true,
+    "noJarDllClassesOrExcludedCachesCopied": true,
+    "candidateDiffsAndActualCandidateOutputsRetained": true,
+    "allOriginalFalseGatesAndInitialHelperFailureRetained": true,
+    "selfAndPostGitReceiptsExcluded": true,
+    "command": [
+      "python3",
+      "/workspace/OFDRW.NET/artifacts/local-increment-21/preservation-review-sandbox-canonical/scripts/preserve_render_reliability_samples.py",
+      "--work-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical",
+      "--independent-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-21/independent"
+    ],
+    "result": {
+      "priorEntriesPreserved": 1373,
+      "manifestFiles": 313,
+      "archiveEntries": 1687,
+      "visualAcceptancePassed": false,
+      "productFixAccepted": false,
+      "archiveSHA256": "ea729627b1ddf8b15e79fd5b16e3f44795c9eb8d3bfa67a2d4fc46df43ebd469"
+    },
+    "countNote": "Exact copied snapshot; subsequent final reviewer report updates can increase current21 count. All1373historical payload hashes remain invariant."
+  },
+  "publicSample": {
+    "passed": true,
+    "allNewSampleManifestHashesSizesVerified": true,
+    "threeFontFreeOfdsAndThreeSinglePagePdfs": true,
+    "frozenBodyReferencesByteExactIncrement20": true,
+    "allEarlierTrackedSmallSampleFilesByteExactCheckpoint": 35,
+    "totalNewFolderBytes": 45989,
+    "noRawFontBinaryArchiveOrDependency": true,
+    "expectedDiagnosticTrueVisualFalseExit1": true,
+    "fileSHA256": {
+      "render-alpha-plain.pdf": "9b60f31657af98459dc8d2539026918919cbc1241194d29a883ef8bb0a3f3f4f",
+      "render-alpha-body.pdf": "7f441a91b72318a9412a40a6bbdef3255cf6d096fd4cb69518241091e7b71f47",
+      "README.md": "58e6bbb199c512a5c73e1783e50d63d36ca30a0a77f304083ee29207128b901d",
+      "manifest.json": "9951dad8136a6f68bbc9e43bbdf86b854baada98922e8fa72bab64a1ccd6e655",
+      "render-alpha-body.ofd": "f178b861552a58a3998f65cf9fc7baf40334ffcd7c9ae0048da1aa6667df938f",
+      "render-alpha-clip.ofd": "3515aaf007ec1323ab2d30fdc5594a2ee29d73f73e09b3ef5e2ca3cf25795b31",
+      "render-alpha-plain.ofd": "f213a0c9c0a670962a0f73ed928a7f667c6babdebb8caff78827781e88f1de24",
+      "render-alpha-clip.pdf": "7b191e78d1b8810c78d7bf4603fdd0cbffc780d7c5a2aef2baf1c9995fb3d669",
+      "preview-cairo.png": "d54e889ac4a9ead3c3f9e6f91cdfe034be0fca23a6af23fcd3c53e769d6a8a77",
+      "frozen-increment20/composed-body-1-pdftocairo.png": "f846d99911b5db03bacd455de53ed118d3ebeede7b7cc054f2db578d553caef5",
+      "frozen-increment20/composed-body-1-pdftoppm.png": "f8c07be0accf767bc2319b4147236232abe39bd663398dab8c0aaf575e0fda9d"
+    }
+  },
+  "finalDocumentationReview": {
+    "accurateNoAcceptedProductFixOrVisualPass": true,
+    "samplingReferenceAndCoverageClassificationsQualified": true,
+    "initialFailedOracleAndHelperAndRejectedCandidatesRetained": true,
+    "exactEarlierSmallSamplesAndFrozenReferencesRetained": true,
+    "noCompletePlatformGuiPdfUaOrFullJavaClaim": true
+  },
+  "recursivePreserveCountsNote": "Canonical copied snapshot313manifest files/1687entries; final report updates can increase current21 count. All1373historical payload hashes remain invariant."
+}

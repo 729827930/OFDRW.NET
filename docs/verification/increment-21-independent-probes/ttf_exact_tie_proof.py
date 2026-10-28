@@ -1,0 +1,26 @@
+# Original exact-arithmetic explanation of the retained TTF3pixel diagnostic; MIT.
+from pathlib import Path
+from fractions import Fraction as F
+from fontTools.ttLib import TTFont
+from PIL import Image
+import zipfile,xml.etree.ElementTree as E,posixpath,io,json,math,hashlib
+repo=Path('/workspace/OFDRW.NET');old=repo/'artifacts/local-increment-21/independent/ttf-controls';work=Path(__file__).resolve().parent;q='{http://www.ofdspec.org/2016}'
+with zipfile.ZipFile(old/'above.ofd')as z:
+ page=E.fromstring(z.read('Doc_0/Pages/Page_0/Content.xml'));text=next(t for t in page.iter(q+'TextObject')if ''.join(c.text or''for c in t.findall(q+'TextCode'))=='AV office');fid=text.attrib['Font'];doc=E.fromstring(z.read('Doc_0/Document.xml'));font_bytes=None
+ for loc in doc.findall(q+'CommonData/'+q+'PublicRes'):
+  name=loc.text.lstrip('/')if loc.text.startswith('/')else posixpath.normpath('Doc_0/'+loc.text);res=E.fromstring(z.read(name));base=posixpath.normpath(posixpath.join(posixpath.dirname(name),res.attrib.get('BaseLoc','')))
+  for f in res.findall(q+'Fonts/'+q+'Font'):
+   if f.attrib['ID']==fid:font_bytes=z.read(posixpath.normpath(posixpath.join(base,f.find(q+'FontFile').text)).lstrip('/'))
+font=TTFont(io.BytesIO(font_bytes));glyph=font.getBestCmap()[ord('i')];g=font['glyf'][glyph];coords=list(map(tuple,g.coordinates));assert coords[:4]==[(137,1312),(137,1484),(317,1484),(317,1312)];assert font['hmtx'][glyph][1]==g.xMin==137
+code=text.find(q+'TextCode');assert code.text=='AV office'and len(text.findall(q+'TextCode'))==1 and not text.findall(q+'CGTransform');dx=list(map(F,code.attrib['DeltaX'].split()));bx,by,_,_=map(F,text.attrib['Boundary'].split());scale=F(text.attrib['Size'])/font['head'].unitsPerEm;gx=bx+F(code.attrib['X'])+sum(dx[:code.text.index('i')]);baseline=by+F(code.attrib['Y']);left=gx+137*scale;right=gx+317*scale;top=baseline-1484*scale;bottom=baseline-1312*scale
+sx0=(left-20)*40;sx1=(right-20)*40;sy0=(top-30)*40;sy1=(bottom-30)*40;assert sy1==F(1555,2)
+rotleft=2400-sy1;rotright=2400-sy0;assert rotleft==F(3245,2)
+# Ceil(edge-.5), first inclusive / last exclusive, as independently audited Scan.
+col_start=math.ceil(sx0-F(1,2));col_end=math.ceil(sx1-F(1,2));row_start=math.ceil(sy0-F(1,2));row_end=math.ceil(sy1-F(1,2));old_rows=sum(row_start<=r<row_end for r in range(97*8,98*8));rot_col_start=math.ceil(rotleft-F(1,2));rot_col_end=math.ceil(rotright-F(1,2));new_cols=sum(rot_col_start<=r<rot_col_end for r in range(202*8,203*8));assert old_rows==1 and new_cols==2
+blue=(10,40,180);red=(200,20,10);bg=tuple((r*128+b*127+127)//255 for r,b in zip(red,blue));assert bg==(105,30,95);old_image=Image.open(old/'above-native.png').convert('RGB');rot_image=Image.open(old/'own-rotate-90.png').convert('RGB');records=[]
+for pixel in[215,216,217]:
+ columns=sum(col_start<=c<col_end for c in range(pixel*8,(pixel+1)*8));nold=columns*old_rows;nnew=columns*new_cols;predold=[((64-nold)*v+32)//64 for v in bg];prednew=[((64-nnew)*v+32)//64 for v in bg];actualold=list(old_image.getpixel((pixel,97)));actualnew=list(rot_image.getpixel((202,pixel)));assert predold==actualold and prednew==actualnew;records.append({'sourcePixel':[pixel,97],'rotatedPixel':[202,pixel],'sampleColumns':columns,'oldBlackSamples':nold,'rotatedBlackSamples':nnew,'predictedSourceRGB':predold,'actualSourceRGB':actualold,'predictedRotatedRGB':prednew,'actualRotatedRGB':actualnew})
+def groupings(world,origin,width,extent):
+ world=float(world);return{'subtract-multiply-divide':(world-origin)*width*8/extent,'precomputed-scale':(world-origin)*(width*8/extent),'expanded-origin':world*(width*8/extent)-origin*(width*8/extent),'divide-before-multiply':((world-origin)/extent)*(width*8)}
+a=groupings(bottom,30,300,60);b=groupings(F(110)-bottom,20,300,60);assert all(v==777.5 for v in a.values())and all(v==1622.5 for v in b.values())
+report={'scope':'Exact retained actual TTF control, no coordinates/product/reference/gate changed. Fractions prove all relevant values binary-exact; actual font dot is a rectangle, no curves/flatten tolerance. One tile120koutputpixels, no tile boundary.','fontSHA256':hashlib.sha256(font_bytes).hexdigest(),'fontGlyph':'i','glyphDotFontPoints':coords[:4],'nativeLSBCorrection':0,'sizeOverUPM':str(scale),'glyphOriginWorldX':str(gx),'baselineWorldY':str(baseline),'dotWorldBox':[str(v)for v in[left,top,right,bottom]],'dotSourceDeviceBox':[str(v)for v in[sx0,sy0,sx1,sy1]],'sourceBottomDeviceSampleCenter':str(sy1),'rotatedLeftDeviceSampleCenter':str(rotleft),'oldDotRowsInSourcePixel97':old_rows,'newDotColumnsInRotatedPixel202':new_cols,'backgroundRGB':bg,'all9ChangedChannelsExactlyPredicted':True,'records':records,'sourceDeviceGroupingResults':a,'rotatedDeviceGroupingResults':b,'conclusion':'For this retained3pixel case, lower-inclusive/upper-exclusive Scan ownership of the exact i-dot bottom/rotated-left sample-center edge accounts for every changed channel. Not a numeric CTM grouping error; no curve, hinting, color-gamma, viewport or glyph-position cause is needed. Six ideal-algebra-equivalent object/text regroupings preserve all3pixels. An arbitrary epsilon/numeric error that happens to flip ownership is not a portable fix.','allNativeByteExact':False,'oldRichWideSplashAccepted':False};(work/'ttf-exact-tie-proof.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

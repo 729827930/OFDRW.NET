@@ -1,0 +1,557 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "body.ofd",
+        "body.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "body.ofd",
+        "1",
+        "320",
+        "320",
+        "body-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "body.pdf",
+        "body-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "body.pdf",
+        "body-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "plain.ofd",
+        "plain.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "plain.ofd",
+        "1",
+        "320",
+        "320",
+        "plain-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "plain.pdf",
+        "plain-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "plain.pdf",
+        "plain-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "clip.ofd",
+        "clip.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "clip.ofd",
+        "1",
+        "320",
+        "320",
+        "clip-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "clip.pdf",
+        "clip-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "clip.pdf",
+        "clip-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/body.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/body-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/body.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/body-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/plain-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/plain-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/soft.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/soft-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/soft.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/soft-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/hard.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/hard-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/hard.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/hard-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/outside-group.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/outside-group-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/outside-group.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/outside-group-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/inside-group.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/inside-group-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/inside-group.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/readme-canonical/independent-pdf/inside-group-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.ofd",
+        "user.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "user.pdf",
+        "user-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "user.pdf",
+        "user-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "plain.ofd",
+        "plain.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "invalid.ofd",
+        "invalid.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.\n"
+    }
+  ],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "runtimeScope": "BCL product; Python/Poppler independent tests only",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "referenceOrPaintCoordinatesChanged": false,
+  "visualTolerance": 1,
+  "testTools": {
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "toolVersionQueries": {
+    "pdftocairo": "pdftocairo version 25.03.0",
+    "pdftoppm": "pdftoppm version 25.03.0"
+  },
+  "productMinimalNoFont": {
+    "body": {},
+    "plain": {
+      "pdftocairo": {
+        "maxChannelError": 2,
+        "pixelsOver1": 20,
+        "byteExact": false
+      },
+      "pdftoppm": {
+        "maxChannelError": 1,
+        "pixelsOver1": 0,
+        "byteExact": false
+      }
+    },
+    "clip": {
+      "pdftocairo": {
+        "maxChannelError": 2,
+        "pixelsOver1": 20,
+        "byteExact": false
+      },
+      "pdftoppm": {
+        "maxChannelError": 1,
+        "pixelsOver1": 0,
+        "byteExact": false
+      }
+    }
+  },
+  "independentlyAuthoredPdf": {
+    "plain-pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22,
+      "byteExact": false
+    },
+    "plain-pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    },
+    "soft-pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22,
+      "byteExact": false
+    },
+    "soft-pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    },
+    "hard-pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22,
+      "byteExact": false
+    },
+    "hard-pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    },
+    "outside-group-pdftocairo": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    },
+    "outside-group-pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    },
+    "inside-group-pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22,
+      "byteExact": false
+    },
+    "inside-group-pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    }
+  },
+  "frozenUserSample": {
+    "pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 7,
+      "byteExact": false
+    },
+    "pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0,
+      "byteExact": false
+    }
+  },
+  "frozenInputHashes": {
+    "/workspace/OFDRW.NET/samples/documents/render-reliability/frozen-increment20/composed-body-1-pdftocairo.png": "f846d99911b5db03bacd455de53ed118d3ebeede7b7cc054f2db578d553caef5",
+    "/workspace/OFDRW.NET/samples/documents/render-reliability/frozen-increment20/composed-body-1-pdftoppm.png": "f8c07be0accf767bc2319b4147236232abe39bd663398dab8c0aaf575e0fda9d",
+    "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.ofd": "c2d12f71694824304ebde16810861d4a85810668f6f39563fe82f5865c07ce49",
+    "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.pdf": "c4f338d8425b7872b9bde4070a97629b9db952ad6cc8c6c005323262a95687da"
+  },
+  "diagnosticChecksPassed": true,
+  "acceptedProductFix": false,
+  "visualAcceptancePassed": false,
+  "passed": false
+}

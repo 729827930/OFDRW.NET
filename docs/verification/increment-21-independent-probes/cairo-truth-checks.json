@@ -1,0 +1,144 @@
+{
+  "diagnosticChecksPassed": true,
+  "visualAcceptancePassed": false,
+  "acceptedProductFix": false,
+  "minimalRawPdfNoFontImageClipOrProductParser": {
+    "pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 22
+    },
+    "pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0
+    }
+  },
+  "unchangedPublicUserSample": {
+    "pdftocairo": {
+      "maxChannelError": 2,
+      "pixelsOver1": 7
+    },
+    "pdftoppm": {
+      "maxChannelError": 1,
+      "pixelsOver1": 0
+    }
+  },
+  "userPdfByteExactCommittedSample": true,
+  "frozenSampleHashes": {
+    "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.ofd": "c2d12f71694824304ebde16810861d4a85810668f6f39563fe82f5865c07ce49",
+    "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.pdf": "c4f338d8425b7872b9bde4070a97629b9db952ad6cc8c6c005323262a95687da"
+  },
+  "actualCommands": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-body.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-body-pdftocairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-plain-pdftocairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-body.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-body-pdftoppm"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/raw-plain-pdftoppm"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/annotation-composition/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/current-user.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/current-user.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/user-pdftocairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/current-user.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-21/independent/cairo-truth/user-pdftoppm"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "gateMaxChannel": 1,
+  "noCoordinatesReferenceThresholdSourceMutation": true,
+  "scope": "Reproduces Cairo source-over/AA discrepancy with raw authored PDF and unchanged exact public sample. Confirms no font, clip or product XML parser required for selected discrepancy; not a full backend arithmetic model or acceptance waiver."
+}
