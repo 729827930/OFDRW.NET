@@ -1,0 +1,128 @@
+{
+  "wireControlsPassed": true,
+  "wireAssertions": [
+    {
+      "expected": "CanonicalChildOrder=[Region, Goto]",
+      "observed": true
+    },
+    {
+      "expected": "CanonicalEvent=CLICK",
+      "observed": true
+    },
+    {
+      "expected": "CanonicalAreaCount=1",
+      "observed": true
+    },
+    {
+      "expected": "CanonicalStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "CanonicalCommands=[Line:L 12 3, Line:L 12 8, Line:L 2 8, Close:C]",
+      "observed": true
+    },
+    {
+      "expected": "ExplicitGotoSubtype=CT_Dest",
+      "observed": true
+    },
+    {
+      "expected": "ExplicitGotoPageID=7",
+      "observed": true
+    },
+    {
+      "expected": "ParsedStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "ParsedCommands=[Line:L 12 3, Line:L 12 8, Line:L 2 8, Close:C]",
+      "observed": true
+    },
+    {
+      "expected": "ReversedChildOrder=[Goto, Region]",
+      "observed": true
+    },
+    {
+      "expected": "ReversedOldGetAction=Goto",
+      "observed": true
+    },
+    {
+      "expected": "ReversedRegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RepeatedStartCommands=[Line:L 12 3, Line:L 12 8, Line:L 2 8, Line:L 2 3, Close:C]",
+      "observed": true
+    },
+    {
+      "expected": "MoveControl=[Move:M 2 3, Line:L 12 3, Close:C]",
+      "observed": true
+    },
+    {
+      "expected": "RawOwnerCTM=1.0 0.0 0.0 1.0 0.0 0.0;RegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RawOwnerCTM=1.0 0.0 0.0 1.0 9.0 11.0;RegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RawOwnerCTM=2.0 0.0 0.0 3.0 4.0 5.0;RegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RawOwnerCTM=0.0 1.0 -1.0 0.0 80.0 0.0;RegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RawNonzeroBoundary=40 50 100 80;RegionStart=2 3",
+      "observed": true
+    },
+    {
+      "expected": "RegionDeclaredCTMApi=false",
+      "observed": true
+    },
+    {
+      "expected": "RegionAreaDeclaredCTMApi=false",
+      "observed": true
+    },
+    {
+      "expected": "DistinctClipAreaCTM=2.0 0.0 0.0 3.0 4.0 5.0",
+      "observed": true
+    },
+    {
+      "expected": "UnknownRegionAreaAttributePassThrough=2 0 0 3 4 5",
+      "observed": true
+    },
+    {
+      "expected": "UnknownAttributeDoesNotMakeTypedSemantics=2 3",
+      "observed": true
+    },
+    {
+      "expected": "MissingAreaStart=null",
+      "observed": true
+    },
+    {
+      "expected": "MissingLinePoint=null",
+      "observed": true
+    },
+    {
+      "expected": "MissingLineStringFallback=L 0 0",
+      "observed": true
+    },
+    {
+      "expected": "MissingMoveStringFallback=M 0 0",
+      "observed": true
+    }
+  ],
+  "xmlAssertions": {
+    "regionBeforeGoto": true,
+    "StartIsAttribute": true,
+    "linePoint1Attributes": true,
+    "CloseEmptyNoAttrs": true
+  },
+  "legacyGetActionRegionFirstCompatible": false,
+  "expectedKnownFalseObserved": true,
+  "knownFalseReason": "Original CT_Action.getAction dispatches first child Region as OFDAction and throws; not repaired by using a different named-Goto path.",
+  "RegionHitTestOrViewerCompatibilityVerified": false,
+  "fullSchemaValidationPerformed": false
+}

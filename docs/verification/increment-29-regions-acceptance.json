@@ -1,0 +1,1488 @@
+{
+  "passed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiClickTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/link-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/baseline-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/baseline-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/baseline-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-control.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-control.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-control.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/update-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/updated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/updated.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/default-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/default.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/default.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/second.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/merged.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/merged-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/remove-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/removed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/removed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/removed.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/link-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/repeat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-base-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-base-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-base-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-base-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-source-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-base-5"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftoppm-source-5"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-base-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-base-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-base-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-base-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-source-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-base-5"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/pdftocairo-source-5"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "2",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "2",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "3",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base-3.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "3",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-3.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "4",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base-4.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "4",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-4.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd",
+        "5",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base-5.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "5",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-5.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited.ofd",
+        "4",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/edited-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/baseline-edited.ofd",
+        "4",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/baseline-edited-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited.ofd",
+        "2",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-edited-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-control.ofd",
+        "2",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/object-control-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/duplicate-clips.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Linked objects with duplicate or nonempty drawing Clips require further hit-region semantics.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/duplicate-clips.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Linked objects with duplicate or nonempty drawing Clips require further hit-region semantics.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/nonzero-origin.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region requires owner origin(0,0) and identity graphic CTM; other coordinate semantics are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/nonzero-origin.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region requires owner origin(0,0) and identity graphic CTM; other coordinate semantics are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-ctm.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region requires owner origin(0,0) and identity graphic CTM; other coordinate semantics are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region requires owner origin(0,0) and identity graphic CTM; other coordinate semantics are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/region-ctm.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/region-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/area-ctm.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/area-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/multi-area.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region supports exactly one rectangular Area; unions/holes are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/multi-area.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit link Region supports exactly one rectangular Area; unions/holes are unimplemented.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/diagonal.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only exact rectangle corners are supported; no bounding envelope is inferred.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/diagonal.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only exact rectangle corners are supported; no bounding envelope is inferred.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/unclosed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Link Area requires three rectangle edges and Close, optionally an explicit return edge.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/unclosed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Link Area requires three rectangle edges and Close, optionally an explicit return edge.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/curve.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/curve.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/long-point.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Link Region point exceeds256characters.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/long-point.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Link Region point exceeds256characters.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/foreign.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/foreign.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/automatic.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only one object CLICK Goto is supported; automatic/external actions are refused.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/automatic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only one object CLICK Goto is supported; automatic/external actions are refused.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/external.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/external.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-rotate.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Source transforms of explicit Region links require unimplemented coordinate semantics.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source-translate.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Source transforms of explicit Region links require unimplemented coordinate semantics.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/partial-hit-crop.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Object-link rectangle is outside the physical/application viewport; partial hit-region clipping is unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/deleted-target.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Navigation/link target page was removed/not selected; explicitly remove its links/navigation before editing.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/region-default-conflict.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Region and DefaultBoundary cannot be combined.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/remove-region.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Remove cannot carry target fields.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/region-count.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Region requires[x,y,width,height].\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/unknown-region-property.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON property 'AreaCTM' could not be mapped to any .NET member contained in type 'LinkCommands+LinkSpec'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-outside.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-outside.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-outside.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/requires-clip.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/owner-outside.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Explicit Region composition requiring additional drawing Clips is unimplemented; preserve the source or remove the link explicitly.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "inspect-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/bad-crc.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "ZIP entry CRC-32 mismatch: Doc_0/Templates/Template_2/Content.xml.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/link-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/base.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/source.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/packaged-final/published/Ofdrw.Cli",
+        "edit-links",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/remove-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/no.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-29/regions-final/removed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Selected object has no link to remove.\n"
+    }
+  ],
+  "pdfs": {
+    "source": {
+      "pages": 5,
+      "templateDefinitions": 1,
+      "links": 16,
+      "explicitRegions": 11,
+      "attachments": 3,
+      "namedTargets": 2,
+      "maxRectangleErrorPoints": 0
+    },
+    "edited": {
+      "pages": 6,
+      "templateDefinitions": 0,
+      "links": 19,
+      "explicitRegions": 13,
+      "attachments": 3,
+      "namedTargets": 2,
+      "maxRectangleErrorPoints": 0
+    },
+    "objectEdited": {
+      "pages": 5,
+      "templateDefinitions": 0,
+      "links": 16,
+      "explicitRegions": 11,
+      "attachments": 3,
+      "namedTargets": 2,
+      "maxRectangleErrorPoints": 0
+    },
+    "merged": {
+      "pages": 10,
+      "templateDefinitions": 2,
+      "links": 32,
+      "explicitRegions": 22,
+      "attachments": 6,
+      "namedTargets": 4,
+      "maxRectangleErrorPoints": 0
+    }
+  },
+  "sourceCjkBaselines": [
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ],
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    []
+  ],
+  "editedCjkBaselines": [
+    [
+      [
+        31.000000000000007,
+        53.0
+      ],
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    [
+      [
+        31.000000000000004,
+        52.999999999999986
+      ]
+    ],
+    [
+      [
+        31.000000000000007,
+        53.0
+      ]
+    ],
+    []
+  ],
+  "functionalAcceptancePassed": true,
+  "zeroOwnerOriginIdentityCtmFloor": true,
+  "exactHitRectangleNotOwnerEnvelope": true,
+  "templateAndDestinationRebindingPassed": true,
+  "targetOnlyPreservesRegionExplicitResetRequired": true,
+  "regionBeforeGotoWire": true,
+  "sourcePartsUnchanged": true,
+  "sameBackendBodyPixelsAndUnicodePassed": true,
+  "unsupportedTransformsAndAmbiguousShapesRefused": true,
+  "externalActionsNotExecuted": true,
+  "oldVisualFailuresUnchanged": true
+}

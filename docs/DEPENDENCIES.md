@@ -197,3 +197,6 @@ The one-off local scanned-source inspection used already-installed PyMuPDF1.26.6
 
 
 Increment28 introduces no runtime/test package/font download or copied implementation. Template/link/Region primary source was read at the same MIT pin; original adaptation uses BCL only. Existing owned mixed CJK/PNG/PDF payloads and audited OFL font are reused; original Java11controls and existing pypdf/Poppler/Pillow remain isolated test references. No standard scans, Java jars, new fonts or third-party runtime are distributed. Existing historical source/asset notices remain required.
+
+
+Increment29 adds no package/font download, new runtime/native dependency or copied implementation. The original managed parser/hit and link lifecycle reuse BCL and existing audited OFL CJK/owned PNG/PDF payloads. Fourteen pinned MIT Java primary-source identities/quoted excerpts are recorded with hashes and full MIT notice, not product dependencies; already-audited JDK/JAR/Poppler/pypdf/Pillow remain isolated reference tools. Existing scanned standard was locally read, not redistributed or assigned root-MIT rights. Original Java getter failure and fullschema limits remain documented.

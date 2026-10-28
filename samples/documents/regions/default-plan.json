@@ -1,0 +1,10 @@
+{
+  "Operations": [
+    {
+      "Template": 2,
+      "Object": 4,
+      "DestinationPage": 5,
+      "DefaultBoundary": true
+    }
+  ]
+}

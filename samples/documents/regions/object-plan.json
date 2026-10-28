@@ -1,0 +1,21 @@
+{
+  "modificationDate": "2026-10-28",
+  "operations": [
+    {
+      "action": "set-appearance",
+      "page": 2,
+      "object": 14,
+      "fill": [
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "action": "replace-text",
+      "page": 2,
+      "object": 15,
+      "text": "OFD.NET"
+    }
+  ]
+}

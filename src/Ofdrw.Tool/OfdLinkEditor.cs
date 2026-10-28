@@ -5,8 +5,8 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-/// <summary>Set/remove one direct host object's default-Boundary internal CLICK link.
-/// Only active changed page parts are rewritten; document identity and all other parts remain byte-exact.</summary>
+/// <summary>Set/remove a host or shared template object's bounded internal CLICK link; target-only updates preserve Region.
+/// Only active changed page/template parts are rewritten; document identity and all other parts remain byte-exact.</summary>
 public sealed class OfdLinkEditor
 {
     private readonly OfdReader reader;
@@ -23,7 +23,7 @@ public sealed class OfdLinkEditor
     }
     private void Charge(long bytes)
     {if(operations>=1024||bytes>128*1024*1024-work)throw new InvalidDataException("Link editor operation/input-work limit exceeded.");operations++;work+=bytes;}
-    private OfdLinkEditor Apply(int? pageNumber,OfdId? templateId,OfdId objectId,NavigationTarget? target)
+    private OfdLinkEditor Apply(int? pageNumber,OfdId? templateId,OfdId objectId,NavigationTarget? target,OfdLinkRegion? region=null,bool defaultBoundary=false)
     {
         objectId.Validate();templateId?.Validate();
         if((pageNumber==null)==(templateId==null))throw new ArgumentException("Specify one page or template selector.");
@@ -41,7 +41,7 @@ public sealed class OfdLinkEditor
         if(xml.Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires canonical2016 page XML.");
         var page=OfdPage.Parse(xml);if(page.Objects.Count(o=>o.Id==objectId)!=1)throw new InvalidDataException("Link object ID must identify exactly one direct host object.");
         var graphic=xml.Descendants().Single(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "TextObject"or"PathObject"or"ImageObject"&&(string?)e.Attribute("ID")==objectId.ToString());
-        if(target!=null){_=reader.ResolveLinkTarget(target);graphic.Elements(OfdXml.Namespace+"Actions").Remove();graphic.Add(OfdObjectLink.Actions(target));var link=OfdObjectLink.ParseOwner(graphic)!;if(pageNumber is{}n)OfdObjectLink.ValidateViewport(link.Boundary,reader.GetPageArea(n));}
+        if(target!=null){_=reader.ResolveLinkTarget(target);graphic.Elements(OfdXml.Namespace+"Actions").Remove();graphic.Add(OfdObjectLink.Actions(target,region??(defaultBoundary?null:page.Links.FirstOrDefault(l=>l.ObjectId==objectId)?.Region)));var link=OfdObjectLink.ParseOwner(graphic)!;if(pageNumber is{}n)OfdObjectLink.ValidateViewport(link.HitBox,reader.GetPageArea(n));}
         else {if(graphic.Element(OfdXml.Namespace+"Actions")==null)throw new KeyNotFoundException("Selected object has no link to remove.");graphic.Element(OfdXml.Namespace+"Actions")!.Remove();}
         var proposed=OfdPage.Parse(xml);ValidateProposed(path,proposed.Links);
         Charge(OfdXml.Serialize(xml).LongLength);changes[path]=xml;changedLinkCounts[path]=proposed.Links.Count;return this;
@@ -49,6 +49,15 @@ public sealed class OfdLinkEditor
     public OfdLinkEditor Set(int pageNumber,OfdId objectId,NavigationTarget target)
     {ArgumentNullException.ThrowIfNull(target);return Apply(pageNumber,null,objectId,target);}
     public OfdLinkEditor Remove(int pageNumber,OfdId objectId)=>Apply(pageNumber,null,objectId,null);
+    public OfdLinkEditor SetRegion(int pageNumber,OfdId objectId,NavigationTarget target,OfdLinkRegion region)
+    {ArgumentNullException.ThrowIfNull(target);ArgumentNullException.ThrowIfNull(region);return Apply(pageNumber,null,objectId,target,region);}
+    public OfdLinkEditor SetDefaultBoundary(int pageNumber,OfdId objectId,NavigationTarget target)
+    {ArgumentNullException.ThrowIfNull(target);return Apply(pageNumber,null,objectId,target,defaultBoundary:true);}
+    public OfdLinkEditor SetTemplateRegion(OfdId templateId,OfdId objectId,NavigationTarget target,OfdLinkRegion region)
+    {ArgumentNullException.ThrowIfNull(target);ArgumentNullException.ThrowIfNull(region);return Apply(null,templateId,objectId,target,region);}
+    public OfdLinkEditor SetTemplateDefaultBoundary(OfdId templateId,OfdId objectId,NavigationTarget target)
+    {ArgumentNullException.ThrowIfNull(target);return Apply(null,templateId,objectId,target,defaultBoundary:true);}
+
     /// <summary>Change one physical template definition; all first-level host instances are validated and affected.</summary>
     public OfdLinkEditor SetTemplate(OfdId templateId,OfdId objectId,NavigationTarget target)
     {ArgumentNullException.ThrowIfNull(target);return Apply(null,templateId,objectId,target);}
@@ -65,7 +74,7 @@ public sealed class OfdLinkEditor
             {
                 Work();var path=reader.GetTemplatePath(reference.Id);count+=Count(path,reader.GetTemplate(reference.Id));
                 if(count>256)throw new InvalidDataException("Link editor expanded page instance count exceeds256.");
-                if(path==changedPath)foreach(var link in proposed){Work();OfdObjectLink.ValidateViewport(link.Boundary,area);}
+                if(path==changedPath)foreach(var link in proposed){Work();OfdObjectLink.ValidateViewport(link.HitBox,area);}
             }
             total+=count;if(count>256||total>4096)throw new InvalidDataException("Link editor expanded output instance limit exceeded.");
         }

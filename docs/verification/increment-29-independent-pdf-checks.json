@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "assertions": 751,
+  "actualFiles": 14,
+  "actualLinks": 49,
+  "maxPointError": 5.684341886080802e-14,
+  "scope": "Own exact raw-world inputs and rational360/127mm\u2192pt, no managed-reader projection oracle, no GUI activation. Original owner larger than hit, crop nonzero origins, target-only quarters, template repeated/collision and explicit reset.",
+  "files": [
+    {
+      "file": "all-default.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "appearance.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "cropped.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "default-host.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "merge-repeated.pdf",
+      "pages": 4,
+      "actualLinks": 5
+    },
+    {
+      "file": "region-replace.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "remove-all.pdf",
+      "pages": 3,
+      "actualLinks": 0
+    },
+    {
+      "file": "retarget.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "source.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "target180.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "target270.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "target90.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "wide-owner.pdf",
+      "pages": 3,
+      "actualLinks": 4
+    },
+    {
+      "file": "wide-recovered.pdf",
+      "pages": 1,
+      "actualLinks": 0
+    }
+  ]
+}

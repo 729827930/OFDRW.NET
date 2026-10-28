@@ -1,0 +1,77 @@
+{
+  "source": "Owned increment29 data with existing audited MIT/OFL font; no private data",
+  "functionalAcceptancePassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4892,
+      "sha256": "54323873173a11c46cc509b80979215ae4abe650946432770a86b8146729a4a4"
+    },
+    {
+      "path": "base.ofd",
+      "bytes": 115614,
+      "sha256": "8852e686656d4a284e2916522ee68b6c47d1a31e2ff77e2008643155539cd81e"
+    },
+    {
+      "path": "default-plan.json",
+      "bytes": 136,
+      "sha256": "dcae26796124551ebd18af47394552151f8a85da90aeb448008813b1cba4ffe7"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 118136,
+      "sha256": "12a4618793c302554365f406b79227721b32542f8504a1b51cd8482c6cbce87e"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 60963,
+      "sha256": "3cb99cb6dfb2245f412dde976cf72458a2918723745d204fa7c42d37867f8821"
+    },
+    {
+      "path": "link-plan.json",
+      "bytes": 714,
+      "sha256": "1fd8a71c631b2e60b2fd3c538781a20da26c02a3a0a21877a83a2ec88c96274f"
+    },
+    {
+      "path": "object-plan.json",
+      "bytes": 310,
+      "sha256": "6ecdd8921200a79e53990ceda83ed2f1be93c51ee2ed690797423d185813c8d4"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 457,
+      "sha256": "0bfd59acf6783d567ff2b6bf3a9e83b62298067f5bbdac672fc5bd3013ea8282"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1801,
+      "sha256": "b10bae3efd43f94d9e0c8a99dc40ad694ea0dcf7ec73cb50b9d12f74c9559ec7"
+    },
+    {
+      "path": "remove-plan.json",
+      "bytes": 318,
+      "sha256": "04638884f10d6713eb147e88e8062bdb7fe4d4ec260b7ebb5b895807831e7e25"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 115924,
+      "sha256": "c4d3f0284214cf271d5e639f924c639efcdb1442c27c357019e9403b2706b945"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 55848,
+      "sha256": "e8940fee87d5fc6596996df74a8b9de263851d12c4b92dc3cbbe562e56905559"
+    },
+    {
+      "path": "update-plan.json",
+      "bytes": 105,
+      "sha256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d"
+    }
+  ]
+}

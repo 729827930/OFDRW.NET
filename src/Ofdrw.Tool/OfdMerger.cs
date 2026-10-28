@@ -385,7 +385,7 @@ public static class OfdMerger
                     case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
                     case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");Unique(e,"Clips","Actions");break;
                     case"Actions":_=OfdObjectLink.ParseOwner(e.Parent!);Check(e,"","Action");break;
-                    case"Action":Check(e,"Event","Goto");break;
+                    case"Action":Check(e,"Event","Region Goto");break;
                     case"Goto":Check(e,"","Dest Bookmark");break;
                     case"Dest":Check(e,"Type PageID","Left Top Zoom");break;
                     case"Bookmark":Check(e,"Name","");break;
@@ -396,7 +396,9 @@ public static class OfdMerger
                     case"FillColor":case"StrokeColor":Color(e);break;
                     case"Clips":Check(e,"TransFlag","Clip");break;
                     case"Clip":Check(e,"","Area");break;
-                    case"Area":Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Merge Clip Area needs one shape.");break;
+                    case"Region":_=OfdLinkRegion.Parse(e);break;
+                    case"Line":case"Close":if(e.Parent?.Parent?.Name!=OfdXml.Namespace+"Region")throw new NotSupportedException("Region command outside supported link Area.");break;
+                    case"Area":if(e.Parent?.Name==OfdXml.Namespace+"Region"){_=OfdLinkRegion.Parse(e.Parent);break;}Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Merge Clip Area needs one shape.");break;
                     case"Path":Check(e,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");Unique(e,"AbbreviatedData");break;
                     case"Text":Check(e,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");break;
                     default:throw new NotSupportedException($"Merge does not support {e.Name}.");

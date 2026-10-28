@@ -133,3 +133,6 @@ Increment27: OfdObjectLink is a strict singleCLICK/defaultBoundary wire projecti
 
 
 Increment28 adds immutable physical-template link provenance and source-scoped repeated instances; TemplateInstance is an original host-ref ordinal carried through drawing sources to page composition. Merge keeps shared definitions, composition flattens instances, and both rebind target pages only after final output identities. World coordinates do not use Template.Area as placement. Cached canonical package key strings and128MiB uncached-template-path work join the existing1Mref/physical/resolved/model budgets; CLI inspectors reserve2MiB before serialization. See INCREMENT-28.md.
+
+
+Increment29 separates owner drawing Boundary from OfdObjectLink.HitBox/OfdLinkRegion and resolved actual world hit Boundary/HasExplicitRegion. Source coordinate support deliberately intersects page/local space at owner origin0 andidentityCTM; unknown ancestor transforms/ambiguous drawingClips refuse. Collector preserves Region, merge treats Region Area separately from clip Area, identity composition preserves source Region while target mappings may rotate. Target-only updates retain activation geometry; explicit default reset alone widens it. See INCREMENT-29.md.

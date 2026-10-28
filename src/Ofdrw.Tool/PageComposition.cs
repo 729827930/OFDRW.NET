@@ -106,6 +106,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             {
                 var ordinal=link.IsTemplate?-1:Enumerable.Range(0,originals.Count).Single(i=>originals[i].Id==link.ObjectId);
                 var world=ordinal<0?piece.Transform:piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
+                if(link.HasExplicitRegion)
+                {
+                    if(world!=AffineMatrix.Identity)throw new NotSupportedException("Source transforms of explicit Region links require unimplemented coordinate semantics.");
+                    var owner=(link.IsTemplate?piece.Reader.GetTemplate(link.TemplateId!.Value,piece.Document).Objects:originals).Single(o=>o.Id==link.ObjectId).Boundary!.Value;
+                    if(piece.Viewports.Any(v=>owner.X<v.X||owner.Y<v.Y||owner.X+owner.Width>v.X+v.Width||owner.Y+owner.Height>v.Y+v.Height))throw new NotSupportedException("Explicit Region composition requiring additional drawing Clips is unimplemented; preserve the source or remove the link explicitly.");
+                }
                 if(!OfdObjectLink.Rectilinear(world))throw new NotSupportedException("Object links require axis-preserving rectangle transforms; shear/arbitrary rotation would enlarge the hit region.");
                 if(ordinal>=0&&piece.ObjectAppearances?.GetValueOrDefault(ordinal)?.Visible==false)throw new NotSupportedException("Remove an object link before hiding its object.");
                 var boundary=Map(link.Boundary,world);OfdObjectLink.ValidateViewport(boundary,Area);
@@ -208,7 +214,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                             link=originalLinks.FirstOrDefault(l=>l.IsTemplate&&l.TemplateInstance==source.TemplateInstance&&l.ObjectId==map[graphic.Id!.Value]);
                         }
                         Transform(xml,piece,world);var objectId=Next();xml.SetAttributeValue("ID",objectId);
-                        if(link!=null){xml.Add(OfdObjectLink.Actions(new(link.Destination)));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));}layer.Add(xml);
+                        if(link!=null){xml.Add(OfdObjectLink.Actions(new(link.Destination),link.HasExplicitRegion?new OfdLinkRegion(link.Boundary):null));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));}layer.Add(xml);
                     }
                     content.Add(layer);
                 }
