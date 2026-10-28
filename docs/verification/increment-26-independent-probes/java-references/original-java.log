@@ -1,0 +1,13 @@
+BOOK	5Lit56ug	XYZ	4	35.0	55.0	1.25
+BOOK	WiBGaXQ=	Fit	1	0.0	0.0	0.0
+BOOK	8J+YgCBsYXN0	XYZ	1	15.0	20.0	0.0
+OUT	1	55uu5b2VICYgPHJvb3Q+	true	9999	-
+OUT	2	Y2xvc2VkIG91dGVy	false	0	B:5Lit56ug	XYZ	4	35.0	55.0	1.25
+OUT	3	Y2xvc2VkIGlubmVy	false	999	-
+OUT	4	ZGVlcCDkuK3mlocgbGVhZg==	true	0	D	XYZ	4	35.0	55.0	1.25
+OUT	3	ZGlyZWN0IHBvaW50	true	0	D	XYZ	4	35.0	55.0	0.0
+OUT	2	b3BlbiBicmFuY2g=	true	0	D	Fit	1	0.0	0.0	0.0
+OUT	3	ZW1vamkgdGFyZ2V0	true	0	B:8J+YgCBsYXN0	XYZ	1	15.0	20.0	0.0
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.

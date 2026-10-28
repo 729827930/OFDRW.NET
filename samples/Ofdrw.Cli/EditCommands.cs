@@ -54,6 +54,7 @@ internal static class EditCommands
                 var action=operation.GetProperty("action").GetString();
                 switch(action)
                 {
+                    case"clear-navigation":Fields(operation,"action");editor.ClearNavigation();break;
                     case"remove":Fields(operation,"action pages");editor.RemovePages(Pages(operation,"pages"));break;
                     case"move":Fields(operation,"action page to");editor.MovePage(Number(operation,"page"),Number(operation,"to"));break;
                     case"reorder":Fields(operation,"action pages");editor.Reorder(Pages(operation,"pages"));break;

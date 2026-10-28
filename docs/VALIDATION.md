@@ -2,6 +2,10 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
+## Increment26 current document navigation
+
+336standalone cases/23fresh published checks pass. New41actualCLI/tool calls cover6/7/9pageCJK/navigation/PDF and5attachments together, original-part/target/coordinate/count/payload checks, source mutation/CRC/brokenZIP/protected output failures and actual same-backend body pixels. Independent review detected retained-model amplification from canonical document aliases; shared interning/validation and preflight aggregate budgets repair it while keeping DocBody metadata separate. Original failing file retained. Exact final independent/recovery receipts are separate from parent-suite evidence. Counts101Partial/469Pending/0Complete; no full model/module certification. Existing visual failures and Windows/macOS/GUI/PDFUA/signature limits remain. See INCREMENT-26.md.
+
 ## Increment25 current attachment pipeline
 
 320standalone cases/23fresh published checks pass, plus48actual new pipeline calls (44self-contained +4oldCRC controls)/5PDFs with22logical embedded files independently extracted by pypdf and Poppler and strictzlib verified. An actual zero-byte Flate encoding defect was independently detected and fixed; invalid original evidence is retained. Independent85API/235PDFassertions/17calls and metadata/inputbudget probes pass; existingPDFBox independently extracts allpayloads. Body Unicode and full Cairo/Splash buffers are exact before/afterembedding; this is not an old visual pass. Same IDs across documents explicitly refuse, metadata-only embedding refuses, default consent remains required. Counts93Partial/477Pending/0Complete. OnlyDebian13/linux-x64/.NET10.0.14; previous false gates/platform/signature limits remain. See INCREMENT-25.md.

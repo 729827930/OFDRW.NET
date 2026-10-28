@@ -1,0 +1,19 @@
+{
+  "documentBodies": 64,
+  "physicalDocumentParts": 1,
+  "outlineNodesPerModel": 512,
+  "logicalOutlineOccurrences": 32768,
+  "distinctNavigationModelObjects": 64,
+  "resourceUsage": {
+    "Catalogs": 0,
+    "PathVisits": 0,
+    "PathCharacters": 0,
+    "Documents": 0,
+    "ParsedDefinitions": 0,
+    "DefinitionVisits": 0,
+    "EffectiveEntries": 0,
+    "XmlNodes": 0
+  },
+  "claims": "Observed retained graph duplication only; no OOM stress performed",
+  "source": "artifacts/local-increment-26/independent/alias-before/64-body-one-navigation.ofd"
+}

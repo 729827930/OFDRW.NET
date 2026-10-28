@@ -272,9 +272,40 @@
           "name": "Bookmark"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "NavigationTarget"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -289,9 +320,40 @@
           "name": "CT_Dest"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "OfdDestination"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -306,9 +368,40 @@
           "name": "DestType"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "DestinationKind"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -323,9 +416,40 @@
           "name": "Goto"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "NavigationTarget"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -1257,7 +1381,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/DocumentModels.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: CommonData subset and ordered page/resource locations. Remaining document structures and Java API remain pending. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: CommonData subset and ordered page/resource locations. Remaining document structures and Java API remain pending. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
         "OfdDocument"
       ],
@@ -1295,6 +1419,20 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -1312,9 +1450,40 @@
           "name": "Bookmark"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "OfdBookmark"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -1329,9 +1498,40 @@
           "name": "Bookmarks"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "OfdNavigation"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -1687,9 +1887,40 @@
           "name": "CT_OutlineElem"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "OfdOutline"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -1704,9 +1935,40 @@
           "name": "Outlines"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Navigation.cs",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md.",
+      "target_symbols": [
+        "OfdNavigation"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Model",
+            "Reader",
+            "Edit",
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Malformed",
+            "Budgets",
+            "Pdf",
+            "Boundaries",
+            "NoChange",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_navigation.py",
+          "scope": "Actual41CLI/tool calls; Chinese/English6/7/9pageOFD+PDF, raw hierarchy/targets/coordinates/visiblecounts/namedDests+5attachments, independentpypdf+Poppler data and pixel preservation, malformed/CRC/deleted/crop/collision refusals."
+        }
+      ],
+      "evidence_scope": "Only the stated strict navigation behavior adapted. Full wrappers/general actions remain pending; no complete parity."
     },
     {
       "module": "ofdrw-core",
@@ -7280,7 +7542,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
         "OfdReader"
       ],
@@ -7395,6 +7657,20 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -7445,7 +7721,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Packaging/PackagePath.cs",
-      "notes": "Bounded package-relative/absolute path semantics used by OfdReader. Complete stateful upstream locator/container navigation remains pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Bounded package-relative/absolute path semantics used by OfdReader. Complete stateful upstream locator/container navigation remains pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
         "PackagePath.Resolve",
         "PackagePath.Directory"
@@ -7482,6 +7758,20 @@
             "semantic",
             "plan",
             "run"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
           ]
         }
       ],
@@ -9710,7 +10000,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity.",
       "target_symbols": [
         "PdfExporter"
       ],
@@ -9786,6 +10076,20 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
         }
       ],
       "evidence_scope": "Actual PDF parsed/rendered/text/layout/pixel-checked with pypdf/Poppler/Pillow, managed JPEG compared with independent72-case corpus, and sol review; INCREMENT-06.md. Not full JPEG/print/API conformance. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
@@ -11474,7 +11778,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdMerger.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "OfdMerger"
       ],
@@ -11613,6 +11917,20 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation, not Java API parity. Original Java reader/resources/ImageIO and independent pypdf/Poppler/FreeType/LCMS acceptance plus sol review: INCREMENT-07.md."
@@ -11632,7 +11950,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Tool/OfdEditor.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
+      "notes": "Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Actual snapshot batch page deletion, ModDate and new-package writing via strict resource-aware rebinding; preserves supported metadata and hashes new content+metadata DocID. Deliberately 1-based/strict atomic invalid, duplicate and delete-all rejection instead of Java 0-based/ignored invalid/duplicates. Move/reorder/duplicate/insert/crop are explicit managed extensions using existing merge primitives. Crop/deletion are not redaction or resource pruning. Full upstream API, object editing, annotations, rotation, signing pending. Increment13 editor state composes quarter-turn rotation/overlay with move/duplicate/crop; untouched plain editing keeps the earlier path. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false.",
       "target_symbols": [
         "OfdEditor",
         "RemovePages",
@@ -11707,6 +12025,20 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/TwentySixthTests.cs",
+          "test_functions": [
+            "Merge",
+            "Removed",
+            "Rotate",
+            "Objects",
+            "Registry",
+            "Overlay",
+            "Pdf",
+            "AliasBudget",
+            "DistinctBudget"
+          ]
         }
       ],
       "evidence_scope": "Reviewed bounded behavior with real owned CJK/template/image source, strict CLI, independent ZIP/XML/PDF/pixel/Java checks. Partial only; not general edit/API parity."

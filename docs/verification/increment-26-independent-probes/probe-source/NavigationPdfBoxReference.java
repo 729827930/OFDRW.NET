@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT. Owned outline/name/page oracle using existing audited PDFBox2.0.27.
+import org.apache.pdfbox.pdmodel.PDDocument;import org.apache.pdfbox.pdmodel.interactive.documentnavigation.outline.*;import org.apache.pdfbox.pdmodel.interactive.documentnavigation.destination.*;import org.apache.pdfbox.cos.*;import java.nio.file.*;import java.util.*;import java.nio.charset.StandardCharsets;
+public class NavigationPdfBoxReference{
+ static String b64(String s){return Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));}
+ static String d(PDDestination dest)throws Exception{if(dest==null)return "-";var p=(PDPageDestination)dest;var a=(COSArray)p.getCOSObject();StringBuilder s=new StringBuilder(a.getName(1)+"\t"+p.retrievePageNumber());for(int i=2;i<a.size();i++){var v=a.getObject(i);s.append('\t').append(v instanceof COSNumber n?Double.toString(n.doubleValue()):"null");}return s.toString();}
+ static void nodes(PDOutlineItem n,int depth)throws Exception{int count=0;for(;n!=null;n=n.getNextSibling()){if(++count>512||depth>16)throw new RuntimeException("limits");System.out.println("OUT\t"+depth+"\t"+b64(n.getTitle())+"\t"+n.getOpenCount()+"\t"+d(n.getDestination()));nodes(n.getFirstChild(),depth+1);}}
+ public static void main(String[] args)throws Exception{try(var pdf=PDDocument.load(Paths.get(args[0]).toFile())){var outline=pdf.getDocumentCatalog().getDocumentOutline();System.out.println("ROOT\t"+outline.getOpenCount());for(var e:pdf.getDocumentCatalog().getNames().getDests().getNames().entrySet())System.out.println("BOOK\t"+b64(e.getKey())+"\t"+d(e.getValue()));nodes(outline.getFirstChild(),1);}}
+}

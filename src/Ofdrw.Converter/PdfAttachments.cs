@@ -35,12 +35,12 @@ internal sealed class PdfAttachments(PdfFile file,OfdReader reader)
             specifications.Add((safe,file.Add($"<< /Type /Filespec /F (attachment-{ordinal:D4}.bin) /UF {PdfFile.Unicode(safe)} /Desc {PdfFile.Unicode(entry.Metadata.Name)} /EF << /F {stream} 0 R /UF {stream} 0 R >> /OfdAttachment << /Version 1 /DocumentIndex {document} /Order {ordinal} /XML {PdfFile.Unicode(xml)} >> >>")));
         }
     }
-    internal string CatalogNames()
+    internal string CatalogNameEntries()
     {
         if(specifications.Count==0)return "";
         // UTF16BE keys share the same BOM and fixed-width ASCII ordinal prefix, hence are byte-sorted.
         // Matching UF avoids exposing a second name-tree alias in readers such as pypdf.
-        var entries=string.Join(' ',specifications.Select(s=>$"{PdfFile.Unicode(s.Name)} {s.Id} 0 R"));var tree=file.Add("<< /Names ["+entries+"] >>");return $" /Names << /EmbeddedFiles {tree} 0 R >>";
+        var entries=string.Join(' ',specifications.Select(s=>$"{PdfFile.Unicode(s.Name)} {s.Id} 0 R"));var tree=file.Add("<< /Names ["+entries+"] >>");return $" /EmbeddedFiles {tree} 0 R";
     }
     private static string SafeName(string name,int ordinal)
     {

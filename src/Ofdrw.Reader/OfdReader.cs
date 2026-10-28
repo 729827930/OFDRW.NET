@@ -16,6 +16,8 @@ public sealed partial class OfdReader : IDisposable
     private readonly Dictionary<(int Document,string Paths),ResourceCatalog> scopedResources=[];
     private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
+    private readonly Dictionary<string,OfdDocument> documentModelsByPath=new(StringComparer.Ordinal);
+    private long documentModelInputBytes;
     private readonly Dictionary<int, Dictionary<OfdId, TemplateDefinition>> templateDefinitions = [];
     private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
     private readonly Dictionary<int, ResourceCatalog> documentResources = [];
@@ -47,7 +49,10 @@ public sealed partial class OfdReader : IDisposable
     {
         var path = GetDocumentPath(documentIndex);
         if (documents.TryGetValue(documentIndex, out var cached)) return cached;
-        var document = OfdDocument.Parse(ReadXmlPart(path));
+        if(documentModelsByPath.TryGetValue(path,out cached)){documents.Add(documentIndex,cached);return cached;}
+        var length=package.GetPartLength(path);if(length>128*1024*1024-documentModelInputBytes)throw new InvalidDataException("Reader cumulative document model XML input exceeds128MiB.");documentModelInputBytes+=length;
+        var xml=ReadXmlPart(path);var pending=PreflightNavigationDefinition(xml);var document = OfdDocument.Parse(xml);
+        RetainNavigationDefinition(pending);documentModelsByPath.Add(path,document);
         documents.Add(documentIndex, document);
         return document;
     }

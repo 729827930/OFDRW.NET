@@ -83,15 +83,17 @@ public sealed class OfdDocument
     public IReadOnlyList<string> DocumentResources { get; }
     public string? Annotations { get; }
     public string? Attachments { get; }
+    public OfdNavigation Navigation { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
         IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null,
-        string? annotations = null, string? attachments = null)
+        string? annotations = null, string? attachments = null, OfdNavigation? navigation = null)
     {
         MaxUnitId = maxUnitId;
         Annotations = annotations;
         Attachments = attachments;
+        Navigation = navigation??OfdNavigation.Empty;
         defaultColorSpace?.Validate(); DefaultColorSpace = defaultColorSpace;
         DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
         DefaultArea?.Validate();
@@ -114,6 +116,7 @@ public sealed class OfdDocument
         }
         if (Pages.Select(p => p.Id).Distinct().Count() != Pages.Count)
             throw new InvalidDataException("Duplicate page IDs.");
+        var pageIds=Pages.Select(p=>p.Id).ToHashSet();foreach(var target in Navigation.Destinations())if(!pageIds.Contains(target.PageId))throw new InvalidDataException("Navigation target PageID is not a document page.");
     }
 
     public XDocument ToXml() => OfdXml.Document(OfdXml.Element("Document",
@@ -124,6 +127,7 @@ public sealed class OfdDocument
             Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
                 new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
         OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation)))),
+        Navigation.ToElements(),
         Annotations is null ? null : OfdXml.Element("Annotations", Annotations),
         Attachments is null ? null : OfdXml.Element("Attachments", Attachments)));
 
@@ -143,6 +147,6 @@ public sealed class OfdDocument
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
             common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
             (string?)root.Element(OfdXml.Namespace + "Annotations"),
-            (string?)root.Element(OfdXml.Namespace + "Attachments"));
+            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml));
     }
 }

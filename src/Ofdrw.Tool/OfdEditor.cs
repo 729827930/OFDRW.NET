@@ -19,6 +19,7 @@ public sealed class OfdEditor
     private readonly MergeLimits merge;
     private readonly DateOnly modified;
     private DocumentInfo metadata;
+    private bool preserveNavigation=true;
     private int operations,work;
     private readonly Dictionary<(OfdReader Reader,string Path),SfntFont> replacementFonts=[];
     private int replacementFontBytes;
@@ -37,10 +38,13 @@ public sealed class OfdEditor
     private static void Signed(OfdReader source)
     {if(source.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Page editing refuses declared signed OFD; no signature validity is preserved.");}
     private bool HasAttachmentDocument(OfdReader reader,int document)=>attachmentDocuments.Any(s=>ReferenceEquals(s.Reader,reader)&&s.DocumentIndex==document);
+    private static bool HasDocumentData(OfdReader reader,int document)=>reader.GetDocument(document).Attachments!=null||reader.GetNavigation(document).HasContent;
     private void CheckAttachmentDocument(OfdReader reader,int document)
-    {if(reader.GetDocument(document).Attachments!=null&&!HasAttachmentDocument(reader,document)&&attachmentDocuments.Count>=merge.MaxSources)throw new InvalidDataException("Editor attachment document registry limit exceeded.");}
+    {if(HasDocumentData(reader,document)&&!HasAttachmentDocument(reader,document)&&attachmentDocuments.Count>=merge.MaxSources)throw new InvalidDataException("Editor document data registry limit exceeded.");}
     private void RegisterAttachmentDocument(OfdReader reader,int document)
-    {if(reader.GetDocument(document).Attachments!=null&&!HasAttachmentDocument(reader,document))attachmentDocuments.Add(new(reader,document,[]));}
+    {if(HasDocumentData(reader,document)&&!HasAttachmentDocument(reader,document))attachmentDocuments.Add(new(reader,document,[]));}
+    /// <summary>Explicitly remove all source bookmarks/outlines from the output, including future inserted sources. Not redaction.</summary>
+    public OfdEditor ClearNavigation(){Charge(1);preserveNavigation=false;return this;}
     private void Charge(int n)
     {if(operations>=limits.MaxOperations||n>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/work limit exceeded.");operations++;work+=n;}
     private void ApplyComposition(int index,Page page,PageComposition value,int baseWork)
@@ -105,7 +109,9 @@ public sealed class OfdEditor
     /// own objects. Original world coordinates plus dx/dy are used without fit/scale.</summary>
     public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false,bool annotationLayers=false)
     {
-        var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);CheckAttachmentDocument(source,documentIndex);var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
+        var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);CheckAttachmentDocument(source,documentIndex);
+        if(preserveNavigation&&(source.GetNavigation(documentIndex).HasContent||attachmentDocuments.Any(s=>s.Reader.GetNavigation(s.DocumentIndex).HasContent)))throw new NotSupportedException("Overlay with document navigation is unsupported; explicitly ClearNavigation before mixing scenes.");
+        var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
         if((current.HasDeclaredAnnotations||addition.HasDeclaredAnnotations)&&!annotationLayers)throw new NotSupportedException("Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.");
         if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);ApplyComposition(index,pages[index],result,result.Pieces.Count);RegisterAttachmentDocument(source,documentIndex);return this;
     }
@@ -177,13 +183,13 @@ public sealed class OfdEditor
     }
     public OfdPackageBuilder Build()
     {
-        if(pages.Any(p=>p.Composition!=null))return PageComposition.Build(pages.Select(Composition).ToArray(),metadata,limits,merge,attachmentDocuments);
+        if(pages.Any(p=>p.Composition!=null))return PageComposition.Build(pages.Select(Composition).ToArray(),metadata,limits,merge,attachmentDocuments,preserveNavigation);
         // Adjacent selections share a source slice; interleaving remains ordered and
         // is still bounded by the unchanged merge source/group/resource budgets.
         var sources=new List<MergeSource>();var numbers=new List<int>();Page? previous=null;
         void Flush(){if(previous!=null){sources.Add(new(previous.Reader,previous.Document,numbers.ToArray()));numbers.Clear();}}
         foreach(var page in pages){if(previous!=null&&(!ReferenceEquals(previous.Reader,page.Reader)||previous.Document!=page.Document))Flush();numbers.Add(page.Number);previous=page;}Flush();
-        return OfdMerger.BuildEdited(sources,pages.Select(p=>p.Crop).ToArray(),metadata,merge,attachmentDocuments);
+        return OfdMerger.BuildEdited(sources,pages.Select(p=>p.Crop).ToArray(),metadata,merge,attachmentDocuments,preserveNavigation);
     }
     public void Write(string path)=>Build().Write(path);
     public void Write(Stream output,bool leaveOpen=true)=>Build().Write(output,leaveOpen);

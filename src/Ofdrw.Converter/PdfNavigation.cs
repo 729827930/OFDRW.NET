@@ -1,0 +1,44 @@
+using Ofdrw.Core;
+using Ofdrw.Reader;
+
+namespace Ofdrw.Converter;
+
+internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
+{
+    private readonly Dictionary<int,OfdNavigation> documents=[];
+    private readonly Dictionary<(int,OfdId),(int Page,Box Box)> pages=[];
+    private readonly List<OfdBookmark> bookmarks=[];private readonly List<OfdOutline> outlines=[];
+    internal void AddDocument(int document)
+    {
+        var nav=reader.GetNavigation(document);if(!nav.HasContent)return;
+        foreach(var b in nav.Bookmarks)if(bookmarks.Any(existing=>existing.Name==b.Name))throw new NotSupportedException("PDF bookmark Name collision across documents; explicitly rename before export.");
+        bookmarks.AddRange(nav.Bookmarks);outlines.AddRange(nav.Outlines);_=new OfdNavigation(bookmarks,outlines);documents.Add(document,nav);
+    }
+    internal void Page(int document,OfdId id,int pdfPage,Box box)=>pages.Add((document,id),(pdfPage,box));
+    private string Destination(int document,OfdDestination destination)
+    {
+        if(!pages.TryGetValue((document,destination.PageId),out var page))throw new InvalidDataException("PDF navigation target page is not exported.");
+        if(destination.Kind==DestinationKind.Fit)return $"[{page.Page} 0 R /Fit]";
+        const double k=72d/25.4;var x=(destination.Left!.Value-page.Box.X)*k;var y=(page.Box.Y+page.Box.Height-destination.Top!.Value)*k;
+        return $"[{page.Page} 0 R /XYZ {PdfFile.Number(x)} {PdfFile.Number(y)} {(destination.Zoom is{}zoom&&zoom!=0?PdfFile.Number(zoom):"null")}]";
+    }
+    internal (string NameEntries,string OutlineEntry) Finish()
+    {
+        var named=documents.SelectMany(d=>d.Value.Bookmarks.Select(b=>(Document:d.Key,Bookmark:b))).OrderBy(x=>x.Bookmark.Name,StringComparer.Ordinal).ToArray();var names="";
+        if(named.Length>0){var entries=named.Select(v=>$"{PdfFile.Unicode(v.Bookmark.Name)} {file.Add("<< /D "+Destination(v.Document,v.Bookmark.Destination)+" >>")} 0 R");var tree=file.Add("<< /Names ["+string.Join(' ',entries)+"] >>");names=$" /Dests {tree} 0 R";}
+        var roots=documents.SelectMany(d=>d.Value.Outlines.Select(n=>(Document:d.Key,Node:n))).ToArray();if(roots.Length==0)return(names,"");var root=file.Reserve();
+        int Visible(IEnumerable<OfdOutline> nodes)=>nodes.Sum(n=>1+(n.Expanded?Visible(n.Children):0));
+        (int First,int Last) Nodes((int Document,OfdOutline Node)[] nodes,int parent)
+        {
+            var ids=nodes.Select(_=>file.Reserve()).ToArray();for(var i=0;i<nodes.Length;i++)
+            {
+                var(doc,node)=nodes[i];var syntax=$"/Title {PdfFile.Unicode(node.Title)} /Parent {parent} 0 R";
+                if(i>0)syntax+=$" /Prev {ids[i-1]} 0 R";if(i+1<ids.Length)syntax+=$" /Next {ids[i+1]} 0 R";
+                if(node.Target is{}target)syntax+=" /Dest "+Destination(doc,documents[doc].Resolve(target));
+                if(node.Children.Count>0){var children=Nodes(node.Children.Select(n=>(doc,n)).ToArray(),ids[i]);var count=Visible(node.Children);syntax+=$" /First {children.First} 0 R /Last {children.Last} 0 R /Count {(node.Expanded?count:-count)}";}
+                file.Set(ids[i],"<< "+syntax+" >>");
+            }return(ids[0],ids[^1]);
+        }
+        var top=Nodes(roots,root);file.Set(root,$"<< /Type /Outlines /First {top.First} 0 R /Last {top.Last} 0 R /Count {Visible(roots.Select(r=>r.Node))} >>");return(names,$" /Outlines {root} 0 R");
+    }
+}

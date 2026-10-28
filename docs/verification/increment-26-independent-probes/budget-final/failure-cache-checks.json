@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "same immutable validation failure alias 0",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 1",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 2",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 3",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 4",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 5",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 6",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 7",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 8",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 9",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 10",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 11",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 12",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 13",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 14",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 15",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 16",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 17",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 18",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 19",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 20",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 21",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 22",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 23",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 24",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 25",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 26",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 27",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 28",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 29",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 30",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 31",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 32",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 33",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 34",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 35",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 36",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 37",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 38",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 39",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 40",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 41",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 42",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 43",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 44",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 45",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 46",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 47",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 48",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 49",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 50",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 51",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 52",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 53",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 54",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 55",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 56",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 57",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 58",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 59",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 60",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 61",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 62",
+      "passed": true
+    },
+    {
+      "name": "same immutable validation failure alias 63",
+      "passed": true
+    }
+  ],
+  "usage": {
+    "Definitions": 1,
+    "OutlineOccurrences": 0,
+    "Bookmarks": 1,
+    "TextCharacters": 3,
+    "DocumentModelInputBytes": 468
+  },
+  "publicCustomValidationFresh": true,
+  "cachedSourceFailureUnchanged": true
+}

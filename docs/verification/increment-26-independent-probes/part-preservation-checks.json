@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "comparedParts": [
+    {
+      "part": "Doc_0/Attachments/OfdrwNet-Index.xml",
+      "sha256": "14046d7e8c962b8565407dcc1cc37b14ccc0a67d4e0e737c1336a350db28a266"
+    },
+    {
+      "part": "Doc_0/Attachments/Payload-1.bin",
+      "sha256": "6c1da9c55ce946d6a6fa1c8f4dcbe862e906d6b680be6e2b5a0edd5af537f2c1"
+    },
+    {
+      "part": "Doc_0/Attachments/Payload-2.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "part": "Doc_0/Pages/Page_0/Content.xml",
+      "sha256": "ddf766ad08b0902525c0a74a684e01b6d3dd87e5de51ad566e9002a9f4e21f24"
+    },
+    {
+      "part": "Doc_0/Pages/Page_1/Content.xml",
+      "sha256": "2a7d391aa665cc783aa0cd0f94870eced24dfaff8ff8def62d666d031cfcc931"
+    },
+    {
+      "part": "Doc_0/Pages/Page_2/Content.xml",
+      "sha256": "34ec8c8bd761f6f1da114b9243a4686ccb237e1ea36e5482ad64f7df712bdac6"
+    },
+    {
+      "part": "OFD.xml",
+      "sha256": "242d8ba7870e8eddb1392908283e333726bfc38cd9c81fb70ec6e537fb9c7308"
+    }
+  ],
+  "sourceNavigationAddAndClearByteExactExceptActiveDocumentXML": true,
+  "OFDIdentityDateExact": true,
+  "scope": "actual independent ZIP member bytes, not only render or own reader roundtrip"
+}

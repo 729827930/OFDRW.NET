@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "constructor snapshots bookmark and child arrays",
+      "passed": true
+    },
+    {
+      "name": "stable immutable navigation cache",
+      "passed": true
+    },
+    {
+      "name": "bookmark collection immutable",
+      "passed": true,
+      "error": "Collection is read-only.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "outline children immutable",
+      "passed": true,
+      "error": "Collection is read-only.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "all original payload bytes retained",
+      "passed": true
+    },
+    {
+      "name": "unknown PageID atomic",
+      "passed": true,
+      "error": "Navigation target is not a page of this document.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "outside physical/application atomic",
+      "passed": true,
+      "error": "XYZ destination lies outside the supported page physical/application viewport; no clamping is performed.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "failed replacement leaves identical package",
+      "passed": true
+    },
+    {
+      "name": "dedicated clear removes model",
+      "passed": true
+    },
+    {
+      "name": "dedicated clear preserves OFD identity bytes",
+      "passed": true
+    },
+    {
+      "name": "clear restores exact body PDF",
+      "passed": true
+    },
+    {
+      "name": "first repeated occurrence target",
+      "passed": true
+    },
+    {
+      "name": "navigation lists once",
+      "passed": true
+    },
+    {
+      "name": "quarter point manual 90",
+      "passed": true
+    },
+    {
+      "name": "quarter retains named target",
+      "passed": true
+    },
+    {
+      "name": "quarter point manual 180",
+      "passed": true
+    },
+    {
+      "name": "quarter retains named target",
+      "passed": true
+    },
+    {
+      "name": "quarter point manual 270",
+      "passed": true
+    },
+    {
+      "name": "quarter retains named target",
+      "passed": true
+    },
+    {
+      "name": "first duplicate uses its own quarter transform",
+      "passed": true
+    },
+    {
+      "name": "reorder recomputes first surviving occurrence",
+      "passed": true
+    },
+    {
+      "name": "crop retains original world coordinate",
+      "passed": true
+    },
+    {
+      "name": "crop outside live target no output",
+      "passed": true,
+      "error": "XYZ destination lies outside the supported page physical/application viewport; no clamping is performed.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "crop error stream untouched",
+      "passed": true
+    },
+    {
+      "name": "deleted live target refuses",
+      "passed": true,
+      "error": "Navigation target page was removed/not selected; explicitly clear navigation before editing.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "explicit clear permits targeted page removal",
+      "passed": true
+    },
+    {
+      "name": "object affine leaves navigation world coordinate stationary",
+      "passed": true
+    },
+    {
+      "name": "overlay refuses ambiguous navigation",
+      "passed": true,
+      "error": "Overlay with document navigation is unsupported; explicitly ClearNavigation before mixing scenes.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "failed overlay leaves exact state",
+      "passed": true
+    },
+    {
+      "name": "explicit clear permits overlay and preserves attachments",
+      "passed": true
+    },
+    {
+      "name": "leaf attachment editor refuses navigation",
+      "passed": true,
+      "error": "Attachment editing refuses unported document permissions/actions/structure.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "leaf annotation editor refuses navigation",
+      "passed": true,
+      "error": "Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "duplicate bookmark names",
+      "passed": true,
+      "error": "Duplicate bookmark Name.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "undeclared named target",
+      "passed": true,
+      "error": "Outline references an undeclared bookmark.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "partial XYZ not inferred",
+      "passed": true,
+      "error": "XYZ requires explicit Left and Top; partial axis retention is unsupported.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "zoom invalid",
+      "passed": true,
+      "error": "Navigation Zoom must be0or0.1..64.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "shared-child occurrence cap before materialization",
+      "passed": true,
+      "error": "Navigation outline occurrence/depth budget exceeded.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "aggregate64KiB title cap",
+      "passed": true,
+      "error": "Navigation text budget exceeds64KiB.",
+      "type": "InvalidDataException"
+    },
+    {
+      "name": "same bookmark names across distinct reader contexts",
+      "passed": true,
+      "error": "Cross-document bookmark Name collision; explicitly rename source bookmarks before merging.",
+      "type": "NotSupportedException"
+    },
+    {
+      "name": "bookmark collision leaves stream untouched",
+      "passed": true
+    }
+  ]
+}

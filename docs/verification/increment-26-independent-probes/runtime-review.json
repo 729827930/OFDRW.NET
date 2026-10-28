@@ -1,0 +1,107 @@
+{
+  "boundedRuntimeReviewPassed": true,
+  "outstandingProductFindings": [],
+  "counts": {
+    "ownAPIAssertions": 40,
+    "ownBudgetAliasAssertions": 84,
+    "ownFailureCacheAliasAssertions": 64,
+    "ownPDFAssertions": 749,
+    "ownPDFs": 8,
+    "ownPDFToolCalls": 5,
+    "ownFreshApphostCalls": 41,
+    "ownCLIAssertions": 66,
+    "ownOriginalJavaBooks": 3,
+    "ownOriginalJavaNodes": 7,
+    "ownJavaReferenceCalls": 3
+  },
+  "resolvedFinding": {
+    "severity": "P2",
+    "issue": "Per-index document cache multiplied same physical512-node/64KiB navigation definition through64 aliased DocBody entries",
+    "before": "alias-before/alias-before.json",
+    "beforeSource": "alias-before/64-body-one-navigation.ofd",
+    "beforeZIPBytes": 1355,
+    "observedBefore": {
+      "distinctModels": 64,
+      "retainedOutlineOccurrences": 32768
+    },
+    "fixedEvidence": [
+      "budget-final/budget-checks.json",
+      "budget-final/failure-cache-checks.json"
+    ],
+    "after": "one canonical model reused across64aliases, separate Root.DocIDs retained;8distinct512nodes admitted/9th refuses before modelretention;128MiB declared modelinput reservation includesfailures; expected immutable failure rethrown fromcanonicalcache",
+    "ownership": "independent small concrete reproduction, root implemented cache and sharedbudgets, independently replayed exact original source",
+    "notClaimed": "No OOM stress or128MiB actualdecompression; malformed stored-length fixture tests declared precharge boundary with small actual content"
+  },
+  "proven": [
+    "inline scalar-child Dest wire, exact scoped PageID/name references and immutable hierarchy",
+    "first repeated/duplicated target binds its exact current output instance and quarterturn, recomputes after move",
+    "manual90/180/270 world point oracles atnonzeroorigin; object affine leaves page navigation stationary",
+    "positive crop retains world coordinate; live target deletion/cropoutside/overlay refuses unless explicitclear; failure leaves callerstream unchanged",
+    "dedicated navigationeditor preserves unrelated part/OFDidentity and sourceattachments; other leafeditors stillrefuse navigation",
+    "strictmalformed/foreign/mixed/action/DO/URI/Region/nestedscalar/partialXYZ/unknownnames rejected; sourceClear cannotbypassinvalidsource",
+    "PDF one Names dictionary combines Dests andEmbeddedFiles, Unicode byte-sorted names, actualpageobject refs/zoomnull/mm-origin-Yflip",
+    "PDF proper parent/sibling/firstlast and actual visible signedCounts; advisory9999 notcopied; targetlesscontainers preserved",
+    "pinned originalJava independently reads3books7nodes and resolvesdirect/namedwire; existingPDFBox source+270PDF pageindices/pointvalues/rootcounts match",
+    "three bodypages incl nonzeroorigin have exact sameCairo/Splash buffers before/afternavigation; attachedbytes stillPoppler exact"
+  ],
+  "coordinateEvidence": {
+    "PDFRationalXYZChecks": 48,
+    "maxWorldMillimetreError": 1.0026547493503637e-14,
+    "PDFBoxMaxPointError": 2.842170943040401e-14
+  },
+  "notAccepted": [
+    "GUI click/selection behavior,PDFUA/PDF-A or formalISOcertification",
+    "FitH/FitV/FitR, partialXYZ, region/external/automatic/multipleactions",
+    "silentdeletedtargetpruning orambiguousnavigationoverlay",
+    "oldwideSplash/nativeTTF/Cairo/PNG/Java visualgates remainfalse"
+  ],
+  "referenceBoundary": "Prior fullPDF32000 403/toolsize denial preserved; no retry/download/newdependencies. Existing audited Java source+PDFBox are testonly, no productJava or AWTvisualparity claim.",
+  "harnessCorrections": [
+    "Own Python missing whitespace in else0 token corrected before actual product execution; initialsyntaxreceipt retained"
+  ],
+  "runtimeSourceSha256": {
+    "src/Ofdrw.Core/Navigation.cs": "a1cbdc4ea26fc4d1d428e9bfa582d77fa1f91e7ecbf1eb35bd302ce617d909eb",
+    "src/Ofdrw.Core/DocumentModels.cs": "3f6aec0e50e29bcb37fc23fcabf0d39ea77a8def429f1c2d6a8cbb8cab138f8f",
+    "src/Ofdrw.Reader/Navigation.cs": "829e187566fe98b20943abba2e6e982ff66b556d55fc3f93381ae0e35517a5db",
+    "src/Ofdrw.Reader/OfdReader.cs": "db4f540d3469b100904fa1546cd7a7e3f65a4c73103b4f6ec714737694cbae87",
+    "src/Ofdrw.Tool/NavigationCollector.cs": "79b29ffd0f202fb15ec4a45e1af2b7d43344c9a609935363f6a094f5de51ae35",
+    "src/Ofdrw.Tool/OfdNavigationEditor.cs": "d35ce2b3ddadc93433ea1027223752e8c4c7f2fafb3be1154132c37795663318",
+    "src/Ofdrw.Tool/OfdMerger.cs": "4ce4f6280d5bbb6d632ab839fe398855581a5890236ac224bb820e5acf682439",
+    "src/Ofdrw.Tool/PageComposition.cs": "e5347a3a21ab3016d35decbfa2b2f549b35fc468aaba83a06e9979f008c2b03d",
+    "src/Ofdrw.Tool/OfdEditor.cs": "af7c8a8291738a11ee89038927acd6bf3ceb366b36af45dc0c61b9faa74ac611",
+    "src/Ofdrw.Converter/PdfNavigation.cs": "bbf6564e73c2aab641be35df39fe4b049e0eab795a1d0e82991a8b3b718af82c",
+    "src/Ofdrw.Converter/PdfExporter.cs": "3912e22bd25d316deeda810365c6717559f0bfe9ee56e00cf602991f8f001a50",
+    "samples/Ofdrw.Cli/NavigationCommands.cs": "ae0739e8ed1fdc4401e4dd1fdfdfc524a6e3df1a098055c90205751525443385",
+    "samples/Ofdrw.Cli/EditCommands.cs": "9e62beb541d73121d49dbd8b703c31c7054378d874a013a3d8c23f7d9949998b",
+    "samples/Ofdrw.Cli/Program.cs": "3c7c8229b4bec178384c63c0422e77f8b1aae147cf7c8a45e5ccfc60ef89a369"
+  },
+  "publishedSha256": {
+    "Ofdrw.Tool.dll": "8b94bddbd55485c97ad4877b7d0ed13f09a845db9a495ede2549ea4990897700",
+    "Ofdrw.Font.dll": "083029201988081dd506c31e0ee60f2bb5ab32ddd32c13e2a0ae64f0cc8333ea",
+    "Ofdrw.Cli.dll": "68c0ecf68cbe272aee2c7f6b0611f4e605d38209c11a6fcf620a8ba6f74a7c8c",
+    "Ofdrw.Writer.dll": "6d3b10c97dfb65720b7d91c16402927fbe3117d1ad916e82d3a8746a0640c4a8",
+    "Ofdrw.Converter.dll": "aa3e7e2452e4e2e3f507bed8746a3f74a699aadfc1822589c538ead8f9683526",
+    "Ofdrw.Core.dll": "2f777023a7e718a6d75ded649d5fa65faf347e223b8fbf1116e3c6f0cf6de834",
+    "Ofdrw.Reader.dll": "dbccc96ae8999ebe1c22279dc06af57057fd74ac719d78411603887675007c9b",
+    "Ofdrw.Packaging.dll": "010aae637dbbfebaf3031aa9ab6020b3554b8a87d0081b57a6f7242f6d481a7c",
+    "Ofdrw.Graphics.dll": "0035089e9c5137c11994a03661075154aad5eba21d6cdebc520ca2e833e62ba1",
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Imaging.dll": "aa22e2a4ff063cba2380f0f3c230ed9bc95088560aea24d1596702f34d77a86e",
+    "Ofdrw.Layout.dll": "752cf0f12872111b86401a8af50f245134ccc8b57f8525c0716274b6b3be2116"
+  },
+  "beforeAliasPublishedSha256": {
+    "Ofdrw.Tool.dll": "71da17259429dcd124fd4eb6e90997f4b698ada8e77ff268479b8cc349d14a81",
+    "Ofdrw.Font.dll": "083029201988081dd506c31e0ee60f2bb5ab32ddd32c13e2a0ae64f0cc8333ea",
+    "Ofdrw.Cli.dll": "60623350fae13c90b92d1a0f6c770b5c867dd9490e9d4e7d50c07855319f180b",
+    "Ofdrw.Writer.dll": "6d3b10c97dfb65720b7d91c16402927fbe3117d1ad916e82d3a8746a0640c4a8",
+    "Ofdrw.Converter.dll": "c97ed5464ddca90a80ee9cd73eeb3cc2ac461c90d69e65c648930d0fffa50556",
+    "Ofdrw.Core.dll": "2f777023a7e718a6d75ded649d5fa65faf347e223b8fbf1116e3c6f0cf6de834",
+    "Ofdrw.Reader.dll": "b9250bc4d9c86683e823ca8f6d9cf437272ff976612f29507969579580eea456",
+    "Ofdrw.Packaging.dll": "010aae637dbbfebaf3031aa9ab6020b3554b8a87d0081b57a6f7242f6d481a7c",
+    "Ofdrw.Graphics.dll": "46673ccc24928d037c02c23665f883baad6611ec6f42e1cd05a4b036a450d13b",
+    "Ofdrw.Imaging.dll": "aa22e2a4ff063cba2380f0f3c230ed9bc95088560aea24d1596702f34d77a86e",
+    "Ofdrw.Layout.dll": "8307bba8cf38866901f9d51434ce1e1200197bb76d87a069046bce0cfe21acd0"
+  },
+  "pending": "final docs/samples/copied-root exact preservation helper when parent ready; no further runtime probes needed",
+  "ownFullSuiteRerun": false
+}

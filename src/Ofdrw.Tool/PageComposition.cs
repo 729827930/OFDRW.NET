@@ -108,7 +108,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             }
         }
     }
-    internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null)
+    internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
     {
         if(pages.Count<1||pages.Count>limits.MaxPages)throw new InvalidDataException("Composition page count limit exceeded.");
         if(pages.Sum(p=>p.TextValidationWork+p.AnnotationValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement/annotation validation work limit exceeded.");foreach(var page in pages){page.ValidateTextFits();page.ValidateAnnotations(limits);}
@@ -151,6 +151,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
         }
         var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
+        var navigation=new NavigationCollector();if(attachmentDocuments!=null)foreach(var source in attachmentDocuments)navigation.Register(source.Reader,source.DocumentIndex);
+        foreach(var source in imports)navigation.Register(source.Reader,source.Document);
         foreach(var page in pages)
         {
             var content=OfdXml.Element("Content");var pageAnnotations=new List<AnnotationAppearance>();
@@ -185,6 +187,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             var path=$"Doc_0/Pages/Page_{outputPages.Count}/Content.xml";var area=page.Area;
             var root=OfdXml.Element("Page",OfdXml.Element("Area",area.PhysicalBox is{}pb?OfdXml.Element("PhysicalBox",pb):null,area.ApplicationBox is{}ab?OfdXml.Element("ApplicationBox",ab):null,area.ContentBox is{}cb?OfdXml.Element("ContentBox",cb):null,area.BleedBox is{}bb?OfdXml.Element("BleedBox",bb):null),content);
             var pageId=Next();outputPages.Add(new(pageId,path[6..]));AddXml(path,OfdXml.Document(root));
+            foreach(var piece in page.Pieces)navigation.Target(piece.Reader,piece.Document,piece.Reader.GetDocument(piece.Document).Pages[piece.Number-1].Id,pageId,page.Area,piece.Transform);
             if(pageAnnotations.Count>0)
             {
                 var annotationPath=$"Doc_0/Annots/Page_{outputPages.Count-1}/Annotations.xml";AddXml(annotationPath,OfdXml.Document(OfdXml.Element("PageAnnot",pageAnnotations.Select(a=>a.ToXml()))));
@@ -194,10 +197,11 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         string? annotations=null;if(annotationIndex.Count>0){annotations="Annots/Annotations.xml";AddXml("Doc_0/"+annotations,OfdXml.Document(OfdXml.Element("Annotations",annotationIndex)));}
         var attachmentIndex=reader.GetAttachments().Count>0?document.Attachments:null;
         if(attachmentIndex!=null)AddXml("Doc_0/"+attachmentIndex,reader.ReadXmlPart("Doc_0/"+attachmentIndex));
-        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations,attachments:attachmentIndex).ToXml());
+        var nav=navigation.Build(preserveNavigation);
+        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations,attachments:attachmentIndex,navigation:nav).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
-        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null)OfdMerger.ValidateAnnotationOutput(result);return result;
+        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent)OfdMerger.ValidateAnnotationOutput(result);return result;
     }
     private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world)
     {
