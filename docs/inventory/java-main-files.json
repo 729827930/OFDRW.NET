@@ -2553,7 +2553,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Graphics.cs",
-      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending.",
+      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending. Increment14 world-object editing composes local CTM with world operations and preserves the transformed hard Boundary using an additional exact quadrilateral clip; original clip flags/resources remain. Managed selector/API is a bounded extension, not complete Java graphics/canvas/edit parity.",
       "target_symbols": [
         "GraphicStyle",
         "GraphicObject"
@@ -2564,6 +2564,28 @@
           "test_functions": [
             "MatrixSemantics",
             "WriterBoundaries"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FourteenthTests.cs",
+          "test_functions": [
+            "HardBoundary",
+            "Text",
+            "Reflection",
+            "Sequence",
+            "Selection",
+            "Clips",
+            "Limits",
+            "ForeignProjection",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_objects.py",
+          "test_functions": [
+            "logical",
+            "metric",
+            "plan"
           ]
         }
       ],

@@ -49,7 +49,8 @@ public static class PdfExporter
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly Dictionary<(byte Fill,byte Stroke),(string Name,int Id)> alphas=[];
-        private readonly Dictionary<string,(string Name,int Id)> images=new(StringComparer.Ordinal);
+        private readonly Dictionary<string,(string Name,int Id,bool Isolated,bool IsPng)> images=new(StringComparer.Ordinal);
+        private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
         private Box currentPageBox;
@@ -95,7 +96,7 @@ public static class PdfExporter
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
-            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R >>");
             file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
         }
@@ -191,7 +192,7 @@ public static class PdfExporter
                     Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
                 case "ImageObject":
-                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."));output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
+                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<255);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
             }
             output.AppendLine("Q");
         }
@@ -291,12 +292,16 @@ public static class PdfExporter
         {
             var b=currentPageBox;return file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [{N(b.X)} {N(b.Y)} {N(b.X+b.Width)} {N(b.Y+b.Height)}] /Group << /S /Transparency /CS /DeviceGray /I true /K false >> /Resources << {resources} >>",content);
         }
-        private string Image(ResourceCatalog resources,OfdId id)
+        private string Image(ResourceCatalog resources,OfdId id,bool isolate)
         {
             var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("PDF resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("PDF image has no data.");
-            if(images.TryGetValue(path,out var cached))return cached.Name;var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);
-            int objectId;
             if(media.Format is{}format && !new[]{"PNG","JPEG","JPG"}.Contains(format.ToUpperInvariant()))throw new NotSupportedException("Declared PDF image format is unsupported.");
+            if(images.TryGetValue(path,out var cached))
+            {
+                if(media.Format!=null&&media.Format.Equals("PNG",StringComparison.OrdinalIgnoreCase)!=cached.IsPng)throw new InvalidDataException("Image bytes do not match declared Format.");
+                return ImageName(path,cached,isolate);
+            }
+            var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);int objectId;var isolated=false;
             if(media.Format?.Equals("PNG",StringComparison.OrdinalIgnoreCase)==true && !bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}) || new[]{"JPEG","JPG"}.Contains(media.Format?.ToUpperInvariant()) && !bytes.AsSpan().StartsWith(new byte[]{255,216}))throw new InvalidDataException("Image bytes do not match declared Format.");
             if(bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}))
             {
@@ -305,7 +310,7 @@ public static class PdfExporter
                 var mask=alpha.Any(v=>v!=255)?file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceGray /BitsPerComponent 8",alpha):0;
                 objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8"+(mask==0?"":$" /SMask {mask} 0 R"),rgb);
                 if(mask!=0)
-                    objectId=file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 1 1] /Group << /S /Transparency /CS /DeviceRGB /I true /K false >> /Resources << /XObject << /RawImage {objectId} 0 R >> >>","/RawImage Do\n");
+                { objectId=IsolatedImage(objectId);isolated=true; }
             }
             else if(bytes.AsSpan().StartsWith(new byte[]{255,216}))
             {
@@ -318,8 +323,20 @@ public static class PdfExporter
                 }
             }
             else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG are implemented.");
-            var name="Im"+(images.Count+1);images.Add(path,(name,objectId));return name;
+            var name="Im"+(images.Count+1);var image=(name,objectId,isolated,bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}));images.Add(path,image);return ImageName(path,image,isolate);
         }
+        private string ImageName(string path,(string Name,int Id,bool Isolated,bool IsPng) image,bool isolate)
+        {
+            if(!isolate||image.Isolated)return image.Name;
+            // An isolated group applies the object's constant alpha and clip mask
+            // to the image as one composited result. Direct opaque image painting
+            // loses constant alpha in Cairo when an external soft mask is active.
+            // Cache this variant separately so mixed uses share one decoded asset.
+            if(!isolatedImages.TryGetValue(path,out var group))
+            { Charge(1);group=("ImGroup"+(isolatedImages.Count+1),IsolatedImage(image.Id));isolatedImages.Add(path,group); }
+            return group.Name;
+        }
+        private int IsolatedImage(int image)=>file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 1 1] /Group << /S /Transparency /CS /DeviceRGB /I true /K false >> /Resources << /XObject << /RawImage {image} 0 R >> >>","/RawImage Do\n");
         private static string Matrix(AffineMatrix m)=>$"{N(m.A)} {N(m.B)} {N(m.C)} {N(m.D)} {N(m.E)} {N(m.F)}";
         private static string Color(Rgba c)=>$"{N(c.Red/255d)} {N(c.Green/255d)} {N(c.Blue/255d)}";
         private static string N(double value)=>PdfFile.Number(value);

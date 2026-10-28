@@ -1,0 +1,265 @@
+{
+  "scope": "Frozen increment13 native renderer, six bounded ideal-algebra-equivalent CTM/text-code regroupings plus exact baseline; same Boundary, fonts, clips, colors/alpha, page and originalreference. No coordinateepsilon or product/source/Git edits.",
+  "records": [
+    {
+      "case": "baseline",
+      "factor": null,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0",
+            "Y": "7",
+            "DeltaX": "2.66796875 2.66796875 1.111328125 2.224609375 1.111328125 1.111328125 0.888671875 2"
+          }
+        }
+      ]
+    },
+    {
+      "case": "baseline-y-zero",
+      "factor": null,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0",
+            "Y": "0",
+            "DeltaX": "2.66796875 2.66796875 1.111328125 2.224609375 1.111328125 1.111328125 0.888671875 2"
+          }
+        }
+      ]
+    },
+    {
+      "case": "one-code-per-scalar",
+      "factor": null,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "A",
+          "attributes": {
+            "X": "0.0",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "V",
+          "attributes": {
+            "X": "2.66796875",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": " ",
+          "attributes": {
+            "X": "5.3359375",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "o",
+          "attributes": {
+            "X": "6.447265625",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "f",
+          "attributes": {
+            "X": "8.671875",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "f",
+          "attributes": {
+            "X": "9.783203125",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "i",
+          "attributes": {
+            "X": "10.89453125",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "c",
+          "attributes": {
+            "X": "11.783203125",
+            "Y": "7.0"
+          }
+        },
+        {
+          "text": "e",
+          "attributes": {
+            "X": "13.783203125",
+            "Y": "7.0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "size-times2",
+      "factor": 2,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        0.5,
+        -0.5,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0.0",
+            "Y": "14.0",
+            "DeltaX": "5.3359375 5.3359375 2.22265625 4.44921875 2.22265625 2.22265625 1.77734375 4.0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "size-times-half",
+      "factor": 0.5,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        2.0,
+        -2.0,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0.0",
+            "Y": "3.5",
+            "DeltaX": "1.333984375 1.333984375 0.5556640625 1.1123046875 0.5556640625 0.5556640625 0.4443359375 1.0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "size-times3",
+      "factor": 3,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        0.3333333333333333,
+        -0.3333333333333333,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0.0",
+            "Y": "21.0",
+            "DeltaX": "8.00390625 8.00390625 3.333984375 6.673828125 3.333984375 3.333984375 2.666015625 6.0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "size-times7",
+      "factor": 7,
+      "byteExactIndependentSourceRotation": false,
+      "changedPixelsVsIndependentSourceRotation": 3,
+      "maxChannelVsIndependentSourceRotation": 13,
+      "rgbMAEVsIndependentSourceRotation": 0.00015277777777777777,
+      "changedPixelsVsOriginalRotatedNative": 0,
+      "maxChannelVsOriginalRotatedNative": 0,
+      "textLiteralPreserved": true,
+      "ctm": [
+        0.0,
+        0.14285714285714285,
+        -0.14285714285714285,
+        0.0,
+        12.0,
+        0.0
+      ],
+      "codes": [
+        {
+          "text": "AV office",
+          "attributes": {
+            "X": "0.0",
+            "Y": "49.0",
+            "DeltaX": "18.67578125 18.67578125 7.779296875 15.572265625 7.779296875 7.779296875 6.220703125 14.0"
+          }
+        }
+      ]
+    }
+  ],
+  "originalExactControlNotOverwritten": true,
+  "cliSHA256": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e"
+}

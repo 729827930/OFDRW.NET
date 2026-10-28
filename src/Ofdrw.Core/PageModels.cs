@@ -36,7 +36,7 @@ public sealed class OfdPage
             l.Attribute("DrawParam") is { } draw ? OfdId.Parse(draw.Value) : null,
             Array.AsReadOnly(GraphicXml.Flatten(l).Select(e => new GraphicObject(e)).ToArray()))).ToArray() ?? []);
         Objects = Array.AsReadOnly(Layers.SelectMany(l => l.Objects).ToArray());
-        TextObjects = Array.AsReadOnly(Objects.Where(o => o.Kind == "TextObject" && o.ToXml().Name.Namespace == OfdXml.Namespace).Select(o => o.ToXml()).Select(t => new TextObject(
+        TextObjects = Array.AsReadOnly(Objects.Where(o => o.Name == OfdXml.Namespace + "TextObject").Select(o => o.ToXml()).Select(t => new TextObject(
             OfdId.Parse(t.RequireAttribute("ID")), Box.Parse(t.RequireAttribute("Boundary")), OfdId.Parse(t.RequireAttribute("Font")),
             OfdXml.ParseNumber(t.RequireAttribute("Size")),
             Array.AsReadOnly(t.Elements(OfdXml.Namespace + "TextCode").Select(c => new TextCode(c.Value,

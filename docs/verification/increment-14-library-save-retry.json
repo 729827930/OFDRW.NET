@@ -1,0 +1,14 @@
+{
+  "authorizedRetry": 1,
+  "orderedLocalFiles": [
+    "artifacts/samples/increment-12/edited.pdf",
+    "artifacts/samples/increment-12/edited.ofd"
+  ],
+  "route": "CurrentLibrarySkillPreparedUploadHelper",
+  "result": "failed-before-preparation",
+  "error": "hosted apps tools/list request failed: network",
+  "library_file_ids": [],
+  "additionalRetries": 0,
+  "directFallback": false,
+  "otherServiceUpload": false
+}

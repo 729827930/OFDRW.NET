@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
@@ -39,13 +39,22 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         };
         Box? MapArea(Box? box)=>box is{}v?Map(v,matrix):null;
         var area=new PageArea(MapArea(Area.PhysicalBox),MapArea(Area.ApplicationBox),MapArea(Area.ContentBox),MapArea(Area.BleedBox));ValidateBox(area.PhysicalBox!.Value);
-        return new(area,Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray()}).ToArray());
+        return new(area,Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray(),ObjectTransforms=p.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value.Then(matrix))}).ToArray());
     }
     internal PageComposition Overlay(PageComposition source,double dx,double dy,bool behind)
     {
         if(!double.IsFinite(dx)||!double.IsFinite(dy)||Math.Abs(dx)>1e6||Math.Abs(dy)>1e6)throw new ArgumentOutOfRangeException(nameof(dx),"Overlay translation must be finite and bounded.");
-        var matrix=new AffineMatrix(1,0,0,1,dx,dy);var pieces=source.Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray()});
+        var matrix=new AffineMatrix(1,0,0,1,dx,dy);var pieces=source.Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray(),ObjectTransforms=p.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value.Then(matrix))});
         return new(Area,(behind?pieces.Concat(Pieces):Pieces.Concat(pieces)).ToArray());
+    }
+    internal PageComposition TransformObject(int ordinal,Box originalBoundary,AffineMatrix world)
+    {
+        if(Pieces.Count!=1)throw new NotSupportedException("Object selection on mixed page pieces requires Build/reopen/inspect first.");
+        var values=new[]{world.A,world.B,world.C,world.D};var determinant=world.A*world.D-world.B*world.C;
+        if(values.Any(v=>Math.Abs(v)>1000)||Math.Abs(world.E)>1e6||Math.Abs(world.F)>1e6||!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Object transform must be bounded and nonsingular.");
+        var piece=Pieces[0];var edits=piece.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value)??[];var current=edits.GetValueOrDefault(ordinal,piece.Transform);var matrix=current.Then(world);var box=Map(originalBoundary,matrix);
+        if(new[]{box.X,box.Y,box.Width,box.Height,box.X+box.Width,box.Y+box.Height}.Any(v=>Math.Abs(v)>1e9))throw new NotSupportedException("Transformed object extent exceeds supported bounds.");
+        edits[ordinal]=matrix;return this with{Pieces=[piece with{ObjectTransforms=edits}]};
     }
     internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits)
     {
@@ -86,6 +95,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             foreach(var piece in page.Pieces)
             {
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
+                var ordinals=piece.ObjectTransforms==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
                 foreach(var source in sequence)
                 {
@@ -94,7 +104,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                     foreach(var graphic in source.Layer.Objects)
                     {
                         var xml=graphic.ToXml();expandedNodes+=xml.DescendantsAndSelf().LongCount()+piece.Viewports.Count*4L+1;if(expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition expanded XML node limit exceeded.");
-                        Transform(xml,piece);xml.SetAttributeValue("ID",Next());layer.Add(xml);
+                        var world=piece.Transform;if(!source.IsTemplate&&ordinals!=null&&ordinals.TryGetValue(graphic.Id!.Value,out var ordinal)&&piece.ObjectTransforms!.TryGetValue(ordinal,out var edited))world=edited;
+                        Transform(xml,piece,world);xml.SetAttributeValue("ID",Next());layer.Add(xml);
                     }
                     content.Add(layer);
                 }
@@ -108,16 +119,17 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
         AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());return result;
     }
-    private static void Transform(XElement graphic,PagePiece piece)
+    private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world)
     {
-        var before=Box.Parse(graphic.RequireAttribute("Boundary"));var after=Map(before,piece.Transform);var original=graphic.Attribute("CTM")is{}ctm?AffineMatrix.Parse(ctm.Value):AffineMatrix.Identity;
-        var move=new AffineMatrix(1,0,0,1,before.X,before.Y).Then(piece.Transform).Then(new(1,0,0,1,-after.X,-after.Y));
+        var before=Box.Parse(graphic.RequireAttribute("Boundary"));var after=Map(before,world);var original=graphic.Attribute("CTM")is{}ctm?AffineMatrix.Parse(ctm.Value):AffineMatrix.Identity;
+        var move=new AffineMatrix(1,0,0,1,before.X,before.Y).Then(world).Then(new(1,0,0,1,-after.X,-after.Y));
         graphic.SetAttributeValue("Boundary",after);graphic.SetAttributeValue("CTM",original.Then(move));
         var clips=graphic.Element(OfdXml.Namespace+"Clips");
         if(clips==null){clips=OfdXml.Element("Clips");graphic.Add(clips);}
         var trans=clips.Attribute("TransFlag")is{}flag&&XmlConvert.ToBoolean(flag.Value);clips.SetAttributeValue("TransFlag","false");
         var extra=piece.Viewports.Where(b=>after.X<b.X||after.Y<b.Y||after.X+after.Width>b.X+b.Width||after.Y+after.Height>b.Y+b.Height).ToArray();
-        var groups=clips.Elements(OfdXml.Namespace+"Clip").ToArray();if(groups.Length+extra.Length>128)throw new InvalidDataException("Composition clip-group limit exceeded.");
+        var quad=!(world.B==0&&world.C==0||world.A==0&&world.D==0);
+        var groups=clips.Elements(OfdXml.Namespace+"Clip").ToArray();if(groups.Length+extra.Length+(quad?1:0)>128)throw new InvalidDataException("Composition clip-group limit exceeded.");
         foreach(var group in groups)
         {
             var areas=group.Elements(OfdXml.Namespace+"Area").ToArray();if(areas.Length is <1 or >128)throw new InvalidDataException("Composition clip-area count outside limits.");
@@ -129,6 +141,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         foreach(var box in extra)
         {
             var x=box.X-after.X;var y=box.Y-after.Y;var path=new PathData([new("S",x,y),new("L",x+box.Width,y),new("L",x+box.Width,y+box.Height),new("L",x,y+box.Height),new("C")]);
+            clips.Add(OfdXml.Element("Clip",OfdXml.Element("Area",OfdXml.Element("Path",new XAttribute("Stroke","false"),new XAttribute("Fill","true"),OfdXml.Element("AbbreviatedData",path)))));
+        }
+        if(quad)
+        {
+            var points=new[]{new Point(before.X,before.Y),new Point(before.X+before.Width,before.Y),new Point(before.X+before.Width,before.Y+before.Height),new Point(before.X,before.Y+before.Height)}.Select(world.Transform).Select(p=>new Point(p.X-after.X,p.Y-after.Y)).ToArray();
+            var path=new PathData([new("S",points[0].X,points[0].Y),new("L",points[1].X,points[1].Y),new("L",points[2].X,points[2].Y),new("L",points[3].X,points[3].Y),new("C")]);
             clips.Add(OfdXml.Element("Clip",OfdXml.Element("Area",OfdXml.Element("Path",new XAttribute("Stroke","false"),new XAttribute("Fill","true"),OfdXml.Element("AbbreviatedData",path)))));
         }
         if(!clips.HasElements)clips.Remove();

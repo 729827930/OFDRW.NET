@@ -1,0 +1,635 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "case": "object-no-clip-basic",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 57154,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 21964,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "object-no-clip-sequence",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 57154,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 18313,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "object-clip-false-basic",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 53229,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 21964,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "object-clip-false-sequence",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 53229,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 18313,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "object-clip-true-basic",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 52020,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 21964,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    },
+    {
+      "case": "object-clip-true-sequence",
+      "rawVisualLayerOrderDifferent": true,
+      "exactQuadCorners": 12,
+      "glyphControlPoints": 218,
+      "maxWorldGeometryErrorMm": 1.4210854715202004e-14,
+      "exactUnicodeIncludingTemplate": "OFDRW.NET中文测试",
+      "pdfOriginErrorMm": 1.4210854715202004e-14,
+      "fontImageBinariesUnchanged": true,
+      "freshUniqueIDsMaxUnitID": true,
+      "inheritedLayerDrawParamColorAndResourcesPreserved": true,
+      "roi": {
+        "PathObject": {
+          "checkedPixels": 52020,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        },
+        "ImageObject": {
+          "checkedPixels": 18313,
+          "safeInteriorMaxChannelError": {
+            "native": 0,
+            "pdftocairo": 0,
+            "pdftoppm": 0
+          }
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "inspect-objects",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-source.ofd",
+        "1"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-basic-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.ofd",
+        "1",
+        "640",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-no-clip-sequence-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "inspect-objects",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-source.ofd",
+        "1"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-basic-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.ofd",
+        "1",
+        "640",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-false-sequence-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "inspect-objects",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-source.ofd",
+        "1"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-basic-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/packaged-bounded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.ofd",
+        "1",
+        "640",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/object-clip-true-sequence-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    }
+  ],
+  "scope": "Own shuffled rawlayerorder/nestedPageBlock/sourceLayerDP source, all3host object kinds, fullnonsingular affine and cumulative pageRotate/reedit, oldclip2flags/quadBoundary/fixedviewport, originalfont/image bytes, independently parsedPDF text origins/ToUnicode and inverse-mapped safe ROI."
+}

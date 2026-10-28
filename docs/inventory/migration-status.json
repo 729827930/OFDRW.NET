@@ -20,11 +20,11 @@
     },
     "ofdrw-converter": {
       "status": "Partial",
-      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported. Increment11 visible shared glyph Forms plus invisible Type3/Unicode preserve text while fixing Cairo subpixel-origin loss. Old8Cairo1x gates pass; new colored wide rich Splash1x gate fails and remains recorded. Sparse-mask word/runs optimize native800x600 under unchanged budgets. Increment12 queues exact invisible text state after page visible graphics to remove pypdf inline-span false newlines; no tagged-PDF/accessibility certification, clip/alpha-hidden text may remain copyable. Wide rich Splash1x original gate still fails."
+      "notes": "Managed OFD→PDF1.7 with searchable Type3 vector glyphs/ToUnicode, HScale, strokes/arcs, selected clips, PNG alpha and actual bounded JPEG entropy/IDCT validation before original DCT passthrough; native filled preview adds JPEG/ApplicationBox. Inside content/bleed hints mapped; full print/PDF/API parity, binarySFNT embedding, PDF import and general codecs pending. Increment07 adds limited RGB matrix/TRC JPEG ICC→sRGB and stroked Path/Text clip pens under affine CTMs; general ICC and clipping remain pending. Increment10: native positive-width affine path pen expansion/caps/joins/positive dashes and Path/Text Area clip sample masks; PDF dash cycle canonicalization. Hairlines/dotted and degenerate native pens, full graphics/fonts/clips remain unsupported. Increment11 visible shared glyph Forms plus invisible Type3/Unicode preserve text while fixing Cairo subpixel-origin loss. Old8Cairo1x gates pass; new colored wide rich Splash1x gate fails and remains recorded. Sparse-mask word/runs optimize native800x600 under unchanged budgets. Increment12 queues exact invisible text state after page visible graphics to remove pypdf inline-span false newlines; no tagged-PDF/accessibility certification, clip/alpha-hidden text may remain copyable. Wide rich Splash1x original gate still fails. Increment14 adds cached isolated transparency groups for clipped constant-alpha opaque images; exact Cairo alpha failure/control and native/Cairo/Splash analytic verification retained. Full transparency/backend parity remains pending."
     },
     "ofdrw-tool": {
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending."
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending."
     },
     "ofdrw-layout": {
       "status": "Partial",
@@ -762,13 +762,35 @@
         "GraphicStyle",
         "GraphicObject"
       ],
-      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending.",
+      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending. Increment14 world-object editing composes local CTM with world operations and preserves the transformed hard Boundary using an additional exact quadrilateral clip; original clip flags/resources remain. Managed selector/API is a bounded extension, not complete Java graphics/canvas/edit parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
           "test_functions": [
             "MatrixSemantics",
             "WriterBoundaries"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FourteenthTests.cs",
+          "test_functions": [
+            "HardBoundary",
+            "Text",
+            "Reflection",
+            "Sequence",
+            "Selection",
+            "Clips",
+            "Limits",
+            "ForeignProjection",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_objects.py",
+          "test_functions": [
+            "logical",
+            "metric",
+            "plan"
           ]
         }
       ],

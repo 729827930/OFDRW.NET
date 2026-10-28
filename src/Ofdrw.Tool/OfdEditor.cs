@@ -83,7 +83,7 @@ public sealed class OfdEditor
     /// by90/180/270degrees around the current physical top-left;90/270swap width/height.</summary>
     public OfdEditor RotatePage(int number,int clockwiseDegrees)
     {
-        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Count);pages[index]=pages[index]with{Composition=value,Crop=null};return this;
+        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)));pages[index]=pages[index]with{Composition=value,Crop=null};return this;
     }
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
@@ -92,6 +92,16 @@ public sealed class OfdEditor
     {
         var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
         if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);Charge(result.Pieces.Count);pages[index]=pages[index]with{Composition=result,Crop=null};return this;
+    }
+    /// <summary>Transform one original direct host object in current page-world mm.
+    /// IDs select input objects, not templates. Mixed pages must be built/reopened
+    /// before selection; content, hard Boundary and existing clips transform together.</summary>
+    public OfdEditor TransformObject(int number,OfdId objectId,AffineMatrix worldTransform)
+    {
+        var index=Index(number);objectId.Validate();var page=pages[index];var objects=page.Reader.GetPage(page.Number,page.Document).Objects;
+        var matches=objects.Select((o,i)=>(Object:o,Ordinal:i)).Where(v=>v.Object.Id==objectId).Take(2).ToArray();if(matches.Length!=1)throw new ArgumentException("Object ID must identify exactly one original direct host object; inspect a materialized page for templates/mixed pieces.");
+        var selected=matches[0];if(selected.Object.Name.Namespace!=OfdXml.Namespace||selected.Object.Name.LocalName is not("PathObject"or"TextObject"or"ImageObject"))throw new NotSupportedException("This object kind is not supported by affine editing.");
+        var result=Composition(page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);Charge(objects.Count+1);pages[index]=page with{Composition=result,Crop=null};return this;
     }
     private static void ValidateCrop(Box physical,Box crop)
     {

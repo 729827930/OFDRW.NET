@@ -1,0 +1,71 @@
+{
+  "sourceOriginalSHA256": "23e1a0b0faf87e8ff435d685130b79a4f0448f35f31e98c2d7ce93f061d66200",
+  "cases": [
+    {
+      "case": "no-clip",
+      "file": "object-no-clip-source.ofd",
+      "sha256": "ed4d2c365384a9e0e95c31271490f0112c6231b9751bcb045695d4638e084059",
+      "originalHostIDs": {
+        "TextObject": 8,
+        "PathObject": 9,
+        "ImageObject": 10
+      },
+      "rawOrder": [
+        "ImageObject",
+        "TextObject",
+        "PathObject"
+      ],
+      "visualHostOrder": [
+        "PathObject",
+        "TextObject",
+        "ImageObject"
+      ],
+      "nestedHostTextPageBlock": true,
+      "layerDrawParam": 900
+    },
+    {
+      "case": "clip-false",
+      "file": "object-clip-false-source.ofd",
+      "sha256": "5fcd73f30ee8ebd16d1629fc42ec7f591a44a197f455ba8b7b1461a0be1755f9",
+      "originalHostIDs": {
+        "TextObject": 8,
+        "PathObject": 9,
+        "ImageObject": 10
+      },
+      "rawOrder": [
+        "ImageObject",
+        "TextObject",
+        "PathObject"
+      ],
+      "visualHostOrder": [
+        "PathObject",
+        "TextObject",
+        "ImageObject"
+      ],
+      "nestedHostTextPageBlock": true,
+      "layerDrawParam": 900
+    },
+    {
+      "case": "clip-true",
+      "file": "object-clip-true-source.ofd",
+      "sha256": "825a714bd2241595b1031b8c5ad5f84bd072f4db5e338b6586e99461b3628b36",
+      "originalHostIDs": {
+        "TextObject": 8,
+        "PathObject": 9,
+        "ImageObject": 10
+      },
+      "rawOrder": [
+        "ImageObject",
+        "TextObject",
+        "PathObject"
+      ],
+      "visualHostOrder": [
+        "PathObject",
+        "TextObject",
+        "ImageObject"
+      ],
+      "nestedHostTextPageBlock": true,
+      "layerDrawParam": 900
+    }
+  ]
+}

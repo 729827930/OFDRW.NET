@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "exactScriptSHA256": "f84bae4d50b6f1ddedd8a095592d212000ab8a61bee04060a517ec66a83e05a2",
+  "originalArchiveSHA256": "a2cf7bce2ea6b0fb2928f59709d6932695ebe2f264754fdd18fb965063b8972d",
+  "originalArchiveUnchanged": true,
+  "copiedArchiveResult": {
+    "priorEntriesPreserved": 408,
+    "manifestFiles": 78,
+    "archiveEntries": 487,
+    "richVisualPassed": false,
+    "nativeAllByteExact": false,
+    "archiveSHA256": "8001d353a695e8446ee01066b813e5d5cf6d3d7987f09f596a56bb293e4ca3b7"
+  },
+  "all408PriorEntryHashesUnchanged": true,
+  "allManifestEntryHashesVerified": true,
+  "originalAlphaFailureRetained": true,
+  "richAndNativeFalseRetained": true,
+  "gitMetadataLookupStubbedOnly": true,
+  "stubBase": "f22345c1d0361561052285d9777186916fa022e1",
+  "noGitNetworkInstallOrActualSampleMutation": true,
+  "command": [
+    "python3",
+    "/workspace/OFDRW.NET/artifacts/local-increment-14/independent/preserve-sandbox/scripts/preserve_object_samples.py",
+    "--work-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-14/objects-reviewed",
+    "--rich-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-14/rich-reviewed",
+    "--independent-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-14/independent"
+  ]
+}
