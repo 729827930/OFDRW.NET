@@ -8,6 +8,7 @@ using Ofdrw.Packaging;
 
 try
 {
+    if(args.Length>=2&&args[0] is "inspect-annots" or "edit-annots")return AnnotationCommands.Run(args);
     if(args.Length>=4&&args[0]=="edit-ofd")return EditCommands.Edit(args);
     if(args.Length is 3 or 4&&args[0]=="inspect-objects")return EditCommands.InspectObjects(args);
     if(args.Length>=4&&args[0]=="layout-rich")return RichCommands.Layout(args);
@@ -173,9 +174,9 @@ try
     }
     if (args.Length >= 3 && args[0] is "convert-pdf" or "convert-to-pdf")
     {
-        var parsing = new OfdParsingOptions();
-        foreach(var option in args.Skip(3))parsing=option switch {"--legacy-namespace"=>parsing with{AllowLegacyNamespace=true},"--strict-dates"=>parsing with{AllowNonPaddedDates=false},_=>throw new ArgumentException($"Unknown convert-pdf option: {option}.")};
-        using var reader = OfdReader.Open(args[1],parsing:parsing); Ofdrw.Converter.PdfExporter.Write(reader, args[2]);
+        var parsing = new OfdParsingOptions();var flatten=false;var seen=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var option in args.Skip(3)){if(!seen.Add(option))throw new ArgumentException("Duplicate convert-pdf option.");if(option=="--flatten-annotations"){flatten=true;continue;}parsing=option switch {"--legacy-namespace"=>parsing with{AllowLegacyNamespace=true},"--strict-dates"=>parsing with{AllowNonPaddedDates=false},_=>throw new ArgumentException($"Unknown convert-pdf option: {option}.")};}
+        using var reader = OfdReader.Open(args[1],parsing:parsing); Ofdrw.Converter.PdfExporter.Write(reader, args[2],flattenAnnotations:flatten);
         Console.WriteLine($"Exported {Path.GetFullPath(args[2])}"); return 0;
     }
     if (args.Length == 2 && args[0] == "create-graphics")
@@ -231,7 +232,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: inspect-annots <input.ofd> | edit-annots <plan.json> <new.ofd> <input.ofd> | inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> [--flatten-annotations] | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException or JsonException)

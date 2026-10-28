@@ -18,6 +18,7 @@ public sealed record MergeLimits(int MaxSources=128,int MaxPages=1000,int MaxTem
 /// No input reader is disposed, source edited, signature preserved as valid or system path extracted.</summary>
 public static class OfdMerger
 {
+    internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits)
         =>new Merge(limits).Build(sources,null,crops,metadata);
     public static OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info=null,MergeLimits? limits=null)
@@ -134,9 +135,21 @@ public static class OfdMerger
                 Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate");Check(body.RequireElement("DocRoot"),"","");
             }
         }
-        private void PreflightDocument(Context c)
+        internal void ValidateAnnotationBase(OfdReader reader)
         {
-            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"","CommonData Pages");Unique(root,"CommonData","Pages");
+            try
+            {
+                PreflightRoot(reader);var c=new Context(reader,0);PreflightDocument(c,true);
+                if(c.Document.Pages.Count>limits.MaxPages||c.Document.Templates.Count>limits.MaxTemplates)throw new InvalidDataException("Annotation base page/template limit exceeded.");
+                foreach(var t in c.Document.Templates)Template(c,t.Id);
+                for(var i=1;i<=c.Document.Pages.Count;i++)_=CopyPage(c,reader.GetPage(i),reader.GetPagePath(i),reader.GetPageResources(i),reader.GetPageArea(i),false);
+            }
+            finally{fingerprint.Dispose();}
+        }
+        private void PreflightDocument(Context c,bool allowAnnotations=false)
+        {
+            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"",allowAnnotations?"CommonData Pages Annotations":"CommonData Pages");Unique(root,"CommonData","Pages","Annotations");
+            if(root.Element(OfdXml.Namespace+"Annotations")is{}annotation)Check(annotation,"","");
             var common=root.RequireElement("CommonData");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");Unique(common,"MaxUnitID","PageArea","DefaultCS");
             foreach(var e in common.Elements())
             {

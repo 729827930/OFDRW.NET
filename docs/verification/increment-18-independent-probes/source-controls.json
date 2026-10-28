@@ -1,0 +1,21 @@
+{
+  "pagePhysical": [
+    10,
+    20,
+    100,
+    80
+  ],
+  "application": [
+    15,
+    25,
+    90,
+    70
+  ],
+  "declaredMaxUnitID": 1,
+  "observedMaxResource": 9000,
+  "docDefaultCS": "GRAY16 id6001",
+  "explicitDocRGB8": 6002,
+  "pageResource6002Shadow": "GRAY16",
+  "bodyRGB8": 6003,
+  "binaryImageNamedXml": true
+}

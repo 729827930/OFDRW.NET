@@ -13,6 +13,7 @@ public static class PolygonRasterizer
     {
         if (width <= 0 || height <= 0 || (long)width * height > 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(width), "Preview is limited to 1M pixels.");
         var box = reader.GetPageBox(pageNumber, documentIndex);
+        if(reader.Root.Documents[documentIndex].Signatures!=null)throw new NotSupportedException("Polygon preview of signed OFD requires signature appearance handling.");
         var host = reader.GetPage(pageNumber, documentIndex);
         foreach (var path in host.Templates.Select(t => reader.GetTemplatePath(t.Id, documentIndex)).Append(reader.GetPagePath(pageNumber, documentIndex)).Distinct())
         {

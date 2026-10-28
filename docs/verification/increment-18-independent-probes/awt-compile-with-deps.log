@@ -1,0 +1,48 @@
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:3: error: package com.itextpdf.kernel.colors does not exist
+import com.itextpdf.kernel.colors.DeviceRgb;
+                                 ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:7: error: package org.apache.pdfbox.pdmodel.graphics.color does not exist
+import org.apache.pdfbox.pdmodel.graphics.color.PDColor;
+                                               ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:8: error: package org.apache.pdfbox.pdmodel.graphics.color does not exist
+import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceGray;
+                                               ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:9: error: package org.apache.pdfbox.pdmodel.graphics.color does not exist
+import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceRGB;
+                                               ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:99: error: cannot find symbol
+    public static PDColor convertPDColor(ST_Array colorArray) {
+                  ^
+  symbol:   class PDColor
+  location: class CommonUtil
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:286: error: package org.apache.pdfbox.util does not exist
+    public static org.apache.pdfbox.util.Matrix toPFMatrix(Matrix source) {
+                                        ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/CommonUtil.java:410: error: package com.itextpdf.kernel.colors does not exist
+    public static com.itextpdf.kernel.colors.Color convertOfdColor(ST_Array colorArray) {
+                                            ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java:4: error: cannot find symbol
+import com.itextpdf.io.font.FontProgram;
+                           ^
+  symbol:   class FontProgram
+  location: package com.itextpdf.io.font
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java:7: error: cannot find symbol
+import com.itextpdf.io.font.PdfEncodings;
+                           ^
+  symbol:   class PdfEncodings
+  location: package com.itextpdf.io.font
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java:8: error: package com.itextpdf.kernel.font does not exist
+import com.itextpdf.kernel.font.PdfFont;
+                               ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java:9: error: package com.itextpdf.kernel.font does not exist
+import com.itextpdf.kernel.font.PdfFontFactory;
+                               ^
+/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java:134: error: cannot find symbol
+    private static com.itextpdf.io.font.TrueTypeFont iTextDefaultFont;
+                                       ^
+  symbol:   class TrueTypeFont
+  location: package com.itextpdf.io.font
+Note: /workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+12 errors
+only showing the first 12 errors, of 381 total; use -Xmaxerrs if you would like to see more

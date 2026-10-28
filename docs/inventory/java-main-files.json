@@ -391,9 +391,47 @@
           "name": "Annotations"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -408,9 +446,47 @@
           "name": "AnnPage"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -425,9 +501,47 @@
           "name": "Annot"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -442,9 +556,47 @@
           "name": "AnnotType"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -459,9 +611,47 @@
           "name": "Appearance"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -476,9 +666,47 @@
           "name": "PageAnnot"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/Annotations.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "PathAnnotation",
+        "RectangleAnnotation",
+        "AnnotationPage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -4337,9 +4565,45 @@
           "name": "Annotation"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "OfdAnnotationEditor"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -4354,9 +4618,45 @@
           "name": "AnnotationRender"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
+      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip.",
+      "target_symbols": [
+        "OfdAnnotationEditor"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EighteenthTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Preserve",
+            "Operations",
+            "Render",
+            "ColorScope",
+            "Malformed",
+            "Unsupported",
+            "Atomic",
+            "OutputLimits",
+            "Regression",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_annotations.py",
+          "test_functions": [
+            "plan",
+            "rectangle",
+            "run"
+          ]
+        },
+        {
+          "path": "scripts/reference/AnnotationRead.java",
+          "test_functions": [
+            "main"
+          ]
+        }
+      ],
+      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -6211,7 +6511,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending.",
+      "notes": "Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity.",
       "target_symbols": [
         "OfdReader"
       ],
@@ -8486,7 +8786,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/PdfExporter.cs",
-      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted.",
+      "notes": "Original BCL PDF backend substitutes selected exporter/page-rendering semantics without PDFBox code/runtime: searchable Type3 outline subsets with ToUnicode; filled text, strokes/arcs, selected vector alpha clips, PNG/JPEG. Full Java API, complex graphics/font handling, annotations/actions/signatures and binaryfont embedding pending. JPEG DCT passthrough now requires bounded actual managed entropy/IDCT decode; HScale and inside content/bleed hints work. Original decoder is a BCL adaptation of ImageIO dependency semantics, not copied Java codec source; arithmetic/lossless/CMYK/ICC and partial progressive spectral coverage unsupported. Increment07: area DrawParam and stroked Path/Text clips now paint under full area/object CTMs; glyph size/HScale do not scale the mm pen. JPEG RGB D50 matrix/TRC ICC is actually converted to sRGB pixels and exported as a separate RGB Flate image; plain JPEG keeps validated original DCT. General ICC/LUT/HDR/CMYK/PNG-iCCP, Boundary/nested clips and full typography pending. Increment10 spells odd dash arrays as full even cycles and normalizes phase with finite-period validation; scalar path/glyph leaves reject unknown structure. Cairo1x Type3 and Splash closed-dash diagnostic differences retained; no all-backend visual claim. Increment11 visible shared vector glyph Forms with retained invisible3TrType3/Unicode text fix measured Cairo fractional-origin loss. Old8Cairo1x pass unchanged. New wide styled Splash1x IoU.943089 fails unchanged.95gate; all-renderer full fidelity is not accepted. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity.",
       "target_symbols": [
         "PdfExporter"
       ],

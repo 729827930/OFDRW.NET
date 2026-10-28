@@ -1,0 +1,40 @@
+{
+  "stage": "proposalonly;actualimplementation/runtimepending",
+  "reviewer": "gpt-6.1-solread-onlyproduct/Git",
+  "baseCommitParentSupplied": "41bda729",
+  "upstreamSemantics": {
+    "index": "Annotations/Page PageID referencesDocument.PagesID,FileLoc resolvesrelativeAnnotationsindexdirectory;OFDReader888\u2013917.",
+    "strictDifference": "OriginalJava missingindex returnsnoannotations andbadPageAnnotis silentlyskipped;managedstrictfailureisdeliberate.",
+    "appearance": "AnnotationRender211\u2013236 assignsannotationID,AppearanceBoundarypageworld,DrawContextlocal0,0,w,h. AWTwriteContent435+ translatesBoundary.",
+    "scopeAndOrder": "AWT399+drawsannotationsafterpageandstamps,inindex/Annotorder;document\u2192ANNOTATIONstyle scope,notlastpageLayer/PageRes. Pdfbox233+usesdocumentresourcesandAppearanceBoundary.",
+    "defaults": "AnnotVisibletrue194+,Printtrue228+,NoZoomfalse262+,NoRotatefalse296+,ReadOnlytrue330+.",
+    "oracleLimit": "AWT399+andPdfbox233+ignoreannotationflags;referenceonlydefaultflags;managedinvisible/ReadOnly/unsupportedflagpoliciesneedindependentchecks.",
+    "type": "Pathisageneralannotationcategory,notcompletegeometrysupport;filledrectonlyisexplicitsubset."
+  },
+  "risks": [
+    "Document-resource/DefaultCSresolution,notPageRes/layerinheritance;requireactualRGB8noPalette/profile/Index,notmerely3smallchannels.",
+    "FirsttranslateAppearancepageworldonce,childlocalBoundary0,0,w,h;nonzeropageorigin/physical/Applicationclippingcontrols.",
+    "Strictknownnamespace/attributes/scalarleaves/Pathgeometry/flagsandmissingfilevalidationeveninvisible;PathStroke defaulttrue/Fill defaultfalsemustnotinferfromcolor.",
+    "ValidatePageIDsagainstbodypages,nottheirordinal/templateIDs;canonicalindex+PageAnnotpaths/aliases/duplicatePageIDpolicy/caps.",
+    "FreshIDsabovedeclaredandobservedbody/layer/graphic/template/resource/annotationdefs,ann+childcollisionchecks,uintoverflow,noall*.xmlbinaryparse.",
+    "KeeprawGetPage/hostselectorsseparatefromannotationscenes;combinedsceneexpansion/workcaps;generalEditor/Mergerannotatedrefusalsunchanged.",
+    "Readonlyexistingflagcheckedbeforeupdatecouldunlock;updatekeepsorder/moveappend,samepagemovespecified;fixeddate/hash/IDallocation/resource/metadataworkstateatomic.",
+    "Preservebody/resource/pagebytes,cloneonlyroot/document/indexfiles;reservednewpathcollisionsrefuseorchoosesafefreshpaths.",
+    "ExplicitPDFflattenrequiredforannotatedinput;nointeractivePDFmetadata/GUI/PDFUA/signaturepreservationclaim;flattenneverbypassessignaturerefusal.",
+    "UnicodeCreat/RemarkXMLvalidityandaggregatecounts/chars/parts/bytes/depthcaps;allmetadata/preflightbeforesemanticoutput.",
+    "Bytepreservinglegacyinputvsnew2016rootrewritesneedscoherentexplicitpolicy,nosilentlymixedoutput.",
+    "NoexistingTTF/richSplashgate/reference/budgetchanges,nonewservice/Library/credential/unrelatedrepoaccess."
+  ],
+  "sourceSHA256": {
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/Annotations.java": "af3214581e24d9a5e8341f2452cc8d74f31dff209f5e827fb2ac784dea26dbd7",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/AnnPage.java": "cbad4d3bde36f8fe0abf841ccf107c4b50d33a85d3b5023e725aeeaae27ea042",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/PageAnnot.java": "74459de58c9b37f8b40deab5b2422529f47f278054ade2ecddd052a04e522a77",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java": "c8f887cc05dd618124ea63196f020d6550de2600787e0f682a5178bcfff5dbef",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java": "ff4643a8768a7f7a57f5f5742a08f10acb6a9a4edd6b0ee2401f85e72f30de5d",
+    "/workspace/ofdrw-upstream-reference/ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java": "76b4d334028afa84abfd8a823818ba853a7957f64148bd66f8bfc79f323e18e4",
+    "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java": "1ff52126ce321ee7bb048a5c9a044bb94989fe4777a22f41c7b5e61cf7b5156a",
+    "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+    "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0"
+  },
+  "noProductGitNetworkInstallMutation": true
+}

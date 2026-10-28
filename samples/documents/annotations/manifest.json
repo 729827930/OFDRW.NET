@@ -1,0 +1,48 @@
+{
+  "scope": "one filled rectangle Path per annotation, ordered separate index/PageAnnot, explicit static PDF flatten, original annotation Reader and independent pixel/text/file oracles; not interactive PDF/general annotations/redaction",
+  "data": "Self generated; no personal data",
+  "font": "Unmodified audited renamed OFL LayoutCJK test subset, embedded inside OFD only",
+  "fontSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "annotationIds": [
+    16,
+    18,
+    20
+  ],
+  "expectedLogicalText": [
+    "OFDRW.NET中文测试",
+    "OFDRW.NET测试中文"
+  ],
+  "generator": "EighteenthTests.Source + scripts/acceptance_annotations.py",
+  "files": [
+    {
+      "path": "source.ofd",
+      "bytes": 98725,
+      "sha256": "08694854d4909c757a995244218fcb1f67b2c78b32b136b1374bdb9b1712fd9f"
+    },
+    {
+      "path": "edit-plan.json",
+      "bytes": 1105,
+      "sha256": "9732b632c82deb7fc554137dedcb3fdaa7da0726da08f2456a6db60bde8a085a"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 100495,
+      "sha256": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 32207,
+      "sha256": "f6b8e4603e611fcaf76022b12277157b299228620cc3e187d41524c44c730d17"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 10138,
+      "sha256": "c138195b53f5824074fecc94180e74165d95cc7269287c3f1ea2ca1b0dcb21ad"
+    },
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    }
+  ]
+}

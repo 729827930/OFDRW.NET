@@ -1,0 +1,22 @@
+kernel com/itextpdf/kernel/utils/IdleOutputStream.java /*
+    This file is part of the iText (R) project.
+    Copyright (c) 1998-2024 Apryse Group NV
+    Authors: Apryse Software.
+
+    This program is offered under a commercial and und
+io com/itextpdf/io/font/otf/ChainingContextualTable.java /*
+    This file is part of the iText (R) project.
+    Copyright (c) 1998-2024 Apryse Group NV
+    Authors: Apryse Software.
+
+    This program is offered under a commercial and und
+commons com/itextpdf/commons/actions/AbstractContextBasedITextEvent.java /*
+    This file is part of the iText (R) project.
+    Copyright (c) 1998-2024 Apryse Group NV
+    Authors: Apryse Software.
+
+    This program is offered under a commercial and und
+pdfbox org/apache/pdfbox/cos/COSString.java /*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional inform

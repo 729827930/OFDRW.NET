@@ -1,0 +1,65 @@
+{
+  "ModificationDate": "2026-10-28",
+  "Operations": [
+    {
+      "Action": "add",
+      "Page": 1,
+      "Boundary": [
+        12,
+        35,
+        28,
+        12
+      ],
+      "Color": [
+        240,
+        100,
+        20,
+        160
+      ],
+      "Creator": "OFDRW.NET contributors",
+      "LastModDate": "2026-10-28",
+      "Remark": "第一条 中文注释",
+      "ReadOnly": false
+    },
+    {
+      "Action": "add",
+      "Page": 1,
+      "Boundary": [
+        24,
+        39,
+        25,
+        12
+      ],
+      "Color": [
+        60,
+        210,
+        80,
+        160
+      ],
+      "Creator": "OFDRW.NET contributors",
+      "LastModDate": "2026-10-28",
+      "Remark": "第二条 rectangle order",
+      "ReadOnly": false
+    },
+    {
+      "Action": "add",
+      "Page": 2,
+      "Boundary": [
+        32,
+        65,
+        30,
+        13
+      ],
+      "Color": [
+        70,
+        60,
+        240,
+        160
+      ],
+      "Creator": "OFDRW.NET contributors",
+      "LastModDate": "2026-10-28",
+      "Remark": "非零页面原点",
+      "ReadOnly": false
+    }
+  ]
+}

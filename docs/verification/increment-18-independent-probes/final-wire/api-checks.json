@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "ids": {
+    "blue": 9002,
+    "red": 9004,
+    "green": 9006,
+    "hidden": 9008
+  },
+  "newIDsAboveObserved9000": true,
+  "indexPageOrderPreserved": true,
+  "updatePositionMoveAppend": true,
+  "movedAnnotationDateStamped": true,
+  "explicitAddUpdateAnnotationDatePreserved": true,
+  "docDateFixed": true,
+  "sourcePartBytesPreserved": true,
+  "binaryXmlAndReservedPathSentinelsPreserved": true,
+  "visibleAnnotationSceneMarker": true,
+  "deterministic": true,
+  "failedOperationsAtomic": true,
+  "metadataTitleIdentityDistinct": true,
+  "defaultReadonlyTrue": true,
+  "sourceReadersOpen": true,
+  "refusals": [
+    {
+      "label": "readonlyCannotUnlock",
+      "error": "NotSupportedException",
+      "message": "ReadOnly annotation cannot be updated, moved or removed."
+    },
+    {
+      "label": "readonlyCannotMove",
+      "error": "NotSupportedException",
+      "message": "ReadOnly annotation cannot be updated, moved or removed."
+    },
+    {
+      "label": "readonlyCannotRemove",
+      "error": "NotSupportedException",
+      "message": "ReadOnly annotation cannot be updated, moved or removed."
+    },
+    {
+      "label": "wrongPageAssociation",
+      "error": "KeyNotFoundException",
+      "message": "Annotation does not belong to the selected page."
+    },
+    {
+      "label": "tinyCannotCreateUnreadablePath",
+      "error": "InvalidDataException",
+      "message": "Annotation path length limit exceeded."
+    },
+    {
+      "label": "creatorXmlControls",
+      "error": "XmlException",
+      "message": "\u0027.\u0027, hexadecimal value 0x00, is an invalid character."
+    },
+    {
+      "label": "invalidPageNoMutation",
+      "error": "ArgumentOutOfRangeException",
+      "message": "Specified argument was out of the range of valid values. (Parameter \u0027number\u0027)"
+    },
+    {
+      "label": "newRGBHonorsExactResourceCap",
+      "error": "InvalidDataException",
+      "message": "New annotation color resource exceeds output resource budget."
+    },
+    {
+      "label": "newAnnotationNodesBudgetBeforeFile",
+      "error": "InvalidDataException",
+      "message": "Annotation output XML node budget exceeded."
+    },
+    {
+      "label": "protectedOutput",
+      "error": "IOException",
+      "message": "Annotation target already exists."
+    }
+  ]
+}

@@ -225,3 +225,10 @@ All 14 modules remain incomplete: currently 7 Partial / 7 Pending. Historical fo
 No applicable `/AGENTS.md`, `/workspace/AGENTS.md`, or files in `/workspace/.agents/skills` were present at setup; no `AGENTS.md` or `.agents/skills` was found in the pinned public source. This repository now contains its own [AGENTS.md](../AGENTS.md) for follow-on work.
 
 Project implementation and Git history are confined to `/workspace/OFDRW.NET`; disposable native/Java/PDF acceptance directories are under task-specific `/tmp` paths. The public reference checkout is `/workspace/ofdrw-upstream-reference`; the SDK is separate under `/workspace/.toolchains/dotnet`. No unrelated application repository or its data, credentials or database services were read or copied. No NuGet publishing or deployment was performed. Initial work is prepared as a local independent Git repository; GitHub upload requires the parent task's verified exact new private repository address.
+
+
+## Increment18
+
+Increment18:251/251 standalone,23published checks and50annotation commands pass on Debian13/.NET10.0.14. Owned real CJK/OTF two-page source preserves base bytes/IDs and searchable body while original Java reads3separate annotation records. Native/Cairo/Splash alpha-order/page-origin rectangle interiors meet independent Pillow max-channel≤1. Oldmulticode32/single33/edit78/composition69/objects38/appearance33pass; richfunctions pass butoriginalwideSplash.943089<.95 remainsfalse. ExtraTTF3pixel/max13failure remainsfalse. No newfullplatform/GUI/PDFUA/print/generalannotation/signature claim. See INCREMENT-18.md andverification/increment-18 reports.
+
+Original Java AWT is now actually compiled/rendered with the owned embedded CJK font and no fallback. Canonical PathObject.Alpha fixes a retained Color.Alpha-only wire mismatch; page1≤1 passes and6managedold/newpixels are exact. NonzeroPhysicalBox page2 originalAWT still fails max240/outside24960; its passed:false and original ColorAlpha78failure remain. No coordinates/oldgates changed.

@@ -117,7 +117,7 @@ public sealed class ResourceCatalog
 }
 
 /// <summary>A layer's origin is retained so page-specific resource IDs remain in the correct scope.</summary>
-public sealed record SceneLayer(string PagePath, bool IsTemplate, PageLayer Layer, ResourceCatalog Resources, OfdId? DefaultColorSpace = null)
+public sealed record SceneLayer(string PagePath, bool IsTemplate, PageLayer Layer, ResourceCatalog Resources, OfdId? DefaultColorSpace = null, bool IsAnnotation = false)
 {
     public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, bool approximateDeviceCmyk = false) => Resources.ResolveStyle(graphic, Layer, DefaultColorSpace, approximateDeviceCmyk);
 }

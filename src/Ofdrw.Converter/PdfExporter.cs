@@ -13,15 +13,15 @@ namespace Ofdrw.Converter;
 public static class PdfExporter
 {
     private const double PointsPerMm=72d/25.4;
-    public static byte[] Build(OfdReader reader,int? documentIndex=null) => new Export(reader).Build(documentIndex);
-    public static void Write(OfdReader reader,Stream output,int? documentIndex=null)
+    public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false) => new Export(reader,flattenAnnotations).Build(documentIndex);
+    public static void Write(OfdReader reader,Stream output,int? documentIndex=null,bool flattenAnnotations=false)
     {
-        ArgumentNullException.ThrowIfNull(output);var bytes=Build(reader,documentIndex);output.Write(bytes);
+        ArgumentNullException.ThrowIfNull(output);var bytes=Build(reader,documentIndex,flattenAnnotations);output.Write(bytes);
     }
-    public static void Write(OfdReader reader,string path,int? documentIndex=null)
+    public static void Write(OfdReader reader,string path,int? documentIndex=null,bool flattenAnnotations=false)
     {
         var target=Path.GetFullPath(path);if(File.Exists(target))throw new IOException("PDF target already exists.");
-        var bytes=Build(reader,documentIndex);var temporary=Path.Combine(Path.GetDirectoryName(target)!,".ofdrw-pdf-"+Guid.NewGuid().ToString("N")+".tmp");
+        var bytes=Build(reader,documentIndex,flattenAnnotations);var temporary=Path.Combine(Path.GetDirectoryName(target)!,".ofdrw-pdf-"+Guid.NewGuid().ToString("N")+".tmp");
         try { using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))file.Write(bytes);File.Move(temporary,target,false); }
         finally { if(File.Exists(temporary))File.Delete(temporary); }
     }
@@ -46,6 +46,7 @@ public static class PdfExporter
     private sealed class Export
     {
         private readonly OfdReader reader;
+        private readonly bool flattenAnnotations;
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly Dictionary<(byte Fill,byte Stroke),(string Name,int Id)> alphas=[];
@@ -56,7 +57,7 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader){this.reader=reader;fonts=new(file,Charge);}
+        internal Export(OfdReader reader,bool flattenAnnotations){this.reader=reader;this.flattenAnnotations=flattenAnnotations;fonts=new(file,Charge);}
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
         {
@@ -102,7 +103,10 @@ public static class PdfExporter
         }
         private void PreflightDocument(int doc)
         {
-            var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;Check(root,"","CommonData Pages");var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
+            var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;
+            if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
+            Check(root,"",flattenAnnotations?"CommonData Pages Annotations":"CommonData Pages");_=reader.GetAnnotations(doc);
+            var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
             var tree=root.Element(OfdXml.Namespace+"Pages")??throw new InvalidDataException("Missing Pages.");Check(tree,"","Page");foreach(var page in tree.Elements())Check(page,"ID BaseLoc","");
         }

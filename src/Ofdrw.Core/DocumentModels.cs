@@ -81,12 +81,15 @@ public sealed class OfdDocument
     public IReadOnlyList<PageReference> Pages { get; }
     public IReadOnlyList<string> PublicResources { get; }
     public IReadOnlyList<string> DocumentResources { get; }
+    public string? Annotations { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
-        IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null)
+        IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null,
+        string? annotations = null)
     {
         MaxUnitId = maxUnitId;
+        Annotations = annotations;
         defaultColorSpace?.Validate(); DefaultColorSpace = defaultColorSpace;
         DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
         DefaultArea?.Validate();
@@ -118,7 +121,8 @@ public sealed class OfdDocument
             PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p)),
             Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
                 new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
-        OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation))))));
+        OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation)))),
+        Annotations is null ? null : OfdXml.Element("Annotations", Annotations)));
 
     public static OfdDocument Parse(XDocument xml)
     {
@@ -134,6 +138,7 @@ public sealed class OfdDocument
             common.Elements(OfdXml.Namespace + "TemplatePage").Select(e => new TemplateDefinition(OfdId.Parse(e.RequireAttribute("ID")),
                 e.RequireAttribute("BaseLoc"), GraphicXml.ParseLayerType((string?)e.Attribute("ZOrder"), LayerType.Background), (string?)e.Attribute("Name"))),
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
-            common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null);
+            common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
+            (string?)root.Element(OfdXml.Namespace + "Annotations"));
     }
 }

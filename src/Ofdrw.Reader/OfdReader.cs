@@ -6,7 +6,7 @@ using Ofdrw.Font;
 namespace Ofdrw.Reader;
 
 /// <summary>Native .NET reader for document metadata, ordered pages, resource paths and literal TextCode content.</summary>
-public sealed class OfdReader : IDisposable
+public sealed partial class OfdReader : IDisposable
 {
     private readonly OfdPackage package;
     private readonly OfdParsingOptions parsing;
@@ -165,8 +165,16 @@ public sealed class OfdReader : IDisposable
         // Count every reference occurrence before creating any expanded SceneLayer array.
         foreach (var reference in host.Templates) AddSource(GetTemplatePath(reference.Id, documentIndex), true, reference.Order ?? LayerType.Body);
         AddSource(hostPath, false, LayerType.Body);
-        return Array.AsReadOnly(sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
-            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToArray());
+        var result=sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
+            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToList();
+        var pageId=GetDocument(documentIndex).Pages[pageNumber-1].Id;
+        foreach(var page in GetAnnotations(documentIndex).Where(p=>p.PageId==pageId))
+            foreach(var annotation in page.Annotations.Where(a=>a.Rectangle.Visible))
+            {
+                if(++layerCount>4096||++objectCount>100000)throw new InvalidDataException("Expanded annotation scene limit exceeded.");
+                result.Add(new(page.PartPath,false,new(annotation.Id,LayerType.Foreground,null,Array.AsReadOnly(new[]{annotation.DrawingObject})),GetResources(documentIndex),GetDocument(documentIndex).DefaultColorSpace,true));
+            }
+        return result.AsReadOnly();
     }
 
     public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(

@@ -1,0 +1,1366 @@
+{
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "windowsTested": false,
+  "macosTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "edited.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "repeat.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "renamed.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "inspect",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-a.ofd",
+        "source-a.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-a.pdf",
+        "source-a-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-a.pdf",
+        "source-a-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "source-b.ofd",
+        "source-b.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-b.pdf",
+        "source-b-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "source-b.pdf",
+        "source-b-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "4",
+        "960",
+        "640",
+        "source-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "1",
+        "960",
+        "640",
+        "edited-1.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-1-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-1-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "1",
+        "960",
+        "640",
+        "source-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "2",
+        "640",
+        "400",
+        "edited-2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "400",
+        "-png",
+        "edited.pdf",
+        "edited-2-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "640",
+        "-scale-to-y",
+        "400",
+        "-png",
+        "edited.pdf",
+        "edited-2-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-b.ofd",
+        "2",
+        "960",
+        "640",
+        "source-3.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "3",
+        "960",
+        "640",
+        "edited-3.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-3-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-3-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-b.ofd",
+        "1",
+        "960",
+        "640",
+        "source-4.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "4",
+        "960",
+        "640",
+        "edited-4.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-4-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-4-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "3",
+        "960",
+        "640",
+        "source-5.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "5",
+        "960",
+        "640",
+        "edited-5.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-5-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "5",
+        "-l",
+        "5",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-5-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "source-a.ofd",
+        "1",
+        "960",
+        "640",
+        "source-6.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "render",
+        "edited.ofd",
+        "6",
+        "960",
+        "640",
+        "edited-6.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "6",
+        "-l",
+        "6",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-6-cairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "6",
+        "-l",
+        "6",
+        "-scale-to-x",
+        "960",
+        "-scale-to-y",
+        "640",
+        "-png",
+        "edited.pdf",
+        "edited-6-splash"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "multi-edited.ofd",
+        "multi.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "reordered.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "multi-edited.ofd",
+        "multi-edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "java",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-18/edit-regression-final/java-home",
+        "-Djava.awt.headless=true",
+        "-cp",
+        "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+        "ReferenceRead",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/edit-regression-final/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/edit-regression-final/multi-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/edit-regression-final/reordered.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Editor pages start at one. (Parameter 'page')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate page in remove batch.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Remove requires a nonempty selection leaving at least one page.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Editor pages start at one. (Parameter 'page')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Reorder has duplicate pages.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Editor pages start at one. (Parameter 'page')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Edit source indices start at one. (Parameter 'args')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'numbers')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Crop must be a positive supported rectangle contained in the current physical page.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Crop would make a resolved page-area box empty; this editor does not discard or relax it.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Box coordinates must be finite and dimensions positive. (Parameter 'width')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing edit property: degrees",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown/duplicate edit property: page",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Edit page list requires at most1000integers.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unknown edit operation:",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The requested operation requires an element of type 'Number', but the target element has type 'String'.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Crop box requires[x,y,width,height].",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The given key was not present in the dictionary.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON property 'unknown' could not be mapped to any .NET member contained in type 'EditCommands+Plan'.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown/duplicate edit property: docId",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "String '2023-7-2' was not recognized as a valid DateOnly.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The constructor parameter 'Operations' on type 'EditCommands+Plan' doesn't allow null values. Consider updating its nullability annotation. Path: $.operations | LineNumber: 1 | BytePositionInLine: 20.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate property 'operations' encountered during deserialization of type 'EditCommands+Plan'.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate property 'page' encountered during deserialization.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate property 'title' encountered during deserialization.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON value could not be converted to EditCommands+Plan. Path: $ | LineNumber: 0 | BytePositionInLine: 1.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Edit plan cannot be null.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $ | LineNumber: 0 | BytePositionInLine: 1.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unable to translate bytes [FF] at index 0 from specified code page to Unicode.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "bad.json",
+        "bad.ofd",
+        "source-a.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Edit JSON input exceeds1MiB.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "actions.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "traversal.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Package path escapes the archive root.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "source-a.ofd",
+        "signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: edit-ofd refuses declared signed source files.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "invalid.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "bad.ofd",
+        "entity.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-18/final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "plan.json",
+        "protected.ofd",
+        "source-a.ofd",
+        "source-b.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-18/edit-regression-final/protected.ofd' already exists.",
+      "passed": true
+    }
+  ],
+  "scope": "strict unsigned page/metadata editing; source-order searchable Unicode; viewport crop is not redaction; no general object edit, tagged PDF or signing acceptance",
+  "tools": {
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "edited": {
+    "pages": 6,
+    "hostTextInOrder": [
+      "中文D",
+      "中文A",
+      "测试B",
+      "测试A",
+      "中文C",
+      "中文A"
+    ],
+    "newDocId": "698e69f032f4812c8d609b1cd1ac42b0",
+    "deterministicContentAndMetadataIdentity": true,
+    "binaryResourcesPreserved": true
+  },
+  "pagePixels": [
+    {
+      "page": 1,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 1,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 2,
+      "renderer": "cairo",
+      "maxChannelError": 1,
+      "rgbMeanAbsoluteError": 6.25e-05,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": false,
+      "dimensions": [
+        640,
+        400
+      ]
+    },
+    {
+      "page": 2,
+      "renderer": "splash",
+      "maxChannelError": 150,
+      "rgbMeanAbsoluteError": 0.06984505208333333,
+      "threshold": 128,
+      "iou": 0.9942583277972857,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": false,
+      "dimensions": [
+        640,
+        400
+      ]
+    },
+    {
+      "page": 3,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 3,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 4,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 4,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 5,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 5,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 6,
+      "renderer": "cairo",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    },
+    {
+      "page": 6,
+      "renderer": "splash",
+      "maxChannelError": 0,
+      "rgbMeanAbsoluteError": 0.0,
+      "threshold": 128,
+      "iou": 1.0,
+      "outsideOnePixelFraction": 0.0,
+      "byteIdentical": true,
+      "dimensions": [
+        960,
+        640
+      ]
+    }
+  ],
+  "javaReference": {
+    "stdout": "FONTS\t2\nIMAGE\t2\t1\tffe6141e\tff1e6ec8\nIMAGE\t2\t1\tff00aa00\tff0000dc\nOK\tedited.ofd\t6\t5Lit5paHRHzkuK3mlodBfOa1i+ivlUJ85rWL6K+VQXzkuK3mlodDfOS4reaWh0E=\t34\nFONTS\t2\nIMAGE\t2\t1\tffe6141e\tff1e6ec8\nIMAGE\t2\t1\tff00aa00\tff0000dc\nOK\tmulti-edited.ofd\t3\t5rWL6K+VQXzkuK3mlodEfOa1i+ivlUI=\t22\nFONTS\t1\nIMAGE\t2\t1\tffe6141e\tff1e6ec8\nOK\treordered.ofd\t4\t5Lit5paHRHzkuK3mlodCfOS4reaWh0F85Lit5paHQw==\t21\n",
+    "scope": "pinned Java reader pages/literal text/resources/ImageIO; not complete Java rendering"
+  },
+  "sourceHashesUnchanged": {
+    "source-a.ofd": "f0de5364cd581c610f7da74fc75eb721f7811348ceead53447cea36130421ed0",
+    "source-b.ofd": "41424d6ce3658c6eb337a57c9da349a9aa1576077e75e2803a3a847a6a4e24de"
+  },
+  "passed": true
+}
