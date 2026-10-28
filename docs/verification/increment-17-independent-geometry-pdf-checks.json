@@ -1,0 +1,654 @@
+{
+  "passed": true,
+  "geometryAndAnchors": [
+    {
+      "textCodes": [
+        "W.",
+        "NET",
+        "",
+        "A A",
+        "",
+        "中文",
+        "RW"
+      ],
+      "resolvedAnchors": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          35,
+          9
+        ],
+        [
+          35,
+          21
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          45,
+          33
+        ]
+      ],
+      "controls": 249,
+      "maxWorldErrorMm": 1.4210854715202004e-14,
+      "fontBytesExact": true,
+      "optionalAxisPresenceExact": true
+    },
+    {
+      "textCodes": [
+        "",
+        "测试",
+        "",
+        "",
+        "",
+        "A",
+        ""
+      ],
+      "resolvedAnchors": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          35,
+          9
+        ],
+        [
+          35,
+          21
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          45,
+          33
+        ]
+      ],
+      "controls": 167,
+      "maxWorldErrorMm": 0,
+      "fontBytesExact": true,
+      "optionalAxisPresenceExact": true
+    },
+    {
+      "textCodes": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "resolvedAnchors": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          35,
+          9
+        ],
+        [
+          35,
+          21
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          45,
+          33
+        ]
+      ],
+      "controls": 0,
+      "maxWorldErrorMm": 0,
+      "fontBytesExact": true,
+      "optionalAxisPresenceExact": true
+    }
+  ],
+  "sourceNodeCommentColorOrderExact": true,
+  "literalToUnicode": [
+    "OFDRW.NETW.NETA A中文RW",
+    "OFDRW.NET测试A",
+    "OFDRW.NET"
+  ],
+  "everyHiddenPdfGlyphOrigin": [
+    {
+      "glyphs": 21,
+      "maxOriginErrorMm": 1.7763568394002505e-14,
+      "actual": [
+        {
+          "text": "O",
+          "originMm": [
+            74.0,
+            11.000000000000014
+          ]
+        },
+        {
+          "text": "F",
+          "originMm": [
+            74.0,
+            13.226000000000013
+          ]
+        },
+        {
+          "text": "D",
+          "originMm": [
+            74.0,
+            14.882000000000005
+          ]
+        },
+        {
+          "text": "R",
+          "originMm": [
+            74.0,
+            16.946000000000012
+          ]
+        },
+        {
+          "text": "W",
+          "originMm": [
+            74.0,
+            18.851
+          ]
+        },
+        {
+          "text": ".",
+          "originMm": [
+            74.0,
+            21.485000000000014
+          ]
+        },
+        {
+          "text": "N",
+          "originMm": [
+            74.0,
+            22.319000000000017
+          ]
+        },
+        {
+          "text": "E",
+          "originMm": [
+            74.0,
+            24.488
+          ]
+        },
+        {
+          "text": "T",
+          "originMm": [
+            74.0,
+            26.25500000000001
+          ]
+        },
+        {
+          "text": "W",
+          "originMm": [
+            60.98800000000001,
+            85.11
+          ]
+        },
+        {
+          "text": ".",
+          "originMm": [
+            60.07136800000001,
+            79.167696
+          ]
+        },
+        {
+          "text": "N",
+          "originMm": [
+            60.98800000000001,
+            85.11
+          ]
+        },
+        {
+          "text": "E",
+          "originMm": [
+            60.233188000000006,
+            80.216736
+          ]
+        },
+        {
+          "text": "T",
+          "originMm": [
+            59.61827200000001,
+            76.23038400000002
+          ]
+        },
+        {
+          "text": "A",
+          "originMm": [
+            44.707,
+            55.41
+          ]
+        },
+        {
+          "text": " ",
+          "originMm": [
+            44.072248,
+            51.295056
+          ]
+        },
+        {
+          "text": "A",
+          "originMm": [
+            43.838392000000006,
+            49.77902400000001
+          ]
+        },
+        {
+          "text": "中",
+          "originMm": [
+            37.416000000000004,
+            83.99000000000001
+          ]
+        },
+        {
+          "text": "文",
+          "originMm": [
+            36.372,
+            77.22200000000001
+          ]
+        },
+        {
+          "text": "R",
+          "originMm": [
+            31.761,
+            47.330000000000005
+          ]
+        },
+        {
+          "text": "W",
+          "originMm": [
+            31.09806,
+            43.03232
+          ]
+        }
+      ]
+    },
+    {
+      "glyphs": 12,
+      "maxOriginErrorMm": 7.105427357601002e-15,
+      "actual": [
+        {
+          "text": "O",
+          "originMm": [
+            11.0,
+            6.0
+          ]
+        },
+        {
+          "text": "F",
+          "originMm": [
+            13.225999999999999,
+            6.0
+          ]
+        },
+        {
+          "text": "D",
+          "originMm": [
+            14.881999999999998,
+            6.0
+          ]
+        },
+        {
+          "text": "R",
+          "originMm": [
+            16.945999999999998,
+            6.0
+          ]
+        },
+        {
+          "text": "W",
+          "originMm": [
+            18.851000000000003,
+            6.0
+          ]
+        },
+        {
+          "text": ".",
+          "originMm": [
+            21.485,
+            6.0
+          ]
+        },
+        {
+          "text": "N",
+          "originMm": [
+            22.319,
+            6.0
+          ]
+        },
+        {
+          "text": "E",
+          "originMm": [
+            24.488,
+            6.0
+          ]
+        },
+        {
+          "text": "T",
+          "originMm": [
+            26.255,
+            6.0
+          ]
+        },
+        {
+          "text": "测",
+          "originMm": [
+            13.62,
+            18.64999999999999
+          ]
+        },
+        {
+          "text": "试",
+          "originMm": [
+            20.459999999999997,
+            19.00999999999999
+          ]
+        },
+        {
+          "text": "A",
+          "originMm": [
+            19.34,
+            41.65
+          ]
+        }
+      ]
+    },
+    {
+      "glyphs": 9,
+      "maxOriginErrorMm": 3.552713678800501e-15,
+      "actual": [
+        {
+          "text": "O",
+          "originMm": [
+            11.0,
+            6.0
+          ]
+        },
+        {
+          "text": "F",
+          "originMm": [
+            13.225999999999999,
+            6.0
+          ]
+        },
+        {
+          "text": "D",
+          "originMm": [
+            14.881999999999998,
+            6.0
+          ]
+        },
+        {
+          "text": "R",
+          "originMm": [
+            16.945999999999998,
+            6.0
+          ]
+        },
+        {
+          "text": "W",
+          "originMm": [
+            18.851000000000003,
+            6.0
+          ]
+        },
+        {
+          "text": ".",
+          "originMm": [
+            21.485,
+            6.0
+          ]
+        },
+        {
+          "text": "N",
+          "originMm": [
+            22.319,
+            6.0
+          ]
+        },
+        {
+          "text": "E",
+          "originMm": [
+            24.488,
+            6.0
+          ]
+        },
+        {
+          "text": "T",
+          "originMm": [
+            26.255,
+            6.0
+          ]
+        }
+      ]
+    }
+  ],
+  "rawXmlFontToolsReferencePixelIdentity": {
+    "native": true,
+    "pdftocairo": true,
+    "pdftoppm": true
+  },
+  "referenceLimit": "FontToolsmetrics/rawXMLindependent;existingproductrenderpathsreplayed,nofullfontengineparityclaim.",
+  "cliRefusalsNoOutput": 5,
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-edited-verified.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-baseline-edited-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-reference-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-0.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-0.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Replacement contents must match the original TextCode count exactly."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-1.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-1.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Each replacement TextCode must be a string."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-2.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-2.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Replacement texts require a nonempty bounded array."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-3.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-3.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Replacement texts require a nonempty bounded array."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-4.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/negative-4.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/anchors-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Replacement requires supported TextCodes, first explicit X/Y and no DeltaY; ReplaceText accepts one code only."
+    }
+  ]
+}

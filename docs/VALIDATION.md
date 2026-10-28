@@ -2,7 +2,13 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment16 current measured-text acceptance
+## Increment17 current multiple-code acceptance
+
+Release240/240 and23clean published-apphost checks pass. New32command actual flow verifies four original TextCodes per body, inheritedaxes/empty anchors, exact-count all-run replacement, scalar hmtx/HScale spacing, ordered ToUnicode, protected files and failure/nooutput.38independent PDF glyphpositions match originalXML+FontTools within1.42e-14mm. Native/Cairo/Splash vs newFreeTypeROI has IoU.98335/.99293/.98736,outside0 against original.95/gray128/.005gates; this does not change the old wide-rich reference.
+
+Both pages actually render, original Java reader confirms literal text/resource/image structure only; its converter's omitted-axis fallback differs from core semantics. Old single-text/edit/composition/object/appearance gates are retained separately. Current public sample/README reproducibility, independent fixtures and final preservation/recovery evidence are indexed in increment17verification. Original TTF3pixel/max13 and wideSplash.943089<.95 remainfalse. No Windows/macOS/GUI/PDFUA/fullparity/signing or Library acceptance.
+
+## Increment16 historical measured-text acceptance
 
 Final234/234 plus23fresh publish checks pass. New33step actual CJK/OFD/PDF flow checks measured scalar advances/HScale/baselines, literal ToUnicode, unchanged font/image resources, FreeType/Cairo/Splash/native and pinned Java reader. NewCJKIoU native.99298/Cairo.98831/Splash.96041 satisfy original gray128/.95/outside1px.005 gates, outside0. OriginalwideSplash.943089 remainsfalse; extraTTFnative3pixels/max13remainsfalse. The old references/budgets/render algorithms are unchanged.
 

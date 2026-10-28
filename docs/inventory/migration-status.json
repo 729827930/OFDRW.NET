@@ -24,7 +24,7 @@
     },
     "ofdrw-tool": {
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending. Increment15 adds immutable original-host appearance overrides with explicit RGB8 resources, source-local path pen width and separate color/object alpha; full editing/annotations remain pending. Increment16 adds bounded single plain TextCode replacement with actual cmap/hmtx/HScale advances and revalidated control-hull/viewports, preserving embedded resources; multi-run/paragraph/annotation parity pending."
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending. Increment15 adds immutable original-host appearance overrides with explicit RGB8 resources, source-local path pen width and separate color/object alpha; full editing/annotations remain pending. Increment16 adds bounded single plain TextCode replacement with actual cmap/hmtx/HScale advances and revalidated control-hull/viewports, preserving embedded resources; multi-run/paragraph/annotation parity pending. Increment17 adds atomic exact-count multiTextCode replacement preserving optional anchors/empty codes/run order with shared font/work/fit limits; no paragraph reflow or annotation parity."
     },
     "ofdrw-layout": {
       "status": "Partial",
@@ -395,7 +395,7 @@
       "target_symbols": [
         "TextCode"
       ],
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics.",
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -419,6 +419,22 @@
           "path": "scripts/acceptance_text_edit.py",
           "test_functions": [
             "published actual text replacement and independent oracles"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventeenthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Atomic",
+            "Copies",
+            "Limits",
+            "Reopen"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_multicode.py",
+          "test_functions": [
+            "independent glyph origins and real multicode files"
           ]
         }
       ],

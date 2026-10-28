@@ -165,3 +165,5 @@ Increment15 adds no runtime dependency/font/codec. Its owned appearance fixtures
 Increment16 adds no runtime dependency or new font source. Public owned samples reuse the unchanged audited renamed LayoutCJK OFL program, with full source notice and Adobe copyright; no raw font/cache/archive duplicate is uploaded. FontTools/Pillow/pypdf/Poppler and pinned Java remain test-only. No Library or external-service upload occurs.
 
 The increment16 two-reader cache oracle additionally uses a renamed, OFL hmtx-only derivative of the already audited LayoutFont; source/name/hash provenance is preserved with test evidence. Public sample font bytes remain unchanged.
+
+Increment17 introduces no runtime dependency, font source or asset license. Multi-code tests and the updated small sample reuse the same unchanged renamed OFL LayoutFont and owned geometry/pixels; Java remains isolated reader reference only. No raw-font/cache/archive duplicate or external upload service is added.

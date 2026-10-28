@@ -3605,7 +3605,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/PageModels.cs",
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics.",
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured.",
       "target_symbols": [
         "TextCode"
       ],
@@ -3632,6 +3632,22 @@
           "path": "scripts/acceptance_text_edit.py",
           "test_functions": [
             "published actual text replacement and independent oracles"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SeventeenthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Atomic",
+            "Copies",
+            "Limits",
+            "Reopen"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_multicode.py",
+          "test_functions": [
+            "independent glyph origins and real multicode files"
           ]
         }
       ],

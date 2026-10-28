@@ -6,7 +6,7 @@ using Ofdrw.Font;
 
 namespace Ofdrw.Tool;
 
-public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000,int MaxTextCharacters=4096,int MaxFontBytes=64*1024*1024,int MaxFonts=32);
+public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000,int MaxTextCharacters=4096,int MaxFontBytes=64*1024*1024,int MaxFonts=32,int MaxTextCodes=256);
 /// <summary>Supported page editing into a new single-document package. Pages are1-based;
 /// readers remain caller-owned. Cropping is a viewport change, never redaction.
 /// Declared signatures and unported document semantics reject instead of being silently lost.</summary>
@@ -27,7 +27,7 @@ public sealed class OfdEditor
     {
         ArgumentNullException.ThrowIfNull(source);this.limits=limits??new();merge=this.limits.Merge??new();
         if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||this.limits.MaxComponentInstances<=0||this.limits.MaxExpandedObjects<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
-        if(this.limits.MaxTextCharacters is <1 or >16384||this.limits.MaxFonts is <1 or >128||this.limits.MaxFontBytes is <1 or >256*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxTextCharacters is <1 or >16384||this.limits.MaxFonts is <1 or >128||this.limits.MaxFontBytes is <1 or >256*1024*1024||this.limits.MaxTextCodes is <1 or >1024)throw new ArgumentOutOfRangeException(nameof(limits));
         Signed(source);var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
         modified=modificationDate??DateOnly.FromDateTime(DateTime.UtcNow);metadata=source.Root.Documents[documentIndex].Info with{ModificationDate=modified,OriginalModificationDate=null};ValidateMetadata(metadata);
         for(var i=1;i<=count;i++)pages.Add(new(source,documentIndex,i));
@@ -113,14 +113,24 @@ public sealed class OfdEditor
     /// reflow or shrink. Conservative ink/advance overflow rejects atomically.</summary>
     public OfdEditor ReplaceText(int number,OfdId objectId,string text)
     {
-        ArgumentNullException.ThrowIfNull(text);if(text.Length>limits.MaxTextCharacters)throw new InvalidDataException("Replacement text character limit exceeded.");var selected=SelectObject(number,objectId);var composition=Composition(selected.Page);
-        if(composition.Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed pieces requires Build/reopen/inspect first.");var id=TextReplacement.ValidateSource(selected.Object);var catalog=selected.Page.Reader.GetPageResources(selected.Page.Number,selected.Page.Document);_=catalog.GetFont(id);var path=catalog.Get(id).DataPath??throw new NotSupportedException("Replacement requires an embedded font; fallback is unsupported.");
+        ArgumentNullException.ThrowIfNull(text);return ReplaceTextCore(number,objectId,[text],false);
+    }
+    /// <summary>Atomically replace all TextCode contents in source order. Count must
+    /// match. Optional X/Y retain previous-anchor inheritance, including empty codes;
+    /// all spacing is remeasured. No run insertion, paragraph reflow or shaping.</summary>
+    public OfdEditor ReplaceTextCodes(int number,OfdId objectId,IReadOnlyList<string> texts)=>ReplaceTextCore(number,objectId,texts,true);
+    private OfdEditor ReplaceTextCore(int number,OfdId objectId,IReadOnlyList<string> texts,bool multiple)
+    {
+        ArgumentNullException.ThrowIfNull(texts);var count=texts.Count;if(count<1||count>limits.MaxTextCodes)throw new InvalidDataException("Replacement TextCode count limit exceeded.");var snapshot=new string[count];long characters=0;
+        for(var i=0;i<count;i++){snapshot[i]=texts[i]??throw new ArgumentException("Replacement TextCode content must not be null.");characters+=snapshot[i].Length;if(characters>limits.MaxTextCharacters)throw new InvalidDataException("Combined replacement text character limit exceeded.");}
+        var selected=SelectObject(number,objectId);var composition=Composition(selected.Page);
+        if(composition.Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed pieces requires Build/reopen/inspect first.");var id=TextReplacement.ValidateSource(selected.Object,multiple,limits.MaxTextCodes,count);var catalog=selected.Page.Reader.GetPageResources(selected.Page.Number,selected.Page.Document);_=catalog.GetFont(id);var path=catalog.Get(id).DataPath??throw new NotSupportedException("Replacement requires an embedded font; fallback is unsupported.");
         if(operations>=limits.MaxOperations)throw new InvalidDataException("Editor operation limit exceeded.");var key=(selected.Page.Reader,path);var fresh=!replacementFonts.TryGetValue(key,out var font);var length=0;
         if(fresh)
         {
             if(replacementFonts.Count>=limits.MaxFonts||replacementFontBytes>=limits.MaxFontBytes)throw new InvalidDataException("Replacement font cache limit exceeded.");var data=selected.Page.Reader.ReadPart(path,Math.Min(32*1024*1024,limits.MaxFontBytes-replacementFontBytes));length=data.Length;font=SfntFont.Load(data);
         }
-        var measured=TextReplacement.Measure(selected.Object,text,font!,Math.Max(0,limits.MaxOperationWork-work-selected.Count-1));var result=composition.ReplaceText(selected.Ordinal,measured.Replacement);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1+measured.Work);
+        var measured=TextReplacement.Measure(selected.Object,snapshot,font!,Math.Max(0,limits.MaxOperationWork-work-selected.Count-1));var result=composition.ReplaceText(selected.Ordinal,measured.Replacement);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1+measured.Work);
         if(fresh){replacementFonts.Add(key,font!);replacementFontBytes+=length;}return this;
     }
     /// <summary>Override selected source graphic appearance without changing shared

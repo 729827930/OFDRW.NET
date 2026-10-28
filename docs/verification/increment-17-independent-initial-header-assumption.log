@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/OFDRW.NET/artifacts/local-increment-17/independent/geometry_pdf_checks.py", line 72, in <module>
+    assert len(actual)==len(wanted);error=max((abs(a-b)for(_,p),(_,q0)in zip(actual,wanted)for a,b in zip(p,q0)),default=0);assert error<1e-10,error;logical.append(''.join(t for t,p in actual));pdfErrors.append({'glyphs':len(actual),'maxOriginErrorMm':error,'actual':[{'text':t,'originMm':p}for t,p in actual]})
+                                                                                                                                   ^^^^^^^^^^^
+AssertionError: 8.74499999999999
