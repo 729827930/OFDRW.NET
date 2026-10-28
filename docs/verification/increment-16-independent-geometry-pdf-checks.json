@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "geometryAndMetrics": [
+    {
+      "page": 1,
+      "fontScope": "A",
+      "text": "A中 A",
+      "measuredDeltaX": [
+        3.6479999999999997,
+        6.0,
+        1.344
+      ],
+      "fontToolsExpected": [
+        3.6479999999999997,
+        6.0,
+        1.344
+      ],
+      "fontBytesExact": true,
+      "controlPoints": 60,
+      "maxWorldErrorMm": 1.4210854715202004e-14
+    },
+    {
+      "page": 2,
+      "fontScope": "B",
+      "text": "AA",
+      "measuredDeltaX": [
+        6.648
+      ],
+      "fontToolsExpected": [
+        6.648
+      ],
+      "fontBytesExact": true,
+      "controlPoints": 36,
+      "maxWorldErrorMm": 0
+    },
+    {
+      "page": 3,
+      "fontScope": "A",
+      "text": "",
+      "measuredDeltaX": [],
+      "fontToolsExpected": [],
+      "fontBytesExact": true,
+      "controlPoints": 0,
+      "maxWorldErrorMm": 0
+    }
+  ],
+  "exactLogicalToUnicode": [
+    "OFDRW.NETA中 A",
+    "OFDRW.NETAA",
+    "OFDRW.NET"
+  ],
+  "independentlyAuthoredReferenceBPixelIdentity": {
+    "native": true,
+    "pdftocairo": true,
+    "pdftoppm": true
+  },
+  "referenceScope": "IndependentFontTools advances+rawXML text edit; existing product native/PDF render paths replayed, no standalonefontengine/completevisualparityclaim.",
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B.pdf"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-page2-native.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B-native.png"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited-pdftocairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B-pdftocairo"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "2",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/text-own-edited-pdftoppm"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/reference-B-pdftoppm"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ]
+}

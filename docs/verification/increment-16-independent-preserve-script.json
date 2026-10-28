@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scriptSHA256": "7cf938d552714a613e1af9b4afbc3a8e3d410f45bac7765349f388850e7ce7a1",
+  "originalArchiveSHA256": "859d99dd05221c4f21b3f0485e0d7e9e73f390f8b648e71b65eaa76a10f35f0c",
+  "originalArchiveUnchanged": true,
+  "all527HistoricalEntryHashesUnchanged": true,
+  "manifestHashesVerified": true,
+  "original4AcceptedHalfwidthOFDsRetained": true,
+  "final8RefusalsRetained": true,
+  "originalAlphaFailureAndOldRichNativeFalseRetained": true,
+  "newTextBoundedAcceptanceOnly": true,
+  "gitMetadataLookupStubOnly": "18c199a41538e54e6ea88edb71def3b33ce44cd1",
+  "noActualGitNetworkInstallOrProductSampleMutation": true,
+  "command": [
+    "python3",
+    "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/preserve-sandbox/scripts/preserve_text_samples.py",
+    "--work-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-16/text-edit-verified",
+    "--rich-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-16/rich-regression",
+    "--independent-dir",
+    "/workspace/OFDRW.NET/artifacts/local-increment-16/independent"
+  ],
+  "result": {
+    "priorEntriesPreserved": 527,
+    "manifestFiles": 59,
+    "archiveEntries": 587,
+    "richVisualPassed": false,
+    "nativeAllByteExact": false,
+    "archiveSHA256": "9f30328d616763f9ddffd9d7ae09a2fc2d4b8aabfc75bfa845a6242d54605c01"
+  }
+}

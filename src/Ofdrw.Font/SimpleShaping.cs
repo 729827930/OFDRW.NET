@@ -20,8 +20,8 @@ public sealed partial class SfntFont
         foreach (var rune in text.EnumerateRunes())
         {
             var cp = rune.Value;
-            if (!(cp is >= 0x20 and <= 0x24f or >= 0x3000 and <= 0x303f or >= 0x3400 and <= 0x9fff or >= 0xff00 and <= 0xffef or >= 0x20000 and <= 0x323af) ||
-                Rune.GetUnicodeCategory(rune) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format)
+            if (!(cp is >= 0x20 and <= 0x24f or >= 0x3000 and <= 0x303f or >= 0x3400 and <= 0x9fff or >= 0xff01 and <= 0xff60 or >= 0xffe0 and <= 0xffe6 or >= 0x20000 and <= 0x323af) ||
+                Rune.GetUnicodeCategory(rune) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format or UnicodeCategory.Control)
                 throw new NotSupportedException("Simple shaping does not support this script, combining mark or format character.");
             var id = GetGlyphId(cp); if (id == 0) throw new NotSupportedException($"Font has no glyph for U+{cp:X}.");
             glyphs.Add(new(id, position, rune.Utf16SequenceLength, 0, 0, 0)); position += rune.Utf16SequenceLength;

@@ -1,0 +1,238 @@
+{
+  "reviewer": "Independent gpt-6.1-sol, read-only product/Git review",
+  "baseCommit": "18c199a41538e54e6ea88edb71def3b33ce44cd1",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "boundedScopeSignoff": true,
+  "outstandingActionableFindings": [],
+  "resolvedFinding": {
+    "severity": "P2",
+    "discovery": "Reviewer found replacementFF00–FFEFadmittedhalfwidthKana/Hangul. All4actualembeddedglyphinputs accepted byinitialcompiledCLI;4plans/OFDs retained. Parent separately reproduced sameexistingSimpleShapingrootrange andfixedit.",
+    "fix": "Align FlowselectedFF01–FF60/FFE0–FFE6andControlrejection. Glyph/metric/outline math is unchanged.",
+    "before": "halfwidth-prefixed.json",
+    "after": "halfwidth-final.json",
+    "initialCompiledExecutableArchived": false,
+    "evidenceLimit": "Pre-fix evidence is actualacceptedOFDs+recordedcommands,notpretended archivedpre-fixbinary."
+  },
+  "independentChecks": {
+    "initialReplacementFixedSuite": {
+      "passed": 233,
+      "junit": "tests.xml"
+    },
+    "finalRelatedShapingFixedSuite": {
+      "passed": 234,
+      "total": 234,
+      "junit": "tests-final.xml",
+      "log": "tests-final.log"
+    },
+    "final8Negatives": {
+      "report": "halfwidth-final.json",
+      "replaceText": 4,
+      "fontProbeShape": 4,
+      "handledExit": 1,
+      "noOutputOrStdout": true
+    },
+    "cacheGeometryAtomicity": {
+      "report": "text-api-checks.json",
+      "typedRefusals": 14,
+      "positiveEntriesTwoReadersSameCanonicalFontPath": 2,
+      "hmtxBAdvance": 6.648,
+      "hmtxAAdvance": 3.6479999999999997,
+      "sourceCTM": [
+        0.98,
+        0.12,
+        0.1,
+        0.95,
+        2,
+        0.2
+      ],
+      "HScale": 1.2,
+      "emptyClearNoDelta": true,
+      "deterministicBuild": true,
+      "laterCropAffineRefusalAtomic": true,
+      "fontBytesCountTextWorkCaps": true,
+      "freshFailedFontNoEntryCommit": true
+    },
+    "FontToolsAndPDF": {
+      "report": "geometry-pdf-checks.json",
+      "controlPoints": 96,
+      "maxWorldErrorMm": 1.4210854715202004e-14,
+      "negativeDetWorldAndPageQuarterturn": true,
+      "sourceFontBytesExact": true,
+      "literalLogicalToUnicode": [
+        "OFDRW.NETA中 A",
+        "OFDRW.NETAA",
+        "OFDRW.NET"
+      ],
+      "independentFontToolsRawXMLReferenceBThenExistingNativeCairoSplashByteExact": true,
+      "referenceLimit": "Referenceadvances/rawXMLareindependentlyauthored;renderingusesexistingproductnative/PDFpathsandexternalCairo/Splash,noindependentfullfontengineparityclaim."
+    },
+    "positiveVersionDistinction": "PositiveAPI/geometry/referencechecksranpackagedbeforeSimpleShaping-onlyrootfix;final234and8negativechecksranpackaged-final. Tool/Core/Reader/CLI byteidentical;Fontbinarydiffers. Metrics/outline sourcehashes match proposalbeforeimplementation. No falseclaimallpositiveprobesrerunfinal.",
+    "preservation": "preserve-script.json"
+  },
+  "publishedVersionEvidence": {
+    "initialVsFinalRelevantDLLsSame": {
+      "Ofdrw.Tool.dll": true,
+      "Ofdrw.Core.dll": true,
+      "Ofdrw.Reader.dll": true,
+      "Ofdrw.Cli.dll": true,
+      "Ofdrw.Font.dll": false
+    },
+    "metricsOutlineSourcesMatchProposal": {
+      "src/Ofdrw.Font/SfntFont.cs": true,
+      "src/Ofdrw.Font/Outlines.cs": true
+    }
+  },
+  "parentEvidenceReadNotIndependentlyRerun": {
+    "freshPublishedChecks": 23,
+    "actualTextChecks": 33,
+    "independentlyParsedBaselineMaxErrorMm": 1.4210854715202004e-14,
+    "newFreeTypeCjkPixels": {
+      "native": {
+        "grayThreshold": 128,
+        "iou": 0.9929808142255498,
+        "outsideOnePixelFraction": 0.0
+      },
+      "pdftocairo": {
+        "grayThreshold": 128,
+        "iou": 0.9883122954651706,
+        "outsideOnePixelFraction": 0.0
+      },
+      "pdftoppm": {
+        "grayThreshold": 128,
+        "iou": 0.9604051565377533,
+        "outsideOnePixelFraction": 0.0
+      }
+    },
+    "java": "pinned originalreader/font/ImageIOonly,notfullJavarendering",
+    "oldEditCompositionObjectsAppearanceChecks": [
+      78,
+      69,
+      38,
+      33
+    ],
+    "richFunctionalCommands": 28,
+    "richOverallPassed": false,
+    "literalReadmeCommands": "ParentexecutedknowncommandsandverifiedbyteidenticalOFD/PDF;initialSDK-XDGsetupfailureoccurredbeforeapp,noappoutput."
+  },
+  "publicSampleAudit": {
+    "path": "samples/documents/text-edit",
+    "totalBytes": 249847,
+    "manifestedFiles": 6,
+    "allDeclaredHashesSizesVerified": true,
+    "fontProgramSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+    "embeddedSourceAndEditedOFDExactFontHashes": {
+      "source.ofd": [
+        "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+      ],
+      "edited.ofd": [
+        "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+      ]
+    },
+    "fullOFLAndAdobeNoticeRetained": true,
+    "noExtraRawFontCacheOrArchive": true,
+    "allFilesSHA256": {
+      "FONT-LICENSE.txt": "67faf89e7d783ef74e36588a84139ee91186f3be3e70d37181fa920ed209facc",
+      "README.md": "53a29988905863353f6e31d6fa101ab2ab765679ffb5a262d59a661b2b530cb0",
+      "edit-plan.json": "3d06eae38a0b01e76599009e921707ff4b05ffe7342d202767165c71cbab7890",
+      "edited.ofd": "f4b405af09ad61b9aec7f74885038f1e13fba4e14437e0257e488d176845fcf7",
+      "edited.pdf": "d592ddb4743673b803e34349f9c046f9103dfc8efa4acb696236de3638f4183a",
+      "manifest.json": "63114ea84e5973696c2e0205744b8f31827f42c6bf0e288fae62c9099bcc2604",
+      "preview.png": "5428d94139b2d5aaa8e6ec718a44c07f6569d454da9e3337dede738bc6d49b3e",
+      "source.ofd": "fae0cebd1a5754ce8417da6fdca174d711e71f8d117bce01ea9906698a8b7a09"
+    },
+    "authorisedForTrackingByUser": true,
+    "reviewerGitTrackingRemoteQueryOrUpload": false,
+    "qualification": "Filesystem/license/hash/readmeauditcompleted;actualGittracking/commit/remoteSHA/filehashverificationperformedlaterbyparent,nopreclaimhere."
+  },
+  "preservation": {
+    "passed": true,
+    "scriptSHA256": "7cf938d552714a613e1af9b4afbc3a8e3d410f45bac7765349f388850e7ce7a1",
+    "originalArchiveSHA256": "859d99dd05221c4f21b3f0485e0d7e9e73f390f8b648e71b65eaa76a10f35f0c",
+    "originalArchiveUnchanged": true,
+    "all527HistoricalEntryHashesUnchanged": true,
+    "manifestHashesVerified": true,
+    "original4AcceptedHalfwidthOFDsRetained": true,
+    "final8RefusalsRetained": true,
+    "originalAlphaFailureAndOldRichNativeFalseRetained": true,
+    "newTextBoundedAcceptanceOnly": true,
+    "gitMetadataLookupStubOnly": "18c199a41538e54e6ea88edb71def3b33ce44cd1",
+    "noActualGitNetworkInstallOrProductSampleMutation": true,
+    "command": [
+      "python3",
+      "/workspace/OFDRW.NET/artifacts/local-increment-16/independent/preserve-sandbox/scripts/preserve_text_samples.py",
+      "--work-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-16/text-edit-verified",
+      "--rich-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-16/rich-regression",
+      "--independent-dir",
+      "/workspace/OFDRW.NET/artifacts/local-increment-16/independent"
+    ],
+    "result": {
+      "priorEntriesPreserved": 527,
+      "manifestFiles": 59,
+      "archiveEntries": 587,
+      "richVisualPassed": false,
+      "nativeAllByteExact": false,
+      "archiveSHA256": "9f30328d616763f9ddffd9d7ae09a2fc2d4b8aabfc75bfa845a6242d54605c01"
+    }
+  },
+  "documentationReview": "FrozenINCREMENT16/README/VALIDATION/REVIEW/MIGRATION/ARCHITECTURE/DEPENDENCIES align selectedstrictsource/font/script/geometry/cachecontracts,conservativefalseoverflow,honestlazycachewarm,noimplicittracking/fallback/reflow,234/23/33vsreviewcounts,ownOFLhmtxderivativeprovenance,59manifest+manifest/587entries/all527oldpayloadhashes,retainedfalsevisualgates,andpostcommitdeliverytiming.",
+  "reviewerSetupFailure": {
+    "log": "text-api-checks-initial-selector-failure.log",
+    "reason": "OwnharnessSingleassumedoneTextObjectaftertemplateflatten;changedselectortomainSize5. Productcontrolsbeforeselectorhadpassed;correctedharnesscomplete14refusal/geometryreportsretained.",
+    "classification": "Reviewerfixtureselectorfailure,notproductfailure."
+  },
+  "limitations": [
+    "OriginalnativeTTF3pixel/max13exactdiagnosticremainsfalse.",
+    "Originalrich-wideSplash1xIoU.9430892125931396<.95remainsfalse;newCJKfixturedoesnotreplaceoldref/gate.",
+    "No fullOFD/JavaAPI/content/annotation/typography/color/script/graphics/signatureparity.",
+    "No Windows/macOS/GUIcopy-selection/taggedPDFUA/screenreaderacceptance.",
+    "No newpagination/rastertuning/codecprobes,network/install/Libraryattempt,orpersonal/businessrepositoryaccess.",
+    "Reviewerdoesnotpreclaimparentfuturecommit/fullrestore/privatepushoractualremoteassetavailability."
+  ],
+  "sourceSHA256": {
+    "src/Ofdrw.Tool/TextReplacement.cs": "9267b84b5381284a63e613fd37daaf26533c163d233fd38c67f53de3619c898c",
+    "src/Ofdrw.Tool/PageComposition.cs": "3e8836a2b419e89f0a993bcd050e5dcc3adf190ec973db20592356c9d742ac18",
+    "src/Ofdrw.Tool/OfdEditor.cs": "571ced0a8f31ef5437cb0b1a0cd39a516d1e192b6cf6ba59dccba46b7b740d5e",
+    "src/Ofdrw.Tool/ObjectAppearance.cs": "7490547b2aa354bb44470ca3985f091c29775e3194751f93e06dc6356eeabc86",
+    "src/Ofdrw.Tool/OfdMerger.cs": "6efe1e680680de7678747c88e810bd5db1f7b5a17c71208e738fc9b15e73550c",
+    "src/Ofdrw.Font/SimpleShaping.cs": "f0db21bdd5f207f2f07f8075db37d757eb29c5e5bfe71d9ca68423b98409afee",
+    "src/Ofdrw.Font/SfntFont.cs": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029",
+    "src/Ofdrw.Font/Outlines.cs": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7",
+    "src/Ofdrw.Font/CffOutlines.cs": "e5acaf6db77f60a9b6260666cab0576a0ff38b3d6b6f4bf06c6e02c3d7eae47b",
+    "src/Ofdrw.Core/OfdXml.cs": "f3f9e648c644635249563772430426e691d7ec80a539b8db7af87524d910513a",
+    "src/Ofdrw.Graphics/PageRasterizer.cs": "55e3dc387ce62d52884aff49f2017918f600e537a915115396bc5aa6e2566b7a",
+    "samples/Ofdrw.Cli/EditCommands.cs": "3aafa5775a0d9bc3232d0fdf3bc26d6f4be27ad5adb33d899c6ce1d347ed72ce",
+    "samples/Ofdrw.Cli/Program.cs": "c04f3e7d4771c0c8ed42e026e4621ab30bec7e059a727c9ba9f668d42c62bf06",
+    "tests/Ofdrw.Tests/SixteenthTests.cs": "545e1bf9825443875f8221440588bc42b30c54f06d54c37cab7251a710797502",
+    "scripts/acceptance_text_edit.py": "c40f85f64faba64ee191f6491e05be0a6599e63137fbfe49fd52e6d0f5de556e",
+    "scripts/preserve_text_samples.py": "7cf938d552714a613e1af9b4afbc3a8e3d410f45bac7765349f388850e7ce7a1"
+  },
+  "documentationSHA256": {
+    "README.md": "9ef8a24e00931c9d6fcaeca402e5ff45af917f00af8fb8e1a1fb3b2704e0fe9f",
+    "docs/INCREMENT-16.md": "67fedbef39137603e03e0e48717b5a0abbdcb8eebf544b51cfa80d23d832bc11",
+    "docs/VALIDATION.md": "dc53ed17ed1a3e74da5fb4152a47dd22b35679ba8d4b9a731287bd65dc03eda5",
+    "docs/REVIEW.md": "c625586307f9f0c3bf9118aef9f135f2d678258f21642188d8020a6f95b9991e",
+    "docs/MIGRATION.md": "a3b2b0c01054db41bb982c8851ac9e3683f1f770725bd5ac25f250786d669a41",
+    "docs/ARCHITECTURE.md": "7ef97939a75bf2e3d2b9c5a43a218eebf4960d1d522faaae8263351e19d8b62f",
+    "docs/DEPENDENCIES.md": "9695ae4bd868120adf1022cc54a0ed49b54077e801be6b83e0dadf477e981bba"
+  },
+  "publishedPath": "/workspace/OFDRW.NET/artifacts/local-increment-16/packaged-final/published",
+  "publishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "7503c002d135d615962af200158f7a9d2217c92568e721fde336a63e9b26b43f",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "73730846282f62f385416a53a82ab0722b3da2c76ea218b5c9f018a9aaaabb14",
+    "Ofdrw.Core.dll": "5ac721f1a7234e1ce7ec24da4ecc550787013a0f4102b6fab8d710e39fedf10b",
+    "Ofdrw.Font.dll": "90ce1b96993243bdb7e2d2604ddfeaeb385df0954bf2b8357e354011d37d39fa",
+    "Ofdrw.Graphics.dll": "6006d224a5e3ff3503a0d6e42f1bf9a3ac4cbbf1f30d270eaa43f90da794686a",
+    "Ofdrw.Imaging.dll": "f7fe4e0228d56ecf4e582fc3ee86ad5db9f6b8e7f29ec1dddd4b0956834ed184",
+    "Ofdrw.Layout.dll": "3cff72eda33cba404c296467fc994c43d0abf9cbf1603668934578673abc49b9",
+    "Ofdrw.Packaging.dll": "b76132662ab5ab2861de19581ab987663f90664ad970ab67965ba4be4c838924",
+    "Ofdrw.Reader.dll": "7082de60536e0561d078b1730165145ccd6f0996fdedea597fafc2ed6d3aad38",
+    "Ofdrw.Tool.dll": "43bf660864bda348c9305afaa7e11c4de6801db4f00042e9227e4e38e6f2fb1f",
+    "Ofdrw.Writer.dll": "06d4f8c0665f8fa9abd5f4a8b6467e60096049c9df32b8d1c41fdeb204250a70"
+  },
+  "noProductGitNetworkInstallUnrelatedProjectEdits": true
+}

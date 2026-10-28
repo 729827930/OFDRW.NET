@@ -2,7 +2,13 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment15 current appearance acceptance
+## Increment16 current measured-text acceptance
+
+Final234/234 plus23fresh publish checks pass. New33step actual CJK/OFD/PDF flow checks measured scalar advances/HScale/baselines, literal ToUnicode, unchanged font/image resources, FreeType/Cairo/Splash/native and pinned Java reader. NewCJKIoU native.99298/Cairo.98831/Splash.96041 satisfy original gray128/.95/outside1px.005 gates, outside0. OriginalwideSplash.943089 remainsfalse; extraTTFnative3pixels/max13remainsfalse. The old references/budgets/render algorithms are unchanged.
+
+Independent sourceCTM/HScale/negativeworld96FontTools controls, two-reader font cache separation, rawXMLreference render equivalence, script/cache/work/fit refusals and exact Unicode are retained in increment16verification. The original halfwidth accepted outputs, final refusal and a separate README SDK-XDG setup failure are preserved. Tracked small public samples and README commands are verified; source generation/rights are in samples/documents/text-edit. Windows/macOS/GUI/PDFUA/fullmodule/shaping/signature acceptance is not implied. No Library attempt.
+
+## Increment15 historical appearance acceptance
 
 Release226/226 plus23fresh published-apphost checks pass. New actual33check workflow covers CJK two-page output, palette/defaultGRAY16/Relative DrawParam inheritance, fill/stroke/object alpha and image alpha, source-coordinate pen width, explicit RGB resource, copied-page divergence and rotation. Strict PDF/ToUnicode/Java and analytic native/Cairo/Splash pixel regions independently verify actual output. Strict malformed/unsupported/null/unknown fields, mixed IDs, input/protected-output immutability fail safely. See [scope](INCREMENT-15.md) and increment15verification reports for final independent/recovery evidence.
 

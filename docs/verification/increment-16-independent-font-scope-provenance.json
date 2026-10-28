@@ -1,0 +1,36 @@
+{
+  "source": "Existing audited renamed OFL LayoutFont, not newlydownloadedasset.",
+  "sourceFixtureSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "sourceCopyrightAndFullOFL": "tests/Ofdrw.Tests/Fixtures/LayoutFont/{COPYRIGHT.txt,OFL.txt}",
+  "derivative": "ScopeB uses FontTools test-only to add500to glyphA hmtxadvance andrename nameIDs1/4/6+CFF font/family/fullname toOfdrwIndependentScopeB; notices0/13/14preserved; embeddedinsideownedOFDonly,noextra rawfontfile.",
+  "records": [
+    {
+      "scope": "A",
+      "embeddedBytes": 118608,
+      "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+      "unicodeNames": {
+        "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+        "1": "Ofdrw Layout CJK",
+        "4": "Ofdrw Layout CJK Regular",
+        "6": "OfdrwLayoutCJK-Regular",
+        "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+        "14": "http://scripts.sil.org/OFL"
+      },
+      "glyphAAdvance": 608
+    },
+    {
+      "scope": "B",
+      "embeddedBytes": 118508,
+      "sha256": "7938f5fa8b83072033b3e808504038d50cb4123f2be9d1d6717181c1ac340875",
+      "unicodeNames": {
+        "0": "© 2014-2021 Adobe (http://www.adobe.com/).",
+        "1": "OfdrwIndependentScopeB",
+        "4": "OfdrwIndependentScopeB",
+        "6": "OfdrwIndependentScopeB",
+        "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+        "14": "http://scripts.sil.org/OFL"
+      },
+      "glyphAAdvance": 1108
+    }
+  ]
+}

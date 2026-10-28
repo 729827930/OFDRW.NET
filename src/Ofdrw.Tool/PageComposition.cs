@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
@@ -63,9 +63,29 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         edits[ordinal]=edits.TryGetValue(ordinal,out var current)?current.Then(patch):patch;
         return this with{Pieces=[piece with{ObjectAppearances=edits}]};
     }
+    internal PageComposition ReplaceText(int ordinal,TextReplacement replacement)
+    {
+        if(Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed page pieces requires Build/reopen/inspect first.");
+        var piece=Pieces[0];var edits=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value)??[];edits[ordinal]=replacement;return this with{Pieces=[piece with{TextReplacements=edits}]};
+    }
+    internal long TextValidationWork=>Pieces.Sum(p=>p.TextReplacements?.Values.Sum(v=>(long)v.SourceHull.Count)??0);
+    internal void ValidateTextFits()
+    {
+        static bool Contains(Box b,Point p)=>double.IsFinite(p.X)&&double.IsFinite(p.Y)&&p.X>=b.X&&p.Y>=b.Y&&p.X<=b.X+b.Width&&p.Y<=b.Y+b.Height;
+        foreach(var piece in Pieces)if(piece.TextReplacements!=null)foreach(var(ordinal,replacement)in piece.TextReplacements)
+        {
+            var world=piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
+            foreach(var point in replacement.SourceHull)
+            {
+                var p=world.Transform(point);
+                if(!Contains(Area.PhysicalBox!.Value,p)||Area.ApplicationBox is{}app&&!Contains(app,p)||piece.Viewports.Any(v=>!Contains(v,p)))throw new NotSupportedException("Replacement would be clipped by the current physical/application/source viewport; reflow is unsupported.");
+            }
+        }
+    }
     internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits)
     {
         if(pages.Count<1||pages.Count>limits.MaxPages)throw new InvalidDataException("Composition page count limit exceeded.");
+        if(pages.Sum(p=>p.TextValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement validation work limit exceeded.");foreach(var page in pages)page.ValidateTextFits();
         var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
         foreach(var page in pages)foreach(var piece in page.Pieces)
         {
@@ -108,7 +128,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             foreach(var piece in page.Pieces)
             {
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
-                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
+                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
                 foreach(var source in sequence)
                 {
@@ -122,6 +142,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                         {
                             if(piece.ObjectTransforms?.TryGetValue(ordinal,out var edited)==true)world=edited;
                             if(piece.ObjectAppearances?.TryGetValue(ordinal,out var appearance)==true)appearance.Apply(xml,rgb);
+                            if(piece.TextReplacements?.TryGetValue(ordinal,out var replacement)==true)replacement.Apply(xml);
                         }
                         Transform(xml,piece,world);xml.SetAttributeValue("ID",Next());layer.Add(xml);
                     }

@@ -1,0 +1,43 @@
+{
+  "scope": "Self-generated public project sample, no personal or business data. MIT code/owned geometry and RGBpixels; unchanged embedded renamed OFL font. PDF has visible glyphForms+hiddenUnicode, no originalSFNTembedding claim.",
+  "fontSource": "tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+  "fontSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "generator": "tests/Ofdrw.Tests/SixteenthTests.cs Fixture +scripts/acceptance_text_edit.py",
+  "expectedPdfPages": 2,
+  "expectedLogicalText": [
+    "OFDRW.NET测试中文",
+    "OFDRW.NETNET中文"
+  ],
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4444,
+      "sha256": "67faf89e7d783ef74e36588a84139ee91186f3be3e70d37181fa920ed209facc"
+    },
+    {
+      "path": "edit-plan.json",
+      "bytes": 667,
+      "sha256": "3d06eae38a0b01e76599009e921707ff4b05ffe7342d202767165c71cbab7890"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 98970,
+      "sha256": "f4b405af09ad61b9aec7f74885038f1e13fba4e14437e0257e488d176845fcf7"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 32021,
+      "sha256": "d592ddb4743673b803e34349f9c046f9103dfc8efa4acb696236de3638f4183a"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 10756,
+      "sha256": "5428d94139b2d5aaa8e6ec718a44c07f6569d454da9e3337dede738bc6d49b3e"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 98734,
+      "sha256": "fae0cebd1a5754ce8417da6fdca174d711e71f8d117bce01ea9906698a8b7a09"
+    }
+  ]
+}

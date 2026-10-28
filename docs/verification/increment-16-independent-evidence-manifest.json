@@ -1,0 +1,139 @@
+{
+  "scope": "Reviewer-authoredreproduciblesources/reports;generatedsandbox/buildtreeexcluded;initialacceptedhalfwidthOFDsandfixednegativesretainedseparately;OFLtestmetricderivativeprovenancepreserved.",
+  "authoredSources": [
+    {
+      "path": "finalize_review.py",
+      "sha256": "253d4b8d77cc80abfe1fd14cc9e0a977ccdb308658814c8555a9c214b4c1ce2c"
+    },
+    {
+      "path": "geometry_pdf_checks.py",
+      "sha256": "629bd7e4d940a3415dfc9cd57a7158e575d61a78e062f86e3fb1de57b007e307"
+    },
+    {
+      "path": "halfwidth_replay.py",
+      "sha256": "0629e702a29260235aa5f390f43a3e28df1bfc4b2b31626c7ef9b0db7ac3a09c"
+    },
+    {
+      "path": "prepare_inputs.py",
+      "sha256": "9e839162be6a7179219ebbbeeea2e8a021630fb9f862c0522b0f58a246285d2e"
+    },
+    {
+      "path": "preserve_sandbox.py",
+      "sha256": "9b679ea545cdc2873550df766722f8997b4cd7203336cd6ad221beaaaafae8c2"
+    },
+    {
+      "path": "harness/Program.cs",
+      "sha256": "20409457f0657a7d933790e1b0f6c33fc9d6cd019ed49c5aa95c3531b11d49ad"
+    },
+    {
+      "path": "harness/Probe.csproj",
+      "sha256": "144952313cec9b11e3efc7e66da701e9d4a9419da201e9a91f2f2a8612fe1c74"
+    }
+  ],
+  "reports": [
+    {
+      "path": "final-review.json",
+      "sha256": "03db6b8469bc95d3b226a06634d8616b577fbc95e2b1424cc1fe224fb6826d9a"
+    },
+    {
+      "path": "font-scope-provenance.json",
+      "sha256": "7eeee5391e8200c4d484f57965d273668ee1cc9f55b36c6b9512e7f91267378b"
+    },
+    {
+      "path": "geometry-pdf-checks.json",
+      "sha256": "71c88f8ea908013cb4040dc4bfede157ec23fb5c2c159a0e1abad383dec2797b"
+    },
+    {
+      "path": "halfwidth-final-0.json",
+      "sha256": "f2218f00e739cd6370bdf565decf777eface36a270237ad178522a196c6eeb1d"
+    },
+    {
+      "path": "halfwidth-final-1.json",
+      "sha256": "ec3d743cb26b6ae046eca09144a462b3b34e71a7ee256435c6b28f5f017d53ca"
+    },
+    {
+      "path": "halfwidth-final-2.json",
+      "sha256": "21f559d73c85293e2079b227c218811289777dc2e0a860babb23cfe24c79af33"
+    },
+    {
+      "path": "halfwidth-final-3.json",
+      "sha256": "50305b713de71039b47dfc7e5bc06f93349bdd18e3870741ba919f87fcd61ba4"
+    },
+    {
+      "path": "halfwidth-final.json",
+      "sha256": "4fe822894fcb94f7b4cdfcbb21f5e232235c7019be84fd15e103399f00b5c367"
+    },
+    {
+      "path": "halfwidth-fixed.json",
+      "sha256": "cb45d670f0654d928225d6c8896ec9390ec8f486097a45a4f60315e796a5f67c"
+    },
+    {
+      "path": "halfwidth-prefixed-0.json",
+      "sha256": "f2218f00e739cd6370bdf565decf777eface36a270237ad178522a196c6eeb1d"
+    },
+    {
+      "path": "halfwidth-prefixed-1.json",
+      "sha256": "ec3d743cb26b6ae046eca09144a462b3b34e71a7ee256435c6b28f5f017d53ca"
+    },
+    {
+      "path": "halfwidth-prefixed-2.json",
+      "sha256": "21f559d73c85293e2079b227c218811289777dc2e0a860babb23cfe24c79af33"
+    },
+    {
+      "path": "halfwidth-prefixed-3.json",
+      "sha256": "50305b713de71039b47dfc7e5bc06f93349bdd18e3870741ba919f87fcd61ba4"
+    },
+    {
+      "path": "halfwidth-prefixed.json",
+      "sha256": "ab5abd985741e2fd74c7759a819d199bdf31a35b4a0afe59eb8b81d5cde810d1"
+    },
+    {
+      "path": "metric-expectations.json",
+      "sha256": "05d1b97fdc4a15adc5eadb9bbbcb4123cd9613c24cc205ac68afaa53d1fff41c"
+    },
+    {
+      "path": "preserve-script.json",
+      "sha256": "b077d19e49df544ce47bdc011ac1b3ab7731b3caac85153fc6a6f3e6024524eb"
+    },
+    {
+      "path": "proposal-review.json",
+      "sha256": "cae5856cea14adb7de18cc26372e8904ac31c5b2d12e34eea922eec74354bf01"
+    },
+    {
+      "path": "runtime-review.json",
+      "sha256": "2dbe753c654cc119a4c0a885f989b7dace66ba653034ef4135211372d23172bd"
+    },
+    {
+      "path": "text-api-checks.json",
+      "sha256": "c4407716ec684576a19af0889ab8ffa1055d3356a7d8533a9f0ad2015ba05109"
+    },
+    {
+      "path": "tests.xml",
+      "sha256": "6658347c8160a5051949298763d33ded2e81424578e1275495ebeffee0d99393"
+    },
+    {
+      "path": "tests-final.xml",
+      "sha256": "881f4bbc1b1178e95aac656b1d6a5b2b62fdd6e84557e2b4d5fcdefd107fcf05"
+    },
+    {
+      "path": "tests.log",
+      "sha256": "f531a1d9836ae2bfa832ff82a1efe04bfcdd0b6c3290b9d140d79e25083faaed"
+    },
+    {
+      "path": "tests-final.log",
+      "sha256": "1ff05a339605ea0726f920679a4d6a0abfaa25406b23b2c59bb3aba547a1e265"
+    },
+    {
+      "path": "text-api-checks.log",
+      "sha256": "500f757dc3ea58008cb88e9f1f24a747c80f012531ccfecb4ed10f34cd6911fc"
+    },
+    {
+      "path": "text-api-checks-initial-selector-failure.log",
+      "sha256": "60b1a732a2542876dd6acf17ae3c585c12886ba7085f3ccc1fae3c75192ba9a7"
+    },
+    {
+      "path": "geometry-pdf-checks.log",
+      "sha256": "bcec0d1728a59e5e2f5fdc4f754d405597f6cce66de70f9e47165af005e3e3a4"
+    }
+  ]
+}

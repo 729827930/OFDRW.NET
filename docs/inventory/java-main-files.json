@@ -3605,7 +3605,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/PageModels.cs",
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending.",
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics.",
       "target_symbols": [
         "TextCode"
       ],
@@ -3615,6 +3615,23 @@
           "test_functions": [
             "NestedPageText",
             "WriterRoundTrip"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixteenthTests.cs",
+          "test_functions": [
+            "Measured",
+            "Reject",
+            "Geometry",
+            "Composition",
+            "Budgets",
+            "Scalars"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_edit.py",
+          "test_functions": [
+            "published actual text replacement and independent oracles"
           ]
         }
       ],

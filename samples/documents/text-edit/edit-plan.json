@@ -1,0 +1,41 @@
+{
+  "modificationDate": "2026-10-28",
+  "metadata": {
+    "title": "OFDRW.NET public text-edit sample"
+  },
+  "operations": [
+    {
+      "action": "replace-text",
+      "page": 1,
+      "object": 8,
+      "text": "测试中文"
+    },
+    {
+      "action": "set-appearance",
+      "page": 1,
+      "object": 8,
+      "fill": [
+        130,
+        30,
+        70
+      ]
+    },
+    {
+      "action": "replace-text",
+      "page": 2,
+      "object": 13,
+      "text": "NET"
+    },
+    {
+      "action": "replace-text",
+      "page": 2,
+      "object": 14,
+      "text": "中文"
+    },
+    {
+      "action": "rotate",
+      "page": 2,
+      "degrees": 90
+    }
+  ]
+}

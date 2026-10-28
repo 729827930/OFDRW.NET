@@ -1,0 +1,89 @@
+{
+  "phase": "source/runtime complete, finaldocs/preservationpending",
+  "reviewer": "gpt-6.1-sol",
+  "noOutstandingActionableFindings": true,
+  "resolvedP2": "OverbroadFF00\u2013FFEFallowedhalfwidthKana/HanguldespiteLatin/Hanscope;nowFF01\u2013FF60andFFE0\u2013FFE6,relatedexistingSimpleShapingaligned+Controlrejection.",
+  "preFix": "halfwidth-prefixed.json with4acceptedoriginalOFDs retained; initialcompiledbinaries werenotcopied before rebuild, so evidenceis actualoutput+commands,notanarchivedprefixedexecutable.",
+  "finalHalfwidth": "halfwidth-final.json8handledrefusals/nostdoutoroutput",
+  "suite": {
+    "initialFixedReplacement": 233,
+    "finalRelatedShapeBoundary": 234,
+    "finalJUnit": "tests-final.xml"
+  },
+  "ownPositiveReports": {
+    "api": "text-api-checks.json",
+    "FontToolsGeometryPDF": "geometry-pdf-checks.json",
+    "scope": "These ran packaged before finalSimpleShaping-only change; Tool/Core/Reader/CLI bytesexactlymatch finalpublished.",
+    "samePathDifferentReaderFonts": 2,
+    "typedRefusals": 14,
+    "controlPoints": 96,
+    "maxWorldErrorMm": 1.4210854715202004e-14,
+    "sourceCTM": [
+      0.98,
+      0.12,
+      0.1,
+      0.95,
+      2,
+      0.2
+    ],
+    "HScale": 1.2,
+    "negativeDetWorldAndQuarterTurn": true,
+    "exactToUnicodeIncludingActualSpace": [
+      "OFDRW.NETA\u4e2d A",
+      "OFDRW.NETAA",
+      "OFDRW.NET"
+    ],
+    "independentFontToolsRawXMLReferenceBThenExistingRenderers": "native/Cairo/Splashpixelbyteexact;notindependentfullfontengineorcompletevisualparity"
+  },
+  "sourceSHA256": {
+    "src/Ofdrw.Tool/TextReplacement.cs": "9267b84b5381284a63e613fd37daaf26533c163d233fd38c67f53de3619c898c",
+    "src/Ofdrw.Tool/PageComposition.cs": "3e8836a2b419e89f0a993bcd050e5dcc3adf190ec973db20592356c9d742ac18",
+    "src/Ofdrw.Tool/OfdEditor.cs": "571ced0a8f31ef5437cb0b1a0cd39a516d1e192b6cf6ba59dccba46b7b740d5e",
+    "src/Ofdrw.Font/SimpleShaping.cs": "f0db21bdd5f207f2f07f8075db37d757eb29c5e5bfe71d9ca68423b98409afee",
+    "src/Ofdrw.Font/SfntFont.cs": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029",
+    "src/Ofdrw.Font/Outlines.cs": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7",
+    "src/Ofdrw.Font/CffOutlines.cs": "e5acaf6db77f60a9b6260666cab0576a0ff38b3d6b6f4bf06c6e02c3d7eae47b",
+    "samples/Ofdrw.Cli/EditCommands.cs": "3aafa5775a0d9bc3232d0fdf3bc26d6f4be27ad5adb33d899c6ce1d347ed72ce",
+    "tests/Ofdrw.Tests/SixteenthTests.cs": "545e1bf9825443875f8221440588bc42b30c54f06d54c37cab7251a710797502"
+  },
+  "relevantInitialVsFinalPublishedSame": {
+    "Ofdrw.Tool.dll": true,
+    "Ofdrw.Core.dll": true,
+    "Ofdrw.Reader.dll": true,
+    "Ofdrw.Cli.dll": true,
+    "Ofdrw.Font.dll": false
+  },
+  "originalMetricsOutlineSourceStillMatchesProposal": {
+    "src/Ofdrw.Font/SfntFont.cs": true,
+    "src/Ofdrw.Font/Outlines.cs": true
+  },
+  "publishedFinalSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "7503c002d135d615962af200158f7a9d2217c92568e721fde336a63e9b26b43f",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "73730846282f62f385416a53a82ab0722b3da2c76ea218b5c9f018a9aaaabb14",
+    "Ofdrw.Core.dll": "5ac721f1a7234e1ce7ec24da4ecc550787013a0f4102b6fab8d710e39fedf10b",
+    "Ofdrw.Font.dll": "90ce1b96993243bdb7e2d2604ddfeaeb385df0954bf2b8357e354011d37d39fa",
+    "Ofdrw.Graphics.dll": "6006d224a5e3ff3503a0d6e42f1bf9a3ac4cbbf1f30d270eaa43f90da794686a",
+    "Ofdrw.Imaging.dll": "f7fe4e0228d56ecf4e582fc3ee86ad5db9f6b8e7f29ec1dddd4b0956834ed184",
+    "Ofdrw.Layout.dll": "3cff72eda33cba404c296467fc994c43d0abf9cbf1603668934578673abc49b9",
+    "Ofdrw.Packaging.dll": "b76132662ab5ab2861de19581ab987663f90664ad970ab67965ba4be4c838924",
+    "Ofdrw.Reader.dll": "7082de60536e0561d078b1730165145ccd6f0996fdedea597fafc2ed6d3aad38",
+    "Ofdrw.Tool.dll": "43bf660864bda348c9305afaa7e11c4de6801db4f00042e9227e4e38e6f2fb1f",
+    "Ofdrw.Writer.dll": "06d4f8c0665f8fa9abd5f4a8b6467e60096049c9df32b8d1c41fdeb204250a70"
+  },
+  "publicSampleFilesystemAudit": {
+    "group": "samples/documents/text-edit",
+    "totalBytes": 249847,
+    "manifestFilesVerified": 6,
+    "fontFixtureHashVerified": true,
+    "fullOFLAdobeNotice": true,
+    "noRawFontArchiveCacheCopy": true,
+    "readmeScopeReproLinksReviewed": true,
+    "reviewerGitTrackingOrRemoteQuery": false
+  },
+  "reviewerSetupFailure": "InitialownharnessSingle()assumedoneTextObjectaftertemplateflatten;correctedtargetSize5,initialselectorfailurelogretained,notproductfailure.",
+  "oldNativeTTFExactAndRichSplashPassed": false,
+  "noPaginationRasterTuningCodecProbesOrProductGitNetworkEdits": true
+}

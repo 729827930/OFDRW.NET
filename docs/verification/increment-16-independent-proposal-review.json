@@ -1,0 +1,32 @@
+{
+  "reviewer": "gpt-6.1-sol read-only product/Git",
+  "stage": "proposal only; no currentimplementation/runtimeacceptance",
+  "baseCommitParentSupplied": "18c199a",
+  "pinnedSemantics": {
+    "contentSetter": "text/TextCode.java41\u201344 replaces text only, leavespositionattrs untouched",
+    "positionOrigin": "TextCode.java69\u2013149 optionalX/Y inherit;selectedsingleexplicitX/Yscope avoidsambiguity",
+    "delta": "TextCode.java152\u2013209 previouscharacter displacement;missingDeltaXmeanszero,notfontmeasurement",
+    "managedReplacement": "Explicitremeasurement is bounded adaptation, notsameasupstreamsetContentparity"
+  },
+  "reviewRisks": [
+    "DiscardoldDeltaX andforbiddenDeltaY/CGTransform;emitmeasuredNscalarminus1plainadvancevalues;emptyclearremovesadvancesandkeepsoneTextCode.",
+    "HScale appliesexactlyonce toglyphX andhmtxadvance;usehmtxoriginadjustedactualoutlines,yflip,size/upm,originalCTM+Boundary thenobject/pageworld.",
+    "Conservativeinkcontrolhull includesnegativeLSB/overhang,whitespaceadvanceandbothbaselineendpoints,notadvancewidthalone;conservativefalseoverflow shouldbedocumented.",
+    "Definecurrentviewportvalidation timing explicitly forlatercrop/worldedit;onlyclaimnoclipforvalidatedreplacementstate.",
+    "Fontcache keyReader+canonicalpart;freshfontparseandboundedinputbeforecopy;stagepatch/cache/workcommitaftervalidation;considerCFFinternalcache mutation onfailedreplacement.",
+    "StrictinvalidUTF16/category/script/missingglyph/marks/controls/format/BiDi refusal independentofVisible/Alpha.",
+    "Originalsourceandreadersstayunchanged;copy-on-write replacements,lastfullreplacementwins,duplicatesdiverge;MaxOperationWork/char/fontbytes/fontcountcaps.",
+    "DocumentunshapedLatin/Han,noGSUB/kern/auto-fit/wrap/fallback;existingnativeTTF/richSplashfalseunmodified."
+  ],
+  "trackedSamplesAuthorization": "Parent/userauthorizedsmallowned/OFLtrackedOFDPDFsamplegroupwithREADME/repro,noLibraryretry/newuploadservice;reviewerhasnotchangedGitorsamples.",
+  "sourceSHA256": {
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/text/TextCode.java": "64758bacdd98cd5aef84a6ca44f9ba1f414877dca886a58414257bb0d5aa53ec",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/text/text/CT_Text.java": "5c556bd8fe6d2a998ce365cee1ad48e3983c733c63ec91630928690625dff2d1",
+    "/workspace/OFDRW.NET/src/Ofdrw.Core/PageModels.cs": "927e0ec4e25cc47efde19b77c3cf7ae3c8d35ff56e73b6b290f603c689c7236f",
+    "/workspace/OFDRW.NET/src/Ofdrw.Font/SfntFont.cs": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029",
+    "/workspace/OFDRW.NET/src/Ofdrw.Font/Outlines.cs": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/PageComposition.cs": "1c32057663cfdedcbaa8eedb5dfa3408eecfe1f2b6ef73114982566d041c0207",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdEditor.cs": "86505ef0366f117e2f0030caa7ae6bbc28f91673876be2cf9d2ca24f95310fb4"
+  },
+  "noProductGitNetworkInstallOtherProjectAccess": true
+}

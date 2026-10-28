@@ -1,0 +1,8 @@
+# Reviewer-authored exact four-input regression; repository MIT license.
+import argparse,json,os,subprocess
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--cli',required=True);p.add_argument('--source',required=True);p.add_argument('--font',required=True);p.add_argument('--work',required=True);a=p.parse_args();w=Path(a.work);w.mkdir(parents=True,exist_ok=True);env=dict(os.environ,DOTNET_ROOT='/workspace/.toolchains/dotnet');records=[]
+for i,text in enumerate(['ｶ','ﾡ','ｶﾞ','ﾾ']):
+ plan=w/f'halfwidth-final-{i}.json';plan.write_text(json.dumps({'operations':[{'action':'replace-text','page':1,'object':8,'text':text}]},ensure_ascii=False));dest=w/f'halfwidth-final-{i}.ofd';cmd=[a.cli,'edit-ofd',str(plan),str(dest),a.source];r=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=30);assert r.returncode==1 and not dest.exists()and'Unhandled exception'not in r.stderr;records.append({'entry':'ReplaceText','text':text,'exit':r.returncode,'noOutput':True,'stderr':r.stderr.strip(),'command':cmd})
+ cmd=[a.cli,'font-probe',a.font,text,'--shape'];r=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=30);assert r.returncode==1 and not r.stdout and'Unhandled exception'not in r.stderr;records.append({'entry':'ShapeSimpleHorizontal','text':text,'exit':r.returncode,'stdoutBytes':len(r.stdout.encode()),'stderr':r.stderr.strip(),'command':cmd})
+report={'passed':True,'scope':'Exact4embedded-glyphhalfwidthcontrols forbothfixedentrypoints; originalpre-fixacceptedoutputs/reports remainseparate.','records':records};(w/'halfwidth-final.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('8/8 final halfwidth refusals pass')

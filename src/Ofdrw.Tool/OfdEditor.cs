@@ -2,10 +2,11 @@ using System.Xml.Linq;
 using Ofdrw.Core;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
+using Ofdrw.Font;
 
 namespace Ofdrw.Tool;
 
-public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000);
+public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000,int MaxTextCharacters=4096,int MaxFontBytes=64*1024*1024,int MaxFonts=32);
 /// <summary>Supported page editing into a new single-document package. Pages are1-based;
 /// readers remain caller-owned. Cropping is a viewport change, never redaction.
 /// Declared signatures and unported document semantics reject instead of being silently lost.</summary>
@@ -18,12 +19,15 @@ public sealed class OfdEditor
     private readonly DateOnly modified;
     private DocumentInfo metadata;
     private int operations,work;
+    private readonly Dictionary<(OfdReader Reader,string Path),SfntFont> replacementFonts=[];
+    private int replacementFontBytes;
     public int PageCount=>pages.Count;
     public DocumentInfo Metadata=>metadata;
     public OfdEditor(OfdReader source,int documentIndex=0,DateOnly? modificationDate=null,EditLimits? limits=null)
     {
         ArgumentNullException.ThrowIfNull(source);this.limits=limits??new();merge=this.limits.Merge??new();
         if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||this.limits.MaxComponentInstances<=0||this.limits.MaxExpandedObjects<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxTextCharacters is <1 or >16384||this.limits.MaxFonts is <1 or >128||this.limits.MaxFontBytes is <1 or >256*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         Signed(source);var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
         modified=modificationDate??DateOnly.FromDateTime(DateTime.UtcNow);metadata=source.Root.Documents[documentIndex].Info with{ModificationDate=modified,OriginalModificationDate=null};ValidateMetadata(metadata);
         for(var i=1;i<=count;i++)pages.Add(new(source,documentIndex,i));
@@ -32,6 +36,10 @@ public sealed class OfdEditor
     {if(source.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Page editing refuses declared signed OFD; no signature validity is preserved.");}
     private void Charge(int n)
     {if(operations>=limits.MaxOperations||n>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/work limit exceeded.");operations++;work+=n;}
+    private void ApplyComposition(int index,Page page,PageComposition value,int baseWork)
+    {
+        var cost=baseWork+value.TextValidationWork;if(operations>=limits.MaxOperations||cost>limits.MaxOperationWork-work)throw new InvalidDataException("Editor operation/replacement work limit exceeded.");value.ValidateTextFits();Charge((int)cost);pages[index]=page with{Composition=value,Crop=null};
+    }
     private int Index(int page)
     {if(page<1||page>pages.Count)throw new ArgumentOutOfRangeException(nameof(page),"Editor pages start at one.");return page-1;}
     private int Before(int page)
@@ -73,7 +81,7 @@ public sealed class OfdEditor
     public OfdEditor CropPage(int number,Box crop)
     {
         var index=Index(number);var page=pages[index];var area=page.Composition?.Area??page.Reader.GetPageArea(page.Number,page.Document);var physical=page.Composition?.Area.PhysicalBox??page.Crop??page.Reader.GetPageBox(page.Number,page.Document);
-        ValidateCrop(physical,crop);var cropped=Cropped(area,crop);Charge(1);pages[index]=page.Composition is{}composition?page with{Composition=composition with{Area=cropped}}:page with{Crop=crop};return this;
+        ValidateCrop(physical,crop);var cropped=Cropped(area,crop);if(page.Composition is{}composition)ApplyComposition(index,page,composition with{Area=cropped},1);else{Charge(1);pages[index]=page with{Crop=crop};}return this;
     }
     private PageComposition Composition(Page page)
     {
@@ -83,7 +91,7 @@ public sealed class OfdEditor
     /// by90/180/270degrees around the current physical top-left;90/270swap width/height.</summary>
     public OfdEditor RotatePage(int number,int clockwiseDegrees)
     {
-        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)+(p.ObjectAppearances?.Count??0)));pages[index]=pages[index]with{Composition=value,Crop=null};return this;
+        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);ApplyComposition(index,pages[index],value,value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)+(p.ObjectAppearances?.Count??0)));return this;
     }
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
@@ -91,14 +99,29 @@ public sealed class OfdEditor
     public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false)
     {
         var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
-        if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);Charge(result.Pieces.Count);pages[index]=pages[index]with{Composition=result,Crop=null};return this;
+        if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);ApplyComposition(index,pages[index],result,result.Pieces.Count);return this;
     }
     /// <summary>Transform one original direct host object in current page-world mm.
     /// IDs select input objects, not templates. Mixed pages must be built/reopened
     /// before selection; content, hard Boundary and existing clips transform together.</summary>
     public OfdEditor TransformObject(int number,OfdId objectId,AffineMatrix worldTransform)
     {
-        var selected=SelectObject(number,objectId);var result=Composition(selected.Page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);Charge(selected.Count+1);pages[selected.Index]=selected.Page with{Composition=result,Crop=null};return this;
+        var selected=SelectObject(number,objectId);var result=Composition(selected.Page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1);return this;
+    }
+    /// <summary>Replace a single plain Latin/Han TextCode using its embedded cmap/hmtx.
+    /// Retains baseline/font/style; remeasures advances without shaping, fallback,
+    /// reflow or shrink. Conservative ink/advance overflow rejects atomically.</summary>
+    public OfdEditor ReplaceText(int number,OfdId objectId,string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);if(text.Length>limits.MaxTextCharacters)throw new InvalidDataException("Replacement text character limit exceeded.");var selected=SelectObject(number,objectId);var composition=Composition(selected.Page);
+        if(composition.Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed pieces requires Build/reopen/inspect first.");var id=TextReplacement.ValidateSource(selected.Object);var catalog=selected.Page.Reader.GetPageResources(selected.Page.Number,selected.Page.Document);_=catalog.GetFont(id);var path=catalog.Get(id).DataPath??throw new NotSupportedException("Replacement requires an embedded font; fallback is unsupported.");
+        if(operations>=limits.MaxOperations)throw new InvalidDataException("Editor operation limit exceeded.");var key=(selected.Page.Reader,path);var fresh=!replacementFonts.TryGetValue(key,out var font);var length=0;
+        if(fresh)
+        {
+            if(replacementFonts.Count>=limits.MaxFonts||replacementFontBytes>=limits.MaxFontBytes)throw new InvalidDataException("Replacement font cache limit exceeded.");var data=selected.Page.Reader.ReadPart(path,Math.Min(32*1024*1024,limits.MaxFontBytes-replacementFontBytes));length=data.Length;font=SfntFont.Load(data);
+        }
+        var measured=TextReplacement.Measure(selected.Object,text,font!,Math.Max(0,limits.MaxOperationWork-work-selected.Count-1));var result=composition.ReplaceText(selected.Ordinal,measured.Replacement);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1+measured.Work);
+        if(fresh){replacementFonts.Add(key,font!);replacementFontBytes+=length;}return this;
     }
     /// <summary>Override selected source graphic appearance without changing shared
     /// DrawParams, paint flags or content. Hidden data is retained, not redacted.</summary>

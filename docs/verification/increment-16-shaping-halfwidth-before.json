@@ -1,0 +1,29 @@
+{
+  "scope": "Existing ShapeSimpleHorizontal Latin/Han entry point shares the unsafe broad range; real audited embedded glyphs",
+  "records": [
+    {
+      "text": "ｶ",
+      "exitCode": 0,
+      "accepted": true,
+      "stderr": ""
+    },
+    {
+      "text": "ﾡ",
+      "exitCode": 0,
+      "accepted": true,
+      "stderr": ""
+    },
+    {
+      "text": "ｶﾞ",
+      "exitCode": 0,
+      "accepted": true,
+      "stderr": ""
+    },
+    {
+      "text": "ﾾ",
+      "exitCode": 0,
+      "accepted": true,
+      "stderr": ""
+    }
+  ]
+}

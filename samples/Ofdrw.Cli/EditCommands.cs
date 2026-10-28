@@ -71,6 +71,8 @@ internal static class EditCommands
                             var channels=value.EnumerateArray().Select(c=>c.GetByte()).ToArray();return new(channels[0],channels[1],channels[2],channels.Length==4?channels[3]:(byte)255);
                         }
                         editor.SetObjectAppearance(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(Color("fill"),Color("stroke"),operation.TryGetProperty("lineWidth",out var width)?width.GetDouble():null,operation.TryGetProperty("alpha",out var opacity)?opacity.GetByte():null,operation.TryGetProperty("visible",out var visibility)?visibility.GetBoolean():null));break;
+                    case"replace-text":
+                        Fields(operation,"action page object text");var replacement=operation.GetProperty("text");if(replacement.ValueKind!=JsonValueKind.String)throw new JsonException("Replacement text must be a string.");editor.ReplaceText(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),replacement.GetString()!);break;
                     case"overlay":
                         Fields(operation,"action page source sourcePage document dx dy behind");var overlaySource=Number(operation,"source");if(overlaySource<1||overlaySource>readers.Count)throw new ArgumentOutOfRangeException(nameof(args),"Edit source indices start at one.");
                         editor.OverlayPage(Number(operation,"page"),readers[overlaySource-1],Number(operation,"sourcePage"),Number(operation,"document",1)-1,operation.TryGetProperty("dx",out var dx)?dx.GetDouble():0,operation.TryGetProperty("dy",out var dy)?dy.GetDouble():0,operation.TryGetProperty("behind",out var behind)&&behind.GetBoolean());break;

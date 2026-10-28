@@ -1,0 +1,71 @@
+{
+  "readmeCommandsExecutedLiterally": [
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--",
+        "edit-ofd",
+        "samples/documents/text-edit/edit-plan.json",
+        "artifacts/text-edit-demo/edited.ofd",
+        "samples/documents/text-edit/source.ofd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--",
+        "inspect",
+        "artifacts/text-edit-demo/edited.ofd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "dotnet",
+        "run",
+        "--project",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--",
+        "convert-pdf",
+        "artifacts/text-edit-demo/edited.ofd",
+        "artifacts/text-edit-demo/edited.pdf"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "ofdPdfExactAgainstPublicSamples": true,
+  "platform": "Debian13 linux-x64 .NET10.0.14",
+  "windowsTested": false,
+  "sdkSandboxEnvironment": "Same isolated writable XDG runtime/data and DOTNET_CLI_HOME as all project builds",
+  "initialSetupFailure": {
+    "command": [
+      "dotnet",
+      "run",
+      "--project",
+      "samples/Ofdrw.Cli",
+      "-c",
+      "Release",
+      "--",
+      "edit-ofd",
+      "samples/documents/text-edit/edit-plan.json",
+      "artifacts/text-edit-demo/edited.ofd",
+      "samples/documents/text-edit/source.ofd"
+    ],
+    "state": "SDK restore failed before application execution; no output",
+    "reason": "Missing isolated XDG variables in first driver caused NuGet-Migrations named mutex IOException",
+    "resolution": "Use the already configured writable isolated SDK environment; exact README command text unchanged"
+  }
+}
