@@ -83,7 +83,7 @@ public sealed class OfdEditor
     /// by90/180/270degrees around the current physical top-left;90/270swap width/height.</summary>
     public OfdEditor RotatePage(int number,int clockwiseDegrees)
     {
-        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)));pages[index]=pages[index]with{Composition=value,Crop=null};return this;
+        var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);Charge(value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)+(p.ObjectAppearances?.Count??0)));pages[index]=pages[index]with{Composition=value,Crop=null};return this;
     }
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
@@ -98,10 +98,21 @@ public sealed class OfdEditor
     /// before selection; content, hard Boundary and existing clips transform together.</summary>
     public OfdEditor TransformObject(int number,OfdId objectId,AffineMatrix worldTransform)
     {
+        var selected=SelectObject(number,objectId);var result=Composition(selected.Page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);Charge(selected.Count+1);pages[selected.Index]=selected.Page with{Composition=result,Crop=null};return this;
+    }
+    /// <summary>Override selected source graphic appearance without changing shared
+    /// DrawParams, paint flags or content. Hidden data is retained, not redacted.</summary>
+    public OfdEditor SetObjectAppearance(int number,OfdId objectId,ObjectAppearance appearance)
+    {
+        ArgumentNullException.ThrowIfNull(appearance);var selected=SelectObject(number,objectId);appearance.Validate(selected.Object.Kind);
+        var result=Composition(selected.Page).SetAppearance(selected.Ordinal,appearance);Charge(selected.Count+1);pages[selected.Index]=selected.Page with{Composition=result,Crop=null};return this;
+    }
+    private (int Index,Page Page,int Ordinal,GraphicObject Object,int Count) SelectObject(int number,OfdId objectId)
+    {
         var index=Index(number);objectId.Validate();var page=pages[index];var objects=page.Reader.GetPage(page.Number,page.Document).Objects;
         var matches=objects.Select((o,i)=>(Object:o,Ordinal:i)).Where(v=>v.Object.Id==objectId).Take(2).ToArray();if(matches.Length!=1)throw new ArgumentException("Object ID must identify exactly one original direct host object; inspect a materialized page for templates/mixed pieces.");
         var selected=matches[0];if(selected.Object.Name.Namespace!=OfdXml.Namespace||selected.Object.Name.LocalName is not("PathObject"or"TextObject"or"ImageObject"))throw new NotSupportedException("This object kind is not supported by affine editing.");
-        var result=Composition(page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);Charge(objects.Count+1);pages[index]=page with{Composition=result,Crop=null};return this;
+        return(index,page,selected.Ordinal,selected.Object,objects.Count);
     }
     private static void ValidateCrop(Box physical,Box crop)
     {

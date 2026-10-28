@@ -1,0 +1,220 @@
+{
+  "passed": true,
+  "case": "own raw/visual order, GRAY16 documentDefaultCS, explicitPalette fill, inherited3levelRelativeDP, appearance-only originalordinal, lastfieldwins/zero/false,duplicate divergence,affine+rotate,paintflagsunchanged,originalbinary/sourceimmutability,deterministicoutput",
+  "safeInteriorPixels": 17984,
+  "safeInteriorMaxChannelError": {
+    "native": 0,
+    "pdftocairo": 1,
+    "pdftoppm": 0
+  },
+  "explicitRgbResources": 1,
+  "invalidPatchesNoOutput": 10,
+  "sourceSHA256": "b7c64ebab92dce86bc0577c4324a6f256e30d1375afb4f702d3d88a190a79ec4",
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-repeat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-pdftocairo"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "800",
+        "-scale-to-y",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-pdftoppm"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-0.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-0.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: This object kind does not support the requested appearance fields."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-1.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-1.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: This object kind does not support the requested appearance fields."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-2.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-2.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Edited path LineWidth must be0.01..1000in source object coordinates."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-3.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-3.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "One of the identified items was in an invalid format."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-4.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-4.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "One of the identified items was in an invalid format."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-5.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-5.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "The requested operation requires an element of type 'Boolean', but the target element has type 'Null'."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-6.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-6.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Appearance color requires[r,g,b]or[r,g,b,a]bytes."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-7.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-7.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Appearance color requires[r,g,b]or[r,g,b,a]bytes."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-8.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-8.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Appearance requires an explicit field."
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/packaged/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-9.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-negative-9.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-15/independent/appearance-own-source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Object ID must identify exactly one original direct host object; inspect a materialized page for templates/mixed pieces."
+    }
+  ]
+}

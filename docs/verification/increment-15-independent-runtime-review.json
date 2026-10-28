@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "phase": "product/source/runtime review complete; final docs/preservation review pending",
+  "reviewer": "gpt-6.1-sol",
+  "baseCommitParentSupplied": "d49acbb",
+  "findings": [],
+  "ownRuntime": {
+    "suitePassed": 226,
+    "suiteTotal": 226,
+    "suite": "tests.xml",
+    "appearance": "appearance-checks.json",
+    "stroke": "appearance-stroke-pixels.json",
+    "budgetsAndAPI": "appearance-bounds.json",
+    "appearanceSafePixels": 17984,
+    "extraPureStrokePixels": 320,
+    "strictCLINegativesNoOutput": 10,
+    "typedAPIRefusals": 12,
+    "maxNativeChannelError": 0,
+    "maxCairoChannelError": 1,
+    "maxSplashChannelError": 0
+  },
+  "sourceReview": [
+    "immutable nullable patchfield accumulation andcopy-on-write ordinal dictionary",
+    "appearance-only rawordinal lookup independentlyoftransforms andnottemplate",
+    "complete selected color replacement afterstrictduplicate/sourcevalidation",
+    "explicitRGB8 freshresourceID/MaxUnitID/declaration/hash+resource/parts/node/byte accounting",
+    "noimplicitreset/painttoggle;source-coordinate penwidth;separatecolor/objectalpha",
+    "sourceviewport/oldclip/worldaffine unchanged;duplicatedpagepatchisolation",
+    "signed/mixed/template/invalidselectors/fields refuse,materialize+inspectthenreedit works"
+  ],
+  "sourceSHA256": {
+    "src/Ofdrw.Tool/ObjectAppearance.cs": "7490547b2aa354bb44470ca3985f091c29775e3194751f93e06dc6356eeabc86",
+    "src/Ofdrw.Tool/PageComposition.cs": "1c32057663cfdedcbaa8eedb5dfa3408eecfe1f2b6ef73114982566d041c0207",
+    "src/Ofdrw.Tool/OfdEditor.cs": "86505ef0366f117e2f0030caa7ae6bbc28f91673876be2cf9d2ca24f95310fb4",
+    "samples/Ofdrw.Cli/EditCommands.cs": "8ad8ff86711f982a2db55d00066140b0211bffb398e7fad7a10162ebca59715c",
+    "tests/Ofdrw.Tests/FifteenthTests.cs": "6b7f5cc3989f1f139b1fc0841962dfa72266e30d397b314f4ed7f1165f9c3bf6"
+  },
+  "publishedSHA256": {
+    "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "Ofdrw.Cli.deps.json": "496b9d00e74bc7201988b4f7c022854417eafac62d9276adb68293c78d93a453",
+    "Ofdrw.Cli.dll": "85b5c1bac85df3948912c8815ec5f863def2b0629ce3c6959a3e20f54c9d19b6",
+    "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "ffba7a8584e6020655493be5fbcbc78d063d93ab97c436744af39b66bed98ded",
+    "Ofdrw.Core.dll": "5ef75260e4eadfcccfc6d7beacf5f6836add7b4b51683dbccf6298c8fcaaa1f9",
+    "Ofdrw.Font.dll": "18bc3eea8e03ead6f8730456cba0601bf93a0e3f15124722f90dddceb6c8e9f7",
+    "Ofdrw.Graphics.dll": "11ac2ce4301829175d13f50e141e6df17999b65cf5b1a71e9241ebcd9f08fd61",
+    "Ofdrw.Imaging.dll": "4eddeda55e18539a4c71b18387c23ae51f02cabcdad24e62c5e547f225b5954b",
+    "Ofdrw.Layout.dll": "de71c554fb5cada43175b7ec6bd482131ba2a2123888e9b517026994945f0a53",
+    "Ofdrw.Packaging.dll": "2fbb757f790e6ef2c824e02d778422a630b9a433b1f1b09f5a4346c4ed811ada",
+    "Ofdrw.Reader.dll": "d42dfa0db39d52c125f8128bba69b5d51afd648cc420e588cdae3bedaf63b2a2",
+    "Ofdrw.Tool.dll": "0a78fb5ba9e7fc24ef77a7b1000f559448fca7806f2231c3cc06f06073fb476a",
+    "Ofdrw.Writer.dll": "69aa7f536d49060c0f1463478b6ef0443a5a701798a81bebb5ad5af9fddf57fb"
+  },
+  "rasterSourceByteIdenticalToRecorded14": true,
+  "retainedFalseDiagnostics": {
+    "defaultNativeTTFRotation3PixelMax13": false,
+    "richWideSplash1xIoU": 0.9430892125931396,
+    "richWideSplashAccepted": false
+  },
+  "pagination2400NotRerun": "Parent explicitly directed no repeat for unchangedfont/layoutsource; this review does not claim a current2400rerun. Rebuilt assembly hashes differ and are recorded without inferring behavior changes.",
+  "noProductGitNetworkInstallOtherProjectAccess": true
+}

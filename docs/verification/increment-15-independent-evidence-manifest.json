@@ -1,0 +1,127 @@
+{
+  "scope": "Reviewer-authored sources/reports only; excludes generated sandbox/buildtrees;fonts are unchanged auditedOFLfixture from priorowned source.",
+  "authoredSources": [
+    {
+      "path": "appearance_checks.py",
+      "sha256": "1e92aac5c4540f695949f49d5416a002d9f6af2c2c2235a42b265799fbf1618a"
+    },
+    {
+      "path": "appearance_stroke_pixels.py",
+      "sha256": "c133161c7e6af48ac6d0f5a116b2cf2dcc7498bf40018de68f4af2f5b6e5b4cc"
+    },
+    {
+      "path": "finalize_review.py",
+      "sha256": "2ec59803923de30280842d7963994708644df338e1b356e7444b0c0468b08620"
+    },
+    {
+      "path": "preserve_sandbox.py",
+      "sha256": "3bf636b26f59974ca3ebd5ec43755477aecdf9bbcdd11720009ac1af3e606982"
+    },
+    {
+      "path": "bounds-harness/Program.cs",
+      "sha256": "53bb9b3a3754663219b14a739547f7c890984ad1d9953d324de39b2bb280ec03"
+    },
+    {
+      "path": "bounds-harness/Probe.csproj",
+      "sha256": "825e72bb2323dcad67abb678307298736e5c70c19d66f442f232bfe2c718bbf0"
+    }
+  ],
+  "reports": [
+    {
+      "path": "appearance-bounds.json",
+      "sha256": "fd325d2da8828859dae6f1a4028abfcc2b380a64335556f8521f4fe0f01cb91e"
+    },
+    {
+      "path": "appearance-checks.json",
+      "sha256": "413f6fd935b3dbc9a80bd11be799baec27a99d43b8963f87d97c95bc8b5dbff6"
+    },
+    {
+      "path": "appearance-negative-0.json",
+      "sha256": "fef2c4f2ec165923c564de1924c22c1ff57c5391aab3a8353cf151f9d2def40b"
+    },
+    {
+      "path": "appearance-negative-1.json",
+      "sha256": "1ab3e2432a2f07e81dc76797c95a488f0ed5b8bd3053ecdcdf8d07dfc353687f"
+    },
+    {
+      "path": "appearance-negative-2.json",
+      "sha256": "d20522530d27bbb6647772f8e3ea37fe44eb15fcfa3ddeb8247813a2c51dcace"
+    },
+    {
+      "path": "appearance-negative-3.json",
+      "sha256": "28964921946aecd5a5d0855637f6b6238b4293458e09329148e3c827bdf12ead"
+    },
+    {
+      "path": "appearance-negative-4.json",
+      "sha256": "93785a10ad81aa558414038522e21577bd15d7173da0fb47b7a1fafc6f193d51"
+    },
+    {
+      "path": "appearance-negative-5.json",
+      "sha256": "5d3d9b5b8086902952c15e1284fede94f007a6b600232d0436a4fe90ea3e4144"
+    },
+    {
+      "path": "appearance-negative-6.json",
+      "sha256": "56369f603a505dbc2071490a4f0b1f03f3eec9bd2b2df865d6d3d03b0597766c"
+    },
+    {
+      "path": "appearance-negative-7.json",
+      "sha256": "4ea11334a0b28cec511888a5c4236062016c5823a583b6d0ff8c32832e2527c4"
+    },
+    {
+      "path": "appearance-negative-8.json",
+      "sha256": "0fb1de24dc34e427c1ed44daa1f914c8fb9ea1831fe13a797f7af8bf4dcf41bd"
+    },
+    {
+      "path": "appearance-negative-9.json",
+      "sha256": "d4d0d9d7811a70048a57c4cfa30c3eb5c8f03a9e863eea24b758a64d77a57f13"
+    },
+    {
+      "path": "appearance-own-plan.json",
+      "sha256": "3e9ad74cf5e6ed1b9ac537621d539426c155fa525048980495c4cb38539a350b"
+    },
+    {
+      "path": "appearance-stroke-pixels.json",
+      "sha256": "e51a1ddba0186b501b1a8408173d2d45d604a841bb2227d8b3ffa12dc3f67c53"
+    },
+    {
+      "path": "final-review.json",
+      "sha256": "e8be022e0be83a15ab2ff331355851c75b7a7e2f38fd2618467ed836573603f2"
+    },
+    {
+      "path": "preserve-script.json",
+      "sha256": "45e09f3705886ab75bbb5ac6ba26dbce74ec43ed8e656ab514a6bf8744cd2e58"
+    },
+    {
+      "path": "proposal-review.json",
+      "sha256": "587a9e5eb4367160a82b95bea3a907efaf6bc06ac4a4b335eb228c60dce97be5"
+    },
+    {
+      "path": "runtime-review.json",
+      "sha256": "8441abde9bdfa36577f32b7026cb52602b4d7694ba5d3494fd298a8b63a2abe9"
+    },
+    {
+      "path": "tests.xml",
+      "sha256": "a2bccc71b51bb165b22397db6f5086a3f13d51103fda921c8c82717ff961bda6"
+    },
+    {
+      "path": "tests-final.xml",
+      "sha256": "ccd4249ac1361ce215746272a58dfb6009e960b1e5ca535ada36698a950e6102"
+    },
+    {
+      "path": "tests.log",
+      "sha256": "d0a6b30a88a5f230f06ee5b2fbb769cb16c59658e1434a1a08e43afd5dee5dc2"
+    },
+    {
+      "path": "tests-final.log",
+      "sha256": "3de0876ae6f01f892dc139a5e09c204ad9196696f22b34486dc8d09204a2c6d6"
+    },
+    {
+      "path": "appearance-checks.log",
+      "sha256": "5f1769b059744fd60cb120960bd0038d2a58f3ac587a3d8dfd0639fc266cf7ae"
+    },
+    {
+      "path": "appearance-bounds.log",
+      "sha256": "3e87843447f5fe6772fefe2c842a2b78c2710567f0a934b0948547df79b652fb"
+    }
+  ]
+}

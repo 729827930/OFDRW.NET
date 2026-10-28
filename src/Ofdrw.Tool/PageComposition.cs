@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
@@ -56,6 +56,13 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(new[]{box.X,box.Y,box.Width,box.Height,box.X+box.Width,box.Y+box.Height}.Any(v=>Math.Abs(v)>1e9))throw new NotSupportedException("Transformed object extent exceeds supported bounds.");
         edits[ordinal]=matrix;return this with{Pieces=[piece with{ObjectTransforms=edits}]};
     }
+    internal PageComposition SetAppearance(int ordinal,ObjectAppearance patch)
+    {
+        if(Pieces.Count!=1)throw new NotSupportedException("Object selection on mixed page pieces requires Build/reopen/inspect first.");
+        var piece=Pieces[0];var edits=piece.ObjectAppearances?.ToDictionary(v=>v.Key,v=>v.Value)??[];
+        edits[ordinal]=edits.TryGetValue(ordinal,out var current)?current.Then(patch):patch;
+        return this with{Pieces=[piece with{ObjectAppearances=edits}]};
+    }
     internal static OfdPackageBuilder Build(IReadOnlyList<PageComposition> pages,DocumentInfo metadata,EditLimits edit,MergeLimits limits)
     {
         if(pages.Count<1||pages.Count>limits.MaxPages)throw new InvalidDataException("Composition page count limit exceeded.");
@@ -88,6 +95,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         }
         foreach(var name in reader.Parts.Where(n=>n.StartsWith("Doc_0/Res/",StringComparison.Ordinal)||n.StartsWith("Doc_0/Resources/",StringComparison.Ordinal)))
         {var data=reader.ReadPart(name,Math.Min(limits.MaxPartBytes,limits.MaxTotalBytes-bytes));if(name.StartsWith("Doc_0/Resources/",StringComparison.Ordinal))nodes+=reader.ReadXmlPart(name).Descendants().LongCount();if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");Add(name,data);}
+        OfdId? rgb=null;const string rgbPath="Doc_0/Resources/EditedAppearance.xml";
+        if(pages.SelectMany(p=>p.Pieces).Any(p=>p.ObjectAppearances?.Values.Any(a=>a.NeedsRgb)==true))
+        {
+            if(reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)>=limits.MaxResources)throw new InvalidDataException("Appearance RGB resource count limit exceeded.");
+            rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
+        }
         var outputPages=new List<PageReference>();
         foreach(var page in pages)
         {
@@ -95,7 +108,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             foreach(var piece in page.Pieces)
             {
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number);
-                var ordinals=piece.ObjectTransforms==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
+                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var count=sequence.Sum(s=>(long)s.Layer.Objects.Count);if(count>edit.MaxExpandedObjects-objects||sequence.Count>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Count;
                 foreach(var source in sequence)
                 {
@@ -104,7 +117,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                     foreach(var graphic in source.Layer.Objects)
                     {
                         var xml=graphic.ToXml();expandedNodes+=xml.DescendantsAndSelf().LongCount()+piece.Viewports.Count*4L+1;if(expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition expanded XML node limit exceeded.");
-                        var world=piece.Transform;if(!source.IsTemplate&&ordinals!=null&&ordinals.TryGetValue(graphic.Id!.Value,out var ordinal)&&piece.ObjectTransforms!.TryGetValue(ordinal,out var edited))world=edited;
+                        var world=piece.Transform;
+                        if(!source.IsTemplate&&ordinals!=null&&ordinals.TryGetValue(graphic.Id!.Value,out var ordinal))
+                        {
+                            if(piece.ObjectTransforms?.TryGetValue(ordinal,out var edited)==true)world=edited;
+                            if(piece.ObjectAppearances?.TryGetValue(ordinal,out var appearance)==true)appearance.Apply(xml,rgb);
+                        }
                         Transform(xml,piece,world);xml.SetAttributeValue("ID",Next());layer.Add(xml);
                     }
                     content.Add(layer);
@@ -114,7 +132,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             var root=OfdXml.Element("Page",OfdXml.Element("Area",area.PhysicalBox is{}pb?OfdXml.Element("PhysicalBox",pb):null,area.ApplicationBox is{}ab?OfdXml.Element("ApplicationBox",ab):null,area.ContentBox is{}cb?OfdXml.Element("ContentBox",cb):null,area.BleedBox is{}bb?OfdXml.Element("BleedBox",bb):null),content);
             outputPages.Add(new(Next(),path[6..]));AddXml(path,OfdXml.Document(root));
         }
-        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p)).ToXml());
+        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath])).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
         AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());return result;

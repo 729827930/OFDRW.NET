@@ -24,7 +24,7 @@
     },
     "ofdrw-tool": {
       "status": "Partial",
-      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending."
+      "notes": "Bounded scoped merge plus real strict unsigned page deletion/reorder/move/duplicate/insertion/contained crop and selected metadata editing. New package/ID/resource rebinding and signature refusal; crop/delete are not redaction. Rotation/mix/overlay/object editing/annotations/full metadata/signing and complete upstream parity pending. Increment13: right-angle clockwise page transforms, whole-source-scene overlay above/below with explicit translations, target Physical/Application canvas, resource-scope rebinding/template flattening and viewport/TransFlag preservation. This managed scene stacking differs from Java global template union; full addMix, arbitrary transform/object edit/annotations remain pending. Increment14: selected original direct host Text/Path/Image nonsingular world affine edits, exact transformed oldBoundary quadrilateral, cumulative page transforms, typed bounded object-ID inspection, materialize/reinspect mixed/template workflow. Shared template/content/annotation API parity pending. Increment15 adds immutable original-host appearance overrides with explicit RGB8 resources, source-local path pen width and separate color/object alpha; full editing/annotations remain pending."
     },
     "ofdrw-layout": {
       "status": "Partial",
@@ -688,13 +688,30 @@
         "PathObject",
         "GraphicObject"
       ],
-      "notes": "Path XML generation, raw ordered read projection, explicit stroke/fill/solid RGB. Complex colors, clipping and rendering remain pending.",
+      "notes": "Path XML generation, raw ordered read projection, explicit stroke/fill/solid RGB. Complex colors, clipping and rendering remain pending. Increment15 adapts explicit bounded original-host appearance overrides, complete color-leaf replacement and RGB8 binding without changing inherited/shared DrawParams or paint flags.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
           "test_functions": [
             "MixedWriter",
             "PathCommands"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifteenthTests.cs",
+          "test_functions": [
+            "Colors",
+            "Snapshots",
+            "Reject",
+            "Limits",
+            "Visibility",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_appearance.py",
+          "test_functions": [
+            "published appearance XML/PDF/Java/analytic pixel workflow"
           ]
         }
       ],
@@ -762,7 +779,7 @@
         "GraphicStyle",
         "GraphicObject"
       ],
-      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending. Increment14 world-object editing composes local CTM with world operations and preserves the transformed hard Boundary using an additional exact quadrilateral clip; original clip flags/resources remain. Managed selector/API is a bounded extension, not complete Java graphics/canvas/edit parity.",
+      "notes": "Selected style/CTM/alpha/visible/clip/color metadata; propertywise style resolution and polygon-only preview. Full style cascade/rendering/actions pending. Increment14 world-object editing composes local CTM with world operations and preserves the transformed hard Boundary using an additional exact quadrilateral clip; original clip flags/resources remain. Managed selector/API is a bounded extension, not complete Java graphics/canvas/edit parity. Increment15 adapts explicit bounded original-host appearance overrides, complete color-leaf replacement and RGB8 binding without changing inherited/shared DrawParams or paint flags.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
@@ -791,6 +808,23 @@
             "logical",
             "metric",
             "plan"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifteenthTests.cs",
+          "test_functions": [
+            "Colors",
+            "Snapshots",
+            "Reject",
+            "Limits",
+            "Visibility",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_appearance.py",
+          "test_functions": [
+            "published appearance XML/PDF/Java/analytic pixel workflow"
           ]
         }
       ],
@@ -954,7 +988,7 @@
       "target_symbols": [
         "OfdColor"
       ],
-      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity.",
+      "notes": "Basic value/index/space/alpha and raw gradient retention; device conversion only, no gradient/pattern/ICC rendering. Increment11 basic channel tokens bounded to4; unknown color structure retained for explicit unsupported resolution, ColorSpace/palette unknown structure rejected and palette bounded65536. Selected RGB/alpha rich output has independent checks; no general color/ICC parity. Increment15 adapts explicit bounded original-host appearance overrides, complete color-leaf replacement and RGB8 binding without changing inherited/shared DrawParams or paint flags.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/DrawingTests.cs",
@@ -969,6 +1003,23 @@
           "test_functions": [
             "Colors",
             "ColorBounds"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FifteenthTests.cs",
+          "test_functions": [
+            "Colors",
+            "Snapshots",
+            "Reject",
+            "Limits",
+            "Visibility",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_appearance.py",
+          "test_functions": [
+            "published appearance XML/PDF/Java/analytic pixel workflow"
           ]
         }
       ],

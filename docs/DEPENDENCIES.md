@@ -159,3 +159,5 @@ Existing NumPy2.3.5 is used only by independent array/pixel probes (not installe
 
 
 Increment14 adds no runtime/test dependency or font source. Actual object-edit fixtures reuse the licensed renamed LayoutFont; independent TTF proof uses the already-audited unmodified Liberation asset. Existing Python/NumPy/FontTools/Pillow/pypdf/Poppler/JDK tools are isolated reference tests with retained notices. Exact-fraction tie/candidate counterexample inputs are authored, not imported user content. A current Library helper refresh and exactly one authorized retry failed before preparation with a connection/network error and no Library identity; there was no direct/alternate-service fallback or credential creation/extraction.
+
+Increment15 adds no runtime dependency/font/codec. Its owned appearance fixtures reuse the audited renamed OFL LayoutCJK program and existing pinned test-only Java/Pillow/pypdf/Poppler tools. Original notices/rights remain; no Library or alternate service upload was attempted.

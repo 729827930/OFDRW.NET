@@ -2,7 +2,13 @@
 
 The initial foundation was verified on 2026-10-27 UTC with .NET SDK 10.0.403 / runtime 10.0.14 on Debian 13 linux-x64. This record preserves successive verified milestones; none establishes full OFDRW compatibility.
 
-## Increment14 current object-edit acceptance
+## Increment15 current appearance acceptance
+
+Release226/226 plus23fresh published-apphost checks pass. New actual33check workflow covers CJK two-page output, palette/defaultGRAY16/Relative DrawParam inheritance, fill/stroke/object alpha and image alpha, source-coordinate pen width, explicit RGB resource, copied-page divergence and rotation. Strict PDF/ToUnicode/Java and analytic native/Cairo/Splash pixel regions independently verify actual output. Strict malformed/unsupported/null/unknown fields, mixed IDs, input/protected-output immutability fail safely. See [scope](INCREMENT-15.md) and increment15verification reports for final independent/recovery evidence.
+
+Native extraTTF3pixels/max13 and wideSplash.943089<.95 remain failed. Render/Font/Layout implementations are unchanged. Linux-only verification does not imply Windows/macOS/GUI/PDFUA/fullmodule/signature acceptance. No Library retry or confirmed attachment ID; existing tracked GitHub OFD/PDF/PNG sample list is empty.
+
+## Increment14 historical object-edit acceptance
 
 Release220/220 and23clean publishedapphost checks pass. New actual object workflow38checks passes: originalID inspection, bounded fullaffine Text/Path/Image edits, exact originalBoundary quad vs envelope, reflected RGBpixels, exact Unicode/word search, independent PDFoperator transform reference with retained font notices, Cairo/Splash and pinned Java read/ImageIO. Malformed IDs/matrices/mixed selectors, source immutability/protectedoutputs and64foreign shared32knamespace rejection are exercised. Opaque-image constant alpha under a reflected Boundary soft clip is checked against analytic red/green colors in native/Cairo/Splash; the independent original Cairo max127 failure and equivalent Form control are retained. The initially unsafe inspector fanout and a test's descendantValue selector mistake remain separately preserved.
 

@@ -62,6 +62,15 @@ internal static class EditCommands
                     case"transform-object":
                         Fields(operation,"action page object matrix");var values=operation.GetProperty("matrix");if(values.ValueKind!=JsonValueKind.Array||values.GetArrayLength()!=6)throw new JsonException("Object matrix requires[a,b,c,d,e,f].");var m=values.EnumerateArray().Select(v=>v.GetDouble()).ToArray();
                         editor.TransformObject(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(m[0],m[1],m[2],m[3],m[4],m[5]));break;
+                    case"set-appearance":
+                        Fields(operation,"action page object fill stroke lineWidth alpha visible");
+                        Rgba? Color(string name)
+                        {
+                            if(!operation.TryGetProperty(name,out var value))return null;
+                            if(value.ValueKind!=JsonValueKind.Array||value.GetArrayLength()is not(3 or 4))throw new JsonException("Appearance color requires[r,g,b]or[r,g,b,a]bytes.");
+                            var channels=value.EnumerateArray().Select(c=>c.GetByte()).ToArray();return new(channels[0],channels[1],channels[2],channels.Length==4?channels[3]:(byte)255);
+                        }
+                        editor.SetObjectAppearance(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(Color("fill"),Color("stroke"),operation.TryGetProperty("lineWidth",out var width)?width.GetDouble():null,operation.TryGetProperty("alpha",out var opacity)?opacity.GetByte():null,operation.TryGetProperty("visible",out var visibility)?visibility.GetBoolean():null));break;
                     case"overlay":
                         Fields(operation,"action page source sourcePage document dx dy behind");var overlaySource=Number(operation,"source");if(overlaySource<1||overlaySource>readers.Count)throw new ArgumentOutOfRangeException(nameof(args),"Edit source indices start at one.");
                         editor.OverlayPage(Number(operation,"page"),readers[overlaySource-1],Number(operation,"sourcePage"),Number(operation,"document",1)-1,operation.TryGetProperty("dx",out var dx)?dx.GetDouble():0,operation.TryGetProperty("dy",out var dy)?dy.GetDouble():0,operation.TryGetProperty("behind",out var behind)&&behind.GetBoolean());break;

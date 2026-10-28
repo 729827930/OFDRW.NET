@@ -1,0 +1,40 @@
+{
+  "stage": "proposal review only; no appearance implementation or runtime acceptance yet",
+  "baseCommitParentSupplied": "d49acbb",
+  "reviewer": "gpt-6.1-sol read-only",
+  "primarySemantics": {
+    "directOverridesDrawParam": "CT_GraphicUnit.java198\u2013223",
+    "colorsDoNotTogglePaintFlags": "CT_Path.java154\u2013201; CT_Text.java379\u2013386",
+    "separateObjectAlpha": "CT_GraphicUnit.java444\u2013486",
+    "colorAlpha": "CT_Color.java201\u2013244",
+    "explicitColorSpace": "CT_Color.java164\u2013196; local ResourceCatalog.ResolveStyle selects color.ColorSpace ?? defaultColorSpace"
+  },
+  "risksAndChecks": [
+    "Replace complete selected color leaf; do not preserve old Index/gradient/ColorSpace or append duplicate.",
+    "New RGB8 resource must have fresh ID/MaxUnit/declaration, node/part/byte limits and identity hash inclusion.",
+    "Appearance-only edits require ID-to-raw-ordinal mapping without dependence on transform overrides; skip template scene objects.",
+    "Copy-on-write ordinal dictionaries across duplicate/rotate/overlay; omitted fields preserve inherited raw style and Relative/LayerDP resources.",
+    "Explicit RGBA replaces color Alpha; separate objectAlpha multiplies; preserve explicit0 and Visiblefalse.",
+    "Width should be documented object-coordinate pen width subject to CTM, not implicit constant world width.",
+    "Keep paint-enabled flags unchanged; color patch on Fillfalse/Strokefalse remains nonpainting.",
+    "Reject wrong-kind patches, empty patches per explicit contract, signed/mixed/template unsupported selectors; failure leaves editor/output/source unchanged.",
+    "Retain original TTF3pixel and richSplash.943089 false diagnostics, thresholds/references/budgets."
+  ],
+  "trackedSamplesAvailability": {
+    "parentReportedTrackedOFD_PDF_PNG": "empty",
+    "reviewerVerifiedIgnore": "artifacts/ ignored by repository .gitignore",
+    "independentGitOrNetworkQueryPerformed": false,
+    "interpretation": "Existing ignored local sample archives alone do not establish browsable tracked GitHub samples."
+  },
+  "sourceSHA256": {
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java": "8a10d2f280d9780f3c8f5eef4cad3430c886b9048573b662784b63c34ab1e829",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/text/text/CT_Text.java": "5c556bd8fe6d2a998ce365cee1ad48e3983c733c63ec91630928690625dff2d1",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/PageComposition.cs": "7f6a5e04777b20321041ac6f343214af2be06d7cdb1b0c4606c310ddfb6af76d",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdEditor.cs": "cf99f8169874386ecf861b04c3886951080d0b56eb8aff310d23469a3da01e48",
+    "/workspace/OFDRW.NET/src/Ofdrw.Reader/ResourceCatalog.cs": "495361239ec8a8767d280186a2c7f3b510c5cf6e25b53a6dae8be7a9277c03b3",
+    "/workspace/OFDRW.NET/src/Ofdrw.Core/Colors.cs": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a"
+  },
+  "noProductGitNetworkInstallEdits": true
+}

@@ -1,0 +1,16 @@
+# Reviewer-authored isolated helper replay; repository MIT license.
+from pathlib import Path
+import hashlib,json,os,shutil,subprocess,zipfile
+w=Path(__file__).resolve().parent;repo=w.parents[2];s=w/'preserve-sandbox';s.mkdir();(s/'scripts').mkdir();helper=repo/'scripts/preserve_appearance_samples.py';shutil.copyfile(helper,s/'scripts/preserve_appearance_samples.py')
+paths=['LICENSE','tests/Ofdrw.Tests/Fixtures/LayoutFont/OFL.txt','tests/Ofdrw.Tests/Fixtures/LayoutFont/COPYRIGHT.txt','tests/Ofdrw.Tests/Fixtures/LayoutFont/provenance.json','artifacts/recovery-manifest.json','artifacts/OFDRW.NET.recovery.tar.gz.sha256','artifacts/OFDRW.NET.samples.zip']
+for name in paths:
+ p=s/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/name,p)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();archive=repo/'artifacts/OFDRW.NET.samples.zip';original=sha(archive);base=json.loads((repo/'artifacts/recovery-manifest.json').read_text())['commit'];assert base.startswith('d49acbb')
+with zipfile.ZipFile(archive)as z:old={n:hashlib.sha256(z.read(n)).hexdigest()for n in z.namelist()}
+# Only fake Git metadata lookup in copied root; exact helper bytes remain unchanged.
+b=s/'shim';b.mkdir();git=b/'git';git.write_text('#!/bin/sh\nprintf "%s\\n" "'+base+'"\n');git.chmod(0o755)
+cmd=['python3',str(s/'scripts/preserve_appearance_samples.py'),'--work-dir',str(repo/'artifacts/local-increment-15/appearance-final'),'--rich-dir',str(repo/'artifacts/local-increment-15/rich-regression'),'--independent-dir',str(w)];r=subprocess.run(cmd,cwd=s,env=dict(os.environ,PATH=str(b)+':'+os.environ['PATH']),capture_output=True,text=True,timeout=90);assert r.returncode==0,r.stderr;result=json.loads(r.stdout)
+with zipfile.ZipFile(s/'artifacts/OFDRW.NET.samples.zip')as z:
+ assert z.testzip()is None;after={n:hashlib.sha256(z.read(n)).hexdigest()for n in z.namelist()};prior={n:h for n,h in old.items()if not n.startswith('increment-15/')};assert len(prior)==487 and all(after[n]==h for n,h in prior.items());m=json.loads(z.read('increment-15/manifest.json'));assert all(hashlib.sha256(z.read('increment-15/'+e['path'])).hexdigest()==e['sha256']for e in m['files']);assert m['appearanceAcceptancePassed']is True and m['richVisualAcceptancePassed']is False and m['additionalNativeAllByteExact']is False and m['libraryAttempted']is False and not m['libraryFileIds'];assert json.loads(z.read('increment-15/rich-acceptance.json'))['passed']is False;assert json.loads(z.read('increment-14/diagnostics/object-alpha-checks.json'))['passed']is False
+assert sha(archive)==original and sha(helper)==sha(s/'scripts/preserve_appearance_samples.py');assert result['manifestFiles']==39 and result['archiveEntries']==527
+report={'passed':True,'scriptSHA256':sha(helper),'originalArchiveSHA256':original,'originalArchiveUnchanged':True,'prior487EntryHashesUnchanged':True,'manifestEntryHashesVerified':True,'allOldFalseDiagnosticsRetained':True,'richAndNativeFalseRetained':True,'appearancePassedOnlyWithinBoundedScope':True,'gitMetadataStubOnly':base,'noActualGitNetworkInstallProductOrSampleMutation':True,'command':cmd,'result':result};(w/'preserve-script.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(result))
