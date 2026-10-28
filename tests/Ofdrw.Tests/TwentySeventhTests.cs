@@ -22,7 +22,7 @@ internal static class TwentySeventhTests
         ("deleted link targets refuse before writing output and removing source links permits deletion",Removed),
         ("clear document navigation resolves named object links to direct destinations",Clear),
         ("external automatic region duplicate foreign and malformed actions reject",Malformed),
-        ("template actions signatures ambiguous objects and attachment aliases refuse",Boundaries),
+        ("template action read scope and signatures ambiguous objects attachment alias boundaries",Boundaries),
         ("per page and aggregate output link budgets include repeated page occurrences",Budgets),
         ("canonical document page aliases reuse link scope without retained amplification",Aliases),
         ("distinct logical link scopes stop before aggregate retention exceeds4096",DistinctScopes),
@@ -108,7 +108,7 @@ internal static class TwentySeventhTests
     {
         using var a=Linked();using var signed=Mutate(a,(p,x)=>{if(p=="OFD.xml")x.Root!.Elements().Single().Add(OfdXml.Element("Signatures","not-opened"));});Throws<NotSupportedException>(()=>new OfdLinkEditor(signed));
         using var alias=Mutate(a,(p,x)=>{if(p==a.GetDocumentPath())x.Root!.Add(OfdXml.Element("Attachments","/alias.xml"));},new(){["alias.xml"]=OfdXml.Serialize(AttachmentList.ToXml([new("a","page","/"+a.GetPagePath(1))]))});Throws<NotSupportedException>(()=>new OfdLinkEditor(alias).Remove(1,Object(alias)));
-        using var template=Mutate(a,(p,x)=>{if(p==a.GetDocumentPath())x.Root!.RequireElement("CommonData").Add(OfdXml.Element("TemplatePage",new XAttribute("ID",9999),new XAttribute("BaseLoc","/"+a.GetPagePath(1)),new XAttribute("ZOrder","Background")));if(p==a.GetPagePath(3))x.Root!.AddFirst(OfdXml.Element("Template",new XAttribute("TemplateID",9999)));});Throws<NotSupportedException>(()=>template.GetPageLinks(3));
+        using var template=Mutate(a,(p,x)=>{if(p==a.GetDocumentPath())x.Root!.RequireElement("CommonData").Add(OfdXml.Element("TemplatePage",new XAttribute("ID",9999),new XAttribute("BaseLoc","/"+a.GetPagePath(1)),new XAttribute("ZOrder","Background")));if(p==a.GetPagePath(3))x.Root!.AddFirst(OfdXml.Element("Template",new XAttribute("TemplateID",9999)));});Equal(true,template.GetPageLinks(3).Single().IsTemplate);
         using var ambiguous=Mutate(a,(p,x)=>{if(p==a.GetPagePath(1)){var g=x.Descendants(OfdXml.Namespace+"PathObject").First();var copy=new XElement(g);copy.Element(OfdXml.Namespace+"Actions")!.Remove();g.AddAfterSelf(copy);}});Throws<InvalidDataException>(()=>ambiguous.GetPageLinks(1));
     }
     private static void Budgets()

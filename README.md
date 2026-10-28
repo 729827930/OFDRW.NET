@@ -1,10 +1,12 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十七批加入正文矩形页内链接及页面编辑、合并和 PDF 重绑定；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第二十八批加入可复用模板页内链接及页面编辑、合并和 PDF 重绑定；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十七批说明](docs/INCREMENT-27.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第二十八批说明](docs/INCREMENT-28.md)。
+
+模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region、外部/自动动作和通用交互仍未支持。373 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
 
 ## 当前可运行的功能
 

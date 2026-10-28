@@ -16,9 +16,18 @@ public sealed partial class OfdReader : IDisposable
     private readonly Dictionary<(int Document,string Paths),ResourceCatalog> scopedResources=[];
     private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
+    private readonly Dictionary<int,string> documentPaths=[];
+    private Dictionary<string,string>? canonicalPartPaths;
+    private readonly Dictionary<(OfdDocument Document,OfdId Id),string> templatePaths=[];
+    private long templatePathWorkBytes;
+    private string CanonicalPartPath(string path)
+    {
+        canonicalPartPaths??=package.Parts.ToDictionary(p=>p,p=>p,StringComparer.Ordinal);
+        return canonicalPartPaths.GetValueOrDefault(path,path);
+    }
     private readonly Dictionary<string,OfdDocument> documentModelsByPath=new(StringComparer.Ordinal);
     private long documentModelInputBytes;
-    private readonly Dictionary<int, Dictionary<OfdId, TemplateDefinition>> templateDefinitions = [];
+    private readonly Dictionary<OfdDocument, Dictionary<OfdId, TemplateDefinition>> templateDefinitions = [];
     private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
     private readonly Dictionary<int, ResourceCatalog> documentResources = [];
     private readonly Dictionary<string, ResourceDocument> resourceDocuments = new(StringComparer.Ordinal);
@@ -42,7 +51,9 @@ public sealed partial class OfdReader : IDisposable
     {
         EnsureOpen();
         if (documentIndex < 0 || documentIndex >= Root.Documents.Count) throw new ArgumentOutOfRangeException(nameof(documentIndex));
-        return PackagePath.Resolve("", Root.Documents[documentIndex].DocumentRoot);
+        if(documentPaths.TryGetValue(documentIndex,out var cached))return cached;
+        var path=CanonicalPartPath(PackagePath.Resolve("",Root.Documents[documentIndex].DocumentRoot));
+        documentPaths.Add(documentIndex,path);return path;
     }
 
     public OfdDocument GetDocument(int documentIndex = 0)
@@ -81,19 +92,28 @@ public sealed partial class OfdReader : IDisposable
     public string GetTemplatePath(OfdId id, int documentIndex = 0)
     {
         var definition = GetTemplateDefinition(id, documentIndex);
-        return PackagePath.Resolve(PackagePath.Directory(GetDocumentPath(documentIndex)), definition.BaseLocation);
+        var key=(GetDocument(documentIndex),id);if(templatePaths.TryGetValue(key,out var cached))return cached;
+        var documentPath=GetDocumentPath(documentIndex);
+        // Charge actual uncached path resolution before joins/splitting allocate strings.
+        // Reused existing ZIP keys keep per-instance SourcePath from duplicating long names.
+        var work=2L*(documentPath.Length+definition.BaseLocation.Length+1);
+        if(work>128*1024*1024-templatePathWorkBytes)throw new InvalidDataException("Reader cumulative template path resolution exceeds128MiB.");templatePathWorkBytes+=work;
+        var path=PackagePath.Resolve(PackagePath.Directory(documentPath),definition.BaseLocation);
+        var canonical=CanonicalPartPath(path);
+        if(canonicalPartPaths!.ContainsKey(path)&&templatePaths.Count<10000)templatePaths.Add(key,canonical);
+        return canonical;
     }
 
     private TemplateDefinition GetTemplateDefinition(OfdId id, int documentIndex)
     {
         id.Validate();
         var document = GetDocument(documentIndex);
-        if (!templateDefinitions.TryGetValue(documentIndex, out var index))
+        if (!templateDefinitions.TryGetValue(document, out var index))
         {
             index = [];
             foreach (var definition in document.Templates)
                 if (!index.TryAdd(definition.Id, definition)) throw new InvalidDataException("Duplicate template definition ID.");
-            templateDefinitions.Add(documentIndex, index);
+            templateDefinitions.Add(document, index);
         }
         return index.TryGetValue(id, out var result) ? result : throw new InvalidDataException($"Template {id} is not declared in document {documentIndex}.");
     }
@@ -171,21 +191,21 @@ public sealed partial class OfdReader : IDisposable
         var hostPath = GetPagePath(pageNumber, documentIndex);
         var host = LoadPage(hostPath);
         if (host.Templates.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
-        var sources = new List<(string Path, bool IsTemplate, LayerType Order)>();
+        var sources = new List<(string Path, bool IsTemplate, LayerType Order,int Instance)>();
         long layerCount = 0, objectCount = 0;
-        void AddSource(string path, bool template, LayerType order)
+        void AddSource(string path, bool template, LayerType order,int instance=-1)
         {
             if (sources.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
             var page = LoadPage(path);
             layerCount += page.Layers.Count; objectCount += page.Objects.Count;
             if (layerCount > 4096 || objectCount > 100000) throw new InvalidDataException("Expanded drawing scene layer/object limit exceeded.");
-            sources.Add((path, template, order));
+            sources.Add((path, template, order,instance));
         }
         // Count every reference occurrence before creating any expanded SceneLayer array.
-        foreach (var reference in host.Templates) AddSource(GetTemplatePath(reference.Id, documentIndex), true, reference.Order ?? LayerType.Body);
+        for(var i=0;i<host.Templates.Count;i++){var reference=host.Templates[i];AddSource(GetTemplatePath(reference.Id,documentIndex),true,reference.Order??LayerType.Body,i);}
         AddSource(hostPath, false, LayerType.Body);
         var result=sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
-            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace))).ToList();
+            .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace,TemplateInstance:source.Instance))).ToList();
         var pageId=GetDocument(documentIndex).Pages[pageNumber-1].Id;
         foreach(var page in GetAnnotationAppearances(documentIndex).Where(p=>p.PageId==pageId))
             foreach(var annotation in page.Annotations.Where(a=>a.Metadata.Visible))

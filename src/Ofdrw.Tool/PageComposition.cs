@@ -104,10 +104,10 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             var originals=piece.Reader.GetPage(piece.Number,piece.Document).Objects;
             foreach(var link in links)
             {
-                var ordinal=Enumerable.Range(0,originals.Count).Single(i=>originals[i].Id==link.ObjectId);
-                var world=piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
+                var ordinal=link.IsTemplate?-1:Enumerable.Range(0,originals.Count).Single(i=>originals[i].Id==link.ObjectId);
+                var world=ordinal<0?piece.Transform:piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
                 if(!OfdObjectLink.Rectilinear(world))throw new NotSupportedException("Object links require axis-preserving rectangle transforms; shear/arbitrary rotation would enlarge the hit region.");
-                if(piece.ObjectAppearances?.GetValueOrDefault(ordinal)?.Visible==false)throw new NotSupportedException("Remove an object link before hiding its object.");
+                if(ordinal>=0&&piece.ObjectAppearances?.GetValueOrDefault(ordinal)?.Visible==false)throw new NotSupportedException("Remove an object link before hiding its object.");
                 var boundary=Map(link.Boundary,world);OfdObjectLink.ValidateViewport(boundary,Area);
                 foreach(var viewport in piece.Viewports)OfdObjectLink.ValidateViewport(boundary,new(viewport));
             }
@@ -177,7 +177,9 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             foreach(var piece in page.Pieces)
             {
                 var originalLinks=piece.Reader.GetPageLinks(piece.Number,piece.Document);var originalObjects=piece.Reader.GetPage(piece.Number,piece.Document).Objects;
-                var number=keys[(piece.Reader,piece.Document,piece.Number)];var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
+                var number=keys[(piece.Reader,piece.Document,piece.Number)];var originalHost=piece.Reader.GetPage(piece.Number,piece.Document);var stagedHost=reader.GetPage(number);
+                var templateObjectMaps=new Dictionary<int,IReadOnlyDictionary<OfdId,OfdId>>();
+                var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
                 var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var notes=reader.GetPageAnnotationAppearances(number);var visibleNotes=notes.Count(a=>a.Metadata.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+visibleNotes;if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
                 foreach(var source in sequence)
@@ -190,10 +192,20 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                         var world=piece.Transform;ResolvedObjectLink? link=null;
                         if(!source.IsTemplate&&ordinals!=null&&ordinals.TryGetValue(graphic.Id!.Value,out var ordinal))
                         {
-                            link=originalLinks.FirstOrDefault(l=>l.ObjectId==originalObjects[ordinal].Id);
+                            link=originalLinks.FirstOrDefault(l=>!l.IsTemplate&&l.ObjectId==originalObjects[ordinal].Id);
                             if(piece.ObjectTransforms?.TryGetValue(ordinal,out var edited)==true)world=edited;
                             if(piece.ObjectAppearances?.TryGetValue(ordinal,out var appearance)==true)appearance.Apply(xml,rgb);
                             if(piece.TextReplacements?.TryGetValue(ordinal,out var replacement)==true)replacement.Apply(xml);
+                        }
+                        if(source.IsTemplate&&originalLinks.Any(l=>l.TemplateInstance==source.TemplateInstance))
+                        {
+                            if(!templateObjectMaps.TryGetValue(source.TemplateInstance,out var map))
+                            {
+                                var originalTemplate=piece.Reader.GetTemplate(originalHost.Templates[source.TemplateInstance].Id,piece.Document);var stagedTemplate=reader.GetTemplate(stagedHost.Templates[source.TemplateInstance].Id);
+                                if(originalTemplate.Objects.Count!=stagedTemplate.Objects.Count)throw new InvalidDataException("Staged template object count differs.");
+                                map=stagedTemplate.Objects.Select((o,i)=>(Id:o.Id!.Value,Original:originalTemplate.Objects[i].Id!.Value)).ToDictionary(v=>v.Id,v=>v.Original);templateObjectMaps.Add(source.TemplateInstance,map);
+                            }
+                            link=originalLinks.FirstOrDefault(l=>l.IsTemplate&&l.TemplateInstance==source.TemplateInstance&&l.ObjectId==map[graphic.Id!.Value]);
                         }
                         Transform(xml,piece,world);var objectId=Next();xml.SetAttributeValue("ID",objectId);
                         if(link!=null){xml.Add(OfdObjectLink.Actions(new(link.Destination)));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));}layer.Add(xml);

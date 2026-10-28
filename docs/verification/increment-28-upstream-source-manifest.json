@@ -1,0 +1,111 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "productBaseline": "ea4002a502d00cbc74d1710b73424d42925bb229",
+  "mode": "Local primary-source investigation only. No network/install/new dependency/product test/product or Git edit. Only report directory written.",
+  "upstreamSourcesSHA256": {
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/CT_Region.java": "8ca456b6b210f0e2c9c1c63be185e851fb936df02e4b923bcdda42cc04e40def",
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/CT_Area.java": "d35f7014ba46de85bdce35f0201293c99dbe14126e81064461d6139888f0b94b",
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/method/Line.java": "ade50d2de63f060e29c2f064519cef965d4122108f66249f9052609b1dd09c7a",
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/method/Close.java": "989981352821eab4a7f64764cf6b8b463094db62af8c93105eb9d7e5248025ac",
+    "ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/method/Move.java": "785bb0125fd14c2423687b5dc9e05799ad4277e020489a4d9e78cad516bc01a2",
+    "ofdrw-core/src/main/java/org/ofdrw/core/action/CT_Action.java": "4b740850a851dfde4b9cb0b2f0a267b74f7f3a89a245ce65f7fa661452a25917",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/Template.java": "09ad6ae16e15919df094c492db4d70b921c05bcd656cf7493bedf853e338598e",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/CT_TemplatePage.java": "66f9dfac48a730594639717b1b53e389f8f744fb51bdef3f3b2483ee72bcaafe",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/Page.java": "6045073c8e9d4e6fe3ca691b4a5529e5a807083b158b105aeb42301a6d04b16e",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_PageArea.java": "bb50597bbaabb968c8cbfa56599ecc364f714fc7e2c5ade2f59bc110501e5a03",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java": "1ff52126ce321ee7bb048a5c9a044bb94989fe4777a22f41c7b5e61cf7b5156a",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/model/TemplatePageEntity.java": "a64c81b9ce52f63fa1673cfddaa8c7289cc6df7bf01c48639faed8e2d00f2337",
+    "ofdrw-core/src/test/java/org/ofdrw/core/graph/CT_AreaTest.java": "439f583060ce0f3b1018d662edb1aa321bf5c99256aa56d6ce57bb13e304d65d",
+    "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/Type.java": "b71301195ee55c3575dccb7fb27023864ccd32335bbae57d742f16f3274716e5"
+  },
+  "productBaselineSourcesSHA256": {
+    "src/Ofdrw.Core/ObjectLinks.cs": "bab7879a9f3cebfe1c6d9939bf15671811f9e3897fae4726169c7f636b32e503",
+    "src/Ofdrw.Core/PageModels.cs": "24055c16a4666101181c16db730e003ed928a377bbd23392b47489a01b028c63",
+    "src/Ofdrw.Reader/ObjectLinks.cs": "3101821672641c53faa0d56ecbd5376b46ffca349cbbda3771f849948fc21505",
+    "src/Ofdrw.Reader/OfdReader.cs": "80dced61216a3884b5fc1d265c66462468daad27331a8d974448db91ea68914e",
+    "src/Ofdrw.Tool/ObjectLinkCollector.cs": "430c47f64ddded58f16ab8baff1c7c55ef3a5257e63e6871f7af13ac8ce902f5",
+    "src/Ofdrw.Tool/OfdLinkEditor.cs": "e22f21a4b2404ddf4508daceb51d9efed7ca3e1e87fd2d32b386741d7f3dee0b",
+    "src/Ofdrw.Tool/OfdMerger.cs": "746588b705f69d9e45a93d575d9bfc91103de3031fb8882054831ac3ac4fd4ec",
+    "src/Ofdrw.Tool/PageComposition.cs": "67e6918074b3db4b31d744418aa999aee99c4115781485bb2625a689262c3ace",
+    "src/Ofdrw.Converter/PdfObjectLinks.cs": "90bbd2a95227e6a6d57f9d99ad18a7729bddf5e2bd86caba1f815b1d3816b4b5",
+    "tests/Ofdrw.Tests/TwentySeventhTests.cs": "868af5c5b7689da57e852f7b467da7d694315475fcf4e145f536df75d70d066a"
+  },
+  "scannedStandardPagesOneBased": {
+    "pageTemplate": {
+      "pdf": 25,
+      "printed": 18
+    },
+    "templateDefinitionAndPagePO": {
+      "pdf": 26,
+      "printed": 19
+    },
+    "coordinateSystem": {
+      "pdf": 32,
+      "printed": 25
+    },
+    "RegionSyntax": {
+      "pdf": 61,
+      "printed": 54
+    },
+    "LineClose": {
+      "pdf": 62,
+      "printed": 55
+    },
+    "actionRegion": {
+      "pdf": 80,
+      "printed": 73
+    }
+  },
+  "boundedPublicFixtureScan": {
+    "paths": "ofdrw-*/src/test/resources/*.ofd, only top-level matching paths",
+    "xmlBytesRead": 6837312,
+    "maxXmlEntryBytes": 2097152,
+    "maxTotalXmlBytes": 33554432,
+    "regionBearingXmlEntries": 0,
+    "scope": "Not exhaustive; no Region activation viewer oracle found."
+  },
+  "reportSHA256": "fec3d90fa7eed7b6faf61d06698fe0e080b3b246ff82fe7c69413767d57ad8c5",
+  "confirmedPinnedAreaSelection": {
+    "priority": [
+      "host Area",
+      "usable template Area with greatest definition ZOrder, first reference wins ties",
+      "CommonData PageArea",
+      "A4 fallback"
+    ],
+    "referenceZOrderUsedForArea": false,
+    "referenceZOrderUsedForDrawing": "Explicit reference override else Type.Body: Type.getInstance(null/blank) returns Body before getPageInfo calls setOrder.",
+    "standardScope": "Host/template/CommonData fallback established; multiple-template Area conflict priority unspecified in examined table12."
+  },
+  "initialInferenceCorrection": "Initial report stopped at setOrder(null) and incorrectly inferred definition fallback for drawing. Active Type.getInstance and isolated Java controls correct it. Current .NET drawing fallback matches pinned behavior.",
+  "existingJavaClassesSHA256": {
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/basicStructure/pageObj/layer/Type.class": "6833d009ce7d1dde9a2d5ed65123f1c429048dbed4dffdf20d0be49788a9494c",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/basicStructure/pageObj/Template.class": "231b6d733ce70a85bcbf7c0086a215b47c7a91c7faa1243fffa0304b373e57cf",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/basicStructure/pageObj/CT_TemplatePage.class": "dd669b748c3babd13ef90b4cc48de8a510eaafa3fdd1630cd196d4c573f55eda",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/reader/model/TemplatePageEntity.class": "a6a87b3477ecb395194c06bfc931dc2723d9acbdda78407c49639fc53ed40538",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/reader/OFDReader.class": "014890b395b5c0ee08b135b0fe9ec2dfe4ce4761716f7210f47f4793e8411eaf",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/reader/PageInfo.class": "f23ef450fcb90b543ece55079285d1062103e42946def5be1aed791c517cb31d",
+    "artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/basicStructure/doc/CT_PageArea.class": "dcbfa91002fbed161f9c6779b30013da05b76cca5cb352ab78f7fbfad4464a13"
+  },
+  "probeArtifactsSHA256": {
+    "TemplateOrderProbe.java": "8055d5db44df5c448712d81a3bc9b543dc670b7c56a825a7427652e55acc57ff",
+    "fixtures/a4-fallback.ofd": "4010a4956552593ee201795b7dcdd62e9b52fccce1460d458ce1c2e72b0050ca",
+    "fixtures/common-fallback.ofd": "395dcd4b8413acc75e6adf63721006713a962c77fcf03a6c6cefbfa0c95bf1fd",
+    "fixtures/equal-definition-order.ofd": "a109129206b07a14ec9331099b957f6aaa9d35ad9c205fafc830d7d1df4194f9",
+    "fixtures/host-area.ofd": "5b72fe605dbba86fb870f745f29ebdcfeae8e20943721f5fbfc26a60ba94777e",
+    "fixtures/missing-reference-order.ofd": "d23f7289bab6095b13e027f9154d2a3a84169b2a526632223d30b17cc8b2aed1",
+    "fixtures/override-vs-definition.ofd": "f136befc9d2ecbc5ce9e12fc5f9bd32a16ef544d58e603acf2c1fe6bf0db9965",
+    "java-probe.json": "6aa60d0de7fac660f144e5b795142e39c09901476dc3721cf5c6099b17ec5d62",
+    "probe-checks.json": "bafd24959b414df4f19aaa60c97d5e8af8162f8a210b4feba7bda7651d5c30c3",
+    "report.md": "fec3d90fa7eed7b6faf61d06698fe0e080b3b246ff82fe7c69413767d57ad8c5"
+  },
+  "primaryJavaProbe": {
+    "exitCode": 0,
+    "assertions": 11,
+    "syntheticFixtures": 6,
+    "runtime": "Existing OpenJDK21.0.12.1 source launcher",
+    "receipt": "java-probe.json",
+    "checks": "probe-checks.json"
+  }
+}

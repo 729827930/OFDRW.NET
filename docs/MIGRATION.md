@@ -109,3 +109,6 @@ Increment26 adds eight bounded source bindings for inline Bookmarks/Outlines/Fit
 
 
 Increment27 adds two Partial bindings for Actions/CT_Action with actual defaultBoundary object CLICK read/write and internaltarget semantics. EventType and CT_Region remain Pending; recognizing CLICK is not generalized event/region support. Existing page/graphic/reader/merge/edit/PDF bindings gain the tested bounded chain. Current103Partial/467Pending/0Complete across570files; no module completed. See INCREMENT-27.md.
+
+
+Increment28 extends existing Partial action/template/reader/merge/PDF bindings with actual first-level reusable-template CLICK/defaultBoundary read/edit/instancing/page/PDF behavior. Eleven Java fallback assertions,373standalone tests and66published driver calls provide bounded evidence. Explicit Region remains Pending rather than inferring ambiguous CTM semantics. No mapping promoted:103Partial/467Pending/0Complete;7Partial/7Pending modules. Full-library pure .NET target remains unchanged; next dependencies include true Region geometry, broader action/annotation/document models and pending layout/font/edit/crypto/sign/archive modules. See INCREMENT-28.md.

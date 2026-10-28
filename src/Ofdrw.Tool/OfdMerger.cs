@@ -60,7 +60,7 @@ public static class OfdMerger
         private readonly NavigationCollector navigation=new();
         private ObjectLinkCollector links=null!;
         private readonly List<(string Path,XDocument Page,long Reservation)> linkedPages=[];
-        private long deferredBytes;private int deferredParts;
+        private long deferredBytes;private int deferredParts,linkInstances;private bool copyLinks=true;
         private readonly List<OfdAttachment> attachments=[];
         private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
         private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
@@ -99,7 +99,7 @@ public static class OfdMerger
         }
         internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true,bool preserveLinks=true)
         {
-            links=new(navigation);
+            links=new(navigation);copyLinks=preserveLinks;
             try
             {
                 ArgumentNullException.ThrowIfNull(sources);
@@ -117,18 +117,21 @@ public static class OfdMerger
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
-                        var model=context.Reader.GetPage(number,context.Index);var sourceLinks=context.Reader.GetPageLinks(number,context.Index);var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
+                        var model=context.Reader.GetPage(number,context.Index);var allSourceLinks=context.Reader.GetPageLinks(number,context.Index);
+                        if(allSourceLinks.Count>4096-linkInstances)throw new InvalidDataException("Merge expanded link instance budget exceeds4096.");linkInstances+=allSourceLinks.Count;
+                        var sourceLinks=allSourceLinks.Where(l=>!l.IsTemplate).ToArray();var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
                         var path=$"Doc_0/Pages/Page_{pages.Count}/Content.xml";var page=CopyPage(context,model,context.Reader.GetPagePath(number,context.Index),context.Reader.GetPageResources(number,context.Index),area,false);
                         if(crops!=null)
                         {
                             if(pages.Count>=crops.Count)throw new InvalidDataException("Editor crop/page plan lengths differ.");
                             if(crops[pages.Count]is{}crop)OfdEditor.ApplyCrop(page,crop);
                         }
+                        foreach(var link in allSourceLinks)OfdObjectLink.ValidateViewport(link.Boundary,NavigationCollector.Area(page.Root!.RequireElement("Area")));
                         var pageId=Next();pages.Add(new(pageId,path[6..]));
-                        if(sourceLinks.Count>0)
+                        if(sourceLinks.Length>0)
                         {
                             var owners=page.Root!.Descendants().Where(e=>e.Element(OfdXml.Namespace+"Actions")!=null).ToArray();
-                            if(owners.Length!=sourceLinks.Count)throw new InvalidDataException("Copied link/object order differs.");
+                            if(owners.Length!=sourceLinks.Length)throw new InvalidDataException("Copied link/object order differs.");
                             if(preserveLinks){for(var i=0;i<owners.Length;i++)links.Add(owners[i],context.Reader,context.Index,sourceLinks[i].Destination,NavigationCollector.Area(page.Root.RequireElement("Area")));Defer(path,page);}
                             else{foreach(var owner in owners)owner.Element(OfdXml.Namespace+"Actions")!.Remove();AddXml(path,page);}
                         }
@@ -191,7 +194,7 @@ public static class OfdMerger
             {
                 PreflightRoot(reader);var c=new Context(reader,0);PreflightDocument(c,true);
                 if(c.Document.Pages.Count>limits.MaxPages||c.Document.Templates.Count>limits.MaxTemplates)throw new InvalidDataException("Annotation base page/template limit exceeded.");
-                foreach(var t in c.Document.Templates)Template(c,t.Id);
+                foreach(var t in c.Document.Templates){if(reader.GetTemplate(t.Id).Links.Count>0)throw new NotSupportedException("Leaf annotation editing of template links is not enabled.");Template(c,t.Id);}
                 for(var i=1;i<=c.Document.Pages.Count;i++){if(reader.GetPage(i).Links.Count>0)throw new NotSupportedException("Leaf annotation editing of object links is not enabled; use the link/page editors.");_=CopyPage(c,reader.GetPage(i),reader.GetPagePath(i),reader.GetPageResources(i),reader.GetPageArea(i),false);}
             }
             finally{fingerprint.Dispose();}
@@ -323,11 +326,17 @@ public static class OfdMerger
         {
             if(c.Templates.TryGetValue(source,out var result))return result;if(templates.Count>=limits.MaxTemplates)throw new InvalidDataException("Merge template count limit exceeded.");
             _=c.Reader.GetTemplatePath(source,c.Index);var definition=c.Document.Templates.Single(t=>t.Id==source);var path=$"Doc_0/Templates/Template_{templates.Count}/Content.xml";result=Next();c.Templates.Add(source,result);templates.Add(new(result,path[6..],definition.Order,definition.Name));
-            var model=c.Reader.GetTemplate(source,c.Index);AddXml(path,CopyPage(c,model,c.Reader.GetTemplatePath(source,c.Index),c.Reader.GetTemplateResources(source,c.Index),model.Area??c.Document.DefaultArea??new PageArea(Box.A4),true));return result;
+            var model=c.Reader.GetTemplate(source,c.Index);var copied=CopyPage(c,model,c.Reader.GetTemplatePath(source,c.Index),c.Reader.GetTemplateResources(source,c.Index),model.Area??c.Document.DefaultArea??new PageArea(Box.A4),true);
+            if(model.Links.Count>0)
+            {
+                var owners=copied.Descendants().Where(e=>e.Element(OfdXml.Namespace+"Actions")!=null).ToArray();if(owners.Length!=model.Links.Count)throw new InvalidDataException("Template link/object order differs.");
+                if(copyLinks){for(var i=0;i<owners.Length;i++)links.Add(owners[i],c.Reader,c.Index,c.Reader.ResolveLinkTarget(model.Links[i].Target,c.Index),null);Defer(path,copied);}
+                else{foreach(var owner in owners)owner.Element(OfdXml.Namespace+"Actions")!.Remove();AddXml(path,copied);}
+            }
+            else AddXml(path,copied);return result;
         }
         private XDocument CopyPage(Context c,OfdPage model,string sourcePath,ResourceCatalog catalog,PageArea? area,bool template)
         {
-            if(template&&model.Links.Count>0)throw new NotSupportedException("Template object links are unsupported.");
             if(template&&model.Templates.Count>0)throw new NotSupportedException("Nested templates are not supported by merge.");
             var xml=model.ToXml();var root=xml.Root!;Check(root,"","Area Template PageRes Content");Unique(root,"Area","Content");
             foreach(var e in root.Elements())

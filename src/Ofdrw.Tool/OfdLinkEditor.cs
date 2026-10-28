@@ -12,6 +12,8 @@ public sealed class OfdLinkEditor
     private readonly OfdReader reader;
     private readonly Dictionary<string,XDocument> changes=new(StringComparer.Ordinal);
     private readonly Dictionary<string,int> changedLinkCounts=new(StringComparer.Ordinal);
+    private readonly HashSet<string> canonicalParts=new(StringComparer.Ordinal);
+    private long inspectionWork;
     private long work;private int operations;
     public OfdLinkEditor(OfdReader reader)
     {
@@ -21,24 +23,53 @@ public sealed class OfdLinkEditor
     }
     private void Charge(long bytes)
     {if(operations>=1024||bytes>128*1024*1024-work)throw new InvalidDataException("Link editor operation/input-work limit exceeded.");operations++;work+=bytes;}
-    private OfdLinkEditor Apply(int pageNumber,OfdId objectId,NavigationTarget? target)
+    private OfdLinkEditor Apply(int? pageNumber,OfdId? templateId,OfdId objectId,NavigationTarget? target)
     {
-        objectId.Validate();var path=reader.GetPagePath(pageNumber);
-        if(Enumerable.Range(1,reader.GetPageCount()).Count(p=>reader.GetPagePath(p)==path)!=1)throw new NotSupportedException("Editing an aliased active page part requires disambiguation first.");
-        if(reader.GetAttachments().Any(a=>a.PartPath==path))throw new NotSupportedException("Link editing cannot rewrite a page part aliased as an attachment payload.");
-        var xml=changes.TryGetValue(path,out var current)?new XDocument(current):reader.GetPage(pageNumber).ToXml();
+        objectId.Validate();templateId?.Validate();
+        if((pageNumber==null)==(templateId==null))throw new ArgumentException("Specify one page or template selector.");
+        var path=templateId is{}id?reader.GetTemplatePath(id):reader.GetPagePath(pageNumber!.Value);
+        if(templateId!=null)
+        {
+            if(reader.GetDocument().Templates.Count(t=>reader.GetTemplatePath(t.Id)==path)!=1||Enumerable.Range(1,reader.GetPageCount()).Any(n=>reader.GetPagePath(n)==path))throw new NotSupportedException("Template editing refuses aliased definitions and active host/template part-role aliases.");
+            if(reader.GetTemplate(templateId.Value).Templates.Count>0)throw new NotSupportedException("Editing templates with ineffective nested template references is unsupported.");
+            if(!Enumerable.Range(1,reader.GetPageCount()).Any(n=>reader.GetPage(n).Templates.Any(t=>t.Id==templateId)))throw new NotSupportedException("Template link editing requires an instantiated template.");
+        }
+        else if(Enumerable.Range(1,reader.GetPageCount()).Count(n=>reader.GetPagePath(n)==path)!=1||reader.GetDocument().Templates.Any(t=>reader.GetTemplatePath(t.Id)==path))throw new NotSupportedException("Editing an aliased active page or host/template part-role alias requires disambiguation first.");
+        if(reader.GetAttachments().Any(a=>a.PartPath==path))throw new NotSupportedException("Link editing cannot rewrite a page/template part aliased as an attachment payload.");
+        if(!canonicalParts.Contains(path)){using var raw=new MemoryStream(reader.ReadPart(path),false);if(OfdXml.Load(raw).Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires original canonical2016 page/template XML.");canonicalParts.Add(path);}
+        var xml=changes.TryGetValue(path,out var current)?new XDocument(current):(templateId is{}tid?reader.GetTemplate(tid):reader.GetPage(pageNumber!.Value)).ToXml();
         if(xml.Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires canonical2016 page XML.");
         var page=OfdPage.Parse(xml);if(page.Objects.Count(o=>o.Id==objectId)!=1)throw new InvalidDataException("Link object ID must identify exactly one direct host object.");
         var graphic=xml.Descendants().Single(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "TextObject"or"PathObject"or"ImageObject"&&(string?)e.Attribute("ID")==objectId.ToString());
-        if(target!=null){_=reader.ResolveLinkTarget(target);graphic.Elements(OfdXml.Namespace+"Actions").Remove();graphic.Add(OfdObjectLink.Actions(target));var link=OfdObjectLink.ParseOwner(graphic)!;OfdObjectLink.ValidateViewport(link.Boundary,reader.GetPageArea(pageNumber));}
+        if(target!=null){_=reader.ResolveLinkTarget(target);graphic.Elements(OfdXml.Namespace+"Actions").Remove();graphic.Add(OfdObjectLink.Actions(target));var link=OfdObjectLink.ParseOwner(graphic)!;if(pageNumber is{}n)OfdObjectLink.ValidateViewport(link.Boundary,reader.GetPageArea(n));}
         else {if(graphic.Element(OfdXml.Namespace+"Actions")==null)throw new KeyNotFoundException("Selected object has no link to remove.");graphic.Element(OfdXml.Namespace+"Actions")!.Remove();}
-        var proposed=OfdPage.Parse(xml);var total=Enumerable.Range(1,reader.GetPageCount()).Sum(p=>{var part=reader.GetPagePath(p);return part==path?proposed.Links.Count:changedLinkCounts.TryGetValue(part,out var count)?count:reader.GetPage(p).Links.Count;});
-        if(total>4096)throw new InvalidDataException("Link editor output instance count exceeds4096.");
+        var proposed=OfdPage.Parse(xml);ValidateProposed(path,proposed.Links);
         Charge(OfdXml.Serialize(xml).LongLength);changes[path]=xml;changedLinkCounts[path]=proposed.Links.Count;return this;
     }
     public OfdLinkEditor Set(int pageNumber,OfdId objectId,NavigationTarget target)
-    {ArgumentNullException.ThrowIfNull(target);return Apply(pageNumber,objectId,target);}
-    public OfdLinkEditor Remove(int pageNumber,OfdId objectId)=>Apply(pageNumber,objectId,null);
+    {ArgumentNullException.ThrowIfNull(target);return Apply(pageNumber,null,objectId,target);}
+    public OfdLinkEditor Remove(int pageNumber,OfdId objectId)=>Apply(pageNumber,null,objectId,null);
+    /// <summary>Change one physical template definition; all first-level host instances are validated and affected.</summary>
+    public OfdLinkEditor SetTemplate(OfdId templateId,OfdId objectId,NavigationTarget target)
+    {ArgumentNullException.ThrowIfNull(target);return Apply(null,templateId,objectId,target);}
+    public OfdLinkEditor RemoveTemplate(OfdId templateId,OfdId objectId)=>Apply(null,templateId,objectId,null);
+    private void ValidateProposed(string changedPath,IReadOnlyList<OfdObjectLink> proposed)
+    {
+        var total=0;
+        int Count(string path,OfdPage source)=>path==changedPath?proposed.Count:changedLinkCounts.TryGetValue(path,out var count)?count:source.Links.Count;
+        void Work(){if(inspectionWork>=1000000)throw new InvalidDataException("Link editor cumulative instance inspection work exceeds1000000.");inspectionWork++;}
+        for(var n=1;n<=reader.GetPageCount();n++)
+        {
+            Work();var host=reader.GetPage(n);var count=Count(reader.GetPagePath(n),host);var area=reader.GetPageArea(n);
+            foreach(var reference in host.Templates)
+            {
+                Work();var path=reader.GetTemplatePath(reference.Id);count+=Count(path,reader.GetTemplate(reference.Id));
+                if(count>256)throw new InvalidDataException("Link editor expanded page instance count exceeds256.");
+                if(path==changedPath)foreach(var link in proposed){Work();OfdObjectLink.ValidateViewport(link.Boundary,area);}
+            }
+            total+=count;if(count>256||total>4096)throw new InvalidDataException("Link editor expanded output instance limit exceeded.");
+        }
+    }
     public OfdPackageBuilder Build()
     {
         Charge(reader.Parts.Sum(reader.GetPartLength));var output=new OfdPackageBuilder();long bytes=0;

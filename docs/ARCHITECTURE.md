@@ -130,3 +130,6 @@ Increment26: immutable inline navigation is part of OfdDocument; Reader interns 
 
 
 Increment27: OfdObjectLink is a strict singleCLICK/defaultBoundary wire projection. Reader interns physical page models and caches canonical(docpath,pagepath) resolution/failures with physical/resolved/input limits. ObjectLinkCollector defers scoped target rebinding until all final output pages are known; composition validates originals, suppresses stage links and reattaches host links with exact rectangle-preserving transforms. PDFObjectLinks emits invisible-border internal link annotations after actual page refs exist. PageActions/Region/external execution are not supported. See INCREMENT-27.md.
+
+
+Increment28 adds immutable physical-template link provenance and source-scoped repeated instances; TemplateInstance is an original host-ref ordinal carried through drawing sources to page composition. Merge keeps shared definitions, composition flattens instances, and both rebind target pages only after final output identities. World coordinates do not use Template.Area as placement. Cached canonical package key strings and128MiB uncached-template-path work join the existing1Mref/physical/resolved/model budgets; CLI inspectors reserve2MiB before serialization. See INCREMENT-28.md.

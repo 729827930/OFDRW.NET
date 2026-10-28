@@ -1,0 +1,32 @@
+{
+  "Operations": [
+    {
+      "Template": 3,
+      "Object": 5,
+      "DestinationPage": 1,
+      "Type": "XYZ",
+      "Left": 50,
+      "Top": 40,
+      "Zoom": 1.25
+    },
+    {
+      "Template": 3,
+      "Object": 6,
+      "Bookmark": "结束 End"
+    },
+    {
+      "Template": 3,
+      "Object": 7,
+      "DestinationPage": 2,
+      "Type": "XYZ",
+      "Left": 40,
+      "Top": 60,
+      "Zoom": 0
+    },
+    {
+      "Page": 2,
+      "Object": 14,
+      "DestinationPage": 4
+    }
+  ]
+}

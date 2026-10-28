@@ -4,15 +4,17 @@ using System.Xml.Linq;
 
 namespace Ofdrw.Reader;
 
-public sealed record ResolvedObjectLink(OfdId ObjectId,Box Boundary,OfdDestination Destination);
-public sealed record ObjectLinkUsage(int PhysicalLinkedPages,int PhysicalLinks,int ValidatedScopes,int CachedFailures,int ResolvedLinks,long PageModelInputBytes);
+public sealed record ResolvedObjectLink(OfdId ObjectId,Box Boundary,OfdDestination Destination,string? SourcePath=null,OfdId? TemplateId=null,int TemplateInstance=-1)
+{public bool IsTemplate=>TemplateId!=null;}
+public sealed record ObjectLinkUsage(int PhysicalLinkedPages,int PhysicalLinks,int ValidatedScopes,int CachedFailures,int ResolvedLinks,long PageModelInputBytes,long TemplateReferenceWork=0,long TemplatePathWorkBytes=0);
 
 public sealed partial class OfdReader
 {
-    private int physicalLinkedPages,physicalLinks,resolvedLinkInstances;private long pageModelInputBytes;
+    private int physicalLinkedPages,physicalLinks,resolvedLinkInstances;private long pageModelInputBytes,templateLinkWork;
     private readonly Dictionary<(string Document,string Page),IReadOnlyList<ResolvedObjectLink>> resolvedLinks=[];
+    private readonly Dictionary<string,IReadOnlyDictionary<OfdId,int>> linkOwnerCounts=new(StringComparer.Ordinal);
     private readonly Dictionary<(string Document,string Page),ExceptionDispatchInfo> linkFailures=[];
-    public ObjectLinkUsage ObjectLinkUsage{get{EnsureOpen();return new(physicalLinkedPages,physicalLinks,resolvedLinks.Count,linkFailures.Count,resolvedLinkInstances,pageModelInputBytes);}}
+    public ObjectLinkUsage ObjectLinkUsage{get{EnsureOpen();return new(physicalLinkedPages,physicalLinks,resolvedLinks.Count,linkFailures.Count,resolvedLinkInstances,pageModelInputBytes,templateLinkWork,templatePathWorkBytes);}}
     private int PreflightObjectLinks(XDocument xml)
     {
         var count=xml.Descendants().Count(e=>e.Name.LocalName=="Actions");
@@ -27,7 +29,7 @@ public sealed partial class OfdReader
         if(number<1)throw new InvalidDataException("Object-link destination is not a page of this document.");
         OfdNavigation.ValidateDestination(destination,GetPageArea(number,documentIndex));return destination;
     }
-    /// <summary>Default-Boundary CLICK links on host objects, in source order. No action is executed.</summary>
+    /// <summary>Default-Boundary CLICK instances on first-level templates and host objects, in whole-source order. No action is executed.</summary>
     public IReadOnlyList<ResolvedObjectLink> GetPageLinks(int pageNumber,int documentIndex=0)
     {
         var key=(GetDocumentPath(documentIndex),GetPagePath(pageNumber,documentIndex));if(resolvedLinks.TryGetValue(key,out var cached))return cached;if(linkFailures.TryGetValue(key,out var failure))failure.Throw();
@@ -35,13 +37,36 @@ public sealed partial class OfdReader
         try
         {
             var page=GetPage(pageNumber,documentIndex);var area=GetPageArea(pageNumber,documentIndex);
-            if(page.Links.Count>4096-resolvedLinkInstances)throw new InvalidDataException("Reader aggregate resolved object-link instances exceed4096.");
-            foreach(var template in page.Templates)if(GetTemplate(template.Id,documentIndex).Links.Count>0)throw new NotSupportedException("Template object links require instance-specific semantics and are unsupported.");
-            if(page.Links.Count==0){cached=Array.Empty<ResolvedObjectLink>();resolvedLinks.Add(key,cached);return cached;}
-            if(page.Objects.Count>100000)throw new InvalidDataException("Object-link host object lookup exceeds100000.");
-            var ids=page.Objects.Where(o=>o.Id!=null).GroupBy(o=>o.Id!.Value).ToDictionary(g=>g.Key,g=>g.Count());var links=new List<ResolvedObjectLink>();
-            foreach(var link in page.Links)
-            {if(ids.GetValueOrDefault(link.ObjectId)!=1)throw new InvalidDataException("Linked object ID is ambiguous in its host page.");OfdObjectLink.ValidateViewport(link.Boundary,area);links.Add(new(link.ObjectId,link.Boundary,ResolveLinkTarget(link.Target,documentIndex)));}
+            if(page.Templates.Count>=4096)throw new InvalidDataException("Object-link template references exceed4095 per host.");
+            var sources=new List<(OfdPage Page,string Path,OfdId? Template,int Instance,LayerType Order)>();var expanded=page.Links.Count;
+            for(var i=0;i<page.Templates.Count;i++)
+            {
+                if(templateLinkWork>=1000000)throw new InvalidDataException("Reader template-link reference work exceeds1000000.");templateLinkWork++;
+                var reference=page.Templates[i];var template=GetTemplate(reference.Id,documentIndex);expanded+=template.Links.Count;
+                if(expanded>256)throw new InvalidDataException("Expanded page object-link instances exceed256.");
+                // As pinned Java, first-level template references have no geometric transform;
+                // nested references are ineffective on read (merge/edit still refuse them).
+                if(template.Links.Count>0)sources.Add((template,GetTemplatePath(reference.Id,documentIndex),reference.Id,i,reference.Order??LayerType.Body));
+            }
+            if(expanded>4096-resolvedLinkInstances)throw new InvalidDataException("Reader aggregate resolved object-link instances exceed4096.");
+            if(page.Links.Count>0)sources.Add((page,key.Item2,null,-1,LayerType.Body));
+            if(expanded==0){cached=Array.Empty<ResolvedObjectLink>();resolvedLinks.Add(key,cached);return cached;}
+            var links=new List<ResolvedObjectLink>();
+            foreach(var source in sources.OrderBy(s=>s.Order))
+            {
+                if(!linkOwnerCounts.TryGetValue(source.Path,out var ids))
+                {
+                    if(source.Page.Objects.Count>100000)throw new InvalidDataException("Object-link source object lookup exceeds100000.");
+                    var wanted=source.Page.Links.Select(l=>l.ObjectId).ToHashSet();var counts=new Dictionary<OfdId,int>();
+                    foreach(var graphic in source.Page.Objects)if(graphic.Id is{}id&&wanted.Contains(id))counts[id]=counts.GetValueOrDefault(id)+1;
+                    ids=counts;linkOwnerCounts.Add(source.Path,ids);
+                }
+                foreach(var link in source.Page.Links)
+                {
+                    if(ids.GetValueOrDefault(link.ObjectId)!=1)throw new InvalidDataException("Linked object ID is ambiguous in its physical page/template.");
+                    OfdObjectLink.ValidateViewport(link.Boundary,area);links.Add(new(link.ObjectId,link.Boundary,ResolveLinkTarget(link.Target,documentIndex),source.Path,source.Template,source.Instance));
+                }
+            }
             cached=links.AsReadOnly();resolvedLinks.Add(key,cached);resolvedLinkInstances+=links.Count;return cached;
         }
         catch(Exception error)when(error is IOException or InvalidDataException or ArgumentException or NotSupportedException or FormatException or OverflowException or KeyNotFoundException or System.Xml.XmlException)

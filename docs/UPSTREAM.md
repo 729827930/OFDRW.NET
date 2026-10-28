@@ -51,7 +51,7 @@ Run from the OFDRW.NET repository root, using a separate public upstream checkou
 python3 docs/inventory/generate.py --upstream /path/to/public/ofdrw
 ```
 
-The generator refuses a different `HEAD`, does not build Java, does not make network requests, and does not modify upstream. It produces deterministic source/POM metadata. Status changes must be reviewed in [inventory/migration-status.json](inventory/migration-status.json), then regenerated; do not edit the generated CSV/JSON as the primary status record. `Partial` means bounded adapted behavior. `Complete` is reserved for reviewed API and behavior parity with evidence and is unused initially. The current generated inventory has101 `Partial` per-file mappings and469 `Pending` files (0Complete). Each partial mapping names its exact C# target, supported subset, remaining work and concrete test/workflow evidence in `migration-status.json`; partial module status does not imply that its other files are implemented.
+The generator refuses a different `HEAD`, does not build Java, does not make network requests, and does not modify upstream. It produces deterministic source/POM metadata. Status changes must be reviewed in [inventory/migration-status.json](inventory/migration-status.json), then regenerated; do not edit the generated CSV/JSON as the primary status record. `Partial` means bounded adapted behavior. `Complete` is reserved for reviewed API and behavior parity with evidence and is unused initially. The current generated inventory has103 `Partial` per-file mappings and467 `Pending` files (0Complete). Each partial mapping names its exact C# target, supported subset, remaining work and concrete test/workflow evidence in `migration-status.json`; partial module status does not imply that its other files are implemented.
 
 The optional dependency evidence refresh uses only public Maven Central URLs:
 
@@ -65,3 +65,6 @@ For a future upstream update: explicitly choose and review the new commit, chang
 
 
 Increment27 continues the same pin with actual default-Boundary internal objectCLICK/Goto read/edit/merge/page/PDF behavior. Two Partial bindings Actions/CT_Action added; general EventType/Region remain Pending. Local primary-source hashes/evidence document the defaultBoundary vs internal CTM distinction and Page.Actions PO semantics. Counts103Partial/467Pending/0Complete; no module complete. See INCREMENT-27.md.
+
+
+Increment28 keeps the exact same upstream pin. Eleven executed Java assertions over6owned tiny fixtures confirm reference ZOrder defaultBody, definitionZOrder Area fallback/ties/host/CommonData/A4 and ineffective nested reads. Template.java has no placement transform; defaultBoundary stays host-world coordinates. CT_Region remains Pending until complete coordinate semantics can be supported with evidence. Existing Partial action/template/reader/tool/PDF mappings expand; counts103Partial/467Pending/0Complete remain unchanged. See INCREMENT-28.md and verification/increment-28-upstream-report.md.

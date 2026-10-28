@@ -9,10 +9,10 @@ internal sealed class ObjectLinkCollector(NavigationCollector targets)
     private readonly List<(XElement Graphic,OfdReader Reader,int Document,OfdDestination Destination)> pending=[];
     internal bool HasContent=>pending.Count>0;
     internal int AdditionalXmlNodes{get;private set;}
-    internal void Add(XElement graphic,OfdReader reader,int document,OfdDestination destination,PageArea area)
+    internal void Add(XElement graphic,OfdReader reader,int document,OfdDestination destination,PageArea? area)
     {
         if(pending.Count>=4096)throw new InvalidDataException("Merged/composed object-link instance count exceeds4096.");
-        var link=OfdObjectLink.ParseOwner(graphic)??throw new InvalidDataException("Missing object link.");OfdObjectLink.ValidateViewport(link.Boundary,area);pending.Add((graphic,reader,document,destination));
+        var link=OfdObjectLink.ParseOwner(graphic)??throw new InvalidDataException("Missing object link.");if(area!=null)OfdObjectLink.ValidateViewport(link.Boundary,area);pending.Add((graphic,reader,document,destination));
     }
     internal void Finish()
     {
