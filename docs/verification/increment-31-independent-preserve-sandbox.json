@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "exactHelperSHA256": "fea975935458c7bb87b5e1dfb7399fa91486f4bf5c2d16f1aa01bb78003d912c",
+  "sandboxOutsideIndependentRglob": "/workspace/OFDRW.NET/artifacts/local-increment-31/preserve-sandbox",
+  "canonicalArchiveSHA256Before": "559eb89e3ce785cf132e8402d274b352d0b5b7f2e598389997608f112998f1f1",
+  "canonicalArchiveSHA256After": "559eb89e3ce785cf132e8402d274b352d0b5b7f2e598389997608f112998f1f1",
+  "canonicalArchiveUnchanged": true,
+  "allPriorPayloadsHashPreserved": 4300,
+  "helperReceipt": {
+    "priorEntriesPreserved": 4300,
+    "manifestFiles": 406,
+    "archiveEntries": 4707,
+    "archiveSHA256": "ccfa600eb8fc371c5103a088780b73e08155dab9d8adb1a97f33b6cff63b8071",
+    "fullLibraryVisualPassed": false
+  },
+  "newManifestPayloads": 406,
+  "onlyRetainedOwnedBeforeRuntimeBinaries": {
+    "Ofdrw.Tool.dll": "0bdd971da51e768d1e2d4c08edc9598358147dce579dd87e2c81162eb8d63ff4",
+    "Ofdrw.Font.dll": "dcc2567289c4606de7c925637972a1c563fefb8fdabb058da4db405709030b72",
+    "Ofdrw.Cli.dll": "dc78dbc297eb4c6da13f456ff0f0ffdbd9230a6cec167a9b48a100bc6ab63405",
+    "Ofdrw.Writer.dll": "eb1e90e9f38f8b4049862faf5ed5d2ce1a40ee52470f221914af330f2020cd6e",
+    "ClosureFailureProbe.dll": "9d68b98949b7aaad146229ecd271a434e568304de22f7c25ce829dfd1e48f686",
+    "ClosureFailureProbe.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "Ofdrw.Converter.dll": "f0e690586328a45f72c9e539fd85a00c24c7e82e965ac6f03c80721922979810",
+    "Ofdrw.Core.dll": "3fccdd6171aca464cc7a3409aee094d2b0d33d242068fa9bfceaa8f27e138841",
+    "Ofdrw.Reader.dll": "2658c4d9c8fb19ec836f3bc6cf4de4e763f6f6121d6638ec6b8d5d3f29171466",
+    "Ofdrw.Packaging.dll": "3fbff7d23f7eb8c6c54da2438ec0fa87277d200a7ffae0ae3770db7c945ab998",
+    "Ofdrw.Graphics.dll": "cb157765acac3780fe26699e70e9e87d9ed18034f50479bea48d587dc74f10ac",
+    "Ofdrw.Imaging.dll": "afbbca25ca27709ede5b44e382d2f5abbb18988f20828a01026e9a490ec21fce",
+    "Ofdrw.Layout.dll": "5d2554bce7a0bb84f46e7e31665b982fadbf2a6551b993bf94985076cee01017"
+  },
+  "noCurrentRuntimeJarsClassesCaches": true,
+  "rawFalseGatesAndRejectedCandidateRetained": true,
+  "guardFailuresRefuseBeforeArchiveWrite": [
+    {
+      "case": "global-visual-true",
+      "exitCode": 1,
+      "archiveUnchanged": true
+    },
+    {
+      "case": "root-flat-false",
+      "exitCode": 1,
+      "archiveUnchanged": true
+    },
+    {
+      "case": "only124calls",
+      "exitCode": 1,
+      "archiveUnchanged": true
+    },
+    {
+      "case": "independent-visual-true",
+      "exitCode": 1,
+      "archiveUnchanged": true
+    },
+    {
+      "case": "analytical-true",
+      "exitCode": 1,
+      "archiveUnchanged": true
+    }
+  ],
+  "helperHasNoNetworkOrImplicitExternalInput": true,
+  "scope": "Exact helper replay in copied root; no actual canonical preservation, source commit, recovery or push claimed."
+}

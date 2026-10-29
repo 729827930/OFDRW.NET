@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "unmodifiedTolerance": 1,
+  "actualMaxChannel": 29,
+  "backend": "pdftoppm",
+  "page": 1,
+  "firstFailure": "assert max(d)<=1; stopped before final report; original script preserved as clip_pixel_oracle-initial.txt",
+  "sourceOfd": "runtime/clip-flags.ofd",
+  "sourcePdf": "runtime/clip-flags.pdf",
+  "noProductReferenceCoordinateOrThresholdChange": true
+}

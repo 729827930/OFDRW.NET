@@ -65,7 +65,7 @@ public static class PageRasterizer
                 var content=root.Element(OfdXml.Namespace+"Content");
                 if(content?.Elements().Any(e=>e.Name!=OfdXml.Namespace+"Layer")==true || content?.Descendants(OfdXml.Namespace+"PageBlock").Any(e=>e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&a.Name!="ID"))==true || content?.Elements().Any(e=>e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&!new[]{"ID","Type","DrawParam"}.Contains(a.Name.ToString())))==true)throw new NotSupportedException("Unsupported Content/Layer/PageBlock properties.");
             }
-            Sources=reader.GetDrawingSequence(page,doc);
+            Sources=reader.GetRenderableSequence(page,doc);
             if(Sources.Count>4096)throw new InvalidDataException("Page layer limit exceeded.");
             if(Sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("Page object limit exceeded.");
         }

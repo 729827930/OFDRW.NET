@@ -123,6 +123,7 @@ public sealed class GraphicObject
     public OfdId? ResourceId => xml.Attribute("ResourceID") is { } id ? OfdId.Parse(id.Value) : null;
     public PathData? Path => Kind == "PathObject" ? PathData.Parse(xml.RequiredText("AbbreviatedData")) : null;
     public XElement ToXml() => new(xml);
+    internal CompositeXmlCost CompositeCost => CompositeGraphicUnit.Measure(xml);
     internal GraphicObject(XElement element) => xml = new(element);
     public Point TransformPoint(Point point)
     {

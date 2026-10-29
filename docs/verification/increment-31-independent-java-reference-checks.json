@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "actualProcessesExit0": true,
+  "checks": 8,
+  "results": [
+    {
+      "kind": "pinnedJavaOriginalOFDReader",
+      "file": "frame.ofd",
+      "pages": 3,
+      "unitDefinitions": 1,
+      "directUnitChildren": 4,
+      "actualNominalDimensions": "20.0x15.0;"
+    },
+    {
+      "kind": "independentPDFBox2.0.27",
+      "file": "frame.pdf",
+      "pages": 3,
+      "rawExtractedText": "中文 A\n中文 A\n中\n文\n A\n中文 A中文 A\n中文 A\n",
+      "suppressDuplicateOverlappingText": false,
+      "removeOnlyBackendInferredLineBreaks": true,
+      "spacesPreservedAndNoExtraScalar": true,
+      "noGuiSelectionClaim": true
+    },
+    {
+      "kind": "pinnedJavaOriginalOFDReader",
+      "file": "logical-page-notes.ofd",
+      "pages": 3,
+      "unitDefinitions": 1,
+      "directUnitChildren": 4,
+      "actualNominalDimensions": "20.0x15.0;"
+    },
+    {
+      "kind": "independentPDFBox2.0.27",
+      "file": "logical-page-notes.pdf",
+      "pages": 3,
+      "rawExtractedText": "中文 A\n中文 A\n中\n文\n A\n中文 A\n中文 A\n中\n文\n A\n中文 A\n",
+      "suppressDuplicateOverlappingText": false,
+      "removeOnlyBackendInferredLineBreaks": true,
+      "spacesPreservedAndNoExtraScalar": true,
+      "noGuiSelectionClaim": true
+    },
+    {
+      "kind": "pinnedJavaOriginalOFDReader",
+      "file": "linked-rotated.ofd",
+      "pages": 3,
+      "unitDefinitions": 1,
+      "directUnitChildren": 4,
+      "actualNominalDimensions": "20.0x15.0;"
+    },
+    {
+      "kind": "independentPDFBox2.0.27",
+      "file": "linked-rotated.pdf",
+      "pages": 3,
+      "rawExtractedText": "中\n文\n A\n中\n文\n A\n中文 A\n中文 A中文 A\n中文 A\n",
+      "suppressDuplicateOverlappingText": false,
+      "removeOnlyBackendInferredLineBreaks": true,
+      "spacesPreservedAndNoExtraScalar": true,
+      "noGuiSelectionClaim": true
+    },
+    {
+      "kind": "pinnedJavaOriginalOFDReader",
+      "file": "merged.ofd",
+      "pages": 6,
+      "unitDefinitions": 2,
+      "directUnitChildren": 8,
+      "actualNominalDimensions": "20.0x15.0;20.0x15.0;"
+    },
+    {
+      "kind": "independentPDFBox2.0.27",
+      "file": "merged.pdf",
+      "pages": 6,
+      "rawExtractedText": "中文 A\n中文 A\n中\n文\n A\n中文 A中文 A\n中文 A\n中文 A\n中文 A\n中\n文\n A\n中文 A中文 A\n中文 A\n",
+      "suppressDuplicateOverlappingText": false,
+      "removeOnlyBackendInferredLineBreaks": true,
+      "spacesPreservedAndNoExtraScalar": true,
+      "noGuiSelectionClaim": true
+    }
+  ],
+  "defaultExtractorDiagnostic": "PDFBox default suppressDuplicateOverlappingText removes one intentionally overlaid identical template run on page2. Default raw stdout retained. Disabled only that heuristic to check physical text occurrences, preserving geometry/input/reference.",
+  "scope": "Original Java vector-model resource dimensions and child counts; independent PDFBox parse/extraction with only backend-inferred line breaks removed. Raw exact source-order/no-whitespace-normalization proof is separately text-pdf-checks.json. No original AWT/PDFBox composite rendering parity, GUI or tagged-PDF claim."
+}

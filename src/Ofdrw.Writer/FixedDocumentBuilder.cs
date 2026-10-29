@@ -17,6 +17,7 @@ public sealed class FixedDocumentBuilder
     private readonly Dictionary<OfdId, XElement> colorSpaces = [];
     private readonly Dictionary<string, byte[]> binaries = new(StringComparer.Ordinal);
     private readonly List<(TemplateDefinition Definition, FixedPageBuilder Page)> templates = [];
+    private readonly Dictionary<OfdId,CompositeGraphicUnit> composites=[];
     private uint lastId;
     public DocumentInfo Info { get; }
     public Box DefaultPageBox { get; }
@@ -68,6 +69,13 @@ public sealed class FixedDocumentBuilder
     internal ShapedRun Shape(OfdId font, string text, double size, string script) => fontMetrics.TryGetValue(font, out var metrics)
         ? metrics.ShapeSimpleHorizontal(text, size, script) : throw new NotSupportedException("Shaped text requires an embedded font.");
 
+    /// <summary>Define one reusable document-scoped vector. Nominal dimensions clip; no Boundary auto-fit.</summary>
+    public OfdId AddComposite(double width,double height,Action<FixedCompositeBuilder> content)
+    {
+        ArgumentNullException.ThrowIfNull(content);var id=NextId();var builder=new FixedCompositeBuilder(new FixedPageBuilder(this,id,NextId(),null,isTemplate:true));content(builder);
+        var vector=CompositeGraphicUnit.Create(id,width,height,builder.Objects());composites.Add(id,vector);return id;
+    }
+    internal bool HasComposite(OfdId id)=>composites.ContainsKey(id);
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
     internal bool HasImage(OfdId id) => media.Any(m => m.Id == id && m.Type == "Image");
     internal bool HasTemplate(OfdId id) => templates.Any(t => t.Definition.Id == id);
@@ -142,15 +150,16 @@ public sealed class FixedDocumentBuilder
         if (pages.Count == 0) throw new InvalidOperationException("Add at least one page before generating an OFD.");
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
+            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
-        if (fonts.Count > 0 || drawingParameters.Count > 0 || colorSpaces.Count > 0)
+        if (fonts.Count > 0 || drawingParameters.Count > 0 || colorSpaces.Count > 0 || composites.Count > 0)
         {
             var resources = OfdResources.CreateFonts(fonts);
             if (drawingParameters.Count > 0) resources.Root!.Add(OfdXml.Element("DrawParams", drawingParameters.Values.Select(e => new XElement(e))));
             if (colorSpaces.Count > 0) resources.Root!.Add(OfdXml.Element("ColorSpaces", colorSpaces.Values.Select(e => new XElement(e))));
+            if(composites.Count>0)resources.Root!.Add(OfdXml.Element("CompositeGraphicUnits",composites.Values.Select(v=>v.ToXml())));
             package.AddXml("Doc_0/PublicRes.xml", resources);
         }
         if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
@@ -257,6 +266,12 @@ public sealed class FixedPageBuilder
         return this;
     }
 
+    public FixedPageBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null)
+    {
+        if(!document.HasComposite(resourceId))throw new ArgumentException("Composite resource must belong to this document.",nameof(resourceId));document.ValidateStyle(style);
+        objects.Add(new CompositeObject(document.NextId(),boundary,resourceId,style).ToXml());return this;
+    }
+
     public FixedPageBuilder UseTemplate(OfdId template, LayerType? order = null)
     {
         if (isTemplate) throw new InvalidOperationException("Template references inside template pages have no effect and cannot be generated.");
@@ -267,4 +282,20 @@ public sealed class FixedPageBuilder
     }
 
     internal OfdPage Build() => OfdPage.Create(layerId, [], area==null?physicalBox:null, objects, templates, area);
+}
+
+/// <summary>Document-owned single-level vector content. Children use nominal millimetre coordinates.</summary>
+public sealed class FixedCompositeBuilder
+{
+    private readonly FixedPageBuilder page;
+    private int count;
+    private void Check(){if(count>=64)throw new InvalidDataException("Composite builder exceeds64children.");}
+    internal FixedCompositeBuilder(FixedPageBuilder page)=>this.page=page;
+    public FixedCompositeBuilder AddPath(PathData path,Box boundary,bool stroke=true,bool fill=false,RgbColor? strokeColor=null,RgbColor? fillColor=null,GraphicStyle? style=null,bool evenOdd=false)
+    {Check();page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);count++;return this;}
+    public FixedCompositeBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
+    public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)
+    {Check();page.AddImage(image,boundary,style);count++;return this;}
+    internal IEnumerable<XElement> Objects()=>page.Build().Objects.Select(o=>o.ToXml());
 }

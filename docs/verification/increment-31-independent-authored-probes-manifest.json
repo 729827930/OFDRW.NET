@@ -1,0 +1,105 @@
+{
+  "scope": "Reviewer-owned test/probe sources only; not product code edits",
+  "sources": [
+    {
+      "path": "probe-source/ClosureFailureProbe-before.rsp",
+      "bytes": 20478,
+      "sha256": "c8a76dacb9bbc2fe148931020a69c1d83b1b2c6d99f4976994e87ba692e10600"
+    },
+    {
+      "path": "probe-source/ClosureFailureProbe-fixed.rsp",
+      "bytes": 20466,
+      "sha256": "d8f6ee5453ee4f2e0975089e2b2119383077be46855864c9e348820fb72d2129"
+    },
+    {
+      "path": "probe-source/ClosureFailureProbe.cs",
+      "bytes": 2982,
+      "sha256": "dfdc930cd6946cbf516f509f8bfe422d3df9807055596e159a17a81dd96adaf0"
+    },
+    {
+      "path": "probe-source/CompositeReferenceProbe-default-dedup.txt",
+      "bytes": 1329,
+      "sha256": "4e6b1d3cf25a1d1ac767ce5b3db5fad937f974cff70c300f96ff671dae940d54"
+    },
+    {
+      "path": "probe-source/CompositeReferenceProbe.java",
+      "bytes": 1406,
+      "sha256": "3d0469d2cb4a4d3105946941508264914c189f8ff9b930d015e98eb30550d2de"
+    },
+    {
+      "path": "probe-source/CompositeRuntimeProbe.cs",
+      "bytes": 10368,
+      "sha256": "5e5f560944af361af93dba274a8e1bac05328a950bf052290055fa8fde9f179f"
+    },
+    {
+      "path": "probe-source/CompositeRuntimeProbe.rsp",
+      "bytes": 20470,
+      "sha256": "1fbc3b3f1b49ac59cda8f1035aa443623bf561d61f0f91c6fcf6b35a82ef67f4"
+    },
+    {
+      "path": "probe-source/cli_probe-initial.txt",
+      "bytes": 2987,
+      "sha256": "27a1ffc5326fae7c22e340c0af1478f37592abbfd675fe23f171e4200c6a5218"
+    },
+    {
+      "path": "probe-source/cli_probe.py",
+      "bytes": 2993,
+      "sha256": "d6ddc174760ab8dd82ac5d2fa929117139888d9d14137a627889ea530620af93"
+    },
+    {
+      "path": "probe-source/clip_pixel_oracle-initial.txt",
+      "bytes": 2424,
+      "sha256": "b4138105b01a57465403aecd8e2824bd5054ae714e6e19bdb16e4afc0d92445f"
+    },
+    {
+      "path": "probe-source/clip_pixel_oracle.py",
+      "bytes": 2504,
+      "sha256": "f6b42a79ec1fa271f2c92875923575e578c0ceb7e8eba168226eafe78f9a8630"
+    },
+    {
+      "path": "probe-source/final_replay.py",
+      "bytes": 2817,
+      "sha256": "4163221ab7722a76926f7cfbc9cf4e1637c811f6fa9cb4f4c42a64757ff3f04d"
+    },
+    {
+      "path": "probe-source/preserve_sandbox.py",
+      "bytes": 5637,
+      "sha256": "794b3eaeb5f0e18aeef4e2bb67886e88cea3e01fc9e274d537456796c38f6b40"
+    },
+    {
+      "path": "probe-source/raw_clip_pdf.py",
+      "bytes": 4464,
+      "sha256": "6881bda62a18933693c0356a6696ed485eb520107e2a2bd3b9dd972815ccfdb0"
+    },
+    {
+      "path": "probe-source/raw_hard_clip_pdf.py",
+      "bytes": 4416,
+      "sha256": "45ece8a5a55f12079fb821a9d1ae67290bfbcfbb74f15b4018c256c43c971584"
+    },
+    {
+      "path": "probe-source/read_java_reference.py",
+      "bytes": 1975,
+      "sha256": "8e4f94dcd1b3d537f2d5322582af5727b687eae050832aee9b60a158dc57b922"
+    },
+    {
+      "path": "probe-source/replay_hard_clips.py",
+      "bytes": 2200,
+      "sha256": "51b6a44c975b8f26fe0521a3b3a47ec88aae147c97e1e29a096ad9a1486b1f9f"
+    },
+    {
+      "path": "probe-source/sample_readme_replay.py",
+      "bytes": 3087,
+      "sha256": "338c59e49a36cd155a142bf350f05775afc633e4f8f3c0169cfec8e4899a576f"
+    },
+    {
+      "path": "probe-source/text_geometry_oracle-initial.txt",
+      "bytes": 4581,
+      "sha256": "d5a3d387639fb8886f2a68c9f429011815308b9deed9a361236d6e1402566adc"
+    },
+    {
+      "path": "probe-source/text_geometry_oracle.py",
+      "bytes": 5158,
+      "sha256": "a49b283b3ca8f35235e4d2a2a7f9a511218fa6216189bafdacdbcd4b77a32f42"
+    }
+  ]
+}

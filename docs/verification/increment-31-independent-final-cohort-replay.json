@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "functionalReplayPassed": true,
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/frame.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/frame.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/logical-page-notes.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/logical-page-notes.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/linked-rotated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/linked-rotated.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/merged.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/clip-flags.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/clip-flags.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "120",
+        "-scale-to-y",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/clip-flags.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "120",
+        "-scale-to-y",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/clip-flags.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/final-replay/pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "unchangedOwnPDFs": [
+    {
+      "name": "frame",
+      "sourceSHA256": "ddff4b62d5c8f229b3aabc7ca7c7089e074187650ff3f8c01633106f20d46f16",
+      "pdfSHA256": "f91c8dcfef00c394a195676c7797d7946b492971e0ad57a98db88b2ec7bd68cf",
+      "byteExactBeforeSoftmaskPDF": true
+    },
+    {
+      "name": "logical-page-notes",
+      "sourceSHA256": "655ac2cc378d534d7a29e9eee13bdb6d34ceda16df63a020201433a3fb422f64",
+      "pdfSHA256": "86eb3a2e74a54a094b4c0383193b3558d565397acb6c0390872babe325d57d9f",
+      "byteExactBeforeSoftmaskPDF": true
+    },
+    {
+      "name": "linked-rotated",
+      "sourceSHA256": "53efb0a081fa1b270329e1be8c81923e1b58820d8629f80aa69ed2e397eed309",
+      "pdfSHA256": "f3aa97a4ba6640669c2feeaacd4726ba94fa223596200e57def8a342f8fe85e6",
+      "byteExactBeforeSoftmaskPDF": true
+    },
+    {
+      "name": "merged",
+      "sourceSHA256": "e077929105e12a315d6658ad35b9693534a938f5e6003dd6b22a0fb04a3413d2",
+      "pdfSHA256": "0ec81a08fc5429cf3bc3c34a74a93ef71744ca12e854b975184bc7aaf6f25654",
+      "byteExactBeforeSoftmaskPDF": true
+    },
+    {
+      "name": "clip-flags",
+      "sourceSHA256": "04d0b7010067a7f861dbb8c5001550caf022c7ac2be6b927d8cdc2b4d748a7fd",
+      "pdfSHA256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335",
+      "byteExactBeforeSoftmaskPDF": true
+    }
+  ],
+  "analyticalFullBufferVisualGatePassed": false,
+  "pixels": [
+    {
+      "backend": "pdftocairo",
+      "page": 1,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 0,
+      "fullBufferTolerance": 1,
+      "passed": true
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 2,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 0,
+      "fullBufferTolerance": 1,
+      "passed": true
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 3,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 0,
+      "fullBufferTolerance": 1,
+      "passed": true
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 4,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 0,
+      "fullBufferTolerance": 1,
+      "passed": true
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 1,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 29,
+      "fullBufferTolerance": 1,
+      "passed": false
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 2,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 29,
+      "fullBufferTolerance": 1,
+      "passed": false
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 3,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 29,
+      "fullBufferTolerance": 1,
+      "passed": false
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 4,
+      "byteExactOriginalBackendBuffer": true,
+      "maxChannelError": 29,
+      "fullBufferTolerance": 1,
+      "passed": false
+    }
+  ],
+  "runtimeDLLComparison": [
+    {
+      "name": "Ofdrw.Cli.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": false,
+      "finalSHA256": "e90e8ae83d11ffb0b562272c94992658d5ecb64372d74644f96dd3fd42f28af8"
+    },
+    {
+      "name": "Ofdrw.Converter.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "b4da6c9690ba76835b4881fd48f71063b9053b92fd200d1c9852f6a3328ce17f"
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "14f71809f81852400152dde52b35fd8d964872b85d475e410214ac223b12f145"
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "dcc2567289c4606de7c925637972a1c563fefb8fdabb058da4db405709030b72"
+    },
+    {
+      "name": "Ofdrw.Graphics.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "69ace845e2cfd8acf1695ccea54567b0579b89d1804985e550d99cdea222e7d0"
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "afbbca25ca27709ede5b44e382d2f5abbb18988f20828a01026e9a490ec21fce"
+    },
+    {
+      "name": "Ofdrw.Layout.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "a6bc0e48ca2d9cfae3b69b99d1e270cc1529cb13ce235ca356c943889cff2710"
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "9935f888840cbb58079ffd33c32134f50241fabe2f9db0056133fd314ee1683d"
+    },
+    {
+      "name": "Ofdrw.Reader.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "7578002b72d6905650c94327c50429a0deeb4325b8c66f82a64f740f6c1d7874"
+    },
+    {
+      "name": "Ofdrw.Tool.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "ba337539aba6a8d7a3a9b0919b214dab50c9b33b3245249b22f2f3b667152a12"
+    },
+    {
+      "name": "Ofdrw.Writer.dll",
+      "sameRuntimeAsIndependentlyProbedWorkFixedCohort": true,
+      "finalSHA256": "f92180b8904c30d93f9acf2810542f58dfec989140b6b19bce4e852a997a77db"
+    }
+  ],
+  "rawTextFontToolsMatrixOracleStillAppliesByteExactly": "text-pdf-checks.json",
+  "hardclipCandidateRejectedAndRetained": "hard-clip-replay.json",
+  "fullLibraryVisualAcceptancePassed": false
+}

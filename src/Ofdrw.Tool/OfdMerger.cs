@@ -23,6 +23,8 @@ public static class OfdMerger
     // completed bounded package before returning it, including shared font/glyph/image decoder quotas.
     internal static void ValidateAnnotationOutput(OfdPackageBuilder package)
     {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();_=reader.GetAttachments();_=reader.GetNavigation();reader.ValidateAllLinks();}
+    internal static void ValidateCompositeOutput(OfdPackageBuilder package)
+    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);reader.ValidateAllComposites();}
     internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
         =>new Merge(limits).Build(sources,null,crops,metadata,attachmentDocuments,preserveNavigation);
@@ -64,6 +66,7 @@ public static class OfdMerger
         private readonly List<OfdAttachment> attachments=[];
         private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
         private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
+        private bool hasComposites;
         private int annotationCount;
         private long annotationCharacters;
         private long annotationTextCharacters;
@@ -117,7 +120,7 @@ public static class OfdMerger
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
-                        var model=context.Reader.GetPage(number,context.Index);var allSourceLinks=context.Reader.GetPageLinks(number,context.Index);
+                        var model=context.Reader.GetPage(number,context.Index);_=context.Reader.GetRenderableSequence(number,context.Index);var allSourceLinks=context.Reader.GetPageLinks(number,context.Index);
                         if(allSourceLinks.Count>4096-linkInstances)throw new InvalidDataException("Merge expanded link instance budget exceeds4096.");linkInstances+=allSourceLinks.Count;
                         var sourceLinks=allSourceLinks.Where(l=>!l.IsTemplate).ToArray();var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
                         var path=$"Doc_0/Pages/Page_{pages.Count}/Content.xml";var page=CopyPage(context,model,context.Reader.GetPagePath(number,context.Index),context.Reader.GetPageResources(number,context.Index),area,false);
@@ -160,7 +163,7 @@ public static class OfdMerger
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
                 var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
                 var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
-                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent||links.HasContent)ValidateAnnotationOutput(output);return output;
+                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent||links.HasContent)ValidateAnnotationOutput(output);if(hasComposites)ValidateCompositeOutput(output);return output;
             }
             finally{fingerprint.Dispose();}
         }
@@ -255,10 +258,10 @@ public static class OfdMerger
         }
         private void PreflightResource(OfdReader reader,string path)
         {
-            if(!checkedResources.Add((reader,path)))return;var root=reader.ReadXmlPart(path).Root!;if(root.Name!=OfdXml.Namespace+"Res")throw new InvalidDataException("Expected merge resource root.");Check(root,"BaseLoc","Fonts MultiMedias DrawParams ColorSpaces");
+            if(!checkedResources.Add((reader,path)))return;var root=reader.ReadXmlPart(path).Root!;if(root.Name!=OfdXml.Namespace+"Res")throw new InvalidDataException("Expected merge resource root.");Check(root,"BaseLoc","Fonts MultiMedias DrawParams ColorSpaces CompositeGraphicUnits");
             foreach(var group in root.Elements())
             {
-                Check(group,"",group.Name.LocalName switch{"Fonts"=>"Font","MultiMedias"=>"MultiMedia","DrawParams"=>"DrawParam","ColorSpaces"=>"ColorSpace",_=>throw new NotSupportedException("Unsupported merge resource collection.")});
+                Check(group,"",group.Name.LocalName switch{"Fonts"=>"Font","MultiMedias"=>"MultiMedia","DrawParams"=>"DrawParam","ColorSpaces"=>"ColorSpace","CompositeGraphicUnits"=>"CompositeGraphicUnit",_=>throw new NotSupportedException("Unsupported merge resource collection.")});
                 foreach(var resource in group.Elements())Resource(resource);
             }
         }
@@ -271,13 +274,15 @@ public static class OfdMerger
                 case"MultiMedia":Check(e,"ID Type Format","MediaFile");Unique(e,"MediaFile");if(!string.Equals((string?)e.Attribute("Type"),"Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Merge multimedia supports image resources only.");foreach(var f in e.Elements())Check(f,"","");break;
                 case"DrawParam":Check(e,"ID Relative LineWidth Cap Join DashOffset DashPattern MiterLimit","FillColor StrokeColor");Unique(e,"FillColor","StrokeColor");foreach(var color in e.Elements())Color(color);break;
                 case"ColorSpace":Check(e,"ID Type BitsPerComponent Profile","Palette");Unique(e,"Palette");foreach(var palette in e.Elements()){Check(palette,"","CV");foreach(var cv in palette.Elements())Check(cv,"","");}_=ColorSpaceDefinition.Parse(e);break;
+                case"CompositeGraphicUnit":
+                    var cost=CompositeGraphicUnit.Measure(e);if(cost.Nodes>limits.MaxNodes-nodes)throw new InvalidDataException("Merge vector XML work budget exceeded.");nodes+=cost.Nodes;_=CompositeGraphicUnit.Parse(e);hasComposites=true;break;
                 default:throw new NotSupportedException("Unsupported merge resource kind.");
             }
         }
-        private static ResourceKind ReferenceKind(string attr)=>attr switch{"Font"=>ResourceKind.Font,"ResourceID"=>ResourceKind.MultiMedia,"DrawParam"or"Relative"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>throw new InvalidDataException("Unknown merge reference.")};
-        private OfdId Reference(ResourceCatalog catalog,Scope scope,string name,string value)
+        private static ResourceKind ReferenceKind(XElement owner,string attr)=>attr switch{"Font"=>ResourceKind.Font,"ResourceID"=>owner.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"DrawParam"or"Relative"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>throw new InvalidDataException("Unknown merge reference.")};
+        private OfdId Reference(ResourceCatalog catalog,Scope scope,XElement owner,string name,string value)
         {
-            var old=OfdId.Parse(value);if(catalog.Get(old).Descriptor.Kind!=ReferenceKind(name))throw new InvalidDataException($"Merge {name} has the wrong resource kind.");return scope.Map.TryGetValue(old,out var mapped)?mapped:throw new InvalidDataException("Missing merge resource mapping.");
+            var old=OfdId.Parse(value);if(catalog.Get(old).Descriptor.Kind!=ReferenceKind(owner,name))throw new InvalidDataException($"Merge {name} has the wrong resource kind.");return scope.Map.TryGetValue(old,out var mapped)?mapped:throw new InvalidDataException("Missing merge resource mapping.");
         }
         private void Rebind(XElement xml,ResourceCatalog catalog,Scope scope,OfdId? defaultCs,bool objects)
         {
@@ -285,7 +290,7 @@ public static class OfdMerger
             {
                 if(objects&&e.Attribute("ID")is{}own)own.Value=Next().ToString();
                 if(e.Name.LocalName is "FillColor"or"StrokeColor"&&e.Attribute("ColorSpace")==null&&defaultCs is{}cs)e.SetAttributeValue("ColorSpace",cs);
-                foreach(var attr in e.Attributes().Where(a=>a.Name.Namespace==XNamespace.None&&a.Name.LocalName is "Font"or"ResourceID"or"DrawParam"or"Relative"or"ColorSpace").ToArray())attr.Value=Reference(catalog,scope,attr.Name.LocalName,attr.Value).ToString();
+                foreach(var attr in e.Attributes().Where(a=>a.Name.Namespace==XNamespace.None&&a.Name.LocalName is "Font"or"ResourceID"or"DrawParam"or"Relative"or"ColorSpace").ToArray())attr.Value=Reference(catalog,scope,e,attr.Name.LocalName,attr.Value).ToString();
             }
         }
         private Scope CopyScope(Context c,ResourceCatalog catalog)
@@ -298,6 +303,11 @@ public static class OfdMerger
             foreach(var resolved in resources)
             {
                 var xml=resolved.Descriptor.ToXml();Resource(xml);xml.SetAttributeValue("ID",map[resolved.Descriptor.Id]);
+                if(resolved.Descriptor.Kind==ResourceKind.CompositeGraphicUnit)
+                {
+                    _=c.Reader.GetComposite(resolved.Descriptor.Id,c.Index);
+                    foreach(var own in xml.Descendants().Attributes("ID"))own.Value=Next().ToString();
+                }
                 if(resolved.Descriptor.Kind==ResourceKind.DrawParam)_=catalog.ResolveDrawingParameters(resolved.Descriptor.Id);
                 Rebind(xml,catalog,scope,c.Document.DefaultColorSpace,false);
                 if(resolved.DataPath is{}data)
@@ -305,7 +315,7 @@ public static class OfdMerger
                     var name=CopyBinary(c.Reader,data);var field=resolved.Descriptor.Kind switch{ResourceKind.Font=>"FontFile",ResourceKind.MultiMedia=>"MediaFile",ResourceKind.ColorSpace=>"Profile",_=>throw new NotSupportedException("Unsupported merge resource data.")};
                     if(field=="Profile")xml.SetAttributeValue(field,name);else xml.RequireElement(field).Value=name;
                 }
-                var group=resolved.Descriptor.Kind switch{ResourceKind.Font=>"Fonts",ResourceKind.MultiMedia=>"MultiMedias",ResourceKind.DrawParam=>"DrawParams",ResourceKind.ColorSpace=>"ColorSpaces",_=>throw new NotSupportedException("Unsupported merge resource kind.")};
+                var group=resolved.Descriptor.Kind switch{ResourceKind.Font=>"Fonts",ResourceKind.MultiMedia=>"MultiMedias",ResourceKind.DrawParam=>"DrawParams",ResourceKind.ColorSpace=>"ColorSpaces",ResourceKind.CompositeGraphicUnit=>"CompositeGraphicUnits",_=>throw new NotSupportedException("Unsupported merge resource kind.")};
                 var collection=root.Element(OfdXml.Namespace+group);if(collection==null){collection=OfdXml.Element(group);root.Add(collection);}collection.Add(xml);
             }
             AddXml(scope.Path[1..],OfdXml.Document(root));scopes.Add(key,scope);return scope;
@@ -367,7 +377,7 @@ public static class OfdMerger
             Check(content,"","Layer");
             foreach(var e in content.Descendants())
             {
-                if(e.Name.LocalName is "TextObject"or"PathObject"or"ImageObject")
+                if(e.Name.LocalName is "TextObject"or"PathObject"or"ImageObject"or"CompositeObject")
                 {
                     _=OfdId.Parse(e.RequireAttribute("ID"));var boundary=e.RequireAttribute("Boundary");if(boundary.Length>4096)throw new InvalidDataException("Merge boundary lexical limit exceeded.");_=Box.Parse(boundary);
                 }
@@ -379,10 +389,11 @@ public static class OfdMerger
                 if(e.Name.LocalName is "Path"or"PathObject")_=e.RequiredText("AbbreviatedData");
                 switch(e.Name.LocalName)
                 {
-                    case"Layer":Check(e,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject");break;
-                    case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject");break;
+                    case"Layer":Check(e,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");break;
+                    case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");break;
                     case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");break;
                     case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
+                    case"CompositeObject":_=CompositeObject.Parse(e);hasComposites=true;break;
                     case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");Unique(e,"Clips","Actions");break;
                     case"Actions":_=OfdObjectLink.ParseOwner(e.Parent!);Check(e,"","Action");break;
                     case"Action":Check(e,"Event","Region Goto");break;

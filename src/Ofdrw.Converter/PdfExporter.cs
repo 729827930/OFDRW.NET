@@ -92,7 +92,7 @@ public static class PdfExporter
                     if(reader.GetPageArea(number,docIndex).ApplicationBox is{}application)output.AppendLine($"{N(application.X)} {N(application.Y)} {N(application.Width)} {N(application.Height)} re W n");
                     var host=reader.GetPage(number,docIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("PDF template reference limit exceeded.");
                     foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,docIndex)).Append(reader.GetPagePath(number,docIndex)).Distinct())PreflightPage(path);
-                    foreach(var source in reader.GetDrawingSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
+                    foreach(var source in reader.GetRenderableSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
                     {
                         if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
                     }
@@ -140,8 +140,8 @@ public static class PdfExporter
         {
             var root=reader.ReadXmlPart(path).Root!;Check(root,"","Area Template PageRes Content");if(root.Element(OfdXml.Namespace+"Area")is{}area)PageArea(area);
             var content=root.Element(OfdXml.Namespace+"Content");if(content==null)return;Check(content,"","Layer");
-            foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject");
-            foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject");
+            foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");
+            foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");
         }
         private void Draw(StringBuilder output,StringBuilder textLayer,SceneLayer source,GraphicObject graphic)
         {

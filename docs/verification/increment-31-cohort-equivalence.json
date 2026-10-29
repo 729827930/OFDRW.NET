@@ -1,0 +1,22 @@
+{
+  "allRuntimeDLLsByteExactPreviousAcceptedCohort": true,
+  "same": [
+    "Ofdrw.Cli.dll",
+    "Ofdrw.Converter.dll",
+    "Ofdrw.Core.dll",
+    "Ofdrw.Font.dll",
+    "Ofdrw.Graphics.dll",
+    "Ofdrw.Imaging.dll",
+    "Ofdrw.Layout.dll",
+    "Ofdrw.Packaging.dll",
+    "Ofdrw.Reader.dll",
+    "Ofdrw.Tool.dll",
+    "Ofdrw.Writer.dll"
+  ],
+  "different": [],
+  "legacyRegressionsOnSameDLLs": [
+    "local-regions-regression:68",
+    "regions-regression:99"
+  ],
+  "hardClipCandidateRejected": true
+}

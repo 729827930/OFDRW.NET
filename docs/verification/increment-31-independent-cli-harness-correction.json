@@ -1,0 +1,5 @@
+{
+  "classification": "reviewer harness assumed obsolete Unsupported exit3; actual current Program handles Unsupported exit1, stderr precise, no output",
+  "productFailure": false,
+  "beforeRetained": "cli-probe-initial.log"
+}

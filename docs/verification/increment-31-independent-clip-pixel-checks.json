@@ -1,0 +1,137 @@
+{
+  "passed": false,
+  "diagnosticChecksCompleted": true,
+  "analyticReference": "Exact interval intersection from independently derived local\u2192child/wrapper transform equations; all edges align to pixel boundaries, so no tie/AA oracle ambiguity.",
+  "nativeExactPages": 4,
+  "independentPdfBackendFullBufferControls": 8,
+  "ownedImageAndNoAutofitCentres": 7,
+  "pages": [
+    {
+      "page": 1,
+      "worldRectangle": [
+        26,
+        27,
+        28,
+        30
+      ],
+      "nativeAll43200BytesExact": true,
+      "referenceSHA256": "8e83c0f27fd3815f59a1929e2a12bdc515ad315863ec78ce5896b77141b9a92f",
+      "pdftocairo": {
+        "maxChannelError": 0,
+        "meanChannelError": 0.0,
+        "fullBufferTolerance": 1,
+        "passed": true
+      },
+      "pdftoppm": {
+        "maxChannelError": 29,
+        "meanChannelError": 0.012893518518518518,
+        "fullBufferTolerance": 1,
+        "passed": false
+      }
+    },
+    {
+      "page": 2,
+      "worldRectangle": [
+        26,
+        29,
+        34,
+        35
+      ],
+      "nativeAll43200BytesExact": true,
+      "referenceSHA256": "9136367bd3cef6d9d772e616f374bd842028d58b21157d2dd6b124d614e3b67e",
+      "pdftocairo": {
+        "maxChannelError": 0,
+        "meanChannelError": 0.0,
+        "fullBufferTolerance": 1,
+        "passed": true
+      },
+      "pdftoppm": {
+        "maxChannelError": 29,
+        "meanChannelError": 0.02236111111111111,
+        "fullBufferTolerance": 1,
+        "passed": false
+      }
+    },
+    {
+      "page": 3,
+      "worldRectangle": null,
+      "nativeAll43200BytesExact": true,
+      "referenceSHA256": "4e88a87e94fc98cc4a496e4bd49ea67c47141d87b9812af8541c09f4f35e5e0e",
+      "pdftocairo": {
+        "maxChannelError": 0,
+        "meanChannelError": 0.0,
+        "fullBufferTolerance": 1,
+        "passed": true
+      },
+      "pdftoppm": {
+        "maxChannelError": 29,
+        "meanChannelError": 0.0027083333333333334,
+        "fullBufferTolerance": 1,
+        "passed": false
+      }
+    },
+    {
+      "page": 4,
+      "worldRectangle": [
+        28,
+        29,
+        36,
+        37
+      ],
+      "nativeAll43200BytesExact": true,
+      "referenceSHA256": "8973ec69f4331a1d8305848884e8648727ec15e4b7fd0ef7b10787a91685129c",
+      "pdftocairo": {
+        "maxChannelError": 0,
+        "meanChannelError": 0.0,
+        "fullBufferTolerance": 1,
+        "passed": true
+      },
+      "pdftoppm": {
+        "maxChannelError": 29,
+        "meanChannelError": 0.02300925925925926,
+        "fullBufferTolerance": 1,
+        "passed": false
+      }
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "120",
+        "-scale-to-y",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/clip-flags.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "120",
+        "-scale-to-y",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/clip-flags.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "noFontInClipPdf": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

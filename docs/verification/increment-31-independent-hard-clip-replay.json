@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "unchangedReferenceTolerance": 1,
+  "results": [
+    {
+      "backend": "pdftocairo",
+      "page": 1,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 2,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 3,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 4,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 1,
+      "max": 235,
+      "mean": 0.05011574074074074,
+      "pixelsDifferent": 11
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 2,
+      "max": 235,
+      "mean": 0.18136574074074074,
+      "pixelsDifferent": 29
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 3,
+      "max": 29,
+      "mean": 0.0038194444444444443,
+      "pixelsDifferent": 3
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 4,
+      "max": 235,
+      "mean": 0.18645833333333334,
+      "pixelsDifferent": 33
+    }
+  ],
+  "diagnosticCompleted": true,
+  "sourceOFDUnchangedSHA256": "04d0b7010067a7f861dbb8c5001550caf022c7ac2be6b927d8cdc2b4d748a7fd",
+  "beforePDFSHA256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335",
+  "candidatePDFSHA256": "78d4d95a8c93a2aa3a1fbf44e7f1f440f3afd7ac1bbdf434e50f276f41795d98",
+  "candidatePackage": "artifacts/local-increment-31/packaged-closed/published",
+  "sameSourceAndReference": true,
+  "sameFullBufferTolerance": 1,
+  "beforeFailureRetained": "clip-pixel-checks.json",
+  "independentRawPDFReproduces": "raw-hard-clip-diagnosis.json",
+  "classification": "Candidate does not pass original four analytical fullbuffer controls and is not accepted as a visual fix. Normative hardclip geometry remains valid; raw PDF independently reproduces backend path. No coordinate bias or threshold waiver.",
+  "fullLibraryVisualAcceptancePassed": false
+}

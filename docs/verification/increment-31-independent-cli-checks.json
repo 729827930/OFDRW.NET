@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "actualCommands": 11,
+  "cleanCwd": "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final",
+  "PATHEmpty": true,
+  "noJavaSourceOrNativeCodecInPath": true,
+  "protectedOutputSHA256Unchanged": "88a0a14e340453a26bd24a10d5b0baa1e11ed41429528383dccc022fbffd8485",
+  "sourceOFDUnchangedSHA256": "ddff4b62d5c8f229b3aabc7ca7c7089e074187650ff3f8c01633106f20d46f16",
+  "calls": [
+    {
+      "args": [
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "expected": 0,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutBytes": 90
+    },
+    {
+      "args": [
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd' already exists.\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd"
+      ],
+      "expected": 0,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutBytes": 722
+    },
+    {
+      "args": [
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd",
+        "0"
+      ],
+      "expected": 0,
+      "exitCode": 0,
+      "stderr": "",
+      "stdoutBytes": 722
+    },
+    {
+      "args": [
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd",
+        "-1"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/created.ofd",
+        "1"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "create-composite"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "create-composite output.ofd [caller-licensed-font]\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "inspect-composites"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "inspect-composites input.ofd [zero-based-document]\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/hidden-alpha.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/hidden-alpha.pdf"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/wrapper-style.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/wrapper-style.pdf"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n",
+      "stdoutBytes": 0
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/singular.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/cli-final/singular.pdf"
+      ],
+      "expected": 1,
+      "exitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n",
+      "stdoutBytes": 0
+    }
+  ],
+  "scope": "Small published CLI controls; unsupported hidden wrapper alpha/style/singular geometry refuses before external PDF output. Not full general OFD conformance or GUI."
+}

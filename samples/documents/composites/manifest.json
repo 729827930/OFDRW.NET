@@ -1,0 +1,56 @@
+{
+  "scope": "increment31 bounded document-level reusable single-level vectors, opaque wrapper and supported primitive children; not full library parity",
+  "license": "Owned MIT data; existing embedded OFL1.1 font notice retained",
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4017,
+      "sha256": "7f0aa13ee962bc137b49553829a7ae22b7779f731970c29e91a4ea7b73983fe9"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 103033,
+      "sha256": "fdc6abec313e45b10b992e9075475eb64142912f7d8dace5b8fe7b231d3be83b"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 65923,
+      "sha256": "5e03d767000579351e5cc9901ce4f41cf6cd8400a936c7ce0ee60ed7a72c8f03"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 434,
+      "sha256": "a047dbfe96d1304dd9c23894c5d3b9cbc43fa8be774e77f6dd45fa13dc88405f"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 2334,
+      "sha256": "7b3039ede55d99427bee2a9979ea2fbc01e4ea2c1240cd01628f0b09bdbefaaa"
+    },
+    {
+      "path": "simple.ofd",
+      "bytes": 2740,
+      "sha256": "8a9c80bbb537b3604ac55c840c3b223fa54b90feb811e217994c4d82306dcaeb"
+    },
+    {
+      "path": "simple.pdf",
+      "bytes": 10404,
+      "sha256": "2037b74c4b52c2e367a580a94034de469162bead556b96c67e704fac1e8059e0"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 101805,
+      "sha256": "92c12e0cb77d542610de39b364e856efd6db2986b80d283ccdc82840f36679ae"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 51231,
+      "sha256": "3c7120414e9ffc59b401148bcd2c1c097d1840d3e901858a86e4623b70e42aea"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "phase": 31,
+  "reviewer": "gpt-6.1-sol",
+  "status": "complete bounded independent review; no product/Git changes",
+  "noProductOrGitMutations": true,
+  "confirmedSecurityBoundednessFinding": {
+    "severity": "P2",
+    "issue": "Failed direct composite closure re-traversed/cloned DrawParam dependencies per retry with unchanged usage, quadratic Relative resolver",
+    "fixed": true,
+    "beforeRetryAllocationBytes": [
+      1840080,
+      1052672,
+      1052672,
+      1052672
+    ],
+    "fixedRetryAllocationBytes": [
+      861512,
+      784,
+      608,
+      608
+    ],
+    "fixedExceptionCached": true
+  },
+  "ownChecks": {
+    "apiAssertions": 74,
+    "rawPdfTextFontToolsAssertions": 1335,
+    "maxBaselineErrorMm": 2.842170943040401e-14,
+    "actualOriginalJavaAndPdfBoxFiles": 8,
+    "cleanCwdCLICommands": 11,
+    "finalOwnPDFsByteExact": 5,
+    "sampleREADMECommands": 7,
+    "sampleTrackedOutputsByteExact": 6,
+    "sampleManifestPayloads": 10,
+    "sampleManifestBytes": 346222,
+    "allPriorArchivePayloadHashesRetainedInSandbox": 4300,
+    "negativePreserverGuardCases": 5
+  },
+  "newVisualDiagnostic": {
+    "originalSoftmaskSplash": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "candidateHardclipSplash": [
+      235,
+      235,
+      29,
+      235
+    ],
+    "native4AnalyticalBuffersExact": true,
+    "cairo4BuffersExact": true,
+    "sameOriginalFullBufferTolerance": 1,
+    "newFeatureFullVisualAccepted": false,
+    "rawIndependentPDFReproducesBothRepresentations": true,
+    "candidateFixNotAcceptedAsVisualFix": true
+  },
+  "fullLibraryVisualAcceptancePassed": false,
+  "unverified": [
+    "GUI interactive/copy/selection behavior",
+    "full CompositeObject or OFD schema parity",
+    "original AWT/PDFBox composite rendering parity",
+    "Windows/macOS",
+    "cryptography/signatures"
+  ],
+  "files": {
+    "closure-failure-before.json": "d1af19c0aaa2470953a9d7b89197be15e8f0327d7a12b7360203c092d1d51d2e",
+    "closure-failure-fixed.json": "7416a8124c88a42070a21ca600ba147799441fd86dd88ecb079eed72381b6dd4",
+    "runtime/api-checks.json": "0311a28af0250c54df58e17eee8faf4b4bce9a76cd8a7ef4a1021a6c9c84e222",
+    "text-pdf-checks.json": "752ae3854fc95ae8fa4387e5bac3d76f2c2811f5ac99f2d8d3b9d6f2e9c6223c",
+    "java-reference-checks.json": "941b62d5c200c25b1d28fa0934a0e63373b7262eea9dc69cc96f5a5d0a230bc9",
+    "cli-checks.json": "823c2f3eec941287567f0546d53d84cc642de0cdc88a723b795039cb06c51408",
+    "clip-pixel-checks.json": "135a76ef68918adcb550e0bf33b9c00ae86f5cdd3e23eb965a37f6020d7c0138",
+    "raw-clip-diagnosis.json": "f71b08390cf24c913097702b0a153326953a56c21beaa4c58c62033bbd2d2f28",
+    "hard-clip-replay.json": "324c3b89e4ac87082996f88ad5d897a492eafe6d23df8101676427479251c911",
+    "raw-hard-clip-diagnosis.json": "9862dd7c0b2765d74fcfe559f7734a17b1be26ba1c2c0fadb2134b4245760297",
+    "final-cohort-replay.json": "d61f9e08d043295fc36799b1f957b1d5b8d45e606a2928072b2ac9b9cb8e32aa",
+    "runtime-hashes.json": "ab30841bfebe236f49e90b3fdd12bd8e2c5d1657c7822d892dd7d08ba2eb7928",
+    "reviewed-document-hashes.json": "c6b96e12ac6bf6182a14140c923906a38d5922d95e6c3c7cbb71ca5a4c32ccfc",
+    "authored-probes-manifest.json": "befe3f7a5a151186e423e67d93e1ff561f5b74bcb51440e231cc3014f5d3ea69",
+    "sample-readme-replay.json": "322866b2820e566e32f4aaa4debd49d2f981ee440b9c805fa4b7cae4da24a032",
+    "preserve-sandbox.json": "22db4cda55ac36d48722715441db4a6bf905d82ae6262b1c3bbb0ffcf1f3af42",
+    "docs-inventory-checks.json": "8eabb8e667e4c1a50f9c2a5a995e0292b03528a982596966e0f6d2f666b5ed4a"
+  },
+  "boundedRuntimeReviewPassed": true,
+  "noOutstandingUnacknowledgedSecurityOrBoundednessFinding": true,
+  "candidateDecision": "Rejected/reverted by root; final PDFs byteexact to initial softmask cohort. Existing four new-feature Splash visual failures remain explicitly unaccepted.",
+  "finalCohort": "artifacts/local-increment-31/packaged-final/published",
+  "parentOnlyEvidence": {
+    "standaloneSuite": 419,
+    "failures": 0,
+    "freshPublishedChecks": 23,
+    "portableCompositeCalls": 125,
+    "rootRepresentativeCairoSplashComparisonsPassed": 14,
+    "rootNativeBuffersExact": 7,
+    "ownFullSuiteRerun": false
+  },
+  "complete": true,
+  "boundedScopeSignoff": true,
+  "noOutstandingBoundedFindings": true,
+  "boundedScopeSignoffMeaning": "Reviewed strict resource/identity/geometry/edit/output-boundedness implementation and functional behavior; known visual/reference failures remain expressly unaccepted and are excluded from a general rendering parity claim.",
+  "pending": [],
+  "findings": [
+    {
+      "id": "P2-FAILED-CLOSURE-WORK",
+      "severity": "P2",
+      "status": "fixed_verified",
+      "description": "Direct GetComposite failed closure repeated/quadratic DrawParam XML traversal and cloning without incremental usage/admission",
+      "evidenceBefore": "closure-failure-before.json",
+      "evidenceAfter": "closure-failure-fixed.json"
+    },
+    {
+      "id": "COMPOSITE-SPLASH-CLIP-VISUAL",
+      "status": "known_unaccepted_visual_limit",
+      "sameFullBufferTolerance": 1,
+      "finalSplashMaxima": [
+        29,
+        29,
+        29,
+        29
+      ],
+      "candidateSplashMaxima": [
+        235,
+        235,
+        29,
+        235
+      ],
+      "candidateRejected": true,
+      "nativeAnalyticalAndCairoFourBuffersExact": true,
+      "rawIndependentPDFReproduces": true,
+      "noReferenceCoordinatesOrThresholdChange": true
+    },
+    {
+      "id": "DOC-LIBRARY-DLL-WORDING",
+      "severity": "P3",
+      "status": "fixed_verified",
+      "description": "Final chapter now qualifies ten library DLLs; CLI help-only difference is not incorrectly asserted byteexact to earlier pre-help cohort"
+    }
+  ],
+  "allHistoricalFailuresRetained": true,
+  "oldFailedScopes": [
+    "wide rich Splash1x IoU .9430892125931396 < .95",
+    "native TTF quarterturn exact3pixels/max13",
+    "composed Cairo max2>1",
+    "PNG Splash boundary128/160/192",
+    "originalJava AWT origin/PathCTM/image180/CFF/attachment-folder/getter differences"
+  ],
+  "sourceAndPublishedHashes": "runtime-hashes.json",
+  "reviewedDocumentsAndHelpers": "reviewed-document-hashes.json",
+  "authoredProbeSources": "authored-probes-manifest.json",
+  "sampleREADMEReplay": "sample-readme-replay.json",
+  "preservationSandbox": "preserve-sandbox.json",
+  "recoveryReview": {
+    "scope": "static only; syntax and new419/125/sample/five-own-PDF/native-hole/singular/false-gate handling inspected",
+    "executedByReviewer": false,
+    "noFutureRecoverySuccessClaim": true,
+    "beforeRuntimeRetainedNotClaimedReplayedByReviewer": true
+  },
+  "noFutureCommitRecoveryPushClaim": true,
+  "noGUIWindowsMacOSPDFUAFullSchemaOrWholeModuleParityClaim": true,
+  "noProductGitNetworkInstallOrOtherProjectMutation": true
+}

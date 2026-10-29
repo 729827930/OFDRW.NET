@@ -35,16 +35,16 @@ public sealed partial class OfdReader : IDisposable
     private bool disposed;
     public OfdRoot Root { get; }
 
-    private OfdReader(OfdPackage package, OfdParsingOptions? parsing,ResourceLimits? resourceLimits)
+    private OfdReader(OfdPackage package, OfdParsingOptions? parsing,ResourceLimits? resourceLimits,CompositeLimits? compositeLimits)
     {
         this.package = package;
         this.parsing = parsing ?? new();
-        try { resourceBudget=new(resourceLimits??new());Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
+        try { InitializeComposites(compositeLimits);resourceBudget=new(resourceLimits??new());Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
         catch { package.Dispose(); throw; }
     }
 
-    public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null) => new(OfdPackage.Open(path, limits), parsing,resourceLimits);
-    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing,resourceLimits);
+    public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null,CompositeLimits? compositeLimits=null) => new(OfdPackage.Open(path, limits), parsing,resourceLimits,compositeLimits);
+    public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null,CompositeLimits? compositeLimits=null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing,resourceLimits,compositeLimits);
     public ResourceUsage ResourceUsage { get {EnsureOpen();return resourceBudget.Usage;} }
 
     public string GetDocumentPath(int documentIndex = 0)
@@ -216,8 +216,9 @@ public sealed partial class OfdReader : IDisposable
         return result.AsReadOnly();
     }
 
+    /// <summary>Literal text in supported template/body/vector drawing order; excludes sidecar annotations, not visual reading-order reconstruction.</summary>
     public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(
-        GetDrawingSequence(pageNumber, documentIndex).Where(l=>!l.IsAnnotation).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
+        GetRenderableSequence(pageNumber, documentIndex).Where(l=>!l.IsAnnotation).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
             .Where(e => e.Name == OfdXml.Namespace + "TextObject").SelectMany(e => e.Elements(OfdXml.Namespace + "TextCode")).Select(e => e.Value).ToArray());
 
     /// <summary>Returns literal TextCode strings in XML order; does not reconstruct visual reading order or template text.</summary>

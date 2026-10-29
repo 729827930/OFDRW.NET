@@ -1,0 +1,62 @@
+{
+  "passed": false,
+  "unchangedReferenceTolerance": 1,
+  "results": [
+    {
+      "backend": "pdftocairo",
+      "page": 1,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 2,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 3,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftocairo",
+      "page": 4,
+      "max": 0,
+      "mean": 0.0,
+      "pixelsDifferent": 0
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 1,
+      "max": 235,
+      "mean": 0.05011574074074074,
+      "pixelsDifferent": 11
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 2,
+      "max": 235,
+      "mean": 0.18136574074074074,
+      "pixelsDifferent": 29
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 3,
+      "max": 29,
+      "mean": 0.0038194444444444443,
+      "pixelsDifferent": 3
+    },
+    {
+      "backend": "pdftoppm",
+      "page": 4,
+      "max": 235,
+      "mean": 0.18645833333333334,
+      "pixelsDifferent": 33
+    }
+  ]
+}
