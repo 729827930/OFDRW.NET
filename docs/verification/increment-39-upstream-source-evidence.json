@@ -1,0 +1,270 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "java": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java",
+      "bytes": 10244,
+      "sha256": "0f43ca4bd422ff98ead7d339916c374c0fa126e477484b5b48e3771196a53dd8",
+      "lineRanges": [
+        [
+          14,
+          30
+        ],
+        [
+          40,
+          104
+        ],
+        [
+          107,
+          180
+        ],
+        [
+          182,
+          301
+        ],
+        [
+          303,
+          359
+        ]
+      ],
+      "claim": "Elliptical radial model; actual getters MapTypeDirect, MapUnitnull, Eccentricity0, Angle0, StartRadius0, Extend0; endpoints/EndRadiusrequired.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java",
+      "inventoryStatus": "Pending",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Segment.java",
+      "bytes": 3770,
+      "sha256": "f3b17c0d14bb7bce3bac0102bffebe449329e7d3320676967bdb2cdf18a14dcc",
+      "lineRanges": [
+        [
+          49,
+          95
+        ],
+        [
+          99,
+          131
+        ]
+      ],
+      "claim": "Two-or-more basic Color stops, Position semantics shared with axial; absent getter isnull, contextual format positions are separate.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Segment.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/MapType.java",
+      "bytes": 1151,
+      "sha256": "619e2a0f252466804ba81b358c4286e3948acc799119129a6b55012964d94515",
+      "lineRanges": [
+        [
+          11,
+          43
+        ]
+      ],
+      "claim": "Direct default; Repeat/Reflect are distinct modes.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/MapType.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Extend.java",
+      "bytes": 1561,
+      "sha256": "5a55fd96a7fdef2b7ed92354a905586d57ad7cc10912c2c2399c28911e307426",
+      "lineRanges": [
+        [
+          3,
+          60
+        ]
+      ],
+      "claim": "Shared0..3 flags; radial direction meaning is specified in table30.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Extend.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "bytes": 8775,
+      "sha256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "lineRanges": [
+        [
+          169,
+          247
+        ],
+        [
+          256,
+          294
+        ]
+      ],
+      "claim": "Each stop uses own ColorSpace or document default; Alpha default255; complex colour dispatch.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_CommonData.java",
+      "bytes": 8702,
+      "sha256": "4b75060b68e886a46d6c0c25f10dec26c5a08eac10d4a19ca69cc7b96c3cd781",
+      "lineRanges": [
+        [
+          252,
+          278
+        ]
+      ],
+      "claim": "Document DefaultCS absent meansRGB.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_CommonData.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "bytes": 25404,
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "lineRanges": [
+        [
+          398,
+          415
+        ],
+        [
+          478,
+          502
+        ]
+      ],
+      "claim": "getColorSpace(null) consults document default; actual resource manager still ignoresPageRes.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "bytes": 50638,
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "lineRanges": [
+        [
+          377,
+          425
+        ],
+        [
+          427,
+          440
+        ],
+        [
+          528,
+          550
+        ]
+      ],
+      "claim": "Actual PDF Type3 circular coords/radii, endpoint-onlyN1 RGB function; ignores ellipse parameters, Extend/mapping/stop positions; not full radial oracle.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java",
+      "bytes": 50672,
+      "sha256": "794e05c674ac1cd722453b2d78d5e9269240cc3a97112ac6cc9321700830385a",
+      "lineRanges": [
+        [
+          395,
+          423
+        ]
+      ],
+      "claim": "Actual PdfShading.Radial, first/last endpoint colors, circular radii and Boundary adjustment; no ellipse/Extend mapping in this path.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java",
+      "inventoryStatus": "Pending",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java",
+      "bytes": 6371,
+      "sha256": "64b1bb7f5e6f115b12fcfb7dafb5a21381f037a7e879f022eef01b0845273f07",
+      "lineRanges": [
+        [
+          82,
+          145
+        ]
+      ],
+      "claim": "Endpoint helper does not propagate outerColorSpace and has known document-default fallback limitations.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/utils/PointUtil.java",
+      "bytes": 31304,
+      "sha256": "0f6ed90cb4db9f26d2ede8da823be4c1497fbd4053a0f6ed830b1190994c7479",
+      "lineRanges": [
+        [
+          148,
+          162
+        ]
+      ],
+      "claim": "Adds Boundary top-left once to source local coordinates.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/utils/PointUtil.java",
+      "inventoryStatus": "Pending",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "bytes": 100822,
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "lineRanges": [
+        [
+          703,
+          744
+        ],
+        [
+          1955,
+          2011
+        ]
+      ],
+      "claim": "No radial fill branch in this basic/Pattern route; not a visual oracle for the new feature.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "inventoryStatus": "Pending",
+      "matchesPinnedInventorySHA": true
+    }
+  ],
+  "localScannedStandard": {
+    "path": "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "bytes": 4331919,
+    "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+  },
+  "inspectedStandardPages": [
+    {
+      "pdfPage1Based": 32,
+      "printedPage": 25,
+      "clause": "8.1.4–5",
+      "role": "General object-local coordinates, CTM/Boundary transforms."
+    },
+    {
+      "pdfPage1Based": 39,
+      "printedPage": 32,
+      "clause": "8.3.2 table26",
+      "role": "CT_Color fields/defaultspace andAlpha; no parent-colour inheritance clause."
+    },
+    {
+      "pdfPage1Based": 46,
+      "printedPage": 39,
+      "clause": "8.3.4.3",
+      "role": "Equal-eccentricity/angle ellipses transition from start to end; general model broader than selected concentric circle."
+    },
+    {
+      "pdfPage1Based": 47,
+      "printedPage": 40,
+      "clause": "figure35/table30",
+      "role": "MapType defaultDirect; MapUnit nonDirect, defaultcenter-line length; actual radial fields."
+    },
+    {
+      "pdfPage1Based": 48,
+      "printedPage": 41,
+      "clause": "table30 continuation",
+      "role": "Eccentricity0, Angle0deg, StartRadius0, EndRadiusrequired; Extend0..3, endpoint/basicstop rules."
+    },
+    {
+      "pdfPage1Based": 49,
+      "printedPage": 42,
+      "clause": "radial Extend examples",
+      "role": "General source also illustrates shrinking radii50->10, which the first selected increasing-radius subset must refuse as unsupported, not call universally invalid."
+    }
+  ],
+  "qualification": "Source code was read, not executed. General local-coordinate rule and concentric reduction justify selected equations; no new Java/PDF raster acceptance or normative final rounding claimed.",
+  "license": "Pinned Java MIT; existing scanned standard read locally without redistributing page images; own analysis/math MIT."
+}

@@ -1,0 +1,1093 @@
+{
+  "passed": false,
+  "finiteFunctionalAcceptancePassed": true,
+  "decimal64CentreRows": [
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        38,
+        167,
+        93
+      ],
+      "tolerance": 0,
+      "maxChannelError": 18,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        215,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    }
+  ],
+  "shearDecimal64": {
+    "expectedRGB": [
+      24,
+      157,
+      83
+    ],
+    "actualRGB": [
+      24,
+      157,
+      83
+    ],
+    "passed": true
+  },
+  "translatedObjectDecimal64": {
+    "expectedRGB": [
+      234,
+      149,
+      226
+    ],
+    "passed": true
+  },
+  "clipOpacityRational": {
+    "expectedRGB": [
+      242,
+      176,
+      235
+    ],
+    "holeWhite": true,
+    "passed": true
+  },
+  "referenceAndToleranceChanged": false
+}

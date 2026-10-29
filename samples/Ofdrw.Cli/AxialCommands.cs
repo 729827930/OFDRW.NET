@@ -17,7 +17,10 @@ internal static class AxialCommands
             {
                 if(output.Count==4096||scene.PagePath.Length>4096)throw new InvalidDataException("Paint inspection object/path limit exceeded.");
                 var paint=scene.ResolvePaintStyle(graphic);var style=paint.Style;reservation+=1536+6L*scene.PagePath.Length+40L*style.DashPattern.Count;if(reservation>2*1024*1024)throw new InvalidDataException("Paint inspection exceeds2MiB reservation.");
-                object fill=paint.AxialFill is{}axis?new{Kind="Axial",axis.Start,axis.End,axis.First,axis.Last,axis.Extend,ColorAlpha=style.Fill.Alpha}:new{Kind="Solid",Value=style.Fill};
+                object fill;
+                if(paint.AxialFill is{}axis)fill=new{Kind="Axial",axis.Start,axis.End,axis.First,axis.Last,axis.Extend,ColorAlpha=style.Fill.Alpha};
+                else if(paint.RadialFill is{}radial)fill=new{Kind="Radial",radial.Center,radial.StartRadius,radial.EndRadius,radial.First,radial.Last,radial.Extend,ColorAlpha=style.Fill.Alpha};
+                else fill=new{Kind="Solid",Value=style.Fill};
                 output.Add(new{Page=page,scene.PagePath,scene.IsTemplate,scene.IsAnnotation,Id=graphic.Id?.Value,graphic.Kind,Fill=fill,style.Stroke,style.Alpha,style.LineWidth,style.Visible});
             }
             var bytes=JsonSerializer.SerializeToUtf8Bytes(output,new JsonSerializerOptions{WriteIndented=true});if(bytes.Length>2*1024*1024)throw new InvalidDataException("Paint inspection output exceeds2MiB.");Console.WriteLine(Encoding.UTF8.GetString(bytes));return 0;

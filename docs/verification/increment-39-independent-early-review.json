@@ -1,0 +1,67 @@
+{
+  "phase": 39,
+  "stage": "Early architecture and initial uncompiled working-source review, not runtime acceptance",
+  "complete": true,
+  "runtimeExecuted": false,
+  "confirmedNewProductFinding": false,
+  "boundedProposal": "Concentric circular Direct paint only, two opaque RGB8 endpoint colors, 0<=r0<r1 with a finite stable interval; native/PDF can extend the existing inline Path paint chain without implementing general eccentric/focal radial gradients or isolated group opacity.",
+  "localUpstreamEvidence": {
+    "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java",
+    "sha256": "0f43ca4bd422ff98ead7d339916c374c0fa126e477484b5b48e3771196a53dd8",
+    "observedModelFacts": [
+      "StartPoint/EndPoint mandatory; StartRadius optional with getter default0; EndRadius mandatory.",
+      "Eccentricity defaults0 (circle), Angle defaults0; selected zero values are an explicit supported subset.",
+      "MapType/Extend and Segment collection are separately represented; reference model getters are structural evidence, not a raster oracle."
+    ],
+    "noNetworkOrNewReferenceDownload": true
+  },
+  "actualInitialCodeObservations": [
+    "Core validates same numeric centers, zero eccentricity/angle, radius gap>=1e-6 and coordinates/radii bounded1e6, Extend0..3; all-XNode/character paint cap32/8192.",
+    "Radial.Sample uses distance-to-center and radius interpolation, rejects nonfinite t, applies Extend independently at inner/outer radius. No per-sample arrays were introduced.",
+    "ResolvedPaintStyle retains existing2argument constructor/2fieldDeconstruct and adds RadialFill init property. Legacy solid color resolution continues refusing complex paint.",
+    "Reader validates explicit outerRGB8 independently; endpointCS is stop-owned or documentDefault. Radial presence is merely dispatch; strict parser still rejects mixed/duplicate/foreign paint structures.",
+    "Native samples in original local frame after full inverse objectCTM; radial extra work charge8/sample, shared paint cache and48MiB/32Ktile/64Miwork remain.",
+    "PDF uses actual ShadingType3+FunctionType2/N1 with local circles, no Boundary auto-fit. One object-key shading map enforces combinedAxial+Radial4096 cap. Existing local fill clip/restored solid stroke branch is reused.",
+    "Writer outer/stop ownership and invertibility guards reused; Composite/merge strict selectors distinguishRadialShd and preserve nestedSegment ColorSpace rebinding."
+  ],
+  "numericalAndSemanticRequirements": [
+    "Keep strictly concentric equality; do not silently approximate distinct centers. Reject negative/inward/equal/too-small radius intervals rather than choose a general quadratic root.",
+    "For r0>0 without startExtend, inner disk is unpainted, preserving the backdrop; startExtend fillsFirst. EndExtend controls outside outer circle separately. r0=0 center is endpoint t0.",
+    "Nonuniformscale/shear turns the local circle into a world ellipse through CTM; do not normalize by Boundary width/height or pre-scale radii a second time.",
+    "Keep opacity colorAlpha*objectAlpha/65025 and sampleRGB continuous until final quantization; no per-gradient intermediate bytes or half-pixel compensation.",
+    "Parsed typed endpoints remain opaque; source defaultGRAY/RGB16/palette/profile/wrong-kind colors reject before merge remapping can materialize an invalid source into valid output.",
+    "Invalid/unknown hidden paints must still parse/validate; explicitly define stable-inverseCTM validation for hidden source content rather than accidentally infer validation from whether samples execute.",
+    "Retain new-model clone/definition/resource budgets, per-placement XML admission and scope/graphic-instance cache keys. Shared PDF shade cache should not include objectAlpha/CTM, but must include the resolved geometry/color domain."
+  ],
+  "independentOraclePlan": {
+    "core": "Exact radius points such as dx3/dy4 =>radius5, all4Extend modes, inner radius0 andnonzero, endpoints/center/just-inside/outside; malformed XML/radius/CS/unknownfields and resolved nonfinite inputs.",
+    "native": "Unlike axial, radial is nonlinear: compute each of64subsample centres independently with high-precisionDecimal.sqrt, exact rational opacity and per-sample viewport/Extend decisions, then average and half-up once. Pixel-centre color alone is not a valid native full-pixel reference.",
+    "pdf": "Inspect raw stream/dictionary operands (avoid relying on pypdf content reserialization precision), Type3 sixCoords/Type2 function/Extend, local matrix/clip and unaffected solid stroke. Own classicPDF with same coordinates is a backend diagnostic, not a replacement reference.",
+    "integration": "Nested shared resources with different CTMs/styles andwarm tile/cache; exact per-endpoint ColorSpace/default rebinding; inline fill disabled/stroke-only handling; actual merge/page transforms and inspector boundedJSON/unknown semantics.",
+    "securityABI": "Small32/33node,8192/+1char,4096sharedAxial+Radial shading, output/reservation boundary controls; precompiled oldResolvedPaintStyle2arg/deconstruct againstcurrentCore; writer failedAdd leaves IDs/package bytes stable."
+  },
+  "isolatedGroupOpacityAssessment": {
+    "recommendation": "Defer group alpha until separately budgeted isolated premultipliedRGBA frames and true PDF transparency groups have actual evidence. Multiplying every child alpha is semantically different.",
+    "counterexample": "Two overlapping opaque red then blue children, wrapperAlpha128. Isolated blue-over-white overlap isRGB127,127,255; distributing128/255 to eachchild gives after-final-roundRGB127,63,191.",
+    "memory": "Current doubleRGB8x32Ktile buffer is48MiB. One extra doubleRGBA32Ktile is64MiB before parent/backdrop/masks; nested isolated groups require an explicit total stack/tile budget, not one independent per-group cap.",
+    "pdf": "If later supported, isolated DeviceRGBGroup and opacity on its invocation need careful clip/SMask/object-alpha composition once. Existing backend edge failures are not fixed simply by adding groups."
+  },
+  "oldVisualGatesChanged": false,
+  "fullLibraryVisualAcceptancePassed": false,
+  "sourceSHA256": {
+    "src/Ofdrw.Core/AxialShading.cs": "47b9bfd94f31e8cea1e1440925ce09668dd5862f4d05ffeb8fc4d357be6ce71f",
+    "src/Ofdrw.Core/RadialShading.cs": "97813d6da712f95ee462deb3280e9922dccf976ec931d0268fa4d94652fd2e61",
+    "src/Ofdrw.Core/Colors.cs": "0d61f18033d136c6048b68ddabf04043df92ff71b756dfb423b1155342d77fcd",
+    "src/Ofdrw.Core/Composites.cs": "d15a61ac86a40de4bc950c66e7cb829073294f75f3d304f8e91889ba77f8c016",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "86fd634073de92005200c0b1c18532ea18c14e99bb653b948746ed0478864abc",
+    "src/Ofdrw.Writer/FixedDocumentBuilder.cs": "b663844ae902234c995e60674c12c39358df6ae85c5ecf2aa7cfa8c2233f0483",
+    "src/Ofdrw.Converter/PdfExporter.cs": "2684dff7c2f308f4c0fdbe63a56bfdab9f0a5f584d06f3208988e5a134197b52",
+    "src/Ofdrw.Converter/PdfFile.cs": "c3067b54b9cc11a071674cebe83ee03eab70caa15a3d8715d120eb30283b1808",
+    "src/Ofdrw.Graphics/PageRasterizer.cs": "9b2ef5419dbc123f9962f0c417f1006eb175df4a9f5887d604d6a253807daff5",
+    "src/Ofdrw.Tool/OfdMerger.cs": "95971a54cae7f593a207df07707daa162b020d9c2612678c0fe56b9aa68b5cd1",
+    "samples/Ofdrw.Cli/AxialCommands.cs": "b51a2c2604b0296e6b9b32039960ee67f8a045e00af3a3ac1d99f33f3f741992"
+  },
+  "pending": [
+    "Await successful frozen product publish before independent runtime/ABI/numerical/security probes; no suite has been executed by this reviewer for39."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "phase": 39,
+  "purpose": "Positive old binary consumer compatibility, not a product defect before/fixed comparison. Same consumer compiled against actual frozen38 Ofdrw.Core uses original2arg ResolvedPaintStyle constructor and2field Deconstruct.",
+  "entryAssembly": "AbiProbe.dll",
+  "minimalBeforeDirectory": "abi-before-bin",
+  "beforeFiles": [
+    {
+      "name": "Ofdrw.Core.dll",
+      "bytes": 245248,
+      "sha256": "aa84a7d22ed2e7df5126b914af44f07ed48c38f560e7d410777c459d07d5838e"
+    },
+    {
+      "name": "AbiProbe.dll",
+      "bytes": 8192,
+      "sha256": "1300ddb542d07ae63d046245da33601075d8e2619644db720b7a0bd4eea0cce2"
+    },
+    {
+      "name": "AbiProbe.runtimeconfig.json",
+      "bytes": 108,
+      "sha256": "064cde4c5cc522eba060b2a74b4ca78d93fdd8a7ed451c2258cbae11e6c5ce7a"
+    }
+  ],
+  "requiredOwnedLibraries": [
+    "Ofdrw.Core.dll"
+  ],
+  "argv": [
+    "<binary-directory>/AbiProbe.dll"
+  ],
+  "stdout": "One JSON object; no file output and no program arguments.",
+  "beforeExpected": {
+    "radialPropertyAvailable": false
+  },
+  "currentExpected": {
+    "radialPropertyAvailable": true
+  },
+  "bothExpected": {
+    "passed": true,
+    "originalConstructorLinked": true,
+    "originalDeconstructLinked": true,
+    "styleReferencePreserved": true
+  },
+  "sourceFile": "probe-source/AbiProbe.cs",
+  "sourceSHA256": "56adf7936986f0754b326959ab446b3f73be9a6eb3205013fbed1451093474f0",
+  "beforeCoreOrigin": "artifacts/local-increment-38/publish-fixed/published/Ofdrw.Core.dll, actually compiled against and executed; not reconstructed.",
+  "currentReplay": "Copy the same consumer+runtimeconfig and replace only Ofdrw.Core.dll with the fresh current published product library; verify unchanged consumerSHA. No new project/toolchain package or third-party binary required."
+}

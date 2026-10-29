@@ -1,0 +1,1299 @@
+{
+  "structuralReferenceCompleted": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "originalReaderTwoPages",
+      "passed": true
+    },
+    {
+      "name": "sevenPhysicalDefinitions",
+      "passed": true
+    },
+    {
+      "name": "eightHostExpandedPaintInstances",
+      "passed": true
+    },
+    {
+      "name": "fourCompositeUsagesIncludingTemplateTwoLevels",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_0/Content.xml#14",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_0/Content.xml#15",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_0/Content.xml#16",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_0/Content.xml#17",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_1/Content.xml#22",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/Pages/Page_1/Content.xml#23",
+      "passed": true
+    },
+    {
+      "name": "actualDefinitionGetters:Doc_0/PublicRes.xml#4",
+      "passed": true
+    },
+    {
+      "name": "allEightInstancesHaveActualTwoRGBStops",
+      "passed": true
+    },
+    {
+      "name": "missingMapTypeAndExtendGetActualDirectZero",
+      "passed": true
+    },
+    {
+      "name": "missingRadialGeometryDefaultsActuallyZero",
+      "passed": true
+    },
+    {
+      "name": "missingPositionGetterActuallyNull",
+      "passed": true
+    }
+  ],
+  "physicalPaintDefinitions": 7,
+  "hostExpandedPaintInstances": 8,
+  "missingAttributeVariants": 7,
+  "paints": [
+    {
+      "mode": "instance",
+      "context": "Page1/Layer#13/PathObject#14",
+      "ownerId": "14",
+      "rawMapType": "Direct",
+      "rawExtend": "0",
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page1/Layer#13/PathObject#15",
+      "ownerId": "15",
+      "rawMapType": "Direct",
+      "rawExtend": "1",
+      "getterMapType": "Direct",
+      "getterExtend": 1,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page1/Layer#13/PathObject#16",
+      "ownerId": "16",
+      "rawMapType": "Direct",
+      "rawExtend": "2",
+      "getterMapType": "Direct",
+      "getterExtend": 2,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page1/Layer#13/PathObject#17",
+      "ownerId": "17",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page1/Layer#13/CompositeObject#18/Vector#5/PageBlock#7/CompositeObject#8/Vector#2/PathObject#4",
+      "ownerId": "4",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Host1/Template#9/Layer#10/CompositeObject#11/Vector#5/PageBlock#7/CompositeObject#8/Vector#2/PathObject#4",
+      "ownerId": "4",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page2/Layer#21/PathObject#22",
+      "ownerId": "22",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "instance",
+      "context": "Page2/Layer#21/PathObject#23",
+      "ownerId": "23",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "14",
+      "rawMapType": "Direct",
+      "rawExtend": "0",
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "14",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "15",
+      "rawMapType": "Direct",
+      "rawExtend": "1",
+      "getterMapType": "Direct",
+      "getterExtend": 1,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "15",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "16",
+      "rawMapType": "Direct",
+      "rawExtend": "2",
+      "getterMapType": "Direct",
+      "getterExtend": 2,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "16",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "17",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_0/Content.xml",
+      "ownerId": "17",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_1/Content.xml",
+      "ownerId": "22",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_1/Content.xml",
+      "ownerId": "22",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/Pages/Page_1/Content.xml",
+      "ownerId": "23",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/Pages/Page_1/Content.xml",
+      "ownerId": "23",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    },
+    {
+      "mode": "definition",
+      "context": "Doc_0/PublicRes.xml",
+      "ownerId": "4",
+      "rawMapType": "Direct",
+      "rawExtend": "3",
+      "getterMapType": "Direct",
+      "getterExtend": 3,
+      "getterStartRadius": 4.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": "0",
+          "actualGetterPosition": 0.0,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": "1",
+          "actualGetterPosition": 1.0,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ]
+    },
+    {
+      "mode": "missing-defaults",
+      "context": "Doc_0/PublicRes.xml",
+      "ownerId": "4",
+      "rawMapType": null,
+      "rawExtend": null,
+      "getterMapType": "Direct",
+      "getterExtend": 0,
+      "getterStartRadius": 0.0,
+      "getterEndRadius": 8.0,
+      "getterEccentricity": 0.0,
+      "getterAngle": 0.0,
+      "getterMapUnit": null,
+      "getterStartPoint": [
+        10.0,
+        10.0
+      ],
+      "getterEndPoint": [
+        10.0,
+        10.0
+      ],
+      "getterSegmentCount": 2,
+      "stops": [
+        {
+          "index": 0,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            20,
+            160,
+            80
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        },
+        {
+          "index": 1,
+          "rawPosition": null,
+          "actualGetterPosition": null,
+          "actualGetterValue": [
+            220,
+            40,
+            200
+          ],
+          "actualGetterAlpha": 255,
+          "actualGetterColorSpace": null,
+          "actualGetterIndex": null
+        }
+      ],
+      "formatResolvedPositionsForThisTwoStopSubset": [
+        0.0,
+        1.0
+      ],
+      "resolutionIsOwnFormatInterpretationNotJavaGetter": true
+    }
+  ],
+  "compositeUsages": [
+    {
+      "instance": "Page1/Layer#13/CompositeObject#18",
+      "resourceId": "5",
+      "getterWidth": 25.0,
+      "getterHeight": 25.0
+    },
+    {
+      "instance": "Page1/Layer#13/CompositeObject#18/Vector#5/PageBlock#7/CompositeObject#8",
+      "resourceId": "2",
+      "getterWidth": 22.0,
+      "getterHeight": 22.0
+    },
+    {
+      "instance": "Host1/Template#9/Layer#10/CompositeObject#11",
+      "resourceId": "5",
+      "getterWidth": 25.0,
+      "getterHeight": 25.0
+    },
+    {
+      "instance": "Host1/Template#9/Layer#10/CompositeObject#11/Vector#5/PageBlock#7/CompositeObject#8",
+      "resourceId": "2",
+      "getterWidth": 22.0,
+      "getterHeight": 22.0
+    }
+  ],
+  "templateUsages": [
+    {
+      "hostPage": 1,
+      "templateId": "9"
+    }
+  ],
+  "readerMetadata": [
+    [
+      "MODEL_LOCATION",
+      "file:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/"
+    ],
+    [
+      "READER_LOCATION",
+      "file:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/"
+    ],
+    [
+      "PAGES",
+      "2"
+    ],
+    [
+      "PAGEINFO",
+      "1",
+      "0 0 100 80",
+      "12"
+    ],
+    [
+      "PAGEINFO",
+      "2",
+      "0 0 100 80",
+      "20"
+    ],
+    [
+      "COUNTS",
+      "7",
+      "8"
+    ]
+  ],
+  "missingPositionGetterValuesAreNullNotFabricatedDefaults": true,
+  "formatPositionsResolutionSeparateFromGetter": true,
+  "renderExecuted": false,
+  "AWTAxialVisualOracleClaimed": false,
+  "visualParityClaimed": false,
+  "original109225VisualFailuresRetargeted": false,
+  "inputUnchanged": true,
+  "license": "Own adapter MIT; unmodified existing pinned-model/reader classes and audited classpath reused. No jars/source implementation copied."
+}

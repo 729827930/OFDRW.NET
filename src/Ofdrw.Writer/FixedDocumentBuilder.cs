@@ -99,7 +99,7 @@ public sealed class FixedDocumentBuilder
                 }
                 var matrix=style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
                 if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
-                var axial=color.ReadAxial();foreach(var stop in new[]{axial.First,axial.Last})
+                OfdColor[] stops;if(color.HasRadialShading){var radial=color.ReadRadial();stops=[radial.First,radial.Last];}else{var axial=color.ReadAxial();stops=[axial.First,axial.Last];}foreach(var stop in stops)
                 {
                     var endpoint=stop.ColorSpace is{}sid?colorSpaces.TryGetValue(sid,out var resource)?ColorSpaceDefinition.Parse(resource):throw new ArgumentException("Axial stop color space must belong to this document."):new ColorSpaceDefinition();
                     if(endpoint.Type!=DeviceColorSpace.RGB||endpoint.BitsPerComponent!=8||endpoint.Palette.Count!=0||endpoint.Profile!=null)throw new NotSupportedException("Axial stops require direct RGB8.");endpoint.ValidateValues(stop.Values!);

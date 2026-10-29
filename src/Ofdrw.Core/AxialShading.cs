@@ -55,5 +55,9 @@ public sealed record ResolvedAxialShading(Point Start,Point End,Rgba First,Rgba 
     }
 }
 
-/// <summary>Style.Fill RGB is unused when AxialFill is present. Legacy solid-style queries refuse axial input.</summary>
-public sealed record ResolvedPaintStyle(ResolvedGraphicStyle Style,ResolvedAxialShading? AxialFill=null);
+/// <summary>Style.Fill RGB is unused when a typed gradient fill is present. Legacy solid-style queries refuse it.</summary>
+public sealed record ResolvedPaintStyle(ResolvedGraphicStyle Style,ResolvedAxialShading? AxialFill=null)
+{
+    // Keep the original two-argument constructor and Deconstruct ABI.
+    public ResolvedRadialShading? RadialFill {get;init;}
+}

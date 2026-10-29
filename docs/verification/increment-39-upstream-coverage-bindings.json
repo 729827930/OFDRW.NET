@@ -1,0 +1,237 @@
+{
+  "bindings": [
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java",
+      "sourceSHA256": "0f43ca4bd422ff98ead7d339916c374c0fa126e477484b5b48e3771196a53dd8",
+      "statusBefore": "Pending",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/RadialShading.cs",
+        "src/Ofdrw.Core/Colors.cs",
+        "src/Ofdrw.Graphics/PageRasterizer.cs",
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "RadialShading.ParseColor",
+        "RadialShading.ToXml",
+        "RadialShading.ValidateGeometry",
+        "ResolvedRadialShading.Sample"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Model",
+        "ThirtyNinthTests.Defaults",
+        "ThirtyNinthTests.Samples",
+        "ThirtyNinthTests.Precision",
+        "ThirtyNinthTests.Transform",
+        "ThirtyNinthTests.Invalid",
+        "ThirtyNinthTests.Fixture"
+      ],
+      "implementedScope": "Typed Direct concentric local circular fill; defaultStartRadius0/Eccentricity0/Angle0/Extend0; two opaqueRGB8 stops; bounded radii gap>=1e-6mm; independent Native parameter and true PDFType3.",
+      "remaining": "Nonconcentric, ellipse/Angle, equal/decreasing/too-small-gap radius, Repeat/Reflect/MapUnit, multistop and JavaAPI parity remain unsupported.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Segment.java",
+      "sourceSHA256": "f3b17c0d14bb7bce3bac0102bffebe449329e7d3320676967bdb2cdf18a14dcc",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/RadialShading.cs"
+      ],
+      "targetSymbols": [
+        "RadialShading.ParseColor",
+        "RadialShading.ToXml"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Defaults",
+        "ThirtyNinthTests.Invalid",
+        "ThirtyNinthTests.Model"
+      ],
+      "implementedScope": "Shared stop contract applied to radial: exactlytwo Color children, absentPositions0/1 or explicit0/1, opaque basic triples.",
+      "remaining": "No multistop/interior gap allocation/equal-position stops or variable endpointAlpha.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Extend.java",
+      "sourceSHA256": "5a55fd96a7fdef2b7ed92354a905586d57ad7cc10912c2c2399c28911e307426",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/RadialShading.cs",
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "ResolvedRadialShading.Sample",
+        "PdfExporter"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Samples",
+        "ThirtyNinthTests.Defaults",
+        "ThirtyNinthTests.Fixture"
+      ],
+      "implementedScope": "Radial Extend0..3 controls inner disk and outer region before parameter clamping; real PDFExtend flags.",
+      "remaining": "Not general displaced-circle/ellipse extension semantics.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/MapType.java",
+      "sourceSHA256": "619e2a0f252466804ba81b358c4286e3948acc799119129a6b55012964d94515",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/RadialShading.cs"
+      ],
+      "targetSymbols": [
+        "RadialShading.ParseColor"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Defaults",
+        "ThirtyNinthTests.Invalid"
+      ],
+      "implementedScope": "Default/explicitDirect accepted; nonDirect and MapUnit explicitlyrefused.",
+      "remaining": "Repeat/Reflect remain unimplemented; no enum-wide API parity.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "sourceSHA256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Colors.cs",
+        "src/Ofdrw.Core/AxialShading.cs",
+        "src/Ofdrw.Reader/ResourceCatalog.cs"
+      ],
+      "targetSymbols": [
+        "OfdColor.FromRadial",
+        "OfdColor.ReadRadial",
+        "OfdColor.HasRadialShading",
+        "ResolvedPaintStyle.RadialFill",
+        "ResourceCatalog.ResolvePaintCore"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Model",
+        "ThirtyNinthTests.Precision",
+        "ThirtyNinthTests.Spaces",
+        "ThirtyNinthTests.Transform"
+      ],
+      "implementedScope": "Distinct radial dispatch preserves raw colour XML and existing ABI; outerpaintAlpha may be0..255 and combines with leaf objectAlpha at existing exact precision; endpoints remainAlpha255.",
+      "remaining": "No new colour gamut/BPC/ICC support or variable stopAlpha; solid-style queries refuse complexpaint.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "sourceSHA256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit",
+        "FixedDocumentBuilder"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Composition",
+        "ThirtyNinthTests.Fixture",
+        "ThirtyNinthTests.Invalid"
+      ],
+      "implementedScope": "Inline radialPath fill admitted through actual two-level reusable vector/template hierarchy with same CTM/clips/scope limits.",
+      "remaining": "No groupAlpha or unsupported paint role; the nested graph feature predates39.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "sourceSHA256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/ResourceCatalog.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "ResourceCatalog.ResolvePaintCore",
+        "ResourceCatalog.GetColorSpace",
+        "FixedDocumentBuilder"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Spaces",
+        "ThirtyNinthTests.Composition",
+        "ThirtyNinthTests.Fixture"
+      ],
+      "implementedScope": "Each radial stop resolves ownColorSpace or source-document default; unprofiled unpalettedRGB8 only; writer preflight and merge cannot launder incorrect defaults.",
+      "remaining": "Not JavaPageRes/global-map parity; existing ColorSpace caches reused, no claim that parsed radial definitions gained a new cache.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sourceSHA256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "PdfExporter.Export.Shading(ResolvedRadialShading)",
+        "PdfExporter"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Fixture",
+        "ThirtyNinthTests.Transform",
+        "ThirtyNinthTests.Composition",
+        "ThirtyNinthTests.Precision"
+      ],
+      "implementedScope": "Actual vector Type3/N1/local circularCoords and Extend under path clipping/CTM and highprecision constant opacity.",
+      "remaining": "No PDFBox complete API/renderparity; original ellipse/extension/defaultspace/opacity shortcomings not copied.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    },
+    {
+      "sourcePath": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "sourceSHA256": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+      "statusBefore": "Partial",
+      "proposedStatus": "Partial",
+      "targets": [
+        "src/Ofdrw.Tool/OfdMerger.cs",
+        "src/Ofdrw.Tool/PageComposition.cs",
+        "src/Ofdrw.Tool/OfdEditor.cs"
+      ],
+      "targetSymbols": [
+        "OfdMerger",
+        "OfdEditor",
+        "PageComposition"
+      ],
+      "testFile": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
+      "namedTestFunctions": [
+        "ThirtyNinthTests.Composition",
+        "ThirtyNinthTests.Spaces",
+        "ThirtyNinthTests.Invalid"
+      ],
+      "implementedScope": "Source-scope radialvalidation and nested stopCS rebinding; localgeometry/rawtree survives colliding merge, duplicate and quarterturn.",
+      "remaining": "No broader arbitrary radial source or new redaction/grouping claim.",
+      "evidenceScope": "Product/test source inspected; parent-reported492tests/23base not rerun by this agent. Actual independent42PDF+9native+Java15 receipt is separate and does not prove all new radial pixels."
+    }
+  ],
+  "newPartialProposedOnly": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java"
+  ],
+  "inventoryFilesModified": false,
+  "expectedCountsOnlyIfParentAcceptsSingleNewMapping": {
+    "Partial": 121,
+    "Pending": 449,
+    "Complete": 0
+  },
+  "moduleStatusUnchanged": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  }
+}

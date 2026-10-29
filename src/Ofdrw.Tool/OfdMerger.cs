@@ -271,7 +271,7 @@ public static class OfdMerger
         }
         private void Color(XElement e)
         {
-            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Merge axial paint requires inline Path fill.");_=AxialShading.ParseColor(e);}
+            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Merge axial paint requires inline Path fill.");if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}
             else Check(e,"Value Index ColorSpace Alpha","");
         }
         private void Resource(XElement e)
@@ -414,6 +414,7 @@ public static class OfdMerger
                     case"AbbreviatedData":case"Glyphs":Check(e,"","");break;
                     case"FillColor":case"StrokeColor":Color(e);break;
                     case"AxialShd":Check(e,"StartPoint EndPoint MapType Extend","Segment");break;
+                    case"RadialShd":Check(e,"StartPoint EndPoint StartRadius EndRadius Eccentricity Angle MapType Extend","Segment");break;
                     case"Segment":Check(e,"Position","Color");break;
                     case"Color":if(e.Parent?.Name!=OfdXml.Namespace+"Segment")throw new NotSupportedException("Merge Color outside axial Segment.");Check(e,"Value ColorSpace Alpha","");break;
                     case"Clips":Check(e,"TransFlag","Clip");break;

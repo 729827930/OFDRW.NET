@@ -119,7 +119,7 @@ public static class PageRasterizer
                             if(Bool(xml,"Fill",false))
                             {
                                 if(!state.FillPaths.TryGetValue(graphic,out var contours)){contours=Flatten(commands,p=>matrix.Transform(p),Device);state.FillPaths.Add(graphic,contours);}
-                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd",paint.AxialFill,matrix);
+                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd",paint.AxialFill,matrix,paint.RadialFill);
                             }
                             if(Bool(xml,"Stroke",true))
                             {
@@ -329,17 +329,17 @@ public static class PageRasterizer
         }
         private static Point Mid(Point a,Point b)=>new((a.X+b.X)/2,(a.Y+b.Y)/2);
         private static double Distance(Point p,Point a,Point b){var dx=b.X-a.X;var dy=b.Y-a.Y;var n=dx*dx+dy*dy;if(n==0)return Math.Sqrt((p.X-a.X)*(p.X-a.X)+(p.Y-a.Y)*(p.Y-a.Y));var t=Math.Clamp(((p.X-a.X)*dx+(p.Y-a.Y)*dy)/n,0,1);return Math.Sqrt(Math.Pow(p.X-a.X-t*dx,2)+Math.Pow(p.Y-a.Y-t*dy,2));}
-        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd,ResolvedAxialShading? axial=null,AffineMatrix matrix=default)
+        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd,ResolvedAxialShading? axial=null,AffineMatrix matrix=default,ResolvedRadialShading? radial=null)
         {
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
-            if(axial!=null&&(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12))throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
+            if((axial!=null||radial!=null)&&(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12))throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
             Scan(contours,evenOdd,(y,first,last)=>
             {
                 Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))
                 {
-                    if(axial==null){Blend(x,y,color,opacity);continue;}
-                    Charge(3);var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
-                    if(axial.Sample(local,out var red,out var green,out var blue))BlendContinuous(x,y,red,green,blue,opacity);
+                    if(axial==null&&radial==null){Blend(x,y,color,opacity);continue;}
+                    Charge(radial==null?3:8);var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
+                    double red,green,blue;var painted=axial!=null?axial.Sample(local,out red,out green,out blue):radial!.Sample(local,out red,out green,out blue);if(painted)BlendContinuous(x,y,red,green,blue,opacity);
                 }});
             });
         }

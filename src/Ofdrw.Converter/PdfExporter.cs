@@ -58,7 +58,7 @@ public static class PdfExporter
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
-        private readonly Dictionary<ResolvedAxialShading,(string Name,int Id)> shadings=[];
+        private readonly Dictionary<object,(string Name,int Id)> shadings=[];
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
@@ -171,13 +171,13 @@ public static class PdfExporter
                     if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF Path requires one AbbreviatedData.");
                     Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
                     var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
-                    if(paint.AxialFill is{}axial)
+                    if(paint.AxialFill!=null||paint.RadialFill!=null)
                     {
                         var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
                         if(fill)
                         {
                             // Keep the path clip local to this shading, so its solid stroke is independent.
-                            output.AppendLine("n q");AppendPath(output,data);output.AppendLine(evenOdd?"W* n":"W n");output.AppendLine($"/{Shading(axial)} sh Q");
+                            output.AppendLine("n q");AppendPath(output,data);output.AppendLine(evenOdd?"W* n":"W n");output.AppendLine($"/{(paint.AxialFill is{}axial?Shading(axial):Shading(paint.RadialFill!))} sh Q");
                             if(stroke){AppendPath(output,data);output.AppendLine("S");}
                         }
                         else output.AppendLine(stroke?"S":"n");
@@ -228,6 +228,13 @@ public static class PdfExporter
             if(shadings.Count==4096)throw new InvalidDataException("PDF axial paint count exceeds4096.");Charge(32);
             var function=file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(axial.First)}] /C1 [{Color(axial.Last)}] /N 1 >>");
             var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [{N(axial.Start.X)} {N(axial.Start.Y)} {N(axial.End.X)} {N(axial.End.Y)}] /Domain [0 1] /Function {function} 0 R /Extend [{((axial.Extend&1)!=0?"true":"false")} {((axial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(axial,(name,id));return name;
+        }
+        private string Shading(ResolvedRadialShading radial)
+        {
+            if(shadings.TryGetValue(radial,out var found))return found.Name;
+            if(shadings.Count==4096)throw new InvalidDataException("PDF gradient paint count exceeds4096.");Charge(32);
+            var function=file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(radial.First)}] /C1 [{Color(radial.Last)}] /N 1 >>");
+            var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 3 /ColorSpace /DeviceRGB /Coords [{N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.StartRadius)} {N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.EndRadius)}] /Domain [0 1] /Function {function} 0 R /Extend [{((radial.Extend&1)!=0?"true":"false")} {((radial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(radial,(name,id));return name;
         }
         private void ValidateParameters(ResourceCatalog resources,OfdId id)
         {

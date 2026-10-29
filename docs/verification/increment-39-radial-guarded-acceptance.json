@@ -1,0 +1,5468 @@
+{
+  "passed": false,
+  "finiteFunctionalAcceptancePassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "create-radial-sample new.ofd [caller-licensed-font]\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Could not find file '/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing.otf'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/simple.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/simple.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/simple.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "create-radial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-styles",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Complex or unknown color structure is unsupported; raw color XML is preserved.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/defaults.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/defaults.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/assets/precision-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/assets/axial-source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "2",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.ofd",
+        "2",
+        "320",
+        "400",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited.ofd",
+        "3",
+        "340",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "2",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "3",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged.ofd",
+        "4",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/merged-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-edited.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/object-edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed-radial.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.ofd",
+        "3",
+        "480",
+        "450",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed-precision.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/assets/precision-source.ofd",
+        "1",
+        "480",
+        "450",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/precision-control.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.ofd",
+        "7",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed-axial.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/assets/axial-source.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/axial-control.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "400",
+        "-scale-to-y",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/mixed-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/nonconcentric.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/nonconcentric.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/nonconcentric.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/nonconcentric.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/nonconcentric.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/eccentricity.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/eccentricity.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/eccentricity.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/eccentricity.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/eccentricity.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/angle.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/angle.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/angle.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/angle.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/angle.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only concentric circular radial paint with zero eccentricity/angle is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only Direct radial paint is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only Direct radial paint is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/repeat.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Only Direct radial paint is supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/unit.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/unit.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/unit.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/unit.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/unit.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/negative.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/negative.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/negative.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/negative.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/negative.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/shrinking.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/shrinking.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/shrinking.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/shrinking.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/shrinking.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/tiny-gap.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/tiny-gap.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/tiny-gap.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/tiny-gap.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/tiny-gap.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial paint requires bounded concentric circles with0<=startRadius<endRadius and a stable radius interval.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/third-stop.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/third-stop.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Exactly two radial stops are supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/third-stop.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/third-stop.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Exactly two radial stops are supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/third-stop.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Exactly two radial stops are supported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/varying-alpha.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/varying-alpha.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial stops require opaque direct RGB8 triples.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/varying-alpha.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/varying-alpha.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial stops require opaque direct RGB8 triples.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/varying-alpha.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial stops require opaque direct RGB8 triples.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/position.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/position.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial endpoint positions must be0 and1.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/position.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/position.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial endpoint positions must be0 and1.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/position.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Radial endpoint positions must be0 and1.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing-end.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing-end.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing RadialShd/@EndRadius.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing-end.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing-end.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing RadialShd/@EndRadius.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/missing-end.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing RadialShd/@EndRadius.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/foreign.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/foreign.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/foreign.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/foreign.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/foreign.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/huge.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/huge.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Radial paint XML limit exceeded.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/huge.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/huge.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Radial paint XML limit exceeded.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/huge.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Radial paint XML limit exceeded.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Resource is not a color space.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Resource is not a color space.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Resource is not a color space.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind-merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/wrong-kind.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Resource is not a color space.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Axial endpoints require unprofiled direct RGB8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.ofd",
+        "1",
+        "100",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Axial endpoints require unprofiled direct RGB8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Axial endpoints require unprofiled direct RGB8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16-merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/rgb16.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Axial endpoints require unprofiled direct RGB8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "1",
+        "1024",
+        "1024",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/over-budget.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Page drawing work limit exceeded.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/publish-initial/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-39/radial-guarded/source.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    }
+  ],
+  "source": {
+    "pages": 2,
+    "text": [
+      "中文测试",
+      ""
+    ],
+    "shadings": [
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      }
+    ]
+  },
+  "independentTextBaselineMm": [
+    [
+      36.0,
+      49.99999999999999
+    ]
+  ],
+  "edited": {
+    "pages": 3,
+    "text": [
+      "中文测试",
+      "中文测试",
+      ""
+    ],
+    "shadings": [
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      }
+    ]
+  },
+  "objectEdited": {
+    "pages": 2,
+    "text": [
+      "中文测试",
+      ""
+    ],
+    "shadings": [
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      }
+    ]
+  },
+  "merged": {
+    "pages": 4,
+    "text": [
+      "中文测试",
+      "",
+      "中文测试",
+      ""
+    ],
+    "shadings": [
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      }
+    ]
+  },
+  "mixed": {
+    "pages": 8,
+    "text": [
+      "中文测试",
+      "",
+      "中文测试\n中文测试\n中文测试",
+      "中文测试",
+      "",
+      "",
+      "中文测试",
+      ""
+    ],
+    "shadings": [
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          4.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 3,
+        "coords": [
+          10.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          8.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          true,
+          false
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      },
+      {
+        "type": 2,
+        "coords": [
+          5.0,
+          0.0,
+          15.0,
+          0.0
+        ],
+        "extend": [
+          false,
+          true
+        ],
+        "first": [
+          0.0784313725490196,
+          0.6274509803921569,
+          0.3137254901960784
+        ],
+        "last": [
+          0.8627450980392157,
+          0.1568627450980392,
+          0.7843137254901961
+        ]
+      }
+    ]
+  },
+  "mixedAttachmentsAndNavigation": true,
+  "wholeNativeCompositionExact": true,
+  "mixedImageAxialRadialNativeAndPdfBuffersExact": true,
+  "decimal64CentreRows": [
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        60,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        38,
+        167,
+        93
+      ],
+      "tolerance": 0,
+      "maxChannelError": 18,
+      "passed": false
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        152,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        215,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        244,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        44,
+        196
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        214,
+        43,
+        197
+      ],
+      "tolerance": 0,
+      "maxChannelError": 1,
+      "passed": false
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        214,
+        44,
+        196
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 6,
+      "passed": false
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        336,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "native",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftocairo",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftoppm",
+      "oracle": "60-digit Decimal sqrt at all64subpixel centres then half-up",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    }
+  ],
+  "shearDecimal64": {
+    "expectedRGB": [
+      24,
+      157,
+      83
+    ],
+    "actualRGB": [
+      24,
+      157,
+      83
+    ],
+    "passed": true
+  },
+  "translatedObjectDecimal64": {
+    "expectedRGB": [
+      234,
+      149,
+      226
+    ],
+    "passed": true
+  },
+  "clipOpacityRational": {
+    "expectedRGB": [
+      242,
+      176,
+      235
+    ],
+    "holeWhite": true,
+    "passed": true
+  },
+  "native16Of16Decimal64Passed": true,
+  "oldReferencesAndThresholdsUnchanged": true
+}

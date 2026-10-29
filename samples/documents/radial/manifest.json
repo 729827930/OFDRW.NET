@@ -1,0 +1,77 @@
+{
+  "owned": true,
+  "licenses": [
+    "MIT",
+    "audited embedded OFL test font subset"
+  ],
+  "finiteFunctionalAcceptancePassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "platform": "Debian13 linux-x64 .NET10.0.14",
+  "files": [
+    {
+      "path": "edited.ofd",
+      "bytes": 99546,
+      "sha256": "3467cbe42449f66086d9650647750928181798f242512f2bafd8faf8ccb81693"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 40724,
+      "sha256": "b28d24a54b18989560b31e63b4b866972133bee35731aca2ed126574a2f74c6a"
+    },
+    {
+      "path": "object-edited.ofd",
+      "bytes": 98798,
+      "sha256": "12df3e38da18127c2de2eadc663e9c48d2dea448f5abdff5e84d90b7bfca1c33"
+    },
+    {
+      "path": "object-edited.pdf",
+      "bytes": 34445,
+      "sha256": "707d5992cf1e674bc12ab9bdb7092c229aba0c73a8035796a71c95c346da1292"
+    },
+    {
+      "path": "object-plan.json",
+      "bytes": 342,
+      "sha256": "7c81db56678068dd37d325c9aed9ff37e9a431dea6c5e6e748eedd499137f660"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 336,
+      "sha256": "da6b54ecf3cc3a9b61923e7211030b4b8bc8be9d36bd6223b8c412e81a5c8372"
+    },
+    {
+      "path": "pixel-checks.json",
+      "bytes": 19519,
+      "sha256": "25ef180403ff3ea9700fd6955681b31be27940969a3c885c6bf80dad35133057"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 14897,
+      "sha256": "d1a0f0083d0f5446420c871b8410a0b75bc536b962a847fc27f34b6f488da103"
+    },
+    {
+      "path": "raw-control.pdf",
+      "bytes": 2459,
+      "sha256": "a69521764912fdd402a226882b8bae77551849cf5275b94dd6ef1df79366260a"
+    },
+    {
+      "path": "simple.ofd",
+      "bytes": 2900,
+      "sha256": "42f9f018dbf3826883a9a6e07e5b2f75126200511d9573649f9fdfab4edeb6ff"
+    },
+    {
+      "path": "simple.pdf",
+      "bytes": 10911,
+      "sha256": "f4a88bbd431404c1dd8faaafc3a6305a5f98b910fcbbf57d70e9f3433a2aeb0a"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 98877,
+      "sha256": "e67e4d5e7ba7084440df6d54b46ed56f2647cd92ce8837be7cb763406cdf7bf3"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 34143,
+      "sha256": "7ccb1b860fa1459c1a285250a43a9f5ef9625f8fc0146db1f62c7484a5e694ce"
+    }
+  ]
+}
