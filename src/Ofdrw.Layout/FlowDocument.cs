@@ -29,8 +29,11 @@ public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=
 public sealed record FlowTableCell(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0)
 {
     /// <summary>Horizontal logical columns occupied by this cell,1..16. Each row must cover
-    /// every table column exactly once. No placeholder cells or vertical spans.</summary>
+    /// every table column exactly once. No placeholder cells.</summary>
     public int ColumnSpan {get;init;}=1;
+    /// <summary>Consecutive logical rows occupied,1..16. Covered cells are omitted in subsequent
+    /// rows. Connected spanning rows stay together on one page; a repeated header cannot span.</summary>
+    public int RowSpan {get;init;}=1;
     /// <summary>Image-only cell: Text must be empty; horizontal placement belongs to Image.
     /// The existing constructor/deconstruction remains unchanged.</summary>
     public FlowCellImage? Image {get;init;}
@@ -62,8 +65,8 @@ public sealed partial class FlowDocument
     private abstract record Block;
     private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
     private sealed record Image(byte[] Bytes,string Format,int PixelsX,int PixelsY,double? Width,double After):Block;
-    private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight,FlowCellImage? Image=null,RichSpan[]? Spans=null,CellBlock[]? Content=null,int ColumnSpan=1);
-    private sealed record Table(TableCell[][] Rows,double[] Weights,double Padding,bool RepeatHeader):Block;
+    private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight,FlowCellImage? Image=null,RichSpan[]? Spans=null,CellBlock[]? Content=null,int ColumnSpan=1,int RowSpan=1);
+    private sealed record Table(TableCell[][] Rows,double[] Weights,double Padding,bool RepeatHeader,int[][] Starts):Block;
     private sealed record FontData(byte[] Bytes,SfntFont Metrics,string Name);
     private readonly List<FontData> fonts=[];
     private readonly List<Block> blocks=[];
@@ -113,12 +116,12 @@ public sealed partial class FlowDocument
     /// <summary>Automatically wrapped plain cells with independent explicit styles and vertical
     /// placement of measured line boxes. Unsplittable rows and repeated headers use existing budgets.
     /// Explicit Content may stack paragraphs/images; ColumnSpan combines adjacent logical columns.
-    /// No vertical spanning, inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
+    /// RowSpan connects unsplit row groups. No inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddTableCore(rows,columnWeights,style,padding,repeatHeader,(cell,defaults)=>
         {
             ArgumentNullException.ThrowIfNull(cell);
-            if(cell.ColumnSpan is <1 or >16)throw new ArgumentException("Flow horizontal ColumnSpan must be1..16.");
+            if(cell.ColumnSpan is <1 or >16||cell.RowSpan is <1 or >16)throw new ArgumentException("Flow ColumnSpan and RowSpan must be1..16.");
             if(!Enum.IsDefined(cell.VerticalAlignment)||!double.IsFinite(cell.MinimumHeight)||cell.MinimumHeight is <0 or >5000)throw new ArgumentException("Invalid flow cell vertical alignment/minimum height.");
             if(cell.Content!=null&&(cell.Text!=""||cell.Image!=null||cell.Spans!=null))throw new ArgumentException("Block-content cells require empty Text and no Image/Spans; content is not discarded.");
             if(cell.Spans!=null&&(cell.Text!=""||cell.Image!=null))throw new ArgumentException("Rich cells require empty plain Text and no Image; content is not discarded.");
@@ -127,7 +130,7 @@ public sealed partial class FlowDocument
                 ArgumentNullException.ThrowIfNull(image.Asset);
                 if(cell.Text!=""||cell.Style!=null||!Enum.IsDefined(image.Alignment)||!double.IsFinite(image.Width)||!double.IsFinite(image.Height)||image.Width is <=0 or >5000||image.Height is <=0 or >5000)throw new ArgumentException("Image cells require empty text, no text style, valid alignment and positive finite dimensions up to5000mm.");
             }
-            return(new(cell.Text,cell.Style is{}s?TableStyle(s):defaults,cell.VerticalAlignment,cell.MinimumHeight,cell.Image,ColumnSpan:cell.ColumnSpan),cell.Spans,cell.Content);
+            return(new(cell.Text,cell.Style is{}s?TableStyle(s):defaults,cell.VerticalAlignment,cell.MinimumHeight,cell.Image,ColumnSpan:cell.ColumnSpan,RowSpan:cell.RowSpan),cell.Spans,cell.Content);
         });
     private ParagraphStyle TableStyle(TableTextStyle style)
     {
@@ -139,14 +142,21 @@ public sealed partial class FlowDocument
         if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");
         if(columnWeights.Count is <1 or >16||rows.Count==0||!double.IsFinite(padding)||padding<0||columnWeights.Any(v=>!double.IsFinite(v)||v<=0)||!double.IsFinite(columnWeights.Sum()))throw new ArgumentException("Invalid flow table geometry.");
         if(rows.Count>(limits.MaxCells-cells)/columnWeights.Count)throw new InvalidDataException("Flow cell budget exceeded.");
+        var occupied=new bool[rows.Count,columnWeights.Count];var starts=new int[rows.Count][];
         var copied=new TableCell[rows.Count][];var nextText=textUnits;var nextSpans=spanCount;var nextBinary=binaryBytes;var nextPixels=imagePixels;var nextImages=imageCount;var nextContent=cellContentBlocks;
         for(var i=0;i<rows.Count;i++)
         {
-            var row=rows[i];if(row==null||row.Count<1||row.Count>columnWeights.Count)throw new ArgumentException("Table row must cover each logical column exactly once.");copied[i]=new TableCell[row.Count];var covered=0;
+            var row=rows[i];if(row==null||row.Count>columnWeights.Count)throw new ArgumentException("Table row must cover each logical column exactly once.");copied[i]=new TableCell[row.Count];starts[i]=new int[row.Count];var covered=0;
             for(var j=0;j<row.Count;j++)
             {
                 var(cell,spans,content)=resolve(row[j],paragraph);var text=cell.Text;ArgumentNullException.ThrowIfNull(text);
-                if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered)throw new ArgumentException("Table row spans exceed its logical columns.");covered+=cell.ColumnSpan;
+                while(covered<columnWeights.Count&&occupied[i,covered])covered++;
+                if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered||cell.RowSpan<1||cell.RowSpan>rows.Count-i)throw new ArgumentException("Table spans exceed their logical grid.");
+                if(repeatHeader&&i==0&&cell.RowSpan!=1)throw new NotSupportedException("A repeated table header cannot span body rows.");
+                starts[i][j]=covered;
+                for(var rr=i;rr<i+cell.RowSpan;rr++)for(var cc=covered;cc<covered+cell.ColumnSpan;cc++)
+                {if(occupied[rr,cc])throw new ArgumentException("Table span overlaps another cell.");occupied[rr,cc]=true;}
+                covered+=cell.ColumnSpan;
                 if(spans!=null)cell=cell with{Spans=SnapshotSpans(spans,cell.Style,ref nextText,ref nextSpans)};
                 if(content!=null)cell=cell with{Content=SnapshotContent(content,cell.Style,ref nextText,ref nextSpans,ref nextBinary,ref nextPixels,ref nextImages,ref nextContent)};
                 if(cell.Image is{}image)
@@ -157,9 +167,9 @@ public sealed partial class FlowDocument
                 if(text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=text.Length;
                 copied[i][j]=cell with{Text=text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n')};
             }
-            if(covered!=columnWeights.Count)throw new ArgumentException("Table row spans leave uncovered logical columns.");
+            for(var cc=0;cc<columnWeights.Count;cc++)if(!occupied[i,cc])throw new ArgumentException("Table row spans leave uncovered logical columns.");
         }
-        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader));textUnits=nextText;spanCount=nextSpans;cells+=rows.Count*columnWeights.Count;binaryBytes=nextBinary;imagePixels=nextPixels;imageCount=nextImages;cellContentBlocks=nextContent;return this;
+        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader,starts));textUnits=nextText;spanCount=nextSpans;cells+=rows.Count*columnWeights.Count;binaryBytes=nextBinary;imagePixels=nextPixels;imageCount=nextImages;cellContentBlocks=nextContent;return this;
     }
     public FlowResult Build()=>new Engine(this).Build();
     public void Write(string path)=>Build().Package.Write(path);
@@ -269,6 +279,7 @@ public sealed partial class FlowDocument
             =>current.AddPath(PathData.Parse($"M 0 0 L {OfdXml.Number(w)} 0 L {OfdXml.Number(w)} {OfdXml.Number(h)} L 0 {OfdXml.Number(h)} C"),new Box(x,top,w,h),stroke:false,fill:true,fillColor:color);
         private void DrawTable(Table table,int block)
         {
+            if(table.Rows.Any(row=>row.Any(cell=>cell.RowSpan>1))){DrawSpanningTable(table,block);return;}
             var weights=table.Weights;var widths=weights.Select(v=>width*(v/weights.Sum())).ToArray();
             var starts=table.Rows.Select(row=>{var at=0;return row.Select(cell=>{var start=at;at+=cell.ColumnSpan;return start;}).ToArray();}).ToArray();
             var cellWidths=table.Rows.Select((row,r)=>row.Select((cell,c)=>

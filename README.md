@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第五十三批新增有界纵向行跨度：RowSpan默认1、范围1–16，与ColumnSpan共同精确覆盖逻辑网格；整格对齐、被覆盖的内边线省略和相连行组不拆页。584测试/23发布检查通过；39步含37次CLI预期退出和2次独立PDF后端渲染，宽/窄/编辑/合并为4/8/5/12页。[实际样例与十二条命令](samples/documents/row-span-table/README.md)、[范围与证据](docs/INCREMENT-53.md)。**旧50空白下划线Splash三点失败及旧PDF视觉失败保留，完整视觉验收仍未通过；RowSpan是.NET适配器，不是上游不存在的Table/rowSpan API完整移植。**
+
 第五十二批新增有界横向列跨度：ColumnSpan默认1、范围1–16，物理单元格跨度精确覆盖逻辑列，合并列宽换行并省略被覆盖的竖分隔线。578测试/23发布检查通过；68步含66次CLI预期退出和2次PDF渲染，宽/窄/编辑/合并为3/4/4/7页。[实际样例与十二条命令](samples/documents/column-span-table/README.md)、[范围与证据](docs/INCREMENT-52.md)。**旧50空白下划线Splash三点失败及旧PDF视觉失败保留，完整视觉验收仍未通过；这不是上游不存在的colspan/Table API完整移植。**
 
 第五十一批新增有界单元格内容块：同格文字→图片→说明文字按独立间距纵向堆叠，最后After间距、整格对齐及重复表头参与分页。570测试/23发布检查通过；56步流程含54次CLI预期退出和2次PDF渲染，宽/窄/编辑/合并为3/4/4/7页。[实际样例与十二条命令](samples/documents/cell-block-table/README.md)、[范围与证据](docs/INCREMENT-51.md)。**完整视觉验收仍失败：旧50空白下划线Splash三点255未达<235，旧PDF失败保留；局部色心通过不等于全视觉通过。**

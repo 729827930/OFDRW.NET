@@ -1,0 +1,206 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/gray.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/narrow-input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/narrow.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/gray.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/narrow.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd",
+        "1",
+        "0",
+        "0",
+        "120",
+        "130"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": "regions.json"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/row-span-table/replace.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/replaced.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "stdoutFile": null
+    }
+  ],
+  "sha256": {
+    "source.ofd": "93a11e8e380ab482536d8abef969f42b0c30d6f2d4e99a81be32cad2f502da8f",
+    "source.pdf": "d271b36ba2cbd868af976a26f70c36f21112fd39bf796521487415d70c6984fb",
+    "narrow.ofd": "fba5ceffd42e5c063a958eb2667290bfcb48f71d058f66d02d0021baeb77383e",
+    "narrow.pdf": "fc5399913e19fdbabb9c91d9284847788af09fb819149e15147e2fc07c945842",
+    "edited.ofd": "6f750ddee77a0d82e3d0105c064aaf525bc5d05591d316cc5f6689134bcb248d",
+    "edited.pdf": "9c3758673a342433cea081dd7e59afbb0108596fb105c8a89bf468092c1c7bcc",
+    "replaced.ofd": "e2027b524ccae24828bfc7a0c70065d03cda86c295a128c5e711d17dc6100ccf",
+    "replaced.pdf": "24bf70d6d279ca45a0295130c3208994169434a59dc862056f8e20d7cbecfea3",
+    "merged.ofd": "7d15536409ac647dd459d94e4300ac3f82b6debf534ae3b23058501b08ac3921",
+    "merged.pdf": "9bf325847d7128abaddfa6aff816dab17f739ce39275b94e077a55c37337da4c",
+    "preview.png": "e37f2cc82550f4b4a25ebe063d165d3a5f059a9e43ce2808da58cc899cac592b",
+    "regions.json": "0b80de2c2d4f703587edb92155488bc305936a32aa8e8e2963002d467b346dd6"
+  },
+  "expectedSHA256": {
+    "source.ofd": "93a11e8e380ab482536d8abef969f42b0c30d6f2d4e99a81be32cad2f502da8f",
+    "source.pdf": "d271b36ba2cbd868af976a26f70c36f21112fd39bf796521487415d70c6984fb",
+    "narrow.ofd": "fba5ceffd42e5c063a958eb2667290bfcb48f71d058f66d02d0021baeb77383e",
+    "narrow.pdf": "fc5399913e19fdbabb9c91d9284847788af09fb819149e15147e2fc07c945842",
+    "edited.ofd": "6f750ddee77a0d82e3d0105c064aaf525bc5d05591d316cc5f6689134bcb248d",
+    "edited.pdf": "9c3758673a342433cea081dd7e59afbb0108596fb105c8a89bf468092c1c7bcc",
+    "replaced.ofd": "e2027b524ccae24828bfc7a0c70065d03cda86c295a128c5e711d17dc6100ccf",
+    "replaced.pdf": "24bf70d6d279ca45a0295130c3208994169434a59dc862056f8e20d7cbecfea3",
+    "merged.ofd": "7d15536409ac647dd459d94e4300ac3f82b6debf534ae3b23058501b08ac3921",
+    "merged.pdf": "9bf325847d7128abaddfa6aff816dab17f739ce39275b94e077a55c37337da4c",
+    "preview.png": "e37f2cc82550f4b4a25ebe063d165d3a5f059a9e43ce2808da58cc899cac592b",
+    "regions.json": "0b80de2c2d4f703587edb92155488bc305936a32aa8e8e2963002d467b346dd6"
+  },
+  "emptyPATH": true,
+  "workingDirectory": "/workspace/OFDRW.NET/artifacts/local-increment-53/readme-replay",
+  "functionalReplayOnly": true,
+  "sdkInvoked": false,
+  "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+  "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+  "fullLibraryVisualAcceptancePassed": false
+}

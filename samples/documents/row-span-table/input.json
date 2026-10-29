@@ -1,0 +1,589 @@
+{
+  "rows": [
+    [
+      {
+        "text": "",
+        "columnSpan": 4,
+        "minimumHeight": 12,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587\u8868\u5934",
+                "color": [
+                  10,
+                  80,
+                  180
+                ]
+              },
+              {
+                "text": "\u7f16\u53f7",
+                "font": 2
+              }
+            ]
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 3,
+              "alignment": "right"
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "text": "\u53f71",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f72",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f73",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f74",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f75",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f76",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f77",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "\u53f78",
+        "rowSpan": 2,
+        "verticalAlignment": "bottom",
+        "minimumHeight": 42
+      },
+      {
+        "text": "",
+        "columnSpan": 2,
+        "content": [
+          {
+            "spans": [
+              {
+                "text": "\u4e2d\u6587",
+                "font": 2,
+                "size": 5,
+                "color": [
+                  220,
+                  20,
+                  30
+                ]
+              },
+              {
+                "text": "\u8868\u683c\u81ea\u52a8\u5206\u9875\uff0c\u5185\u5bb9\u4e0d\u80fd\u4e22\u5931\u3002"
+              }
+            ],
+            "after": 0.5
+          },
+          {
+            "image": {
+              "resource": 1,
+              "width": 8,
+              "height": 4,
+              "alignment": "center"
+            },
+            "after": 1
+          },
+          {
+            "text": "\u56fe\u6587",
+            "style": {
+              "font": 1,
+              "size": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "",
+        "rowSpan": 2,
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 8,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "\u540e\u884c\u5185\u5bb9",
+        "columnSpan": 2,
+        "minimumHeight": 18,
+        "verticalAlignment": "bottom"
+      }
+    ]
+  ],
+  "columnWeights": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "style": {
+    "font": 1,
+    "size": 4
+  },
+  "page": {
+    "width": 120,
+    "height": 130,
+    "left": 8,
+    "right": 8,
+    "top": 8,
+    "bottom": 8
+  },
+  "padding": 1.5,
+  "repeatHeader": true,
+  "info": {
+    "docId": "owned-row-span-table",
+    "creator": "OFDRW.NET automatic flow"
+  }
+}

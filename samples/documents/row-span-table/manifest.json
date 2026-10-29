@@ -1,0 +1,80 @@
+{
+  "scope": "Bounded RowSpan+ColumnSpan .NET adapter; historical visual failures retained",
+  "files": [
+    {
+      "path": "FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 438,
+      "sha256": "418de9c7b53803b1f12fd175158acd35714158c395f6f85d4caef48c77e0f087"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5944,
+      "sha256": "19834718e1fa33b0b845a97b429aeeb542cb04e50695856e39dee24a18d42ddc"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 1060,
+      "sha256": "b89ae61891ee7f9a57a0379697d17358434892f7d57e5049138ef55e69a689bc"
+    },
+    {
+      "path": "gray.jpg",
+      "bytes": 137,
+      "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95"
+    },
+    {
+      "path": "input.json",
+      "bytes": 12336,
+      "sha256": "b72a203469474c94f5a2b04ac100fa4865b892ae6cf30a3589bdff21e27ee860"
+    },
+    {
+      "path": "logo.png",
+      "bytes": 92,
+      "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667"
+    },
+    {
+      "path": "narrow-input.json",
+      "bytes": 12335,
+      "sha256": "8e2b038150be89a2bb77c0ea48d17e456f3abd7302797bb42a129cf4ab2a0dfa"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 7233,
+      "sha256": "e37f2cc82550f4b4a25ebe063d165d3a5f059a9e43ce2808da58cc899cac592b"
+    },
+    {
+      "path": "regions.json",
+      "bytes": 16350,
+      "sha256": "0b80de2c2d4f703587edb92155488bc305936a32aa8e8e2963002d467b346dd6"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 192,
+      "sha256": "56c50856f435545db0fcf56065460054512eb34b7d0fbc9d56663f4a406c414e"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 199060,
+      "sha256": "93a11e8e380ab482536d8abef969f42b0c30d6f2d4e99a81be32cad2f502da8f"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 76164,
+      "sha256": "d271b36ba2cbd868af976a26f70c36f21112fd39bf796521487415d70c6984fb"
+    }
+  ]
+}

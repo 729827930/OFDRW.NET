@@ -1,0 +1,26 @@
+{
+  "boundedScopeSignoff": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "pendingRuntimeFindings": [],
+  "reviewer": "gpt-6.1-sol independent review53",
+  "standaloneTests": 584,
+  "standaloneFailures": 0,
+  "cleanPublishChecks": 23,
+  "independentPublishedCLI": "XML weighted geometry/resourceidentity/PDFsourceorder/no-partial-output/protectedtarget, --root portable replay verified",
+  "rowFloorContract": "max(0.2mm,2padding), including tinypositivepadding",
+  "runtimePublishedDLLs": {
+    "Ofdrw.Cli.dll": "108bc6f044d578af36bc57025c12b6c05c1d75be32b65f6e9cff0b5f9ec0303b",
+    "Ofdrw.Converter.dll": "370889b738360fe9dcf26831a536896340ef024256d74d5c1429410501ee0d56",
+    "Ofdrw.Core.dll": "c31303bd69f43619662b17d9108562a948a39f7be8f1cfdb7cb5db8eadbbd40c",
+    "Ofdrw.Font.dll": "25b876780c7932f68cd3f6f8e0d1dc515f0e91ab1216d67da43c689c6a5ebb6c",
+    "Ofdrw.Graphics.dll": "87ea11c35ea541f59c20d11a4ff1ba92dfc2b340febd6d16a4e931f490e67f4d",
+    "Ofdrw.Imaging.dll": "187e56ef018502aaa4751e01c2f01e49f7bef85b173a4a9623e28d68176f71b3",
+    "Ofdrw.Layout.dll": "68dfeac86186ba5af91b7e8a014d359a8da9c10f816916a83d6cce48ee0930c8",
+    "Ofdrw.Packaging.dll": "9d5ff2d4cf6e8bd8a0d433a08a7679b5c0ad87ef28e55f8a73ea5a2d2c9192e0",
+    "Ofdrw.Reader.dll": "e2952fee38f16066d656595dd95a89cd76493abb66e716ae7461a332d84dd0da",
+    "Ofdrw.Tool.dll": "e12ce76301114ccc5d9348d7a0549995a8d2991151fe52e65ae643e969656600",
+    "Ofdrw.Writer.dll": "57c2e1e056b1e9ffe7959b8ec31bb6b4a2b240d5021a10ea5c25bdd7e5620c93"
+  },
+  "knownSDKActors": "root2/reviewer15/Java0 all guarded, actual fresh restore proof separate",
+  "historicalFailuresRetained": true
+}

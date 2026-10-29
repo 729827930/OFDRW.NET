@@ -1,0 +1,32 @@
+{
+  "allKnownExecutorsConform": true,
+  "environmentScript": "/tmp/ofdrw-env42.sh",
+  "guardSHA256": "8218f05eef2abb703ff9ff5b4e1a10126fa80e42dbfae311008e9cd8516e472c",
+  "explicitDOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+  "existingDOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+  "defaultPermissionsOnly": true,
+  "escalations": 0,
+  "alternateCLIHomes": 0,
+  "certificateStoreOrPFXReadExportTrustDeletionActions": 0,
+  "newSensitiveSideEffectReported": false,
+  "previousCertificateCleanupNotAuthorizedAndNotPerformed": true,
+  "actors": [
+    {
+      "role": "root",
+      "SDKCallsSoFar": 2,
+      "configuration": "source guard, explicit certificate=false/toolsPATH=false and home assertion; initial build failed test namespace; pagination passed1200+1200. Fresh recovery not yet claimed."
+    },
+    {
+      "role": "review53",
+      "SDKCalls": 15,
+      "evidence": "independent/final-review.json",
+      "configuration": "guard/certfalse/existinghome; new tests and fresh publish/portableindependent probes actually exercised"
+    },
+    {
+      "role": "upstream53",
+      "SDKCalls": 0,
+      "configuration": "Java-only local original classes, no network/certificate actions"
+    }
+  ],
+  "freshRecoveryPendingSeparateReport": true
+}
