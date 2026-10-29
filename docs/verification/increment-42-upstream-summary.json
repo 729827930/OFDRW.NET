@@ -1,0 +1,64 @@
+{
+  "recommendation": "Bounded real Pattern/CellContent inline Path fill; retain Composite Alpha255-only.",
+  "sourceFilesHashVerified": 16,
+  "directlyInspectedPatternSchemaPages": [
+    129,
+    130,
+    133
+  ],
+  "cellContentRootID": "Undeclared, not required/optional normativeID; root extends attribute-free CT_PageBlock and adds optionalThumbnail only.",
+  "innerPathObjectID": "Required, document-global freshID on each authoredplacement; preserve/rebind duringmerge/edit.",
+  "actualOriginalJavaGetterChecks": 16,
+  "allGetterChecksPassed": true,
+  "originalJavaRenderRuns": 0,
+  "groupOpacityAlgorithmEstablished": false,
+  "existingVisualFailuresRetargeted": false,
+  "inventoryMutated": true,
+  "runtimeMutated": false,
+  "gitMutation": false,
+  "newDownloadsOrDependencies": false,
+  "ownHarnessCompileFailurePreserved": "java-read/attempt-01.json",
+  "ownHarnessSuccess": "java-read/attempt-02.json",
+  "report": "report.md",
+  "authorizedChanges": "Documentation/inventory and generic binding-audit helper only. Runtime/tests/Git unmodified by this agent.",
+  "baselineFileStatusCounts": {
+    "Partial": 121,
+    "Pending": 449,
+    "Complete": 0
+  },
+  "fileStatusCounts": {
+    "Partial": 123,
+    "Pending": 447,
+    "Complete": 0
+  },
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "sourceSHA256VerifiedFiles": 570,
+  "sourceBindings": 13,
+  "newPartialMappings": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java"
+  ],
+  "existingPartialExpanded": 11,
+  "coverageAuditPassed": true,
+  "runtimeAcceptanceStatus": "Actual54historical PDF/9native preservation and30originalJava package structural checks completed; new-feature functional/visual acceptance remains separate main-thread evidence.",
+  "semanticsDocument": "docs/verification/increment-42-upstream-semantics.md",
+  "existingPartialPatternExpansions": 10,
+  "existingPartialTargetCorrections": 1,
+  "otherSourceRowsUnchanged": 557,
+  "historicalPDFExports": 54,
+  "historicalPDFBytesExact": 54,
+  "nativeRenderCommands": 9,
+  "nativeRGBAndPNGExact": 9,
+  "priorTrackedSampleFiles": 290,
+  "priorTrackedSampleFilesUnchanged": true,
+  "javaPackageReadFiles": 3,
+  "javaPackageStructuralChecks": 30,
+  "javaPhysicalPatternDefinitions": 27,
+  "javaExpandedInstances": 33,
+  "genericBindingAuditPassed": true,
+  "auditHelperMutatedWithParentAuthorization": true
+}

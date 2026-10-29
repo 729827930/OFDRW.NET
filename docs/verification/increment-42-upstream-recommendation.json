@@ -1,0 +1,31 @@
+{
+  "selectedChain": "Real bounded Pattern/CellContent inlinePath fill",
+  "initialFloor": [
+    "RequiredpositivefiniteWidthHeight",
+    "XStepYStepdefaults/clamp tocellsize",
+    "RelativeToObject only; ReflectMethodNormal only; PatternCTMidentity only",
+    "Attribute-freeCellContent root: Thumbnail/ID/Boundary/CTM/Alpha/DrawParam refuse",
+    "ExactlyonePathObject withrequiredpositiveglobalfreshID andBoundarycontainedincell",
+    "OpaqueexplicitunprofiledRGB8solidfill; Filltrue,Strokefalse; identityinnerCTM; noinnerClips/DrawParam/actions/nesting/gradient/pattern",
+    "OwnergeneralCTM andexistingclipping through its objectlocalframe",
+    "OuterCT_ColorAlpha isconstantpaintfactor underexistingboundedalphapolicy; innercolour/objectAlpha255",
+    "TruePDFType1colouredtilingpattern, no bitmapfallback",
+    "Clone/rebindeveryinnerID andnestedCS/defaultCS; countXMLnodes/chars/paints/pathwork/returnclones; noenumeratedunboundedtiles"
+  ],
+  "mappingCandidatesPendingOnlyIfImplementedAndVerified": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java"
+  ],
+  "enumOnlyRecognitionNotSufficientForPromotion": [
+    "ReflectMethod.java",
+    "RelativeTo.java"
+  ],
+  "inventoriesMutated": false,
+  "noNewRuntimeFeatureImplementedByThisAgent": true,
+  "knownJavaDifferences": [
+    "AWTactualCompositeboundarytranslation/alphaandPDFBoxleafalphaoverridefailuresremain",
+    "AWTPatternisbasedonbitmapTexturePaintnotavectororacle; sourcesuggestsoutercolourAlphaunusedinthisPathpatternbranch, not visuallytestedhere",
+    "PDFBoxhasnoactivePatternpaintdispatch; ItextTilingcodecommentedout"
+  ],
+  "fullVisualAcceptanceClaimed": false
+}

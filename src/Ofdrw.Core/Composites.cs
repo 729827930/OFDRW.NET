@@ -61,7 +61,9 @@ public sealed class CompositeGraphicUnit
                 case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");break;
                 case"AbbreviatedData":case"Glyphs":Check(e,"","",true);break;
                 case"FillColor":case"StrokeColor":
-                    if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Vector axial paint requires inline Path fill.");if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}else Check(e,"Value Index ColorSpace Alpha","");break;
+                    if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Vector axial paint requires inline Path fill.");if(e.Element(OfdXml.Namespace+"Pattern")!=null)_=TilingPattern.ParseColor(e);else if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}else Check(e,"Value Index ColorSpace Alpha","");break;
+                case"Pattern":Check(e,"Width Height XStep YStep RelativeTo ReflectMethod CTM","CellContent");break;
+                case"CellContent":Check(e,"","PathObject");break;
                 case"AxialShd":if(e.Parent?.Name!=OfdXml.Namespace+"FillColor")throw new NotSupportedException("Axial outside fill.");Check(e,"StartPoint EndPoint MapType Extend","Segment");break;
                 case"RadialShd":if(e.Parent?.Name!=OfdXml.Namespace+"FillColor")throw new NotSupportedException("Radial outside fill.");Check(e,"StartPoint EndPoint StartRadius EndRadius Eccentricity Angle MapType Extend","Segment");break;
                 case"Segment":if(e.Parent?.Name!=OfdXml.Namespace+"AxialShd"&&e.Parent?.Name!=OfdXml.Namespace+"RadialShd")throw new NotSupportedException("Segment outside axial.");Check(e,"Position","Color");break;

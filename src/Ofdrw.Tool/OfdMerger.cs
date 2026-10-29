@@ -271,7 +271,7 @@ public static class OfdMerger
         }
         private void Color(XElement e)
         {
-            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Merge axial paint requires inline Path fill.");if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}
+            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Merge axial paint requires inline Path fill.");if(e.Element(OfdXml.Namespace+"Pattern")!=null)_=TilingPattern.ParseColor(e);else if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}
             else Check(e,"Value Index ColorSpace Alpha","");
         }
         private void Resource(XElement e)
@@ -413,6 +413,8 @@ public static class OfdMerger
                     case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");Unique(e,"Glyphs");break;
                     case"AbbreviatedData":case"Glyphs":Check(e,"","");break;
                     case"FillColor":case"StrokeColor":Color(e);break;
+                    case"Pattern":Check(e,"Width Height XStep YStep RelativeTo ReflectMethod CTM","CellContent");hasComposites=true;break;
+                    case"CellContent":Check(e,"","PathObject");break;
                     case"AxialShd":Check(e,"StartPoint EndPoint MapType Extend","Segment");break;
                     case"RadialShd":Check(e,"StartPoint EndPoint StartRadius EndRadius Eccentricity Angle MapType Extend","Segment");break;
                     case"Segment":Check(e,"Position","Color");break;

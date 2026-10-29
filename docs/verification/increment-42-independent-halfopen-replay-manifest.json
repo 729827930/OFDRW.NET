@@ -1,0 +1,38 @@
+{
+  "entryAssembly": "PatternBoundaryProbe.dll",
+  "minimalBeforeDirectory": "boundary-before-bin",
+  "beforeFiles": [
+    {
+      "name": "Ofdrw.Core.dll",
+      "bytes": 268288,
+      "sha256": "85f9bfabd2b4e85e442932d5612a3b8861c4f1962446fc7cd7165efba2b07c60"
+    },
+    {
+      "name": "PatternBoundaryProbe.dll",
+      "bytes": 12288,
+      "sha256": "746c4cadce61ad95a73e5732c8c8288678e8696a5d7e5ee004a841f2e67b872e"
+    },
+    {
+      "name": "PatternBoundaryProbe.runtimeconfig.json",
+      "bytes": 108,
+      "sha256": "064cde4c5cc522eba060b2a74b4ca78d93fdd8a7ed451c2258cbae11e6c5ce7a"
+    }
+  ],
+  "requiredOwnedLibraries": [
+    "Ofdrw.Core.dll"
+  ],
+  "license": "Repository MIT; .NET framework excluded. Captured actual initial42 published Core binary, not the committed41 baseline.",
+  "argv": [
+    "dotnet",
+    "boundary-before-bin/PatternBoundaryProbe.dll"
+  ],
+  "currentReplay": "Same consumer/runtimeconfig with only current published Ofdrw.Core.dll replacing the before Core; no recompilation.",
+  "expectedBefore": {
+    "passed": false,
+    "mismatchingRows": 4
+  },
+  "expectedCurrent": {
+    "passed": true,
+    "mismatchingRows": 0
+  }
+}

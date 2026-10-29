@@ -1,0 +1,374 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sourceRoot": "/workspace/ofdrw-upstream-reference",
+  "javaSources": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "sha256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e",
+      "lineRanges": [
+        [
+          11,
+          28
+        ],
+        [
+          42,
+          77
+        ]
+      ],
+      "claim": "Generic GraphicUnit inheritance/ResourceID; no actual overlap/isolation rule.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "sha256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+      "lineRanges": [
+        [
+          438,
+          484
+        ]
+      ],
+      "claim": "Alpha setter/getter0..255, default255. Negative setter unusually clamps255; no isolation implementation.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "sha256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "lineRanges": [
+        [
+          169,
+          247
+        ]
+      ],
+      "claim": "Independent colour-space/defaultdocumentcolour and Alpha fields for colour including complex colour.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/CT_Layer.java",
+      "sha256": "c32b36980b49c166719a8d44ccf7cc9354166f5913258e5107baa0c4e5f62b37",
+      "lineRanges": [
+        [
+          17,
+          82
+        ]
+      ],
+      "claim": "Only Type/DrawParam APIs; no layerAlpha field.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/CT_Layer.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "sha256": "d53b2c9f8721ef6eb7335b7770d4a3b6aca1d6470ff88af92670f419438c87ae",
+      "lineRanges": [
+        [
+          21,
+          73
+        ]
+      ],
+      "claim": "Base structural orderedcontent, constructor noID enforcement; named PageBlock schema addsID separately.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/PathObject.java",
+      "sha256": "13519a58a62c3234bab309ad486ac989550afcd85f76ce72a99836f1771fb241",
+      "lineRanges": [
+        [
+          19,
+          61
+        ]
+      ],
+      "claim": "Named PathObject constructor/setID requires actual leafID.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/PathObject.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+      "sha256": "3194269976f2271b4fa1b7bdca636a39c95be6063aaf1cc09b96b274fc6d4145",
+      "lineRanges": [
+        [
+          36,
+          87
+        ],
+        [
+          90,
+          175
+        ],
+        [
+          178,
+          273
+        ],
+        [
+          276,
+          306
+        ]
+      ],
+      "claim": "WidthHeight required; stepdefaults/clamps, Normal/Object, arrangement-before-CTM, mandatoryCellContent. MissingCTM getter null.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java",
+      "sha256": "5e87bcdc9cd450992eb9b409215aab5d285208f6120605d868ff7650c17eb522",
+      "lineRanges": [
+        [
+          9,
+          87
+        ]
+      ],
+      "claim": "Independent origin/frame; CT_PageBlock extension adds Thumbnail, no rootID API.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/ReflectMethod.java",
+      "sha256": "e97244da51c7f1dfa2365758e351de0ff80c3e3c6694d7360c0757e0166de043",
+      "lineRanges": [
+        [
+          12,
+          89
+        ]
+      ],
+      "claim": "Four methods; defaultNormal; onlyNormal proposedinitially.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/ReflectMethod.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/RelativeTo.java",
+      "sha256": "e8137f4b9ec3efba9f23888642c31915f5bbc013951eacba6babfa053c03007d",
+      "lineRanges": [
+        [
+          10,
+          53
+        ]
+      ],
+      "claim": "Page/Object; defaultObject; onlyObject proposedinitially.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/RelativeTo.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java",
+      "sha256": "bbfd7a520e7840200eabf39ef3f27d2f382d5a862e4aac45f3b1f9a6b28457e6",
+      "lineRanges": [
+        [
+          14,
+          34
+        ]
+      ],
+      "claim": "Drawing-parameter model carries line/colour fields, not generic ownerAlpha.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "lineRanges": [
+        [
+          11,
+          18
+        ],
+        [
+          61,
+          104
+        ],
+        [
+          165,
+          196
+        ],
+        [
+          210,
+          225
+        ]
+      ],
+      "claim": "Actual renderer excludes Alpha/Fill/Stroke from scope inheritance; only ownAlpha resolves, no group algorithm.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "lineRanges": [
+        [
+          420,
+          447
+        ],
+        [
+          638,
+          665
+        ],
+        [
+          700,
+          745
+        ],
+        [
+          1637,
+          1755
+        ]
+      ],
+      "claim": "Actual Composite recursion omitsBoundarytranslation and groupbuffer; Pattern renders independentcell bitmap thenTexturePaint. Pattern path passes ownObjectAlpha; no outerFillColorAlpha parameter is supplied to resolvePatternPaint.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "lineRanges": [
+        [
+          310,
+          325
+        ],
+        [
+          520,
+          562
+        ]
+      ],
+      "claim": "CompositeAlpha state replaces nested/leafalpha; tilingPattern handler absent from activePathfill; no isolatedGroup proof.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java",
+      "sha256": "794e05c674ac1cd722453b2d78d5e9269240cc3a97112ac6cc9321700830385a",
+      "lineRanges": [
+        [
+          425,
+          455
+        ],
+        [
+          550,
+          565
+        ]
+      ],
+      "claim": "TilingPattern parser/call commentedout, not existing activePDFreference.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java",
+      "sha256": "d7d1f70c959f0f43cb47a645e5fef25bf5d042a6870be3629858a40e4a86eff6",
+      "lineRanges": [
+        [
+          374,
+          400
+        ]
+      ],
+      "claim": "Per-draw AlphaComposite.SRC_OVER state/setAlpha; no isolatedComposite buffering.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java"
+    }
+  ],
+  "localStandard": {
+    "path": "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13",
+    "scanned": true,
+    "extractableTextCharacters": 0,
+    "visualInspection": true,
+    "pageImagesRetainedInDeliverables": false,
+    "clauses": [
+      {
+        "pdfPage1Based": 27,
+        "printedPage": 20,
+        "clause": "7.7/table14–15",
+        "finding": "Layer Type/DrawParam, ordered rendering and transparentdefaultlayercolour; no layerAlpha/isolationbuffer algorithm."
+      },
+      {
+        "pdfPage1Based": 28,
+        "printedPage": 21,
+        "clause": "7.7/figure17/table16",
+        "finding": "CT_PageBlock contentchoice/orderedobjects."
+      },
+      {
+        "pdfPage1Based": 32,
+        "printedPage": 25,
+        "clause": "8.1.4",
+        "finding": "Internal objectdata uses Boundary-local frame."
+      },
+      {
+        "pdfPage1Based": 34,
+        "printedPage": 27,
+        "clause": "8.2.1",
+        "finding": "DrawParam inheritance/override restricted to drawingparameterfields; not a rule for inheriting genericAlpha."
+      },
+      {
+        "pdfPage1Based": 38,
+        "printedPage": 31,
+        "clause": "8.3.2",
+        "finding": "Basic/complexcolour model introduction."
+      },
+      {
+        "pdfPage1Based": 39,
+        "printedPage": 32,
+        "clause": "table26",
+        "finding": "ColourAlpha0..255 default255; CT_Color can hold Pattern. No separate PatternAlpha attribute."
+      },
+      {
+        "pdfPage1Based": 40,
+        "printedPage": 33,
+        "clause": "8.3.3",
+        "finding": "Pattern is a complexcolour for fill/stroke."
+      },
+      {
+        "pdfPage1Based": 41,
+        "printedPage": 34,
+        "clause": "figure26/table28",
+        "finding": "RequiredWidthHeight; optionalstepsdefaultcellsize, valueslessthanthatuse defaults; Normaldefault. CellContent extends CT_PageBlock addingThumbnail."
+      },
+      {
+        "pdfPage1Based": 42,
+        "printedPage": 35,
+        "clause": "table28 continued andcellparagraph",
+        "finding": "RelativeTo Objectdefault/Page; latticearrangementbeforePatternCTM; independentcellframe origin(0,0),millimetres,Xright,Ydown."
+      },
+      {
+        "pdfPage1Based": 55,
+        "printedPage": 48,
+        "clause": "8.4",
+        "finding": "ClipArea union, Boundary-localframe; no opacity algorithm."
+      },
+      {
+        "pdfPage1Based": 56,
+        "printedPage": 49,
+        "clause": "8.4/8.5",
+        "finding": "Clipshape/graphicobjectdefinition, not compositing rule."
+      },
+      {
+        "pdfPage1Based": 57,
+        "printedPage": 50,
+        "clause": "figure45",
+        "finding": "GenericGraphicUnitAlpha schema default255."
+      },
+      {
+        "pdfPage1Based": 58,
+        "printedPage": 51,
+        "clause": "table34",
+        "finding": "GenericAlpha0transparent/255opaque; printeddefault0 conflictswithfigure/annex/Java255; no isolatedbuffer/overlapalgorithm."
+      },
+      {
+        "pdfPage1Based": 78,
+        "printedPage": 71,
+        "clause": "13/figure71/table49",
+        "finding": "FullCompositeparagraph+ResourceIDinheritsGraphicUnit; no isolated/inheritedoverlapformula."
+      },
+      {
+        "pdfPage1Based": 79,
+        "printedPage": 72,
+        "clause": "figure72/table50",
+        "finding": "Fullnominalvectorresourcebounds/content; no groupopacityalgorithm."
+      },
+      {
+        "pdfPage1Based": 125,
+        "printedPage": 118,
+        "clause": "Page.xsd",
+        "finding": "NamedPageBlockextensionaddsrequiredID; baseCT_PageBlockdoesnot."
+      },
+      {
+        "pdfPage1Based": 129,
+        "printedPage": 122,
+        "clause": "CT_Patternschema",
+        "finding": "CellContentextensionaddsONLYoptionalThumbnail; noID/Boundary/CTM/Alpha/DrawParam onroot."
+      },
+      {
+        "pdfPage1Based": 130,
+        "printedPage": 123,
+        "clause": "CT_Patternschema continued",
+        "finding": "RequiredWidthHeight, optionalXStepYStepCTM, Normal/Objectdefaults."
+      },
+      {
+        "pdfPage1Based": 133,
+        "printedPage": 126,
+        "clause": "CT_Colorschema",
+        "finding": "PatternchoiceandAlpha(default255)onCT_Coloritself."
+      }
+    ]
+  },
+  "recommendation": "Implement bounded actual Pattern/CellContent inlinePath fill; keep CompositeAlpha255only.",
+  "opacityEvidenceBoundary": "Inspectedfullrelevantclauses/models, not an exhaustiveproof thatnoexternalnormativeinterpretationexists. No isolated-groupalgorithm found here; no viewerparityclaim.",
+  "getterControl": "java-read/checks.json:16actualchecks, no renderer",
+  "thirdPartyLicense": "PinnedJavaMIT; ownanalysis/harnessMIT; scannedstandardreadlocally, not redistributed."
+}

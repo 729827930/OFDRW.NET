@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第四十一批调查渐变后端误差并加入Composite一般仿射变换/对象编辑，修复无效包装写入消耗ID，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第四十二批加入有界矢量平铺Pattern、修复页面复制的单元ID与原生半开边界，保留一般仿射Composite/对象编辑及无效包装写入的原子校验，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -8,7 +8,9 @@
 
 [一般仿射矢量样例](samples/documents/affine-composites/README.md) 支持剪切、非直角旋转、反射及原host Composite坐标编辑，原Boundary/名义视口/逐层裁剪保持。507项套件/23发布检查通过；两页源图在原生/Cairo/Splash与独立几何参考全buffer一致，单对象旋转PDF顶点处仍有4/5通道差异，整体未通过。第40轮1824/5632旧失败保留；独立原始PDF复现Splash880内部点，未把全部差异归为同一后端原因。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第四十一批说明](docs/INCREMENT-41.md)。
+[矢量平铺样例](samples/documents/patterns/README.md) 支持 Object/Normal/identity-Pattern-CTM、单一不透明RGB8直线多边形单元、透明间隔/负相位、独立资源和ID、真实PDF Type1Pattern及编辑合并。514套件/23发布检查通过；50次CLI达到预期退出，十二个独立色心/间隔检查通过。剪切原生、旋转与PDF逐像素门槛仍失败，整体未验收通过；组透明度和通用CellContent继续拒绝。14模块仍0完成/7部分/7未开始；570 Java主源码文件映射为123Partial/447Pending/0Complete，不能当完成百分比。
+
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第四十二批说明](docs/INCREMENT-42.md)。
 
 模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。507 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
 

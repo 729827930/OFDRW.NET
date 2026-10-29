@@ -18,7 +18,8 @@ internal static class AxialCommands
                 if(output.Count==4096||scene.PagePath.Length>4096)throw new InvalidDataException("Paint inspection object/path limit exceeded.");
                 var paint=scene.ResolvePaintStyle(graphic);var style=paint.Style;reservation+=1536+6L*scene.PagePath.Length+40L*style.DashPattern.Count+320L*(paint.AxialFill?.Ramp?.Stops.Count??paint.RadialFill?.Ramp?.Stops.Count??0);if(reservation>2*1024*1024)throw new InvalidDataException("Paint inspection exceeds2MiB reservation.");
                 object fill;
-                if(paint.AxialFill is{}axis)fill=new{Kind="Axial",axis.Start,axis.End,axis.First,axis.Last,axis.Extend,Stops=axis.Ramp?.Stops,ColorAlpha=style.Fill.Alpha};
+                if(paint.PatternFill is{}pattern)fill=new{Kind="Pattern",pattern.Definition.CellId,pattern.Definition.Width,pattern.Definition.Height,pattern.Definition.XStep,pattern.Definition.YStep,pattern.Ink,Vertices=pattern.Definition.Edges,ColorAlpha=style.Fill.Alpha};
+                else if(paint.AxialFill is{}axis)fill=new{Kind="Axial",axis.Start,axis.End,axis.First,axis.Last,axis.Extend,Stops=axis.Ramp?.Stops,ColorAlpha=style.Fill.Alpha};
                 else if(paint.RadialFill is{}radial)fill=new{Kind="Radial",radial.Center,radial.StartRadius,radial.EndRadius,radial.First,radial.Last,radial.Extend,Stops=radial.Ramp?.Stops,ColorAlpha=style.Fill.Alpha};
                 else fill=new{Kind="Solid",Value=style.Fill};
                 output.Add(new{Page=page,scene.PagePath,scene.IsTemplate,scene.IsAnnotation,Id=graphic.Id?.Value,graphic.Kind,Fill=fill,style.Stroke,style.Alpha,style.LineWidth,style.Visible});

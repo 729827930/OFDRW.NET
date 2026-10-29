@@ -1,0 +1,317 @@
+{
+  "bindings": [
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+      "sourceSHA256": "3194269976f2271b4fa1b7bdca636a39c95be6063aaf1cc09b96b274fc6d4145",
+      "statusBefore": "Pending",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/TilingPattern.cs",
+        "src/Ofdrw.Graphics/PageRasterizer.cs",
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "TilingPattern.ParseColor",
+        "TilingPattern.ToXml",
+        "TilingPattern.Contains",
+        "ResolvedTilingPattern.Sample"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Model",
+        "FortySecondTests.Sample",
+        "FortySecondTests.Budgets"
+      ],
+      "implementedScope": "Immutable Pattern wire and periodic paint: finite Width/Height0.01..1000mm, bounded finite steps clamped to cell dimensions, Object/Normal and absent-or-identity Pattern CTM; one opaque direct RGB8 simple closed straight polygon with3..64 vertices. Native inverse-owner-local sampling and true coloured PDF Type1 tiling implemented; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java",
+      "sourceSHA256": "5e87bcdc9cd450992eb9b409215aab5d285208f6120605d868ff7650c17eb522",
+      "statusBefore": "Pending",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/TilingPattern.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+        "src/Ofdrw.Reader/Composites.cs"
+      ],
+      "targetSymbols": [
+        "TilingPattern.ParseColor",
+        "TilingPattern.ToXml",
+        "FixedPageBuilder.AddPath",
+        "OfdReader.AuditCompositeIds"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Model",
+        "FortySecondTests.Owned",
+        "FortySecondTests.Identity"
+      ],
+      "implementedScope": "Attribute-free CellContent root with no ID, exactly one named PathObject carrying a positive document-wide ID. Inner Boundary equals(0,0,Width,Height), explicit Fill=true/Stroke=false, opaque visible solid RGB8 cell, no inner CTM/Clips/DrawParam/actions/nesting. Writer snapshots fresh inner IDs and reader audits collisions; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "sourceSHA256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Colors.cs",
+        "src/Ofdrw.Core/TilingPattern.cs",
+        "src/Ofdrw.Core/AxialShading.cs",
+        "src/Ofdrw.Reader/ResourceCatalog.cs"
+      ],
+      "targetSymbols": [
+        "OfdColor.FromPattern",
+        "OfdColor.ReadPattern",
+        "OfdColor.HasTilingPattern",
+        "ResolvedPaintStyle.PatternFill",
+        "ResourceCatalog.ResolvePaintCore"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Model",
+        "FortySecondTests.Colors"
+      ],
+      "implementedScope": "Complex-colour dispatch now retains an inline Path Pattern and its constant outer Alpha; independent inner solid colour must be opaque unprofiled unpaletted RGB8 resolved in source/default colour-space context. No inherited DP/text/stroke Pattern or group-opacity interpretation; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java",
+      "sourceSHA256": "8a10d2f280d9780f3c8f5eef4cad3430c886b9048573b662784b63c34ab1e829",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/TilingPattern.cs",
+        "src/Ofdrw.Core/Graphics.cs"
+      ],
+      "targetSymbols": [
+        "TilingPattern",
+        "PathObject"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Model",
+        "FortySecondTests.Sample"
+      ],
+      "implementedScope": "One explicitly closed simple straight polygon is admitted as Pattern-cell path data; repeated terminal start point is tolerated, crossing/touching nonadjacent edges and degenerate/zero-length edges refuse. Cell fill uses NonZero or Even-Odd, without arbitrary multi-contour/curve cell support; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/PathObject.java",
+      "sourceSHA256": "13519a58a62c3234bab309ad486ac989550afcd85f76ce72a99836f1771fb241",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/TilingPattern.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+        "src/Ofdrw.Tool/OfdMerger.cs"
+      ],
+      "targetSymbols": [
+        "TilingPattern.CellId",
+        "FixedPageBuilder.AddPath",
+        "OfdMerger"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Owned",
+        "FortySecondTests.Identity"
+      ],
+      "implementedScope": "The named inner cell PathObject owns its required global ID separately from the attribute-free CellContent root. Each writer placement snapshots new owner+cell IDs before increment; merge descendants receive fresh IDs rather than reusing caller cell identity; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "sourceSHA256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Reader/Composites.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit.ValidateLeaf",
+        "OfdReader.GetRenderableSequence",
+        "FixedPageBuilder.AddPath"
+      ],
+      "namedTestFunctions": [],
+      "implementedScope": "Existing bounded vector content validation admits the same inline Path Pattern cell shape and its nested identity/colour dependencies through reusable Composite content; general-affine owner placement and prior nominal/ancestor clips remain, with Composite Alpha255-only; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "sourceSHA256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/ResourceCatalog.cs",
+        "src/Ofdrw.Reader/Composites.cs"
+      ],
+      "targetSymbols": [
+        "ResourceCatalog.ResolvePaintCore",
+        "ResolvedTilingPattern",
+        "OfdReader.AuditCompositeIds"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Colors",
+        "FortySecondTests.Budgets"
+      ],
+      "implementedScope": "Pattern-cell ink and any explicit outer colour-space reference are checked as unprofiled direct RGB8; nested IDs/resources remain in source document scope. Singular/unstable Pattern owner transforms refuse even when hidden; no default-space laundering or PageRes-shadow parity claimed; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "sourceSHA256": "1ff52126ce321ee7bb048a5c9a044bb94989fe4777a22f41c7b5e61cf7b5156a",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/Composites.cs",
+        "src/Ofdrw.Reader/ResourceCatalog.cs"
+      ],
+      "targetSymbols": [
+        "OfdReader.GetRenderableSequence",
+        "OfdReader.AuditCompositeIds"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Identity",
+        "FortySecondTests.Budgets"
+      ],
+      "implementedScope": "A direct page/template Pattern triggers the existing bounded document numeric-ID audit even without CompositeObject, while reusable Composite closures retain scoped dependency checks. Scene paint resolution exposes typed periodic paint rather than silently replacing it with a solid colour; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-layout/src/main/java/org/ofdrw/layout/OFDDoc.java",
+      "sourceSHA256": "ed6611a7b117975cdf663326f8db0aee3c8832fe933d0507ea5969da7c6da188",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "FixedDocumentBuilder.PreviewNextId",
+        "FixedPageBuilder.AddPath"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Owned"
+      ],
+      "implementedScope": "The fixed-writer document allocator snapshots actual upcoming owner and inner-cell identities and validates the placed Pattern before consuming either ID. Reusing a caller Pattern model does not reuse document definition IDs. This is an independent bounded failure-atomicity contract, not Java failure-atomicity parity; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-converter/src/main/java/org/ofdrw/converter/ImageMaker.java",
+      "sourceSHA256": "b8a01a510a4de821dc7b75f7d4ecba6392b2fb21854ad8f3af5aa14eff61475d",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Graphics/PageRasterizer.cs",
+        "src/Ofdrw.Core/TilingPattern.cs"
+      ],
+      "targetSymbols": [
+        "PageRasterizer",
+        "ResolvedTilingPattern.Sample",
+        "TilingPattern.Contains"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Sample",
+        "FortySecondTests.Pipeline"
+      ],
+      "implementedScope": "Managed native preview samples Object/Normal Pattern in inverse owner coordinates, uses floor for negative tile indices, leaves step gaps transparent and retains constant paint/object opacity plus existing clips and edge/work budgets. Original AWT bitmap TexturePaint is source context, not a new visual oracle; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sourceSHA256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "PdfExporter.Export.Pattern",
+        "PdfExporter.Export.Draw"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Pipeline",
+        "FortySecondTests.Budgets"
+      ],
+      "implementedScope": "Pure .NET PDF export adds vector PatternType1/PaintType1/TilingType1, cell-local RGB polygon, true steps and full owner-mm-to-initial-PDF-space Matrix. Existing boundary/clip and constant alpha states remain; conservative aggregate cell/paint/output budgets refuse excessive work. Original Java PDFBox has no active tiling handler; this is a bounded format adaptation, with acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "sourceSHA256": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Tool/OfdMerger.cs",
+        "src/Ofdrw.Tool/PageComposition.cs",
+        "src/Ofdrw.Tool/OfdEditor.cs"
+      ],
+      "targetSymbols": [
+        "OfdMerger.Merge.Rebind",
+        "OfdMerger",
+        "PageComposition",
+        "OfdEditor"
+      ],
+      "namedTestFunctions": [
+        "FortySecondTests.Identity",
+        "FortySecondTests.Pipeline"
+      ],
+      "implementedScope": "Bounded inline Pattern XML is preserved by merge/composition; inner descendant IDs are freshly allocated and nested source colour-space/default-space references rebound. Pattern presence triggers output numeric closure validation. Generic Pattern actions/unsupported attributes/recursive paint are not dropped; acceptance pending.",
+      "remaining": "No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "evidenceScope": "Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/PageInfo.java",
+      "sourceSHA256": "4e413a0b3ad213899d1db4473b55f964d7214d2e9a8ef497e0c58a31948464a6",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/OfdReader.cs",
+        "src/Ofdrw.Reader/PageStructures.cs",
+        "src/Ofdrw.Reader/ResourceCatalog.cs"
+      ],
+      "targetSymbols": [
+        "GetDrawingSequence",
+        "SceneLayer"
+      ],
+      "namedTestFunctions": [
+        "IncrementTests.DrawingOrder",
+        "IncrementTests.NestedTemplates",
+        "TwentyEighthTests.Instances",
+        "TwentyEighthTests.Areas"
+      ],
+      "implementedScope": "Inventory correction of pre-existing PageInfo behavior: GetDrawingSequence is declared in Reader/PageStructures.cs and SceneLayer in Reader/ResourceCatalog.cs; retain OfdReader.cs for page metadata. Earlier target list omitted these current declaration files. No new API behavior, status promotion or newly run runtime test is claimed.",
+      "remaining": "Complete mutable PageInfo API, unrestricted template/resource semantics and full original renderer parity remain unfinished; existing template/link constraints and visual failures are unchanged.",
+      "evidenceScope": "Correction supported by actual current declarations, pinned PageInfo ordering methods and existing named tests. Generic reference audit verifies target/member/evidence existence only; functional acceptance remains separate.",
+      "isHistoricalBindingCorrection": true
+    }
+  ],
+  "baselineCounts": {
+    "Partial": 121,
+    "Pending": 449,
+    "Complete": 0
+  },
+  "newStatusPromotions": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CellContent.java"
+  ],
+  "expectedCounts": {
+    "Partial": 123,
+    "Pending": 447,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "acceptanceStatus": "Pending main-thread verification; source-inspected bounded implementation, no newly claimed runtime pass."
+}

@@ -1,0 +1,17 @@
+{
+  "derivedBefore": {
+    "returnedPackage": true,
+    "duplicateIds": 1,
+    "freshReaderAccepted": false,
+    "error": "NotSupportedException: Composite documents require document-unique numeric definition IDs; shadowed/colliding IDs are unsupported."
+  },
+  "current": {
+    "returnedPackage": true,
+    "duplicateIds": 0,
+    "freshReaderAccepted": true,
+    "error": null
+  },
+  "scope": "The derived diagnostic Tool library is a local build of current42 Tool source with only PageComposition.cs replaced by committed41 source; it is not a captured deployed pre-fix42 assembly.",
+  "sourceSHA256": "fd4ed225c0ad020b085ca4e267cfc3df59d402a6bfea6d0d4a059747af890091",
+  "passed": true
+}

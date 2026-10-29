@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": "java-read/PatternGetterReference.java",
+      "bytes": 2236,
+      "sha256": "083ea82d6c8446b65bb8f629f0fbdfc72d070e50262a4724db9e53859a227b50"
+    },
+    {
+      "path": "java-read/attempt-01.json",
+      "bytes": 3973,
+      "sha256": "fe1e987706a70edf0db70f3bfa113ee14f64f1cf0edccc30c9e93cd4130a3d8f"
+    },
+    {
+      "path": "java-read/attempt-02.json",
+      "bytes": 4048,
+      "sha256": "cc2fc0403349738e1d892e3a6e1d6841d6e1a6f2a181111b61c10a46ead5ebc5"
+    },
+    {
+      "path": "java-read/checks.json",
+      "bytes": 2208,
+      "sha256": "d0304801038ce45b8e2483443fc452915ab58bcede9a4e463a7974ef621231a1"
+    },
+    {
+      "path": "java-read/class-provenance.json",
+      "bytes": 1236,
+      "sha256": "def35e0c4165b86551f6f35a1b8ad8819895163f02d2ded7b46ca9e12257c1c4"
+    },
+    {
+      "path": "pattern-geometry.json",
+      "bytes": 2028,
+      "sha256": "a765b05bc8bbd75e93ce5f3a9dba11366617ffcb037a02fd8177e54b45ea46c0"
+    },
+    {
+      "path": "recommendation.json",
+      "bytes": 1776,
+      "sha256": "78f980257bdb27649bcd0c7956c6866adb53718610239594243e73625fe3dc0d"
+    },
+    {
+      "path": "report.md",
+      "bytes": 8311,
+      "sha256": "b65e03edf47cac443aca5082d83b03bcdd6eb4ead32200e380816b5ab55c8a5b"
+    },
+    {
+      "path": "retained-java-differences.json",
+      "bytes": 676,
+      "sha256": "151307be68b65b0c069e40fcf1f3456ad4f174ff85723fc0ed824ee457955c58"
+    },
+    {
+      "path": "source-evidence.json",
+      "bytes": 14524,
+      "sha256": "7124b8c1aa93cf889e03cb3505f9a10d40020c67df17d674fccbe120eed4115b"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 942,
+      "sha256": "dd6ea69fc06200eb776f99c096f570e18fb94ca7069c9551556d4967e113c936"
+    }
+  ],
+  "pinnedUpstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "license": "Own reports/harness MIT; upstream Java only identified by path/hash underMIT. Scanned standard read locally, no pageimage/scan or copiedimplementation included.",
+  "originalJavaClassesAndSourcesUnmodified": true,
+  "inventoryOrRuntimeOrGitMutation": false,
+  "fullVisualParityClaimed": false
+}

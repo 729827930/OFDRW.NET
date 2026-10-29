@@ -59,6 +59,8 @@ public static class PdfExporter
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
         private readonly Dictionary<object,(string Name,int Id)> shadings=[];
+        private readonly Dictionary<(ResolvedTilingPattern Pattern,AffineMatrix Matrix),(string Name,int Id)> patterns=[];
+        private long patternCells;
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
@@ -104,6 +106,7 @@ public static class PdfExporter
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
             var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
+            if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
             foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{linkAnnotations.GetValueOrDefault(page.Page,"")} >>");
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
@@ -170,7 +173,7 @@ public static class PdfExporter
                 case "PathObject":
                     if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF Path requires one AbbreviatedData.");
                     Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
-                    var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
+                    var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(fill&&paint.PatternFill is{}pattern)output.AppendLine($"/Pattern cs /{Pattern(pattern,matrix,box)} scn");if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
                     if(paint.AxialFill!=null||paint.RadialFill!=null)
                     {
                         var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
@@ -235,6 +238,20 @@ public static class PdfExporter
             if(shadings.Count==4096)throw new InvalidDataException("PDF gradient paint count exceeds4096.");Charge(32);
             var function=PaintFunction(radial.First,radial.Last,radial.Ramp);
             var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 3 /ColorSpace /DeviceRGB /Coords [{N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.StartRadius)} {N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.EndRadius)}] /Domain [0 1] /Function {function} 0 R /Extend [{((radial.Extend&1)!=0?"true":"false")} {((radial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(radial,(name,id));return name;
+        }
+        private string Pattern(ResolvedTilingPattern pattern,AffineMatrix matrix,Box boundary)
+        {
+            var det=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(det)||Math.Abs(det)<1e-12)throw new NotSupportedException("Pattern requires stable invertible object CTM.");
+            Point Inverse(double x,double y){x-=matrix.E;y-=matrix.F;return new((matrix.D*x-matrix.C*y)/det,(-matrix.B*x+matrix.A*y)/det);}
+            var points=new[]{Inverse(boundary.X,boundary.Y),Inverse(boundary.X+boundary.Width,boundary.Y),Inverse(boundary.X,boundary.Y+boundary.Height),Inverse(boundary.X+boundary.Width,boundary.Y+boundary.Height)};
+            if(points.Any(p=>Math.Abs(p.X)>1e6||Math.Abs(p.Y)>1e6))throw new NotSupportedException("Pattern local coordinate precision limit exceeded.");
+            var p=pattern.Definition;var nx=Math.Ceiling((points.Max(v=>v.X)-points.Min(v=>v.X))/p.XStep)+2;var ny=Math.Ceiling((points.Max(v=>v.Y)-points.Min(v=>v.Y))/p.YStep)+2;
+            if(!double.IsFinite(nx)||!double.IsFinite(ny)||nx>1000000||ny>1000000||nx*ny>1000000-patternCells)throw new InvalidDataException("PDF aggregate conservative pattern-cell work exceeds1000000.");patternCells+=(long)(nx*ny);Charge((long)(nx*ny));
+            // Pattern Matrix maps to the content stream's INITIAL PDF user frame, not its current CTM.
+            var page=new AffineMatrix(PointsPerMm,0,0,-PointsPerMm,-currentPageBox.X*PointsPerMm,(currentPageBox.Y+currentPageBox.Height)*PointsPerMm);var pdf=matrix.Then(page);var key=(pattern,pdf);
+            if(patterns.TryGetValue(key,out var cached))return cached.Name;if(patterns.Count==4096)throw new InvalidDataException("PDF pattern count exceeds4096.");
+            var content=new StringBuilder(Color(pattern.Ink)+" rg\n");AppendPath(content,p.Polygon);content.AppendLine(p.EvenOdd?"f*":"f");Charge(content.Length+p.Edges);
+            var name="Pat"+(patterns.Count+1);var id=file.Stream($"/Type /Pattern /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 {N(p.Width)} {N(p.Height)}] /XStep {N(p.XStep)} /YStep {N(p.YStep)} /Matrix [{Matrix(pdf)}] /Resources << >>",content.ToString());patterns.Add(key,(name,id));return name;
         }
         private int PaintFunction(Rgba first,Rgba last,ResolvedColorRamp? ramp)
         {

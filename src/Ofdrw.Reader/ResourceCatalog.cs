@@ -96,7 +96,7 @@ public sealed class ResourceCatalog
         var own=declared.DrawParameter is{}oid?budget.Styles.Parameters(this,oid).Fields:null;
         var fallback=layer?.DrawParameter is{}lid?budget.Styles.Parameters(this,lid).Fields:null;
         double Number(string name,double? inherited,double missing)=>local.Attribute(name)is{}a?OfdXml.ParseNumber(a.Value):inherited??missing;
-        ResolvedAxialShading? axial=null;ResolvedRadialShading? radial=null;
+        ResolvedAxialShading? axial=null;ResolvedRadialShading? radial=null;ResolvedTilingPattern? pattern=null;
         static void Rgb8(ColorSpaceDefinition space)
         {if(space.Type!=DeviceColorSpace.RGB||space.BitsPerComponent!=8||space.Palette.Count!=0||space.Profile!=null)throw new NotSupportedException("Axial endpoints require unprofiled direct RGB8.");}
         Rgba Color(OfdColor? color,Rgba missing,bool fill=false)
@@ -107,7 +107,8 @@ public sealed class ResourceCatalog
                 if(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor))throw new NotSupportedException("Axial paint is limited to inline Path fill.");
                 if(color.ColorSpace is{}outer)Rgb8(GetColorSpace(outer));
                 Rgba Endpoint(OfdColor stop){var stopCs=stop.ColorSpace??defaultColorSpace;var space=stopCs is{}sid?GetColorSpace(sid):DefaultRgb;Rgb8(space);return stop.Resolve(space);}
-                if(color.HasRadialShading){var definition=color.ReadRadial();radial=definition.Stops.Count==2?new(definition.Center,definition.StartRadius,definition.EndRadius,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Center,definition.StartRadius,definition.EndRadius,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
+                if(color.HasTilingPattern){var m=declared.Transform??AffineMatrix.Identity;var det=m.A*m.D-m.B*m.C;if(!double.IsFinite(det)||Math.Abs(det)<1e-12)throw new NotSupportedException("Pattern requires a stable invertible object CTM even when hidden.");var definition=color.ReadPattern();pattern=new(definition,Endpoint(definition.Ink));}
+                else if(color.HasRadialShading){var definition=color.ReadRadial();radial=definition.Stops.Count==2?new(definition.Center,definition.StartRadius,definition.EndRadius,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Center,definition.StartRadius,definition.EndRadius,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
                 else{var definition=color.ReadAxial();axial=definition.Stops.Count==2?new(definition.Start,definition.End,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Start,definition.End,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
                 return new(0,0,0,color.Alpha);
             }
@@ -122,7 +123,7 @@ public sealed class ResourceCatalog
         var style=new ResolvedGraphicStyle(width,join,cap,offset,dash,miter,
             Color(declared.FillColor??own?.FillColor??parent?.FillColor??fallback?.FillColor,isText?new(0,0,0):new(0,0,0,0),true),
             Color(declared.StrokeColor??own?.StrokeColor??parent?.StrokeColor??fallback?.StrokeColor,isText?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
-        return new(style,axial){RadialFill=radial};
+        return new(style,axial){RadialFill=radial,PatternFill=pattern};
     }
     private static readonly ColorSpaceDefinition DefaultRgb=new();
 

@@ -1,0 +1,200 @@
+{
+  "files": [
+    {
+      "path": "audit_inventory.py",
+      "bytes": 6128,
+      "sha256": "41aabaff742734cb998128d49eb2412ca9d7f0544d8236d0d50fb98e48182fdf"
+    },
+    {
+      "path": "coverage-bindings.csv",
+      "bytes": 11246,
+      "sha256": "8fd0893c8aa9f97588b11ccf04b69b0670a6031e5895c97b74dc99371cd8c1f1"
+    },
+    {
+      "path": "coverage-bindings.json",
+      "bytes": 19600,
+      "sha256": "b4fed32166c1e4f8bc809d5cc6ec2eaa9d5254f3480499ee2905dc2e82a39a36"
+    },
+    {
+      "path": "coverage-final-audit.json",
+      "bytes": 2741,
+      "sha256": "1a373cc22cab0d0ad54222fea8cb99595c20986d45e3286c689b380325ad247b"
+    },
+    {
+      "path": "generator-receipt.json",
+      "bytes": 1442,
+      "sha256": "9a18cfd0dcafc446fa33417d79fb86bbca403038ed0b58105fc97d249013f8f0"
+    },
+    {
+      "path": "implementation-mapping.md",
+      "bytes": 5472,
+      "sha256": "07e489354bf02af3fc677adb92f6fc04fc36c336876ca8bd8d5bbf89e2ede1ac"
+    },
+    {
+      "path": "inventory-before.json",
+      "bytes": 1150898,
+      "sha256": "076f5faad50454e80c69602d627c521b3a170dfa1f0ba7018a2a35f4522a8882"
+    },
+    {
+      "path": "java-read/PatternGetterReference.java",
+      "bytes": 2236,
+      "sha256": "083ea82d6c8446b65bb8f629f0fbdfc72d070e50262a4724db9e53859a227b50"
+    },
+    {
+      "path": "java-read/attempt-01.json",
+      "bytes": 3973,
+      "sha256": "fe1e987706a70edf0db70f3bfa113ee14f64f1cf0edccc30c9e93cd4130a3d8f"
+    },
+    {
+      "path": "java-read/attempt-02.json",
+      "bytes": 4048,
+      "sha256": "cc2fc0403349738e1d892e3a6e1d6841d6e1a6f2a181111b61c10a46ead5ebc5"
+    },
+    {
+      "path": "java-read/checks.json",
+      "bytes": 2208,
+      "sha256": "d0304801038ce45b8e2483443fc452915ab58bcede9a4e463a7974ef621231a1"
+    },
+    {
+      "path": "java-read/class-provenance.json",
+      "bytes": 1236,
+      "sha256": "def35e0c4165b86551f6f35a1b8ad8819895163f02d2ded7b46ca9e12257c1c4"
+    },
+    {
+      "path": "mapping-summary.json",
+      "bytes": 932,
+      "sha256": "9600569dff103cf6fcbf8f10675fb3d9b6004b662fa2b9a90ea9a2af13f33402"
+    },
+    {
+      "path": "pattern-geometry.json",
+      "bytes": 2028,
+      "sha256": "a765b05bc8bbd75e93ce5f3a9dba11366617ffcb037a02fd8177e54b45ea46c0"
+    },
+    {
+      "path": "prepare_inventory.py",
+      "bytes": 12685,
+      "sha256": "987c379ac25047a3196f09a57a2be61a737fbf5b209cc909f38d88881c38747d"
+    },
+    {
+      "path": "recommendation.json",
+      "bytes": 1776,
+      "sha256": "78f980257bdb27649bcd0c7956c6866adb53718610239594243e73625fe3dc0d"
+    },
+    {
+      "path": "regeneration-check.json",
+      "bytes": 193,
+      "sha256": "fe59524260ad92829560b21ea35e3c0fa364f555eac26826ad7eb54b37e0d71c"
+    },
+    {
+      "path": "report-before-mapping.md",
+      "bytes": 8311,
+      "sha256": "b65e03edf47cac443aca5082d83b03bcdd6eb4ead32200e380816b5ab55c8a5b"
+    },
+    {
+      "path": "report.md",
+      "bytes": 8783,
+      "sha256": "51da63ee44c48b242768ffaee7155c3a2359ca17dca6b5449c65c75525f1ac7a"
+    },
+    {
+      "path": "retained-java-differences.json",
+      "bytes": 676,
+      "sha256": "151307be68b65b0c069e40fcf1f3456ad4f174ff85723fc0ed824ee457955c58"
+    },
+    {
+      "path": "source-evidence.json",
+      "bytes": 14524,
+      "sha256": "7124b8c1aa93cf889e03cb3505f9a10d40020c67df17d674fccbe120eed4115b"
+    },
+    {
+      "path": "source-manifest-before-mapping.json",
+      "bytes": 2132,
+      "sha256": "083b270b432a92a34583b8d94407987dbfa216e2ab64404a1bddce7a4378ae21"
+    },
+    {
+      "path": "summary-before-mapping.json",
+      "bytes": 942,
+      "sha256": "dd6ea69fc06200eb776f99c096f570e18fb94ca7069c9551556d4967e113c936"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1867,
+      "sha256": "30a0bddfa63396e04fdbe6d1b10e93f983d26ef3ac2d317bf9292bcf3e9c4bec"
+    }
+  ],
+  "pinnedUpstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "productReadSnapshots": [
+    {
+      "path": "src/Ofdrw.Converter/PdfExporter.cs",
+      "sha256": "21e0934d2331e8aa9b0d9e4bb9e61be59afbb624586350681cc661679725a3d6"
+    },
+    {
+      "path": "src/Ofdrw.Core/AxialShading.cs",
+      "sha256": "fb061683a899f79a9c94400d9e3800d1cf77c4991d510d2c10f32fa83795e2e6"
+    },
+    {
+      "path": "src/Ofdrw.Core/Colors.cs",
+      "sha256": "bcd509f5ee183edbd4e3e32d8215969cbe2d695214c78acb094d23c8c74dac2b"
+    },
+    {
+      "path": "src/Ofdrw.Core/Composites.cs",
+      "sha256": "62d495424cd70f18d564e38ebf81952707a850a76f84499c11d49aa28f444a66"
+    },
+    {
+      "path": "src/Ofdrw.Core/Graphics.cs",
+      "sha256": "47122c488a4c1742dd1259aaba61e10c79c78f4dd006f0f5068ecef9ee9a9de1"
+    },
+    {
+      "path": "src/Ofdrw.Core/TilingPattern.cs",
+      "sha256": "7e7449fe32028c11decad4c5ed808ba62438959902afa9399162481b1ec03e45"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "sha256": "b5acc838406789cc4df4e6c28e3cd877e34665186fcade3af79ba31c44319e20"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Composites.cs",
+      "sha256": "7b1a3870611e27378a4c200a8f9caeaaf885fbd0c00ebee65f64b39c260f86b9"
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "sha256": "381bc10f18866801cf7d316847f1812e643d60200344323274f12286e8caecd6"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdEditor.cs",
+      "sha256": "b6a255f1fa5100c18800591b7391d54e392ec400fdefe4051e2d4ba8512cb6aa"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdMerger.cs",
+      "sha256": "4f5681af0fd7642e26c65461e5c804aefc65ed8cd9d457cab54aab11166dd5ca"
+    },
+    {
+      "path": "src/Ofdrw.Tool/PageComposition.cs",
+      "sha256": "6d0efaad4b685efe83e9fc6adb891d25e113af23bb6b65b40ffe3bedafef5af5"
+    },
+    {
+      "path": "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "sha256": "1e4da7e3107a9100dc4150f272a177c1dbc7999672d23c627619e92f214b4f02"
+    },
+    {
+      "path": "tests/Ofdrw.Tests/FortySecondTests.cs",
+      "sha256": "9bc5848e0b0ab1c24f6e07c82635f71a1c65eca97f5d996edb901a2e5f8345d1"
+    }
+  ],
+  "productReadSnapshotsAreFrozenCohort": false,
+  "license": "Own reports/harness MIT; upstreamJava only identified by path/hash underMIT. Scanned standard read locally, no pageimage/scan or copiedimplementation included.",
+  "originalJavaClassesAndSourcesUnmodified": true,
+  "inventoryMutatedWithParentAuthorization": true,
+  "runtimeOrTestsOrGitMutationByThisAgent": false,
+  "fullVisualParityClaimed": false,
+  "runtimeAcceptanceStatus": "Pending main-thread verification",
+  "sourceMappingCounts": {
+    "Partial": 123,
+    "Pending": 447,
+    "Complete": 0
+  },
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  }
+}

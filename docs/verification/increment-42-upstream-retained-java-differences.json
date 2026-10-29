@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    {
+      "path": "artifacts/local-increment-35/upstream/alpha-and-placement-analysis.json",
+      "sha256": "bb34d5208c8ee595b1b81b90eb6d5c2518c719909ee0915517c8485042dd75a1"
+    },
+    {
+      "path": "artifacts/local-increment-35/upstream/pdfbox-extgstates.json",
+      "sha256": "8cdce927a741b246c4dadc8bf739170e2fb3a4525e2392d0dd3dcfa637765259"
+    }
+  ],
+  "originalResultsPreserved": true,
+  "newRendererRuns": 0,
+  "interpretation": "35minimalpathcontrolchildAlpha160/wrapper255: independentone-layerwhiteover233,120,108; PDFBoxopaque220,40,20atca1; AWTplacementcollision/alphaaccumulationdistinctfromnewPattern. No thresholdsorreferenceschanged."
+}

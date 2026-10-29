@@ -1,0 +1,104 @@
+{
+  "actualChecks": 16,
+  "passed": true,
+  "checks": [
+    {
+      "name": "missingXStep",
+      "actual": "2.0",
+      "expected": "2.0",
+      "passed": true
+    },
+    {
+      "name": "missingYStep",
+      "actual": "3.0",
+      "expected": "3.0",
+      "passed": true
+    },
+    {
+      "name": "missingReflectMethod",
+      "actual": "Normal",
+      "expected": "Normal",
+      "passed": true
+    },
+    {
+      "name": "missingRelativeTo",
+      "actual": "Object",
+      "expected": "Object",
+      "passed": true
+    },
+    {
+      "name": "missingCTMGetter",
+      "actual": "null",
+      "expected": "null",
+      "passed": true
+    },
+    {
+      "name": "rawSmallXStepResolved",
+      "actual": "2.0",
+      "expected": "2.0",
+      "passed": true
+    },
+    {
+      "name": "rawSmallYStepResolved",
+      "actual": "3.0",
+      "expected": "3.0",
+      "passed": true
+    },
+    {
+      "name": "rawSmallXStepRetained",
+      "actual": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "setterSmallXStepSerialized",
+      "actual": "2",
+      "expected": "2",
+      "passed": true
+    },
+    {
+      "name": "setterSmallYStepSerialized",
+      "actual": "3",
+      "expected": "3",
+      "passed": true
+    },
+    {
+      "name": "cellRootDefaultAttributeCount",
+      "actual": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "cellGetterRootIDAbsent",
+      "actual": "null",
+      "expected": "null",
+      "passed": true
+    },
+    {
+      "name": "firstLeafID",
+      "actual": "101",
+      "expected": "101",
+      "passed": true
+    },
+    {
+      "name": "secondLeafID",
+      "actual": "102",
+      "expected": "102",
+      "passed": true
+    },
+    {
+      "name": "outerColorMissingAlpha",
+      "actual": "255",
+      "expected": "255",
+      "passed": true
+    },
+    {
+      "name": "childObjectMissingAlpha",
+      "actual": "255",
+      "expected": "255",
+      "passed": true
+    }
+  ],
+  "scope": "Original getters/model only, not visual/renderer parity or group-opacity specification.",
+  "priorOwnHarnessError": "Incorrect FillColor import fixed; original unsuccessful source-file compile retained as attempt-01.json."
+}

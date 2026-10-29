@@ -1,0 +1,37 @@
+{
+  "correctedHarnessIssues": [
+    {
+      "scope": "pattern_geometry initial shared PDF resources",
+      "initial": "assumed exactly one Pattern dictionary per page; exporter intentionally shares full global Pattern dictionary",
+      "correction": "Select the Pattern actually used by page content /Pattern cs /Name scn; same geometry/references/thresholds.",
+      "originalSource": "authored-original/pattern_geometry-shared-resources-assumption.py",
+      "initialDirectory": "geometry-final"
+    },
+    {
+      "scope": "PatternApiProbe profile registration",
+      "initial": "expected profile refusal at AddPath; registration rejects ICC earlier",
+      "correction": "Assert registration refusal, retaining other inner-CS atomic-placement tests.",
+      "originalSource": "authored-original/PatternApiProbe-profile-constructor-assumption.cs"
+    },
+    {
+      "scope": "API rerun output protection",
+      "initial": "reused api-final output whose edited.ofd had already been written; CreateNew refused",
+      "correction": "Run final API into fresh api-corrected, no output overwritten."
+    },
+    {
+      "scope": "derived diagnostic compile",
+      "initial": "missing System.Xml.Linq using in consumer, then rebuilt Tool lacked assembly version attribute0.1.0.0",
+      "correction": "Add using; compile derived Tool with current own assembly attributes. No production changes.",
+      "logs": [
+        "composition-consumer-compile.log",
+        "composition-derived-compile.log",
+        "composition-derived-versioned-compile.log"
+      ]
+    }
+  ],
+  "runtimeFailuresNotHarnessIssues": [
+    "Main shear Native60/70 exact oracle failures; finite expansion also20/70 mismatches.",
+    "Main native fullbuffer shear/rotation and PDF-vs-expansion failures remain false.",
+    "Own raw Splash vs product mismatches remain false; no universal backend equivalence claim."
+  ]
+}

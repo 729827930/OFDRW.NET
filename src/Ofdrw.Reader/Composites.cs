@@ -178,7 +178,7 @@ public sealed partial class OfdReader
         if(compositeScenes.Count+compositeFailures.Count>=compositeLimits.MaxScenes)throw new InvalidDataException("Reader composite scene admission budget exceeded.");
         try
         {
-            var sources=GetDrawingSequence(pageNumber,documentIndex);if(!sources.Any(s=>s.Layer.Objects.Any(o=>o.Kind=="CompositeObject")))return sources;
+            var sources=GetDrawingSequence(pageNumber,documentIndex);if(sources.Any(s=>s.Layer.Objects.Any(o=>o.Style.FillColor?.HasTilingPattern==true)))AuditCompositeIds(documentIndex);if(!sources.Any(s=>s.Layer.Objects.Any(o=>o.Kind=="CompositeObject")))return sources;
             var planned=new List<(SceneLayer Source,GraphicObject Owner,CompositeGraphicUnit? Vector,DrawingParameterDefinition? Parent)>();long objects=0,chars=0,nodes=0;var instances=0;
             void Plan(SceneLayer source,GraphicObject owner,CompositeGraphicUnit vector,CompositeXmlCost ownerCost,int ownerClipGroups,int depth)
             {

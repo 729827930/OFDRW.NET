@@ -177,7 +177,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             if(reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)>=limits.MaxResources)throw new InvalidDataException("Appearance RGB resource count limit exceeded.");
             rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
         }
-        var anyPageBlocks=false;var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
+        var anyPageBlocks=false;var anyPatterns=false;var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
         var navigation=new NavigationCollector();var links=new ObjectLinkCollector(navigation);var linkedPages=new List<(string Path,XDocument Page,long Reservation)>();if(attachmentDocuments!=null)foreach(var source in attachmentDocuments)navigation.Register(source.Reader,source.DocumentIndex);
         foreach(var source in imports)navigation.Register(source.Reader,source.Document);
         foreach(var page in pages)
@@ -219,6 +219,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                             link=originalLinks.FirstOrDefault(l=>l.IsTemplate&&l.TemplateInstance==source.TemplateInstance&&l.ObjectId==map[graphic.Id!.Value]);
                         }
                         Transform(xml,piece,world,link?.HasExplicitRegion==true);var objectId=Next();xml.SetAttributeValue("ID",objectId);
+                        // A cloned inline pattern owns named cell definitions just like its outer graphic.
+                        foreach(var cell in xml.Descendants(OfdXml.Namespace+"CellContent").Elements(OfdXml.Namespace+"PathObject")){cell.SetAttributeValue("ID",Next());anyPatterns=true;}
                         if(link!=null)
                         {
                             OfdLinkRegion? region=null;
@@ -274,7 +276,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations,attachments:attachmentIndex,navigation:nav).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
-        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);if(reader.GetResources().Resources.Any(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))OfdMerger.ValidateCompositeOutput(result);if(anyPageBlocks)OfdMerger.ValidateStructureOutput(result);return result;
+        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);if(anyPatterns||reader.GetResources().Resources.Any(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))OfdMerger.ValidateCompositeOutput(result);if(anyPageBlocks)OfdMerger.ValidateStructureOutput(result);return result;
     }
     private static Box Translate(Box box,AffineMatrix world)=>new(box.X+world.E,box.Y+world.F,box.Width,box.Height);
     private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world,bool explicitRegion=false)

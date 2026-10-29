@@ -85,6 +85,10 @@ public sealed class OfdColor
     public bool HasRadialShading=>complex?.Element(OfdXml.Namespace+"RadialShd")!=null;
     public static OfdColor FromRadial(RadialShading shading,byte alpha=255)
     {ArgumentNullException.ThrowIfNull(shading);return new OfdColor(OfdXml.Element("FillColor",new XAttribute("Alpha",alpha),shading.ToXml()));}
+    public bool HasTilingPattern=>complex?.Element(OfdXml.Namespace+"Pattern")!=null;
+    public static OfdColor FromPattern(TilingPattern pattern,byte alpha=255)
+    {ArgumentNullException.ThrowIfNull(pattern);return new OfdColor(OfdXml.Element("FillColor",new XAttribute("Alpha",alpha),pattern.ToXml()));}
+    public TilingPattern ReadPattern()=>complex!=null?TilingPattern.ParseColor(complex):throw new NotSupportedException("This color is basic, not a tiling pattern.");
     public RadialShading ReadRadial()=>complex!=null?RadialShading.ParseColor(complex):throw new NotSupportedException("This color is basic, not radial paint.");
     public AxialShading ReadAxial()=>complex!=null?AxialShading.ParseColor(complex):throw new NotSupportedException("This color is basic, not axial paint.");
     internal static int[] ParseChannels(string text)

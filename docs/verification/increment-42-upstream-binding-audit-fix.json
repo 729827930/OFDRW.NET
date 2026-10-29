@@ -1,0 +1,40 @@
+{
+  "helper": "scripts/audit_migration_bindings.py",
+  "helperSHA256": "97ec5f7eec6c784fe7227c2c0a06ffafd149b1bc0f8d353361981b59dc3e4b68",
+  "originalFailure": {
+    "path": "artifacts/local-increment-42/binding-audit-before-target-splitting.json",
+    "sha256": "75316b99ea1b714df22665ba75b0f9750f7d4f120915b91a22f9de0573f15d10",
+    "erroredRows": 31
+  },
+  "afterSemicolonFixBeforePageInfoCorrection": {
+    "path": "artifacts/local-increment-42/upstream/binding-audit-after-target-splitting.json",
+    "sha256": "aa802ab0f89759ca4c92d4b332d94d4b3f80eb15579f5f83c1fb689a5a5eb65a",
+    "errors": [
+      {
+        "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/PageInfo.java",
+        "issues": [
+          "missing target member spelling GetDrawingSequence across declared targets"
+        ]
+      }
+    ]
+  },
+  "final": {
+    "path": "artifacts/local-increment-42/upstream/binding-audit-final.json",
+    "sha256": "e3532b05248e51b86bc3b87b6715cb292f4386bbad171234ba2b555baa49b210",
+    "passed": true,
+    "counts": {
+      "Partial": 123,
+      "Pending": 447,
+      "Complete": 0
+    }
+  },
+  "actualCorrection": "Splitsemicolon targets into real paths, hash and inspect every target. Each member spelling must match at least one recorded target; real PageInfo omission repaired with PageStructures.cs and ResourceCatalog.cs, not skipped.",
+  "noSemanticCSharpBindingClaim": true,
+  "runtimeOrTestsEditedByThisAgent": false,
+  "gitMutation": false,
+  "rootSuccessCopy": {
+    "path": "artifacts/local-increment-42/binding-audit.json",
+    "sha256": "e3532b05248e51b86bc3b87b6715cb292f4386bbad171234ba2b555baa49b210",
+    "identicalToUpstreamFinal": true
+  }
+}

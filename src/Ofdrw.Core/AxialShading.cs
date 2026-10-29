@@ -56,4 +56,5 @@ public sealed record ResolvedPaintStyle(ResolvedGraphicStyle Style,ResolvedAxial
 {
     // Keep the original two-argument constructor and Deconstruct ABI.
     public ResolvedRadialShading? RadialFill {get;init;}
+    public ResolvedTilingPattern? PatternFill {get;init;}
 }

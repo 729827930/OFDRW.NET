@@ -1,0 +1,30 @@
+{
+  "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/PageInfo.java",
+  "sourceSHA256": "4e413a0b3ad213899d1db4473b55f964d7214d2e9a8ef497e0c58a31948464a6",
+  "sourceLineRanges": [
+    [
+      136,
+      165
+    ]
+  ],
+  "originalRole": "getOrderRelatedPageList/getAllLayer retain template/host and stable layer ordering.",
+  "correctionOnly": true,
+  "statusBefore": "Partial",
+  "statusAfter": "Partial",
+  "oldTarget": "src/Ofdrw.Reader/OfdReader.cs",
+  "actualTargets": {
+    "GetDrawingSequence": "src/Ofdrw.Reader/PageStructures.cs",
+    "SceneLayer": "src/Ofdrw.Reader/ResourceCatalog.cs"
+  },
+  "retainedMetadataTarget": "src/Ofdrw.Reader/OfdReader.cs",
+  "reason": "A real existing binding target list omitted the current declaration files. This corrects recorded paths; it adds no new PageInfo behavior or status promotion.",
+  "namedExistingTests": [
+    "IncrementTests.DrawingOrder",
+    "IncrementTests.NestedTemplates",
+    "TwentyEighthTests.Instances",
+    "TwentyEighthTests.Areas"
+  ],
+  "genericAuditFailureBefore": "artifacts/local-increment-42/binding-audit-before-target-splitting.json",
+  "afterCorrectSemicolonParsingStillFails": "binding-audit-after-target-splitting.json",
+  "auditHelperCorrection": "Split all semicolon targets into real paths, hash each and require each member spelling in at least one explicitly declared target. Record matches; no semantic C# binding or source omission is ignored."
+}
