@@ -56,8 +56,8 @@
     },
     {
       "path": "artifacts/local-increment-42/upstream/coverage-final-audit.json",
-      "sha256": "13114a5ac308865d39313f8be749f0d616dcb9ecd018d0ed0eed29a4f1f0c828",
-      "bytes": 3483
+      "sha256": "5a958aba1c44d34b42cf033378c79d051c31b686db1c6c3e3ca7321c95b26cbf",
+      "bytes": 3566
     },
     {
       "path": "artifacts/local-increment-42/upstream/regeneration-check.json",
@@ -71,8 +71,8 @@
     },
     {
       "path": "artifacts/local-increment-42/upstream/binding-audit-fix.json",
-      "sha256": "2611f77c48da783eeb5a4539b6739d39cab09d8a6d429bc289d84192120a89bd",
-      "bytes": 1673
+      "sha256": "83465f2ca9ef36111b0227a2e57011cfda48dfe0cd04f215f6cb15a2569d927b",
+      "bytes": 1889
     },
     {
       "path": "artifacts/local-increment-42/upstream/pageinfo-binding-correction.json",
@@ -83,6 +83,11 @@
       "path": "artifacts/local-increment-42/upstream/final-reference-summary.json",
       "sha256": "1fd34c3b9ac8b215d43daaa4567b037857757775cf2c439dbd37a507e17eeabb",
       "bytes": 2029
+    },
+    {
+      "path": "artifacts/local-increment-42/upstream/binding-audit-before-target-splitting.json",
+      "sha256": "75316b99ea1b714df22665ba75b0f9750f7d4f120915b91a22f9de0573f15d10",
+      "bytes": 337605
     }
   ],
   "documentCopies": [
@@ -104,7 +109,7 @@
     },
     {
       "path": "docs/verification/increment-42-upstream-coverage-final-audit.json",
-      "sha256": "13114a5ac308865d39313f8be749f0d616dcb9ecd018d0ed0eed29a4f1f0c828"
+      "sha256": "5a958aba1c44d34b42cf033378c79d051c31b686db1c6c3e3ca7321c95b26cbf"
     },
     {
       "path": "docs/verification/increment-42-upstream-binding-audit-final.json",
