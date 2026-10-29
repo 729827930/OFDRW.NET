@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "sourceSHA256VerifiedFiles": 570,
+  "sourceSHA256Mismatches": [],
+  "csvJsonComparedRows": 570,
+  "csvJsonMismatches": [],
+  "updatedPaths": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/ImageMaker.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java"
+  ],
+  "existingPartialExpanded": 3,
+  "otherRowsUnchanged": 567,
+  "allStatusesUnchanged": true,
+  "moduleRows": 14,
+  "fileStatusCounts": {
+    "Partial": 123,
+    "Pending": 447,
+    "Complete": 0
+  },
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "namedTestFunctionsExist": [
+    "FortyFourthTests.Model",
+    "FortyFourthTests.Editing",
+    "FortyFourthTests.Invalid",
+    "FortyFourthTests.Budget",
+    "FortyFourthTests.Fixture"
+  ],
+  "namedTestsRunByThisAgent": false,
+  "runtimeAcceptanceStatus": "Main-thread acceptance evidence separate; no runtime acceptance inferred by inventory audit.",
+  "runtimeMutatedByThisAgent": false,
+  "errors": [],
+  "deterministicRegeneration": true,
+  "targetAndNamedTestDefinitionChecksPassed": true,
+  "furtherTrackedMutationsPlannedByAgent": false
+}

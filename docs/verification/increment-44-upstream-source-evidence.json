@@ -1,0 +1,48 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "license": "Pinned upstream MIT source; no new download/dependency/font asset",
+  "files": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "sha256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "sha256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/CT_Pattern.java",
+      "sha256": "3194269976f2271b4fa1b7bdca636a39c95be6063aaf1cc09b96b274fc6d4145"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java",
+      "sha256": "794e05c674ac1cd722453b2d78d5e9269240cc3a97112ac6cc9321700830385a"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicType/ST_Array.java",
+      "sha256": "87e478fd7d35198a5222c5cd75eca3fd79e0a94ccf04cfbb7516e315bc16d7ea"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/RelativeTo.java",
+      "sha256": "e8137f4b9ec3efba9f23888642c31915f5bbc013951eacba6babfa053c03007d"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/pattern/ReflectMethod.java",
+      "sha256": "e97244da51c7f1dfa2365758e351de0ff80c3e3c6694d7360c0757e0166de043"
+    }
+  ],
+  "sourceSHA256VerifiedFiles": 10,
+  "scope": "Source inspection and actual getter implementation defaults; no Java build/getter harness or pixel renderer executed in this review. CT_Pattern lattice-before-CTM documented order; no isolated Composite Alpha semantics established."
+}

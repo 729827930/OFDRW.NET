@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "readmeCommandsExecutedUsingIdenticalPublishedCLI": true,
+  "calls": [
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- inspect samples/documents/pattern-affine/source.ofd",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "samples/documents/pattern-affine/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf samples/documents/pattern-affine/source.ofd artifacts/pattern-affine-example/source.pdf",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "samples/documents/pattern-affine/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/source.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf samples/documents/pattern-affine/plain.ofd artifacts/pattern-affine-example/plain.pdf",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "samples/documents/pattern-affine/plain.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/plain.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- render samples/documents/pattern-affine/source.ofd 1 160 120 artifacts/pattern-affine-example/preview.png",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "samples/documents/pattern-affine/source.ofd",
+        "1",
+        "160",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- edit-ofd samples/documents/pattern-affine/page-plan.json artifacts/pattern-affine-example/edited.ofd samples/documents/pattern-affine/source.ofd",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "samples/documents/pattern-affine/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/edited.ofd",
+        "samples/documents/pattern-affine/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/pattern-affine-example/edited.ofd artifacts/pattern-affine-example/edited.pdf",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/readme-replay/edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "byteExactProducts": [
+    {
+      "path": "source.pdf",
+      "sha256": "7bc75775320a5ccd70911595bd862255559730a372679e0d62bdb8433ba50bd8"
+    },
+    {
+      "path": "plain.pdf",
+      "sha256": "6d91b44347c7a72c5408db31a24146d15e4f775f98df631d00d3493cfe7fcc2b"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "a0df86d90e5438f162db7a428149b99855b78d343a0b6ff083ff1ccff4c58e71"
+    },
+    {
+      "path": "edited.ofd",
+      "sha256": "c1e053c4cdf5d9a15314739bd767b0a2596a7bd8a69825668c9020f56eb9fd64"
+    },
+    {
+      "path": "edited.pdf",
+      "sha256": "21d6127d144a0a06a36de86df8f22fa6e84858159886ac17bf7fb3914fb5498d"
+    }
+  ]
+}

@@ -241,6 +241,7 @@ public static class PdfExporter
         }
         private string Pattern(ResolvedTilingPattern pattern,AffineMatrix matrix,Box boundary)
         {
+            matrix=pattern.Definition.Transform==AffineMatrix.Identity?matrix:pattern.Definition.Transform.Then(matrix);
             var det=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(det)||Math.Abs(det)<1e-12)throw new NotSupportedException("Pattern requires stable invertible object CTM.");
             Point Inverse(double x,double y){x-=matrix.E;y-=matrix.F;return new((matrix.D*x-matrix.C*y)/det,(-matrix.B*x+matrix.A*y)/det);}
             var points=new[]{Inverse(boundary.X,boundary.Y),Inverse(boundary.X+boundary.Width,boundary.Y),Inverse(boundary.X,boundary.Y+boundary.Height),Inverse(boundary.X+boundary.Width,boundary.Y+boundary.Height)};

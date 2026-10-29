@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第四十四批补齐有界 Pattern 网格仿射 CTM：旋转、剪切、缩放、平移及负行列式变换，保持对象路径/裁剪坐标。524测试/23发布检查、真实中文编辑合并及独立精确原生像素通过；新增4组有限展开 PDF 视觉比较与极小剪切精度差异仍失败，未改门槛。[实际样例与命令](samples/documents/pattern-affine/README.md)、[范围与完整失败说明](docs/INCREMENT-44.md)。组透明度仍明确拒绝；完整移植未完成。
+
 将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第四十三批修复Pattern原60个边缘失败、直线路径联合裁剪精度与旋转一致性，保留有界平铺和单元ID修复，保留一般仿射Composite/对象编辑及无效包装写入的原子校验，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。

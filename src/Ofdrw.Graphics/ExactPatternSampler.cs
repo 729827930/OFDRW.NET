@@ -79,7 +79,8 @@ internal sealed class ExactPatternSampler
     internal ExactPatternSampler(TilingPattern pattern,GraphicObject graphic,Box page,Box? application,int fullWidth,int fullHeight,Action<long> charge)
     {
         var box=graphic.Boundary!.Value;var owner=M.Of(graphic.Style.Transform??AffineMatrix.Identity);var placement=M.Move(box.X,box.Y);var world=owner.Then(placement);
-        var cellPoints=Straight(pattern.Polygon)!;cell=new(cellPoints,pattern.EvenOdd,world,page,fullWidth,fullHeight,charge,pattern);StorageBytes=cell.StorageBytes;WorkPerSample=cell.Work;charge(StorageBytes);
+        var cellWorld=M.Of(pattern.Transform).Then(owner).Then(placement);
+        var cellPoints=Straight(pattern.Polygon)!;cell=new(cellPoints,pattern.EvenOdd,cellWorld,page,fullWidth,fullHeight,charge,pattern);StorageBytes=cell.StorageBytes;WorkPerSample=cell.Work;charge(StorageBytes);
         var own=Straight(graphic.Path!);var definitions=new List<(Point[][] Points,bool Rule,M Matrix,int Group)>();var vertexCount=own?.Sum(p=>p.Length)??0;var set=graphic.Style.Clips;
         if(own==null||vertexCount>2048)return;
         if(set!=null)

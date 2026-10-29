@@ -1,0 +1,61 @@
+{
+  "stage": "increment44 boundedaffinePattern",
+  "fullLibraryVisualAcceptancePassed": false,
+  "files": [
+    {
+      "path": "LICENSES.txt",
+      "bytes": 456,
+      "sha256": "2e6c1de76f22cb49bd36ee504a0742cb90e6e3f059e697ceaddfef887ca113a1"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3844,
+      "sha256": "7306612418e32bce593a309e68d8903a2cfb6ff7bd79458bc02e3764911a1498"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 586,
+      "sha256": "0d6ffda0843680a2fc130cc6429b6e909325dd04ee7ab0b35d6ce42769553a64"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "plain.ofd",
+      "bytes": 1219,
+      "sha256": "0ead76333d862b2df4a14185ce2d2067e895daf28a9efedaf51baa8fb3a2335d"
+    },
+    {
+      "path": "plain.pdf",
+      "bytes": 3567,
+      "sha256": "6d91b44347c7a72c5408db31a24146d15e4f775f98df631d00d3493cfe7fcc2b"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1861,
+      "sha256": "a0df86d90e5438f162db7a428149b99855b78d343a0b6ff083ff1ccff4c58e71"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 98462,
+      "sha256": "7792b65f0cc8195a3f2efd1566ce8935089137703495dc60573d82e63a7d63e2"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 32841,
+      "sha256": "7bc75775320a5ccd70911595bd862255559730a372679e0d62bdb8433ba50bd8"
+    },
+    {
+      "path": "visual-limits.json",
+      "bytes": 1125,
+      "sha256": "17ee3691d149ee44f300fac8d468947c12054468ee00edbb4c146a7f319241cb"
+    }
+  ]
+}

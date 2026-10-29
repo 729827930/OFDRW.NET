@@ -1,0 +1,276 @@
+{
+  "complete": true,
+  "boundedScopeSignoff": true,
+  "pending": [],
+  "fullLibraryVisualAcceptancePassed": false,
+  "operationalFreshRecoveryStillPending": true,
+  "operationalArchiveCommitExecutionStillPending": true,
+  "scope": "Frozen bounded affine Pattern runtime,tests,actual final publish,docs,samples,archive/recovery helper static review. Operational finalization/fresh recovery receipts must be verified separately after execution.",
+  "sourceSHA256": {
+    "src/Ofdrw.Core/TilingPattern.cs": "5819a1463e03249a3687ab580baba28f4916b15b0a915417cdb9411d949b38be",
+    "src/Ofdrw.Graphics/ExactPatternSampler.cs": "23c09f1b93da61054d658ffb342b600e519644a7a206776f8a58721f6c6139e7",
+    "src/Ofdrw.Converter/PdfExporter.cs": "3ddb379734628a4192c7cbce75f0ce67a6f3205f5832f1125369372bc27fbe79",
+    "tests/Ofdrw.Tests/FortyFourthTests.cs": "ea71fca01e214bc7ce97ad8fbe9c52120ba68b4c7a396675828281d4193a2e88",
+    "tests/Ofdrw.Tests/FortySecondTests.cs": "b999c26f25a813fd287c3769727e5aeee210f2d761ebb0aee4f00ce6facd379a",
+    "scripts/acceptance_pattern_affine.py": "5b62d92b65847125b60518f8d2e73e35095f3db15d42ee822b76130e5a217ca6",
+    "scripts/acceptance_patterns.py": "dbda6dee8213ce121d6cfef7ce3ecada0d8cfe72ade9460b73dcb0990ed2e895"
+  },
+  "publishedOwnedDLLSHA256": {
+    "Ofdrw.Tool.dll": "76e7341f749f29cb947015d42ebef94ddd7489d05c1de1cbe104cccfa68f8e28",
+    "Ofdrw.Font.dll": "8fea7196077cd3cb7503ecb974ef68c1267ed6af63a231b9738ed90b249cffd1",
+    "Ofdrw.Cli.dll": "6a43b60edfd2e77559b1cce66fc719cd3d20356c76b3699f16b9e0fa478a43d7",
+    "Ofdrw.Writer.dll": "0861f6a7b67397f248be5615b92033565bbabacac6b9c1f5565331617119b59f",
+    "Ofdrw.Converter.dll": "856679e8651d3f1da77b089883c60d0edfc44146aeb2ad2d0970be97e60e8d47",
+    "Ofdrw.Core.dll": "2cad887af58b166a040a1626b828a4c4cc2b84070591a0bbc50d09c491a6aa02",
+    "Ofdrw.Reader.dll": "471ad6967eb4054ed8b8f9738d6e95462cec589b161d7a00518ca1452a11bb09",
+    "Ofdrw.Packaging.dll": "c5d1f6d3d340beaf351c93a7c58d9180706b7a1ae7e12b1624e323ace12de2b0",
+    "Ofdrw.Graphics.dll": "0f0b10ebbb494c9438f1bc69027e3ea53312c6fbb08b29b2560d599b29e2c5ce",
+    "Ofdrw.Imaging.dll": "d081f0ba994ac63cbaa42fff7e8883522e25474a57f29b8d414dfe2ffb167c83",
+    "Ofdrw.Layout.dll": "b5082f19f3f70a05866dc17ec04c4c0417ae6d450e34df26faa8f3a0fdc8d4c3"
+  },
+  "reviewedDocumentationHelperSampleSHA256": {
+    "README.md": "97a0f3f96f760ed52268fec864f4dae9a4fe6950b64bd97cb0d887e184fce62f",
+    "docs/INCREMENT-44.md": "7abdd9cc94f419e85ba959b2c4c9908ab334e091eb2203a3f8ad2320a27b2d0f",
+    "scripts/preserve_affine_pattern_samples.py": "81c9cd81606b31c319c54b5742c7de2996e26d3fc5e7e73be36097028eb6a358",
+    "artifacts/local-increment-44/finalize-local.py": "27ac5768aa7cefbe97a1e50d30ad62146ed91da09fb68b619e704f840728a862",
+    "artifacts/local-increment-44/recover.py": "f89fd8dd00a35aec79767e98fc7fe2e5bab7a43a6f94e5d0c08a96afbd3e915a",
+    "artifacts/local-increment-44/independent/final_replay.py": "784e00bc407fcc84247cb37bfbe8be5050c637222b7dd3cf0d471a6484f978be",
+    "tests/Ofdrw.Tests/Program.cs": "24bd66a2e42acb88ca66d5039ab0aa49171df095479787bcf92115fc9ab85aba",
+    "samples/documents/pattern-affine/LICENSES.txt": "2e6c1de76f22cb49bd36ee504a0742cb90e6e3f059e697ceaddfef887ca113a1",
+    "samples/documents/pattern-affine/OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "samples/documents/pattern-affine/README.md": "7306612418e32bce593a309e68d8903a2cfb6ff7bd79458bc02e3764911a1498",
+    "samples/documents/pattern-affine/expected-outputs.json": "0d6ffda0843680a2fc130cc6429b6e909325dd04ee7ab0b35d6ce42769553a64",
+    "samples/documents/pattern-affine/manifest.json": "a483b02d6d5075a569128fe9b3fe255a60b228d266c995e623d15ee35c4e7222",
+    "samples/documents/pattern-affine/page-plan.json": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340",
+    "samples/documents/pattern-affine/plain.ofd": "0ead76333d862b2df4a14185ce2d2067e895daf28a9efedaf51baa8fb3a2335d",
+    "samples/documents/pattern-affine/plain.pdf": "6d91b44347c7a72c5408db31a24146d15e4f775f98df631d00d3493cfe7fcc2b",
+    "samples/documents/pattern-affine/preview.png": "a0df86d90e5438f162db7a428149b99855b78d343a0b6ff083ff1ccff4c58e71",
+    "samples/documents/pattern-affine/source.ofd": "7792b65f0cc8195a3f2efd1566ce8935089137703495dc60573d82e63a7d63e2",
+    "samples/documents/pattern-affine/source.pdf": "7bc75775320a5ccd70911595bd862255559730a372679e0d62bdb8433ba50bd8",
+    "samples/documents/pattern-affine/visual-limits.json": "17ee3691d149ee44f300fac8d468947c12054468ee00edbb4c146a7f319241cb",
+    "docs/verification/increment-44-upstream-coverage-bindings.json": "efa48443789a46dd2b29b0cfcc5a79cc0cfb4bbfcee9a9b52b85d86bf2402813",
+    "docs/verification/increment-44-upstream-coverage-final-audit.json": "e73c87bbf7c40597331954d49b92a4d66bedd61318f065b495c4ee3f0b32b61f",
+    "docs/verification/increment-44-upstream-generator-receipt.json": "976c3f7db7906c50eeb45bb42d0085cb63398705ac22eaece16513f83a8fcd44",
+    "docs/verification/increment-44-upstream-history-audit.json": "a0f4fa5b550ced54d6c579ff247143b0d9e0a9d17e326fa4cb9a1377ddc4234d",
+    "docs/verification/increment-44-upstream-history-impact-table.md": "8d29a3826d62fb6e47d5dcd3583ff36dc7cee3aa922bad4b0b04c46a5eb4a3d9",
+    "docs/verification/increment-44-upstream-history-native-precision.json": "758c715f3acb4de68a6c2873713c5f5a1c245d85c03c7bd983f7eb4c59a236f3",
+    "docs/verification/increment-44-upstream-history-summary.json": "5092e83329f5ab16edc64f7f4a80d7b8539f0c714b9f375b58025a228866bf26",
+    "docs/verification/increment-44-upstream-report.md": "ac4c9f93e85cfb15b7bc08bb44c8fea00f8f6d8d236aa9f3db6c9bee63345d91",
+    "docs/verification/increment-44-upstream-semantics.md": "3f61d87f8b3ae633a029ca79dba5ea08c0d8e887f635e61eb0e482ff816f0678",
+    "docs/verification/increment-44-upstream-source-evidence.json": "64c7301f0898d38699342f2adf6d429ab623592766d4abbd266a95f207689801",
+    "docs/verification/increment-44-upstream-source-sha256.txt": "a4a85aaee3e376838d76caadd722a34653412402586b9b2af40cbca2edffb511",
+    "artifacts/local-increment-44/push-verified.py": "ab9df77db63518326f7f0292abb3c5081c1164df6387eb289fbbb004d031be5f"
+  },
+  "standaloneTests": {
+    "tests": 524,
+    "failures": 0
+  },
+  "cleanPublishChecks": 23,
+  "workflowExpectedExitCalls": 29,
+  "portableIndependentReplay": {
+    "positiveCalls": 8,
+    "negativeCalls": 30,
+    "budgetCalls": 3,
+    "actualCliCalls": 41,
+    "passed": true
+  },
+  "nativeExactOracle": {
+    "pixels": 8192,
+    "subsamples": 524288,
+    "failures": 0,
+    "tolerance": 0
+  },
+  "independentPdfMatrixChecks": 8,
+  "quarterTurnCropMergeStrictZero": true,
+  "oldConstructorAbiPreserved": true,
+  "explicitNegativeContractExpansionReviewed": true,
+  "originalVisualReferencesThresholdsUnchanged": true,
+  "newAffineFiniteVectorFailures": [
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftocairo",
+      "explicitCells": 840,
+      "tolerance": 1,
+      "maxChannelError": 10,
+      "differentChannels": 340,
+      "channelsOutsideTolerance": 88,
+      "passed": false
+    },
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftoppm",
+      "explicitCells": 840,
+      "tolerance": 1,
+      "maxChannelError": 235,
+      "differentChannels": 1689,
+      "channelsOutsideTolerance": 1598,
+      "passed": false
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftocairo",
+      "explicitCells": 446,
+      "tolerance": 1,
+      "maxChannelError": 3,
+      "differentChannels": 86,
+      "channelsOutsideTolerance": 5,
+      "passed": false
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftoppm",
+      "explicitCells": 446,
+      "tolerance": 1,
+      "maxChannelError": 153,
+      "differentChannels": 285,
+      "channelsOutsideTolerance": 276,
+      "passed": false
+    }
+  ],
+  "exactFractionType1": [
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftocairo",
+      "dimensions": [
+        63,
+        48
+      ],
+      "pixels": 3024,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftoppm",
+      "dimensions": [
+        63,
+        48
+      ],
+      "pixels": 3024,
+      "tolerance": 0,
+      "maxChannelError": 18,
+      "differentChannels": 21,
+      "passed": false
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftocairo",
+      "dimensions": [
+        79,
+        63
+      ],
+      "pixels": 4977,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftoppm",
+      "dimensions": [
+        79,
+        63
+      ],
+      "pixels": 4977,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    }
+  ],
+  "additionalIeeeType1Diagnostic": [
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftocairo",
+      "dimensions": [
+        63,
+        48
+      ],
+      "pixels": 3024,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftoppm",
+      "dimensions": [
+        63,
+        48
+      ],
+      "pixels": 3024,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftocairo",
+      "dimensions": [
+        79,
+        63
+      ],
+      "pixels": 4977,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftoppm",
+      "dimensions": [
+        79,
+        63
+      ],
+      "pixels": 4977,
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    }
+  ],
+  "precisionLimitation": "Exact lexical Fraction Type1 differs from current double-composition exporter at seven tiny-shear raw Splash pixels (21channels,max18). Independent IEEE Type1 matches all4buffers. This supports current double composition, not lexical exactness or a complete backend-only attribution.",
+  "knownLegacyVisualFailuresRemain": true,
+  "original43Fixed70And9480FreshReplayRequiredByRecoveryHelper": true,
+  "priorArchiveStaticVerification": {
+    "entries": 9786,
+    "topLevelManifests": 40,
+    "allGenericPathOrFilePayloadHashesPassed": true
+  },
+  "publicSampleManifest": {
+    "payloads": 11,
+    "allByteLengthsAndSHA256Passed": true
+  },
+  "archiveHelpersReviewed": {
+    "sampleZipAtomicReplacement": true,
+    "everyPreviousEntryPreservedByteExactBeforeReplace": true,
+    "sourceZipEveryTrackedByteGuard": true,
+    "freshBundleCloneFsck": true,
+    "externalPngComparisonUsesDecodedRgbNotBinaryClaim": true,
+    "externalPngDimensionsAndDecodedRgbCompared": true
+  },
+  "blockers": [],
+  "limitations": [
+    "Fresh recovery has not executed yet; subsequent post-recovery verification required.",
+    "No fullvisual acceptance; four new finitevector PDF failures plus exact tiny-shear FractionType1 discrepancy retained.",
+    "PDF uses current double composition; independent IEEE control pass does not replace lexical exact failure.",
+    "Windows/macOS/GUI/fullschema/signing/accessibility not accepted."
+  ],
+  "remoteDeliveryHelperStaticReview": {
+    "reviewed": true,
+    "actualPushNotExecuted": true,
+    "privateRepositoryIdGuard": "1436840184",
+    "exactRepositoryUrlGuard": "https://github.com/729827930/OFDRW.NET.git",
+    "requiredOldRemote": "770332b4ab1a48e803e508678d5a4f0e61b1503a",
+    "ordinaryFastForwardOnly": true,
+    "oneAttemptMarkerBeforePush": true,
+    "uncertainOutcomeRequiresInspection": true,
+    "freshCloneAllTrackedAndSourceZipAnd11SampleChecks": true
+  }
+}

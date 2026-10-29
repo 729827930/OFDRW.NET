@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftocairo",
+      "explicitCells": 840,
+      "tolerance": 1,
+      "maxChannelError": 10,
+      "differentChannels": 340,
+      "channelsOutsideTolerance": 88,
+      "passed": false
+    },
+    {
+      "fixture": "raw-controls",
+      "backend": "pdftoppm",
+      "explicitCells": 840,
+      "tolerance": 1,
+      "maxChannelError": 235,
+      "differentChannels": 1689,
+      "channelsOutsideTolerance": 1598,
+      "passed": false
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftocairo",
+      "explicitCells": 446,
+      "tolerance": 1,
+      "maxChannelError": 3,
+      "differentChannels": 86,
+      "channelsOutsideTolerance": 5,
+      "passed": false
+    },
+    {
+      "fixture": "plain",
+      "backend": "pdftoppm",
+      "explicitCells": 446,
+      "tolerance": 1,
+      "maxChannelError": 153,
+      "differentChannels": 285,
+      "channelsOutsideTolerance": 276,
+      "passed": false
+    }
+  ],
+  "allPassed": false,
+  "fullLibraryVisualAcceptancePassed": false,
+  "independentFiniteVectorsGeneratedFromLexicalOFD": true
+}

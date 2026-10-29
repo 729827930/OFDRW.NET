@@ -1,0 +1,1117 @@
+{
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "inspect-paints",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd",
+        "1",
+        "160",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd",
+        "1",
+        "80",
+        "64",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-edited.ofd",
+        "2",
+        "64",
+        "80",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-quarter.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.ofd",
+        "2",
+        "120",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-quarter.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/crop.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/cropped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/cropped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/cropped.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/cropped.ofd",
+        "1",
+        "60",
+        "48",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/cropped.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/repeat-merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/merged.ofd",
+        "2",
+        "160",
+        "120",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/merged-page2.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object-edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object-edited.ofd",
+        "1",
+        "80",
+        "64",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/object-edited.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/source-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-44/workflow/plain-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "plainQuarterTurn": {
+    "maxError": 0,
+    "differentChannels": 0,
+    "tolerance": 0,
+    "passed": true
+  },
+  "mixedQuarterTurn": {
+    "maxError": 0,
+    "differentChannels": 0,
+    "tolerance": 0,
+    "passed": true
+  },
+  "plainCrop": {
+    "maxError": 0,
+    "differentChannels": 0,
+    "tolerance": 0,
+    "passed": true
+  },
+  "mergedPagePixels": {
+    "maxError": 0,
+    "differentChannels": 0,
+    "tolerance": 0,
+    "passed": true
+  },
+  "texts": {
+    "source": [
+      "中文测试"
+    ],
+    "source-edited": [
+      "中文测试",
+      "中文测试"
+    ],
+    "merged": [
+      "中文测试",
+      "中文测试",
+      "中文测试"
+    ]
+  },
+  "uniqueOFDIdentities": [
+    {
+      "file": "plain.ofd",
+      "uniqueIds": 10
+    },
+    {
+      "file": "source.ofd",
+      "uniqueIds": 15
+    },
+    {
+      "file": "plain-edited.ofd",
+      "uniqueIds": 20
+    },
+    {
+      "file": "source-edited.ofd",
+      "uniqueIds": 21
+    },
+    {
+      "file": "cropped.ofd",
+      "uniqueIds": 10
+    },
+    {
+      "file": "merged.ofd",
+      "uniqueIds": 36
+    },
+    {
+      "file": "object-edited.ofd",
+      "uniqueIds": 10
+    }
+  ],
+  "independentPDFStructures": [
+    {
+      "file": "plain.pdf",
+      "pages": 1,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            0.35433070866141736,
+            -2.551181102362205,
+            -2.2677165354330713,
+            0.2834645669291339,
+            4.9251968503937,
+            88.86614173228347
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            2.3562992125984255,
+            -0.9212598425196852,
+            1.488188976377953,
+            -2.692913385826772,
+            58.003937007874015,
+            86.81102362204726
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            -2.2677165354330713,
+            0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            3.1889763779527556,
+            39.96850393700788
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            2.2677165354330713,
+            -0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            60.57283464566929,
+            43.01574803149607
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "source.pdf",
+      "pages": 1,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            117.28346456692914,
+            92.39173228346456
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            60.59055118110237,
+            106.56496062992127
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "plain-edited.pdf",
+      "pages": 2,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            0.35433070866141736,
+            -2.551181102362205,
+            -2.2677165354330713,
+            0.2834645669291339,
+            4.9251968503937,
+            88.86614173228347
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            2.3562992125984255,
+            -0.9212598425196852,
+            1.488188976377953,
+            -2.692913385826772,
+            58.003937007874015,
+            86.81102362204726
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            -2.2677165354330713,
+            0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            3.1889763779527556,
+            39.96850393700788
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            2.2677165354330713,
+            -0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            60.57283464566929,
+            43.01574803149607
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat5": {
+          "matrix": [
+            -2.551181102362205,
+            -0.35433070866141736,
+            0.2834645669291339,
+            2.2677165354330713,
+            88.86614173228348,
+            108.46062992125985
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat6": {
+          "matrix": [
+            -0.9212598425196852,
+            -2.3562992125984255,
+            -2.692913385826772,
+            -1.488188976377953,
+            86.81102362204724,
+            55.38188976377954
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat7": {
+          "matrix": [
+            0.2834645669291339,
+            2.2677165354330713,
+            -2.551181102362205,
+            -0.35433070866141736,
+            39.96850393700788,
+            110.1968503937008
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat8": {
+          "matrix": [
+            -0.2834645669291339,
+            -2.2677165354330713,
+            -2.551181102362205,
+            -0.35433070866141736,
+            43.015748031496074,
+            52.812992125984266
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "source-edited.pdf",
+      "pages": 2,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            117.28346456692914,
+            92.39173228346456
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            60.59055118110237,
+            106.56496062992127
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            -1.062992125984252,
+            -3.0118110236220477,
+            -3.0118110236220477,
+            -2.125984251968504,
+            92.39173228346458,
+            109.48818897637797
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            -1.062992125984252,
+            -3.0118110236220477,
+            -3.0118110236220477,
+            -2.125984251968504,
+            106.56496062992127,
+            166.18110236220474
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "cropped.pdf",
+      "pages": 1,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            0.35433070866141736,
+            -2.551181102362205,
+            -2.2677165354330713,
+            0.2834645669291339,
+            -9.248031496062993,
+            77.52755905511812
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            2.3562992125984255,
+            -0.9212598425196852,
+            1.488188976377953,
+            -2.692913385826772,
+            43.830708661417326,
+            75.4724409448819
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            -2.2677165354330713,
+            0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            -10.984251968503937,
+            28.629921259842533
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            2.2677165354330713,
+            -0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            46.3996062992126,
+            31.677165354330718
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "merged.pdf",
+      "pages": 3,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            117.28346456692914,
+            92.39173228346456
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            60.59055118110237,
+            106.56496062992127
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            117.28346456692914,
+            92.39173228346456
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            3.0118110236220477,
+            -1.062992125984252,
+            2.125984251968504,
+            -3.0118110236220477,
+            60.59055118110237,
+            106.56496062992127
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat5": {
+          "matrix": [
+            -1.062992125984252,
+            -3.0118110236220477,
+            -3.0118110236220477,
+            -2.125984251968504,
+            92.39173228346458,
+            109.48818897637797
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat6": {
+          "matrix": [
+            -1.062992125984252,
+            -3.0118110236220477,
+            -3.0118110236220477,
+            -2.125984251968504,
+            106.56496062992127,
+            166.18110236220474
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "file": "object-edited.pdf",
+      "pages": 1,
+      "patterns": {
+        "/Pat1": {
+          "matrix": [
+            0.35433070866141736,
+            -2.5954724409448824,
+            -2.2677165354330713,
+            0.5669291338582678,
+            4.9251968503937,
+            84.70718503937009
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat2": {
+          "matrix": [
+            2.3562992125984255,
+            -0.9212598425196852,
+            1.488188976377953,
+            -2.692913385826772,
+            58.003937007874015,
+            86.81102362204726
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat3": {
+          "matrix": [
+            -2.2677165354330713,
+            0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            3.1889763779527556,
+            39.96850393700788
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        },
+        "/Pat4": {
+          "matrix": [
+            2.2677165354330713,
+            -0.2834645669291339,
+            0.35433070866141736,
+            -2.551181102362205,
+            60.57283464566929,
+            43.01574803149607
+          ],
+          "bbox": [
+            0.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "steps": [
+            4.0,
+            3.0
+          ]
+        }
+      }
+    }
+  ],
+  "currentMixedNativeCovariancePassed": true,
+  "scope": "Object/Normal single opaque RGB polygon cell, bounded affine lattice before owner frame. Functional workflow and current covariance; no full visual parity claim."
+}
