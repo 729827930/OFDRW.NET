@@ -8,7 +8,7 @@ using Ofdrw.Layout;
 internal static class TableCommands
 {
     private sealed record ImageInput(int Resource,double Width,double Height,FlowAlignment Alignment=FlowAlignment.Left);
-    private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null);
+    private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null,IReadOnlyList<FlowSpan>? Spans=null);
     private sealed record Input(IReadOnlyList<IReadOnlyList<CellInput>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
@@ -53,7 +53,7 @@ internal static class TableCommands
             using var file=File.OpenRead(path);if(file.Length>32*1024*1024||file.Length>64*1024*1024-imageBytes)throw new InvalidDataException("Table image file byte budget exceeded.");
             var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("Table image grew during bounded read.");imageBytes+=bytes.Length;var asset=new FlowImageAsset(bytes);if((long)asset.PixelWidth*asset.PixelHeight>8*1024*1024-pixels)throw new InvalidDataException("Table CLI decoded image pixel budget exceeded.");pixels+=(long)asset.PixelWidth*asset.PixelHeight;assets.Add(asset);
         }
-        var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){Image=cell.Image is{}image?new(assets[image.Resource-1],image.Width,image.Height,image.Alignment):null}).ToArray()).ToArray();
+        var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){Image=cell.Image is{}image?new(assets[image.Resource-1],image.Width,image.Height,image.Alignment):null,Spans=cell.Spans}).ToArray()).ToArray();
         flow.AddStyledTable(rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader);
         var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }

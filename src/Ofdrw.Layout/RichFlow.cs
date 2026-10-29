@@ -21,9 +21,15 @@ public sealed partial class FlowDocument
     public FlowDocument AddRichParagraph(IReadOnlyList<FlowSpan> spans,ParagraphStyle style)
     {
         Style(style);ArgumentNullException.ThrowIfNull(spans);
-        if(blocks.Count>=limits.MaxBlocks||spans.Count>limits.MaxSpans-spanCount)throw new InvalidDataException("Flow block/span budget exceeded.");
+        if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block/span budget exceeded.");
+        var nextText=textUnits;var nextSpans=spanCount;var copied=SnapshotSpans(spans,style,ref nextText,ref nextSpans);
+        Add(new RichParagraph(copied,style));textUnits=nextText;spanCount=nextSpans;return this;
+    }
+    private RichSpan[] SnapshotSpans(IReadOnlyList<FlowSpan> spans,ParagraphStyle style,ref long nextText,ref int nextSpans)
+    {
+        if(spans.Count>limits.MaxSpans-nextSpans)throw new InvalidDataException("Flow block/span budget exceeded.");
         if(spans.Count==0)throw new ArgumentException("Rich paragraphs require at least one span.",nameof(spans));
-        var nextText=textUnits;var copied=new RichSpan[spans.Count];var previousCr=false;
+        var copied=new RichSpan[spans.Count];var previousCr=false;
         for(var i=0;i<spans.Count;i++)
         {
             var span=spans[i]??throw new ArgumentException("Null flow span.",nameof(spans));ArgumentNullException.ThrowIfNull(span.Text);
@@ -39,7 +45,7 @@ public sealed partial class FlowDocument
             }
             copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing));
         }
-        Add(new RichParagraph(copied,style));textUnits=nextText;spanCount+=copied.Length;return this;
+        nextSpans+=copied.Length;return copied;
     }
     private sealed partial class Engine
     {
@@ -53,8 +59,9 @@ public sealed partial class FlowDocument
                     x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
             }
         }
-        private List<Line> WrapRich(RichParagraph paragraph)
+        private List<Line> WrapRich(RichParagraph paragraph,double? available=null,bool indent=true)
         {
+            var availableWidth=available??width;if(availableWidth<=0)throw new NotSupportedException("Flow rich text has no available width.");
             var text=new StringBuilder();var glyphs=new List<(Glyph Glyph,int Span)>();
             for(var i=0;i<paragraph.Spans.Length;i++)
             {
@@ -63,12 +70,12 @@ public sealed partial class FlowDocument
                 foreach(var g in Parse(span.Text,style))glyphs.Add((g with{Start=g.Start+offset,Advance=g.Cp==10?0:g.Advance+span.Style.Spacing},i));
                 text.Append(span.Text);
             }
-            if(glyphs.Count==0)return Wrap("",paragraph.Style with{Font=paragraph.Spans[0].Style.Font,Size=paragraph.Spans[0].Style.Size},width,true);
+            if(glyphs.Count==0)return Wrap("",paragraph.Style with{Font=paragraph.Spans[0].Style.Font,Size=paragraph.Spans[0].Style.Size},availableWidth,indent);
             var source=text.ToString();var lines=new List<Line>();var at=0;var first=true;
             while(at<glyphs.Count||glyphs[^1].Glyph.Cp==10&&at==glyphs.Count)
             {
                 Charge(1);if(++preparedLines>owner.limits.MaxLines)throw new InvalidDataException("Flow aggregate prepared-line limit exceeded.");
-                var room=width-(first?paragraph.Style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Flow first-line indent leaves no room.");
+                var room=availableWidth-(indent&&first?paragraph.Style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Flow first-line indent leaves no room.");
                 var end=at;var advance=0d;var min=0d;var max=0d;var preferred=-1;var safe=-1;
                 while(end<glyphs.Count&&glyphs[end].Glyph.Cp!=10)
                 {

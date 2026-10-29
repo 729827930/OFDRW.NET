@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "boundedRuntimeScopeSignoff": true,
+  "pending": [],
+  "sourceSHA256": {
+    "src/Ofdrw.Layout/FlowDocument.cs": "92bd23d07c1ca322b14bce635c130763c74daa175d4559cab006f4ec91091472",
+    "src/Ofdrw.Layout/RichFlow.cs": "c16e678efa871efdd99896097f35dc8af780d1de30adc0f8e8efa27a93aa2e89",
+    "samples/Ofdrw.Cli/TableCommands.cs": "8766fc009213b450e427df8ca273f681ed4021d1c20a43ca91bc5381d78d98bc",
+    "tests/Ofdrw.Tests/FortyNinthTests.cs": "2129a1452ea1a7bb0f4bb4ea0585f06c2153f7b6a53501a31771ba9088f82b91",
+    "tests/Ofdrw.Tests/Program.cs": "bc6c1e93646e4d6e274f15b3d2049056797729952f3b422e9eadfc2fa9dc10c3"
+  },
+  "publishedOwnedDLLSHA256": {
+    "Ofdrw.Cli.dll": "19e81f990afb263d559735a0ec781d787d0562030cee40bc3387067d594a8d6c",
+    "Ofdrw.Converter.dll": "832244dfad1170db138bd18a6dd2f3beb5ed5f18e96fc215e2493781f88d4adb",
+    "Ofdrw.Core.dll": "0203083fe0579b0d33b6c496cbc41e7beb5e5fc8b4c1e233f132e251e4a38bd4",
+    "Ofdrw.Font.dll": "db18098ac90346b18cf373e8b6741b4e8cb6cd60fdd36edbdf866cdd8264b92d",
+    "Ofdrw.Graphics.dll": "ace1dd480e6693533ae90d97ce09976a1bf6ea5c8cc2793474df2b6d728946dd",
+    "Ofdrw.Imaging.dll": "af101ae382808a9b830a5a4c0e27ea3260cb85899bbe187392f09ad11b7c414a",
+    "Ofdrw.Layout.dll": "75797087f73ebd7d18c2db3df6a052f86129db952ea6a278a8161b5ea3e2b9cd",
+    "Ofdrw.Packaging.dll": "3258e962bfa35f34b85f6032048524a2d68797238430e894ec7eec733ed5b58c",
+    "Ofdrw.Reader.dll": "1667e5941fcceb002f02e441c2c885e2a609391b952ce184ea23d50d93b1a9b6",
+    "Ofdrw.Tool.dll": "11f3e155c7cc470536ab0e0fd0edde2ec25ae435c410c8131083baa35de87a1e",
+    "Ofdrw.Writer.dll": "89403d4cc70a9c5eb2279ddc797646d74b5e8f3aeb3cd11da3dbd7ee89cf573b"
+  },
+  "evidence": "final-verified/review-summary.json",
+  "controls": 18,
+  "negativeCLIControls": 13,
+  "independentMixedRuns": 9,
+  "independentVerticalAlignments": 3,
+  "supplementaryHanUTF16AndExactPDFUnicode": true,
+  "apiAtomicLateFailures": 4,
+  "apiSharedSpanAndHeaderBudgetFailures": 7,
+  "exactLimits": {
+    "sourceSpans": 2,
+    "sourceScalars": 5,
+    "emittedObjects": 9,
+    "emittedGlyphs": 9,
+    "emittedLines": 6,
+    "pages": 3
+  },
+  "snapshotAndRepeatBuildBytesExact": true,
+  "failedWriteStreamUnchanged": true,
+  "old48CompiledCellCtorDeconstructImageInitAndBytesExact": true,
+  "scope": "Bounded unshaped rich cells, complete cell-style/span inheritance, column width wrapping, measured common baselines and shared source/emitted limits; no broad rich/Canvas/table/layout/JavaAPI/ink/fullbackendvisual signoff",
+  "blockers": []
+}

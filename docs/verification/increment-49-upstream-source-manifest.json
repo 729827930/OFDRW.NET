@@ -1,0 +1,34 @@
+{
+  "baseline": "b44f127",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "mainJavaFiles": 570,
+  "statuses": {
+    "Partial": 129,
+    "Pending": 441
+  },
+  "selectedSourceHashes": {
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Paragraph.java": "177913f456f9ea90101d5f57cfb92a98b7b66e7d8618890327b464bcc7e23fd7",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Span.java": "5dd33a9045437f5c57aa8125421f0d61a3bc3c7824f3da1522189228940adba5",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtGlyph.java": "32ddf1919bbfa085de1a4c9facf35355ad49f35fc72d0dc8ab24674c47b44d15",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtLineBlock.java": "6945ff929c8d6652881553db744648b7d20994f7a179e5b4610933dd43e9cdcf",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/render/ParagraphRender.java": "8d61f20166de18f8a145d1053f2dd0fac8ac27510e22bc1d21e560979c13ed0e",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/Cell.java": "bdd13c5e708b92da6d00e6d674bce0ef5fd73dead38e37913592c1fb103b8349",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/CellContentDrawer.java": "780edf7c745f86dc9538c655b693c4eda7606dee6ee1dbfbbb72cf88e25bf08a"
+  },
+  "adapterSha256": "dbe496cc8123ea21124c3d775c38bf4e5678abab5488d649cf87a38e4e537b4f",
+  "inputHashes": {
+    "artifacts/local-increment-48/workflow-verified/source.ofd": "46222a84238fe26ddead542337fb95c712c13d373099cc3a0682bcdb4dc2f920",
+    "tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+    "artifacts/local-increment-48/research/owned-java-images/owned-two-color.png": "e2d8a35afe08bc34f564e71e40cc02c1400e4f226c8302969bf4c3279bdd3155"
+  },
+  "classpath": "Unchanged audited existing jars and fresh pinned increment47 original layout/font classes; no downloads.",
+  "retainedAdapter": {
+    "path": "docs/verification/increment-49-java-reference/RichOriginalReference.java",
+    "sha256": "dbe496cc8123ea21124c3d775c38bf4e5678abab5488d649cf87a38e4e537b4f"
+  },
+  "originalClassCompileManifest": "docs/verification/increment-47-upstream-source-manifest.json",
+  "currentRichFormReadAdapter": {
+    "path": "docs/verification/increment-49-java-reference/CurrentImageFormRead.java",
+    "sha256": "dd9ffd36071b705e1b8948e994eef42f09e4dd2d52a751e5115fb11537afaef4"
+  }
+}

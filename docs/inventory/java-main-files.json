@@ -7260,7 +7260,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/FlowDocument.cs",
-      "notes": "Automatic measured wrapping/pagination, first-line indent/spacing, KeepTogether with atomic infeasibility, and explicit managed orphan/widow minima across pages using suffix feasibility. Variable glyph ink heights tested; defaults preserve original archives. Widow/orphan are C# extensions absent in pinned Paragraph API. Rich mixed spans/floats/integral/full Java API parity pending.",
+      "notes": "Automatic measured wrapping/pagination, first-line indent/spacing, KeepTogether with atomic infeasibility, and explicit managed orphan/widow minima across pages using suffix feasibility. Variable glyph ink heights tested; defaults preserve original archives. Widow/orphan are C# extensions absent in pinned Paragraph API. Rich mixed spans/floats/integral/full Java API parity pending. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "target_symbols": [
         "FlowDocument",
         "ParagraphStyle"
@@ -7285,6 +7285,22 @@
             "Variable",
             "Impossible"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial."
@@ -7338,7 +7354,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/RichFlow.cs",
-      "notes": "Rich spans explicitly select embedded font, size, RGBA and nonnegative trailing letterSpacing; inherit paragraph defaults, cross-span wrapping and source scalar ranges. Common baseline/line bounds use hhea+outline extents. Java UTF16-char/AWT sizing differs; negative spacing, rich shaping, weight/italic/underline/span integrity/fallback and full API remain pending.",
+      "notes": "Rich spans explicitly select embedded font, size, RGBA and nonnegative trailing letterSpacing; inherit paragraph defaults, cross-span wrapping and source scalar ranges. Common baseline/line bounds use hhea+outline extents. Java UTF16-char/AWT sizing differs; negative spacing, rich shaping, weight/italic/underline/span integrity/fallback and full API remain pending. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "target_symbols": [
         "FlowSpan",
         "AddRichParagraph",
@@ -7363,6 +7379,22 @@
             "Bounds",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete. Increment11 licensed CJK/Liberation original fonts, independent metrics/regions/PDF/Java; new wide Splash1x still below.95. INCREMENT-11.md."
@@ -7433,7 +7465,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/FlowDocument.cs",
-      "notes": "Measured rune advances and conservative outline ink extents; Latin word/CJK preferred boundaries and explicit scalar fallback. Selected punctuation/NBSP constraints, no full UAX14 or language shaping.",
+      "notes": "Measured rune advances and conservative outline ink extents; Latin word/CJK preferred boundaries and explicit scalar fallback. Selected punctuation/NBSP constraints, no full UAX14 or language shaping. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "target_symbols": [
         "FlowDocument.Engine.Wrap"
       ],
@@ -7446,6 +7478,22 @@
             "Ink",
             "Unicode"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
@@ -7584,7 +7632,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/FlowDocument.cs",
-      "notes": "Increment47: Immutable text-cell style override and whole-cell minimum integrated into existing unsplit automatic table rows/header pagination. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
+      "notes": "Increment47: Immutable text-cell style override and whole-cell minimum integrated into existing unsplit automatic table rows/header pagination. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "target_symbols": [
         "FlowTableCell",
         "FlowDocument.AddStyledTable"
@@ -7626,6 +7674,22 @@
         {
           "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
           "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
@@ -7653,7 +7717,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/FlowDocument.cs",
-      "notes": "Increment47: Bounded per-cell explicit font/size/line-spacing/horizontal-alignment/RGBA and measured Top/Center/Bottom placement. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
+      "notes": "Increment47: Bounded per-cell explicit font/size/line-spacing/horizontal-alignment/RGBA and measured Top/Center/Bottom placement. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "target_symbols": [
         "FlowDocument.AddStyledTable",
         "TableTextStyle"
@@ -7695,6 +7759,22 @@
         {
           "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
           "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
@@ -8273,7 +8353,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Layout/RichFlow.cs",
-      "notes": "Selected inline text output semantics: one shared measured baseline, run font/size/color/alpha/deltas, alignment and safe row boundary; retained whole-line pagination instead of discarding overflow. hhea+ink sizing intentionally differs from Java maxSpanHeight/AWT. Weight/italic/underline/placeholder/opacities/full API remain pending.",
+      "notes": "Selected inline text output semantics: one shared measured baseline, run font/size/color/alpha/deltas, alignment and safe row boundary; retained whole-line pagination instead of discarding overflow. hhea+ink sizing intentionally differs from Java maxSpanHeight/AWT. Weight/italic/underline/placeholder/opacities/full API remain pending. Increment49: bounded FlowTableCell.Spans rich-text adapter reuses measured run wrapping at padded column inner width, shared baseline and row vertical alignment/minimum/header pagination. Null span Font/Size/Color inherit resolved cell style; shared atomic snapshots normalize CRLF across spans and count paragraph/cell/empty spans against existing MaxSpans; emitted repeated headers count runs/lines/glyphs/work. Rich requires empty Text/null Image; no mixed image/text, merged cells, row splitting, justification or new upstream Table/rich-Cell API claim. Java add(Span) own defaults, font-size/width-map line boxes, UTF16/LF and silent oversized-span dropping differ explicitly.31original controls retained, not renderer/fontmetric parity; no new status/dependency/font. See docs/verification/increment-49-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/EleventhTests.cs",
@@ -8285,6 +8365,22 @@
             "Policies",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyNinthTests.cs",
+          "test_functions": [
+            "Wrap",
+            "Styles",
+            "Empty",
+            "Atomic",
+            "Unsupported",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-49-upstream-rich-cell-evidence.json",
+          "scope": "31 actual original layout/model/image-precedence assertions with explicit width-map metric scope; no stub/ink claim."
         }
       ],
       "evidence_scope": "Bounded adaptation only; no reviewed full API parity. Increment11 licensed CJK/Liberation original fonts, independent metrics/regions/PDF/Java; new wide Splash1x still below.95. INCREMENT-11.md.",
