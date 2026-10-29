@@ -127,16 +127,17 @@
     "docs/inventory/migration-status.json": "757919f27f5e142bf61ff5a3f8f2b2676bca83a5d0a983d0b66ac21011291c59",
     "docs/inventory/modules.json": "ec732c349a890eea781ad1cb3df08cf71d4608da177bbb35bdc1e0b7d6e666c8",
     "scripts/preserve_pattern_precision_samples.py": "07c4a55af47f81ebf9805231c966f94b0e61ea0c4a476e95cacd108005107e2e",
-    "artifacts/local-increment-43/finalize-local.py": "a5c7189456b114d7663ba163e0b1263211a5cf5492f806e929427bcaf618decf",
+    "artifacts/local-increment-43/finalize-local.py": "5dbf64c3e483062cd64db3c1d93209ff0611361d884cf26c890f7c8657557458",
     "artifacts/local-increment-43/recover.py": "962396593aa2628e6b24145386f555311adb2ee44138adb15fcdb2114465e7f1",
     "samples/documents/pattern-precision/LICENSES.txt": "857db62879e05a991f791a7bd5035732feb5aa7595555133b886150e6169ddc8",
     "samples/documents/pattern-precision/README.md": "be783322ca4aad42c9fa5966e24840648e5f2e8e3c3895238f77d85f5f0d7f4e",
-    "samples/documents/pattern-precision/manifest.json": "3267a3ca88db1b107054aedfd711f0e68370d62e2d2a77dbc81202ae8dc62570",
+    "samples/documents/pattern-precision/manifest.json": "528b56779744d14595a8a0155c11471b6ff15bb867a4c3e53969844038fd1bac",
     "samples/documents/pattern-precision/minimal.ofd": "fca6a945acd73666a78fe31174483d0ecc35f84cc50394138728b14f2b4c19ca",
     "samples/documents/pattern-precision/minimal.pdf": "ac3a67f9493bfa199a54af65620cc732cbe5ee05b82c05cdc535383621a23946",
-    "samples/documents/pattern-precision/original70.csv": "6ba6835d5a2281870d1e73a44b9a66e9c8e23949890ecd98832a0d2a6ca476bd",
+    "samples/documents/pattern-precision/original70.csv": "f1f06769498c7420913bdcc21cea7664e2d2ab71c527c2107fb7466a88a07755",
     "samples/documents/pattern-precision/quarter-native.png": "4ec0caedff178618b2e66aa678ecf7408f173608a1f321dc9d82d165a87fc63b",
-    "samples/documents/pattern-precision/source-native.png": "c09c944b5c77803c6452a84f30d25391eeafb1d497a276605bca70f0397f54bc"
+    "samples/documents/pattern-precision/source-native.png": "c09c944b5c77803c6452a84f30d25391eeafb1d497a276605bca70f0397f54bc",
+    "artifacts/local-increment-43/push-verified.py": "697b92e30fbd918599bbf54a8861d07ee105326b8f278376533808e60bf4263b"
   },
   "evidenceSHA256": {
     "independent/runtime-review.json": "d6c0e55ec34e3fe59f876fb06d70e443339bf3538ae840929ab03fbc0336fcb8",
@@ -187,5 +188,29 @@
     "Canonical placed frame exactness does not recover arbitrary lexical hierarchy precision already lost.",
     "14modules0Complete/7Partial/7Pending and570file mappings123Partial/447Pending/0Complete; no full library/Windows/macOS/GUI/PDFUA claim.",
     "No runtime/docs/helper modification by reviewer; only ignored independent evidence written; no commit/push, business repositories, credentials or services accessed."
-  ]
+  ],
+  "normalizationCorrection": {
+    "firstLocalCommit": "d0f6254f4f080c9eb045185d1873beaac2378fc5",
+    "issue": "Git normalized CSV to LF while public manifest still described CRLF working bytes; initial archive validation correctly stopped.",
+    "canonicalCSVBytes": 3182,
+    "canonicalCSVSHA256": "f1f06769498c7420913bdcc21cea7664e2d2ab71c527c2107fb7466a88a07755",
+    "newlineOnlyCorrectionVerifiedAgainstInitialCommittedCSV": true,
+    "parsedCSVRowsAndAllReferenceValuesUnchanged": true,
+    "allSevenPublicManifestPayloadBytesAndHashesVerified": true,
+    "normalFollowupCommitExpected": true,
+    "noAmendOrReset": "Revised finalizer requires staged corrections, selects metadata followup message for initial commit, makes ordinary commit; no empty duplicate commit or rewritten history."
+  },
+  "deliveryHelperReview": {
+    "staticReviewOnly": true,
+    "executed": false,
+    "soleRepositoryId": "1436840184",
+    "requiresPrivateRepositoryProof": true,
+    "requiresExactOriginal9fRemoteAndAncestry": true,
+    "requiresRecovery519Original60And9480ROIAndPostReview": true,
+    "attemptRecordedBeforeSingleOrdinaryPush": true,
+    "noForceOrBlindRetry": true,
+    "freshCloneAllTrackedAndSourceZIPAndSevenSampleHashes": true,
+    "remainingExecution": "Only parent may execute after operational recovery/post-review; this is no delivery outcome claim.",
+    "freshCloneSevenSampleManifestSizesAlsoChecked": true
+  }
 }
