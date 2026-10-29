@@ -59,7 +59,11 @@ public sealed class CompositeGraphicUnit
                 case"TextCode":Check(e,"X Y DeltaX DeltaY","",true);break;
                 case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");break;
                 case"AbbreviatedData":case"Glyphs":Check(e,"","",true);break;
-                case"FillColor":case"StrokeColor":Check(e,"Value Index ColorSpace Alpha","");break;
+                case"FillColor":case"StrokeColor":
+                    if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Vector axial paint requires inline Path fill.");_=AxialShading.ParseColor(e);}else Check(e,"Value Index ColorSpace Alpha","");break;
+                case"AxialShd":if(e.Parent?.Name!=OfdXml.Namespace+"FillColor")throw new NotSupportedException("Axial outside fill.");Check(e,"StartPoint EndPoint MapType Extend","Segment");break;
+                case"Segment":if(e.Parent?.Name!=OfdXml.Namespace+"AxialShd")throw new NotSupportedException("Segment outside axial.");Check(e,"Position","Color");break;
+                case"Color":if(e.Parent?.Name!=OfdXml.Namespace+"Segment")throw new NotSupportedException("Color outside Segment.");Check(e,"Value ColorSpace Alpha","");break;
                 case"Clips":Check(e,"TransFlag","Clip");break;
                 case"Clip":Check(e,"","Area");break;
                 case"Area":Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Composite clip Area requires one shape.");break;

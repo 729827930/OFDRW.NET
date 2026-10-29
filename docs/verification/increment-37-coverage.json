@@ -1,0 +1,17 @@
+{
+  "actualModules": 14,
+  "moduleStatusCounts": {
+    "Complete": 0,
+    "Partial": 7,
+    "Pending": 7
+  },
+  "mainSourceFiles": 570,
+  "sourceFileStatusCounts": {
+    "Complete": 0,
+    "Partial": 120,
+    "Pending": 450
+  },
+  "newPartialSourceFiles": 4,
+  "existingPartialRowsExtended": 3,
+  "noModuleAPIOrFeaturePercentage": true
+}

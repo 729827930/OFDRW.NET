@@ -124,7 +124,7 @@ public static class OfdMerger
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
-                        var model=context.Reader.GetPage(number,context.Index);_=context.Reader.GetRenderableSequence(number,context.Index);var allSourceLinks=context.Reader.GetPageLinks(number,context.Index);
+                        var model=context.Reader.GetPage(number,context.Index);foreach(var scene in context.Reader.GetRenderableSequence(number,context.Index))foreach(var graphic in scene.Layer.Objects)if(graphic.Style.FillColor is{IsBasic:false})_=scene.ResolvePaintStyle(graphic);var allSourceLinks=context.Reader.GetPageLinks(number,context.Index);
                         if(allSourceLinks.Count>4096-linkInstances)throw new InvalidDataException("Merge expanded link instance budget exceeds4096.");linkInstances+=allSourceLinks.Count;
                         var sourceLinks=allSourceLinks.Where(l=>!l.IsTemplate).ToArray();var area=context.Reader.GetPageArea(number,context.Index);_=context.Reader.GetPageBox(number,context.Index);
                         var path=$"Doc_0/Pages/Page_{pages.Count}/Content.xml";var page=CopyPage(context,model,context.Reader.GetPagePath(number,context.Index),context.Reader.GetPageResources(number,context.Index),area,false);
@@ -269,7 +269,11 @@ public static class OfdMerger
                 foreach(var resource in group.Elements())Resource(resource);
             }
         }
-        private void Color(XElement e)=>Check(e,"Value Index ColorSpace Alpha","");
+        private void Color(XElement e)
+        {
+            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject")throw new NotSupportedException("Merge axial paint requires inline Path fill.");_=AxialShading.ParseColor(e);}
+            else Check(e,"Value Index ColorSpace Alpha","");
+        }
         private void Resource(XElement e)
         {
             switch(e.Name.LocalName)
@@ -293,7 +297,7 @@ public static class OfdMerger
             foreach(var e in xml.DescendantsAndSelf())
             {
                 if(objects&&e.Attribute("ID")is{}own)own.Value=Next().ToString();
-                if(e.Name.LocalName is "FillColor"or"StrokeColor"&&e.Attribute("ColorSpace")==null&&defaultCs is{}cs)e.SetAttributeValue("ColorSpace",cs);
+                if(!e.HasElements&&(e.Name.LocalName is "FillColor"or"StrokeColor"||e.Name==OfdXml.Namespace+"Color"&&e.Parent?.Name==OfdXml.Namespace+"Segment")&&e.Attribute("ColorSpace")==null&&defaultCs is{}cs)e.SetAttributeValue("ColorSpace",cs);
                 foreach(var attr in e.Attributes().Where(a=>a.Name.Namespace==XNamespace.None&&a.Name.LocalName is "Font"or"ResourceID"or"DrawParam"or"Relative"or"ColorSpace").ToArray())attr.Value=Reference(catalog,scope,e,attr.Name.LocalName,attr.Value).ToString();
             }
         }
@@ -409,6 +413,9 @@ public static class OfdMerger
                     case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");Unique(e,"Glyphs");break;
                     case"AbbreviatedData":case"Glyphs":Check(e,"","");break;
                     case"FillColor":case"StrokeColor":Color(e);break;
+                    case"AxialShd":Check(e,"StartPoint EndPoint MapType Extend","Segment");break;
+                    case"Segment":Check(e,"Position","Color");break;
+                    case"Color":if(e.Parent?.Name!=OfdXml.Namespace+"Segment")throw new NotSupportedException("Merge Color outside axial Segment.");Check(e,"Value ColorSpace Alpha","");break;
                     case"Clips":Check(e,"TransFlag","Clip");break;
                     case"Clip":Check(e,"","Area");break;
                     case"Region":_=OfdLinkRegion.Parse(e);break;

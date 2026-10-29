@@ -79,6 +79,9 @@ public sealed class OfdColor
         Alpha = element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255;
         ColorSpace = element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null;
     }
+    public static OfdColor FromAxial(AxialShading shading,byte alpha=255)
+    {ArgumentNullException.ThrowIfNull(shading);return new OfdColor(OfdXml.Element("FillColor",new XAttribute("Alpha",alpha),shading.ToXml()));}
+    public AxialShading ReadAxial()=>complex!=null?AxialShading.ParseColor(complex):throw new NotSupportedException("This color is basic, not axial paint.");
     internal static int[] ParseChannels(string text)
     {
         // Every supported device space has at most four channels; do not split an

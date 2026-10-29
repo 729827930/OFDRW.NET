@@ -1,0 +1,20 @@
+{
+  "phase": 37,
+  "boundedRuntimeChecksPassedSoFar": true,
+  "actualWriterGuardReplayed": true,
+  "writerCases": 10,
+  "atomicRefusals": 7,
+  "apiAssertions": 117,
+  "independentNativeFractionCentres": 16,
+  "actualPDFShadingUses": 4,
+  "badDefaultSourceCSMergeNoOutputRefusals": 3,
+  "validDefaultCSMergeNativeByteExact": true,
+  "rawIndependentDiagnosticCompleted": true,
+  "rawIndependentVisualPassed": false,
+  "rawTolerance": 0,
+  "beforeCurrentProbeManifest": "minimal-replay-manifest.json",
+  "remainingReviewWork": [
+    "finaldocs/helper/hashreview"
+  ],
+  "fullLibraryVisualAcceptancePassed": false
+}

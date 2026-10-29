@@ -79,13 +79,29 @@ public sealed class FixedDocumentBuilder
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
     internal bool HasImage(OfdId id) => media.Any(m => m.Id == id && m.Type == "Image");
     internal bool HasTemplate(OfdId id) => templates.Any(t => t.Definition.Id == id);
-    internal void ValidateStyle(GraphicStyle? style)
+    internal void ValidateStyle(GraphicStyle? style,bool allowAxialFill=false)
     {
         if (style?.DrawParameter is { } id && !drawingParameters.ContainsKey(id))
             throw new ArgumentException("Drawing parameter must belong to this document.", nameof(style));
         foreach (var color in new[] { style?.FillColor, style?.StrokeColor }.OfType<OfdColor>())
         {
-            if (!color.IsBasic) throw new NotSupportedException("Generating pattern/gradient colors is not implemented.");
+            if (!color.IsBasic)
+            {
+                if(!allowAxialFill||!ReferenceEquals(color,style!.FillColor))throw new NotSupportedException("Generating gradients is limited to inline Path fill.");
+                if(color.ColorSpace is{}outer)
+                {
+                    if(!colorSpaces.TryGetValue(outer,out var outerXml))throw new ArgumentException("Outer axial color space must belong to this document.");var outerSpace=ColorSpaceDefinition.Parse(outerXml);
+                    if(outerSpace.Type!=DeviceColorSpace.RGB||outerSpace.BitsPerComponent!=8||outerSpace.Palette.Count!=0||outerSpace.Profile!=null)throw new NotSupportedException("Outer axial space requires direct RGB8.");
+                }
+                var matrix=style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
+                if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
+                var axial=color.ReadAxial();foreach(var stop in new[]{axial.First,axial.Last})
+                {
+                    var endpoint=stop.ColorSpace is{}sid?colorSpaces.TryGetValue(sid,out var resource)?ColorSpaceDefinition.Parse(resource):throw new ArgumentException("Axial stop color space must belong to this document."):new ColorSpaceDefinition();
+                    if(endpoint.Type!=DeviceColorSpace.RGB||endpoint.BitsPerComponent!=8||endpoint.Palette.Count!=0||endpoint.Profile!=null)throw new NotSupportedException("Axial stops require direct RGB8.");endpoint.ValidateValues(stop.Values!);
+                }
+                continue;
+            }
             var space = color.ColorSpace is { } cs ? colorSpaces.TryGetValue(cs, out var xml) ? ColorSpaceDefinition.Parse(xml)
                 : throw new ArgumentException("Color space must belong to this document.", nameof(style)) : new ColorSpaceDefinition();
             var values = color.Values ?? (color.Index is { } index ? index < space.Palette.Count ? space.Palette[index] : throw new InvalidDataException("Palette index out of range.") : new int[space.Components]);
@@ -280,7 +296,7 @@ public sealed class FixedPageBuilder
         RgbColor? strokeColor = null, RgbColor? fillColor = null, GraphicStyle? style = null, bool evenOdd = false)
     {
         ArgumentNullException.ThrowIfNull(path);
-        document.ValidateStyle(style);
+        document.ValidateStyle(style,allowAxialFill:true);
         objects.Add(new PathObject(document.NextId(), boundary, path, stroke, fill, strokeColor, fillColor, evenOdd, style).ToXml());
         return this;
     }

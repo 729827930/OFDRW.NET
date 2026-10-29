@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "cleanEmptyPath": true,
+  "sevenOutputsByteExact": true,
+  "manifestPayloadsVerified": true,
+  "checks": [
+    {
+      "command": [
+        "create-axial-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/simple.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "inspect-paints",
+        "/workspace/OFDRW.NET/samples/documents/axial/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/axial/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/source.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/axial/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/axial/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/axial/object-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/object-edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/axial/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/object-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/object-edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/axial/source.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-37/readme-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "fullLibraryVisualAcceptancePassed": false
+}

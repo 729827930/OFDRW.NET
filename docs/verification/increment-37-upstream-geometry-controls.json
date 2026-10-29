@@ -1,0 +1,263 @@
+{
+  "method": "Own Fraction equations; no product/reference renderer executed.",
+  "localAxisProjection": {
+    "start": [
+      0,
+      0
+    ],
+    "end": [
+      10,
+      10
+    ],
+    "sample": [
+      10,
+      0
+    ],
+    "localParameter": "1/2"
+  },
+  "nonuniformTransformCounterexample": {
+    "matrixRowVector": [
+      2,
+      0,
+      0,
+      1,
+      30,
+      40
+    ],
+    "worldSample": [
+      "50",
+      "40"
+    ],
+    "wrongWorldEuclideanProjection": "4/5",
+    "correctInverseThenLocalProjection": "1/2",
+    "conclusion": "Transform axis and point then Euclidean-project is wrong under nonuniform/sheared CTM; invert full local-to-device matrix before projecting."
+  },
+  "directExtendSamples": [
+    {
+      "parameter": "-1/4",
+      "extend": 0,
+      "painted": false,
+      "rgbExact": null
+    },
+    {
+      "parameter": "-1/4",
+      "extend": 1,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "-1/4",
+      "extend": 2,
+      "painted": false,
+      "rgbExact": null
+    },
+    {
+      "parameter": "-1/4",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "0",
+      "extend": 0,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "0",
+      "extend": 1,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "0",
+      "extend": 2,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "0",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "255",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "parameter": "1/4",
+      "extend": 0,
+      "painted": true,
+      "rgbExact": [
+        "765/4",
+        "0",
+        "255/4"
+      ]
+    },
+    {
+      "parameter": "1/4",
+      "extend": 1,
+      "painted": true,
+      "rgbExact": [
+        "765/4",
+        "0",
+        "255/4"
+      ]
+    },
+    {
+      "parameter": "1/4",
+      "extend": 2,
+      "painted": true,
+      "rgbExact": [
+        "765/4",
+        "0",
+        "255/4"
+      ]
+    },
+    {
+      "parameter": "1/4",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "765/4",
+        "0",
+        "255/4"
+      ]
+    },
+    {
+      "parameter": "1/2",
+      "extend": 0,
+      "painted": true,
+      "rgbExact": [
+        "255/2",
+        "0",
+        "255/2"
+      ]
+    },
+    {
+      "parameter": "1/2",
+      "extend": 1,
+      "painted": true,
+      "rgbExact": [
+        "255/2",
+        "0",
+        "255/2"
+      ]
+    },
+    {
+      "parameter": "1/2",
+      "extend": 2,
+      "painted": true,
+      "rgbExact": [
+        "255/2",
+        "0",
+        "255/2"
+      ]
+    },
+    {
+      "parameter": "1/2",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "255/2",
+        "0",
+        "255/2"
+      ]
+    },
+    {
+      "parameter": "1",
+      "extend": 0,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    },
+    {
+      "parameter": "1",
+      "extend": 1,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    },
+    {
+      "parameter": "1",
+      "extend": 2,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    },
+    {
+      "parameter": "1",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    },
+    {
+      "parameter": "5/4",
+      "extend": 0,
+      "painted": false,
+      "rgbExact": null
+    },
+    {
+      "parameter": "5/4",
+      "extend": 1,
+      "painted": false,
+      "rgbExact": null
+    },
+    {
+      "parameter": "5/4",
+      "extend": 2,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    },
+    {
+      "parameter": "5/4",
+      "extend": 3,
+      "painted": true,
+      "rgbExact": [
+        "0",
+        "0",
+        "255"
+      ]
+    }
+  ],
+  "selectedInterpolation": "Linear interpolation of encoded RGB8 endpoint channels, supported by pinned PDFBox FunctionType2 N1. Final pixel conversion uses existing high-precision renderer policy; no new gamma/rounding normative claim.",
+  "sampleFormula": "t=dot(pLocal-start,end-start)/dot(end-start,end-start); reject zero/nonfinite axis; Extend gates before clamp; C=(1-clamp(t))*C0+clamp(t)*C1."
+}

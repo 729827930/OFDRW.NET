@@ -50,6 +50,7 @@ public static class PageRasterizer
         internal readonly Dictionary<GraphicObject,PathData> Paths=[];
         internal readonly Dictionary<GraphicObject,List<List<List<Point>>>> TextPaths=[];
         internal readonly Dictionary<GraphicObject,ClipPlan> Clips=[];
+        internal readonly Dictionary<(SceneLayer,GraphicObject),ResolvedPaintStyle> Paints=[];
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
@@ -100,7 +101,7 @@ public static class PageRasterizer
             foreach(var source in state.Sources)
                 foreach(var graphic in source.Layer.Objects)
                 {
-                    Charge();if(source.Layer.DrawParameter is{}layerPen)ValidateParameters(source.Resources,layerPen);if(graphic.Style.DrawParameter is{}ownPen)ValidateParameters(source.Resources,ownPen);var style=source.ResolveStyle(graphic);if(!style.Visible)continue;
+                    Charge();if(source.Layer.DrawParameter is{}layerPen)ValidateParameters(source.Resources,layerPen);if(graphic.Style.DrawParameter is{}ownPen)ValidateParameters(source.Resources,ownPen);if(!state.Paints.TryGetValue((source,graphic),out var paint)){paint=source.ResolvePaintStyle(graphic);state.Paints.Add((source,graphic),paint);}var style=paint.Style;if(!style.Visible)continue;
                     var xml=graphic.ToXml();var boundary=graphic.Boundary??throw new InvalidDataException("Graphic has no Boundary.");
                     var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,boundary.X,boundary.Y));
                     var clip=CompileClip(source.Resources,graphic,boundary,graphic.Style.Transform);
@@ -118,7 +119,7 @@ public static class PageRasterizer
                             if(Bool(xml,"Fill",false))
                             {
                                 if(!state.FillPaths.TryGetValue(graphic,out var contours)){contours=Flatten(commands,p=>matrix.Transform(p),Device);state.FillPaths.Add(graphic,contours);}
-                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd");
+                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd",paint.AxialFill,matrix);
                             }
                             if(Bool(xml,"Stroke",true))
                             {
@@ -328,11 +329,18 @@ public static class PageRasterizer
         }
         private static Point Mid(Point a,Point b)=>new((a.X+b.X)/2,(a.Y+b.Y)/2);
         private static double Distance(Point p,Point a,Point b){var dx=b.X-a.X;var dy=b.Y-a.Y;var n=dx*dx+dy*dy;if(n==0)return Math.Sqrt((p.X-a.X)*(p.X-a.X)+(p.Y-a.Y)*(p.Y-a.Y));var t=Math.Clamp(((p.X-a.X)*dx+(p.Y-a.Y)*dy)/n,0,1);return Math.Sqrt(Math.Pow(p.X-a.X-t*dx,2)+Math.Pow(p.Y-a.Y-t*dy,2));}
-        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd)
+        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd,ResolvedAxialShading? axial=null,AffineMatrix matrix=default)
         {
+            var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
+            if(axial!=null&&(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12))throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
             Scan(contours,evenOdd,(y,first,last)=>
             {
-                Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))Blend(x,y,color,opacity);});
+                Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))
+                {
+                    if(axial==null){Blend(x,y,color,opacity);continue;}
+                    Charge(3);var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
+                    if(axial.Sample(local,out var red,out var green,out var blue))BlendContinuous(x,y,red,green,blue,opacity);
+                }});
             });
         }
         private void Scan(List<List<Point>>contours,bool evenOdd,Action<int,int,int> paint)
@@ -367,6 +375,11 @@ public static class PageRasterizer
             if(product==0)return;var at=(y*w+x)*3;
             if(product==OpacityMath.ProductScale){pixels[at]=color.Red;pixels[at+1]=color.Green;pixels[at+2]=color.Blue;return;}
             var alpha=OpacityMath.Normalize(product);pixels[at]+=(color.Red-pixels[at])*alpha;pixels[at+1]+=(color.Green-pixels[at+1])*alpha;pixels[at+2]+=(color.Blue-pixels[at+2])*alpha;
+        }
+        private void BlendContinuous(int x,int y,double red,double green,double blue,int product)
+        {
+            if(product==0)return;var at=(y*w+x)*3;var alpha=OpacityMath.Normalize(product);
+            pixels[at]+=(red-pixels[at])*alpha;pixels[at+1]+=(green-pixels[at+1])*alpha;pixels[at+2]+=(blue-pixels[at+2])*alpha;
         }
         private PngImage LoadImage(ResourceCatalog resources,OfdId id)
         {

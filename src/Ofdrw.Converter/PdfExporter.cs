@@ -58,6 +58,7 @@ public static class PdfExporter
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
+        private readonly Dictionary<ResolvedAxialShading,(string Name,int Id)> shadings=[];
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
@@ -102,6 +103,7 @@ public static class PdfExporter
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
             var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
             foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{linkAnnotations.GetValueOrDefault(page.Page,"")} >>");
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
@@ -154,7 +156,7 @@ public static class PdfExporter
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
             foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);
-            var style=source.ResolveStyle(graphic);if(!style.Visible)return;var box=graphic.Boundary??throw new InvalidDataException("PDF graphic lacks Boundary.");
+            var paint=source.ResolvePaintStyle(graphic);var style=paint.Style;if(!style.Visible)return;var box=graphic.Boundary??throw new InvalidDataException("PDF graphic lacks Boundary.");
             var prefixStart=output.Length;
             output.AppendLine($"q {N(box.X)} {N(box.Y)} {N(box.Width)} {N(box.Height)} re W n");
             Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);
@@ -169,7 +171,18 @@ public static class PdfExporter
                     if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF Path requires one AbbreviatedData.");
                     Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
                     var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
-                    output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
+                    if(paint.AxialFill is{}axial)
+                    {
+                        var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
+                        if(fill)
+                        {
+                            // Keep the path clip local to this shading, so its solid stroke is independent.
+                            output.AppendLine("n q");AppendPath(output,data);output.AppendLine(evenOdd?"W* n":"W n");output.AppendLine($"/{Shading(axial)} sh Q");
+                            if(stroke){AppendPath(output,data);output.AppendLine("S");}
+                        }
+                        else output.AppendLine(stroke?"S":"n");
+                    }
+                    else output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
                 case "TextObject":
                     if(Bool(xml,"Stroke",false)||!Bool(xml,"Fill",true))throw new NotSupportedException("PDF text requires filled, unstroked glyphs in this Type3 subset.");
                     var run=fonts.Layout(source.Resources,xml);
@@ -208,6 +221,13 @@ public static class PdfExporter
                     var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
             }
             output.AppendLine("Q");
+        }
+        private string Shading(ResolvedAxialShading axial)
+        {
+            if(shadings.TryGetValue(axial,out var found))return found.Name;
+            if(shadings.Count==4096)throw new InvalidDataException("PDF axial paint count exceeds4096.");Charge(32);
+            var function=file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(axial.First)}] /C1 [{Color(axial.Last)}] /N 1 >>");
+            var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [{N(axial.Start.X)} {N(axial.Start.Y)} {N(axial.End.X)} {N(axial.End.Y)}] /Domain [0 1] /Function {function} 0 R /Extend [{((axial.Extend&1)!=0?"true":"false")} {((axial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(axial,(name,id));return name;
         }
         private void ValidateParameters(ResourceCatalog resources,OfdId id)
         {

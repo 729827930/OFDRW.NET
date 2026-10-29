@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "sameProbeAssemblySHA256": "cde4c084700c917470fc717850aa997ecbc059f6087bda30549a0ee7eb24cee5",
+  "sameProbeBinaryBeforeCurrent": true,
+  "currentCohort": "artifacts/local-increment-37/packaged-guarded/published",
+  "cases": [
+    {
+      "name": "missing",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "ArgumentException: Outer axial color space must belong to this document.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "wrong-kind",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "ArgumentException: Outer axial color space must belong to this document.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "gray",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "NotSupportedException: Outer axial space requires direct RGB8.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "rgb16",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "NotSupportedException: Outer axial space requires direct RGB8.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "palette",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "NotSupportedException: Outer axial space requires direct RGB8.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "valid-rgb8",
+      "writerAccepted": true,
+      "readerPaintAccepted": true,
+      "error": null,
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": false,
+      "expectedWriterAccepts": true
+    },
+    {
+      "name": "no-outer",
+      "writerAccepted": true,
+      "readerPaintAccepted": true,
+      "error": null,
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": false,
+      "expectedWriterAccepts": true
+    },
+    {
+      "name": "singular",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "NotSupportedException: Axial paint requires a stable invertible object CTM.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "near-singular",
+      "writerAccepted": false,
+      "readerPaintAccepted": false,
+      "error": "NotSupportedException: Axial paint requires a stable invertible object CTM.",
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": true,
+      "expectedWriterAccepts": false
+    },
+    {
+      "name": "valid-shear",
+      "writerAccepted": true,
+      "readerPaintAccepted": true,
+      "error": null,
+      "readerError": null,
+      "rejectedWriterBytesUnchanged": false,
+      "expectedWriterAccepts": true
+    }
+  ],
+  "badCSBeforeAcceptedFreshPaintRejected": 5,
+  "badCSAfterRejectedBeforeID": 5,
+  "badCTMAfterRejectedBeforeID": 2,
+  "threeValidControlsAccepted": true,
+  "noStateChangeForAllSevenRefusals": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

@@ -1,0 +1,21 @@
+{
+  "actualPDFExportCommands": 31,
+  "comparisonBaseline": "Verified increment36 current exported PDFs",
+  "wholePDFBytesExact": 31,
+  "all31Current37VsVerified36PDFBytesExact": true,
+  "all31IndependentPypdfNonAlphaAndAlphaCategoriesExact": true,
+  "actualNativeRenderCommands": 9,
+  "nativeSourcePages": 4,
+  "nativeEditedPages": 5,
+  "nativeRGBBuffersExact": 9,
+  "nativePNGFilesByteExact": 9,
+  "nativeReferenceOFDAndPNGFilesVerifiedAgainst36ArchiveManifest": 11,
+  "old36HistoryAuditManifestFilesVerifiedUnchanged": 102,
+  "trackedSampleFilesUnchanged": 218,
+  "new37GradientSamplesPartOfThisAudit": false,
+  "allHistoricalRuntimeBytesAcrossVersionsClaimed": false,
+  "fullHistoricalNativeReplayClaimed": false,
+  "original36VsFrozen35PrecisionDifferencesErased": false,
+  "originalFailedVisualGatesRetargeted": false,
+  "fullLibraryVisualAcceptancePassed": false
+}

@@ -1,0 +1,33 @@
+{
+  "phase": 37,
+  "stage": "initial actual before proof and independent rawPDFdiagnostic; final guarded replay pending",
+  "writerBefore": {
+    "cases": 10,
+    "fiveInvalidOuterCSAcceptedAndFreshPaintRejected": 5,
+    "report": "writer-before/writer-outer.json",
+    "validRGB8NoOuterShearAccepted": true,
+    "singularGeometryAcceptanceRecordedSeparately": true
+  },
+  "rawIndependent": {
+    "diagnosticCompleted": true,
+    "passed": false,
+    "report": "raw-axial/raw-axial.json",
+    "sameLocalWorldRepresentationsByteExact": true,
+    "allActualDimensionsRequested": true,
+    "at160x80": {
+      "cairo": 1,
+      "splash-system": 3,
+      "splash-path": 3
+    },
+    "at156x78": {
+      "cairo": 0,
+      "splash-system": 3,
+      "splash-path": 3
+    },
+    "unchangedTolerance": 0,
+    "noCompensationOrClaimedInternalAlgorithm": true
+  },
+  "fullLibraryVisualAcceptancePassed": false,
+  "currentGuardedRuntimeReviewPending": true,
+  "reviewerProductGitNetworkWrites": false
+}
