@@ -28,7 +28,9 @@ def rewrite(source,target,fontdata=None,names=None,family=None):
      if family is not None:f.set('FamilyName',family)
      if fontdata is not None:f.find(q+'FontFile').text='/shared-cjk.otc'
     data=E.tostring(x,encoding='utf-8',xml_declaration=True)
-   out.writestr(entry.filename,data)
+   # Preserve each existing member's metadata as well as its content. Passing
+   # only its filename would inject the current clock into every rewritten OFD.
+   out.writestr(entry,data)
   if fontdata is not None:
    entry=zipfile.ZipInfo('shared-cjk.otc',(1980,1,1,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED;out.writestr(entry,fontdata)
 def texts(path):

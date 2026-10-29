@@ -16,7 +16,7 @@
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/preview.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/preview.png"
       ],
       "exitCode": 0,
       "stderr": ""
@@ -25,7 +25,7 @@
       "command": [
         "convert-pdf",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/source.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/source.pdf"
       ],
       "exitCode": 0,
       "stderr": ""
@@ -34,7 +34,7 @@
       "command": [
         "edit-ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/edit.json",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/edited.ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/source.ofd"
       ],
       "exitCode": 0,
@@ -43,8 +43,8 @@
     {
       "command": [
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/edited.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/edited.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/edited.pdf"
       ],
       "exitCode": 0,
       "stderr": ""
@@ -53,7 +53,7 @@
       "command": [
         "edit-ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/replace.json",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/replaced.ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/source.ofd"
       ],
       "exitCode": 0,
@@ -62,8 +62,8 @@
     {
       "command": [
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/replaced.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/replaced.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/replaced.pdf"
       ],
       "exitCode": 0,
       "stderr": ""
@@ -71,7 +71,7 @@
     {
       "command": [
         "merge-ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/merged.ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/source.ofd",
         "/workspace/OFDRW.NET/samples/documents/embedded-collection/source.ofd"
       ],
@@ -81,8 +81,8 @@
     {
       "command": [
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/merged.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/merged.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/merged.pdf"
       ],
       "exitCode": 0,
       "stderr": ""
@@ -110,14 +110,14 @@
     "merged.ofd": "d0fd44835033b3076a2c371166866e0d843bbbb48ac0e9ed5151ff25acd428df",
     "merged.pdf": "369401ca2bc5e86f947b5a855884336d5568167f6dfb01d615ae4c879764d2bd"
   },
-  "sourceOFDsha256": "79258ed41d306df9061ae1c9ef3db2ccd520590d9a01fe151fa0fd18856ecdb1",
-  "sampleManifestSHA256": "3219a64839df1ce63446b1c29c50085541d1f97c53b7184b8e68c9277a9719a9",
+  "sourceOFDsha256": "63f07921b58eea84cdf70303adbf68e569f2f92b4abaf32a9345f0971f938787",
+  "sampleManifestSHA256": "2b0ccd8df2208ff2b376cef5a9371a27d6dbdcdc6b544ff687b3be869039de6a",
   "emptyPATH": true,
   "functionalReplayOnly": true,
   "fullLibraryVisualAcceptancePassed": false,
   "sdkInvoked": false,
   "environment": {
-    "PATH": "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-delivery/empty-path",
+    "PATH": "/workspace/OFDRW.NET/artifacts/local-increment-55/readme-deterministic/empty-path",
     "DOTNET_ROOT": "/workspace/.toolchains/dotnet",
     "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
     "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",

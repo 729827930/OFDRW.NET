@@ -20,7 +20,7 @@
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/assets/font-loader-source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/synthetic.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/synthetic.pdf",
         "--flatten-annotations"
       ],
       "exitCode": 0,
@@ -35,7 +35,7 @@
         "1",
         "400",
         "320",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/synthetic.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/synthetic.png"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -45,7 +45,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -55,7 +55,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -65,8 +65,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -76,7 +76,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/narrow.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -86,7 +86,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/narrow.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -96,8 +96,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/narrow.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/narrow.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -107,11 +107,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.png"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -122,8 +122,8 @@
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "edit-ofd",
         "/workspace/OFDRW.NET/artifacts/local-increment-55/baseline54/edit.json",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -133,8 +133,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/edited.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -144,11 +144,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/edited.ofd",
         "2",
         "260",
         "240",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/rotated.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/rotated.png"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -159,8 +159,8 @@
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "edit-ofd",
         "/workspace/OFDRW.NET/artifacts/local-increment-55/baseline54/replace.json",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -170,8 +170,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/replaced.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -181,9 +181,9 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "merge-ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/narrow.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -193,8 +193,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -204,11 +204,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.png"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -218,7 +218,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/merged.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -228,18 +228,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/repeated.pdf"
-      ],
-      "exitCode": 0,
-      "expectedExitCode": 0,
-      "stderr": ""
-    },
-    {
-      "command": [
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
-        "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/case.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/repeated.pdf"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -249,7 +239,17 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/family.ofd"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/case.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/family.ofd"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -259,8 +259,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/unknown.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/unknown.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -270,11 +270,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/unknown.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/unknown.png"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -284,8 +284,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/cached-alias.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/cached-alias.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -295,11 +295,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/cached-alias.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/cached-alias.png"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -309,8 +309,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/fuzzy.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/fuzzy.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -320,11 +320,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/fuzzy.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/fuzzy.png"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -334,8 +334,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/control.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/control.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -345,11 +345,11 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "render",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/control.ofd",
         "1",
         "240",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.png"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/control.png"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -359,7 +359,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
         "0"
       ],
       "exitCode": 1,
@@ -370,7 +370,7 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "inspect-fonts",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
         "2147483648"
       ],
       "exitCode": 1,
@@ -381,8 +381,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/corrupt.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/corrupt.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/corrupt.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/corrupt.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -392,8 +392,8 @@
       "command": [
         "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
         "convert-pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/protected.pdf"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/protected.pdf"
       ],
       "exitCode": 1,
       "expectedExitCode": 1,
@@ -408,8 +408,8 @@
         "240",
         "-scale-to-y",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/pdftocairo"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/pdftocairo"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -424,8 +424,8 @@
         "240",
         "-scale-to-y",
         "260",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf",
-        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/pdftoppm"
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/pdftoppm"
       ],
       "exitCode": 0,
       "expectedExitCode": 0,
@@ -433,7 +433,7 @@
     }
   ],
   "environment": {
-    "PATH": "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/empty-path",
+    "PATH": "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-deterministic/empty-path",
     "DOTNET_ROOT": "/workspace/.toolchains/dotnet",
     "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
     "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",

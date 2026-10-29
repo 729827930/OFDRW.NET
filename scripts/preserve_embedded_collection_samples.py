@@ -2,13 +2,13 @@
 """Append increment55 evidence while hash-preserving every prior archive entry."""
 import argparse,pathlib,json,zipfile,hashlib,shutil,xml.etree.ElementTree as E
 p=argparse.ArgumentParser();p.add_argument('--base',type=pathlib.Path,required=True);a=p.parse_args();r=pathlib.Path(__file__).resolve().parent.parent;b=a.base.resolve();art=r/'artifacts';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-t=E.parse(b/'publish-final/tests.xml').getroot();assert(t.attrib['tests'],t.attrib['failures'])==('594','0');assert read(b/'publish-final/acceptance.json')['passed'];assert read(b/'workflow-delivery/report.json')['functionalPassed'];assert read(b/'readme-delivery/report.json')['passed']
+t=E.parse(b/'publish-final/tests.xml').getroot();assert(t.attrib['tests'],t.attrib['failures'])==('594','0');assert read(b/'publish-final/acceptance.json')['passed'];assert read(b/'workflow-deterministic/report.json')['functionalPassed'];assert read(b/'readme-deterministic/report.json')['passed']
 review=read(b/'independent/final-review.json');assert review['boundedScopeSignoff']and not review['pending']and not review['fullLibraryVisualAcceptancePassed']
 with zipfile.ZipFile(b/'previous/OFDRW.NET.samples.zip')as z:assert z.testzip()is None;prior={n:hashlib.sha256(z.read(n)).hexdigest()for n in z.namelist()};assert len(prior)==12703
 out=art/'samples/increment-55';out.mkdir(parents=True,exist_ok=True);files={}
 def keep(f,name):
  target=out/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target);files[name]=target
-for folder in ['workflow-attempt01','workflow-attempt02','workflow-final','workflow-delivery','independent','research','readme-replay','readme-delivery']:
+for folder in ['workflow-attempt01','workflow-attempt02','workflow-final','workflow-delivery','workflow-deterministic','independent','research','readme-replay','readme-delivery','readme-deterministic']:
  for f in sorted((b/folder).rglob('*')):
   rel=f.relative_to(b/folder)
   if not f.is_file()or any(part in ['bin','obj','classes','clean','empty-path','__pycache__']for part in rel.parts):continue
