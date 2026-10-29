@@ -1,0 +1,11 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java",
+  "sha256": "adf2158bc0c83e14f228f56b502e95c2d2009d5c792bf9b062c7a5c2faba9808",
+  "finding": "Exact original file begins with ASF Apache-2.0 contributor header and names John Hewson. Root upstream MIT does not replace this file-specific notice.",
+  "licenseEvidence": "Full Apache-2.0 LICENSE and full NOTICE retained from previously audited fontbox-2.0.27 META-INF evidence; not a claim that the original file came from that exact release.",
+  "boundedAttributionRecommendation": "Retain ASF source header on adapted C# file, include Apache-2.0 full text and relevant FontBox attribution in distribution notices, identify modification, keep project MIT and OFL font licenses separate.",
+  "noticeBoundary": "FontBox NOTICE includes Unicode Script Property attribution; no such data is copied by the collection adapter. Full provenance NOTICE retained without treating every component as used.",
+  "runtimeDependenciesAdded": false,
+  "scope": "Primary-text licensing facts and bounded attribution recommendation; not blanket legal clearance for all upstream files."
+}

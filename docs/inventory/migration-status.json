@@ -16,7 +16,7 @@
     },
     "ofdrw-font": {
       "status": "Partial",
-      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math."
+      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained."
     },
     "ofdrw-converter": {
       "status": "Partial",
@@ -2257,7 +2257,7 @@
       "target_symbols": [
         "SfntFont"
       ],
-      "notes": "Original SFNT parser from official specifications; associated outline and simple shaping partial classes provide selected glyf/CFF1/GSUB/GPOS support. Full Java API/font formats/parity pending.",
+      "notes": "Original SFNT parser from official specifications; associated outline and simple shaping partial classes provide selected glyf/CFF1/GSUB/GPOS support. Full Java API/font formats/parity pending. Increment54: explicitly extracted collection face is admitted through existing standalone SFNT parser. Whole raw TTC and automatic embedded-face name/fallback remain unsupported; collection support does not expand selected face appearance or shaping formats.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirdTests.cs",
@@ -6814,6 +6814,39 @@
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
+    },
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFontCollection.cs",
+      "target_symbols": [
+        "SfntFontCollection",
+        "FontCollectionLimits"
+      ],
+      "notes": "Increment54: actual pinned collection count and explicit zero-based face-index selection adapted as bounded unsigned TTC1/2 parser; absolute shared-table offsets and canonical standalone TTF/OTF reconstruction with table/head checksums. Per-file ASF Apache-2.0 header and notices retained. Signed/DSIG, unsupported selected appearances, malformed/budget excess and raw embedded TTC automatic name/fallback explicitly refuse. Original Java CFF collection empty paths and v2 ushort DSIG bug recorded; full Java stream/foreach/API/format parity pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FiftyFourthTests.cs",
+          "test_functions": [
+            "Faces",
+            "Malformed",
+            "Unsupported",
+            "Sharing",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-54-original-java-collections.json"
+        },
+        {
+          "path": "docs/verification/increment-54-fonttools-collections.json"
+        }
+      ],
+      "evidence_scope": "Bounded count/index/extraction and independently parsed fixture tables; no full rendering/Java API parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java": {
+      "status": "Pending",
+      "target": null,
+      "notes": "Increment54 offers explicit managed collection face-index selection and writer embedding of a canonical standalone face; this does not implement upstream FontLoader automatic name matching, system font discovery, fallback or collection cache identity. Raw embedded TTC remains Unsupported; no FontLoader API parity claimed."
     }
   }
 }

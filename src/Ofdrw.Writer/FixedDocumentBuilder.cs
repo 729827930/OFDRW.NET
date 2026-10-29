@@ -57,6 +57,11 @@ public sealed class FixedDocumentBuilder
         return id;
     }
 
+    /// <summary>Explicit zero-based collection face, extracted to standalone SFNT before embedding.
+    /// No automatic fallback or still-valid font signature claim.</summary>
+    public OfdId AddEmbeddedFontFace(string fontName,ReadOnlySpan<byte> collection,int faceIndex,string? familyName=null)
+        =>AddEmbeddedFont(fontName,SfntFontCollection.Load(collection).ExtractFace(faceIndex),familyName);
+
     internal IReadOnlyList<double> DefaultAdvances(OfdId font, string text, double size) => fontMetrics.TryGetValue(font, out var metrics)
         ? Array.AsReadOnly(metrics.Measure(text, size).Glyphs.SkipLast(1).Select(g => g.Advance).ToArray())
         : Array.AsReadOnly(Enumerable.Repeat(size, Math.Max(0, text.EnumerateRunes().Count() - 1)).ToArray());

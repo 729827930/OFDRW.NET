@@ -1,0 +1,20 @@
+Font collection adaptation in OFDRW.NET
+
+Original source: org.ofdrw.converter.font.TrueTypeCollection in OFDRW
+commit cfff87a210109080fbdf2bdf4025da5c3a70d3a3.
+Original author: John Hewson. Original source carries the ASF Apache-2.0 header.
+Modified C# implementation by OFDRW.NET contributors, 2026: bounded parsing,
+validation, explicit standalone extraction and reconstructed checksums.
+
+Relevant retained FontBox attribution:
+Apache FontBox
+Copyright 2008-2022 The Apache Software Foundation
+This product includes software developed at The Apache Software Foundation
+(http://www.apache.org/).
+Based on source code contributed to the original FontBox project.
+Copyright (c) 2006-2007, www.fontbox.org
+
+This component is licensed under Apache-2.0; see Collection-APACHE-LICENSE.txt.
+The complete previously audited FontBox reference NOTICE is retained in the
+source inventory. Unicode Script Property data mentioned there is not used
+by this collection adapter. Repository MIT and caller/font licenses remain separate.

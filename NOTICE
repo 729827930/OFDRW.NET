@@ -16,3 +16,19 @@ Original archive and extracted XML hashes are in tests/Ofdrw.Tests/Fixtures/prov
 Future ports of font/PDF/graphics/crypto code must retain applicable original
 file-specific notices and satisfy their separate licenses; root MIT alone is
 not a clearance for those sources or bundled font assets.
+
+Increment 54 adapts bounded font collection count/index behavior from
+ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java.
+That file carries an Apache Software Foundation Apache-2.0 header even
+though the upstream repository root is MIT. The adapted C# file retains
+that header; full license and FontBox provenance NOTICE are preserved in
+docs/inventory/license-evidence/source-files/TrueTypeCollection/.
+Apache FontBox
+Copyright 2008-2022 The Apache Software Foundation
+This product includes software developed at The Apache Software Foundation
+(http://www.apache.org/).
+Based on source code contributed to the original FontBox project.
+Copyright (c) 2006-2007, www.fontbox.org
+The full provenance NOTICE also includes a Unicode Script Property notice;
+this bounded collection adapter does not incorporate that data file.
+Licensed CJK collection test derivatives retain their OFL and copyright files.

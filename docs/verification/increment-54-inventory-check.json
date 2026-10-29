@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "pinnedUpstream": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "fileMappings": 570,
+  "fileStatusCounts": {
+    "Partial": 130,
+    "Pending": 440,
+    "Complete": 0
+  },
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "csvJsonPathStatusEquality": true,
+  "onlyPromotedFile": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java",
+  "FontLoaderStatus": "Pending",
+  "sdkInvokedByThisAudit": false
+}

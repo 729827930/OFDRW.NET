@@ -9116,9 +9116,32 @@
           "name": "TrueTypeCollection"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Font/SfntFontCollection.cs",
+      "notes": "Increment54: actual pinned collection count and explicit zero-based face-index selection adapted as bounded unsigned TTC1/2 parser; absolute shared-table offsets and canonical standalone TTF/OTF reconstruction with table/head checksums. Per-file ASF Apache-2.0 header and notices retained. Signed/DSIG, unsupported selected appearances, malformed/budget excess and raw embedded TTC automatic name/fallback explicitly refuse. Original Java CFF collection empty paths and v2 ushort DSIG bug recorded; full Java stream/foreach/API/format parity pending.",
+      "target_symbols": [
+        "SfntFontCollection",
+        "FontCollectionLimits"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FiftyFourthTests.cs",
+          "test_functions": [
+            "Faces",
+            "Malformed",
+            "Unsupported",
+            "Sharing",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-54-original-java-collections.json"
+        },
+        {
+          "path": "docs/verification/increment-54-fonttools-collections.json"
+        }
+      ],
+      "evidence_scope": "Bounded count/index/extraction and independently parsed fixture tables; no full rendering/Java API parity."
     },
     {
       "module": "ofdrw-font",
@@ -9135,7 +9158,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Font/SfntFont.cs",
-      "notes": "Original SFNT parser from official specifications; associated outline and simple shaping partial classes provide selected glyf/CFF1/GSUB/GPOS support. Full Java API/font formats/parity pending.",
+      "notes": "Original SFNT parser from official specifications; associated outline and simple shaping partial classes provide selected glyf/CFF1/GSUB/GPOS support. Full Java API/font formats/parity pending. Increment54: explicitly extracted collection face is admitted through existing standalone SFNT parser. Whole raw TTC and automatic embedded-face name/fallback remain unsupported; collection support does not expand selected face appearance or shaping formats.",
       "target_symbols": [
         "SfntFont"
       ],
@@ -12086,7 +12109,7 @@
       ],
       "status": "Pending",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment54 offers explicit managed collection face-index selection and writer embedding of a canonical standalone face; this does not implement upstream FontLoader automatic name matching, system font discovery, fallback or collection cache identity. Raw embedded TTC remains Unsupported; no FontLoader API parity claimed."
     },
     {
       "module": "ofdrw-converter",
