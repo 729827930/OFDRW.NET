@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "boundedRuntimeScopeSignoff": true,
+  "pending": [],
+  "sourceSHA256": {
+    "src/Ofdrw.Layout/FlowDocument.cs": "4f3f61de4391967ea5bf566135871aca5c33bfb08be4b8ce84cae43c1290f7df",
+    "src/Ofdrw.Layout/RichFlow.cs": "d135e85fcfd27a35572b44c07e42be66733e324465f9956516ace2dd7c44da52",
+    "samples/Ofdrw.Cli/TableCommands.cs": "8766fc009213b450e427df8ca273f681ed4021d1c20a43ca91bc5381d78d98bc",
+    "tests/Ofdrw.Tests/FiftiethTests.cs": "c979b78b5d7128e56d12bdb3191bfb3f14ed088ea3f36e15612dbfa4b868766f",
+    "tests/Ofdrw.Tests/Program.cs": "6ea489d83e75b5f7a723f91485d8fca119e4e7c8e24cdcfa515c007a9b58b6cd",
+    "scripts/acceptance_underline_table.py": "ccf5c0b879d43b82fd32c405607342cb380ac5e2abc76ef9a621773c3cfbefab"
+  },
+  "publishedOwnedDLLSHA256": {
+    "Ofdrw.Tool.dll": "5062e07c1dcbcba776bf51a5a82dd1046028ccf3f52756be21d298ae6130f061",
+    "Ofdrw.Font.dll": "d879c34bc62c2a4bd3ab559144a43cd5eb1f91ac4879d1860e21f4bf1a8bffeb",
+    "Ofdrw.Cli.dll": "d0d5ffd725e4d1a8e969b5b1b5c75ec81c7afb9fa38e4eabb95276a61008dc33",
+    "Ofdrw.Writer.dll": "f568c7e2ef42fe97a2236ecd37cb725b6d835eedd9e1935cdfbcdd55088665e4",
+    "Ofdrw.Converter.dll": "4af362cc69410945d3a0093f5e640b27bdcbb994015777478b87f9cb95bcfa8c",
+    "Ofdrw.Core.dll": "ecca3618ed4de45f8be13912e652fa1be21f89bcf9feb751be53e6320c31d675",
+    "Ofdrw.Reader.dll": "522e496ec2532c9b65a5f17dab26aeab9c2271a264741d84e95614562ad7bd0c",
+    "Ofdrw.Packaging.dll": "828afc176e38f36ca07abccf0597b6bb2b216652c9596ab28cb6b13d79ce6913",
+    "Ofdrw.Graphics.dll": "f2936767ec2647dfdbb0ecace03010ee5d91d8cabb9f6ec8a216a70bee1a262c",
+    "Ofdrw.Imaging.dll": "ce43193d2bf15b42ffee1771d91e854a490a725aa15341f7cd1327a7d232a71a",
+    "Ofdrw.Layout.dll": "90b23c9d4f44de5b8f4315cfd1e25861a6ca3f1524c7c39a2c8dd556fdbc9e88"
+  },
+  "evidence": "latest-portable/review-summary.json",
+  "controls": 11,
+  "negativeCLIControls": 7,
+  "underlinePathsAndTextThenPathOrder": 9,
+  "nativeExactStrokeSamples": 9,
+  "rawPDFExactStrokeEndpointsWidthsCaps": 9,
+  "apiAtomicInvalidUnderlineFailures": 5,
+  "apiDecorationBudgetFailures": 3,
+  "exactRepeatedHeaderDecorations": 6,
+  "zeroAdvancePlainAndDecoratedBytesExact": true,
+  "tinyPositiveAdvanceRefusals": 3,
+  "tinyCases": "Squared-width underflow at origin0 plus underflow/unrepresentableendpoint at nonzeroorigin",
+  "old49CompiledSpanCtorDeconstructLimitsCellImageConsumerAndNoUnderlineBytesExact": true,
+  "scope": "Span underline explicitgeometry/auto width,expandedmeasuredlinebox,RGBA/butt/order/budgets; no Cellunderline/deleteLine,general decoration,clipping/overflowdrawing,JavaAPI/fullbackendvisual parity",
+  "blockers": [],
+  "separateMainWorkflowGate": {
+    "passed": false,
+    "status": "Original blank underline presence gate fails for Splash; threshold retained",
+    "independentRawPDFReproduction": "splash-underline/results.json",
+    "fullWorkflowSignoffPending": true
+  },
+  "exactFractionAudit": {
+    "evidence": "latest-fraction-containment.json",
+    "workflowSourceSHA256": "87db8d9a504b018e7bc5d412315665c63898fa095e4d3b4525266b717e3e3458",
+    "underlinePaths": 46,
+    "topDeficits": 0,
+    "bottomDeficits": 0,
+    "previousBottomDeficitsResolved": 19
+  },
+  "topCancellationControl": {
+    "passed": true,
+    "evidence": "latest-enclosed/top-cancellation-result.json",
+    "offset": -6,
+    "width": 0.2,
+    "storedY": "0.10000000000000053",
+    "exactTop": "53/100000000000000000"
+  },
+  "reviewedPublication": "publish-enclosed/published",
+  "reviewExecution": {
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+    "dotnet": "10.0.403",
+    "portableProbe": "run_review_latest.py",
+    "environmentAdaptation": "SDK first use/restore attempted read-only CLI home then inaccessible NuGet-Migrations mutex; reused existing restore assets with --no-restore and writable existing CLI home. No package/network changes."
+  },
+  "sourceReview": {
+    "exactDecimalContainment": "OfdXml.Number lexical values parsed decimal; allowed coordinate/thickness magnitudes fit decimal and preserve lexical precision. Top<0 rejects; bottom enclosures capped at8 BitIncrement steps; fresh page/body checked afterward.",
+    "atomicity": "Option validation uses staged counters; Build engine mutations do not commit package to caller; failed Write sentinel unchanged.",
+    "backwardABI": "FlowSpan and FlowLimits positional constructors/deconstruction retained; properties added to record bodies; retained49 binary consumer passes and no-underline OFD bytes exact.",
+    "scopeSignoff": true,
+    "newConcreteRuntimeIssues": []
+  },
+  "proofSHA256": {
+    "latest-portable/review-summary.json": "6ebc2652a762540cac810c8447e8910eb77948f6602cfdf32f034553add65633",
+    "latest-portable/api-controls.json": "51a1e1b4d371b209e74ae3ac7c48ac368147182c3139f6a9cf5e50ada059419b",
+    "latest-portable/abi-legacy.json": "18843d99b78af0c2e00ab489d6adea207251fd70f5f307b1174b9ac8cecafc1a",
+    "latest-fraction-containment.json": "6644a971b87ba81cdc2dc20553fee1a5d44fad081b009870b10acd98ab9c22c0",
+    "latest-enclosed/top-cancellation-result.json": "be9d60a235082f8cf51171b0885fd4646cb631cf9c979f3c49f1d2db094d51a6",
+    "splash-underline/results.json": "b5d57aa8b3ac289a40c4a2f0fc8612404418752b79e37470479a14653a6a5862"
+  }
+}

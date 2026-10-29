@@ -35,7 +35,10 @@ public sealed record FlowTableCell(string Text,TableTextStyle? Style=null,FlowVe
     /// Null span fields inherit the resolved cell Style. The list is snapshotted when added.</summary>
     public IReadOnlyList<FlowSpan>? Spans {get;init;}
 }
-public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256,int MaxSpans=10000,int MaxTextObjects=20000);
+public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256,int MaxSpans=10000,int MaxTextObjects=20000)
+{
+    public int MaxDecorations {get;init;}=20000;
+}
 public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,string Text,int SourceStart,int SourceLength,bool HardBreak,double X,double Y,double Width,double Height,double Baseline);
 public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines);
 
@@ -61,7 +64,7 @@ public sealed partial class FlowDocument
     {
         this.page=page??new();this.info=info??new(Guid.NewGuid().ToString("N"),Creator:"OFDRW.NET automatic flow");this.limits=limits??new();
         var p=this.page;if(new[]{p.Width,p.Height,p.Left,p.Right,p.Top,p.Bottom}.Any(v=>!double.IsFinite(v))||p.Width is <1 or >5000||p.Height is <1 or >5000||p.Left<0||p.Right<0||p.Top<0||p.Bottom<0||p.Width-p.Left-p.Right<=0||p.Height-p.Top-p.Bottom<=0)throw new ArgumentException("Invalid flow page/body geometry.",nameof(page));
-        if(this.limits.MaxBlocks<=0||this.limits.MaxScalars<=0||this.limits.MaxPages<=0||this.limits.MaxLines<=0||this.limits.MaxOutputGlyphs<=0||this.limits.MaxCells<=0||this.limits.MaxGlyphs<=0||this.limits.MaxOutlineCommands<=0||this.limits.MaxWork<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxImages<=0||this.limits.MaxSpans<=0||this.limits.MaxTextObjects<=0)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(this.limits.MaxBlocks<=0||this.limits.MaxScalars<=0||this.limits.MaxPages<=0||this.limits.MaxLines<=0||this.limits.MaxOutputGlyphs<=0||this.limits.MaxCells<=0||this.limits.MaxGlyphs<=0||this.limits.MaxOutlineCommands<=0||this.limits.MaxWork<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxImages<=0||this.limits.MaxSpans<=0||this.limits.MaxTextObjects<=0||this.limits.MaxDecorations<=0)throw new ArgumentOutOfRangeException(nameof(limits));
     }
     public int AddFont(string name,ReadOnlySpan<byte> bytes)
     {
@@ -157,6 +160,7 @@ public sealed partial class FlowDocument
         private double y;
         private int pages,scalars,outputGlyphs,commands,preparedLines;
         private int textObjects;
+        private int decorations;
         private int outputImages;
         private long outputImagePixels;
         private readonly Dictionary<FlowImageAsset,OfdId> cellImages=new(ReferenceEqualityComparer.Instance);

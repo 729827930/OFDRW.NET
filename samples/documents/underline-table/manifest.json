@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "path": "FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 438,
+      "sha256": "418de9c7b53803b1f12fd175158acd35714158c395f6f85d4caef48c77e0f087"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5786,
+      "sha256": "14acaeeefdb44881e5d6297c1ebbbffc8c2d82afb02005ce5f28881d1f2551a3"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 1107,
+      "sha256": "79ad0a06280f556d58fff0054a0a9fadcc5192cf64a09334a9eec81a0b2c0947"
+    },
+    {
+      "path": "gray.jpg",
+      "bytes": 137,
+      "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95"
+    },
+    {
+      "path": "input.json",
+      "bytes": 12076,
+      "sha256": "9ce9969278992471bc6659aa205f917d099d85be790632f01a2d4b9862ce7039"
+    },
+    {
+      "path": "logo.png",
+      "bytes": 92,
+      "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667"
+    },
+    {
+      "path": "narrow-input.json",
+      "bytes": 12075,
+      "sha256": "cd27ab69d1d28343d08fa278823bc5bd8c0f585f4f0bb90bd3a6d682dda141b3"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 4383,
+      "sha256": "6ea7828828205fd33e7732997c5b04e2c06ee6f60c7efa1ea0464eba6901170a"
+    },
+    {
+      "path": "regions.json",
+      "bytes": 21085,
+      "sha256": "3c0028fddee739a876b86a8ec701d3ecd13887ccda817ff797b87a2d6bf47395"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 186,
+      "sha256": "e6ca208249887d12d3b9ff7973657efd339aa7f93b59f192a0433b7e723398fe"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 197889,
+      "sha256": "87db8d9a504b018e7bc5d412315665c63898fa095e4d3b4525266b717e3e3458"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 69230,
+      "sha256": "549b1da6c43c90a463aa967f14c94fb50970c34ff592d5604119c34a236d0b8b"
+    }
+  ]
+}

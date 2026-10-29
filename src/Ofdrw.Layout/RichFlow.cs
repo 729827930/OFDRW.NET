@@ -1,4 +1,5 @@
 using System.Text;
+using System.Globalization;
 using Ofdrw.Core;
 
 namespace Ofdrw.Layout;
@@ -6,14 +7,22 @@ namespace Ofdrw.Layout;
 /// <summary>Unshaped inline text. Null font/size/color inherits paragraph defaults.
 /// LetterSpacing is nonnegative millimetres after each scalar, including the final scalar;
 /// this follows the selected upstream Span/TxtGlyph advance convention.</summary>
-public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0);
+public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0)
+{
+    /// <summary>Null disables decoration. Explicit immutable geometry, no inherited flag.</summary>
+    public FlowUnderline? Underline {get;init;}
+}
+/// <summary>Span underline: baseline-relative millimetres. Width0 selects fontSize*0.05.
+/// Explicit Width must be0.001..100mm; Offset is bounded-100..100mm.
+/// Defaults follow pinned Span/ParagraphRender, not Cell's different underline heuristic.</summary>
+public sealed record FlowUnderline(double Offset=1.2,double Width=0);
 
 public sealed partial class FlowDocument
 {
-    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing);
+    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline);
     private sealed record RichSpan(string Text,SpanStyle Style);
     private sealed record RichParagraph(RichSpan[] Spans,ParagraphStyle Style):Block;
-    private sealed record RichRun(string Text,SpanStyle Style,double Offset,IReadOnlyList<double> Advances);
+    private sealed record RichRun(string Text,SpanStyle Style,double Offset,double Width,IReadOnlyList<double> Advances);
     private int spanCount;
 
     /// <summary>One paragraph across all spans: wrapping/punctuation and shared baselines cross
@@ -35,6 +44,7 @@ public sealed partial class FlowDocument
             var span=spans[i]??throw new ArgumentException("Null flow span.",nameof(spans));ArgumentNullException.ThrowIfNull(span.Text);
             var resolved=style with{Font=span.Font??style.Font,Size=span.Size??style.Size};Style(resolved);
             if(!double.IsFinite(span.LetterSpacing)||span.LetterSpacing is <0 or >100)throw new ArgumentOutOfRangeException(nameof(spans),"Flow letter spacing must be finite0..100mm.");
+            if(span.Underline is{}u&&(!double.IsFinite(u.Offset)||!double.IsFinite(u.Width)||u.Offset is <-100 or >100||u.Width<0||u.Width>100||u.Width!=0&&u.Width<.001))throw new ArgumentOutOfRangeException(nameof(spans),"Flow underline offset must be finite-100..100mm; width must be0(auto) or0.001..100mm.");
             if(span.Text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=span.Text.Length;
             // Normalize CRLF even across two styled spans. The CR's style owns the break.
             var text=new StringBuilder(span.Text.Length);
@@ -43,12 +53,23 @@ public sealed partial class FlowDocument
                 if(ch=='\n'&&previousCr){previousCr=false;continue;}
                 text.Append(ch=='\r'?'\n':ch);previousCr=ch=='\r';
             }
-            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing));
+            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline));
         }
         nextSpans+=copied.Length;return copied;
     }
     private sealed partial class Engine
     {
+        private static decimal StoredNumber(double value)=>decimal.Parse(OfdXml.Number(value),NumberStyles.Float,CultureInfo.InvariantCulture);
+        private double UnderlineHeight(double y,double thickness,double height)
+        {
+            // OFD/PDF consume the serialized decimal coordinates, not the intermediate binary sum.
+            // Outward enclosure changes only the clip bound; stroke and text coordinates stay intact.
+            var half=StoredNumber(thickness)/2;var top=StoredNumber(y)-half;var bottom=StoredNumber(y)+half;
+            if(top<0)throw new NotSupportedException("Flow underline top cannot be represented inside its line boundary.");
+            for(var step=0;StoredNumber(height)<bottom;step++)
+            {if(step==8)throw new NotSupportedException("Flow underline bottom cannot be represented inside its line boundary.");height=Math.BitIncrement(height);}
+            return height;
+        }
         private static GraphicStyle? ColorStyle(Rgba? color)=>color is{}c?new(FillColor:new OfdColor([c.Red,c.Green,c.Blue],alpha:c.Alpha)):null;
         private void TextObjectBudget(){if(++textObjects>owner.limits.MaxTextObjects)throw new InvalidDataException("Flow emitted text-object budget exceeded.");Charge(1);}
         private void DrawRuns(IReadOnlyList<RichRun> runs,Line line,Box boundary,double origin)
@@ -57,6 +78,18 @@ public sealed partial class FlowDocument
             {
                 Charge(1);TextObjectBudget();current.AddText(run.Text,boundary,fontIds[run.Style.Font-1],run.Style.Size,
                     x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
+                if(run.Style.Underline is{}u&&run.Width>0)
+                {
+                    var startX=boundary.X+origin+run.Offset;
+                    if(run.Width*run.Width==0||startX+run.Width<=startX)throw new NotSupportedException("Flow underline advance cannot be represented at its output origin.");
+                    if(++decorations>owner.limits.MaxDecorations)throw new InvalidDataException("Flow emitted decoration count budget exceeded.");Charge(16);
+                    var thickness=u.Width==0?run.Style.Size*.05:u.Width;var color=run.Style.Color??new Rgba(0,0,0);var yy=line.Baseline+u.Offset;
+                    var clipHeight=UnderlineHeight(yy,thickness,boundary.Height);
+                    if(clipHeight>height||boundary.Y+clipHeight>bottom)throw new NotSupportedException("Flow underline exceeds the fresh page/body after exact boundary enclosure.");
+                    var path=new PathData([new("M",0,yy),new("L",run.Width,yy)]);
+                    current.AddPath(path,new Box(startX,boundary.Y,run.Width,clipHeight),stroke:true,fill:false,
+                        style:new(LineWidth:thickness,StrokeColor:new OfdColor([color.Red,color.Green,color.Blue],alpha:color.Alpha)){Cap="Butt"});
+                }
             }
         }
         private List<Line> WrapRich(RichParagraph paragraph,double? available=null,bool indent=true)
@@ -89,23 +122,25 @@ public sealed partial class FlowDocument
                 var startUtf=at<glyphs.Count?glyphs[at].Glyph.Start:source.Length;var stopUtf=end>at?glyphs[end-1].Glyph.Start+glyphs[end-1].Glyph.Length:startUtf;
                 if(end-at>16384||stopUtf-startUtf>32768)throw new InvalidDataException("Flow line exceeds downstream text-glyph/UTF16 limit.");
                 advance=0;min=0;max=0;var up=0d;var down=0d;var gap=0d;var minimum=0d;
-                void Metrics(SpanStyle s)
+                void Metrics(SpanStyle s,bool decorated=true)
                 {
                     var font=owner.fonts[s.Font-1].Metrics;var scale=s.Size/font.UnitsPerEm;
                     up=Math.Max(up,Math.Max(0d,font.Ascender)*scale);down=Math.Max(down,Math.Max(0d,-font.Descender)*scale);
                     gap=Math.Max(gap,Math.Max(0d,font.LineGap)*scale);minimum=Math.Max(minimum,s.Size*paragraph.Style.LineSpacing);
+                    if(decorated&&s.Underline is{}u)
+                    {var half=(u.Width==0?s.Size*.05:u.Width)/2;up=Math.Max(up,Math.BitIncrement(-u.Offset+half));down=Math.Max(down,Math.BitIncrement(u.Offset+half));}
                 }
-                if(at==end)Metrics(paragraph.Spans[glyphs[Math.Min(at,glyphs.Count-1)].Span].Style);
+                if(at==end)Metrics(paragraph.Spans[glyphs[Math.Min(at,glyphs.Count-1)].Span].Style,false);
                 var runs=new List<RichRun>();var runAt=at;
                 for(var i=at;i<end;)
                 {
-                    Charge(1);var spanIndex=glyphs[i].Span;var s=paragraph.Spans[spanIndex].Style;Metrics(s);var offset=advance;runAt=i;var deltas=new List<double>();
+                    Charge(1);var spanIndex=glyphs[i].Span;var s=paragraph.Spans[spanIndex].Style;var offset=advance;runAt=i;var deltas=new List<double>();
                     while(i<end&&glyphs[i].Span==spanIndex)
                     {
                         Charge(1);var g=glyphs[i].Glyph;min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);
                         if(i>runAt)deltas.Add(glyphs[i-1].Glyph.Advance);i++;
                     }
-                    var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;runs.Add(new(source[runStart..(last.Start+last.Length)],s,offset,deltas.AsReadOnly()));
+                    Metrics(s,advance>offset);var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;runs.Add(new(source[runStart..(last.Start+last.Length)],s,offset,advance-offset,deltas.AsReadOnly()));
                 }
                 var h=Math.Max(minimum,up+down+gap);lines.Add(new(source[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at,runs.AsReadOnly()));
                 first=false;if(end==glyphs.Count)break;at=hard?end+1:end;

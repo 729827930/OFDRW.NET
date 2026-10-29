@@ -1,0 +1,63 @@
+{
+  "functionalPassed": true,
+  "checks": [
+    {
+      "name": "default-line-center-baseline4-plus1.2",
+      "passed": true
+    },
+    {
+      "name": "span-color-and-alpha",
+      "passed": true
+    },
+    {
+      "name": "source-line-stroke-exceeds-unchanged-boundary",
+      "passed": true
+    },
+    {
+      "name": "tail-spacing-in-line-endpoint10",
+      "passed": true
+    },
+    {
+      "name": "mixed-common-baseline-plus-offset",
+      "passed": true
+    },
+    {
+      "name": "mixed-thickness-own-fontsize",
+      "passed": true
+    },
+    {
+      "name": "wrapped-local-center-and-separate-baselines",
+      "passed": true
+    },
+    {
+      "name": "space-gets-width2-decoration",
+      "passed": true
+    },
+    {
+      "name": "custom-offset-width",
+      "passed": true
+    },
+    {
+      "name": "negative-source-values-retained",
+      "passed": true
+    },
+    {
+      "name": "cell-underline-distinct-formula",
+      "passed": true
+    },
+    {
+      "name": "cell-delete-line-distinct-formula",
+      "passed": true
+    },
+    {
+      "name": "cell-default-stroke-black-despite-text-RGB",
+      "passed": true
+    },
+    {
+      "name": "cell-fontsize-over30-thickness",
+      "passed": true
+    }
+  ],
+  "checkCount": 14,
+  "scope": "Independent parsing/assertions on original Java emitted model XML; no raster/ink claim."
+}

@@ -1,0 +1,25 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "mainJavaFiles": 570,
+  "statuses": {
+    "Partial": 129,
+    "Pending": 441
+  },
+  "complete": 0,
+  "modules": 14,
+  "moduleStatuses": {
+    "Partial": 7,
+    "Pending": 7
+  },
+  "updatedExistingPartialBindings": [
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Paragraph.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Span.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/TxtLineBlock.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/Cell.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/CellContentDrawer.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/render/ParagraphRender.java"
+  ],
+  "statusPromotions": 0,
+  "productionDependenciesUnchanged": true,
+  "newDependenciesFontsDownloads": false
+}

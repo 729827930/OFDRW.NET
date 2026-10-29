@@ -1,0 +1,637 @@
+{
+  "rows": [
+    [
+      {
+        "text": "",
+        "spans": [
+          {
+            "text": "编"
+          },
+          {
+            "text": "号",
+            "font": 2,
+            "underline": {}
+          }
+        ],
+        "minimumHeight": 12
+      },
+      {
+        "text": "",
+        "spans": [
+          {
+            "text": "内",
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "容",
+            "font": 2,
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ]
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 1,
+          "width": 8,
+          "height": 6,
+          "alignment": "center"
+        }
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "1"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 1,
+          "width": 8,
+          "height": 6,
+          "alignment": "center"
+        },
+        "verticalAlignment": "center"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "2"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 6,
+          "alignment": "right"
+        },
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "3"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 1,
+          "width": 8,
+          "height": 6,
+          "alignment": "left"
+        },
+        "verticalAlignment": "top"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "4"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 6,
+          "alignment": "center"
+        },
+        "verticalAlignment": "center"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "5"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 1,
+          "width": 8,
+          "height": 6,
+          "alignment": "right"
+        },
+        "verticalAlignment": "bottom"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "6"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 6,
+          "alignment": "left"
+        },
+        "verticalAlignment": "top"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "7"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 1,
+          "width": 8,
+          "height": 6,
+          "alignment": "center"
+        },
+        "verticalAlignment": "center"
+      }
+    ],
+    [
+      {
+        "text": "",
+        "verticalAlignment": "bottom",
+        "minimumHeight": 20,
+        "spans": [
+          {
+            "text": "8"
+          },
+          {
+            "text": "   ",
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "style": {
+          "font": 1,
+          "size": 4,
+          "color": [
+            10,
+            80,
+            180
+          ]
+        },
+        "spans": [
+          {
+            "text": "中文",
+            "font": 2,
+            "size": 5,
+            "color": [
+              220,
+              20,
+              30
+            ],
+            "underline": {}
+          },
+          {
+            "text": "表格自动分页，",
+            "size": 4,
+            "underline": {
+              "offset": 0.8,
+              "width": 0.2
+            }
+          },
+          {
+            "text": "内容不能丢失。",
+            "size": 3,
+            "color": [
+              10,
+              150,
+              30
+            ],
+            "letterSpacing": 0.1,
+            "underline": {}
+          }
+        ]
+      },
+      {
+        "text": "",
+        "image": {
+          "resource": 2,
+          "width": 8,
+          "height": 6,
+          "alignment": "right"
+        },
+        "verticalAlignment": "bottom"
+      }
+    ]
+  ],
+  "columnWeights": [
+    1,
+    3,
+    2
+  ],
+  "style": {
+    "font": 1,
+    "size": 4
+  },
+  "page": {
+    "width": 60,
+    "height": 100,
+    "left": 8,
+    "top": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "padding": 1.5,
+  "repeatHeader": true,
+  "info": {
+    "docId": "owned-underline-table-cli",
+    "title": "中文表格"
+  }
+}
