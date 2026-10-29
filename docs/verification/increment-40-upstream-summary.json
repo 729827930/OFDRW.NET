@@ -1,0 +1,33 @@
+{
+  "finalReady": true,
+  "inventoryMutationsFinished": true,
+  "inventoryAudit": "coverage-final-audit.json",
+  "fileCounts": {
+    "Partial": 121,
+    "Pending": 449,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "updatedExistingPartialBindings": 9,
+  "sourceSHAVerifiedRows": 570,
+  "actualFinalHistoricalPDFExports": 46,
+  "finalPDFByteExact": 46,
+  "actualFinalNativeRenders": 9,
+  "finalNativeRGBAndPNGExact": 9,
+  "historicalTrackedSamplesPreserved": 260,
+  "actualOriginalJavaControls": 13,
+  "newSample": {
+    "pages": 2,
+    "actualShading2Or3Uses": 12,
+    "allUseFunctionType3Stitching": true,
+    "alternateMiddleColourNotAliased": true,
+    "searchableCJK": true,
+    "independentRasterAcceptanceClaimed": false
+  },
+  "fullVisualAcceptancePassed": false,
+  "noFurtherTrackedMutationsOrTestsPlanned": true
+}

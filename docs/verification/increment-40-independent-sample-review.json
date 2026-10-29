@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "payloads": 13,
+  "bytes": 515583,
+  "allManifestHashesAndLengths": true,
+  "allOfdZipCRCValid": true,
+  "allEmbeddedFontsSameExistingRenamedOFLFixture": true,
+  "newFontDependency": false,
+  "readmeCommandsActuallyReplayedBy": "Parent readme-replay.json; reviewer did not repeat ten commands",
+  "remainingDocCorrection": null,
+  "manifestSHA256": "70e95c576d1859d6866664c4708e3d5bf095206c3096eb81e9c0b1843693d47e",
+  "PDFBoxClaimCorrectedToIndependentConstructedFunctionOnly": true
+}

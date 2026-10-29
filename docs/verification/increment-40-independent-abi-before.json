@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "originalPublicConstructorsLinked": true,
+  "originalRecordDeconstructorsLinked": true,
+  "originalRecordWithCopiesLinked": true,
+  "originalTwoStopSamplesExact": true,
+  "axialXml": "<AxialShd StartPoint=\"0 0\" EndPoint=\"10 0\" MapType=\"Direct\" Extend=\"3\" xmlns=\"http://www.ofdspec.org/2016\">\n  <Segment Position=\"0\">\n    <Color Value=\"20 160 80\" Alpha=\"255\" />\n  </Segment>\n  <Segment Position=\"1\">\n    <Color Value=\"220 40 200\" Alpha=\"255\" />\n  </Segment>\n</AxialShd>",
+  "radialXml": "<RadialShd StartPoint=\"0 0\" EndPoint=\"0 0\" StartRadius=\"2\" EndRadius=\"8\" Eccentricity=\"0\" Angle=\"0\" MapType=\"Direct\" Extend=\"3\" xmlns=\"http://www.ofdspec.org/2016\">\n  <Segment Position=\"0\">\n    <Color Value=\"20 160 80\" Alpha=\"255\" />\n  </Segment>\n  <Segment Position=\"1\">\n    <Color Value=\"220 40 200\" Alpha=\"255\" />\n  </Segment>\n</RadialShd>"
+}

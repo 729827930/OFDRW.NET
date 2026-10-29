@@ -1,0 +1,38 @@
+{
+  "entryAssembly": "AbiConsumer.dll",
+  "minimalBeforeDirectory": "abi-before-bin",
+  "beforeFiles": [
+    {
+      "name": "AbiConsumer.dll",
+      "sha256": "f23007de555547a39cfdc06169597b6746c2af71b8cf12707abc908f72392550",
+      "bytes": 9728
+    },
+    {
+      "name": "AbiConsumer.runtimeconfig.json",
+      "sha256": "30966c27d8359cb112e0406e4471e6ef834e6f1ec27cd88037f50e287f98e800",
+      "bytes": 109
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "sha256": "62197b35c7f71d9c6e571c114d86e44a407176273cf59ea27e1d528efda4eae1",
+      "bytes": 252928
+    }
+  ],
+  "requiredOwnedLibraries": [
+    "Ofdrw.Core.dll"
+  ],
+  "sameConsumerBinary": true,
+  "probeSource": "probe-source/AbiConsumer.cs",
+  "bothExpected": {
+    "passed": true,
+    "originalPublicConstructorsLinked": true,
+    "originalRecordDeconstructorsLinked": true,
+    "originalRecordWithCopiesLinked": true,
+    "originalTwoStopSamplesExact": true,
+    "axialXml": "<AxialShd StartPoint=\"0 0\" EndPoint=\"10 0\" MapType=\"Direct\" Extend=\"3\" xmlns=\"http://www.ofdspec.org/2016\">\n  <Segment Position=\"0\">\n    <Color Value=\"20 160 80\" Alpha=\"255\" />\n  </Segment>\n  <Segment Position=\"1\">\n    <Color Value=\"220 40 200\" Alpha=\"255\" />\n  </Segment>\n</AxialShd>",
+    "radialXml": "<RadialShd StartPoint=\"0 0\" EndPoint=\"0 0\" StartRadius=\"2\" EndRadius=\"8\" Eccentricity=\"0\" Angle=\"0\" MapType=\"Direct\" Extend=\"3\" xmlns=\"http://www.ofdspec.org/2016\">\n  <Segment Position=\"0\">\n    <Color Value=\"20 160 80\" Alpha=\"255\" />\n  </Segment>\n  <Segment Position=\"1\">\n    <Color Value=\"220 40 200\" Alpha=\"255\" />\n  </Segment>\n</RadialShd>"
+  },
+  "beforeExpected": {},
+  "currentExpected": {},
+  "actualBeforeAndCurrentAlreadyExecuted": true
+}

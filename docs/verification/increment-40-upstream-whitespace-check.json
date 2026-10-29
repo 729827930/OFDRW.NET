@@ -1,0 +1,10 @@
+{
+  "whitespaceOnlyNoteCleanup": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java"
+  ],
+  "generatorExitCode": 0,
+  "gitDiffCheckExitCode": 0,
+  "gitDiffCheckStdout": "",
+  "gitDiffCheckStderr": "",
+  "historyTextChanged": false
+}

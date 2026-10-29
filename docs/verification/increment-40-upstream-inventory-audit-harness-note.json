@@ -1,0 +1,8 @@
+{
+  "initialOwnAuditFailure": "TypeError: PosixPath / dict when older structured evidence entries were assumed strings",
+  "productOrInventoryMutatedByFailedAudit": false,
+  "correction": "Accept both retained dict.path and string evidence forms; same generated inventory reread",
+  "finalAuditPassed": true,
+  "additionalOwnParserCorrection": "Retained old evidence strings can contain several semicolon-separated paths; resolve each instead of treating the whole string as one filename.",
+  "initialFalseReceiptPreserved": "coverage-final-audit-before-path-normalization.json"
+}

@@ -1,0 +1,21 @@
+{
+  "diagnosticCompleted": true,
+  "sourceSHA256": "da2d6b9c1e240f6292602111855eeae954f4f4d2e7d839e01bbf4facef745ac4",
+  "checks": [
+    {
+      "cohort": "before",
+      "core": "artifacts/local-increment-39/publish-initial/published/Ofdrw.Core.dll",
+      "coreSHA256": "62197b35c7f71d9c6e571c114d86e44a407176273cf59ea27e1d528efda4eae1",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "cohort": "current",
+      "core": "src/Ofdrw.Core/bin/Release/net10.0/Ofdrw.Core.dll",
+      "coreSHA256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "interpretation": "Same original target-typed constructor source; no product/test source edits. Compare compiler outcomes before proposing compatibility fix."
+}

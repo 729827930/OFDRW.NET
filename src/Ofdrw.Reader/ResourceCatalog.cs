@@ -107,8 +107,8 @@ public sealed class ResourceCatalog
                 if(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor))throw new NotSupportedException("Axial paint is limited to inline Path fill.");
                 if(color.ColorSpace is{}outer)Rgb8(GetColorSpace(outer));
                 Rgba Endpoint(OfdColor stop){var stopCs=stop.ColorSpace??defaultColorSpace;var space=stopCs is{}sid?GetColorSpace(sid):DefaultRgb;Rgb8(space);return stop.Resolve(space);}
-                if(color.HasRadialShading){var definition=color.ReadRadial();radial=new(definition.Center,definition.StartRadius,definition.EndRadius,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend);}
-                else{var definition=color.ReadAxial();axial=new(definition.Start,definition.End,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend);}
+                if(color.HasRadialShading){var definition=color.ReadRadial();radial=definition.Stops.Count==2?new(definition.Center,definition.StartRadius,definition.EndRadius,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Center,definition.StartRadius,definition.EndRadius,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
+                else{var definition=color.ReadAxial();axial=definition.Stops.Count==2?new(definition.Start,definition.End,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Start,definition.End,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
                 return new(0,0,0,color.Alpha);
             }
             return color.Resolve(cs is{}id?GetColorSpace(id):DefaultRgb,approximateDeviceCmyk);

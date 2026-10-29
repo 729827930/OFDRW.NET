@@ -1,0 +1,2651 @@
+{
+  "finiteFunctionalAcceptancePassed": true,
+  "overallPassed": false,
+  "fullLibraryVisualAcceptancePassed": false,
+  "tolerance": 0,
+  "rows": [
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        167,
+        180,
+        47
+      ],
+      "tolerance": 0,
+      "maxChannelError": 9,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        166,
+        146,
+        104
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        55,
+        79,
+        215
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        167,
+        180,
+        47
+      ],
+      "tolerance": 0,
+      "maxChannelError": 9,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        166,
+        146,
+        104
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        55,
+        79,
+        215
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        167,
+        180,
+        47
+      ],
+      "tolerance": 0,
+      "maxChannelError": 9,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        166,
+        146,
+        104
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        55,
+        79,
+        215
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        176,
+        181,
+        45
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        176,
+        181,
+        45
+      ],
+      "actualRGB": [
+        167,
+        180,
+        47
+      ],
+      "tolerance": 0,
+      "maxChannelError": 9,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        161,
+        143,
+        109
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        161,
+        143,
+        109
+      ],
+      "actualRGB": [
+        166,
+        146,
+        104
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        50,
+        76,
+        220
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        50,
+        76,
+        220
+      ],
+      "actualRGB": [
+        55,
+        79,
+        215
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "axial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        201,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        203,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        28,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 19,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        44,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        56,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        68,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 0,
+      "pixel": [
+        92,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        201,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        203,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        120,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 19,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        38,
+        167,
+        93
+      ],
+      "tolerance": 0,
+      "maxChannelError": 18,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        136,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        148,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        160,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 1,
+      "pixel": [
+        184,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        201,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        206,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 5,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        212,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 19,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        228,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        240,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        252,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "actualRGB": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 2,
+      "pixel": [
+        276,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        201,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        203,
+        43,
+        203
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        304,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        201,
+        43,
+        203
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 19,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        22,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        320,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        22,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        332,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        22,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 2,
+      "passed": false
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        344,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        20,
+        160,
+        80
+      ],
+      "actualRGB": [
+        20,
+        160,
+        80
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "native",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftocairo",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    },
+    {
+      "kind": "radial",
+      "mode": 3,
+      "pixel": [
+        368,
+        60
+      ],
+      "backend": "pdftoppm",
+      "expectedRGB": [
+        220,
+        40,
+        200
+      ],
+      "actualRGB": [
+        220,
+        40,
+        200
+      ],
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "passed": true
+    }
+  ],
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false
+}

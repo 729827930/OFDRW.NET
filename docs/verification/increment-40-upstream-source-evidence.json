@@ -1,0 +1,181 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "java": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Segment.java",
+      "sha256": "f3b17c0d14bb7bce3bac0102bffebe449329e7d3320676967bdb2cdf18a14dcc",
+      "lineRanges": [
+        [
+          49,
+          95
+        ],
+        [
+          99,
+          131
+        ]
+      ],
+      "claim": "Ordered0..1positions; missing endpoints0/1 and missing intervals equally allocated; actual absent getter null.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/Segment.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_AxialShd.java",
+      "sha256": "71b9a7491d2544730e5ff6bdc27035d3371d96e3f8bd8875369c8e8a5486e4d8",
+      "lineRanges": [
+        [
+          196,
+          224
+        ]
+      ],
+      "claim": "getSegments returns DOM order; two-or-more model shape, not just two endpoints.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_AxialShd.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java",
+      "sha256": "0f43ca4bd422ff98ead7d339916c374c0fa126e477484b5b48e3771196a53dd8",
+      "lineRanges": [
+        [
+          326,
+          359
+        ]
+      ],
+      "claim": "Same Segment list used by radial.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_RadialShd.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "sha256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "lineRanges": [
+        [
+          169,
+          247
+        ]
+      ],
+      "claim": "BasicColor CS/Alpha fields; no explicit checked straight/premultiplied interpolation rule.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "sha256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e",
+      "lineRanges": [
+        [
+          11,
+          28
+        ]
+      ],
+      "claim": "GraphicUnit inheritance alone does not settle isolated group alpha.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "sha256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+      "lineRanges": [
+        [
+          438,
+          486
+        ]
+      ],
+      "claim": "Own Alpha0..255 default255; no explicit group isolation algorithm.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "lineRanges": [
+        [
+          328,
+          425
+        ],
+        [
+          520,
+          528
+        ]
+      ],
+      "claim": "Actual converters use only first/last stops andN1; wrapperAlpha replaces leaf pathAlpha, not a group implementation.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java",
+      "sha256": "794e05c674ac1cd722453b2d78d5e9269240cc3a97112ac6cc9321700830385a",
+      "lineRanges": [
+        [
+          366,
+          423
+        ]
+      ],
+      "claim": "Actual axial/radial code uses first/last stops; not multi-stop visual oracle.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "lineRanges": [
+        [
+          506,
+          536
+        ],
+        [
+          638,
+          665
+        ],
+        [
+          703,
+          744
+        ]
+      ],
+      "claim": "Wrapper scope recursion/basic paint handling; no complete group-alpha or multistop renderer evidence.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "lineRanges": [
+        [
+          61,
+          103
+        ],
+        [
+          165,
+          205
+        ],
+        [
+          215,
+          225
+        ]
+      ],
+      "claim": "Inherited scopes do not carry groupAlpha; ownAlpha is selected perleaf.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java"
+    }
+  ],
+  "localStandard": {
+    "path": "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+  },
+  "clauses": [
+    {
+      "pdfPage1Based": 44,
+      "printedPage": 37,
+      "clause": "table29",
+      "evidence": "Ordered positions and missing-value equal allocation; at least2basicColor segments."
+    },
+    {
+      "pdfPage1Based": 48,
+      "printedPage": 41,
+      "clause": "table30",
+      "evidence": "Radial uses the same ordered Position/basicColor rules."
+    },
+    {
+      "pdfPage1Based": 58,
+      "printedPage": 51,
+      "clause": "table34",
+      "evidence": "Generic objectAlpha range; not an explicit isolated-group or alpha-interpolation specification."
+    },
+    {
+      "pdfPage1Based": 78,
+      "printedPage": 71,
+      "clause": "13",
+      "evidence": "Composite inherits GraphicUnit; does not itself resolve group-isolation choice."
+    }
+  ],
+  "actualJavaControls": "java-read/checks.json;6originalgettercases and7PDFBoxFunctionType3 evaluations; no rendering",
+  "license": "PinnedJavaMIT; PDFBoxexistingApache2testtool; ownadaptersMIT. Scannedstandard locally read, no pageimages redistributed."
+}

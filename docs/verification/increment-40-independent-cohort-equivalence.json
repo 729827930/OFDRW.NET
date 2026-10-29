@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "libraryRuntimeAllTenByteExact": true,
+  "cliOnlyChangedReservation": true,
+  "files": [
+    {
+      "name": "Ofdrw.Cli.dll",
+      "initialSHA256": "209f53a14ff615ce3c89820dc52997420e1a20e265bbf0d851f63ac87405169e",
+      "finalSHA256": "be2d918f898e0a731d5fdd4549dd98b1eae2166fc6bac7b2a6032207ec307a9a",
+      "byteExact": false
+    },
+    {
+      "name": "Ofdrw.Converter.dll",
+      "initialSHA256": "dbfab121d469ee044be74661c2b7209691574505a1c49d44039be7998182af9a",
+      "finalSHA256": "dbfab121d469ee044be74661c2b7209691574505a1c49d44039be7998182af9a",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "initialSHA256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24",
+      "finalSHA256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "initialSHA256": "92f3a3290a844283f67c836d14e9e0e908a70b6611265ca810f8dcb29aa78b93",
+      "finalSHA256": "92f3a3290a844283f67c836d14e9e0e908a70b6611265ca810f8dcb29aa78b93",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Graphics.dll",
+      "initialSHA256": "5c0c01807ffce0dd03df06fcf753934323e44a0903bfb9f2a7efc2693bd004ed",
+      "finalSHA256": "5c0c01807ffce0dd03df06fcf753934323e44a0903bfb9f2a7efc2693bd004ed",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "initialSHA256": "81f65699098d7530197e7187969405c1d4aafc7a434db521ae28b1f0affdc85e",
+      "finalSHA256": "81f65699098d7530197e7187969405c1d4aafc7a434db521ae28b1f0affdc85e",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Layout.dll",
+      "initialSHA256": "b10a7a7611f5f6151a4ae8efa1a4fd26a669ef7db57c43ad4d865b24926d97b6",
+      "finalSHA256": "b10a7a7611f5f6151a4ae8efa1a4fd26a669ef7db57c43ad4d865b24926d97b6",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "initialSHA256": "d5b09464da7817f94943dbe150935f35dc76f281cc7c542ccfa828e0ef539a9f",
+      "finalSHA256": "d5b09464da7817f94943dbe150935f35dc76f281cc7c542ccfa828e0ef539a9f",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Reader.dll",
+      "initialSHA256": "dc4b001ecd097e3009045a6689c45b7227575ea75406866dc6331aa51d64039f",
+      "finalSHA256": "dc4b001ecd097e3009045a6689c45b7227575ea75406866dc6331aa51d64039f",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Tool.dll",
+      "initialSHA256": "5a2822e5c0ecd84a09ff2bbe221a95a2b600fbd0f9f3b870af35c3f5696a568a",
+      "finalSHA256": "5a2822e5c0ecd84a09ff2bbe221a95a2b600fbd0f9f3b870af35c3f5696a568a",
+      "byteExact": true
+    },
+    {
+      "name": "Ofdrw.Writer.dll",
+      "initialSHA256": "4558dcef98e979984e39efa1aa82275a41515f8e782ea80e87da829a3f872de1",
+      "finalSHA256": "4558dcef98e979984e39efa1aa82275a41515f8e782ea80e87da829a3f872de1",
+      "byteExact": true
+    }
+  ],
+  "actualNumericAPIReportsUseInitialLibrariesFinalByteEquivalent": true,
+  "actualInspectorFixedUsesFinalCLI": true
+}

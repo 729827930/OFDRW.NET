@@ -226,15 +226,24 @@ public static class PdfExporter
         {
             if(shadings.TryGetValue(axial,out var found))return found.Name;
             if(shadings.Count==4096)throw new InvalidDataException("PDF axial paint count exceeds4096.");Charge(32);
-            var function=file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(axial.First)}] /C1 [{Color(axial.Last)}] /N 1 >>");
+            var function=PaintFunction(axial.First,axial.Last,axial.Ramp);
             var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords [{N(axial.Start.X)} {N(axial.Start.Y)} {N(axial.End.X)} {N(axial.End.Y)}] /Domain [0 1] /Function {function} 0 R /Extend [{((axial.Extend&1)!=0?"true":"false")} {((axial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(axial,(name,id));return name;
         }
         private string Shading(ResolvedRadialShading radial)
         {
             if(shadings.TryGetValue(radial,out var found))return found.Name;
             if(shadings.Count==4096)throw new InvalidDataException("PDF gradient paint count exceeds4096.");Charge(32);
-            var function=file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(radial.First)}] /C1 [{Color(radial.Last)}] /N 1 >>");
+            var function=PaintFunction(radial.First,radial.Last,radial.Ramp);
             var name="Sh"+(shadings.Count+1);var id=file.Add($"<< /ShadingType 3 /ColorSpace /DeviceRGB /Coords [{N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.StartRadius)} {N(radial.Center.X)} {N(radial.Center.Y)} {N(radial.EndRadius)}] /Domain [0 1] /Function {function} 0 R /Extend [{((radial.Extend&1)!=0?"true":"false")} {((radial.Extend&2)!=0?"true":"false")}] >>");shadings.Add(radial,(name,id));return name;
+        }
+        private int PaintFunction(Rgba first,Rgba last,ResolvedColorRamp? ramp)
+        {
+            int Linear(Rgba a,Rgba b)=>file.Add($"<< /FunctionType 2 /Domain [0 1] /C0 [{Color(a)}] /C1 [{Color(b)}] /N 1 >>");
+            if(ramp==null)return Linear(first,last);
+            if(first!=ramp.Stops[0].Color||last!=ramp.Stops[^1].Color)throw new InvalidDataException("Resolved gradient endpoints do not match its ramp.");
+            Charge(ramp.Stops.Count*8);var functions=new List<int>();
+            for(var i=1;i<ramp.Stops.Count;i++)functions.Add(Linear(ramp.Stops[i-1].Color,ramp.Stops[i].Color));
+            return file.Add($"<< /FunctionType 3 /Domain [0 1] /Functions [{string.Join(' ',functions.Select(id=>$"{id} 0 R"))}] /Bounds [{string.Join(' ',ramp.Stops.Skip(1).SkipLast(1).Select(s=>N(s.Position)))}] /Encode [{string.Join(' ',functions.Select(_=>"0 1"))}] >>");
         }
         private void ValidateParameters(ResourceCatalog resources,OfdId id)
         {

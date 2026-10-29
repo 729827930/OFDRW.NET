@@ -1,0 +1,112 @@
+{
+  "purpose": "Actually published original inspect-paints reservation before adding per-stop reservation. Owned MIT assemblies only; no SDK/runtime/third-party libraries. Invoke dotnet Ofdrw.Cli.dll.",
+  "entryAssembly": "Ofdrw.Cli.dll",
+  "minimalBeforeDirectory": "inspect-before-bin",
+  "beforeFiles": [
+    {
+      "name": "Ofdrw.Cli.deps.json",
+      "bytes": 4401,
+      "sha256": "7c70b84d50b562103a3b446b2d60181151385520f8257f1cd3e22911b493336a"
+    },
+    {
+      "name": "Ofdrw.Cli.dll",
+      "bytes": 184320,
+      "sha256": "209f53a14ff615ce3c89820dc52997420e1a20e265bbf0d851f63ac87405169e"
+    },
+    {
+      "name": "Ofdrw.Cli.runtimeconfig.json",
+      "bytes": 330,
+      "sha256": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f"
+    },
+    {
+      "name": "Ofdrw.Converter.dll",
+      "bytes": 93184,
+      "sha256": "dbfab121d469ee044be74661c2b7209691574505a1c49d44039be7998182af9a"
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "bytes": 258048,
+      "sha256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24"
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "bytes": 62976,
+      "sha256": "92f3a3290a844283f67c836d14e9e0e908a70b6611265ca810f8dcb29aa78b93"
+    },
+    {
+      "name": "Ofdrw.Graphics.dll",
+      "bytes": 67584,
+      "sha256": "5c0c01807ffce0dd03df06fcf753934323e44a0903bfb9f2a7efc2693bd004ed"
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "bytes": 51200,
+      "sha256": "81f65699098d7530197e7187969405c1d4aafc7a434db521ae28b1f0affdc85e"
+    },
+    {
+      "name": "Ofdrw.Layout.dll",
+      "bytes": 76800,
+      "sha256": "b10a7a7611f5f6151a4ae8efa1a4fd26a669ef7db57c43ad4d865b24926d97b6"
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "bytes": 17920,
+      "sha256": "d5b09464da7817f94943dbe150935f35dc76f281cc7c542ccfa828e0ef539a9f"
+    },
+    {
+      "name": "Ofdrw.Reader.dll",
+      "bytes": 138752,
+      "sha256": "dc4b001ecd097e3009045a6689c45b7227575ea75406866dc6331aa51d64039f"
+    },
+    {
+      "name": "Ofdrw.Tool.dll",
+      "bytes": 187904,
+      "sha256": "5a2822e5c0ecd84a09ff2bbe221a95a2b600fbd0f9f3b870af35c3f5696a568a"
+    },
+    {
+      "name": "Ofdrw.Writer.dll",
+      "bytes": 37376,
+      "sha256": "4558dcef98e979984e39efa1aa82275a41515f8e782ea80e87da829a3f872de1"
+    }
+  ],
+  "probeSource": "probe-source/inspect_reservation.py",
+  "beforeExpected": {
+    "1": {
+      "exitCode": 0,
+      "stdoutBytes": 3774
+    },
+    "100": {
+      "exitCode": 0,
+      "stdoutBytes": 377103
+    },
+    "500": {
+      "exitCode": 0,
+      "stdoutBytes": 1885503
+    },
+    "1000": {
+      "exitCode": 1,
+      "stdoutBytes": 0,
+      "stderr": "Paint inspection output exceeds2MiB.\n"
+    }
+  },
+  "currentExpected": {
+    "1": {
+      "exitCode": 0,
+      "stdoutBytes": 3774
+    },
+    "100": {
+      "exitCode": 0,
+      "stdoutBytes": 377103
+    },
+    "500": {
+      "exitCode": 1,
+      "stdoutBytes": 0,
+      "stderr": "Paint inspection exceeds2MiB reservation.\n"
+    },
+    "1000": {
+      "exitCode": 1,
+      "stdoutBytes": 0,
+      "stderr": "Paint inspection exceeds2MiB reservation.\n"
+    }
+  }
+}

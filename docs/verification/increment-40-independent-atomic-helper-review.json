@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "action": "Read-only minimal helper diff and prior hardlink/hash audit; only own review receipts written.",
+  "noFinalizerRecoveryOrGitOperationExecuted": true,
+  "same94SourceAnd11PublishedDLLHashes": true,
+  "priorFinalReview": {
+    "file": "final-review-before-atomic-helper-fix.json",
+    "sha256": "a58caba69dc8af68e41e4fb9b4f56a7ce887d7c393f8941f6b954d8c4d1696b6"
+  },
+  "minimalDiffVerifiedByReconstructingOldHelperSHA256": true,
+  "fixes": {
+    "sourceZIP": "git archive writes explicitformatzip to new .zip.tmp; Path.replace swaps directory entry rather than truncating shared oldinode.",
+    "checksum": "Write new .sha256.tmp then Path.replace; old hardlinked checksum inode preserved.",
+    "alreadySafe": "bundle/samples/tar already temporary+replace; RECOVERY/manifests verified distinctinodes before directrewrite."
+  },
+  "priorInputs": [
+    {
+      "name": "OFDRW.NET.bundle",
+      "sharedInodeBeforeFinalization": true,
+      "sameBytes": true,
+      "priorSHA256": "7319fab238221c74ed615c1396b5e4bcdd91d464a37b9f8872fd2cc800aec95a",
+      "writeStrategy": "temporary-file+replace"
+    },
+    {
+      "name": "OFDRW.NET.samples.zip",
+      "sharedInodeBeforeFinalization": true,
+      "sameBytes": true,
+      "priorSHA256": "ae6e3decd449fe14426dab708f712f4bca055d6a384a63a758237a7293860bf9",
+      "writeStrategy": "temporary-file+replace"
+    },
+    {
+      "name": "OFDRW.NET.recovery.tar.gz",
+      "sharedInodeBeforeFinalization": true,
+      "sameBytes": true,
+      "priorSHA256": "7cba6626ba55c7cd583520e7053ef98dc5208fd01f56f9195b7cf37fd059dc89",
+      "writeStrategy": "temporary-file+replace"
+    },
+    {
+      "name": "OFDRW.NET.source.zip",
+      "sharedInodeBeforeFinalization": true,
+      "sameBytes": true,
+      "priorSHA256": "f3781fb57e03a9cf98b3637454616f3f082ffd0e77c14dfa318e5bf2058b40ca",
+      "writeStrategy": "temporary-file+replace"
+    },
+    {
+      "name": "OFDRW.NET.recovery.tar.gz.sha256",
+      "sharedInodeBeforeFinalization": true,
+      "sameBytes": true,
+      "priorSHA256": "152c738b7f5aa9def9644a6e760015cec77b25e8c07ba628f8d4323054ea8b86",
+      "writeStrategy": "temporary-file+replace"
+    },
+    {
+      "name": "RECOVERY.txt",
+      "sharedInodeBeforeFinalization": false,
+      "sameBytes": true,
+      "priorSHA256": "fd891dedc6f5ab9e165e02d10c5a35e52103053bb0733d11ceccfc8235b633cc",
+      "writeStrategy": "directwrite-safe-distinct-inode"
+    },
+    {
+      "name": "recovery-manifest.json",
+      "sharedInodeBeforeFinalization": false,
+      "sameBytes": true,
+      "priorSHA256": "054509e02223bf3f11a6bca9e97e0cf7d70c0ccadbaa54e4d20b1442d40aed3b",
+      "writeStrategy": "directwrite-safe-distinct-inode"
+    },
+    {
+      "name": "recovery-verification.json",
+      "sharedInodeBeforeFinalization": false,
+      "sameBytes": true,
+      "priorSHA256": "054509e02223bf3f11a6bca9e97e0cf7d70c0ccadbaa54e4d20b1442d40aed3b",
+      "writeStrategy": "directwrite-safe-distinct-inode"
+    }
+  ],
+  "helperSHA256": {
+    "artifacts/local-increment-40/finalize-local.py": "d6f62776b234706f2e123d6cf52aa9db79ea0f700eafe5ea61c68c2b80bade9d",
+    "artifacts/local-increment-40/recover.py": "080469e61ab2b5a899eebf8172486e8802461bf054acd5762a970327b13ae7e2"
+  },
+  "formalParentExecutionStillFuture": true
+}

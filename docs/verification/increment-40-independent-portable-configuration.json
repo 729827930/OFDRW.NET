@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "configurationOnly": true,
+  "coordinatesMathReferencesToleranceUnchanged": true,
+  "newFlagFormsNotYetExecuted": true,
+  "freshRecoveryPlannedByParent": true,
+  "changes": [
+    {
+      "source": "probe-source/multistop_numeric.py",
+      "executedOriginal": "authored-original/multistop_numeric-executed.py",
+      "executedSHA256": "c530958843645ab55d9f31de5ddd6005c2a8ae61cfe3741955867504e1538486",
+      "portableSHA256": "c72235ddcc6ba7b438da46118199699fd1e29372ee7262e26da8d9c69cc4526f",
+      "functionASTUnchanged": true
+    },
+    {
+      "source": "probe-source/raw_multistop.py",
+      "executedOriginal": "authored-original/raw_multistop-executed.py",
+      "executedSHA256": "6757dc0bbd6babab632ab8c5dd2f01a46bc4c78544d10c7cb142581b02b68c1e",
+      "portableSHA256": "dc89fe5c1e4884ec7e1310b9febb7ed5751b507a94407553156920502d7b51c5",
+      "functionASTUnchanged": true
+    },
+    {
+      "source": "probe-source/inspect_reservation.py",
+      "executedOriginal": "authored-original/inspect_reservation-executed.py",
+      "executedSHA256": "7a83e09efacfc9881eb73cf70f4c47bb17693e7ef329b32fec1b9cdc3614d7b1",
+      "portableSHA256": "8230ee47ac483b498f9c638f6bd71fcd2be18a54310e64e3c8330c6258fe31ff",
+      "functionASTUnchanged": true
+    }
+  ]
+}

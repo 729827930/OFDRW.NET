@@ -338,7 +338,7 @@ public static class PageRasterizer
                 Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))
                 {
                     if(axial==null&&radial==null){Blend(x,y,color,opacity);continue;}
-                    Charge(radial==null?3:8);var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
+                    Charge((radial==null?3:8)+(axial?.Ramp!=null||radial?.Ramp!=null?4:0));var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
                     double red,green,blue;var painted=axial!=null?axial.Sample(local,out red,out green,out blue):radial!.Sample(local,out red,out green,out blue);if(painted)BlendContinuous(x,y,red,green,blue,opacity);
                 }});
             });

@@ -1,12 +1,14 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第三十九批加入同心圆径向画笔、真实PDF Type3 Shading，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第四十批加入2–16色段Direct轴向/同心径向画笔、真实PDF分段函数，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第三十九批说明](docs/INCREMENT-39.md)。
+[多色段画笔与实际OFD/PDF样例](samples/documents/multistop/README.md) 使用显式递增位置的2–16个不透明RGB8色段、连续插值及PDF FunctionType3分段函数，支持既有局部变换、模板/嵌套矢量、裁剪、编辑合并。省略的中间位置、变动色段透明度和组透明度仍拒绝；500项套件/23发布检查通过，新85次调用达到预期退出；原生40个色心通过，PDF后端24/120零容差比较失败（最大19），整体仍未通过。旧39径向9/48和其他失败保持，不表示全库兼容。
 
-模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。492 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第四十批说明](docs/INCREMENT-40.md)。
+
+模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。500 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
 
 显式 Region 样例见 [运行说明及真实 OFD/PDF](samples/documents/regions/README.md)。只更新目标会保留原点击区域；`Region:[x,y,width,height]` 明确设置区域，`DefaultBoundary:true` 才恢复默认矩形。Region 是对象局部坐标，解析后的 Boundary/HitTest 是页面世界坐标；纯源对象平移可用，其余源变换、曲线/多区域和无法等价表示的输入会明确拒绝，GUI 点击未验。
 
@@ -24,7 +26,7 @@
 
 [高精度透明度与包装样式样例](samples/documents/precision/README.md) 提供实际四/五页 OFD/PDF及 CLI。原生保留完整 Alpha 乘积、连续 RGB 叠画，最终采样才转8位；独立分数控制通过。新88命令功能流程完成，但24个零误差色心中 Cairo/Splash 仍有失败，65层低透明度后端灰190对精确参考198，整体脚本返回1；不能称所有后端视觉通过。历史35样例保持原8位输出，当前输出差异单独记录，未改变旧参考/容差。
 
-[双RGB色标轴向渐变样例](samples/documents/axial/README.md) 已提供两/三页OFD/PDF和对象编辑版。支持Path内联Direct渐变、Extend0–3、各色标独立颜色空间、可逆CTM、模板/Composite/裁剪与编辑合并。第三十七批记录471项测试和23项发布检查通过，75次CLI调用达到预期退出状态；新48个零容差色心仍有16项PDF后端失败（Cairo最大1、Splash最大3），整体渐变脚本返回1。独立手写PDF复现差异；未改旧门槛/参考，也未把所有预期退出调用称作全视觉通过。渐变DrawParam/Text/Stroke、多色标、重复/反射和组透明度仍拒绝。
+[双RGB色标轴向渐变样例](samples/documents/axial/README.md) 已提供两/三页OFD/PDF和对象编辑版。支持Path内联Direct渐变、Extend0–3、各色标独立颜色空间、可逆CTM、模板/Composite/裁剪与编辑合并。第三十七批记录471项测试和23项发布检查通过，75次CLI调用达到预期退出状态；新48个零容差色心仍有16项PDF后端失败（Cairo最大1、Splash最大3），整体渐变脚本返回1。独立手写PDF复现差异；未改旧门槛/参考，也未把所有预期退出调用称作全视觉通过。上述第三十七批样例保留双色标范围；当前多色标范围见第四十批。渐变DrawParam/Text/Stroke、重复/反射和组透明度仍拒绝。
 
 [嵌套矢量样例与命令](samples/documents/nested-composites/README.md) 提供实际两/三页OFD/PDF、独立Fraction展开和预览。最多8级文档资源无环图，最近包装字段逐项继承，每层视口/裁剪和深度优先绘制顺序保持，循环/实例/叶/XML/累积裁剪预算明确拒绝。第三十八批记录482项测试与23项发布检查通过；65次功能调用达到预期退出，原生/Cairo对独立展开两页全buffer一致，Splash第一页最大差9超过原容差1，整体验收仍返回1。既有9/24、16/48等失败不变，不称全兼容。14模块和570源文件映射统计不变：0完成/7部分/7未开始，120Partial/450Pending/0Complete。
 
