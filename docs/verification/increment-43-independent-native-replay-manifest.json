@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "entryAssembly": "NativeRGBProbe.dll",
+  "minimalBeforeDirectory": "native-before-bin",
+  "beforeFiles": [
+    {
+      "name": "NativeRGBProbe.dll",
+      "sha256": "2d1b772c2a361aed56c3b529417deffe9735f6c35a54487869b4cf72f7677700",
+      "bytes": 6144
+    },
+    {
+      "name": "NativeRGBProbe.runtimeconfig.json",
+      "sha256": "064cde4c5cc522eba060b2a74b4ca78d93fdd8a7ed451c2258cbae11e6c5ce7a",
+      "bytes": 108
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "sha256": "0c07f054e5ccb212d125512200b5244d0a1c46e7e939ba62e3be5dfca6fc4413",
+      "bytes": 267776
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "sha256": "6d3d025f7622e5b206067470497f95c709b0dfbb47cd6da6e33bafbfb48ad58e",
+      "bytes": 62976
+    },
+    {
+      "name": "Ofdrw.Graphics.dll",
+      "sha256": "4d625beeae545acf8838214170492fe314a9f53b27b7579aa08255039c814883",
+      "bytes": 67584
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "sha256": "ea4686bba184ffda1c7e8cf56731a7ca24ff41e3dc4af00fefe2780ecbe6f5f6",
+      "bytes": 51200
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "sha256": "7e3132965c4cd7416403d71e177d21bf3f9b9872156321e42a9ddd29a49816fb",
+      "bytes": 17920
+    },
+    {
+      "name": "Ofdrw.Reader.dll",
+      "sha256": "262f456333f5bb0505daf7947a24fc52719ffe1cd6c702846be807d2cb042f41",
+      "bytes": 139776
+    }
+  ],
+  "requiredOwnedLibraries": [
+    "Ofdrw.Core.dll",
+    "Ofdrw.Reader.dll",
+    "Ofdrw.Packaging.dll",
+    "Ofdrw.Font.dll",
+    "Ofdrw.Graphics.dll",
+    "Ofdrw.Imaging.dll"
+  ],
+  "sourcePath": "probe-source/NativeRGBProbe.cs",
+  "sourceSHA256": "0d1e499a217425fed88bfb3f3a1764331bc347e103d88c0e08f150b512fa5b2e",
+  "beforeCohort": "Actual captured increment42 publish-final binaries, each verified against original e497 final-review; caller compiled once against these before libraries. Not recompiled on current libraries.",
+  "beforeReviewSHA256": "e497827cd8cf340bf330539319e5ccab0a8bcf0d6f7a0fecea3a2d765b3f2cf3",
+  "currentReplay": "Copy exactly the eight before files, replace only Ofdrw.Graphics.dll with current published Graphics. Same caller and other five libraries remain unchanged.",
+  "currentGraphicsSHA256": "e9d32d586dd039c7ba66d77806448814c4893b589efb4100e1b36deac36ed750",
+  "license": "Only repository-owned MIT libraries/caller; .NET SDK/framework excluded.",
+  "argv": [
+    "dotnet",
+    "native-before-bin/NativeRGBProbe.dll",
+    "fixed-inputs/source.ofd",
+    "1",
+    "200",
+    "160",
+    "new-source.rgb"
+  ],
+  "secondArgv": [
+    "dotnet",
+    "native-before-bin/NativeRGBProbe.dll",
+    "fixed-inputs/edited.ofd",
+    "2",
+    "160",
+    "200",
+    "new-quarterturn.rgb"
+  ],
+  "expectedBefore": {
+    "fixedSourceFailures": 60,
+    "fixedQuarterTurnFailures": 44,
+    "fullQuarterTurnDifferentChannels": 291,
+    "maxError": 8
+  },
+  "expectedCurrent": {
+    "fixedSourceFailures": 0,
+    "fixedQuarterTurnFailures": 0,
+    "fullQuarterTurnDifferentChannels": 0,
+    "maxError": 0
+  },
+  "actualReplayChecks": [
+    {
+      "state": "before",
+      "case": "source",
+      "argv": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/native-before-bin/NativeRGBProbe.dll",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/fixed-inputs/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/closure-before/source.rgb"
+      ],
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 96000,
+        "sha256": "b97320c355918e1a624238fd381a59fd6d953bed98f73d3a8aa13558f3826c14"
+      },
+      "stderr": ""
+    },
+    {
+      "state": "before",
+      "case": "quarterturn",
+      "argv": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/native-before-bin/NativeRGBProbe.dll",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/fixed-inputs/edited.ofd",
+        "2",
+        "160",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/closure-before/quarterturn.rgb"
+      ],
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 96000,
+        "sha256": "6a96314cdf4f99c6e883ddb4b8e3269a7d75a3bc82757f6ea95bed3f1e0343a6"
+      },
+      "stderr": ""
+    },
+    {
+      "state": "currentOnlyGraphics",
+      "case": "source",
+      "argv": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/native-only-graphics-bin/NativeRGBProbe.dll",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/fixed-inputs/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/closure-currentOnlyGraphics/source.rgb"
+      ],
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 96000,
+        "sha256": "7ea677b36fffd493899c8673ac8a920c2ef69a6e05f9c91da0be751d645b27bc"
+      },
+      "stderr": ""
+    },
+    {
+      "state": "currentOnlyGraphics",
+      "case": "quarterturn",
+      "argv": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/native-only-graphics-bin/NativeRGBProbe.dll",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/fixed-inputs/edited.ofd",
+        "2",
+        "160",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/independent/closure-currentOnlyGraphics/quarterturn.rgb"
+      ],
+      "exitCode": 0,
+      "stdout": {
+        "bytes": 96000,
+        "sha256": "e29dd70aeb6c0e2b061b56be732a23a363e78a905ae4da27a50fc5315e22a4d9"
+      },
+      "stderr": ""
+    }
+  ],
+  "beforeSource": {
+    "path": "before-source/PageRasterizer.cs.txt",
+    "sha256": "b5acc838406789cc4df4e6c28e3cd877e34665186fcade3af79ba31c44319e20",
+    "gitCommit": "9f769a57c8741dc3ec75224931cd2c4baabe415f",
+    "gitPath": "src/Ofdrw.Graphics/PageRasterizer.cs",
+    "matchesCapturedBeforeFinalReviewSourceHash": true
+  },
+  "fixedReferenceSHA256": "4eff7cdb4b49dc80f268ea51bfb1e311f1d4e6dda01216ec77251c9d6f7eedc0"
+}

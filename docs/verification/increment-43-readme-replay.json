@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "readmeCommandsExecutedUsingIdenticalPublishedCLI": true,
+  "calls": [
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- inspect samples/documents/pattern-precision/minimal.ofd",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/publish-verified/published/Ofdrw.Cli",
+        "inspect",
+        "samples/documents/pattern-precision/minimal.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf samples/documents/pattern-precision/minimal.ofd artifacts/pattern-precision-example/minimal.pdf",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/publish-verified/published/Ofdrw.Cli",
+        "convert-pdf",
+        "samples/documents/pattern-precision/minimal.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/readme-replay/minimal.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- render samples/documents/pattern-precision/minimal.ofd 1 200 160 artifacts/pattern-precision-example/source-native.png",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/publish-verified/published/Ofdrw.Cli",
+        "render",
+        "samples/documents/pattern-precision/minimal.ofd",
+        "1",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/readme-replay/source-native.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "originalReadmeLine": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- render samples/documents/pattern-precision/minimal.ofd 2 160 200 artifacts/pattern-precision-example/quarter-native.png",
+      "actualPublishedCommand": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/publish-verified/published/Ofdrw.Cli",
+        "render",
+        "samples/documents/pattern-precision/minimal.ofd",
+        "2",
+        "160",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-43/readme-replay/quarter-native.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "byteExactProducts": [
+    {
+      "path": "source-native.png",
+      "sha256": "c09c944b5c77803c6452a84f30d25391eeafb1d497a276605bca70f0397f54bc"
+    },
+    {
+      "path": "minimal.pdf",
+      "sha256": "ac3a67f9493bfa199a54af65620cc732cbe5ee05b82c05cdc535383621a23946"
+    },
+    {
+      "path": "quarter-native.png",
+      "sha256": "4ec0caedff178618b2e66aa678ecf7408f173608a1f321dc9d82d165a87fc63b"
+    }
+  ]
+}

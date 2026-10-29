@@ -1,0 +1,915 @@
+{
+  "provenance": "Owned original increment42 XML Fraction64 oracle; fixed original70 coordinates, no new-output selection. MIT. Original60failures and10passes retained.",
+  "rows": [
+    {
+      "xy": [
+        18,
+        88
+      ],
+      "expected": [
+        108,
+        196,
+        146
+      ],
+      "originalError": 4,
+      "exactHits": 40
+    },
+    {
+      "xy": [
+        33,
+        91
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        34,
+        91
+      ],
+      "expected": [
+        75,
+        182,
+        121
+      ],
+      "originalError": 7,
+      "exactHits": 49
+    },
+    {
+      "xy": [
+        42,
+        93
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        49,
+        94
+      ],
+      "expected": [
+        46,
+        170,
+        99
+      ],
+      "originalError": 8,
+      "exactHits": 57
+    },
+    {
+      "xy": [
+        20,
+        96
+      ],
+      "expected": [
+        108,
+        196,
+        146
+      ],
+      "originalError": 4,
+      "exactHits": 40
+    },
+    {
+      "xy": [
+        35,
+        99
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        36,
+        99
+      ],
+      "expected": [
+        75,
+        182,
+        121
+      ],
+      "originalError": 7,
+      "exactHits": 49
+    },
+    {
+      "xy": [
+        44,
+        101
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        163,
+        101
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        21,
+        102
+      ],
+      "expected": [
+        156,
+        215,
+        181
+      ],
+      "originalError": 7,
+      "exactHits": 27
+    },
+    {
+      "xy": [
+        51,
+        102
+      ],
+      "expected": [
+        46,
+        170,
+        99
+      ],
+      "originalError": 8,
+      "exactHits": 57
+    },
+    {
+      "xy": [
+        172,
+        103
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        22,
+        104
+      ],
+      "expected": [
+        108,
+        196,
+        146
+      ],
+      "originalError": 4,
+      "exactHits": 40
+    },
+    {
+      "xy": [
+        36,
+        105
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        37,
+        105
+      ],
+      "expected": [
+        207,
+        236,
+        219
+      ],
+      "originalError": 4,
+      "exactHits": 13
+    },
+    {
+      "xy": [
+        38,
+        105
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        37,
+        107
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        38,
+        107
+      ],
+      "expected": [
+        75,
+        182,
+        121
+      ],
+      "originalError": 7,
+      "exactHits": 49
+    },
+    {
+      "xy": [
+        45,
+        107
+      ],
+      "expected": [
+        112,
+        197,
+        148
+      ],
+      "originalError": 7,
+      "exactHits": 39
+    },
+    {
+      "xy": [
+        46,
+        107
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        164,
+        107
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        52,
+        108
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 3,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        53,
+        108
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        46,
+        109
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        165,
+        109
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        174,
+        109
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        23,
+        110
+      ],
+      "expected": [
+        156,
+        215,
+        181
+      ],
+      "originalError": 7,
+      "exactHits": 27
+    },
+    {
+      "xy": [
+        53,
+        110
+      ],
+      "expected": [
+        46,
+        170,
+        99
+      ],
+      "originalError": 8,
+      "exactHits": 57
+    },
+    {
+      "xy": [
+        174,
+        111
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        24,
+        112
+      ],
+      "expected": [
+        108,
+        196,
+        146
+      ],
+      "originalError": 4,
+      "exactHits": 40
+    },
+    {
+      "xy": [
+        38,
+        113
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        39,
+        113
+      ],
+      "expected": [
+        207,
+        236,
+        219
+      ],
+      "originalError": 4,
+      "exactHits": 13
+    },
+    {
+      "xy": [
+        40,
+        113
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        39,
+        115
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        40,
+        115
+      ],
+      "expected": [
+        75,
+        182,
+        121
+      ],
+      "originalError": 7,
+      "exactHits": 49
+    },
+    {
+      "xy": [
+        47,
+        115
+      ],
+      "expected": [
+        112,
+        197,
+        148
+      ],
+      "originalError": 7,
+      "exactHits": 39
+    },
+    {
+      "xy": [
+        48,
+        115
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        166,
+        115
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        54,
+        116
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 3,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        55,
+        116
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        48,
+        117
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        167,
+        117
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        176,
+        117
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        25,
+        118
+      ],
+      "expected": [
+        156,
+        215,
+        181
+      ],
+      "originalError": 7,
+      "exactHits": 27
+    },
+    {
+      "xy": [
+        55,
+        118
+      ],
+      "expected": [
+        46,
+        170,
+        99
+      ],
+      "originalError": 8,
+      "exactHits": 57
+    },
+    {
+      "xy": [
+        176,
+        119
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        25,
+        120
+      ],
+      "expected": [
+        141,
+        209,
+        170
+      ],
+      "originalError": 0,
+      "exactHits": 31
+    },
+    {
+      "xy": [
+        40,
+        121
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        41,
+        121
+      ],
+      "expected": [
+        207,
+        236,
+        219
+      ],
+      "originalError": 4,
+      "exactHits": 13
+    },
+    {
+      "xy": [
+        42,
+        121
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        33,
+        122
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 0,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        34,
+        122
+      ],
+      "expected": [
+        189,
+        228,
+        206
+      ],
+      "originalError": 0,
+      "exactHits": 18
+    },
+    {
+      "xy": [
+        49,
+        123
+      ],
+      "expected": [
+        112,
+        197,
+        148
+      ],
+      "originalError": 7,
+      "exactHits": 39
+    },
+    {
+      "xy": [
+        50,
+        123
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        168,
+        123
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "originalError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        56,
+        124
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 3,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        57,
+        124
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "originalError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        49,
+        125
+      ],
+      "expected": [
+        185,
+        227,
+        203
+      ],
+      "originalError": 0,
+      "exactHits": 19
+    },
+    {
+      "xy": [
+        169,
+        125
+      ],
+      "expected": [
+        93,
+        190,
+        135
+      ],
+      "originalError": 3,
+      "exactHits": 44
+    },
+    {
+      "xy": [
+        178,
+        125
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "originalError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        178,
+        127
+      ],
+      "expected": [
+        152,
+        213,
+        178
+      ],
+      "originalError": 7,
+      "exactHits": 28
+    },
+    {
+      "xy": [
+        186,
+        129
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 8,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        155,
+        130
+      ],
+      "expected": [
+        141,
+        209,
+        170
+      ],
+      "originalError": 0,
+      "exactHits": 31
+    },
+    {
+      "xy": [
+        156,
+        130
+      ],
+      "expected": [
+        108,
+        196,
+        146
+      ],
+      "originalError": 0,
+      "exactHits": 40
+    },
+    {
+      "xy": [
+        163,
+        132
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "originalError": 0,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        164,
+        132
+      ],
+      "expected": [
+        189,
+        228,
+        206
+      ],
+      "originalError": 0,
+      "exactHits": 18
+    },
+    {
+      "xy": [
+        172,
+        133
+      ],
+      "expected": [
+        75,
+        182,
+        121
+      ],
+      "originalError": 0,
+      "exactHits": 49
+    },
+    {
+      "xy": [
+        187,
+        135
+      ],
+      "expected": [
+        24,
+        161,
+        83
+      ],
+      "originalError": 3,
+      "exactHits": 63
+    },
+    {
+      "xy": [
+        187,
+        136
+      ],
+      "expected": [
+        46,
+        170,
+        99
+      ],
+      "originalError": 0,
+      "exactHits": 57
+    }
+  ]
+}

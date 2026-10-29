@@ -1,0 +1,26 @@
+{
+  "errors": [
+    {
+      "step": "Initial quick report-key inspection",
+      "kind": "PythonSyntaxError",
+      "cause": "Mistyped elseNone; no product command executed."
+    },
+    {
+      "step": "Initial analyze.py here-document",
+      "kind": "ShellHeredocWarning",
+      "cause": "Mistyped terminating marker; removed literal marker before executing analysis."
+    },
+    {
+      "step": "First make_repro.py invocation",
+      "kind": "PythonSyntaxError",
+      "cause": "Mistyped else3/else5/else6; parser failed before package creation or product execution."
+    },
+    {
+      "step": "Initial outer_boundary.py assertion",
+      "kind": "AssertionError",
+      "cause": "Own initial hypothesis that source device spans excluded3ties was false. Corrected by recording actual span arithmetic: both source/quarter include; local-half-open outer diagnostic convention differs. No original oracle or product modified."
+    }
+  ],
+  "fixedInOwnedHarnessesOnly": true,
+  "runtimeOrOriginalAssetsChanged": false
+}

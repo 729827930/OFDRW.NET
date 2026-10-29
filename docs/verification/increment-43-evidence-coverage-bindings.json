@@ -1,0 +1,41 @@
+{
+  "bindings": [
+    {
+      "sourcePath": "ofdrw-converter/src/main/java/org/ofdrw/converter/ImageMaker.java",
+      "sourceSHA256": "b8a01a510a4de821dc7b75f7d4ecba6392b2fb21854ad8f3af5aa14eff61475d",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Graphics/PageRasterizer.cs",
+        "src/Ofdrw.Graphics/ExactPatternSampler.cs"
+      ],
+      "targetSymbols": [
+        "PageRasterizer",
+        "ExactPatternSampler",
+        "ExactPatternSampler.HasJointCoverage",
+        "ExactPatternSampler.Contains"
+      ],
+      "namedTestFunctions": [
+        "FortyThirdTests.Original",
+        "FortyThirdTests.Joint",
+        "FortyThirdTests.Perturb",
+        "FortyThirdTests.Editing",
+        "FortyThirdTests.Budget"
+      ],
+      "implementedScope": "Bounded native Pattern precision repair: canonical decimal owner/page/cell operands become rational grid frames; integer periodic modulo and half-open polygon cross tests avoid binary inverse edge flips. Eligible straight owner contours and filled straight Path clip Areas share joint local-half-open coverage, Area union/Clip intersection, independent transformed Boundary/application bounds and owner-specific cache; noneligible shapes keep existing coverage. No standard-mandated pixel tie policy or arbitrary original-decimal hierarchy exactness is claimed.",
+      "remaining": "All prior Pattern restrictions remain: Object/Normal/identity Pattern CTM, single opaque RGB8 simple straight cell, no group opacity or broader paints. Exact predicates operate on bounded canonical operands; source hierarchy may already have lost precision (0.1×0.2 counterexample). Nonstraight/text/stroked/DP clip joint coverage and full renderer/API parity remain unverified; original bitmap/external visual gates unchanged.",
+      "evidenceScope": "Actual source and named test functions inspected. Own frozen42 diagnosis/reproduction proves original mechanism and preserves all70 expected values; current-joint acceptance remains separate main-thread/final-publish evidence. No whole suite or current product test executed by this inventory update."
+    }
+  ],
+  "newStatusPromotions": [],
+  "expectedCounts": {
+    "Partial": 123,
+    "Pending": 447,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  }
+}

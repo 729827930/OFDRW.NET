@@ -40,7 +40,8 @@ public static class PageRasterizer
         internal readonly Box Box;
         internal readonly Box? ApplicationBox;
         internal readonly IReadOnlyList<SceneLayer> Sources;
-        internal long Work, Intersections, FontBytes, ImagePixels;
+        internal long Work, Intersections, FontBytes, ImagePixels, PatternBytes;
+        internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
         internal readonly Dictionary<string,SfntFont> Fonts=new(StringComparer.Ordinal);
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
@@ -119,7 +120,7 @@ public static class PageRasterizer
                             if(Bool(xml,"Fill",false))
                             {
                                 if(!state.FillPaths.TryGetValue(graphic,out var contours)){contours=Flatten(commands,p=>matrix.Transform(p),Device);state.FillPaths.Add(graphic,contours);}
-                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd",paint.AxialFill,matrix,paint.RadialFill,paint.PatternFill);
+                                Fill(ToDevice(contours),boundary,clip,color,opacity,rule=="Even-Odd",paint.AxialFill,matrix,paint.RadialFill,paint.PatternFill,graphic);
                             }
                             if(Bool(xml,"Stroke",true))
                             {
@@ -329,14 +330,30 @@ public static class PageRasterizer
         }
         private static Point Mid(Point a,Point b)=>new((a.X+b.X)/2,(a.Y+b.Y)/2);
         private static double Distance(Point p,Point a,Point b){var dx=b.X-a.X;var dy=b.Y-a.Y;var n=dx*dx+dy*dy;if(n==0)return Math.Sqrt((p.X-a.X)*(p.X-a.X)+(p.Y-a.Y)*(p.Y-a.Y));var t=Math.Clamp(((p.X-a.X)*dx+(p.Y-a.Y)*dy)/n,0,1);return Math.Sqrt(Math.Pow(p.X-a.X-t*dx,2)+Math.Pow(p.Y-a.Y-t*dy,2));}
-        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd,ResolvedAxialShading? axial=null,AffineMatrix matrix=default,ResolvedRadialShading? radial=null,ResolvedTilingPattern? pattern=null)
+        private void Fill(List<List<Point>>contours,Box boundary,uint[]?clip,Rgba color,int opacity,bool evenOdd,ResolvedAxialShading? axial=null,AffineMatrix matrix=default,ResolvedRadialShading? radial=null,ResolvedTilingPattern? pattern=null,GraphicObject? owner=null)
         {
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
             if((axial!=null||radial!=null||pattern!=null)&&(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12))throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
+            ExactPatternSampler? exact=null;
+            if(pattern!=null)
+            {
+                if(!state.Patterns.TryGetValue((owner!,pattern),out exact))
+                {
+                    exact=new(pattern.Definition,owner!,state.Box,state.ApplicationBox,fullWidth,fullHeight,state.Charge);
+                    if(exact.StorageBytes>4*1024*1024-state.PatternBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");
+                    state.PatternBytes+=exact.StorageBytes;state.Patterns.Add((owner!,pattern),exact);
+                }
+            }
+            if(exact?.HasJointCoverage==true)
+            {
+                var x0=Math.Max(0,exact.Left-left*Samples);var x1=Math.Min(w,exact.Right-left*Samples);var y0=Math.Max(0,exact.Top-top*Samples);var y1=Math.Min(h,exact.Bottom-top*Samples);
+                for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){Charge();if(exact.Contains(x+left*Samples,y+top*Samples))BlendContinuous(x,y,pattern!.Ink.Red,pattern.Ink.Green,pattern.Ink.Blue,opacity);}return;
+            }
             Scan(contours,evenOdd,(y,first,last)=>
             {
                 Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))
                 {
+                    if(exact!=null){Charge();if(exact.Contains(x+left*Samples,y+top*Samples))BlendContinuous(x,y,pattern!.Ink.Red,pattern.Ink.Green,pattern.Ink.Blue,opacity);continue;}
                     if(axial==null&&radial==null&&pattern==null){Blend(x,y,color,opacity);continue;}
                     Charge(pattern!=null?6+pattern.Definition.Edges:(radial==null?3:8)+(axial?.Ramp!=null||radial?.Ramp!=null?4:0));var point=World(x,y);var px=point.X-matrix.E;var py=point.Y-matrix.F;var local=new Point((matrix.D*px-matrix.C*py)/determinant,(-matrix.B*px+matrix.A*py)/determinant);
                     double red,green,blue;var painted=pattern!=null?pattern.Sample(local,out red,out green,out blue):axial!=null?axial.Sample(local,out red,out green,out blue):radial!.Sample(local,out red,out green,out blue);if(painted)BlendContinuous(x,y,red,green,blue,opacity);

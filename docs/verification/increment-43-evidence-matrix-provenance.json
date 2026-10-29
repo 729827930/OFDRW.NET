@@ -1,0 +1,725 @@
+{
+  "actualPublicReaderMatrices": 19,
+  "allCanonicalEqualOriginalXMLHierarchy": true,
+  "rows": [
+    {
+      "file": "source.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Templates/Template_12/Content.xml",
+      "rootOwner": 14,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "14",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "70 45 28 30"
+        },
+        {
+          "id": "11",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/5",
+        "1/4",
+        "1",
+        "293/4",
+        "241/5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.2 0.25 1 3.25 3.2",
+      "actualGraphicsWorldCanonical": "1 0.2 0.25 1 73.25 48.2",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 17,
+      "chain": [
+        {
+          "id": "17",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "5 5 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "5",
+        "5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0 0 1 5 5",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 19,
+      "chain": [
+        {
+          "id": "19",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 -1 -1",
+          "boundary": "30 5 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "29",
+        "4"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 -1 -1",
+      "actualGraphicsWorldCanonical": "1 0 0 1 29 4",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 21,
+      "chain": [
+        {
+          "id": "21",
+          "kind": "PathObject",
+          "rawCTM": "1 0.25 0.5 1 0 0",
+          "boundary": "55 5 35 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/4",
+        "1/2",
+        "1",
+        "55",
+        "5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.25 0.5 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0.25 0.5 1 55 5",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": 23,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "23",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "5 40 28 30"
+        },
+        {
+          "id": "11",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/5",
+        "1/4",
+        "1",
+        "33/4",
+        "216/5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.2 0.25 1 3.25 3.2",
+      "actualGraphicsWorldCanonical": "1 0.2 0.25 1 8.25 43.2",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": null,
+      "leaf": 29,
+      "chain": [
+        {
+          "id": "29",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "15 25 40 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "15",
+        "25"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0 0 1 15 25",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "source.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": null,
+      "leaf": 31,
+      "chain": [
+        {
+          "id": "31",
+          "kind": "PathObject",
+          "rawCTM": "-1 0.25 0.5 1 20 0",
+          "boundary": "70 45 30 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "-1",
+        "1/4",
+        "1/2",
+        "1",
+        "90",
+        "45"
+      ],
+      "actualPublicReaderExpandedCTM": "-1 0.25 0.5 1 20 0",
+      "actualGraphicsWorldCanonical": "-1 0.25 0.5 1 90 45",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": 32,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "32",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "70 45 28 30"
+        },
+        {
+          "id": "9",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/5",
+        "1/4",
+        "1",
+        "293/4",
+        "241/5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.2 0.25 1 3.25 3.2",
+      "actualGraphicsWorldCanonical": "1 0.2 0.25 1 73.25 48.2",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 34,
+      "chain": [
+        {
+          "id": "34",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "5 5 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "5",
+        "5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0 0 1 5 5",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 36,
+      "chain": [
+        {
+          "id": "36",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 -1 -1",
+          "boundary": "30 5 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "29",
+        "4"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 -1 -1",
+      "actualGraphicsWorldCanonical": "1 0 0 1 29 4",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": null,
+      "leaf": 38,
+      "chain": [
+        {
+          "id": "38",
+          "kind": "PathObject",
+          "rawCTM": "1 0.25 0.5 1 0 0",
+          "boundary": "55 5 35 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/4",
+        "1/2",
+        "1",
+        "55",
+        "5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.25 0.5 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0.25 0.5 1 55 5",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 1,
+      "sourcePart": "Doc_0/Pages/Page_0/Content.xml",
+      "rootOwner": 40,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "40",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "5 40 28 30"
+        },
+        {
+          "id": "9",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "1/5",
+        "1/4",
+        "1",
+        "33/4",
+        "216/5"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0.2 0.25 1 3.25 3.2",
+      "actualGraphicsWorldCanonical": "1 0.2 0.25 1 8.25 43.2",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": 45,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "45",
+          "kind": "CompositeObject",
+          "rawCTM": "0 1 -1 0 30 0",
+          "boundary": "5 70 30 28"
+        },
+        {
+          "id": "9",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "-1/5",
+        "1",
+        "-1",
+        "1/4",
+        "159/5",
+        "293/4"
+      ],
+      "actualPublicReaderExpandedCTM": "-0.2 1 -1 0.25 26.8 3.25",
+      "actualGraphicsWorldCanonical": "-0.2 1 -1 0.25 31.8 73.25",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": null,
+      "leaf": 47,
+      "chain": [
+        {
+          "id": "47",
+          "kind": "PathObject",
+          "rawCTM": "0 1 -1 0 20 0",
+          "boundary": "55 5 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "0",
+        "1",
+        "-1",
+        "0",
+        "75",
+        "5"
+      ],
+      "actualPublicReaderExpandedCTM": "0 1 -1 0 20 0",
+      "actualGraphicsWorldCanonical": "0 1 -1 0 75 5",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": null,
+      "leaf": 49,
+      "chain": [
+        {
+          "id": "49",
+          "kind": "PathObject",
+          "rawCTM": "0 1 -1 0 21 -1",
+          "boundary": "55 30 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "0",
+        "1",
+        "-1",
+        "0",
+        "76",
+        "29"
+      ],
+      "actualPublicReaderExpandedCTM": "0 1 -1 0 21 -1",
+      "actualGraphicsWorldCanonical": "0 1 -1 0 76 29",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": null,
+      "leaf": 51,
+      "chain": [
+        {
+          "id": "51",
+          "kind": "PathObject",
+          "rawCTM": "-0.25 1 -1 0.5 30 0",
+          "boundary": "45 55 30 35"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "-1/4",
+        "1",
+        "-1",
+        "1/2",
+        "75",
+        "55"
+      ],
+      "actualPublicReaderExpandedCTM": "-0.25 1 -1 0.5 30 0",
+      "actualGraphicsWorldCanonical": "-0.25 1 -1 0.5 75 55",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 2,
+      "sourcePart": "Doc_0/Pages/Page_1/Content.xml",
+      "rootOwner": 53,
+      "leaf": 6,
+      "chain": [
+        {
+          "id": "53",
+          "kind": "CompositeObject",
+          "rawCTM": "0 1 -1 0 30 0",
+          "boundary": "10 5 30 28"
+        },
+        {
+          "id": "9",
+          "kind": "CompositeObject",
+          "rawCTM": "1 0.2 0.25 1 0 0",
+          "boundary": "2 2 22 22"
+        },
+        {
+          "id": "6",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "1 1 20 20"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "-1/5",
+        "1",
+        "-1",
+        "1/4",
+        "184/5",
+        "33/4"
+      ],
+      "actualPublicReaderExpandedCTM": "-0.2 1 -1 0.25 26.8 3.25",
+      "actualGraphicsWorldCanonical": "-0.2 1 -1 0.25 36.8 8.25",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 3,
+      "sourcePart": "Doc_0/Pages/Page_2/Content.xml",
+      "rootOwner": null,
+      "leaf": 59,
+      "chain": [
+        {
+          "id": "59",
+          "kind": "PathObject",
+          "rawCTM": "1 0 0 1 0 0",
+          "boundary": "15 25 40 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "15",
+        "25"
+      ],
+      "actualPublicReaderExpandedCTM": "1 0 0 1 0 0",
+      "actualGraphicsWorldCanonical": "1 0 0 1 15 25",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "file": "edited.ofd",
+      "page": 3,
+      "sourcePart": "Doc_0/Pages/Page_2/Content.xml",
+      "rootOwner": null,
+      "leaf": 61,
+      "chain": [
+        {
+          "id": "61",
+          "kind": "PathObject",
+          "rawCTM": "-1 0.25 0.5 1 20 0",
+          "boundary": "70 45 30 30"
+        }
+      ],
+      "originalXMLHierarchyExact": [
+        "-1",
+        "1/4",
+        "1/2",
+        "1",
+        "90",
+        "45"
+      ],
+      "actualPublicReaderExpandedCTM": "-1 0.25 0.5 1 20 0",
+      "actualGraphicsWorldCanonical": "-1 0.25 0.5 1 90 45",
+      "canonicalEqualsOriginalHierarchy": true,
+      "coefficientDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "scope": "Actual frozen42 public reader output; original hierarchy composed independently with Fraction. Current Graphics sampler consumes this same canonical world matrix category. Not a claim for every possible nested decimal input."
+}

@@ -1,0 +1,1828 @@
+{
+  "baselineHEAD": "9f769a57c8741dc3ec75224931cd2c4baabe415f",
+  "priorTrackedSampleFiles": 303,
+  "allPriorSampleBytesUnchanged": true,
+  "changedFiles": [],
+  "rows": [
+    {
+      "path": "samples/documents/affine-composites/README.md",
+      "baselineSHA256": "5af7658a04f8ca5236b2e6756dcf6cb32ce3507cff110a0d267b2b8e937486c3",
+      "currentSHA256": "5af7658a04f8ca5236b2e6756dcf6cb32ce3507cff110a0d267b2b8e937486c3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/edited.ofd",
+      "baselineSHA256": "45d14683c5b216e65a39c8532f9b03178c5e7412204ea223589599dd1125684e",
+      "currentSHA256": "45d14683c5b216e65a39c8532f9b03178c5e7412204ea223589599dd1125684e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/edited.pdf",
+      "baselineSHA256": "41fae99451ead6f8897491a8677e163b0b46f7f033115cad7a573614dea6c03e",
+      "currentSHA256": "41fae99451ead6f8897491a8677e163b0b46f7f033115cad7a573614dea6c03e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/manifest.json",
+      "baselineSHA256": "b56fd5f3565e2e892d82b45227cffec374772403deb8e7506f1ed9926b4722a7",
+      "currentSHA256": "b56fd5f3565e2e892d82b45227cffec374772403deb8e7506f1ed9926b4722a7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/object-edited.ofd",
+      "baselineSHA256": "86e1708e87083f7209d99eaff8f93c7f0024abcba96ccbfa0271490e1de303f6",
+      "currentSHA256": "86e1708e87083f7209d99eaff8f93c7f0024abcba96ccbfa0271490e1de303f6",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/object-edited.pdf",
+      "baselineSHA256": "70148a8c1f1479e657ab63d315abdee54990c81f447463f35df683f8c5594498",
+      "currentSHA256": "70148a8c1f1479e657ab63d315abdee54990c81f447463f35df683f8c5594498",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/object-plan.json",
+      "baselineSHA256": "8c81f9dcaf187b2cb9ad3b562f40b59c74b4dde50825594cc92e62cda07dd5e0",
+      "currentSHA256": "8c81f9dcaf187b2cb9ad3b562f40b59c74b4dde50825594cc92e62cda07dd5e0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/page-plan.json",
+      "baselineSHA256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f",
+      "currentSHA256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/pixel-checks.json",
+      "baselineSHA256": "36f8460b0b67d91ea3d7a65b46c6d15a462c4f9f3c8116cebb99f12c563c5efb",
+      "currentSHA256": "36f8460b0b67d91ea3d7a65b46c6d15a462c4f9f3c8116cebb99f12c563c5efb",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/preview.png",
+      "baselineSHA256": "11655968258a42247a9c7d1aa27b1ae7e8d45e7629193a99c0eebfb0cce3a44b",
+      "currentSHA256": "11655968258a42247a9c7d1aa27b1ae7e8d45e7629193a99c0eebfb0cce3a44b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/raw-control.pdf",
+      "baselineSHA256": "026f70a456dbf36811ee9cbf1d552f8c23c719e3690480bc6f20a31372f4fa39",
+      "currentSHA256": "026f70a456dbf36811ee9cbf1d552f8c23c719e3690480bc6f20a31372f4fa39",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/simple.ofd",
+      "baselineSHA256": "dcea520295ffb381e415fb6f31cdc6e94efeff19409e97e4a072c51174803a4e",
+      "currentSHA256": "dcea520295ffb381e415fb6f31cdc6e94efeff19409e97e4a072c51174803a4e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/simple.pdf",
+      "baselineSHA256": "8a24305971a7f7b60a2dc929f66bfc44acde2ba75219e72b052bd14507a6bb0d",
+      "currentSHA256": "8a24305971a7f7b60a2dc929f66bfc44acde2ba75219e72b052bd14507a6bb0d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/source.ofd",
+      "baselineSHA256": "d3c3309e8f41d0d767458ef018aa86ab4e54aefcbe9a5e493a8d89c484814e42",
+      "currentSHA256": "d3c3309e8f41d0d767458ef018aa86ab4e54aefcbe9a5e493a8d89c484814e42",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/affine-composites/source.pdf",
+      "baselineSHA256": "666b27074b3cd3c9bf2b8ec2d944cd1552d91562e94e1ea7577ec733eba90728",
+      "currentSHA256": "666b27074b3cd3c9bf2b8ec2d944cd1552d91562e94e1ea7577ec733eba90728",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/README.md",
+      "baselineSHA256": "d9c78d4b01e46b04cc72f5aa77b84dc1768fae16ce40781abae66f111903773b",
+      "currentSHA256": "d9c78d4b01e46b04cc72f5aa77b84dc1768fae16ce40781abae66f111903773b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/edit-plan.json",
+      "baselineSHA256": "3221bc3394c8d94414608b9184c39733d0280e079ac910cc3fb3420372eb3321",
+      "currentSHA256": "3221bc3394c8d94414608b9184c39733d0280e079ac910cc3fb3420372eb3321",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/edited.ofd",
+      "baselineSHA256": "394f07845657bed5093852e063b358c1c588312c19aaec91f0ed40d55c9015f4",
+      "currentSHA256": "394f07845657bed5093852e063b358c1c588312c19aaec91f0ed40d55c9015f4",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/edited.pdf",
+      "baselineSHA256": "80726227015ea8779afb5790899577002c303cd79e782d10e0e13b75cf419693",
+      "currentSHA256": "80726227015ea8779afb5790899577002c303cd79e782d10e0e13b75cf419693",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/manifest.json",
+      "baselineSHA256": "fab5f81854dd6dca3cd9d8832eed3977e485a81637ad96728a2ee6e2ea372120",
+      "currentSHA256": "fab5f81854dd6dca3cd9d8832eed3977e485a81637ad96728a2ee6e2ea372120",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/merged.ofd",
+      "baselineSHA256": "825f81a12aa6370b256521303241cdcc87bf1e320ac90d14b286a18184af6b52",
+      "currentSHA256": "825f81a12aa6370b256521303241cdcc87bf1e320ac90d14b286a18184af6b52",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/preview.png",
+      "baselineSHA256": "733c2bd7121b5dd2b029a4db3cfea6a998df43fe00a772528fb205f07bc88ade",
+      "currentSHA256": "733c2bd7121b5dd2b029a4db3cfea6a998df43fe00a772528fb205f07bc88ade",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/source-a.ofd",
+      "baselineSHA256": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+      "currentSHA256": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotated-pages/source-b.ofd",
+      "baselineSHA256": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+      "currentSHA256": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/README.md",
+      "baselineSHA256": "a4e649031994e47646fa9ee9d63595fb7cf0bb5049f15439818d26e3da19b9bc",
+      "currentSHA256": "a4e649031994e47646fa9ee9d63595fb7cf0bb5049f15439818d26e3da19b9bc",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/edit-plan.json",
+      "baselineSHA256": "075c63f0133563ef5f6fe57121820f5d85f381ec90bd5f5816c0b81a47ad5e1b",
+      "currentSHA256": "075c63f0133563ef5f6fe57121820f5d85f381ec90bd5f5816c0b81a47ad5e1b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/edited.ofd",
+      "baselineSHA256": "c2d12f71694824304ebde16810861d4a85810668f6f39563fe82f5865c07ce49",
+      "currentSHA256": "c2d12f71694824304ebde16810861d4a85810668f6f39563fe82f5865c07ce49",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/edited.pdf",
+      "baselineSHA256": "c4f338d8425b7872b9bde4070a97629b9db952ad6cc8c6c005323262a95687da",
+      "currentSHA256": "c4f338d8425b7872b9bde4070a97629b9db952ad6cc8c6c005323262a95687da",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/manifest.json",
+      "baselineSHA256": "9a70c75b559d9cc917bd6a62946f7d9519b0b0e8a41eb8e78405bea76b742cb5",
+      "currentSHA256": "9a70c75b559d9cc917bd6a62946f7d9519b0b0e8a41eb8e78405bea76b742cb5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/preview.png",
+      "baselineSHA256": "7dd0cfb220a8e2226b72379a36ffa5300cb8b901c902ac0673a8a1efc9dadb25",
+      "currentSHA256": "7dd0cfb220a8e2226b72379a36ffa5300cb8b901c902ac0673a8a1efc9dadb25",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/source-a.ofd",
+      "baselineSHA256": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+      "currentSHA256": "caf191674f4c8132a6f83be7277b81ed8b7f1acff5371927b25178f1233ac0b5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotation-composition/source-b.ofd",
+      "baselineSHA256": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+      "currentSHA256": "516b25e732c64808b8b67fe36bf41544983dc3a3a511515c6fee67cde5666f71",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/README.md",
+      "baselineSHA256": "c5e6db811b3afb8feaad689605364a0121f9212fd3075af3bd89803d0b3ba0c7",
+      "currentSHA256": "c5e6db811b3afb8feaad689605364a0121f9212fd3075af3bd89803d0b3ba0c7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/edit-plan.json",
+      "baselineSHA256": "9732b632c82deb7fc554137dedcb3fdaa7da0726da08f2456a6db60bde8a085a",
+      "currentSHA256": "9732b632c82deb7fc554137dedcb3fdaa7da0726da08f2456a6db60bde8a085a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/edited.ofd",
+      "baselineSHA256": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918",
+      "currentSHA256": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/edited.pdf",
+      "baselineSHA256": "f6b8e4603e611fcaf76022b12277157b299228620cc3e187d41524c44c730d17",
+      "currentSHA256": "f6b8e4603e611fcaf76022b12277157b299228620cc3e187d41524c44c730d17",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/manifest.json",
+      "baselineSHA256": "942a0003366f61bb9b6a42a505c40135bb9229f322bd9f11a79058c407bfe4a5",
+      "currentSHA256": "942a0003366f61bb9b6a42a505c40135bb9229f322bd9f11a79058c407bfe4a5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/preview.png",
+      "baselineSHA256": "c138195b53f5824074fecc94180e74165d95cc7269287c3f1ea2ca1b0dcb21ad",
+      "currentSHA256": "c138195b53f5824074fecc94180e74165d95cc7269287c3f1ea2ca1b0dcb21ad",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/annotations/source.ofd",
+      "baselineSHA256": "08694854d4909c757a995244218fcb1f67b2c78b32b136b1374bdb9b1712fd9f",
+      "currentSHA256": "08694854d4909c757a995244218fcb1f67b2c78b32b136b1374bdb9b1712fd9f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/README.md",
+      "baselineSHA256": "fe231f46e28762a57a2c55181b0a9c89b4d87976f3aa638fa4af9b295e3d1ed6",
+      "currentSHA256": "fe231f46e28762a57a2c55181b0a9c89b4d87976f3aa638fa4af9b295e3d1ed6",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/edited.ofd",
+      "baselineSHA256": "75a024b45116893b9b6f84e258c34e06cf9bece0873651a54c1fdfb1a13ee0c0",
+      "currentSHA256": "75a024b45116893b9b6f84e258c34e06cf9bece0873651a54c1fdfb1a13ee0c0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/edited.pdf",
+      "baselineSHA256": "451ad872dfd11cc856226a72a0472fa17e37b2783b07c1daf080c3335b3486bb",
+      "currentSHA256": "451ad872dfd11cc856226a72a0472fa17e37b2783b07c1daf080c3335b3486bb",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/manifest.json",
+      "baselineSHA256": "376ee29f2ecadb7c57633a2ad2eb0baa33e00356fb627e15257489e8a0c6ac56",
+      "currentSHA256": "376ee29f2ecadb7c57633a2ad2eb0baa33e00356fb627e15257489e8a0c6ac56",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/merged.ofd",
+      "baselineSHA256": "d882f5b23865299ea66a36a79606500905f5a0e5717d164eca6e9bb2f2c5ae8c",
+      "currentSHA256": "d882f5b23865299ea66a36a79606500905f5a0e5717d164eca6e9bb2f2c5ae8c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/page-plan.json",
+      "baselineSHA256": "1db3c9e2ae3aa0d84dc4fbb60b3a4519b1a2515d7863c2f4574672a53e0f4702",
+      "currentSHA256": "1db3c9e2ae3aa0d84dc4fbb60b3a4519b1a2515d7863c2f4574672a53e0f4702",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/preview.png",
+      "baselineSHA256": "87c4c0c7d19c451531290f4cf057a1eb17bc522ddb88d8c9d3ebe5ab7bf8060e",
+      "currentSHA256": "87c4c0c7d19c451531290f4cf057a1eb17bc522ddb88d8c9d3ebe5ab7bf8060e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/source-b-plan.json",
+      "baselineSHA256": "5a7ba4b676bb2ee71dd36e168c264bd3b24af796d18482cae1202e45f44a6447",
+      "currentSHA256": "5a7ba4b676bb2ee71dd36e168c264bd3b24af796d18482cae1202e45f44a6447",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachment-pipeline/source-b.ofd",
+      "baselineSHA256": "4bac5df2180e98c6b04b2c77c919795efd64b75e40e51140fa3b03875e9b4785",
+      "currentSHA256": "4bac5df2180e98c6b04b2c77c919795efd64b75e40e51140fa3b03875e9b4785",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/README.md",
+      "baselineSHA256": "90e4bfed12e35ed199dc176b7372427b69344ed68ae52ab5b6cbf1384c3a9343",
+      "currentSHA256": "90e4bfed12e35ed199dc176b7372427b69344ed68ae52ab5b6cbf1384c3a9343",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/add-plan.json",
+      "baselineSHA256": "4f504b336a00a176b0c73ec32b082e785d7369d10adf7a0f4fb43fbb366b270b",
+      "currentSHA256": "4f504b336a00a176b0c73ec32b082e785d7369d10adf7a0f4fb43fbb366b270b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/attached.ofd",
+      "baselineSHA256": "b38f081b65d84e85e8a478c7804cafc93ed1335fd5e00951d6c1d9fcf6adfb73",
+      "currentSHA256": "b38f081b65d84e85e8a478c7804cafc93ed1335fd5e00951d6c1d9fcf6adfb73",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/edit-plan.json",
+      "baselineSHA256": "b22c2680515a43437dc59a8781d58b49126d42e5ad0d9f58cbf4b3419c0d3eb3",
+      "currentSHA256": "b22c2680515a43437dc59a8781d58b49126d42e5ad0d9f58cbf4b3419c0d3eb3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/edited.ofd",
+      "baselineSHA256": "325032994caf028712c7647838c61c20d661343309d5bce52db860847a0401bd",
+      "currentSHA256": "325032994caf028712c7647838c61c20d661343309d5bce52db860847a0401bd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/empty.bin",
+      "baselineSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "currentSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/manifest.json",
+      "baselineSHA256": "ae27f01c2d190b92e016e79e7edf8adb0e81c1235efd459beb0d039fcbfe05b8",
+      "currentSHA256": "ae27f01c2d190b92e016e79e7edf8adb0e81c1235efd459beb0d039fcbfe05b8",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/preview.png",
+      "baselineSHA256": "90be0a816a122c71531f84f9f91f45eba2eb28eee9acdc67ffa114fd1a49739e",
+      "currentSHA256": "90be0a816a122c71531f84f9f91f45eba2eb28eee9acdc67ffa114fd1a49739e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/reference.pdf",
+      "baselineSHA256": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645",
+      "currentSHA256": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/remove-plan.json",
+      "baselineSHA256": "6c3d96865a826e9c4c848c5478786c6e17cf3c2a9ba696c559c7a47d9a3e1b7f",
+      "currentSHA256": "6c3d96865a826e9c4c848c5478786c6e17cf3c2a9ba696c559c7a47d9a3e1b7f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/replacement.txt",
+      "baselineSHA256": "b59effccd7e0e947a300c688a69efb8214449bc6d88c01018f8d51336cf4b26c",
+      "currentSHA256": "b59effccd7e0e947a300c688a69efb8214449bc6d88c01018f8d51336cf4b26c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/attachments/report.txt",
+      "baselineSHA256": "5788ef4b8c955232bf602a16bd4b2f4be368b9d03bf43c6b7146850d17b3d7b6",
+      "currentSHA256": "5788ef4b8c955232bf602a16bd4b2f4be368b9d03bf43c6b7146850d17b3d7b6",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/README.md",
+      "baselineSHA256": "ed492adf5004ea7b934ce27c4149c9cc2a4f46ad1f3124da35b1d2b2b99bff51",
+      "currentSHA256": "ed492adf5004ea7b934ce27c4149c9cc2a4f46ad1f3124da35b1d2b2b99bff51",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/centre-checks.json",
+      "baselineSHA256": "f1cb0ddc29f6ead0b5f990e20d0b53500a90d70cb140f0094fba4cf049a1066e",
+      "currentSHA256": "f1cb0ddc29f6ead0b5f990e20d0b53500a90d70cb140f0094fba4cf049a1066e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/edited.ofd",
+      "baselineSHA256": "57b2e95e4265ced4310c5a1c3e2fb8fa22f046bb5668e5b7482d1334c1f65f82",
+      "currentSHA256": "57b2e95e4265ced4310c5a1c3e2fb8fa22f046bb5668e5b7482d1334c1f65f82",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/edited.pdf",
+      "baselineSHA256": "e0757913fdd3150b7abf3227a3decdec080570a5b66e0b5eba510b457bb99c39",
+      "currentSHA256": "e0757913fdd3150b7abf3227a3decdec080570a5b66e0b5eba510b457bb99c39",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/manifest.json",
+      "baselineSHA256": "69ee7489f2710587b39ac3cc7f527d2d95519a4058b1e8f7c94dbb764ac7ae75",
+      "currentSHA256": "69ee7489f2710587b39ac3cc7f527d2d95519a4058b1e8f7c94dbb764ac7ae75",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/object-edited.ofd",
+      "baselineSHA256": "670fbdb1b8f73034df7b78eb580e8c1ea358a9e0fd2b63b90b33d9b5f9e82d12",
+      "currentSHA256": "670fbdb1b8f73034df7b78eb580e8c1ea358a9e0fd2b63b90b33d9b5f9e82d12",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/object-edited.pdf",
+      "baselineSHA256": "ca86b51292d0d0c4e40adf7fe12386d55a29c663b75e9e0005c69a713f71aa2e",
+      "currentSHA256": "ca86b51292d0d0c4e40adf7fe12386d55a29c663b75e9e0005c69a713f71aa2e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/object-plan.json",
+      "baselineSHA256": "3092683a7fee1349ae72fbd70e1b221b0c8e738f914a2940d12152fcffe0ffca",
+      "currentSHA256": "3092683a7fee1349ae72fbd70e1b221b0c8e738f914a2940d12152fcffe0ffca",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/page-plan.json",
+      "baselineSHA256": "d77483e8a501d3661bb0e9f5321c8fdad794f3669c612e0da5727253137b524f",
+      "currentSHA256": "d77483e8a501d3661bb0e9f5321c8fdad794f3669c612e0da5727253137b524f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/preview.png",
+      "baselineSHA256": "75503bcf7b5171a98a69f54853ef0817c7cf70932c48dac1882cbf74a6c3f3af",
+      "currentSHA256": "75503bcf7b5171a98a69f54853ef0817c7cf70932c48dac1882cbf74a6c3f3af",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/simple.ofd",
+      "baselineSHA256": "d177c93a02d6e750a5af2fb8e457161502d82da53362e02e8c0222d0476bce91",
+      "currentSHA256": "d177c93a02d6e750a5af2fb8e457161502d82da53362e02e8c0222d0476bce91",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/simple.pdf",
+      "baselineSHA256": "106718ea1b0a0671d6cd0c4ca2a3c1a7d6e6e5ca7ed8f11dbe6b806cc386f3e7",
+      "currentSHA256": "106718ea1b0a0671d6cd0c4ca2a3c1a7d6e6e5ca7ed8f11dbe6b806cc386f3e7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/source.ofd",
+      "baselineSHA256": "c5bf9afb4eef95491e30507b9f23e36337fc618ec8b9c4fe954add76dd0d000e",
+      "currentSHA256": "c5bf9afb4eef95491e30507b9f23e36337fc618ec8b9c4fe954add76dd0d000e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/axial/source.pdf",
+      "baselineSHA256": "45688c8b59caf841e16810df1ab74864fac782af63f71ef76d4730b3b3959c62",
+      "currentSHA256": "45688c8b59caf841e16810df1ab74864fac782af63f71ef76d4730b3b3959c62",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/README.md",
+      "baselineSHA256": "6ead32b0e4e6af68cf7feff5d2f1fafcb3b5dfefc8dca162aab64b7fb2d6cca0",
+      "currentSHA256": "6ead32b0e4e6af68cf7feff5d2f1fafcb3b5dfefc8dca162aab64b7fb2d6cca0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/clip-flags.ofd",
+      "baselineSHA256": "04d0b7010067a7f861dbb8c5001550caf022c7ac2be6b927d8cdc2b4d748a7fd",
+      "currentSHA256": "04d0b7010067a7f861dbb8c5001550caf022c7ac2be6b927d8cdc2b4d748a7fd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/clip-flags.pdf",
+      "baselineSHA256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335",
+      "currentSHA256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/geometry-page-3.png",
+      "baselineSHA256": "ba26d3dea3bc7183e5b58c9f95e813e1fe6b3984eec3a14962ff030bf33babc3",
+      "currentSHA256": "ba26d3dea3bc7183e5b58c9f95e813e1fe6b3984eec3a14962ff030bf33babc3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/manifest.json",
+      "baselineSHA256": "e3dc1e83c7b1cc54a80acff0f9d7dc725d6e5fd66db4150e7ecca20c978cb56f",
+      "currentSHA256": "e3dc1e83c7b1cc54a80acff0f9d7dc725d6e5fd66db4150e7ecca20c978cb56f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composite-clipping/splash-page-3.png",
+      "baselineSHA256": "59445dd7df63750b8e2e48b13a17e5010f1ef6ee455f87839b322d05ae806d9d",
+      "currentSHA256": "59445dd7df63750b8e2e48b13a17e5010f1ef6ee455f87839b322d05ae806d9d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/README.md",
+      "baselineSHA256": "b587ffc49b8a7776ceeac338232abf51543ac60e883bf523b713c9a0ab9665ae",
+      "currentSHA256": "b587ffc49b8a7776ceeac338232abf51543ac60e883bf523b713c9a0ab9665ae",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/edited.ofd",
+      "baselineSHA256": "fdc6abec313e45b10b992e9075475eb64142912f7d8dace5b8fe7b231d3be83b",
+      "currentSHA256": "fdc6abec313e45b10b992e9075475eb64142912f7d8dace5b8fe7b231d3be83b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/edited.pdf",
+      "baselineSHA256": "5e03d767000579351e5cc9901ce4f41cf6cd8400a936c7ce0ee60ed7a72c8f03",
+      "currentSHA256": "5e03d767000579351e5cc9901ce4f41cf6cd8400a936c7ce0ee60ed7a72c8f03",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/manifest.json",
+      "baselineSHA256": "0033b8d7a9730b2538d5ddf4d2221bc92f12fdcd3fbf88929b4683e4b485b720",
+      "currentSHA256": "0033b8d7a9730b2538d5ddf4d2221bc92f12fdcd3fbf88929b4683e4b485b720",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/page-plan.json",
+      "baselineSHA256": "a047dbfe96d1304dd9c23894c5d3b9cbc43fa8be774e77f6dd45fa13dc88405f",
+      "currentSHA256": "a047dbfe96d1304dd9c23894c5d3b9cbc43fa8be774e77f6dd45fa13dc88405f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/preview.png",
+      "baselineSHA256": "7b3039ede55d99427bee2a9979ea2fbc01e4ea2c1240cd01628f0b09bdbefaaa",
+      "currentSHA256": "7b3039ede55d99427bee2a9979ea2fbc01e4ea2c1240cd01628f0b09bdbefaaa",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/simple.ofd",
+      "baselineSHA256": "8a9c80bbb537b3604ac55c840c3b223fa54b90feb811e217994c4d82306dcaeb",
+      "currentSHA256": "8a9c80bbb537b3604ac55c840c3b223fa54b90feb811e217994c4d82306dcaeb",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/simple.pdf",
+      "baselineSHA256": "2037b74c4b52c2e367a580a94034de469162bead556b96c67e704fac1e8059e0",
+      "currentSHA256": "2037b74c4b52c2e367a580a94034de469162bead556b96c67e704fac1e8059e0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/source.ofd",
+      "baselineSHA256": "92c12e0cb77d542610de39b364e856efd6db2986b80d283ccdc82840f36679ae",
+      "currentSHA256": "92c12e0cb77d542610de39b364e856efd6db2986b80d283ccdc82840f36679ae",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/composites/source.pdf",
+      "baselineSHA256": "3c7120414e9ffc59b401148bcd2c1c097d1840d3e901858a86e4623b70e42aea",
+      "currentSHA256": "3c7120414e9ffc59b401148bcd2c1c097d1840d3e901858a86e4623b70e42aea",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/README.md",
+      "baselineSHA256": "747588b90db3343620f7327d2a936be24ec2612b9e1e4dc181d1fd5c31365c6e",
+      "currentSHA256": "747588b90db3343620f7327d2a936be24ec2612b9e1e4dc181d1fd5c31365c6e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/edited.ofd",
+      "baselineSHA256": "2965c928b919750a83ffa1a9c2e60814963b3fb03183b186765099b5a90b2611",
+      "currentSHA256": "2965c928b919750a83ffa1a9c2e60814963b3fb03183b186765099b5a90b2611",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/edited.pdf",
+      "baselineSHA256": "e9fc688483405104fd2175fb691026ea04648d0ef1737cc973a762e5ce9fadbb",
+      "currentSHA256": "e9fc688483405104fd2175fb691026ea04648d0ef1737cc973a762e5ce9fadbb",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/leaf-plan.json",
+      "baselineSHA256": "da0138dcf533e4f782d9517f4eea67bd620888cfd7a423e046497e2d8b19c665",
+      "currentSHA256": "da0138dcf533e4f782d9517f4eea67bd620888cfd7a423e046497e2d8b19c665",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/manifest.json",
+      "baselineSHA256": "23af762457214205004e55c47cebcf623d41a3f170201613e29801e5c73ff074",
+      "currentSHA256": "23af762457214205004e55c47cebcf623d41a3f170201613e29801e5c73ff074",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/notes-only.ofd",
+      "baselineSHA256": "3de8d8275394b76b7da04c3b6432b5745b4ab9689a627c98e232a94548dd076e",
+      "currentSHA256": "3de8d8275394b76b7da04c3b6432b5745b4ab9689a627c98e232a94548dd076e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/page-plan.json",
+      "baselineSHA256": "9025467ed6e2b25afeca52cea7f65a07a584bb2cec70cc881f5f8e04cb2c84d4",
+      "currentSHA256": "9025467ed6e2b25afeca52cea7f65a07a584bb2cec70cc881f5f8e04cb2c84d4",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/preview.png",
+      "baselineSHA256": "76a5b51deea1234d06dadedf660ff30e9f0c17f5cede00db34fc6dafa953514c",
+      "currentSHA256": "76a5b51deea1234d06dadedf660ff30e9f0c17f5cede00db34fc6dafa953514c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/simple.ofd",
+      "baselineSHA256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212",
+      "currentSHA256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/simple.pdf",
+      "baselineSHA256": "cf60a5f8994d67b72d6a85ca2fba17b72482082ee99da23fa2c241117a54bf42",
+      "currentSHA256": "cf60a5f8994d67b72d6a85ca2fba17b72482082ee99da23fa2c241117a54bf42",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/source.ofd",
+      "baselineSHA256": "ac10d5bf650dca9ae6e78c4d82c041482645a2a9a5f1f3844b5a3ef4c123fc8d",
+      "currentSHA256": "ac10d5bf650dca9ae6e78c4d82c041482645a2a9a5f1f3844b5a3ef4c123fc8d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/grouped-content/source.pdf",
+      "baselineSHA256": "93f181571f71f627363d2f0296fda353ea9ab07a2998de2db9fd5bb266554f07",
+      "currentSHA256": "93f181571f71f627363d2f0296fda353ea9ab07a2998de2db9fd5bb266554f07",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/README.md",
+      "baselineSHA256": "248bff4509fba29434ddb0eff5eae86f9e8b4fc09586a73224be78c62ceb0d83",
+      "currentSHA256": "248bff4509fba29434ddb0eff5eae86f9e8b4fc09586a73224be78c62ceb0d83",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/add-plan.json",
+      "baselineSHA256": "cce5ef2439c12dbd55442eca1521da006bba61b68296539dba6b2d726c51bd0b",
+      "currentSHA256": "cce5ef2439c12dbd55442eca1521da006bba61b68296539dba6b2d726c51bd0b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/base.ofd",
+      "baselineSHA256": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918",
+      "currentSHA256": "9e336e37f8de7253f4c80fc46c70e0ba3df5cf9f4e09b7be538d8ae210a6a918",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/corners.png",
+      "baselineSHA256": "9f082aa7ca4f7d0607f2f76794ddf02269d65eee45d568049c18e82850ac5221",
+      "currentSHA256": "9f082aa7ca4f7d0607f2f76794ddf02269d65eee45d568049c18e82850ac5221",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/edit-plan.json",
+      "baselineSHA256": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+      "currentSHA256": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/edited.ofd",
+      "baselineSHA256": "d1137e84913f7981b06456606250b922c0026cc12d8f5a8c55fdb3af81ffb564",
+      "currentSHA256": "d1137e84913f7981b06456606250b922c0026cc12d8f5a8c55fdb3af81ffb564",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/edited.pdf",
+      "baselineSHA256": "15af732d31ccb865d505a33295864f5431b1b1a0cf15d66098da537bc7b1f572",
+      "currentSHA256": "15af732d31ccb865d505a33295864f5431b1b1a0cf15d66098da537bc7b1f572",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/manifest.json",
+      "baselineSHA256": "e1556e02d22957d4eb6c132abfbbee971255bf9da541b9146296146742ee0615",
+      "currentSHA256": "e1556e02d22957d4eb6c132abfbbee971255bf9da541b9146296146742ee0615",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/preview.png",
+      "baselineSHA256": "59a39ad366f092ba14008dea9cdd2080cbfbe23d4ee3ac68372f08f932163454",
+      "currentSHA256": "59a39ad366f092ba14008dea9cdd2080cbfbe23d4ee3ac68372f08f932163454",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/image-annotations/source.ofd",
+      "baselineSHA256": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688",
+      "currentSHA256": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/README.md",
+      "baselineSHA256": "e1c29d41554f203683d8a283bfe0b1fdfc0e696a517f96e6577a605e2f0a9163",
+      "currentSHA256": "e1c29d41554f203683d8a283bfe0b1fdfc0e696a517f96e6577a605e2f0a9163",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/edited.ofd",
+      "baselineSHA256": "19f7c3442da1014bc0fa36b1941c7c063f3e1dec03deb9b6e48e8da7f154877d",
+      "currentSHA256": "19f7c3442da1014bc0fa36b1941c7c063f3e1dec03deb9b6e48e8da7f154877d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/edited.pdf",
+      "baselineSHA256": "6e62a5e68a679065c922af0d1222c865d3667db8a1f1bc37e37afb7b589137cd",
+      "currentSHA256": "6e62a5e68a679065c922af0d1222c865d3667db8a1f1bc37e37afb7b589137cd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/link-plan.json",
+      "baselineSHA256": "f8f66ef6126aec36e9431a7f39dfe249d5d7992c1d29987dbc0473116f24de59",
+      "currentSHA256": "f8f66ef6126aec36e9431a7f39dfe249d5d7992c1d29987dbc0473116f24de59",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/manifest.json",
+      "baselineSHA256": "77d8ad68f1e3388abfc5faf462fce1c45b0514e7016c578beaefdda1e8c38205",
+      "currentSHA256": "77d8ad68f1e3388abfc5faf462fce1c45b0514e7016c578beaefdda1e8c38205",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/page-plan.json",
+      "baselineSHA256": "6026a1e303adba3adf0b607a8817f8ffb8cf8261d5c0509ca232b0d7b7d6f941",
+      "currentSHA256": "6026a1e303adba3adf0b607a8817f8ffb8cf8261d5c0509ca232b0d7b7d6f941",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/preview.png",
+      "baselineSHA256": "2a41e5c9e214d3fb980e8eb6a1c788a21ccf704150f9b801c65d8e06ba085394",
+      "currentSHA256": "2a41e5c9e214d3fb980e8eb6a1c788a21ccf704150f9b801c65d8e06ba085394",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/remove-plan.json",
+      "baselineSHA256": "fda686145980a711cc2631ac874e21afead35e64df3a699fa7d3daa19965414e",
+      "currentSHA256": "fda686145980a711cc2631ac874e21afead35e64df3a699fa7d3daa19965414e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/links/source.ofd",
+      "baselineSHA256": "9b01a090bf40587dfd4c7248fd59f2309fe22bbac8af1ae65135b661f3740b90",
+      "currentSHA256": "9b01a090bf40587dfd4c7248fd59f2309fe22bbac8af1ae65135b661f3740b90",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/README.md",
+      "baselineSHA256": "c4f97132bbe23ec5ed128c1cc059234e0ddc81869d396dfdf3741e3e87520888",
+      "currentSHA256": "c4f97132bbe23ec5ed128c1cc059234e0ddc81869d396dfdf3741e3e87520888",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/base.ofd",
+      "baselineSHA256": "3d2de7dfa3fba66318d3c018e1712dee87970bae92a381b37495d19afaec871c",
+      "currentSHA256": "3d2de7dfa3fba66318d3c018e1712dee87970bae92a381b37495d19afaec871c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/crop-plan.json",
+      "baselineSHA256": "705935a28480051fc764cc009a418676a6e7bb27020e1e46a6ad25fd37f4db4d",
+      "currentSHA256": "705935a28480051fc764cc009a418676a6e7bb27020e1e46a6ad25fd37f4db4d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/default-plan.json",
+      "baselineSHA256": "74c5acc01652bba49372d7b6c279b39d00f38efdbb2936ec251d06fe9acd7080",
+      "currentSHA256": "74c5acc01652bba49372d7b6c279b39d00f38efdbb2936ec251d06fe9acd7080",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/edited.ofd",
+      "baselineSHA256": "f9e22487f4ede08644c9a9f220c3d48895b89ec530447142ab68ca8dc9fc7dac",
+      "currentSHA256": "f9e22487f4ede08644c9a9f220c3d48895b89ec530447142ab68ca8dc9fc7dac",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/edited.pdf",
+      "baselineSHA256": "d8ad1a9a8cd7046aa95299371e9cdecfd7be5c8341895a316508f550953254b2",
+      "currentSHA256": "d8ad1a9a8cd7046aa95299371e9cdecfd7be5c8341895a316508f550953254b2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/link-plan.json",
+      "baselineSHA256": "4e4fcde1c35a2a389b4fd4e518ba3ae261520cfff330cfe7821c352b36b4d18f",
+      "currentSHA256": "4e4fcde1c35a2a389b4fd4e518ba3ae261520cfff330cfe7821c352b36b4d18f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/manifest.json",
+      "baselineSHA256": "bad8e2da89aee73ad2d13c12ff6a9edc9b6440d3ebff2bee4648f7a4e7481497",
+      "currentSHA256": "bad8e2da89aee73ad2d13c12ff6a9edc9b6440d3ebff2bee4648f7a4e7481497",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/page-plan.json",
+      "baselineSHA256": "4e5518e02c918d41ef1ef7678c8f3c5713cc62857d1dd8af08eb2d57078edcce",
+      "currentSHA256": "4e5518e02c918d41ef1ef7678c8f3c5713cc62857d1dd8af08eb2d57078edcce",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/preview.png",
+      "baselineSHA256": "5dad509708ea2f9086638441dc04a403a7f05988aef4c138a93662b93455bcf3",
+      "currentSHA256": "5dad509708ea2f9086638441dc04a403a7f05988aef4c138a93662b93455bcf3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/remove-plan.json",
+      "baselineSHA256": "2b656b8859f5354c1a31e37cb312fd009f564df4f3009b4a780abaf6c4c91f0a",
+      "currentSHA256": "2b656b8859f5354c1a31e37cb312fd009f564df4f3009b4a780abaf6c4c91f0a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/source.ofd",
+      "baselineSHA256": "9758c72de5c057ecb091f116d359fc4fb02ddb5ebdbefd0596fa239992541694",
+      "currentSHA256": "9758c72de5c057ecb091f116d359fc4fb02ddb5ebdbefd0596fa239992541694",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/source.pdf",
+      "baselineSHA256": "9de122b84de3ef53f2e6adfaad03909dce6a54affd5d76484d82990aed7991ba",
+      "currentSHA256": "9de122b84de3ef53f2e6adfaad03909dce6a54affd5d76484d82990aed7991ba",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/local-regions/update-plan.json",
+      "baselineSHA256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d",
+      "currentSHA256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/README.md",
+      "baselineSHA256": "64b15c34370253cf4511f91f071a1b082becf28c4d1e9cdb10ff45730ed672cf",
+      "currentSHA256": "64b15c34370253cf4511f91f071a1b082becf28c4d1e9cdb10ff45730ed672cf",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/edited.ofd",
+      "baselineSHA256": "35e96b3c72e6f5185a1e5639e63e54633952d46177ddf0c804a543d5d8311b16",
+      "currentSHA256": "35e96b3c72e6f5185a1e5639e63e54633952d46177ddf0c804a543d5d8311b16",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/edited.pdf",
+      "baselineSHA256": "7df94b2887a12df8953df3106c872524959d35dffd821536df00b12bc50171d5",
+      "currentSHA256": "7df94b2887a12df8953df3106c872524959d35dffd821536df00b12bc50171d5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/manifest.json",
+      "baselineSHA256": "70e95c576d1859d6866664c4708e3d5bf095206c3096eb81e9c0b1843693d47e",
+      "currentSHA256": "70e95c576d1859d6866664c4708e3d5bf095206c3096eb81e9c0b1843693d47e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/object-edited.ofd",
+      "baselineSHA256": "ffe33581964d93cb8d375ca19e6df726e62906cdfd1aba12e9617c8eb853c026",
+      "currentSHA256": "ffe33581964d93cb8d375ca19e6df726e62906cdfd1aba12e9617c8eb853c026",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/object-edited.pdf",
+      "baselineSHA256": "44f2f30a82781ecda7cb85893c429e27b238cf42b9de7c654e5d6f04b85097ea",
+      "currentSHA256": "44f2f30a82781ecda7cb85893c429e27b238cf42b9de7c654e5d6f04b85097ea",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/object-plan.json",
+      "baselineSHA256": "b270edbe39054f7e60fcd6e6389010f7548607ea7db49de5c4402b07e1ac86cd",
+      "currentSHA256": "b270edbe39054f7e60fcd6e6389010f7548607ea7db49de5c4402b07e1ac86cd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/page-plan.json",
+      "baselineSHA256": "da6b54ecf3cc3a9b61923e7211030b4b8bc8be9d36bd6223b8c412e81a5c8372",
+      "currentSHA256": "da6b54ecf3cc3a9b61923e7211030b4b8bc8be9d36bd6223b8c412e81a5c8372",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/pixel-checks.json",
+      "baselineSHA256": "ff3e79354b5e9abb8a10f2603b97ff558b3e786a14a1d3b6d170bd27ce762504",
+      "currentSHA256": "ff3e79354b5e9abb8a10f2603b97ff558b3e786a14a1d3b6d170bd27ce762504",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/preview.png",
+      "baselineSHA256": "5625a9dd31bea12dbe78df071ca9e096a28fddcd6abcf2505520ca1637f8ba21",
+      "currentSHA256": "5625a9dd31bea12dbe78df071ca9e096a28fddcd6abcf2505520ca1637f8ba21",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/raw-control.pdf",
+      "baselineSHA256": "ad5ffc39c4f974644306bcd9d557eef594e4726b6581907497133d31532bfbfe",
+      "currentSHA256": "ad5ffc39c4f974644306bcd9d557eef594e4726b6581907497133d31532bfbfe",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/simple.ofd",
+      "baselineSHA256": "4ce6077ee7285daa2afb92ea2bb4c94f79517b45df5c4c0acfd21228e00d26ba",
+      "currentSHA256": "4ce6077ee7285daa2afb92ea2bb4c94f79517b45df5c4c0acfd21228e00d26ba",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/simple.pdf",
+      "baselineSHA256": "ec0cf1e9b44c58916c424a53447042a7877b69c7a41474f29e87964715288585",
+      "currentSHA256": "ec0cf1e9b44c58916c424a53447042a7877b69c7a41474f29e87964715288585",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/source.ofd",
+      "baselineSHA256": "2ff060b798d4145084610cc54762d6a468e6b3b97dfaa644449423b18430ba06",
+      "currentSHA256": "2ff060b798d4145084610cc54762d6a468e6b3b97dfaa644449423b18430ba06",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/multistop/source.pdf",
+      "baselineSHA256": "8b12bdb5054af53d08a081b45538db0aea4b68a206901692bb11ccc17c2406f2",
+      "currentSHA256": "8b12bdb5054af53d08a081b45538db0aea4b68a206901692bb11ccc17c2406f2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/README.md",
+      "baselineSHA256": "08b4b0d7da27837210e52a9b3aa7b042342e58261abe8e57f3639976627f8176",
+      "currentSHA256": "08b4b0d7da27837210e52a9b3aa7b042342e58261abe8e57f3639976627f8176",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/clear-plan.json",
+      "baselineSHA256": "87013a7c867a5a0a868fafa9c6cabfe1d2f112819ede92f9d8a1b7040b540275",
+      "currentSHA256": "87013a7c867a5a0a868fafa9c6cabfe1d2f112819ede92f9d8a1b7040b540275",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/edited.ofd",
+      "baselineSHA256": "c37387ad8c55fbee949223bf32f06b2cab69a5cfc0480cbf3cf7c95ddfa6d146",
+      "currentSHA256": "c37387ad8c55fbee949223bf32f06b2cab69a5cfc0480cbf3cf7c95ddfa6d146",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/edited.pdf",
+      "baselineSHA256": "d7b0908e6fce6adf74573cd324255102c06f23fd9e3fe3d8bb33282ace064f83",
+      "currentSHA256": "d7b0908e6fce6adf74573cd324255102c06f23fd9e3fe3d8bb33282ace064f83",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/manifest.json",
+      "baselineSHA256": "708d7a28d46dc652fccd15cacb40f88f9ffdffd486d8686391c26569062e96a1",
+      "currentSHA256": "708d7a28d46dc652fccd15cacb40f88f9ffdffd486d8686391c26569062e96a1",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/navigation-plan.json",
+      "baselineSHA256": "41981472dd3c878b3707660c6245f4bdd908673a3376a32a21e34711ca9c5975",
+      "currentSHA256": "41981472dd3c878b3707660c6245f4bdd908673a3376a32a21e34711ca9c5975",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/page-plan.json",
+      "baselineSHA256": "27d59bbd8846a14ee0cd8ec2e668b54cd9fa3f1ae6dac150c41e831fb84158c8",
+      "currentSHA256": "27d59bbd8846a14ee0cd8ec2e668b54cd9fa3f1ae6dac150c41e831fb84158c8",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/preview.png",
+      "baselineSHA256": "7b208271b57b0aae5a56d9879b72de3610b6a7300b8800d9ffa8158e73824c11",
+      "currentSHA256": "7b208271b57b0aae5a56d9879b72de3610b6a7300b8800d9ffa8158e73824c11",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/navigation/source.ofd",
+      "baselineSHA256": "8fc6e0b0a1fc2985810869a0d909aa24a170c2badcb7e04f02638511e4285ed3",
+      "currentSHA256": "8fc6e0b0a1fc2985810869a0d909aa24a170c2badcb7e04f02638511e4285ed3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/README.md",
+      "baselineSHA256": "880dc006bc2e3a2db18fa1f1694473d43689e1014159713d0e4f6451982249ae",
+      "currentSHA256": "880dc006bc2e3a2db18fa1f1694473d43689e1014159713d0e4f6451982249ae",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/edited.ofd",
+      "baselineSHA256": "4e54ceb89f0b3f6ba41fe1f9a87a856b2ef78f0d7c790298aa94bd6e7b756d83",
+      "currentSHA256": "4e54ceb89f0b3f6ba41fe1f9a87a856b2ef78f0d7c790298aa94bd6e7b756d83",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/edited.pdf",
+      "baselineSHA256": "eed20b34be2022b5a6b58108b8176aecc61df9f105aca198905fdfcf6c37206f",
+      "currentSHA256": "eed20b34be2022b5a6b58108b8176aecc61df9f105aca198905fdfcf6c37206f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/flat.ofd",
+      "baselineSHA256": "01b9e6990564c94684c4bc85a31fca5397b7dc74cdf2d3284d6178faa527d623",
+      "currentSHA256": "01b9e6990564c94684c4bc85a31fca5397b7dc74cdf2d3284d6178faa527d623",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/flat.pdf",
+      "baselineSHA256": "dc81ccb55b87cd3ac8a0a0b375bb58410f4778949298e1306937e8a9314bd55a",
+      "currentSHA256": "dc81ccb55b87cd3ac8a0a0b375bb58410f4778949298e1306937e8a9314bd55a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/manifest.json",
+      "baselineSHA256": "d23e23c69f153c1edc9547b8c37db1d268449364fe5b8ba65d5c95ed29200942",
+      "currentSHA256": "d23e23c69f153c1edc9547b8c37db1d268449364fe5b8ba65d5c95ed29200942",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/page-plan.json",
+      "baselineSHA256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f",
+      "currentSHA256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/pixel-checks.json",
+      "baselineSHA256": "df0c790d3684d7309369aa7360dd659b17c11f49feeb569566bf87e8fb40fde0",
+      "currentSHA256": "df0c790d3684d7309369aa7360dd659b17c11f49feeb569566bf87e8fb40fde0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/preview.png",
+      "baselineSHA256": "b5c3453bb3a855b46e126133d6ff6c8c68c31b3dcd876ee6511658a5cfad2955",
+      "currentSHA256": "b5c3453bb3a855b46e126133d6ff6c8c68c31b3dcd876ee6511658a5cfad2955",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/simple.ofd",
+      "baselineSHA256": "06dcc0302ccc4f938805302728cd99dba587876bb0527fe51fe0ee87722b4a5e",
+      "currentSHA256": "06dcc0302ccc4f938805302728cd99dba587876bb0527fe51fe0ee87722b4a5e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/simple.pdf",
+      "baselineSHA256": "4ab7d786b23ae4dd575c859a5b64bcbe828b033792ef4fab5b32eca6a519745d",
+      "currentSHA256": "4ab7d786b23ae4dd575c859a5b64bcbe828b033792ef4fab5b32eca6a519745d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/source.ofd",
+      "baselineSHA256": "e3528a91fbb9c1f92aa80b2e3f96b9fefee5339baa972e1c49c78ba536d61863",
+      "currentSHA256": "e3528a91fbb9c1f92aa80b2e3f96b9fefee5339baa972e1c49c78ba536d61863",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/nested-composites/source.pdf",
+      "baselineSHA256": "9100b6ed801af14227c978f512934e13e20a6c1a7d45bcbfe6cbaf902c9ad4b6",
+      "currentSHA256": "9100b6ed801af14227c978f512934e13e20a6c1a7d45bcbfe6cbaf902c9ad4b6",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/README.md",
+      "baselineSHA256": "ee4f50261bf580ebdbd9e3ee90e0e17cc947672c23e7df2f1258942055ed56bf",
+      "currentSHA256": "ee4f50261bf580ebdbd9e3ee90e0e17cc947672c23e7df2f1258942055ed56bf",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/edited.ofd",
+      "baselineSHA256": "d703324de3db284c9833b52fb16321749bb9723936550e608bab6ff66c3a487b",
+      "currentSHA256": "d703324de3db284c9833b52fb16321749bb9723936550e608bab6ff66c3a487b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/edited.pdf",
+      "baselineSHA256": "3b90a793aa1fde25445943c76a3a598afdbe07326349f360396085513611b9b9",
+      "currentSHA256": "3b90a793aa1fde25445943c76a3a598afdbe07326349f360396085513611b9b9",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/manifest.json",
+      "baselineSHA256": "2b3163be1b65a27b5e44d416a767a7ac2066d2369bacb610e894a5cb6ca90e34",
+      "currentSHA256": "2b3163be1b65a27b5e44d416a767a7ac2066d2369bacb610e894a5cb6ca90e34",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/page-plan.json",
+      "baselineSHA256": "f385e21ac02b662adc7d8afd721686275f060912118cd9e6110b870738efb45e",
+      "currentSHA256": "f385e21ac02b662adc7d8afd721686275f060912118cd9e6110b870738efb45e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/preview.png",
+      "baselineSHA256": "60062b1117e3f51c8834123ac21107c9cf71b0f42cb6a05de4dfd3d7d1c0138e",
+      "currentSHA256": "60062b1117e3f51c8834123ac21107c9cf71b0f42cb6a05de4dfd3d7d1c0138e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/second.ofd",
+      "baselineSHA256": "b2bfb89f0936c18ec64689fedc2b8d0a3dd1c3fb530c9e4dcec6777dd712a41e",
+      "currentSHA256": "b2bfb89f0936c18ec64689fedc2b8d0a3dd1c3fb530c9e4dcec6777dd712a41e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/simple.ofd",
+      "baselineSHA256": "f39a17ea5f53acabe53db515159136bd02f173a8ab1117fdef7c201fd2c2e053",
+      "currentSHA256": "f39a17ea5f53acabe53db515159136bd02f173a8ab1117fdef7c201fd2c2e053",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/simple.pdf",
+      "baselineSHA256": "fff85d1b7960c3c7324dbe0007f53de75d36f51b7d8e4093990102c107240292",
+      "currentSHA256": "fff85d1b7960c3c7324dbe0007f53de75d36f51b7d8e4093990102c107240292",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/source.ofd",
+      "baselineSHA256": "8b42fed7e32af2b09b516b1ec6eac2ab6ff937210e65957571719f82c961e6f3",
+      "currentSHA256": "8b42fed7e32af2b09b516b1ec6eac2ab6ff937210e65957571719f82c961e6f3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/page-blocks/source.pdf",
+      "baselineSHA256": "9b5ace795eb53e3c394477b0f2ee6647757fa1afedbc5ef25c4509d1def82059",
+      "currentSHA256": "9b5ace795eb53e3c394477b0f2ee6647757fa1afedbc5ef25c4509d1def82059",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/LICENSES.txt",
+      "baselineSHA256": "bff3f9986fef383b17fa71eb3c49b4a4440ae79c46a903e0dbc4a643efc9cd1a",
+      "currentSHA256": "bff3f9986fef383b17fa71eb3c49b4a4440ae79c46a903e0dbc4a643efc9cd1a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/README.md",
+      "baselineSHA256": "1bdca3ab5546060545c8975bf16b4216a19806ded456bc105158392506ba5900",
+      "currentSHA256": "1bdca3ab5546060545c8975bf16b4216a19806ded456bc105158392506ba5900",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/edit.json",
+      "baselineSHA256": "b3492a7ff8fd3ec24891963684f151dd17e56559bdc7b800edfc2f26c9b79af5",
+      "currentSHA256": "b3492a7ff8fd3ec24891963684f151dd17e56559bdc7b800edfc2f26c9b79af5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/edited-2-native.png",
+      "baselineSHA256": "923f6536c79fdcc7c64198094420031f59462b1ed6f58033f3e6fa2322bcafad",
+      "currentSHA256": "923f6536c79fdcc7c64198094420031f59462b1ed6f58033f3e6fa2322bcafad",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/edited.ofd",
+      "baselineSHA256": "f23c27196a12617d4e0e495788540b5bc78b0cbfdb01243049d13f95408b1d4f",
+      "currentSHA256": "f23c27196a12617d4e0e495788540b5bc78b0cbfdb01243049d13f95408b1d4f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/edited.pdf",
+      "baselineSHA256": "960d13deb88ad760e0634cfa76c5250ccde9c2bfd9e2f38f945a3b81e57d2f37",
+      "currentSHA256": "960d13deb88ad760e0634cfa76c5250ccde9c2bfd9e2f38f945a3b81e57d2f37",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/manifest.json",
+      "baselineSHA256": "31e054011153828c713d77e688d2133b3fad651b53da6704f1f713a48853487b",
+      "currentSHA256": "31e054011153828c713d77e688d2133b3fad651b53da6704f1f713a48853487b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/merged.ofd",
+      "baselineSHA256": "9b08467d06d364efd1b3d2da7da72e7785ebb72ee7ceae334512410151534bdd",
+      "currentSHA256": "9b08467d06d364efd1b3d2da7da72e7785ebb72ee7ceae334512410151534bdd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/merged.pdf",
+      "baselineSHA256": "e591275a0ef3ed22b73d4c230182b566b028c0048b9156a4749eb3c2394c2fb8",
+      "currentSHA256": "e591275a0ef3ed22b73d4c230182b566b028c0048b9156a4749eb3c2394c2fb8",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/source-1-native.png",
+      "baselineSHA256": "78db1362a0e7d24d366d4311d4a8e22075ace72fba42f825d047cea37cd1bb85",
+      "currentSHA256": "78db1362a0e7d24d366d4311d4a8e22075ace72fba42f825d047cea37cd1bb85",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/source-2-native.png",
+      "baselineSHA256": "024ee9502b329950892f80872f45619cde15134ed5eb64611c23cf7374aba77f",
+      "currentSHA256": "024ee9502b329950892f80872f45619cde15134ed5eb64611c23cf7374aba77f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/source.ofd",
+      "baselineSHA256": "aadc9b99e78aecfb7dce1f3f2e2b1d3ee1fd1dfe7246e4756163015a116d7fbb",
+      "currentSHA256": "aadc9b99e78aecfb7dce1f3f2e2b1d3ee1fd1dfe7246e4756163015a116d7fbb",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/patterns/source.pdf",
+      "baselineSHA256": "47e0521ddd40368b2b8c02372d9bd6a69d30d4bacf10f0b7414d575d3f9f1e54",
+      "currentSHA256": "47e0521ddd40368b2b8c02372d9bd6a69d30d4bacf10f0b7414d575d3f9f1e54",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/README.md",
+      "baselineSHA256": "cf2a4510c12c9dd9ec00d280752659743dedc7b91778d5934dc914b33b36d9c7",
+      "currentSHA256": "cf2a4510c12c9dd9ec00d280752659743dedc7b91778d5934dc914b33b36d9c7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/centre-checks.json",
+      "baselineSHA256": "55518cbc62f4c3ae0290a8981bee690c01f5cf6435e20042bc747f0407dd8a33",
+      "currentSHA256": "55518cbc62f4c3ae0290a8981bee690c01f5cf6435e20042bc747f0407dd8a33",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/edited.ofd",
+      "baselineSHA256": "2394c5400ecb16ae240ec1b589f73e8fa1e06ab8a3defbf6e65d4d349e61014f",
+      "currentSHA256": "2394c5400ecb16ae240ec1b589f73e8fa1e06ab8a3defbf6e65d4d349e61014f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/edited.pdf",
+      "baselineSHA256": "d5b223c5c8a2441bd806446ef00ec906e2941d2f2411fec340d341dadd654402",
+      "currentSHA256": "d5b223c5c8a2441bd806446ef00ec906e2941d2f2411fec340d341dadd654402",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/manifest.json",
+      "baselineSHA256": "05864382afe87f24237d8699c68c8ab6b649ab7c874cdda071bc7ef5bb23892e",
+      "currentSHA256": "05864382afe87f24237d8699c68c8ab6b649ab7c874cdda071bc7ef5bb23892e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/page-plan.json",
+      "baselineSHA256": "c3b944cb9f084810fccbf89336b32e7bccd1a910ddb0497cdbe68b46a8bbc3f9",
+      "currentSHA256": "c3b944cb9f084810fccbf89336b32e7bccd1a910ddb0497cdbe68b46a8bbc3f9",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/preview.png",
+      "baselineSHA256": "807ab3d86d0d12a586ffa6ecec166a139c56c87e6ae9f11cd780c269f68f99a5",
+      "currentSHA256": "807ab3d86d0d12a586ffa6ecec166a139c56c87e6ae9f11cd780c269f68f99a5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/raw-alpha.pdf",
+      "baselineSHA256": "7f962b30906f438aa1a30ced2d6afa15763f5dc1c4717c6d28e21adb57c36597",
+      "currentSHA256": "7f962b30906f438aa1a30ced2d6afa15763f5dc1c4717c6d28e21adb57c36597",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/raw-diagnosis.json",
+      "baselineSHA256": "293aaf454c37b547858bea15f0918f68f227ae71b19459ef9f3b25abcb728730",
+      "currentSHA256": "293aaf454c37b547858bea15f0918f68f227ae71b19459ef9f3b25abcb728730",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/simple.ofd",
+      "baselineSHA256": "270f7528ead516391101d3f4ea7522f8b06b57d87d17f4018decef0665adc150",
+      "currentSHA256": "270f7528ead516391101d3f4ea7522f8b06b57d87d17f4018decef0665adc150",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/simple.pdf",
+      "baselineSHA256": "3ab0748aa70f24220556113a38f81d1333efb6fbddddbd087bec4b88df44adac",
+      "currentSHA256": "3ab0748aa70f24220556113a38f81d1333efb6fbddddbd087bec4b88df44adac",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/source.ofd",
+      "baselineSHA256": "f7fbbe9522f95a7f2b695b53c02cfefccb2dc236ac274d78bc9eb9d2b10b6799",
+      "currentSHA256": "f7fbbe9522f95a7f2b695b53c02cfefccb2dc236ac274d78bc9eb9d2b10b6799",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/precision/source.pdf",
+      "baselineSHA256": "db9dadd5c33813aa36ced4a485fcf0fe1deffd222e2be1df030d62089c7b8172",
+      "currentSHA256": "db9dadd5c33813aa36ced4a485fcf0fe1deffd222e2be1df030d62089c7b8172",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/README.md",
+      "baselineSHA256": "011b41916615ada1e581d55e8ac0c9687a5d387a9b165e6ece5ec3632288fad9",
+      "currentSHA256": "011b41916615ada1e581d55e8ac0c9687a5d387a9b165e6ece5ec3632288fad9",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/edited.ofd",
+      "baselineSHA256": "3467cbe42449f66086d9650647750928181798f242512f2bafd8faf8ccb81693",
+      "currentSHA256": "3467cbe42449f66086d9650647750928181798f242512f2bafd8faf8ccb81693",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/edited.pdf",
+      "baselineSHA256": "b28d24a54b18989560b31e63b4b866972133bee35731aca2ed126574a2f74c6a",
+      "currentSHA256": "b28d24a54b18989560b31e63b4b866972133bee35731aca2ed126574a2f74c6a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/manifest.json",
+      "baselineSHA256": "05b61a4057e2c8141f1416343acf92bb0d1feae2d3ed074446cc370d16237b54",
+      "currentSHA256": "05b61a4057e2c8141f1416343acf92bb0d1feae2d3ed074446cc370d16237b54",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/object-edited.ofd",
+      "baselineSHA256": "12df3e38da18127c2de2eadc663e9c48d2dea448f5abdff5e84d90b7bfca1c33",
+      "currentSHA256": "12df3e38da18127c2de2eadc663e9c48d2dea448f5abdff5e84d90b7bfca1c33",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/object-edited.pdf",
+      "baselineSHA256": "707d5992cf1e674bc12ab9bdb7092c229aba0c73a8035796a71c95c346da1292",
+      "currentSHA256": "707d5992cf1e674bc12ab9bdb7092c229aba0c73a8035796a71c95c346da1292",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/object-plan.json",
+      "baselineSHA256": "7c81db56678068dd37d325c9aed9ff37e9a431dea6c5e6e748eedd499137f660",
+      "currentSHA256": "7c81db56678068dd37d325c9aed9ff37e9a431dea6c5e6e748eedd499137f660",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/page-plan.json",
+      "baselineSHA256": "da6b54ecf3cc3a9b61923e7211030b4b8bc8be9d36bd6223b8c412e81a5c8372",
+      "currentSHA256": "da6b54ecf3cc3a9b61923e7211030b4b8bc8be9d36bd6223b8c412e81a5c8372",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/pixel-checks.json",
+      "baselineSHA256": "25ef180403ff3ea9700fd6955681b31be27940969a3c885c6bf80dad35133057",
+      "currentSHA256": "25ef180403ff3ea9700fd6955681b31be27940969a3c885c6bf80dad35133057",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/preview.png",
+      "baselineSHA256": "d1a0f0083d0f5446420c871b8410a0b75bc536b962a847fc27f34b6f488da103",
+      "currentSHA256": "d1a0f0083d0f5446420c871b8410a0b75bc536b962a847fc27f34b6f488da103",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/raw-control.pdf",
+      "baselineSHA256": "a69521764912fdd402a226882b8bae77551849cf5275b94dd6ef1df79366260a",
+      "currentSHA256": "a69521764912fdd402a226882b8bae77551849cf5275b94dd6ef1df79366260a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/simple.ofd",
+      "baselineSHA256": "42f9f018dbf3826883a9a6e07e5b2f75126200511d9573649f9fdfab4edeb6ff",
+      "currentSHA256": "42f9f018dbf3826883a9a6e07e5b2f75126200511d9573649f9fdfab4edeb6ff",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/simple.pdf",
+      "baselineSHA256": "f4a88bbd431404c1dd8faaafc3a6305a5f98b910fcbbf57d70e9f3433a2aeb0a",
+      "currentSHA256": "f4a88bbd431404c1dd8faaafc3a6305a5f98b910fcbbf57d70e9f3433a2aeb0a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/source.ofd",
+      "baselineSHA256": "e67e4d5e7ba7084440df6d54b46ed56f2647cd92ce8837be7cb763406cdf7bf3",
+      "currentSHA256": "e67e4d5e7ba7084440df6d54b46ed56f2647cd92ce8837be7cb763406cdf7bf3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/radial/source.pdf",
+      "baselineSHA256": "7ccb1b860fa1459c1a285250a43a9f5ef9625f8fc0146db1f62c7484a5e694ce",
+      "currentSHA256": "7ccb1b860fa1459c1a285250a43a9f5ef9625f8fc0146db1f62c7484a5e694ce",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/README.md",
+      "baselineSHA256": "54323873173a11c46cc509b80979215ae4abe650946432770a86b8146729a4a4",
+      "currentSHA256": "54323873173a11c46cc509b80979215ae4abe650946432770a86b8146729a4a4",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/base.ofd",
+      "baselineSHA256": "8852e686656d4a284e2916522ee68b6c47d1a31e2ff77e2008643155539cd81e",
+      "currentSHA256": "8852e686656d4a284e2916522ee68b6c47d1a31e2ff77e2008643155539cd81e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/default-plan.json",
+      "baselineSHA256": "dcae26796124551ebd18af47394552151f8a85da90aeb448008813b1cba4ffe7",
+      "currentSHA256": "dcae26796124551ebd18af47394552151f8a85da90aeb448008813b1cba4ffe7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/edited.ofd",
+      "baselineSHA256": "12a4618793c302554365f406b79227721b32542f8504a1b51cd8482c6cbce87e",
+      "currentSHA256": "12a4618793c302554365f406b79227721b32542f8504a1b51cd8482c6cbce87e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/edited.pdf",
+      "baselineSHA256": "3cb99cb6dfb2245f412dde976cf72458a2918723745d204fa7c42d37867f8821",
+      "currentSHA256": "3cb99cb6dfb2245f412dde976cf72458a2918723745d204fa7c42d37867f8821",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/link-plan.json",
+      "baselineSHA256": "1fd8a71c631b2e60b2fd3c538781a20da26c02a3a0a21877a83a2ec88c96274f",
+      "currentSHA256": "1fd8a71c631b2e60b2fd3c538781a20da26c02a3a0a21877a83a2ec88c96274f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/manifest.json",
+      "baselineSHA256": "82abf8fbb3f5d14353cc1b8a448bb4535a63ee9a49ae0c9dd78983bc477013e5",
+      "currentSHA256": "82abf8fbb3f5d14353cc1b8a448bb4535a63ee9a49ae0c9dd78983bc477013e5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/object-plan.json",
+      "baselineSHA256": "6ecdd8921200a79e53990ceda83ed2f1be93c51ee2ed690797423d185813c8d4",
+      "currentSHA256": "6ecdd8921200a79e53990ceda83ed2f1be93c51ee2ed690797423d185813c8d4",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/page-plan.json",
+      "baselineSHA256": "0bfd59acf6783d567ff2b6bf3a9e83b62298067f5bbdac672fc5bd3013ea8282",
+      "currentSHA256": "0bfd59acf6783d567ff2b6bf3a9e83b62298067f5bbdac672fc5bd3013ea8282",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/preview.png",
+      "baselineSHA256": "b10bae3efd43f94d9e0c8a99dc40ad694ea0dcf7ec73cb50b9d12f74c9559ec7",
+      "currentSHA256": "b10bae3efd43f94d9e0c8a99dc40ad694ea0dcf7ec73cb50b9d12f74c9559ec7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/remove-plan.json",
+      "baselineSHA256": "04638884f10d6713eb147e88e8062bdb7fe4d4ec260b7ebb5b895807831e7e25",
+      "currentSHA256": "04638884f10d6713eb147e88e8062bdb7fe4d4ec260b7ebb5b895807831e7e25",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/source.ofd",
+      "baselineSHA256": "c4d3f0284214cf271d5e639f924c639efcdb1442c27c357019e9403b2706b945",
+      "currentSHA256": "c4d3f0284214cf271d5e639f924c639efcdb1442c27c357019e9403b2706b945",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/source.pdf",
+      "baselineSHA256": "e8940fee87d5fc6596996df74a8b9de263851d12c4b92dc3cbbe562e56905559",
+      "currentSHA256": "e8940fee87d5fc6596996df74a8b9de263851d12c4b92dc3cbbe562e56905559",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/regions/update-plan.json",
+      "baselineSHA256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d",
+      "currentSHA256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/README.md",
+      "baselineSHA256": "58e6bbb199c512a5c73e1783e50d63d36ca30a0a77f304083ee29207128b901d",
+      "currentSHA256": "58e6bbb199c512a5c73e1783e50d63d36ca30a0a77f304083ee29207128b901d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/frozen-increment20/composed-body-1-pdftocairo.png",
+      "baselineSHA256": "f846d99911b5db03bacd455de53ed118d3ebeede7b7cc054f2db578d553caef5",
+      "currentSHA256": "f846d99911b5db03bacd455de53ed118d3ebeede7b7cc054f2db578d553caef5",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/frozen-increment20/composed-body-1-pdftoppm.png",
+      "baselineSHA256": "f8c07be0accf767bc2319b4147236232abe39bd663398dab8c0aaf575e0fda9d",
+      "currentSHA256": "f8c07be0accf767bc2319b4147236232abe39bd663398dab8c0aaf575e0fda9d",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/manifest.json",
+      "baselineSHA256": "9951dad8136a6f68bbc9e43bbdf86b854baada98922e8fa72bab64a1ccd6e655",
+      "currentSHA256": "9951dad8136a6f68bbc9e43bbdf86b854baada98922e8fa72bab64a1ccd6e655",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/preview-cairo.png",
+      "baselineSHA256": "d54e889ac4a9ead3c3f9e6f91cdfe034be0fca23a6af23fcd3c53e769d6a8a77",
+      "currentSHA256": "d54e889ac4a9ead3c3f9e6f91cdfe034be0fca23a6af23fcd3c53e769d6a8a77",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-body.ofd",
+      "baselineSHA256": "f178b861552a58a3998f65cf9fc7baf40334ffcd7c9ae0048da1aa6667df938f",
+      "currentSHA256": "f178b861552a58a3998f65cf9fc7baf40334ffcd7c9ae0048da1aa6667df938f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-body.pdf",
+      "baselineSHA256": "7f441a91b72318a9412a40a6bbdef3255cf6d096fd4cb69518241091e7b71f47",
+      "currentSHA256": "7f441a91b72318a9412a40a6bbdef3255cf6d096fd4cb69518241091e7b71f47",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-clip.ofd",
+      "baselineSHA256": "3515aaf007ec1323ab2d30fdc5594a2ee29d73f73e09b3ef5e2ca3cf25795b31",
+      "currentSHA256": "3515aaf007ec1323ab2d30fdc5594a2ee29d73f73e09b3ef5e2ca3cf25795b31",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-clip.pdf",
+      "baselineSHA256": "7b191e78d1b8810c78d7bf4603fdd0cbffc780d7c5a2aef2baf1c9995fb3d669",
+      "currentSHA256": "7b191e78d1b8810c78d7bf4603fdd0cbffc780d7c5a2aef2baf1c9995fb3d669",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-plain.ofd",
+      "baselineSHA256": "f213a0c9c0a670962a0f73ed928a7f667c6babdebb8caff78827781e88f1de24",
+      "currentSHA256": "f213a0c9c0a670962a0f73ed928a7f667c6babdebb8caff78827781e88f1de24",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/render-reliability/render-alpha-plain.pdf",
+      "baselineSHA256": "9b60f31657af98459dc8d2539026918919cbc1241194d29a883ef8bb0a3f3f4f",
+      "currentSHA256": "9b60f31657af98459dc8d2539026918919cbc1241194d29a883ef8bb0a3f3f4f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/README.md",
+      "baselineSHA256": "a3428ec5d447183752d609210ea849abf92b79ff4b0344fd6285fd7b87f91bb0",
+      "currentSHA256": "a3428ec5d447183752d609210ea849abf92b79ff4b0344fd6285fd7b87f91bb0",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/colour-control.pdf",
+      "baselineSHA256": "8913d1056f9e7d7d70887bf5b2e13da812cb6e1ac79cdc32f801fc5547f339db",
+      "currentSHA256": "8913d1056f9e7d7d70887bf5b2e13da812cb6e1ac79cdc32f801fc5547f339db",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/colour-diagnosis.json",
+      "baselineSHA256": "3de998e93d4b6d46f507d2f6ca2e427dbad08a7a778938c88e40968e8bfccde3",
+      "currentSHA256": "3de998e93d4b6d46f507d2f6ca2e427dbad08a7a778938c88e40968e8bfccde3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/edited.ofd",
+      "baselineSHA256": "80033040439212765bcaff130e6280be93501ff1e6fd2578fb0d00ad754eaa1b",
+      "currentSHA256": "80033040439212765bcaff130e6280be93501ff1e6fd2578fb0d00ad754eaa1b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/edited.pdf",
+      "baselineSHA256": "2b54e3b942af2b8036fab9d0ac8819f15f0975bd8f1979d7b8e6bb653d95bcd3",
+      "currentSHA256": "2b54e3b942af2b8036fab9d0ac8819f15f0975bd8f1979d7b8e6bb653d95bcd3",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/manifest.json",
+      "baselineSHA256": "1d48709f091442c06d70d5fb43772f3f22da4c51dd8c8c981f1d128f6d52d3da",
+      "currentSHA256": "1d48709f091442c06d70d5fb43772f3f22da4c51dd8c8c981f1d128f6d52d3da",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/page-plan.json",
+      "baselineSHA256": "c3b944cb9f084810fccbf89336b32e7bccd1a910ddb0497cdbe68b46a8bbc3f9",
+      "currentSHA256": "c3b944cb9f084810fccbf89336b32e7bccd1a910ddb0497cdbe68b46a8bbc3f9",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/preview.png",
+      "baselineSHA256": "5f325bc2f731361b86a112b6283235582874c5711b2494dc3020fc229bf16076",
+      "currentSHA256": "5f325bc2f731361b86a112b6283235582874c5711b2494dc3020fc229bf16076",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/simple.ofd",
+      "baselineSHA256": "04a06859711a774aa71d0e581eb9941214b19deed0d88cfc0537150d98e73c52",
+      "currentSHA256": "04a06859711a774aa71d0e581eb9941214b19deed0d88cfc0537150d98e73c52",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/simple.pdf",
+      "baselineSHA256": "14dc5a143d10dd21fb95c3deb803edac69d6131233ef178fcda7bac7b11e64a2",
+      "currentSHA256": "14dc5a143d10dd21fb95c3deb803edac69d6131233ef178fcda7bac7b11e64a2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/source.ofd",
+      "baselineSHA256": "1ff5e99c868fcb1fd6bbc52c6246ba907a6ff574330915ffcbafdf789310a740",
+      "currentSHA256": "1ff5e99c868fcb1fd6bbc52c6246ba907a6ff574330915ffcbafdf789310a740",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/styles/source.pdf",
+      "baselineSHA256": "4cd4abbc58a30b935375839a61d72cfdecf9417d347505768752c42dcefbeb8b",
+      "currentSHA256": "4cd4abbc58a30b935375839a61d72cfdecf9417d347505768752c42dcefbeb8b",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/README.md",
+      "baselineSHA256": "b5a88009dc045bea33ac6b206aa18e88970be05bd7300afb1f77647d60a127f6",
+      "currentSHA256": "b5a88009dc045bea33ac6b206aa18e88970be05bd7300afb1f77647d60a127f6",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/base.ofd",
+      "baselineSHA256": "dc49b73e0641ac2264ca2f1a672c9c7d9d1ec35034099969f1943104327451d2",
+      "currentSHA256": "dc49b73e0641ac2264ca2f1a672c9c7d9d1ec35034099969f1943104327451d2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/edited.ofd",
+      "baselineSHA256": "08e15658c7097c3f4d7a2fd7b3c42fe0ba57a41ce3c1264c590508eb9b6c263c",
+      "currentSHA256": "08e15658c7097c3f4d7a2fd7b3c42fe0ba57a41ce3c1264c590508eb9b6c263c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/edited.pdf",
+      "baselineSHA256": "d207d9dc18fa8518b66db0360a19ef6f6a2220ce00a8a9b02420e983f7b9ebe8",
+      "currentSHA256": "d207d9dc18fa8518b66db0360a19ef6f6a2220ce00a8a9b02420e983f7b9ebe8",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/link-plan.json",
+      "baselineSHA256": "d1444cf1c32c6abc64dd8e5c09f12bbd58c472ef06405bbde4f9caf2befea7d9",
+      "currentSHA256": "d1444cf1c32c6abc64dd8e5c09f12bbd58c472ef06405bbde4f9caf2befea7d9",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/manifest.json",
+      "baselineSHA256": "2090a6b98e1c7c94407a03bb4a004e61296feb2059ca58e97712fd606bacc1d4",
+      "currentSHA256": "2090a6b98e1c7c94407a03bb4a004e61296feb2059ca58e97712fd606bacc1d4",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/page-plan.json",
+      "baselineSHA256": "a75355ea0a419cd165a96742b84107e91e199b8cae67be1aa4a1717df9e97514",
+      "currentSHA256": "a75355ea0a419cd165a96742b84107e91e199b8cae67be1aa4a1717df9e97514",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/preview.png",
+      "baselineSHA256": "36e04014c7ea88f6dd9a4e71da91a22d9b5b2f65d6900249a9e4afbaf3b174ca",
+      "currentSHA256": "36e04014c7ea88f6dd9a4e71da91a22d9b5b2f65d6900249a9e4afbaf3b174ca",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/remove-plan.json",
+      "baselineSHA256": "e22fa698204264caebeb86eba25895788d5b2c86c63fe5edca237a717b77fa05",
+      "currentSHA256": "e22fa698204264caebeb86eba25895788d5b2c86c63fe5edca237a717b77fa05",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/source.ofd",
+      "baselineSHA256": "25fc8c0144d23c94c1538129a34f6e8bdcfbe36cf77a6efc7b6c9b30cd3339bc",
+      "currentSHA256": "25fc8c0144d23c94c1538129a34f6e8bdcfbe36cf77a6efc7b6c9b30cd3339bc",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/template-links/source.pdf",
+      "baselineSHA256": "37d8fc2f9347e4b770ee972eeca60155417d442692bebc8072ddccda450165b7",
+      "currentSHA256": "37d8fc2f9347e4b770ee972eeca60155417d442692bebc8072ddccda450165b7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/FONT-LICENSE.txt",
+      "baselineSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "currentSHA256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/README.md",
+      "baselineSHA256": "5519f1358f4135e19418160f93eba7900bc3ee6cd25bdbae672cad23512a9a41",
+      "currentSHA256": "5519f1358f4135e19418160f93eba7900bc3ee6cd25bdbae672cad23512a9a41",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/add-plan.json",
+      "baselineSHA256": "fd6660948415f789524d73d759a9db778b26d92269a487280742854ad67a30ed",
+      "currentSHA256": "fd6660948415f789524d73d759a9db778b26d92269a487280742854ad67a30ed",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/base.ofd",
+      "baselineSHA256": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688",
+      "currentSHA256": "d3f88b1a1bf655fb64cfd20daba6b922faff749fd30c0a37b966759e941ce688",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/edit-plan.json",
+      "baselineSHA256": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+      "currentSHA256": "d1b2472a3896a8b23afc2fe73aec4d4621df57ba22f610133557046d070d4159",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/edited.ofd",
+      "baselineSHA256": "02f7844d06c37a78f253492c188151f899d7e29a246356b6f5a926fd2e199007",
+      "currentSHA256": "02f7844d06c37a78f253492c188151f899d7e29a246356b6f5a926fd2e199007",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/edited.pdf",
+      "baselineSHA256": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645",
+      "currentSHA256": "5ff7b5804b09045eef122cf4db2c6270546a218da33c3526cc7fcba6628ce645",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/manifest.json",
+      "baselineSHA256": "a401869ed1c1b2cfa9f1e4844863aa83b59229d0428c73124f2ae54d94adcf9a",
+      "currentSHA256": "a401869ed1c1b2cfa9f1e4844863aa83b59229d0428c73124f2ae54d94adcf9a",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/preview.png",
+      "baselineSHA256": "536c33eb9131095205a95779d47917da65e21abe398be0870463d7a63cb28140",
+      "currentSHA256": "536c33eb9131095205a95779d47917da65e21abe398be0870463d7a63cb28140",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-annotations/source.ofd",
+      "baselineSHA256": "47685910690675cdf9e789611a0ca998c0c794a27ab939354d0262479544449e",
+      "currentSHA256": "47685910690675cdf9e789611a0ca998c0c794a27ab939354d0262479544449e",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/FONT-LICENSE.txt",
+      "baselineSHA256": "67faf89e7d783ef74e36588a84139ee91186f3be3e70d37181fa920ed209facc",
+      "currentSHA256": "67faf89e7d783ef74e36588a84139ee91186f3be3e70d37181fa920ed209facc",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/README.md",
+      "baselineSHA256": "11bbac8dd3f07502cf7188708c9f16a432d78909b4d5543caaae3494eb7cd5d7",
+      "currentSHA256": "11bbac8dd3f07502cf7188708c9f16a432d78909b4d5543caaae3494eb7cd5d7",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/edit-plan.json",
+      "baselineSHA256": "41e6087c4b11558d1eaefc3b6fed7eaa55d8f9718e76e711bfafe5a2698c0f2c",
+      "currentSHA256": "41e6087c4b11558d1eaefc3b6fed7eaa55d8f9718e76e711bfafe5a2698c0f2c",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/edited.ofd",
+      "baselineSHA256": "5bf4c96b2beb8da9228e310df0d74f98f74de832a7f21df8473eac76958a7714",
+      "currentSHA256": "5bf4c96b2beb8da9228e310df0d74f98f74de832a7f21df8473eac76958a7714",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/edited.pdf",
+      "baselineSHA256": "db005a99c0ab821946dd9fa40a225c7a5c4b9bcce7e51c8b5ab51c8f8fda0cf1",
+      "currentSHA256": "db005a99c0ab821946dd9fa40a225c7a5c4b9bcce7e51c8b5ab51c8f8fda0cf1",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/manifest.json",
+      "baselineSHA256": "3a4a066b15fb5a8164c549f8a013f6e455ca238bab8c4b4b5e85c2100a2e517f",
+      "currentSHA256": "3a4a066b15fb5a8164c549f8a013f6e455ca238bab8c4b4b5e85c2100a2e517f",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/preview.png",
+      "baselineSHA256": "32edb92a7ca3c5858dc79221c63490667f531e340154471c748ef1615d9189cd",
+      "currentSHA256": "32edb92a7ca3c5858dc79221c63490667f531e340154471c748ef1615d9189cd",
+      "unchanged": true
+    },
+    {
+      "path": "samples/documents/text-edit/source.ofd",
+      "baselineSHA256": "c5cd638a863ac603c471eb3539b4db9aa4a2f17a688659143c69c15c3d119bbc",
+      "currentSHA256": "c5cd638a863ac603c471eb3539b4db9aa4a2f17a688659143c69c15c3d119bbc",
+      "unchanged": true
+    }
+  ],
+  "method": "Explicit git ls-tree/show read-only versus actual filesystem bytes, independent of index/new43files.",
+  "gitMutation": false
+}

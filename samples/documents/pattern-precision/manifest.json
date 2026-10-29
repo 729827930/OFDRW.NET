@@ -1,0 +1,43 @@
+{
+  "selfGenerated": true,
+  "fontAndImageAssets": 0,
+  "personalData": false,
+  "fullLibraryVisualAcceptancePassed": false,
+  "files": [
+    {
+      "path": "LICENSES.txt",
+      "bytes": 330,
+      "sha256": "857db62879e05a991f791a7bd5035732feb5aa7595555133b886150e6169ddc8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2857,
+      "sha256": "be783322ca4aad42c9fa5966e24840648e5f2e8e3c3895238f77d85f5f0d7f4e"
+    },
+    {
+      "path": "minimal.ofd",
+      "bytes": 1752,
+      "sha256": "fca6a945acd73666a78fe31174483d0ecc35f84cc50394138728b14f2b4c19ca"
+    },
+    {
+      "path": "minimal.pdf",
+      "bytes": 14769,
+      "sha256": "ac3a67f9493bfa199a54af65620cc732cbe5ee05b82c05cdc535383621a23946"
+    },
+    {
+      "path": "original70.csv",
+      "bytes": 3253,
+      "sha256": "6ba6835d5a2281870d1e73a44b9a66e9c8e23949890ecd98832a0d2a6ca476bd"
+    },
+    {
+      "path": "quarter-native.png",
+      "bytes": 1112,
+      "sha256": "4ec0caedff178618b2e66aa678ecf7408f173608a1f321dc9d82d165a87fc63b"
+    },
+    {
+      "path": "source-native.png",
+      "bytes": 982,
+      "sha256": "c09c944b5c77803c6452a84f30d25391eeafb1d497a276605bca70f0397f54bc"
+    }
+  ]
+}

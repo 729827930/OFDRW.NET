@@ -1,0 +1,421 @@
+{
+  "provenance": "Independent fixed9480 ROI original XML Fraction64. These32 failed after periodic-only correction; local path/clip eligibility ties. MIT; expected values unchanged.",
+  "rows": [
+    {
+      "xy": [
+        16,
+        86
+      ],
+      "expected": [
+        200,
+        233,
+        214
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 15
+    },
+    {
+      "xy": [
+        17,
+        86
+      ],
+      "expected": [
+        156,
+        215,
+        181
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 27
+    },
+    {
+      "xy": [
+        24,
+        88
+      ],
+      "expected": [
+        171,
+        221,
+        192
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 23
+    },
+    {
+      "xy": [
+        25,
+        88
+      ],
+      "expected": [
+        64,
+        178,
+        113
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 52
+    },
+    {
+      "xy": [
+        26,
+        88
+      ],
+      "expected": [
+        167,
+        219,
+        189
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 24
+    },
+    {
+      "xy": [
+        32,
+        89
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        33,
+        89
+      ],
+      "expected": [
+        207,
+        236,
+        219
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 13
+    },
+    {
+      "xy": [
+        34,
+        89
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        41,
+        91
+      ],
+      "expected": [
+        112,
+        197,
+        148
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 39
+    },
+    {
+      "xy": [
+        42,
+        91
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        48,
+        92
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        49,
+        92
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        49,
+        93
+      ],
+      "expected": [
+        24,
+        161,
+        83
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 63
+    },
+    {
+      "xy": [
+        50,
+        93
+      ],
+      "expected": [
+        138,
+        208,
+        168
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 32
+    },
+    {
+      "xy": [
+        26,
+        126
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 0
+    },
+    {
+      "xy": [
+        27,
+        126
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 0
+    },
+    {
+      "xy": [
+        146,
+        96
+      ],
+      "expected": [
+        200,
+        233,
+        214
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 15
+    },
+    {
+      "xy": [
+        147,
+        96
+      ],
+      "expected": [
+        156,
+        215,
+        181
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 27
+    },
+    {
+      "xy": [
+        154,
+        98
+      ],
+      "expected": [
+        171,
+        221,
+        192
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 23
+    },
+    {
+      "xy": [
+        155,
+        98
+      ],
+      "expected": [
+        64,
+        178,
+        113
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 52
+    },
+    {
+      "xy": [
+        156,
+        98
+      ],
+      "expected": [
+        167,
+        219,
+        189
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 24
+    },
+    {
+      "xy": [
+        162,
+        99
+      ],
+      "expected": [
+        215,
+        239,
+        225
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 11
+    },
+    {
+      "xy": [
+        163,
+        99
+      ],
+      "expected": [
+        207,
+        236,
+        219
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 13
+    },
+    {
+      "xy": [
+        164,
+        99
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        171,
+        101
+      ],
+      "expected": [
+        112,
+        197,
+        148
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 39
+    },
+    {
+      "xy": [
+        172,
+        101
+      ],
+      "expected": [
+        196,
+        231,
+        211
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 16
+    },
+    {
+      "xy": [
+        178,
+        102
+      ],
+      "expected": [
+        237,
+        248,
+        241
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 5
+    },
+    {
+      "xy": [
+        179,
+        102
+      ],
+      "expected": [
+        248,
+        252,
+        250
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 2
+    },
+    {
+      "xy": [
+        179,
+        103
+      ],
+      "expected": [
+        24,
+        161,
+        83
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 63
+    },
+    {
+      "xy": [
+        180,
+        103
+      ],
+      "expected": [
+        138,
+        208,
+        168
+      ],
+      "periodicOnlyError": 3,
+      "exactHits": 32
+    },
+    {
+      "xy": [
+        156,
+        136
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "periodicOnlyError": 4,
+      "exactHits": 0
+    },
+    {
+      "xy": [
+        157,
+        136
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "periodicOnlyError": 7,
+      "exactHits": 0
+    }
+  ]
+}
