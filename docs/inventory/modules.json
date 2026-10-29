@@ -67,10 +67,10 @@
       "test_java_files": 1,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained.",
+      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained. Increment56: bounded immutable Unicode formats0/1 name records and reader-owned exact localized family aliases, strict legal ASCII PS aliases; independent name budgets. ASF headers apply to original Java NamingTable/NameRecord; new specification-based C# copied no Java parser source. Full module/API parity pending.",
       "file_status_counts": {
-        "Pending": 12,
-        "Partial": 11,
+        "Pending": 11,
+        "Partial": 12,
         "Complete": 0
       },
       "direct_internal_dependencies": [

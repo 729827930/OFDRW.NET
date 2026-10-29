@@ -1,0 +1,60 @@
+{
+  "scope": "owned localized Unicode family aliases in static unsigned CFF1 collection; full visual acceptance false",
+  "files": [
+    {
+      "path": "FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 329,
+      "sha256": "f850de741cfaec4446a59eca1d9d46c52a2f5c5c75a3705abdd96ec2d0f8e922"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2962,
+      "sha256": "135d7e0164dfec7b49d9a99e8d07ea08d732cfdf24a4fd58cc6cae95794b108a"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 777,
+      "sha256": "7bd9cf01b6ac0e98190b5e20a05e6f8ce957e171beda9aba946be6eacf76898b"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 850,
+      "sha256": "b41fef1df001a69ca00b725e6727c4d66d0af0964e859e7be72bf429076ed08a"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 7233,
+      "sha256": "e37f2cc82550f4b4a25ebe063d165d3a5f059a9e43ce2808da58cc899cac592b"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 192,
+      "sha256": "56c50856f435545db0fcf56065460054512eb34b7d0fbc9d56663f4a406c414e"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 186827,
+      "sha256": "6efe32f477f93244415f7eda389fda41512bc1a53b35d69ba6f7c2fbf8210356"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 76248,
+      "sha256": "8db2cb8122d8b8210e7ae430ece5a16790dadfd8c2ce17a845ab74890d3664d9"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ public sealed partial class OfdReader : IDisposable
     private readonly Dictionary<(ResourceCatalog Basis,string Paths),ResourceCatalog> scopedResources=[];
     private readonly EmbeddedFontCache embeddedFonts;
     public EmbeddedFontUsage EmbeddedFontUsage {get{EnsureOpen();return embeddedFonts.Usage;}}
+    public EmbeddedFontNameUsage EmbeddedFontNameUsage {get{EnsureOpen();return embeddedFonts.NameUsage;}}
     private readonly Dictionary<int, OfdDocument> documents = [];
     private readonly Dictionary<int,string> documentPaths=[];
     private Dictionary<string,string>? canonicalPartPaths;

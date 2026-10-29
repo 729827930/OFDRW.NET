@@ -5,11 +5,18 @@ namespace Ofdrw.Reader;
 
 /// <summary>Reader-owned font input, expanded-face and lookup budgets. No system discovery or fallback.</summary>
 public sealed record EmbeddedFontLimits(int MaxSources=32,int MaxFaces=64,long MaxInputBytes=64*1024*1024,
-    long MaxDecodedBytes=64*1024*1024,long MaxWork=512*1024*1024);
+    long MaxDecodedBytes=64*1024*1024,long MaxWork=512*1024*1024)
+{
+    public int MaxNameRecords {get;init;}=8192;
+    public long MaxNameCharacters {get;init;}=256*1024;
+    public long MaxNameWork {get;init;}=64*1024*1024;
+}
 public sealed record EmbeddedFontUsage(int Sources,int Faces,long InputBytes,long DecodedBytes,long Work,int FailedSources);
+public sealed record EmbeddedFontNameUsage(int Records,long Characters,long Work);
 /// <summary>Physical package path plus selected face identity, scoped to its owning reader.
 /// FaceIndex is null for an ordinary standalone font. Font is the immutable cached parsed face.</summary>
-public sealed record ResolvedEmbeddedFont(string Path,int? FaceIndex,SfntFont Font);
+public sealed record ResolvedEmbeddedFont(string Path,int? FaceIndex,SfntFont Font)
+{public IReadOnlyList<FontNameRecord> NameAliases {get;init;}=Array.Empty<FontNameRecord>();}
 
 internal sealed class EmbeddedFontCache
 {
@@ -22,14 +29,23 @@ internal sealed class EmbeddedFontCache
     private readonly Func<string,long,byte[]> read;
     private long input,decoded,work;
     private int attempts,faceCount;
+    private int nameRecords;
+    private long nameCharacters,nameWork;
     internal EmbeddedFontUsage Usage=>new(attempts,faceCount,input,decoded,work,failures.Count);
+    internal EmbeddedFontNameUsage NameUsage=>new(nameRecords,nameCharacters,nameWork);
     internal EmbeddedFontCache(EmbeddedFontLimits limits,Action ensureOpen,Func<string,long> length,Func<string,long,byte[]> read)
     {
         if(limits.MaxSources is<1 or>128||limits.MaxFaces is<1 or>256||limits.MaxInputBytes is<1 or>256*1024*1024||limits.MaxDecodedBytes is<1 or>256*1024*1024||limits.MaxWork is<1 or>2147483648)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(limits.MaxNameRecords is<1 or>65536||limits.MaxNameCharacters is<1 or>4*1024*1024||limits.MaxNameWork is<1 or>536870912)throw new ArgumentOutOfRangeException(nameof(limits));
         this.limits=limits;this.ensureOpen=ensureOpen;this.length=length;this.read=read;
     }
     private void Charge(long amount)
     {if(amount<0||amount>limits.MaxWork-work)throw new InvalidDataException("Reader embedded font work budget exceeded.");work+=amount;}
+    private void ChargeNames(int records,int characters,long cost)
+    {
+        if(records<0||characters<0||cost<0||records>limits.MaxNameRecords-nameRecords||characters>limits.MaxNameCharacters-nameCharacters||cost>limits.MaxNameWork-nameWork)throw new InvalidDataException("Reader aggregate localized font name budget exceeded.");
+        nameRecords+=records;nameCharacters+=characters;nameWork+=cost;
+    }
     private void ReserveFace(int bytes)
     {
         if(faceCount>=limits.MaxFaces||bytes>limits.MaxDecodedBytes-decoded)throw new InvalidDataException("Reader embedded font expanded face/count budget exceeded.");
@@ -67,8 +83,29 @@ internal sealed class EmbeddedFontCache
                     for(var i=0;i<faces.Length;i++)
                     {
                         ReserveFace(collection.GetFaceLength(i));var font=collection.GetFont(i);
-                        var ps=font.GetUnicodeName(6);var family=font.GetUnicodeName(1);Name(ps);Name(family);Charge((ps?.Length??0)+(family?.Length??0));
-                        faces[i]=new(ps,family,new(path,i,font));
+                        var aliases=new List<FontNameRecord>();
+                        foreach(var nameId in new ushort[]{1,6})
+                        {
+                            var entries=font.GetUnicodeNames(nameId,aggregateCharge:ChargeNames);
+                            foreach(var entry in entries)
+                            {
+                                Name(entry.Text);
+                                if(nameId==6&&(entry.Text.Length is<1 or>63||entry.Text.Any(c=>c<'!'||c>'~'||"[](){}<>/%".Contains(c))))throw new NotSupportedException("PostScript name6 requires1..63 permitted ASCII characters; localized families belong in name1.");
+                                aliases.Add(entry);
+                            }
+                        }
+                        // Preserve the existing font-work accounting category using the old
+                        // preference order over supported records. Do not call the legacy
+                        // parser here: it also admits unspecified platform0 encoding IDs.
+                        string? Preferred(ushort id)
+                        {
+                            string? text=null;var priority=-1;
+                            foreach(var entry in aliases.Where(e=>e.NameId==id))
+                            {ChargeNames(0,0,1);var p=entry.LanguageId==0x409?2:entry.PlatformId==0?1:0;if(p>priority){text=entry.Text;priority=p;}}
+                            return text;
+                        }
+                        var ps=Preferred(6);var family=Preferred(1);Charge((ps?.Length??0)+(family?.Length??0));
+                        faces[i]=new(ps,family,new(path,i,font){NameAliases=aliases.AsReadOnly()});
                     }
                 }
                 else
@@ -88,7 +125,10 @@ internal sealed class EmbeddedFontCache
             foreach(var face in faces)
             {
                 Charge((long)probe.Length+(face.PostScriptName?.Length??0)+(face.Family?.Length??0)+1);
-                if(!string.Equals(probe,face.PostScriptName,StringComparison.OrdinalIgnoreCase)&&!string.Equals(probe,face.Family,StringComparison.OrdinalIgnoreCase))continue;
+                var match=false;
+                foreach(var alias in face.Resolved.NameAliases)
+                {ChargeNames(0,0,(long)probe.Length+alias.Text.Length+1);if(string.Equals(probe,alias.Text,StringComparison.OrdinalIgnoreCase))match=true;}
+                if(!match)continue;
                 if(selected!=null)throw new NotSupportedException("Embedded font collection name is ambiguous; explicit standalone face extraction is required.");selected=face;
             }
             if(selected!=null)return selected.Resolved;

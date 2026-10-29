@@ -7,13 +7,19 @@ internal static class FontCollectionCommands
 {
     internal static int Run(string[] args)
     {
-        if(args[0]=="inspect-fonts")
+        if(args[0] is "inspect-fonts"or"inspect-font-aliases")
         {
-            if(args.Length is<2 or>3)throw new ArgumentException("inspect-fonts input.ofd [one-based-document-number]");
+            if(args.Length is<2 or>3)throw new ArgumentException(args[0]+" input.ofd [one-based-document-number]");
             var document=args.Length==3?int.Parse(args[2],NumberStyles.None,CultureInfo.InvariantCulture)-1:0;
             using var reader=OfdReader.Open(args[1]);var catalog=reader.GetResources(document);
             var resources=catalog.Resources.Where(r=>r.Descriptor.Font!=null).Take(65).ToArray();
             if(resources.Length>64)throw new InvalidDataException("Font inspection output count exceeds64.");
+            if(args[0]=="inspect-font-aliases")
+            {
+                var aliases=resources.Select(r=>{var f=catalog.ResolveEmbeddedFont(r.Descriptor.Id);return new{id=r.Descriptor.Id.ToString(),f.Path,f.FaceIndex,collectionAliases=f.NameAliases};}).ToArray();
+                var data=JsonSerializer.SerializeToUtf8Bytes(new{fonts=aliases,nameUsage=reader.EmbeddedFontNameUsage,scope="effective supported collection name1/name6 records; standalone aliases are not selectors"});
+                if(data.Length>2*1024*1024)throw new InvalidDataException("Font alias inspection output exceeds2MiB.");Console.WriteLine(System.Text.Encoding.UTF8.GetString(data));return 0;
+            }
             var fonts=resources.Select(r=>{var f=catalog.ResolveEmbeddedFont(r.Descriptor.Id);return new{id=r.Descriptor.Id.ToString(),f.Path,f.FaceIndex,postScriptName=f.Font.GetUnicodeName(6),family=f.Font.GetUnicodeName(1),f.Font.DataLength,f.Font.IsCff};}).ToArray();
             var output=JsonSerializer.SerializeToUtf8Bytes(new{fonts,usage=reader.EmbeddedFontUsage});
             if(output.Length>2*1024*1024)throw new InvalidDataException("Font inspection output exceeds2MiB.");

@@ -61,7 +61,7 @@ public sealed class ResourceCatalog
     public byte[] ReadData(OfdId id) => readPart(Get(id).DataPath ?? throw new InvalidOperationException($"Resource {id} references no embedded binary data."));
     public byte[] ReadFontData(OfdId id) { _ = GetFont(id); return ReadData(id); }
     /// <summary>Standalone fonts retain existing descriptor-alias semantics. Collections require
-    /// a unique exact FontName, then FamilyName match against Unicode PS/family names. No fallback.</summary>
+    /// a unique exact FontName, then FamilyName match against supported localized Unicode PS/family records. No fallback.</summary>
     public ResolvedEmbeddedFont ResolveEmbeddedFont(OfdId id)
     {
         var descriptor=GetFont(id);var path=Get(id).DataPath??throw new NotSupportedException("Font requires embedded data; system fallback is unsupported.");

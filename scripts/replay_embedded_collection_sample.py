@@ -14,7 +14,9 @@ for command in json.loads((s/'commands.json').read_text()):
   args.append(value)
  v=subprocess.run([str(exe),*args],cwd=w,env=env,capture_output=True,text=True,timeout=180);checks.append({'command':args,'exitCode':v.returncode,'stderr':v.stderr});assert v.returncode==0,(args,v.stdout,v.stderr)
  if stdout:(w/stdout).write_text(v.stdout)
-names=['fonts.json','preview.png','source.pdf','edited.ofd','edited.pdf','replaced.ofd','replaced.pdf','merged.ofd','merged.pdf'];hashes={n:hashlib.sha256((w/n).read_bytes()).hexdigest()for n in names};expected=s/'expected-outputs.json'
+names=['fonts.json','preview.png','source.pdf','edited.ofd','edited.pdf','replaced.ofd','replaced.pdf','merged.ofd','merged.pdf']
+if(w/'aliases.json').is_file():names.append('aliases.json')
+hashes={n:hashlib.sha256((w/n).read_bytes()).hexdigest()for n in names};expected=s/'expected-outputs.json'
 if a.record_new_sample:
  assert not expected.exists(),'Never overwrite an existing sample baseline via record mode'
  expected.write_text(json.dumps(hashes,indent=2)+'\n')
