@@ -1,0 +1,11 @@
+{
+  "Passed": true,
+  "Checks": [
+    "weighted covered-width, padding once, logical start indices",
+    "invalid spans and row-cover rejection preserve counters and bytes",
+    "MaxCells charges logical slots",
+    "full-width spans survive representable positive weight extremes",
+    "rich and ordered content logical indices",
+    "work-budget failure leaves target stream unchanged"
+  ]
+}

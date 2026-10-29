@@ -35,8 +35,9 @@ clean = work / "clean"
 clean.mkdir()
 empty_path = work / "empty-path"
 empty_path.mkdir()
-sdk_env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_GENERATE_ASPNET_CERTIFICATE="false", OFDRW_TEST_ASSET_DIR=str(assets))
-report = {"platform": platform.platform(), "architecture": platform.machine(), "workDirectory": str(work), "checks": [], "windowsTested": False}
+sdk_env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_GENERATE_ASPNET_CERTIFICATE="false", DOTNET_ADD_GLOBAL_TOOLS_TO_PATH="false", OFDRW_TEST_ASSET_DIR=str(assets))
+report = {"platform": platform.platform(), "architecture": platform.machine(), "workDirectory": str(work), "checks": [], "windowsTested": False,
+          "sdkEnvironment": {name: sdk_env.get(name) for name in ["DOTNET_GENERATE_ASPNET_CERTIFICATE", "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH", "DOTNET_CLI_HOME", "DOTNET_CLI_TELEMETRY_OPTOUT"]}}
 
 
 def run(command, expected=0, cwd=root, env=sdk_env):

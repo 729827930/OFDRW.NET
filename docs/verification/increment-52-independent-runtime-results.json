@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "own API probe",
+    "retained51 previously executed binary and product byte exact",
+    "CLI good",
+    "CLI zero",
+    "CLI negative",
+    "CLI large",
+    "CLI hole",
+    "CLI over",
+    "CLI fraction",
+    "CLI null",
+    "independent XML exact weighted content boundaries and row-specific borders"
+  ],
+  "published": "/workspace/OFDRW.NET/artifacts/local-increment-52/publish-verified/published",
+  "layoutSHA256": "4e3f1f1f3dec9fbd7964ebbdcf591a612ad2906f08d317491c88446acf854b14",
+  "retained51ConsumerSHA256": "3296d5019e336e3288297488fa06af64e4089fc6a3315483a006146e4347b28f"
+}

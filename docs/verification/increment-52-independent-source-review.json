@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": [
+    "FlowDocument.cs",
+    "TableCommands.cs",
+    "scripts/acceptance.py",
+    "scripts/test.sh",
+    "increment-52-upstream-report.md"
+  ],
+  "findings": [],
+  "reviewed": [
+    "ColumnSpan is non-positional init default1; constructor/deconstruction retained",
+    "Row exact cover checked before commit; no placeholders or vertical spans introduced",
+    "MaxCells charges bounded rows*logical columns; int product bounded by MaxCells",
+    "All counters staged until Add; failed Write builds before package target writes",
+    "Width sums base columns and deducts padding once; per-row border loops use physical cells",
+    "FlowLine indices use logical start columns for plain/rich/Content",
+    "No new paths/credentials/network/certificate accesses in runtime diff",
+    "Unspanned width/grid arithmetic loop preserves prior operations",
+    "Helpers preserve inherited CLI_HOME and disable ASP.NET certificate generation"
+  ],
+  "runtimePending": false,
+  "runtimeEvidence": "runtime-results.json"
+}

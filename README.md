@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第五十二批新增有界横向列跨度：ColumnSpan默认1、范围1–16，物理单元格跨度精确覆盖逻辑列，合并列宽换行并省略被覆盖的竖分隔线。578测试/23发布检查通过；68步含66次CLI预期退出和2次PDF渲染，宽/窄/编辑/合并为3/4/4/7页。[实际样例与十二条命令](samples/documents/column-span-table/README.md)、[范围与证据](docs/INCREMENT-52.md)。**旧50空白下划线Splash三点失败及旧PDF视觉失败保留，完整视觉验收仍未通过；这不是上游不存在的colspan/Table API完整移植。**
+
 第五十一批新增有界单元格内容块：同格文字→图片→说明文字按独立间距纵向堆叠，最后After间距、整格对齐及重复表头参与分页。570测试/23发布检查通过；56步流程含54次CLI预期退出和2次PDF渲染，宽/窄/编辑/合并为3/4/4/7页。[实际样例与十二条命令](samples/documents/cell-block-table/README.md)、[范围与证据](docs/INCREMENT-51.md)。**完整视觉验收仍失败：旧50空白下划线Splash三点255未达<235，旧PDF失败保留；局部色心通过不等于全视觉通过。**
 
 第五十批新增有界 Span 下划线：富文本段落/表格共用 RGBA 描边、完整 run advance 和描边感知行高。563测试/23发布检查及44次CLI预期退出通过；**新增空白下划线视觉门槛失败：240×200三点原生159/Cairo0/Splash255，要求<235，主流程故意返回1，完整视觉验收仍未通过**。[实际样例与十二条命令](samples/documents/underline-table/README.md)、[范围、失败与证据](docs/INCREMENT-50.md)。旧47–49产物保持，完整移植未完成。
