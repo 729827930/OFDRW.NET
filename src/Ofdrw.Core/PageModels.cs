@@ -55,11 +55,17 @@ public sealed class OfdPage
 
     public static OfdPage Create(OfdId layerId, IEnumerable<TextObject> textObjects, Box? physicalBox = null,
         IEnumerable<XElement>? additionalObjects = null, IEnumerable<TemplateReference>? templates = null, PageArea? pageArea = null)
+        =>CreateLayer(layerId,textObjects,physicalBox,additionalObjects,templates,pageArea,null);
+    public static OfdPage CreateWithLayerParameters(OfdId layerId,OfdId? drawParameter,IEnumerable<TextObject> textObjects,Box? physicalBox=null,
+        IEnumerable<XElement>? additionalObjects=null,IEnumerable<TemplateReference>? templates=null,PageArea? pageArea=null)
+        =>CreateLayer(layerId,textObjects,physicalBox,additionalObjects,templates,pageArea,drawParameter);
+    private static OfdPage CreateLayer(OfdId layerId,IEnumerable<TextObject> textObjects,Box? physicalBox,
+        IEnumerable<XElement>? additionalObjects,IEnumerable<TemplateReference>? templates,PageArea? pageArea,OfdId? drawParameter)
     {
-        layerId.Validate();
+        layerId.Validate();drawParameter?.Validate();
         physicalBox?.Validate();pageArea?.Validate();
         if(pageArea!=null&&physicalBox!=null)throw new ArgumentException("Specify pageArea or physicalBox, not both.");
-        var layer = OfdXml.Element("Layer", new XAttribute("ID", layerId));
+        var layer = OfdXml.Element("Layer", new XAttribute("ID", layerId),drawParameter is{}dp?new XAttribute("DrawParam",dp):null);
         foreach (var text in textObjects)
         {
             text.Id.Validate();

@@ -1,0 +1,195 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "evidence": [
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "startLine": 94,
+      "endLine": 111,
+      "sourceSHA256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "finding": "Layer/Object versus container field merging",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java#L94"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "startLine": 166,
+      "endLine": 210,
+      "sourceSHA256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "finding": "Primitive colour/default precedence and object alpha only",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java#L166"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+      "startLine": 36,
+      "endLine": 39,
+      "sourceSHA256": "2dd4c30c9c5a433aa020b6a1f1dcbe8ec34cf8f87bf1e6e142d7dc50b77e6f01",
+      "finding": "Java chain max16",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java#L36"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+      "startLine": 96,
+      "endLine": 141,
+      "sourceSHA256": "2dd4c30c9c5a433aa020b6a1f1dcbe8ec34cf8f87bf1e6e142d7dc50b77e6f01",
+      "finding": "Partial cycle/depth/missing chain truncation and complete-only cache",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java#L96"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+      "startLine": 144,
+      "endLine": 165,
+      "sourceSHA256": "2dd4c30c9c5a433aa020b6a1f1dcbe8ec34cf8f87bf1e6e142d7dc50b77e6f01",
+      "finding": "Missing fields materialized as line defaults",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java#L144"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java",
+      "startLine": 19,
+      "endLine": 44,
+      "sourceSHA256": "bbfd7a520e7840200eabf39ef3f27d2f382d5a862e4aac45f3b1f9a6b28457e6",
+      "finding": "Nearer defined fields and referenced base drawing parameters",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java#L19"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "startLine": 78,
+      "endLine": 83,
+      "sourceSHA256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "finding": "Value first, otherwiseIndex, otherwisezero channels",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java#L78"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "startLine": 173,
+      "endLine": 179,
+      "sourceSHA256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4",
+      "finding": "Document DefaultCS selection",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java#L173"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/BitsPerComponent.java",
+      "startLine": 41,
+      "endLine": 48,
+      "sourceSHA256": "ff1e43876c8d6521ffb20d06430fe235a87c6c76adc1c80e3d130a91f5492178",
+      "finding": "Actual empty getter returnsBIT_1 despite stated default8",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/BitsPerComponent.java#L41"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "startLine": 401,
+      "endLine": 412,
+      "sourceSHA256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "finding": "Null resource lookup usesCommonData DefaultCS",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java#L401"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java",
+      "startLine": 126,
+      "endLine": 134,
+      "sourceSHA256": "64b1bb7f5e6f115b12fcfb7dafb5a21381f037a7e879f022eef01b0845273f07",
+      "finding": "RGB helper Index overridesValue",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java#L126"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 1955,
+      "endLine": 2022,
+      "sourceSHA256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "finding": "Actual AWT explicitCS/palette/Value conversion ignoresBPC andcolourAlpha/defaultCS implicit route",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L1955"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 522,
+      "endLine": 545,
+      "sourceSHA256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "finding": "Object DP and inline line properties scope",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L522"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 402,
+      "endLine": 409,
+      "sourceSHA256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "finding": "Annotation fresh scope",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L402"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 637,
+      "endLine": 667,
+      "sourceSHA256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "finding": "Composite CTM thenparent, no wrapperBoundary translation",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L637"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 906,
+      "endLine": 907,
+      "sourceSHA256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "finding": "Original image smoothingtrue",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L906"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java",
+      "startLine": 682,
+      "endLine": 705,
+      "sourceSHA256": "d7d1f70c959f0f43cb47a645e5fef25bf5d042a6870be3629858a40e4a86eff6",
+      "finding": "Smoothingtrue uses JDKbilinear thenactualGraphics2D draw",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java#L682"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 521,
+      "endLine": 532,
+      "sourceSHA256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "finding": "Actual wrapperAlpha installed beforePath fill, childAlpha not used",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L521"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 304,
+      "endLine": 322,
+      "sourceSHA256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "finding": "Image draw getsannotBox but no compositeBoundary/CTM",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L304"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 774,
+      "endLine": 784,
+      "sourceSHA256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "finding": "Image positioning path usesleaf orannotation, no wrapper frame",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L774"
+    }
+  ],
+  "standard": {
+    "path": "/workspace/ofdrw-upstream-reference/GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13",
+    "physicalPDFPages": [
+      34,
+      35,
+      38,
+      39,
+      40,
+      110
+    ],
+    "printedPages": [
+      27,
+      28,
+      31,
+      32,
+      33,
+      103
+    ],
+    "method": "In-memory inspection of existing scanned primary standard; no standard page copied.",
+    "rules": [
+      "Relative and nearer drawing-property precedence",
+      "BPC1/2/4/8/16 default8",
+      "Value beforeIndex beforezero",
+      "ColorSpace defaults document setting",
+      "ColourAlpha0..255 default255 separate from objectAlpha",
+      "DrawParam/Res schema miter default4.234 differs retainedJava/.NET3.528"
+    ]
+  },
+  "JavaNotNormativeOracle": true
+}

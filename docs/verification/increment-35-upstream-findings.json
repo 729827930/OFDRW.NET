@@ -1,0 +1,369 @@
+{
+  "createdUTC": "2026-10-29T05:51:17.752924+00:00",
+  "diagnosticCompleted": true,
+  "productModified": false,
+  "gitModified": false,
+  "downloadsOrNewDependencies": false,
+  "productSuiteRerun": false,
+  "targetedNativePageRenders": 6,
+  "originalReferenceFilesHashVerifiedUnchanged": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/scope-extraction.ofd",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-awt-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-awt-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-pdfbox-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-pdfbox-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-pdfbox.pdf",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-awt-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-awt-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-pdfbox-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-pdfbox-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-pdfbox.pdf",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/no-font-grouped.ofd",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/no-font-flat.ofd",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-awt-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-awt-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-native-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-native-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox.pdf",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-awt-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-awt-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-native-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-native-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox-1.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox-2.png",
+      "matchesOriginalManifestSHA256": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox.pdf",
+      "matchesOriginalManifestSHA256": true
+    }
+  ],
+  "original33Max109": {
+    "retainedPassed": false,
+    "originalTolerance": 1,
+    "cause": "Actual JDKbilinear replay exactAWT ROI and nearest replay exactNative ROI; observed sampling mismatch, notDrawParam/colour-space inheritance.",
+    "JDKReplay": {
+      "originalCorpus": "increment33 no-font block image",
+      "sourceRGB": [
+        [
+          240,
+          30,
+          20
+        ],
+        [
+          20,
+          80,
+          220
+        ]
+      ],
+      "pixelROI": [
+        80,
+        240,
+        240,
+        320
+      ],
+      "JDKBilinearMatchesOriginalAWT_RGBExact": true,
+      "JDKNearestMatchesOriginalNative_RGBExact": true,
+      "originalAWTNativeMaxChannelError": 109,
+      "originalTolerance": 1,
+      "originalComparisonPassed": false,
+      "bilinearVsOriginalAWTMax": 0,
+      "nearestVsOriginalNativeMax": 0,
+      "originalReferenceChanged": false
+    }
+  },
+  "original34Max225": {
+    "retainedPassed": false,
+    "originalTolerance": 1,
+    "cause": "Not a single colour/inheritance cause: image-frame disagreement dominates225; path subcase additionally proves originalPDFBox opacity loss.",
+    "DrawParamDefinitionsOrReferencesInMinimalCorpora": 0,
+    "decomposedMaxErrors": [
+      {
+        "mode": "vector-path-only",
+        "backend": "awt",
+        "page": 1,
+        "maxChannelErrorVsNative": 202,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-path-only",
+        "backend": "awt",
+        "page": 2,
+        "maxChannelErrorVsNative": 147,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-path-only",
+        "backend": "pdfbox",
+        "page": 1,
+        "maxChannelErrorVsNative": 88,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-path-only",
+        "backend": "pdfbox",
+        "page": 2,
+        "maxChannelErrorVsNative": 88,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-image-only",
+        "backend": "awt",
+        "page": 1,
+        "maxChannelErrorVsNative": 225,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-image-only",
+        "backend": "awt",
+        "page": 2,
+        "maxChannelErrorVsNative": 225,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-image-only",
+        "backend": "pdfbox",
+        "page": 1,
+        "maxChannelErrorVsNative": 225,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "vector-image-only",
+        "backend": "pdfbox",
+        "page": 2,
+        "maxChannelErrorVsNative": 225,
+        "passedNativeComparison": false
+      },
+      {
+        "mode": "annotation-only",
+        "backend": "awt",
+        "page": 1,
+        "maxChannelErrorVsNative": 0,
+        "passedNativeComparison": true
+      },
+      {
+        "mode": "annotation-only",
+        "backend": "awt",
+        "page": 2,
+        "maxChannelErrorVsNative": 0,
+        "passedNativeComparison": true
+      },
+      {
+        "mode": "annotation-only",
+        "backend": "pdfbox",
+        "page": 1,
+        "maxChannelErrorVsNative": 0,
+        "passedNativeComparison": true
+      },
+      {
+        "mode": "annotation-only",
+        "backend": "pdfbox",
+        "page": 2,
+        "maxChannelErrorVsNative": 0,
+        "passedNativeComparison": true
+      }
+    ],
+    "pathOpacityProof": {
+      "childAlpha": 160,
+      "wrapperAlpha": 255,
+      "foregroundRGB": [
+        220,
+        40,
+        20
+      ],
+      "independentExpectedWhiteRGB": [
+        233,
+        120,
+        108
+      ],
+      "NativeMatchesFormula": true,
+      "PDFBoxRGB": [
+        220,
+        40,
+        20
+      ],
+      "PDFBoxca": 1.0,
+      "samePathBoundsAsNative": true,
+      "maxColorError": 88,
+      "originalSource": "PdfboxMaker.fill installscompositeObjectAlpha beforefill; exact line link in source-evidence.json"
+    },
+    "AWTPlacementProof": {
+      "page1ReferencedPlacements": 2,
+      "page1BothMissingWrapperTranslation": true,
+      "page1ObservedWorldPixelBounds": [
+        16,
+        24,
+        271,
+        135
+      ],
+      "page1ObservedOnWhiteRGB": [
+        225,
+        69,
+        53
+      ],
+      "page1RawStoredPixelRGBA": [
+        220,
+        39,
+        21,
+        220
+      ],
+      "twoLayerIndependentIntegerBlendRGB": [
+        225,
+        70,
+        53
+      ],
+      "twoLayerRGBRoundingResidualMax": 1,
+      "qualification": "AWT result reflects real Java alpha raster rounding; one-channel residual1 from simple integer double blend is reported, not hidden or used to alter reference/tolerance.",
+      "page2OnceRGBMatchesNative": true,
+      "page2BBoxDeltaPixels": [
+        -160,
+        -120
+      ],
+      "page2BBoxDeltaMM": [
+        -20,
+        -15
+      ]
+    },
+    "annotationOnlyChecks": {
+      "bothPagesAndBothJavaBackendsMax0": true
+    }
+  },
+  "styleAndColour": {
+    "stylesObserved": 11,
+    "colourCasesObserved": 7,
+    "keyJavaDifferences": [
+      "Childcolour-only DP materializesdefaultlinewidth.353 overLayer2",
+      "BPCabsent getter1 versus normative8",
+      "GRAY4/RGB16 renderer ignores scaling or throws",
+      "AWTimplicitCS bypassesdocumentDefaultCS lookup",
+      "Value prioritycorrect inAWT buthelperIndex wins",
+      "ColourAlpha37 remains modelvalue butAWTconversion/style dropsit",
+      "Cycle/missing chains returnpartialstyles; .NETboundedfailure policy is deliberatelydifferent"
+    ],
+    "currentDotNetAlreadySupported": [
+      "RGB/GRAYBPC1/2/4/8/16",
+      "paletteIndex",
+      "Valuefirst",
+      "documentDefaultCS",
+      "distinctcolour/objectalpha",
+      "wholecolourleafselection ratherthan per-channelmerge"
+    ]
+  },
+  "selectedBoundedGap": "Document/public LayerDrawParam propagation into otherwise supported composite leaves; wrapperownDP/inline style/Alpha<255/PageRes-only orambiguousshadows remain refused.",
+  "cacheRequirements": [
+    "Reader-shared immutable raw-presence-aware descriptors plus effective(scope,id)",
+    "RetainwholeColour snapshot; deferDefaultCS/context until actualresolution",
+    "Boundsuccess/cycle/depth/missingcacheadmission, traversal,node,character,returnclonework",
+    "Failuresnotrecomputedunboundedly; aliasesmayreuseonlyrealidentity",
+    "PreserveoldResourceLimits8-parameter ctor andOfdReader.Open signatures"
+  ],
+  "notClaimed": [
+    "newbit-depthsupport",
+    "CMYK/ICC/profilecompletion",
+    "generalstyle/annotation/Java GUI/API parity",
+    "225/109orotherhistoricvisualfailuresfixed"
+  ],
+  "allLibraryVisualAcceptancePassed": false
+}

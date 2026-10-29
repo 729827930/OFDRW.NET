@@ -15,6 +15,7 @@ public sealed class ResourceDescriptor
     public FontResource? Font { get; }
     public MediaResource? Media { get; }
     public XElement ToXml() => new(xml);
+    public CompositeXmlCost SnapshotCost => XmlSnapshot.Measure(xml,1000000,16*1024*1024);
     public CompositeXmlCost BoundedXmlCost => CompositeGraphicUnit.Measure(xml);
     public CompositeXmlCost CompositeCost => Kind==ResourceKind.CompositeGraphicUnit?CompositeGraphicUnit.Measure(xml):throw new InvalidOperationException("Resource is not a composite vector unit.");
 

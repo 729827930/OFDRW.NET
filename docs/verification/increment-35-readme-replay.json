@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "reproductionOnlyNotVisualAcceptance": true,
+  "cleanPublishedRuntime": true,
+  "calls": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-styles",
+        "/workspace/OFDRW.NET/samples/documents/styles/source.ofd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/styles/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/styles/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/styles/source.ofd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/styles/source.ofd",
+        "1",
+        "420",
+        "390",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/preview.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "create-style-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/simple.ofd"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/simple.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/readme-replay/simple.pdf"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "allSixOutputsByteExact": true,
+  "all11SampleManifestHashesMatched": true,
+  "diagnosticExitCode": 1,
+  "exactColourGatePassed": false,
+  "exactColourTolerance": 0,
+  "fullLibraryVisualAcceptancePassed": false
+}

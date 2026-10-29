@@ -1,0 +1,631 @@
+{
+  "diagnosticCompleted": true,
+  "baselineReferencesNotChanged": true,
+  "corpus": [
+    {
+      "mode": "vector-path-only",
+      "sourceSHA256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212",
+      "outputSHA256": "933273edc1d2ae909088e86f0bfd1c934c8b549951d8a09e694329ce2edea521",
+      "DrawParamReferencesOrDefinitions": 0,
+      "purpose": "Independent content elimination only, no coordinates/colour values/reference pixels changed."
+    },
+    {
+      "mode": "vector-image-only",
+      "sourceSHA256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212",
+      "outputSHA256": "b891e0db6d1c8c9ea9dc803214e306be2c0440698bc73ec0c0ad1e6a6ba0a4bb",
+      "DrawParamReferencesOrDefinitions": 0,
+      "purpose": "Independent content elimination only, no coordinates/colour values/reference pixels changed."
+    },
+    {
+      "mode": "annotation-only",
+      "sourceSHA256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212",
+      "outputSHA256": "88c47160f1e9cf921db5e1fe84f7d3b050bbe74aa3ce31f25d682cd7b51c23f5",
+      "DrawParamReferencesOrDefinitions": 0,
+      "purpose": "Independent content elimination only, no coordinates/colour values/reference pixels changed."
+    }
+  ],
+  "observations": [
+    {
+      "mode": "vector-path-only",
+      "backend": "awt",
+      "page": 1,
+      "maxChannelErrorVsNative": 202,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            225,
+            69,
+            53
+          ],
+          "pixels": 28672,
+          "boundsInclusive": [
+            16,
+            24,
+            271,
+            135
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            233,
+            120,
+            108
+          ],
+          "pixels": 57344,
+          "boundsInclusive": [
+            136,
+            144,
+            791,
+            335
+          ]
+        }
+      ],
+      "RGBSHA256": "d6ff5a4bf27d5f85631f0932243c60921ff6d37c4bf4d3c08e2ff5c6a2459b8a"
+    },
+    {
+      "mode": "vector-path-only",
+      "backend": "awt",
+      "page": 2,
+      "maxChannelErrorVsNative": 147,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            233,
+            120,
+            108
+          ],
+          "pixels": 64512,
+          "boundsInclusive": [
+            156,
+            24,
+            323,
+            407
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            233,
+            120,
+            108
+          ],
+          "pixels": 64512,
+          "boundsInclusive": [
+            316,
+            144,
+            483,
+            527
+          ]
+        }
+      ],
+      "RGBSHA256": "ff29bcda512d0175f9f707ba3b006437f0432afbc11161784a365a50bef22edd"
+    },
+    {
+      "mode": "vector-path-only",
+      "backend": "pdfbox",
+      "page": 1,
+      "maxChannelErrorVsNative": 88,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            220,
+            40,
+            20
+          ],
+          "pixels": 57344,
+          "boundsInclusive": [
+            136,
+            144,
+            791,
+            335
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            233,
+            120,
+            108
+          ],
+          "pixels": 57344,
+          "boundsInclusive": [
+            136,
+            144,
+            791,
+            335
+          ]
+        }
+      ],
+      "RGBSHA256": "af075cb1db4334b0768576df21703f003891827366379b6154887b21d155f124"
+    },
+    {
+      "mode": "vector-path-only",
+      "backend": "pdfbox",
+      "page": 2,
+      "maxChannelErrorVsNative": 88,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            220,
+            40,
+            20
+          ],
+          "pixels": 64512,
+          "boundsInclusive": [
+            316,
+            144,
+            483,
+            527
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            233,
+            120,
+            108
+          ],
+          "pixels": 64512,
+          "boundsInclusive": [
+            316,
+            144,
+            483,
+            527
+          ]
+        }
+      ],
+      "RGBSHA256": "daaab611b8b627d48e946efabfd2498d532143a43591de4cec877b7ffb5ac090"
+    },
+    {
+      "mode": "vector-image-only",
+      "backend": "awt",
+      "page": 1,
+      "maxChannelErrorVsNative": 225,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 2560,
+          "boundsInclusive": [
+            40,
+            144,
+            79,
+            207
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 2560,
+          "boundsInclusive": [
+            160,
+            144,
+            199,
+            207
+          ]
+        },
+        {
+          "RGB": [
+            239,
+            60,
+            31
+          ],
+          "pixels": 64,
+          "boundsInclusive": [
+            80,
+            144,
+            80,
+            207
+          ]
+        },
+        {
+          "RGB": [
+            237,
+            61,
+            33
+          ],
+          "pixels": 64,
+          "boundsInclusive": [
+            81,
+            144,
+            81,
+            207
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 10240,
+          "boundsInclusive": [
+            160,
+            264,
+            639,
+            407
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 10240,
+          "boundsInclusive": [
+            240,
+            264,
+            719,
+            407
+          ]
+        }
+      ],
+      "RGBSHA256": "c5b96bc9671cab7a22b34c171bc94adf3de9f9e9db53da0ab83d9e1c77093ac9"
+    },
+    {
+      "mode": "vector-image-only",
+      "backend": "awt",
+      "page": 2,
+      "maxChannelErrorVsNative": 225,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 5760,
+          "boundsInclusive": [
+            48,
+            60,
+            143,
+            119
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 5760,
+          "boundsInclusive": [
+            48,
+            240,
+            143,
+            299
+          ]
+        },
+        {
+          "RGB": [
+            239,
+            60,
+            31
+          ],
+          "pixels": 96,
+          "boundsInclusive": [
+            48,
+            120,
+            143,
+            120
+          ]
+        },
+        {
+          "RGB": [
+            238,
+            61,
+            32
+          ],
+          "pixels": 96,
+          "boundsInclusive": [
+            48,
+            121,
+            143,
+            121
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 11520,
+          "boundsInclusive": [
+            208,
+            180,
+            303,
+            299
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 11520,
+          "boundsInclusive": [
+            208,
+            300,
+            303,
+            419
+          ]
+        }
+      ],
+      "RGBSHA256": "3cdcf62c3b0544f6b7e5c7bb2ac7c270fc9533aba26d70d825038f0b757ffe68"
+    },
+    {
+      "mode": "vector-image-only",
+      "backend": "pdfbox",
+      "page": 1,
+      "maxChannelErrorVsNative": 225,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 5120,
+          "boundsInclusive": [
+            40,
+            144,
+            119,
+            207
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 5120,
+          "boundsInclusive": [
+            120,
+            144,
+            199,
+            207
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 10240,
+          "boundsInclusive": [
+            160,
+            264,
+            639,
+            407
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 10240,
+          "boundsInclusive": [
+            240,
+            264,
+            719,
+            407
+          ]
+        }
+      ],
+      "RGBSHA256": "d4504183f818dab5f1775c70991a88971cfa522edc15a3c8dfa0f7e0a20a972a"
+    },
+    {
+      "mode": "vector-image-only",
+      "backend": "pdfbox",
+      "page": 2,
+      "maxChannelErrorVsNative": 225,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": false,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 5120,
+          "boundsInclusive": [
+            40,
+            144,
+            119,
+            207
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 5120,
+          "boundsInclusive": [
+            120,
+            144,
+            199,
+            207
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            240,
+            60,
+            30
+          ],
+          "pixels": 11520,
+          "boundsInclusive": [
+            208,
+            180,
+            303,
+            299
+          ]
+        },
+        {
+          "RGB": [
+            30,
+            130,
+            210
+          ],
+          "pixels": 11520,
+          "boundsInclusive": [
+            208,
+            300,
+            303,
+            419
+          ]
+        }
+      ],
+      "RGBSHA256": "d4504183f818dab5f1775c70991a88971cfa522edc15a3c8dfa0f7e0a20a972a"
+    },
+    {
+      "mode": "annotation-only",
+      "backend": "awt",
+      "page": 1,
+      "maxChannelErrorVsNative": 0,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": true,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            30,
+            150,
+            90
+          ],
+          "pixels": 12800,
+          "boundsInclusive": [
+            80,
+            600,
+            239,
+            679
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            30,
+            150,
+            90
+          ],
+          "pixels": 12800,
+          "boundsInclusive": [
+            80,
+            600,
+            239,
+            679
+          ]
+        }
+      ],
+      "RGBSHA256": "ff3b89230ec912603d5171b0ba912ed581822c0c419ceaffde1fffb4132d7434"
+    },
+    {
+      "mode": "annotation-only",
+      "backend": "awt",
+      "page": 2,
+      "maxChannelErrorVsNative": 0,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": true,
+      "JavaMajorColorBounds": [],
+      "NativeMajorColorBounds": [],
+      "RGBSHA256": "e84fe85c68ee5e505d04337ddf249c1c0f169353afcdd1d7b178262d6cfb4c72"
+    },
+    {
+      "mode": "annotation-only",
+      "backend": "pdfbox",
+      "page": 1,
+      "maxChannelErrorVsNative": 0,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": true,
+      "JavaMajorColorBounds": [
+        {
+          "RGB": [
+            30,
+            150,
+            90
+          ],
+          "pixels": 12800,
+          "boundsInclusive": [
+            80,
+            600,
+            239,
+            679
+          ]
+        }
+      ],
+      "NativeMajorColorBounds": [
+        {
+          "RGB": [
+            30,
+            150,
+            90
+          ],
+          "pixels": 12800,
+          "boundsInclusive": [
+            80,
+            600,
+            239,
+            679
+          ]
+        }
+      ],
+      "RGBSHA256": "ff3b89230ec912603d5171b0ba912ed581822c0c419ceaffde1fffb4132d7434"
+    },
+    {
+      "mode": "annotation-only",
+      "backend": "pdfbox",
+      "page": 2,
+      "maxChannelErrorVsNative": 0,
+      "toleranceUnchanged": 1,
+      "passedNativeComparison": true,
+      "JavaMajorColorBounds": [],
+      "NativeMajorColorBounds": [],
+      "RGBSHA256": "e84fe85c68ee5e505d04337ddf249c1c0f169353afcdd1d7b178262d6cfb4c72"
+    }
+  ],
+  "scope": "Three content-elimination controls, sixNative calls and originalJava AWT/PDFBox; no fonts. Colours/coordinates not replaced; max and tolerance remain recorded even when comparisons fail.",
+  "allLibraryVisualAcceptancePassed": false
+}

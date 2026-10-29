@@ -1,0 +1,169 @@
+{
+  "phase": 35,
+  "stage": "Early semantics/cache assessment; new runtime not frozen or exercised",
+  "sourceBaseline": "f79a925b8ce787a1fa055a73c194839b242be257",
+  "confirmedNewProductFindings": [],
+  "boundedAdaptationJudgment": "Allowing inherited host Layer DrawParam while retaining original SceneLayer resources/layer context is a reasonable bounded extension. Core-only geometry expansion does not resolve external resource IDs; do not silently promise a flattened self-contained style from its GraphicObject list. Wrapper-owned style/group opacity and scope-shadow refusals remain necessary.",
+  "primarySourceEvidence": [
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "lines": "160-224",
+      "supports": "Clone before Relative merge; missing line properties and whole FillColor/StrokeColor fields inherit; same-named child fields override."
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "lines": "15-24,94-104,165-196",
+      "supports": "Layer/object colors and line properties inherit; Fill/Stroke/objectAlpha do not. Missing path fill color remains transparent."
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "lines": "1955-1977",
+      "supports": "Raw Value takes priority; palette Index lookup only when Value absent. Existing Java colorAlpha loss must not be promoted to a .NET color reference pass."
+    }
+  ],
+  "risksAndRequiredControls": [
+    {
+      "topic": "Precedence and absence",
+      "requirement": "Propertywise leaf > own DrawParam Relative chain > host Layer chain. Preserve explicit zero values and empty DashPattern clearing versus absent inheritance. A leaf FillColor replaces the entire inherited color specification; objectAlpha and paint enabled flags remain local."
+    },
+    {
+      "topic": "Contextual colors",
+      "requirement": "Effective DP caches retain immutable color specifications, not RGBA resolved under the first defaultCS/approximateCMYK context. Device gray bit depth, palette index/colorAlpha and DefaultCS are independent from objectAlpha."
+    },
+    {
+      "topic": "Scope and closure",
+      "requirement": "New Layer DP dependencies must be checked against document scope, including Relative and ColorSpace references. Existing unit-closure success keyed(scope,unit) cannot bypass a later different Layer DP; validate separately or include its identity in the cached closure context."
+    },
+    {
+      "topic": "All consumers",
+      "requirement": "Native/PDF active DP validators and clip Area DrawParam callers must use the shared validated resolver. Leaving their old per-object descriptor.ToXml chain loops intact defeats the new work/cache guarantee."
+    },
+    {
+      "topic": "Immutable public API",
+      "requirement": "Public ResolveDrawingParameters returns a detached bounded clone, charged for actual copied output on every public request. Internal style resolution should use immutable cached effective snapshots. Parsed ColorSpace/palette model may be shared by physical descriptor identity because its exposed rows are immutable."
+    },
+    {
+      "topic": "Reader-wide bounded admission",
+      "requirement": "One shared StyleBudget across scopes/readers only as intended; charge raw/effective/color parse/clone work before allocation, including all XML nodes/characters and palette rows. Cache errors under bounded admission, with admission failures outside catch so arbitrary quota failures cannot grow maps."
+    },
+    {
+      "topic": "Aliases and shadowing",
+      "requirement": "Raw physical descriptor cache can share across aliases; effective DP keys must preserve ResourceCatalog resolution context. Repeated canonical same-document aliases must not multiply immutable large palette models. Do not cache by numeric ID alone across page/document overrides."
+    },
+    {
+      "topic": "Compatibility",
+      "requirement": "Keep ResourceLimits original8arg positional constructor/8field Deconstruct and Reader.Open signatures. Init-only StyleLimits must be validated against null/default invalid inputs without adding dependencies that break retained4/5library P2 replays."
+    },
+    {
+      "topic": "Strict execution versus raw snapshots",
+      "requirement": "Unknown/duplicate active DrawParam attributes and color fields cannot be silently interpreted/dropped. General GetResources/descriptor snapshots may retain unsupported raw XML; cache parsing should remain lazy enough not to mistake raw inventory for execution acceptance."
+    },
+    {
+      "topic": "Tests and visual gates",
+      "requirement": "Use new analytic line/color/paint-enable/alpha/GRAY16/palette/defaultCS fixtures and scoped shadow/cycle/depth/cache controls. Old Java225/109 corpora have no DrawParam and establish neither pass nor failure for this inheritance slice. Preserve every old false gate."
+    }
+  ],
+  "beforeObservation": {
+    "probeCompleted": true,
+    "paletteEntries": 1000,
+    "repeatedColorModelSameReference": false,
+    "paletteImmutable": true,
+    "publicDrawingParameterSnapshotsDetached": true,
+    "allocationObservation16PaletteLookups": 8042264,
+    "allocationIsObservationNotPassThreshold": true,
+    "cycleRefused": true,
+    "cycleFailureSameReference": false,
+    "unknownDrawParamAlphaQueryAccepted": true,
+    "unknownRawAlphaIsNotRendererAcceptance": true,
+    "styles": [
+      {
+        "LineWidth": 0.6,
+        "Cap": "Round",
+        "Fill": {
+          "Red": 7,
+          "Green": 14,
+          "Blue": 21,
+          "Alpha": 128
+        },
+        "Stroke": {
+          "Red": 0,
+          "Green": 0,
+          "Blue": 0,
+          "Alpha": 255
+        },
+        "Alpha": 128
+      },
+      {
+        "LineWidth": 0.6,
+        "Cap": "Round",
+        "Fill": {
+          "Red": 233,
+          "Green": 233,
+          "Blue": 233,
+          "Alpha": 255
+        },
+        "Stroke": {
+          "Red": 0,
+          "Green": 0,
+          "Blue": 0,
+          "Alpha": 255
+        },
+        "Alpha": 255
+      }
+    ]
+  },
+  "beforeInterpretation": "Observed repeated palette parsing/copy allocation and cycle exception recreation, not an OOM proof, timing threshold, or automatically classified security defect. Existing two-property precedence and color behavior are measured for later unchanged-semantic comparison. Unsupported raw DrawParam Alpha query acceptance does not imply Native/PDF acceptance.",
+  "minimalBeforeReplay": {
+    "directory": "style-before-bin",
+    "libraries": [
+      "Ofdrw.Core.dll",
+      "Ofdrw.Reader.dll",
+      "Ofdrw.Packaging.dll",
+      "Ofdrw.Font.dll"
+    ],
+    "probe": "StyleCacheProbe.dll",
+    "runtimeconfig": "StyleCacheProbe.runtimeconfig.json",
+    "argv": [
+      "dotnet",
+      "<binary-dir>/StyleCacheProbe.dll",
+      "<fresh-output-directory>"
+    ],
+    "actualBeforeExitCode": 0,
+    "sameProbeCanReplayNewRuntimeWithoutNewAPIReferences": true,
+    "files": [
+      {
+        "name": "Ofdrw.Core.dll",
+        "bytes": 227328,
+        "sha256": "fd78cb5a1eba9d46e5ee35f3dbde1e533d7c0f14cd8fe5a773b84e668a66b124"
+      },
+      {
+        "name": "Ofdrw.Font.dll",
+        "bytes": 62976,
+        "sha256": "3eedafb11c91626ae047e8315567cf1b6c2e9d90b3ba2a37c27995758a6a46d0"
+      },
+      {
+        "name": "Ofdrw.Packaging.dll",
+        "bytes": 17920,
+        "sha256": "d9d750253463dcb116810497b8ff0eee250d1498593003174062271ffaf8c361"
+      },
+      {
+        "name": "Ofdrw.Reader.dll",
+        "bytes": 117248,
+        "sha256": "00f04fde71fbc7bcafd8e2ad92c67d65bfb5cff842617e534599965468db15d8"
+      },
+      {
+        "name": "StyleCacheProbe.dll",
+        "bytes": 18944,
+        "sha256": "3c9cc7f2d0aae5d600f91bbe75825631bf763a22c57f30486420cefbd6ec06af"
+      },
+      {
+        "name": "StyleCacheProbe.runtimeconfig.json",
+        "bytes": 108,
+        "sha256": "064cde4c5cc522eba060b2a74b4ca78d93fdd8a7ed451c2258cbae11e6c5ce7a"
+      }
+    ]
+  },
+  "newRuntimeReviewPending": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "reviewerProductGitNetworkWrites": false
+}

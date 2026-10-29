@@ -1,0 +1,165 @@
+{
+  "diagnosticCompleted": true,
+  "originalExactGatePassed": false,
+  "originalTolerance": 0,
+  "rawPdfHasNoOfdFontPaletteGroupOrSMask": true,
+  "sourcePdfCa100MatchesExistingQuantizedPolicy": true,
+  "sourceUnroundedOpacityProduct": "25600/65025",
+  "unroundedProductNearestRGB": [
+    162,
+    218,
+    186
+  ],
+  "unroundedProductNotUsedToRetargetOriginalGate": true,
+  "rgbaIntegerReference": [
+    20,
+    160,
+    80,
+    100
+  ],
+  "expectedWhiteOverRGB": [
+    163,
+    218,
+    186
+  ],
+  "rawCairoReproducesSameOneChannelDifference": true,
+  "opaquePrecompositedControlExact": true,
+  "rawSplashAlsoReproducesOneChannelDifference": true,
+  "interpretation": "The same strict-zero centre difference occurs without product/OFD/resource/style/soft-mask code. This isolates stored-ca100 backend output, not the correctness of early 8-bit opacity quantization or normative OFD alpha parity; the exact input product is25600/65025. Internal quantization algorithms are not proven. No source/color/alpha/coordinate/reference adjustment is accepted.",
+  "rows": [
+    {
+      "backend": "pdftocairo",
+      "panel": 0,
+      "expectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        217,
+        186
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "backend": "pdftocairo",
+      "panel": 1,
+      "expectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "pdftocairo",
+      "panel": 2,
+      "expectedRGB": [
+        127,
+        127,
+        255
+      ],
+      "actualRGB": [
+        127,
+        127,
+        255
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "pdftoppm",
+      "panel": 0,
+      "expectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        217,
+        186
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "backend": "pdftoppm",
+      "panel": 1,
+      "expectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "pdftoppm",
+      "panel": 2,
+      "expectedRGB": [
+        127,
+        127,
+        255
+      ],
+      "actualRGB": [
+        127,
+        127,
+        255
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/colour-control-qualified/ordinary-alpha.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/colour-control-qualified/pdftocairo"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/colour-control-qualified/ordinary-alpha.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/colour-control-qualified/pdftoppm"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "pdfSHA256": "8913d1056f9e7d7d70887bf5b2e13da812cb6e1ac79cdc32f801fc5547f339db",
+  "fullLibraryVisualAcceptancePassed": false
+}

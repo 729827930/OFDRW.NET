@@ -1,0 +1,62 @@
+{
+  "observedUTC": "2026-10-29T06:12:31.254384+00:00",
+  "fixedUpstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sourceRows": 570,
+  "uniquePaths": 570,
+  "all570ActualSourceSHA256Match": true,
+  "csvJsonStatusTargetsNotesSHAAgree": true,
+  "modules": 14,
+  "currentModuleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "currentFileCounts": {
+    "Partial": 114,
+    "Pending": 456,
+    "Complete": 0
+  },
+  "baselineFileCounts": {
+    "Partial": 114,
+    "Pending": 456,
+    "Complete": 0
+  },
+  "countsIfProposalAccepted": {
+    "Partial": 116,
+    "Pending": 454,
+    "Complete": 0
+  },
+  "newBoundedPartialMappings": [
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java"
+  ],
+  "countsAreNotCompletionRate": true,
+  "allClassCompleteClaims": false,
+  "visualAcceptance": {
+    "allLibraryPassed": false,
+    "newCairoStrict0ColorCentreMax1": "Retainactualfalse. Parent reports independent plain noOFD/noSMask PDF controls also max1 on both backends; this source audit did not rerender or relax it.",
+    "prior225And109AndOtherVisualFailures": "Unchanged actualfalse; findings.json contains earlier causal decomposition."
+  },
+  "metadataInputs": [
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.csv",
+      "sha256": "259f4eaa0bc3bf4d2fdd1716ec3374d756b99d4bb6bacb59bdad5bee46883a70"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.json",
+      "sha256": "31c77b68207dfdf60d078f6f840d50eeeed4ab79f2713ace7697deec899d5cef"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/modules.json",
+      "sha256": "524dbdc1ae6128452bd60ee3f71c52d130506d5d41f4638d91cfebd0c7668e04"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/ThirtyFifthTests.cs",
+      "sha256": "3bdaef342e333c117aaf21413c00bb1177abf64980ecdd3ab1e3dad14184025d"
+    }
+  ],
+  "runtimeOrGitModified": false,
+  "JavaTestsBuildRenderExecutedByThisMappingAudit": false,
+  "sourceMappingAuditPassed": true,
+  "statusChangesAppliedByThisAgent": false
+}

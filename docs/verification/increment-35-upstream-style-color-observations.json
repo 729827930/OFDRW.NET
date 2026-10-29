@@ -1,0 +1,192 @@
+{
+  "originalStyleClassesWithOwnedEightBitLookup": {
+    "layer": {
+      "lineWidth": 2.0,
+      "join": "MITER",
+      "fillRGBInteger": 255,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "relative": {
+      "lineWidth": 0.7,
+      "join": "ROUND",
+      "fillRGBInteger": 16711680,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "own-color-only-dp": {
+      "lineWidth": 0.353,
+      "join": "MITER",
+      "fillRGBInteger": 65280,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "inline-color-alpha": {
+      "lineWidth": 0.7,
+      "join": "ROUND",
+      "fillRGBInteger": 1976370,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 0.5
+    },
+    "composite-inherited-layer": {
+      "lineWidth": 2.0,
+      "join": "MITER",
+      "fillRGBInteger": 255,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "composite-wrapper-object-dp": {
+      "lineWidth": 0.353,
+      "join": "MITER",
+      "fillRGBInteger": 65280,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "annotation-independent": {
+      "lineWidth": 0.353,
+      "join": "MITER",
+      "fillRGBInteger": 0,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "path-no-color": {
+      "lineWidth": 0.353,
+      "join": "MITER",
+      "fillRGBInteger": null,
+      "strokeRGBInteger": 0,
+      "fillEnabled": true,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "text-stroke-no-color": {
+      "lineWidth": 0.353,
+      "join": "MITER",
+      "fillRGBInteger": 0,
+      "strokeRGBInteger": 0,
+      "fillEnabled": false,
+      "strokeEnabled": true,
+      "objectAlpha": 1.0
+    },
+    "cycle-truncated": {
+      "lineWidth": 0.8,
+      "join": "MITER",
+      "fillRGBInteger": null,
+      "strokeRGBInteger": null,
+      "fillEnabled": false,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    },
+    "missing-parent-truncated": {
+      "lineWidth": 0.9,
+      "join": "MITER",
+      "fillRGBInteger": null,
+      "strokeRGBInteger": null,
+      "fillEnabled": false,
+      "strokeEnabled": false,
+      "objectAlpha": 1.0
+    }
+  },
+  "actualAWTAndColorConvertHelper": {
+    "default-gray": {
+      "AWT_COLOR": "ERROR:ArrayIndexOutOfBoundsException",
+      "HELPER_COLOR": "[128]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": false
+    },
+    "gray4": {
+      "AWT_COLOR": "15,15,15,255",
+      "HELPER_COLOR": "[15, 15, 15]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": false
+    },
+    "rgb16": {
+      "AWT_COLOR": "ERROR:IllegalArgumentException",
+      "HELPER_COLOR": "[65535, 0, 32768]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        255,
+        0,
+        128,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": false
+    },
+    "palette-value": {
+      "AWT_COLOR": "0,255,0,255",
+      "HELPER_COLOR": "[0, 0, 255]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": true
+    },
+    "palette-index": {
+      "AWT_COLOR": "0,0,255,255",
+      "HELPER_COLOR": "[0, 0, 255]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        0,
+        0,
+        255,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": true
+    },
+    "color-alpha": {
+      "AWT_COLOR": "20,100,200,255",
+      "HELPER_COLOR": "[20, 100, 200]",
+      "MODEL_ALPHA": "37",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        20,
+        100,
+        200,
+        37
+      ],
+      "AWTMatchesExpectedRGBA": false
+    },
+    "empty-color": {
+      "AWT_COLOR": "null",
+      "HELPER_COLOR": "[0, 0, 0]",
+      "MODEL_ALPHA": "255",
+      "normativeExpectedRGBAForSelectedValidInput": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "AWTMatchesExpectedRGBA": false
+    }
+  },
+  "BPCAbsentJavaModel": 1,
+  "BPCAbsentNormativeDefault": 8,
+  "scopeLimit": "StyleReference uses original resolvers with an owned lookup and originalColorConvert for validRGB8 inputs. ColorReference separately calls actualCanvasImageMaker.getColor and ColorConvert.rgb against real resources. Synthetic invalidDPAlpha/cycles are observation-only; no full Java renderer/API parity."
+}

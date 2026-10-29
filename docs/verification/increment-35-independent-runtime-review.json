@@ -1,0 +1,61 @@
+{
+  "phase": 35,
+  "boundedRuntimeReviewPassed": true,
+  "boundedScopeSignoff": true,
+  "noOutstandingBoundedProductFindingAtThisStage": true,
+  "status": "Runtime/static/actual-colour/ABI/inspector controls complete; final docs/helper/preservation review awaits parent files",
+  "runtimeCohort": "artifacts/local-increment-35/packaged-guarded/published",
+  "apiAssertions": 293,
+  "pdfOperandAndSelectedSolidPixelAssertions": 46,
+  "selectedPixelGateScope": "Opaque, blue128 and paint-disabled solid points pass strict0. Does not include the separately failing alpha100 raw/product comparison.",
+  "canonicalAliases": 64,
+  "twoActualInspectorBudgetRefusalsZeroStdout": true,
+  "sameOldTwoP2ProbesCurrentAbiPassed": true,
+  "sameFourLibraryCacheProbePassed": true,
+  "beforeAfter": {
+    "colourPaletteCacheSameReference": [
+      false,
+      true
+    ],
+    "cycleFailureSameReference": [
+      false,
+      true
+    ],
+    "stylesExactlyUnchanged": true,
+    "paletteQueryAllocatedBytesObservation16Calls": [
+      8042264,
+      0
+    ],
+    "noTimingOrAllocationPassThreshold": true
+  },
+  "confirmedNewProductDefects": [],
+  "newUnacceptedVisualDiagnostic": {
+    "independentRaw": "raw-colour.json",
+    "tolerance": 0,
+    "bothRawCairoAndSplash": [
+      162,
+      217,
+      186
+    ],
+    "rawStoredCa100NearestReference": [
+      163,
+      218,
+      186
+    ],
+    "maxChannelError": 1,
+    "passed": false,
+    "sourceAndReferenceUnchanged": true,
+    "unroundedOpacityQualification": "pdf-colour-oracle.json alphaPolicyQualification; matching the existing rounded-byte policy does not establish exact normative OFD intermediate-alpha semantics"
+  },
+  "alphaPolicyNotExoneratedByRawControl": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "sourceHashSnapshotPendingFinalDocs": true,
+  "outputs": {
+    "api": "api/api-checks.json",
+    "pdf": "pdf-colour-oracle.json",
+    "cli": "cli-checks.json",
+    "raw": "raw-colour.json",
+    "abi": "old-p2-abi-replay.json"
+  },
+  "reviewerProductGitNetworkWrites": false
+}

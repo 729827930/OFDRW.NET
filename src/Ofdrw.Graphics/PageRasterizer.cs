@@ -143,14 +143,7 @@ public static class PageRasterizer
         }
         private void ValidateParameters(ResourceCatalog resources,OfdId id)
         {
-            var seen=new HashSet<OfdId>();
-            while(true)
-            {
-                Charge();if(!seen.Add(id)||seen.Count>128)throw new InvalidDataException("Native drawing-parameter cycle/depth limit.");
-                var descriptor=resources.Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.DrawParam)throw new InvalidDataException("Native drawing parameter has wrong resource kind.");
-                var xml=descriptor.ToXml();Check(xml,"ID Relative LineWidth Join Cap DashOffset DashPattern MiterLimit","FillColor StrokeColor");
-                if(xml.Attribute("Relative")is not{}parent)break;id=OfdId.Parse(parent.Value);
-            }
+            Charge(1);resources.ValidateDrawingParameters(id);
         }
         private uint[]? CompileClip(ResourceCatalog resources,GraphicObject graphic,Box boundary,AffineMatrix? objectTransform)
         {

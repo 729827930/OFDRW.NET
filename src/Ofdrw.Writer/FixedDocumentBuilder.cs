@@ -121,6 +121,13 @@ public sealed class FixedDocumentBuilder
     }
 
     public OfdId AddRgbImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgb(width,height,pixels),"PNG");
+    /// <summary>Document-owned typed solid colors, including explicit GRAY/RGB palette resources.</summary>
+    public OfdId AddDrawingParameter(DrawingParameterDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);definition.Validate();
+        if(definition.Relative is{}parent&&!drawingParameters.ContainsKey(parent))throw new ArgumentException("Relative DrawParam must already exist in this document.",nameof(definition));
+        ValidateStyle(new(FillColor:definition.FillColor,StrokeColor:definition.StrokeColor));var id=NextId();drawingParameters.Add(id,definition.ToXml(id));return id;
+    }
     public OfdId AddRgbaImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgba(width,height,pixels),"PNG");
 
     /// <summary>Registers caller-encoded PNG/JPEG with bounded bytes and signature checks.
@@ -183,7 +190,11 @@ public sealed class FixedPageBuilder
     private readonly int blockDepth;
     private readonly List<XElement> objects = [];
     private readonly List<TemplateReference> templates = [];
+    private OfdId? layerDrawParameter;
     public OfdId Id { get; }
+    /// <summary>Set this page/template layer's drawing parameters. Structural groups do not create a style scope.</summary>
+    public FixedPageBuilder SetDrawingParameters(OfdId? value)
+    {document.ValidateStyle(new(DrawParameter:value));layerDrawParameter=value;return this;}
 
     internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false, int blockDepth = 0) =>
         (this.document, Id, this.layerId, this.physicalBox, this.isTemplate, this.blockDepth) = (document, id, layerId, physicalBox, isTemplate, blockDepth);
@@ -299,7 +310,7 @@ public sealed class FixedPageBuilder
         return this;
     }
 
-    internal OfdPage Build() => OfdPage.Create(layerId, [], area==null?physicalBox:null, objects, templates, area);
+    internal OfdPage Build() => OfdPage.CreateWithLayerParameters(layerId,layerDrawParameter,[],area==null?physicalBox:null,objects,templates,area);
 }
 
 /// <summary>Document-owned builder for an ID-bearing, bounded transparent PageBlock.</summary>

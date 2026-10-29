@@ -83,7 +83,7 @@ public sealed class CompositeGraphicUnit
         if(owner.Name!=OfdXml.Namespace+"CompositeObject")throw new InvalidDataException("Expected CompositeObject.");
         var cost=owner.CompositeCost;var e=owner.ToXml();Check(e,"ID Boundary ResourceID CTM Alpha Visible","Clips");OfdNavigation.Unique(e,"Clips");
         _=OfdId.Parse(e.RequireAttribute("ID"));_=OfdId.Parse(e.RequireAttribute("ResourceID"));OfdObjectLink.ValidateBoundary(Box.Parse(e.RequireAttribute("Boundary")));
-        if(layerDrawParameter!=null)throw new NotSupportedException("Composite host layer DrawParam inheritance is not implemented; explicit child styles are required.");
+        layerDrawParameter?.Validate(); // Reader validates the actual document-scoped dependency closure.
         if(e.Attribute("Alpha")is{}alpha&&byte.Parse(alpha.Value,System.Globalization.CultureInfo.InvariantCulture)!=255)throw new NotSupportedException("Composite group opacity is unsupported; wrapper Alpha must be255.");
         if(e.Attribute("Visible")is{}visible)_=XmlConvert.ToBoolean(visible.Value);
         var matrix=owner.Style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;

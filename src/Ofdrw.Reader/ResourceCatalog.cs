@@ -65,69 +65,41 @@ public sealed class ResourceCatalog
         return ReadData(id);
     }
 
-    /// <summary>Merges the selected upstream DrawParam inheritance fields, rejecting cycles/missing parents.</summary>
-    public XElement ResolveDrawingParameters(OfdId id)
-    {
-        var chain = new List<XElement>();
-        var visited = new HashSet<OfdId>();
-        while (true)
-        {
-            if (!visited.Add(id)) throw new InvalidDataException("Cyclic DrawParam Relative reference.");
-            if (chain.Count >= 128) throw new InvalidDataException("DrawParam inheritance depth limit exceeded.");
-            var resource = Get(id).Descriptor;
-            if (resource.Kind != ResourceKind.DrawParam) throw new InvalidDataException($"Resource {id} is not a DrawParam.");
-            var xml = resource.ToXml();
-            chain.Add(xml);
-            if (xml.Attribute("Relative") is not { } relative) break;
-            id = OfdId.Parse(relative.Value);
-        }
-        var result = new XElement(chain[0]);
-        foreach (var parent in chain.Skip(1))
-        {
-            foreach (var name in new[] { "LineWidth", "Join", "Cap", "DashOffset", "DashPattern", "MiterLimit" })
-                if (result.Attribute(name) is null && parent.Attribute(name) is { } attribute) result.Add(new XAttribute(attribute));
-            foreach (var name in new[] { "FillColor", "StrokeColor" })
-                if (result.Element(OfdXml.Namespace + name) is null && parent.Element(OfdXml.Namespace + name) is { } element) result.Add(new XElement(element));
-        }
-        result.Attribute("Relative")?.Remove();
-        return result;
-    }
-
+    public StyleUsage StyleUsage => budget.Styles.Usage;
+    /// <summary>Immutable-cache resolution; every returned XML is an independent budgeted snapshot.</summary>
+    public XElement ResolveDrawingParameters(OfdId id) => budget.Styles.Snapshot(budget.Styles.Parameters(this,id));
+    /// <summary>Validate the supported full Relative chain without allocating a public XML snapshot.</summary>
+    public void ValidateDrawingParameters(OfdId id) => _=budget.Styles.Parameters(this,id);
+    internal DrawingParameterDefinition DrawingParameterFields(OfdId id) => budget.Styles.RawParameters(this,id).Fields;
     public ColorSpaceDefinition GetColorSpace(OfdId id)
     {
-        var descriptor = Get(id).Descriptor;
-        if (descriptor.Kind != ResourceKind.ColorSpace) throw new InvalidDataException($"Resource {id} is not a color space.");
-        return ColorSpaceDefinition.Parse(descriptor.ToXml());
+        var descriptor=Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.ColorSpace)throw new InvalidDataException("Resource is not a color space.");
+        return budget.Styles.ColorSpace(descriptor);
     }
-    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, PageLayer? layer = null, OfdId? defaultColorSpace = null, bool approximateDeviceCmyk = false)
+    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic,PageLayer? layer=null,OfdId? defaultColorSpace=null,bool approximateDeviceCmyk=false)
     {
-        if (graphic.Kind is not ("TextObject" or "PathObject" or "ImageObject")) throw new NotSupportedException($"Style resolution for {graphic.Name} is not implemented.");
-        var local = graphic.ToXml();
-        var own = graphic.Style.DrawParameter is { } ownId ? ResolveDrawingParameters(ownId) : null;
-        var fallback = layer?.DrawParameter is { } layerId ? ResolveDrawingParameters(layerId) : null;
-        string? Attribute(string name) => (string?)local.Attribute(name) ?? (string?)own?.Attribute(name) ?? (string?)fallback?.Attribute(name);
-        XElement? Color(string name) => local.Element(OfdXml.Namespace + name) ?? own?.Element(OfdXml.Namespace + name) ?? fallback?.Element(OfdXml.Namespace + name);
-        double Number(string name, double value) => Attribute(name) is { } text ? OfdXml.ParseNumber(text) : value;
-        Rgba Resolve(XElement? element, Rgba missing)
+        if(graphic.Kind is not("TextObject"or"PathObject"or"ImageObject"))throw new NotSupportedException($"Style resolution for {graphic.Name} is not implemented.");
+        var local=graphic.ToXml();var declared=graphic.Style;
+        var own=declared.DrawParameter is{}oid?budget.Styles.Parameters(this,oid).Fields:null;
+        var fallback=layer?.DrawParameter is{}lid?budget.Styles.Parameters(this,lid).Fields:null;
+        double Number(string name,double? inherited,double missing)=>local.Attribute(name)is{}a?OfdXml.ParseNumber(a.Value):inherited??missing;
+        Rgba Color(OfdColor? color,Rgba missing)
         {
-            if (element is null) return missing;
-            var color = OfdColor.Parse(element); var cs = color.ColorSpace ?? defaultColorSpace;
-            return color.Resolve(cs is { } id ? GetColorSpace(id) : new ColorSpaceDefinition(), approximateDeviceCmyk);
+            if(color==null)return missing;var cs=color.ColorSpace??defaultColorSpace;
+            return color.Resolve(cs is{}id?GetColorSpace(id):DefaultRgb,approximateDeviceCmyk);
         }
-        var width = Number("LineWidth", 0.353); var miter = Number("MiterLimit", 3.528); var offset = Number("DashOffset", 0);
-        if (width < 0 || miter < 0) throw new InvalidDataException("Negative line width or miter limit.");
-        var join = Attribute("Join") ?? "Miter"; var cap = Attribute("Cap") ?? "Butt";
-        if (!new[] { "Miter", "Round", "Bevel" }.Contains(join, StringComparer.OrdinalIgnoreCase) || !new[] { "Butt", "Round", "Square" }.Contains(cap, StringComparer.OrdinalIgnoreCase))
-            throw new InvalidDataException("Unknown line join/cap.");
-        var dash = Attribute("DashPattern")?.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(OfdXml.ParseNumber).ToArray() ?? [];
-        if (dash.Any(v => v < 0) || dash.Length > 0 && dash.All(v => v == 0)) throw new InvalidDataException("Invalid dash pattern.");
-        var isText = graphic.Kind == "TextObject";
-        return new(width, join, cap, offset, Array.AsReadOnly(dash), miter,
-            Resolve(Color("FillColor"), isText ? new Rgba(0, 0, 0) : new Rgba(0, 0, 0, 0)),
-            Resolve(Color("StrokeColor"), isText ? new Rgba(0, 0, 0, 0) : new Rgba(0, 0, 0)),
-            local.Attribute("Visible") is not { } visible || XmlConvert.ToBoolean(visible.Value),
-            local.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, System.Globalization.CultureInfo.InvariantCulture) : (byte)255);
+        var width=Number("LineWidth",own?.LineWidth??fallback?.LineWidth,0.353);var miter=Number("MiterLimit",own?.MiterLimit??fallback?.MiterLimit,3.528);var offset=Number("DashOffset",own?.DashOffset??fallback?.DashOffset,0);
+        if(width<0||miter<0)throw new InvalidDataException("Negative line width or miter limit.");
+        var join=(string?)local.Attribute("Join")??own?.Join??fallback?.Join??"Miter";var cap=(string?)local.Attribute("Cap")??own?.Cap??fallback?.Cap??"Butt";
+        if(!new[]{"Miter","Round","Bevel"}.Contains(join,StringComparer.OrdinalIgnoreCase)||!new[]{"Butt","Round","Square"}.Contains(cap,StringComparer.OrdinalIgnoreCase))throw new InvalidDataException("Unknown line join/cap.");
+        var dash=local.Attribute("DashPattern")is{}d?DrawingParameterDefinition.ParseDashPattern(d.Value):own?.DashPattern??fallback?.DashPattern??Array.Empty<double>();
+        var isText=graphic.Kind=="TextObject";
+        return new(width,join,cap,offset,dash,miter,
+            Color(declared.FillColor??own?.FillColor??fallback?.FillColor,isText?new(0,0,0):new(0,0,0,0)),
+            Color(declared.StrokeColor??own?.StrokeColor??fallback?.StrokeColor,isText?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
     }
+    private static readonly ColorSpaceDefinition DefaultRgb=new();
+
 }
 
 /// <summary>A layer's origin is retained so page-specific resource IDs remain in the correct scope.</summary>

@@ -1,0 +1,311 @@
+{
+  "inputs": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/no-font-grouped.ofd",
+      "sha256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+      "sha256": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-awt-1.png",
+      "sha256": "15cc51c31c77279f33195ceac540dbe28e337b5ad66eeb940c3af63d7f4985c9"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-1.png",
+      "sha256": "8a32fc148fcaef714504f00148b6d895602457584e3be6b9c5f8f31bd9cd65f2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/run_diagnostics.py",
+      "sha256": "29f19ecac1cda63a9ad340272c687750220b531c78253101ef168836706f045b"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/StyleReference.java",
+      "sha256": "3a774d53ff6be5f1c610dec3cefa6db92480c02048ef663feb81994c21bcae79"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/ColorReference.java",
+      "sha256": "363e74574daf784e6ccb2c7dda03f8c42b19cba3186fbaee6425b55308127e6d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/BilinearReplay.java",
+      "sha256": "6cfd4ee4229b33d81d12bbf9f2126a30db63f5dc99eb8ec3db21f49cbd234846"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-path-only.ofd",
+      "sha256": "933273edc1d2ae909088e86f0bfd1c934c8b549951d8a09e694329ce2edea521"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-image-only.ofd",
+      "sha256": "b891e0db6d1c8c9ea9dc803214e306be2c0440698bc73ec0c0ad1e6a6ba0a4bb"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/annotation-only.ofd",
+      "sha256": "88c47160f1e9cf921db5e1fe84f7d3b050bbe74aa3ce31f25d682cd7b51c23f5"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/color-resources.ofd",
+      "sha256": "69fa17a783cc2b51fb215fd74e7792e1331e648ad339e70bf2de2537e8845681"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-awt-1.png",
+      "sha256": "9574035f7a68b07832521e65ef31398838a2f5cc5ff0cf9e981a2f79dbe30574"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-awt-2.png",
+      "sha256": "ee0adb347146068c44bfcbc07820428e61aec31ebdbd1e40005d96948eca9d72"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-1.png",
+      "sha256": "7e784db257c45b4c9e60bbff85639bc7177dae7bd22671153f8a3bee164e2ccc"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-2.png",
+      "sha256": "95c097be5639d04a5769da25baf0a0db3c71560b19bbdd1696407099b12d8c68"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-pdfbox-1.png",
+      "sha256": "2e3948cace1f8a5e4b3d6bde29f7b8009856bbc1533b87f2ac9f2a441a2b4e91"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-pdfbox-2.png",
+      "sha256": "8aec35133e590895c53e342a3ebe10163e680856562954b92c7179398df98a85"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-pdfbox.pdf",
+      "sha256": "bc0993f6dd10c7897eb589c7efeed77f62799a030cee0e7f3a5fddb56cc34d1c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/jdk-bilinear.png",
+      "sha256": "9212c619946b0c5541b2a924c4ddfd4dd362850d3a9619d9ea055fc3185d9c65"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/jdk-nearest.png",
+      "sha256": "78550bfff2a5d1c09eb26ebee90a67c0a0a662239c4106917671a2669a4ef502"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-awt-1.png",
+      "sha256": "a3a9c033fab14c823e2dfc4454ef5ff2be0ea3e54ee6e747ccff9289cd9ccd97"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-awt-2.png",
+      "sha256": "d1b109dd39b45e8f4bc995d95e9d3eff141de98b307e86588bfed9087538ac47"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-1.png",
+      "sha256": "f2eb9e7d5dbef240ca568e579ade6a7e01c3a6f669fdd9a62202551f0a6e7c83"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-2.png",
+      "sha256": "0e0cea969eb795e702a0ad2c0a260e43240b75b90195a281145f03661d58cea7"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-pdfbox-1.png",
+      "sha256": "3bf0dcb8518a857be8c175f94cf47f682f98ad499d11d4c0e248f299f62d1dc4"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-pdfbox-2.png",
+      "sha256": "3bf0dcb8518a857be8c175f94cf47f682f98ad499d11d4c0e248f299f62d1dc4"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-pdfbox.pdf",
+      "sha256": "d17ffad8d1a2ae3a4351bd615ac485acb5d5e3e0f6e9365a75483f8264c1b7c0"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-awt-1.png",
+      "sha256": "5bf3a741b301bc784bb355cca08d3298604c5e06eaa4d144b7591f92c086234f"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-awt-2.png",
+      "sha256": "3fa56e5412f7b3856570c0ce7f2060254ce6372e8f570f3347a33d56e45fad5c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-1.png",
+      "sha256": "6d4e866058886fcbcf55398871c178799c04b406a4c4c8ed93068bf75a72ac75"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-2.png",
+      "sha256": "26a18a1231ff56ec97664ad7ca9c3e39a2edd235625c4c07bf866881b4525d9b"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-pdfbox-1.png",
+      "sha256": "3177073c3466b64afabc8c8d72298dc4fc5bb4d02551ed756fb5570104d342ac"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-pdfbox-2.png",
+      "sha256": "57ec187818b62f38fae77de56868fb9472798b25a9a51b7fd6b248e04399bef0"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-pdfbox.pdf",
+      "sha256": "8acaf55f4bc787692a417298c82c85930360c6578947ea7c08f602fab4494655"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/sampling-diagnosis.json",
+      "sha256": "d72605c5bcfe6af4100cbb7b339833ea22f1a2f9bb1f771efe13283e719ffa22"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/minimal-render-diagnosis.json",
+      "sha256": "1ae766e71b2d8f49193f1ecfee40cea3a395ea3d042b1f343f15b6a4b2b07a1a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/style-reference.json",
+      "sha256": "24ff9df96c204591b317bc46481179d5e8169a703dfec1ced035206dee485941"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/color-reference.json",
+      "sha256": "8f6eb65fe4fc58b1f30403155da62b64d6a8760de81493dc61a5ad83fb549bd0"
+    }
+  ],
+  "classpathReused": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+  "originalJavaSourcesAndClassesUnmodified": true,
+  "allCalls": [
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/home",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/StyleReference.java"
+      ],
+      "exitCode": 0,
+      "stdout": "STYLE\tlayer\t2.0\tMITER\t255\t0\ttrue\tfalse\t1.0\nSTYLE\trelative\t0.7\tROUND\t16711680\t0\ttrue\tfalse\t1.0\nSTYLE\town-color-only-dp\t0.353\tMITER\t65280\t0\ttrue\tfalse\t1.0\nSTYLE\tinline-color-alpha\t0.7\tROUND\t1976370\t0\ttrue\tfalse\t0.5\nSTYLE\tcomposite-inherited-layer\t2.0\tMITER\t255\t0\ttrue\tfalse\t1.0\nSTYLE\tcomposite-wrapper-object-dp\t0.353\tMITER\t65280\t0\ttrue\tfalse\t1.0\nSTYLE\tannotation-independent\t0.353\tMITER\t0\t0\ttrue\tfalse\t1.0\nSTYLE\tpath-no-color\t0.353\tMITER\tnull\t0\ttrue\tfalse\t1.0\nSTYLE\ttext-stroke-no-color\t0.353\tMITER\t0\t0\tfalse\ttrue\t1.0\nSTYLE\tcycle-truncated\t0.8\tMITER\tnull\tnull\tfalse\tfalse\t1.0\nSTYLE\tmissing-parent-truncated\t0.9\tMITER\tnull\tnull\tfalse\tfalse\t1.0\nBPC_MODEL\t1\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/home",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/BilinearReplay.java",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/home",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/ColorReference.java",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/color-resources.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "DEFAULT_CS\t30\nAWT_COLOR\tdefault-gray\tERROR:ArrayIndexOutOfBoundsException\nHELPER_COLOR\tdefault-gray\t[128]\nMODEL_ALPHA\tdefault-gray\t255\nAWT_COLOR\tgray4\t15,15,15,255\nHELPER_COLOR\tgray4\t[15, 15, 15]\nMODEL_ALPHA\tgray4\t255\nAWT_COLOR\trgb16\tERROR:IllegalArgumentException\nHELPER_COLOR\trgb16\t[65535, 0, 32768]\nMODEL_ALPHA\trgb16\t255\nAWT_COLOR\tpalette-value\t0,255,0,255\nHELPER_COLOR\tpalette-value\t[0, 0, 255]\nMODEL_ALPHA\tpalette-value\t255\nAWT_COLOR\tpalette-index\t0,0,255,255\nHELPER_COLOR\tpalette-index\t[0, 0, 255]\nMODEL_ALPHA\tpalette-index\t255\nAWT_COLOR\tcolor-alpha\t20,100,200,255\nHELPER_COLOR\tcolor-alpha\t[20, 100, 200]\nMODEL_ALPHA\tcolor-alpha\t37\nAWT_COLOR\tempty-color\tnull\nHELPER_COLOR\tempty-color\t[0, 0, 0]\nMODEL_ALPHA\tempty-color\t255\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-path-only.ofd",
+        "1",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-1.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-1.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-path-only.ofd",
+        "2",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-2.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-2.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-image-only.ofd",
+        "1",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-1.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-1.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-image-only.ofd",
+        "2",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-2.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-image-only-native-2.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/annotation-only.ofd",
+        "1",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-1.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-1.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/annotation-only.ofd",
+        "2",
+        "960",
+        "800",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-2.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/annotation-only-native-2.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/home",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/PageBlockReference.java",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-path-only.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-image-only.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/annotation-only.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "RENDER\tvector-path-only\tAWT\tOK\tFONT_CACHE=0\nRENDER\tvector-path-only\tPDFBOX\tOK\nRENDER\tvector-image-only\tAWT\tOK\tFONT_CACHE=0\nRENDER\tvector-image-only\tPDFBOX\tOK\nRENDER\tannotation-only\tAWT\tOK\tFONT_CACHE=0\nRENDER\tannotation-only\tPDFBOX\tOK\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nOct 29, 2026 5:41:08 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider loadDiskCache\nWARNING: New fonts found, font cache will be re-built\nOct 29, 2026 5:41:08 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider <init>\nWARNING: Building on-disk font cache, this may take a while\nOct 29, 2026 5:41:09 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider <init>\nWARNING: Finished building on-disk font cache, found 485 fonts\nOct 29, 2026 5:41:09 AM org.apache.pdfbox.pdmodel.font.PDType1Font <init>\nWARNING: Using fallback font LiberationSans for base font Symbol\nOct 29, 2026 5:41:09 AM org.apache.pdfbox.pdmodel.font.PDType1Font <init>\nWARNING: Using fallback font LiberationSans for base font ZapfDingbats\n"
+    }
+  ]
+}

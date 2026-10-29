@@ -19,7 +19,7 @@ internal static class ThirtyFirstTests
         ("composite child opacity is retained but wrapper group opacity inheritance refuses",Opacity),
         ("composite nested cycles actions foreign XML and duplicate children refuse",Malformed),
         ("composite missing wrong-kind page-only shadow and numeric ID collisions refuse",Resources),
-        ("composite wrapper style layer inheritance and singular skew matrices refuse",Wrappers),
+        ("composite wrapper style and singular skew matrices refuse",Wrappers),
         ("composite definition expansion ID audit and scene budgets precede cloning",Budgets),
         ("composite direct closure failures and overlimit physical definitions are cached before repeated work",ClosureFailures),
         ("composite canonical document aliases reuse body cache without charging again",Aliases),
@@ -95,7 +95,7 @@ internal static class ThirtyFirstTests
     }
     private static void Wrappers()
     {
-        using var r=Basis();foreach(var change in new Action<XElement>[] {e=>e.SetAttributeValue("DrawParam","2"),e=>e.SetAttributeValue("LineWidth","1"),e=>e.Add(new RgbColor(1,2,3).ToElement("FillColor")),e=>e.SetAttributeValue("CTM","1 .1 0 1 0 0"),e=>e.SetAttributeValue("CTM","0 0 0 1 0 0"),e=>e.Parent!.SetAttributeValue("DrawParam",r.GetResources().Resources.Single(v=>v.Descriptor.Kind==ResourceKind.DrawParam).Descriptor.Id)})
+        using var r=Basis();foreach(var change in new Action<XElement>[] {e=>e.SetAttributeValue("DrawParam","2"),e=>e.SetAttributeValue("LineWidth","1"),e=>e.Add(new RgbColor(1,2,3).ToElement("FillColor")),e=>e.SetAttributeValue("CTM","1 .1 0 1 0 0"),e=>e.SetAttributeValue("CTM","0 0 0 1 0 0")})
         {using var bad=Mutate(r,(p,x)=>{if(p==r.GetPagePath(3))change(Wrapper(x));});Throws(()=>bad.GetRenderableSequence(3));}
     }
     private static void Budgets()

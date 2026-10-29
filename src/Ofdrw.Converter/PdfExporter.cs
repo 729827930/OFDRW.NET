@@ -211,14 +211,7 @@ public static class PdfExporter
         }
         private void ValidateParameters(ResourceCatalog resources,OfdId id)
         {
-            var seen=new HashSet<OfdId>();
-            while(true)
-            {
-                Charge(1);if(!seen.Add(id)||seen.Count>128)throw new InvalidDataException("PDF drawing-parameter cycle/depth limit.");
-                var descriptor=resources.Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.DrawParam)throw new InvalidDataException("PDF drawing parameter has wrong resource kind.");
-                var xml=descriptor.ToXml();Check(xml,"ID Relative LineWidth Join Cap DashOffset DashPattern MiterLimit","FillColor StrokeColor");
-                if(xml.Attribute("Relative")is not{}parent)break;id=OfdId.Parse(parent.Value);
-            }
+            Charge(1);resources.ValidateDrawingParameters(id);
         }
         private static bool Rule(XElement xml)=>((string?)xml.Attribute("Rule")??"NonZero")switch{"NonZero"=>false,"Even-Odd"=>true,_=>throw new InvalidDataException("Unknown PDF source fill rule.")};
         private void Stroke(StringBuilder output,ResolvedGraphicStyle style)

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actualSameOldProbeBinaries": [
+    {
+      "probe": "CompositeNodeProbe",
+      "sameOldProbeActualCurrentRunExitCode": 0,
+      "libraryCount": 4
+    },
+    {
+      "probe": "FixedBudgetProbe",
+      "sameOldProbeActualCurrentRunExitCode": 0,
+      "libraryCount": 5
+    }
+  ],
+  "newResourceLimitsStylesDidNotBreakOld8argAndOpenABI": true
+}

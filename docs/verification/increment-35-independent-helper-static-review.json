@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "mode": "read-only AST/source/guard/hash inspection; no helper execution or copied-root sandbox in increment35 by parent request",
+  "helperFiles": [
+    {
+      "path": "scripts/preserve_style_samples.py",
+      "bytes": 7123,
+      "sha256": "1e5c193b331426fed54d46379d32c566cf311b242980699d256317d24eb0990d"
+    },
+    {
+      "path": "artifacts/local-increment-35/recover.py",
+      "bytes": 73647,
+      "sha256": "d40356e05d95b8b9e8f9d2d40571e9f329f3cc783661de13d02484accb35bf1d"
+    },
+    {
+      "path": "artifacts/local-increment-35/finalize-local.py",
+      "bytes": 3564,
+      "sha256": "e8ecff2939912e50cc4288ef40c56dc38092424daa7582315d1fe1244a2055dc"
+    },
+    {
+      "path": "scripts/acceptance_styles.py",
+      "bytes": 15779,
+      "sha256": "ad91dd8effea63818a7951b285d24d117ff33c98030e984b30ece4ded6254d24"
+    },
+    {
+      "path": "scripts/diagnose_style_colours.py",
+      "bytes": 4202,
+      "sha256": "6edf3973a7b3e541c850e9ebaec6345968ae81ffb26e10741f2442dbde746241"
+    }
+  ],
+  "allPythonParsed": true,
+  "priorEntriesRequired": 6151,
+  "canonicalBefore": {
+    "path": "artifacts/OFDRW.NET.samples.zip",
+    "bytes": 75046408,
+    "sha256": "c2c7f2d1a7a5ecb61367a73ead94b6fa4f3e99f21de7c5e0fa908f153d8bade1"
+  },
+  "canonicalEntryCount": 6151,
+  "mainExpectedExit1And87Commands51StrictZeroRows": true,
+  "recoveryAll51RowsExactAgainstRetainedSource": true,
+  "rawDiagnosticExpectedExit1AndRowsExact": true,
+  "legacy180RowsAnd8GatesExact": true,
+  "original33ReferenceHashesCount33Guarded": true,
+  "minimalBeforeDirectoryAndSixNamesWhitelisted": true,
+  "allSixMinimalBeforeHashesVerified": true,
+  "recoverySameProbeBeforeCurrentWithAllManifestExpectations": true,
+  "currentProbeFourLibrariesByteExactGuarded": true,
+  "formalPreservationAndFullRecoveryNotExecutedByReviewer": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

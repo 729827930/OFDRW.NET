@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "case": "long-path.ofd",
+      "exitCode": 1,
+      "stdoutBytes": 0,
+      "stderr": "Style inspection object/path limit exceeded.\n",
+      "sourceUnchanged": true
+    },
+    {
+      "case": "many-rows.ofd",
+      "exitCode": 1,
+      "stdoutBytes": 0,
+      "stderr": "Style inspection output reservation exceeds2MiB.\n",
+      "sourceUnchanged": true
+    },
+    {
+      "case": "actualVectorHostScopeJSON",
+      "exitCode": 0,
+      "actualObjects": 12
+    }
+  ],
+  "freshCwdEmptyPath": true,
+  "jsonReservationsRejectBeforeStdout": true,
+  "rowReservationHitBefore4096CountCeiling": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

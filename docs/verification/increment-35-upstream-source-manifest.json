@@ -1,0 +1,289 @@
+{
+  "pinnedUpstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "pinnedCheckoutCleanObserved": true,
+  "productBaseline": [
+    {
+      "path": "src/Ofdrw.Core/Colors.cs",
+      "commit": "f79a925b8ce787a1fa055a73c194839b242be257",
+      "bytes": 8481,
+      "sha256": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a"
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "commit": "f79a925b8ce787a1fa055a73c194839b242be257",
+      "bytes": 8577,
+      "sha256": "aa291bdf29cc0af1793e71d92da0361480cc7f07e2ba9cd781268dcdd5295f1f"
+    },
+    {
+      "path": "src/Ofdrw.Core/Composites.cs",
+      "commit": "f79a925b8ce787a1fa055a73c194839b242be257",
+      "bytes": 13585,
+      "sha256": "4667e5091145813184ea89cbba9fa037206e03dbf3ac6b3f935f47152dee2ea5"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "commit": "f79a925b8ce787a1fa055a73c194839b242be257",
+      "bytes": 33026,
+      "sha256": "e6bb075830854429a0bffe271c9fef527964a9d61d000980de41d20484300a2b"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Composites.cs",
+      "commit": "f79a925b8ce787a1fa055a73c194839b242be257",
+      "bytes": 16085,
+      "sha256": "95169814f9f50a740a8f9583f60e48e6bd84ecf07b6e00ab1a12d2335b7a6f9d"
+    }
+  ],
+  "upstreamInputs": [
+    {
+      "path": "/workspace/ofdrw-upstream-reference/GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+      "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/LICENSE",
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/ColorConvert.java",
+      "sha256": "64b1bb7f5e6f115b12fcfb7dafb5a21381f037a7e879f022eef01b0845273f07"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java",
+      "sha256": "d7d1f70c959f0f43cb47a645e5fef25bf5d042a6870be3629858a40e4a86eff6"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+      "sha256": "2dd4c30c9c5a433aa020b6a1f1dcbe8ec34cf8f87bf1e6e142d7dc50b77e6f01"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java",
+      "sha256": "8a10d2f280d9780f3c8f5eef4cad3430c886b9048573b662784b63c34ab1e829"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "sha256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/BitsPerComponent.java",
+      "sha256": "ff1e43876c8d6521ffb20d06430fe235a87c6c76adc1c80e3d130a91f5492178"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/colorSpace/CT_ColorSpace.java",
+      "sha256": "3899cff76f4cdb49cc88885f6380224d012c0bf9f63a98052945ddec05126265"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java",
+      "sha256": "bbfd7a520e7840200eabf39ef3f27d2f382d5a862e4aac45f3b1f9a6b28457e6"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/text/text/CT_Text.java",
+      "sha256": "5c556bd8fe6d2a998ce365cee1ad48e3983c733c63ec91630928690625dff2d1"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65"
+    }
+  ],
+  "localReferenceOnlyOriginalClass": {
+    "path": "artifacts/local-increment-35/upstream/reference-classes/org/ofdrw/converter/ColorConvert.class",
+    "sha256": "c4f1dd8333462dbc9f2aec75057c79ddc3da9f578d9ac18af6d0f593cb05e334",
+    "unmodifiedSourceCompileReceipt": "compile-original-colorconvert.json",
+    "runtimeUse": "Test referenceonly, no productdependency"
+  },
+  "ownArtifacts": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/BilinearReplay.java",
+      "sha256": "6cfd4ee4229b33d81d12bbf9f2126a30db63f5dc99eb8ec3db21f49cbd234846"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/ColorReference.java",
+      "sha256": "363e74574daf784e6ccb2c7dda03f8c42b19cba3186fbaee6425b55308127e6d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/StyleReference.java",
+      "sha256": "3a774d53ff6be5f1c610dec3cefa6db92480c02048ef663feb81994c21bcae79"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/alpha-and-placement-analysis.json",
+      "sha256": "bb34d5208c8ee595b1b81b90eb6d5c2518c719909ee0915517c8485042dd75a1"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/annotation-only-native-1.json",
+      "sha256": "5e44f89f5bc7559a83ec6765a8683504eb42f47a53b7aa19353ecdc9d75e94c5"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/annotation-only-native-2.json",
+      "sha256": "70cd4608da27960dd22898fcf0cab7a87c186c92dfdc4c7659eb44aabf5f56ac"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/color-reference.json",
+      "sha256": "8f6eb65fe4fc58b1f30403155da62b64d6a8760de81493dc61a5ad83fb549bd0"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/compile-original-colorconvert.json",
+      "sha256": "a4c724546b213d429b042ba566cbdd1db2c993a23b8d3329b3aa0d3b78f453a2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/coverage-bindings.csv",
+      "sha256": "eb091af87ff6e2e6f62c5d8d23ed95402ae0439bc2b8303a56bff7050d2c9006"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/coverage-bindings.json",
+      "sha256": "561dd15196e17c5a9e9ef8588074e7419209587db3c0f0f8debeef6e0e0cf456"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/coverage-review.md",
+      "sha256": "f8fafdc8888c8f3e280ab1caa5f367760ddad833f8e7d3405e6338ed8a6223d8"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/coverage-source-audit.json",
+      "sha256": "2ad3be2f5d613535d1accc8896b5af51d5ba9f87a42c602304ff44559e5dddb9"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-manifest.json",
+      "sha256": "6b2162500ca0a66e9108e8946a430d0f1683531e7aa918e1221eed544b3b1597"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/findings.json",
+      "sha256": "0d4af822d455654980c5f2612023d8fab2739cad2178ea89249e78145bee6ffe"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/minimal-java-render.json",
+      "sha256": "1d40f5ce5f4b573431ebc7f450533165dc30e76aef0521898ea4c7db37b1ddf4"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/minimal-render-diagnosis.json",
+      "sha256": "1ae766e71b2d8f49193f1ecfee40cea3a395ea3d042b1f343f15b6a4b2b07a1a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/pdfbox-extgstates.json",
+      "sha256": "8cdce927a741b246c4dadc8bf739170e2fb3a4525e2392d0dd3dcfa637765259"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/report.md",
+      "sha256": "0bc391b7159caf65a2038fa124767120dbfdb12dbb1ce3b4440635d97ba87e0e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/run_diagnostics.py",
+      "sha256": "29f19ecac1cda63a9ad340272c687750220b531c78253101ef168836706f045b"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/sampling-diagnosis.json",
+      "sha256": "d72605c5bcfe6af4100cbb7b339833ea22f1a2f9bb1f771efe13283e719ffa22"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/sampling-reference.json",
+      "sha256": "ff6f32d92c8cdf4d9b6548bb4dff9e221afa71173eee7f06c10c954babbc283e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/source-evidence.json",
+      "sha256": "5322718dcdbe6475b6f2a2757c896035a1f319383d234c42cd0c257b1f484710"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/style-color-observations.json",
+      "sha256": "090ba4dcd87455872fb1b3606edf20fc61c79f2012fc61c3aa4857bfa5a40b57"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/style-reference-initial-missing-class.json",
+      "sha256": "333c9f4e82be4f39984af469419a11bd754768ccbf2ee5bbd925fb9b8d715ea7"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/style-reference.json",
+      "sha256": "24ff9df96c204591b317bc46481179d5e8169a703dfec1ced035206dee485941"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/vector-image-only-native-1.json",
+      "sha256": "04d39cdaaf6d7b5db270e3d207c770cd7314cca79af83902637fbd1a3bbc1db1"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/vector-image-only-native-2.json",
+      "sha256": "c813ed838bdcc4479284af4dcee35d71117e6aed783b893418c2179d090c20eb"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/vector-path-only-native-1.json",
+      "sha256": "d26c8d32b787d8d0368a214358f4e154e64ebf3f8e3de891c94042156b70c9c1"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/vector-path-only-native-2.json",
+      "sha256": "c683a98986348be6e787e6c44e04e1240056cb0e471f8e941e7d75c542bb1c51"
+    }
+  ],
+  "sourceMappingAuditAddedUTC": "2026-10-29T06:14:21.837278+00:00",
+  "postImplementationSourceInputs": [
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.csv",
+      "sha256": "259f4eaa0bc3bf4d2fdd1716ec3374d756b99d4bb6bacb59bdad5bee46883a70"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.json",
+      "sha256": "31c77b68207dfdf60d078f6f840d50eeeed4ab79f2713ace7697deec899d5cef"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/modules.json",
+      "sha256": "524dbdc1ae6128452bd60ee3f71c52d130506d5d41f4638d91cfebd0c7668e04"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/Colors.cs",
+      "sha256": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/Composites.cs",
+      "sha256": "bbe3c5941bff3a7b40efca34766dd2834bff8945d6796ebd1272df38a787e954"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/DrawingParameters.cs",
+      "sha256": "e71024407ec02c416c1ab5d6e026c3cd53747d771999f4442e93e51f8d01ac2f"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/Composites.cs",
+      "sha256": "73c65dc0174fb5a083b1d685b4651aefa563e96414e4e4860b57787a8b983197"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/OfdReader.cs",
+      "sha256": "0e95f4d39b57e5d383c20c94bd542e2e159e6050cf8d001a0541d87fb907c118"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/ResourceCatalog.cs",
+      "sha256": "54b1ac7679324272b726f730f1ffd75eed9f9e56216e3961fbe665e3e1c85032"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/ResourceLimits.cs",
+      "sha256": "f7166c93887715f9a10eb90e492a2455d7b0f3a0b27f8e2272578f32e18aa26f"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/StyleCache.cs",
+      "sha256": "c5d1ebb8a70e4c5ed038dfffa6e1d5c1756596cde26a755b13f27be215fa9820"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdEditor.cs",
+      "sha256": "b39c98506860df2700d12e6ea221a4c88bae6f26fa14a46f643b26e3054c8eab"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdMerger.cs",
+      "sha256": "42b5d0e5a3b6fbb0ec0187e7621d4c2e1ee1c5e8966b35e762ebfebe5de9dabd"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/PageComposition.cs",
+      "sha256": "fd4ed225c0ad020b085ca4e267cfc3df59d402a6bfea6d0d4a059747af890091"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "sha256": "427037a7d2fab9c30af8f227329b11529799c8c62de62f9fb7400ef3c33af7a5"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/ThirtyFifthTests.cs",
+      "sha256": "31d9242a7bf1709e9d9e9ad566678e972a74845d1ee712621d9b466be513f3ba"
+    }
+  ]
+}

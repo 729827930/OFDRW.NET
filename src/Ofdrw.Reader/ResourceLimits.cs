@@ -4,18 +4,21 @@ namespace Ofdrw.Reader;
 /// Cache hits avoid work; every actually traversed reference/descriptor is charged, including repeated paths and overrides.</summary>
 public sealed record ResourceLimits(int MaxCatalogs=2048,int MaxPathVisits=10000,long MaxPathCharacters=1024*1024,
     int MaxDocuments=10000,int MaxParsedDefinitions=100000,long MaxDefinitionVisits=1000000,
-    int MaxEffectiveEntries=200000,long MaxXmlNodes=1000000);
+    int MaxEffectiveEntries=200000,long MaxXmlNodes=1000000)
+{ public StyleLimits Styles { get; init; } = new(); }
 public sealed record ResourceUsage(int Catalogs,int PathVisits,long PathCharacters,int Documents,int ParsedDefinitions,
     long DefinitionVisits,int EffectiveEntries,long XmlNodes);
 
 internal sealed class ResourceBudget
 {
     internal readonly ResourceLimits Limits;
+    internal readonly StyleCache Styles;
     private int catalogs,paths,documents,definitions,effective;
     private long characters,visits,nodes;
     internal ResourceBudget(ResourceLimits limits)
     {
         Limits=limits;
+        Styles=new(limits.Styles);
         if(limits.MaxCatalogs is <1 or >8192||limits.MaxPathVisits is <1 or >100000||limits.MaxPathCharacters is <1 or >16*1024*1024||limits.MaxDocuments is <1 or >10000||limits.MaxParsedDefinitions is <1 or >1000000||limits.MaxDefinitionVisits is <1 or >8000000||limits.MaxEffectiveEntries is <1 or >2000000||limits.MaxXmlNodes is <1 or >4000000)throw new ArgumentOutOfRangeException(nameof(limits));
     }
     internal ResourceUsage Usage=>new(catalogs,paths,characters,documents,definitions,visits,effective,nodes);

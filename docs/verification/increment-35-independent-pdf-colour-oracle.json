@@ -1,0 +1,396 @@
+{
+  "passed": true,
+  "assertions": 46,
+  "actualIndependentOwnedVectorColourOperands": [
+    {
+      "painted": [
+        [
+          [
+            0.7843137254901961,
+            0.35294117647058826,
+            0.11764705882352941
+          ],
+          1.0
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          0.5019607843137255
+        ],
+        [
+          [
+            0.7843137254901961,
+            0.35294117647058826,
+            0.11764705882352941
+          ],
+          1.0
+        ],
+        [
+          [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          1.0
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          0.5019607843137255
+        ],
+        [
+          [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          1.0
+        ]
+      ],
+      "nonpaintedAlpha100Geometry": 2
+    },
+    {
+      "painted": [
+        [
+          [
+            0.7843137254901961,
+            0.35294117647058826,
+            0.11764705882352941
+          ],
+          1.0
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          0.5019607843137255
+        ],
+        [
+          [
+            0.7843137254901961,
+            0.35294117647058826,
+            0.11764705882352941
+          ],
+          1.0
+        ]
+      ],
+      "nonpaintedAlpha100Geometry": 1
+    }
+  ],
+  "strict0SolidInteriorsAndDisabledPaintControls": [
+    {
+      "world": [
+        10,
+        10
+      ],
+      "expected": [
+        85,
+        85,
+        85
+      ],
+      "native": [
+        85,
+        85,
+        85
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        85,
+        85,
+        85
+      ],
+      "pdftoppm": [
+        85,
+        85,
+        85
+      ]
+    },
+    {
+      "world": [
+        25,
+        10
+      ],
+      "expected": [
+        127,
+        127,
+        255
+      ],
+      "native": [
+        127,
+        127,
+        255
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        127,
+        127,
+        255
+      ],
+      "pdftoppm": [
+        127,
+        127,
+        255
+      ]
+    },
+    {
+      "world": [
+        40,
+        10
+      ],
+      "expected": [
+        85,
+        85,
+        85
+      ],
+      "native": [
+        85,
+        85,
+        85
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        85,
+        85,
+        85
+      ],
+      "pdftoppm": [
+        85,
+        85,
+        85
+      ]
+    },
+    {
+      "world": [
+        55,
+        10
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        255,
+        255,
+        255
+      ],
+      "pdftoppm": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "world": [
+        10,
+        33
+      ],
+      "expected": [
+        200,
+        90,
+        30
+      ],
+      "native": [
+        200,
+        90,
+        30
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        200,
+        90,
+        30
+      ],
+      "pdftoppm": [
+        200,
+        90,
+        30
+      ]
+    },
+    {
+      "world": [
+        25,
+        33
+      ],
+      "expected": [
+        127,
+        127,
+        255
+      ],
+      "native": [
+        127,
+        127,
+        255
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        127,
+        127,
+        255
+      ],
+      "pdftoppm": [
+        127,
+        127,
+        255
+      ]
+    },
+    {
+      "world": [
+        40,
+        33
+      ],
+      "expected": [
+        200,
+        90,
+        30
+      ],
+      "native": [
+        200,
+        90,
+        30
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        200,
+        90,
+        30
+      ],
+      "pdftoppm": [
+        200,
+        90,
+        30
+      ]
+    },
+    {
+      "world": [
+        55,
+        33
+      ],
+      "expected": [
+        255,
+        255,
+        255
+      ],
+      "native": [
+        255,
+        255,
+        255
+      ],
+      "tolerance": 0,
+      "pdftocairo": [
+        255,
+        255,
+        255
+      ],
+      "pdftoppm": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "280",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/independent/api/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/independent/api/pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-png",
+        "-scale-to-x",
+        "320",
+        "-scale-to-y",
+        "280",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/independent/api/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-35/independent/api/pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "scope": "These opaque/blue128/paintDisabled controls pass. The separately retained RGB20/160/80 alpha100 strict0 comparison fails in the raw independent PDF and root Cairo. No full visual acceptance, reference/threshold/colour compensation or internal quantization claim.",
+  "fullLibraryVisualAcceptancePassed": false,
+  "actualRootThreeHostAlpha100OperandsMatchExistingBytePolicy": [
+    {
+      "page": 1,
+      "RGBOperands": [
+        0.0784313725490196,
+        0.6274509803921569,
+        0.3137254901960784
+      ],
+      "alphaOperand": 0.39215686274509803
+    },
+    {
+      "page": 1,
+      "RGBOperands": [
+        0.0784313725490196,
+        0.6274509803921569,
+        0.3137254901960784
+      ],
+      "alphaOperand": 0.39215686274509803
+    },
+    {
+      "page": 2,
+      "RGBOperands": [
+        0.0784313725490196,
+        0.6274509803921569,
+        0.3137254901960784
+      ],
+      "alphaOperand": 0.39215686274509803
+    }
+  ],
+  "alphaPolicyQualification": {
+    "colourAlphaByte": 200,
+    "objectAlphaByte": 128,
+    "existingRoundedEffectiveByte": 100,
+    "storedPdfAlpha": "100/255",
+    "unroundedProduct": "1024/2601",
+    "unroundedProductNearestRgbOverWhite": [
+      162,
+      218,
+      186
+    ],
+    "storedAlphaNearestRgbOverWhite": [
+      163,
+      218,
+      186
+    ],
+    "normativeOFDIntermediateRoundingRuleNotEstablishedByThisProbe": true,
+    "noProductionOrReferenceChange": true
+  }
+}

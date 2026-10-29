@@ -11,9 +11,11 @@ public sealed partial class OfdReader : IDisposable
     private readonly OfdPackage package;
     private readonly OfdParsingOptions parsing;
     private readonly ResourceBudget resourceBudget;
+    public StyleUsage StyleUsage {get{EnsureOpen();return resourceBudget.Styles.Usage;}}
+    private readonly Dictionary<OfdDocument,ResourceCatalog> canonicalDocumentResources=[];
     private readonly Dictionary<int,IReadOnlyList<string>> documentResourcePaths=[];
     private readonly Dictionary<string,IReadOnlyList<string>> localResourcePaths=new(StringComparer.Ordinal);
-    private readonly Dictionary<(int Document,string Paths),ResourceCatalog> scopedResources=[];
+    private readonly Dictionary<(ResourceCatalog Basis,string Paths),ResourceCatalog> scopedResources=[];
     private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly Dictionary<int, OfdDocument> documents = [];
     private readonly Dictionary<int,string> documentPaths=[];
@@ -161,7 +163,10 @@ public sealed partial class OfdReader : IDisposable
     {
         EnsureOpen();
         if (documentResources.TryGetValue(documentIndex, out var cached)) return cached;
+        var document=GetDocument(documentIndex);
+        if(canonicalDocumentResources.TryGetValue(document,out cached)){documentResources.Add(documentIndex,cached);return cached;}
         var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart,resourceBudget);
+        canonicalDocumentResources.Add(document,result);
         documentResources.Add(documentIndex, result);
         return result;
     }
@@ -202,7 +207,7 @@ public sealed partial class OfdReader : IDisposable
         if (page.ResourcePaths.Count == 0) return basis;
         var paths=LocalResourcePaths(path,page);
         // NUL cannot occur in a canonical package path (PackagePath rejects all controls), so the ordered key is unambiguous.
-        var key=(documentIndex,string.Join('\0',paths));
+        var key=(basis,string.Join('\0',paths));
         if(scopedResources.TryGetValue(key,out var shared)){pageResources.Add((documentIndex,path),shared);return shared;}
         var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart,resourceBudget,basis);
         scopedResources.Add(key,result);

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+    "render",
+    "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/diagnostic-fixtures/vector-path-only.ofd",
+    "2",
+    "960",
+    "800",
+    "/workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-2.png"
+  ],
+  "exitCode": 0,
+  "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-35/upstream/images/vector-path-only-native-2.png\n",
+  "stderr": ""
+}

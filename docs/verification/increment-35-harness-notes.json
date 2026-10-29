@@ -1,0 +1,9 @@
+{
+  "legacyInitial438of439": "The retired negative gate forbidding every Composite LayerDP is superseded by positive field/color/scope/geometry tests. Unsupported wrapper gates remain; no visual threshold changed.",
+  "initialCompileFailure": "A test used a short TextCode constructor; replaced with a complete independent RGB4/defaultCS context test. No runtime change.",
+  "styleInitialFailure": "Strict0 combined-alpha centre observed Cairo max1; stored passed:false. Subsequent harness continues functional checks but retains same expectedRGB/tolerance, overallpassed:false andexit1.",
+  "rawDiagnosticInitialAssumption": "Raw Splash was initially hypothesized exact like the product masked path; actual directPDF also differs1. Original operands/reference/pixels retained; corrected observational report and documented masked-path ambiguity.",
+  "alphaPrecisionQualification": "The ca100 control tests existing prequantizedRGBA8 policy, not exact200/255*128/255. Separate exactproduct25600/65025 noted without retargeting original failedgate.",
+  "sampleAndProductionMathCompensationApplied": false,
+  "referenceOrToleranceAdjusted": false
+}

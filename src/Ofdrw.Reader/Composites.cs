@@ -17,6 +17,7 @@ public sealed partial class OfdReader
     private readonly Dictionary<string,IReadOnlyList<OfdId>> compositePartIds=new(StringComparer.Ordinal);
     private readonly HashSet<(ResourceCatalog Scope,ResourceDescriptor Unit)> compositeClosures=[];
     private readonly Dictionary<(ResourceCatalog Scope,ResourceDescriptor Unit),ExceptionDispatchInfo> compositeClosureFailures=[];
+    private readonly Dictionary<(ResourceCatalog Scope,OfdId Id),ExceptionDispatchInfo?> compositeLayerStyles=[];
     private long compositeAuditBytes,compositeAuditNodes,compositeDependencyVisits,compositeDependencyChars,compositeDependencyNodes;
     private readonly Dictionary<(OfdDocument Document,string Path,OfdId Page),IReadOnlyList<SceneLayer>> compositeScenes=[];
     private readonly Dictionary<(OfdDocument Document,string Path,OfdId Page),ExceptionDispatchInfo> compositeFailures=[];
@@ -126,6 +127,33 @@ public sealed partial class OfdReader
     }
     /// <summary>Document-scoped, single-level vector resource closure. No graphics/action execution.</summary>
     public CompositeGraphicUnit GetComposite(OfdId resourceId,int documentIndex=0)=>BoundVector(GetResources(documentIndex),resourceId,documentIndex);
+    private void ValidateCompositeLayerStyle(ResourceCatalog scope,OfdId id,int document)
+    {
+        var key=(scope,id);if(compositeLayerStyles.TryGetValue(key,out var previous)){previous?.Throw();return;}
+        if(compositeLayerStyles.Count>=compositeLimits.MaxInstances)throw new InvalidDataException("Composite host-style scope admission budget exceeded.");
+        try
+        {
+            var basis=GetResources(document);var seen=new HashSet<OfdId>();
+            void Require(OfdId target,ResourceKind kind)
+            {
+                ChargeCompositeDependency();ResolvedResource declared;
+                try{declared=basis.Get(target);}catch(KeyNotFoundException){throw new NotSupportedException("Composite host drawing parameters/colors must be document resources.");}
+                var effective=scope.Get(target);if(declared.Descriptor.Kind!=kind||effective.Descriptor.Kind!=kind)throw new InvalidDataException("Composite host-style reference has wrong resource kind.");
+                if(!ReferenceEquals(declared.Descriptor,effective.Descriptor)||declared.DescriptorPath!=effective.DescriptorPath)throw new NotSupportedException("Composite host-style resource shadowing is unsupported.");
+                ChargeCompositeDependency(declared.Descriptor.BoundedXmlCost);
+            }
+            var current=id;
+            while(true)
+            {
+                if(!seen.Add(current)||seen.Count>128)throw new InvalidDataException("Composite host-style Relative cycle/depth limit.");
+                Require(current,ResourceKind.DrawParam);var fields=scope.DrawingParameterFields(current);
+                foreach(var color in new[]{fields.FillColor,fields.StrokeColor}.OfType<OfdColor>())if(color.ColorSpace is{}cs){Require(cs,ResourceKind.ColorSpace);_=scope.GetColorSpace(cs);}
+                if(fields.Relative is not{}parent)break;current=parent;
+            }
+            scope.ValidateDrawingParameters(id);compositeLayerStyles.Add(key,null);
+        }
+        catch(Exception error)when(CompositeError(error)){compositeLayerStyles.Add(key,ExceptionDispatchInfo.Capture(error));throw;}
+    }
     /// <summary>Render-only vector expansion; raw GetDrawingSequence and page object identity remain unchanged.
     /// Group opacity, parent style inheritance, nested vectors and ambiguous resource scope are refused.</summary>
     public IReadOnlyList<SceneLayer> GetRenderableSequence(int pageNumber,int documentIndex=0)
@@ -141,6 +169,7 @@ public sealed partial class OfdReader
             {
                 if(owner.Kind!="CompositeObject"){objects++;planned.Add((source,owner,null));continue;}
                 var ownerCost=CompositeGraphicUnit.ValidateInstance(owner,source.Layer.DrawParameter);var vector=BoundVector(source.Resources,owner.ResourceId!.Value,documentIndex);var cost=vector.ExpansionCost(ownerCost);
+                if(source.Layer.DrawParameter is{}layerParameter)ValidateCompositeLayerStyle(source.Resources,layerParameter,documentIndex);
                 if(cost.Nodes>100000||cost.Characters>4*1024*1024)throw new InvalidDataException("Composite instance exceeds projected clone bounds.");
                 objects+=vector.Objects.Count;chars+=cost.Characters;nodes+=cost.Nodes;instances++;
                 if(instances>compositeLimits.MaxInstances-compositeInstances||objects>compositeLimits.MaxExpandedObjects-compositeObjects||chars>compositeLimits.MaxExpandedCharacters-compositeExpandedChars||nodes>compositeLimits.MaxExpandedNodes-compositeExpandedNodes)throw new InvalidDataException("Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.");
