@@ -1,0 +1,502 @@
+{
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "5",
+        "29",
+        "20",
+        "6"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "10"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "27",
+        "47",
+        "0.001",
+        "0.001"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.ofd",
+        "2",
+        "27",
+        "25",
+        "10",
+        "25",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.ofd",
+        "2",
+        "160",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/crop.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/cropped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/cropped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/cropped.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/cropped.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "10"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/replace.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/replaced.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/replaced.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "10"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "10"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged.ofd",
+        "3",
+        "25",
+        "43",
+        "25",
+        "10",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged.ofd",
+        "3",
+        "200",
+        "160",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/merged-page3.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/multi.ofd",
+        "1",
+        "25",
+        "43",
+        "25",
+        "10",
+        "1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "extract-region input.ofd page x y width height [document] [--include-templates]\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "-1",
+        "2"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Box coordinates must be finite and dimensions positive. (Parameter 'width')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "0",
+        "0",
+        "0",
+        "10",
+        "10"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Page numbers start at one. (Parameter 'pageNumber')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "10",
+        "10",
+        "2"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "10",
+        "10",
+        "--include-templates",
+        "--include-templates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate --include-templates.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.ofd",
+        "1",
+        "NaN",
+        "0",
+        "10",
+        "10"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid OFD number: NaN.\n"
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-r",
+        "50",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-46/workflow-verified/source-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "quarterTurnNative": {
+    "tolerance": 0,
+    "maxError": 0,
+    "differentChannels": 0,
+    "passed": true
+  },
+  "mergedNative": {
+    "tolerance": 0,
+    "maxError": 0,
+    "differentChannels": 0,
+    "passed": true
+  },
+  "orderedPdfText": {
+    "source": [
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC"
+    ],
+    "edited": [
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC"
+    ],
+    "cropped": [
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC"
+    ],
+    "replaced": [
+      "中文中文测试XYZ789中文测试ABC",
+      "中文中文测试ABC123中文测试ABC"
+    ],
+    "merged": [
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC",
+      "中文中文测试ABC123中文测试ABC"
+    ]
+  },
+  "regionContract": "Half-open world source baseline points, declared-axis inheritance (including empty codes) and whole Unicode scalars; not ink/visibility/OCR; direct host default, optional supported template/vector instances; annotations excluded."
+}

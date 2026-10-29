@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "source.pdf": "85930e918050d4ab82a5c3b75ceb19e95e548ae314570c10fe476757e034578d",
+    "preview.png": "927295590e9538817392d3003c518332b3bcc30cc06068fc398b14c8ffdb7833",
+    "second-line.json": "1e014fd40daf8fa9011771c091618267687865a36dd7d66a40f287ebc011c68b",
+    "field.json": "6b2ba9e8659f3bafc6f4c6342d5380bbf7ecc86d9ae3096bf2aaec631c5364a1",
+    "expanded.json": "9077070dfce778b1fcd4c985e5787ec48707d5b421d00a563da4614c84ce828d",
+    "edited.ofd": "5f29298fd156d71f04230ac8185258667c35c8636399cd9c79a0f7df484956e8",
+    "rotated-field.json": "431a251914fdc9ddd6a674f56408674eb9a4bc108b0e96d12e5aac4c7ed880b8",
+    "replaced.ofd": "66fad87429fc464b56bd87421c6241ac6db86065ee089a4fa3b2f4104ff37306",
+    "replaced.pdf": "232494dad4014b6c951a0e773d397bcecbd31da01f3ad02e86c3ba6ffbcf3f50"
+  },
+  "platform": "Debian13linux-x64 .NET10.0.14"
+}

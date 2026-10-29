@@ -1,0 +1,52 @@
+{
+  "partial": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "empty-reset": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "fully-explicit": {
+    "exit": 0,
+    "stdout": "{\n  \"Page\": 1,\n  \"Document\": 0,\n  \"Region\": {\n    \"X\": 0,\n    \"Y\": 0,\n    \"Width\": 500,\n    \"Height\": 500\n  },\n  \"Scope\": \"Direct host/PageBlock source baselines\",\n  \"Hits\": [\n    {\n      \"SourcePath\": \"Doc/Page.xml\",\n      \"SourceInstance\": 0,\n      \"ObjectId\": {\n        \"Value\": 3\n      },\n      \"CodeIndex\": 0,\n      \"IsTemplate\": false,\n      \"TemplateInstance\": -1,\n      \"CompositeOwnerId\": null,\n      \"CompositeResourceId\": null,\n      \"Text\": \"A\\uD840\\uDC00B\",\n      \"Characters\": [\n        {\n          \"UnicodeScalar\": 65,\n          \"Utf16Start\": 0,\n          \"Utf16Length\": 1,\n          \"Baseline\": {\n            \"X\": 25,\n            \"Y\": 40\n          }\n        },\n        {\n          \"UnicodeScalar\": 131072,\n          \"Utf16Start\": 1,\n          \"Utf16Length\": 2,\n          \"Baseline\": {\n            \"X\": 48,\n            \"Y\": 54\n          }\n        },\n        {\n          \"UnicodeScalar\": 66,\n          \"Utf16Start\": 3,\n          \"Utf16Length\": 1,\n          \"Baseline\": {\n            \"X\": 71,\n            \"Y\": 68\n          }\n        }\n      ]\n    },\n    {\n      \"SourcePath\": \"Doc/Page.xml\",\n      \"SourceInstance\": 0,\n      \"ObjectId\": {\n        \"Value\": 3\n      },\n      \"CodeIndex\": 1,\n      \"IsTemplate\": false,\n      \"TemplateInstance\": -1,\n      \"CompositeOwnerId\": null,\n      \"CompositeResourceId\": null,\n      \"Text\": \"C\",\n      \"Characters\": [\n        {\n          \"UnicodeScalar\": 67,\n          \"Utf16Start\": 0,\n          \"Utf16Length\": 1,\n          \"Baseline\": {\n            \"X\": 46,\n            \"Y\": 68\n          }\n        }\n      ]\n    }\n  ]\n}",
+    "stderr": ""
+  },
+  "object-isolation": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "first-x-only": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "first-y-only": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "empty-x-missing-y": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Unsupported: Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.\n"
+  },
+  "bad-empty-nan": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Invalid OFD number: NaN.\n"
+  },
+  "bad-empty-range": {
+    "exit": 0,
+    "stdout": "{\n  \"Page\": 1,\n  \"Document\": 0,\n  \"Region\": {\n    \"X\": 0,\n    \"Y\": 0,\n    \"Width\": 500,\n    \"Height\": 500\n  },\n  \"Scope\": \"Direct host/PageBlock source baselines\",\n  \"Hits\": [\n    {\n      \"SourcePath\": \"Doc/Page.xml\",\n      \"SourceInstance\": 0,\n      \"ObjectId\": {\n        \"Value\": 3\n      },\n      \"CodeIndex\": 1,\n      \"IsTemplate\": false,\n      \"TemplateInstance\": -1,\n      \"CompositeOwnerId\": null,\n      \"CompositeResourceId\": null,\n      \"Text\": \"A\",\n      \"Characters\": [\n        {\n          \"UnicodeScalar\": 65,\n          \"Utf16Start\": 0,\n          \"Utf16Length\": 1,\n          \"Baseline\": {\n            \"X\": 25,\n            \"Y\": 40\n          }\n        }\n      ]\n    }\n  ]\n}",
+    "stderr": ""
+  },
+  "late-bad-empty": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Invalid OFD number: Infinity.\n"
+  }
+}

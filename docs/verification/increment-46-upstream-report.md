@@ -1,0 +1,23 @@
+# Increment 46 original-source evidence
+
+Pinned MIT upstream cfff87a210109080fbdf2bdf4025da5c3a70d3a3; local baseline6ad385. Scope selected by root: inherited TextCode anchors in existing region API. No public constructor/JSON schema change, no new packages or assets. This report documents the frozen bounded runtime adaptation.
+
+## Original controls
+
+Fresh pinned TextCode.java, RegionTextExtractorFilter.java, ExtractorFilter.java and DeltaTool.java compiled to research/classes using increment45's existing audited classpath. Original TextCode emits two existing varargs compiler warnings; exit0. increment-46-upstream-evidence.json (model/filter controls) records12 passing controls and confirms model/filter code-source paths resolve the fresh classes. Omitted getters return null independently. On retained licensed multicode-source.ofd page1, original RegionFilter Rectangle(12,31,8,1) returns only试 due to zero default X; inherited origin selects测试. Rectangle(46,31,50,1) returns null for OFDRW.NET due to zero default Y. Last CJK at inheritedX36 likewise returns null near46,43. These original results are preserved as differences, not rewritten expectations.
+
+Fresh pinned AWTMaker.java compiled successfully. RecordingRenderer/DisplayList/renderer commands were then compiled from the same pinned source (all SHA256s in increment-46-upstream-source-manifest.json). The first recording adapter launch lacked those recording classes in the existing classpath and failed at Java compilation; original-awt-recording.json preserves it. After compiling original sources, attempt02 and final controls pass. AWTMaker emits its existing deprecation compiler note. Original SLF4J no-binding and fontconfig no-writable-cache messages remain recorded; process exits0. No renderer backend troubleshooting, cache/config changes, downloads or pixel comparisons were performed.
+
+increment-46-upstream-evidence.json (final AWT recording) records original AWTMaker's translations from the real package: first CJK12,19 /18,19; second CJK12,31 /18,31; Latin46,31; final CJK46,43 /52,43. Seven coordinate assertions pass. Recording commands use the old fixture/classpath where CJK outline shapes are empty, so this proves original coordinate selection, not CJK ink/render correctness. This limitation does not affect the recorded translation values.
+
+An additional in-memory isolated Layer references the same retained embedded font and zero Boundary; no package/font/asset is added. Original AWT text codes: first X0Y0 withAA andDeltaX2; empty X7Y9; B withY11 only; C withX13 only; D with neither axis. Five coordinate assertions pass at(0,0),(2,0),(7,11),(13,11),(13,11). This independently proves accepted explicit zero, empty-code anchor updates, independent-axis inheritance, and declared-origin carry rather than interglyph cursor carry. Recording only; no rasterization.
+
+## Contract and deliberate differences
+
+TextCode.java67-92/103-128 documents previous TextCode X/Y inheritance and getters return null (94-99/130-135). AWTMaker1017-1019 initializes per-object axes;1119-1130 resolves independently;1170-1175 updates only declared origins. RegionFilter60-61 instead zero-defaults every omitted axis. Increment46 follows core/renderer anchor semantics and retains a stricter bounded subset: nonempty text requiring any never-declared axis remains Unsupported, unlike AWT's initial-zero fallback. Empty-code declared axes must be validated before skipping empty scalar output. Per-code cursor deltas never update remembered origin.
+
+Absent DeltaX remains zero source-baseline displacement per TextCode145/166/182 and existing RegionFilter behavior. AWT's font-estimated fallback1148-1150 is expressly not imported. Hidden/clipped source text, source ordering, non-OCR scope, whole Unicode scalar offsets, source metadata, existing budgets and transform order remain as increment45. Fully explicit legacy controls should remain byte-identical; only formerly rejected established inherited axes become supported. ContentExtractor/RegionFilter/TextCode bindings remain Partial; no module completion is claimed. See increment-46-module-gap-dependency-audit.md for all14 modules/dependencies.
+
+No quota failure, denied action, pending approval or uncertain mutation occurred. Existing increment43/44/45 failure references were not edited.
+
+The two thin Java adapters are retained in docs/verification/increment-46-java-reference; their SHA256 values are recorded in the source manifest. Inventory regeneration against the pinned clean upstream confirms570 main files:125 Partial,445 Pending,0 Complete; all14 module statuses and92 dependency declarations remain unchanged.

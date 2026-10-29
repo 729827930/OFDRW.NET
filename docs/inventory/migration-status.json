@@ -503,7 +503,7 @@
       "target_symbols": [
         "TextCode"
       ],
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -572,6 +572,24 @@
         {
           "path": "scripts/acceptance_text_annotations.py",
           "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortySixthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Empty",
+            "Isolation",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_anchors.py",
+          "scope": "Published CJK two-page inherited-anchor form with template/image/nested vectors; replacement/composition/merge/multidocument workflow."
+        },
+        {
+          "path": "docs/verification/increment-46-upstream-evidence.json",
+          "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -986,7 +1004,7 @@
         "OfdReader.ExtractText",
         "OfdReader.GetPageTextInRegion"
       ],
-      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Existing literal extraction retained; extensible filters, semantic reading order/image extraction pending.",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Existing literal extraction retained; extensible filters, semantic reading order/image extraction pending. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -1009,6 +1027,24 @@
         },
         {
           "path": "docs/verification/increment-45-upstream-region-evidence.json"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortySixthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Empty",
+            "Isolation",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_anchors.py",
+          "scope": "Published CJK two-page inherited-anchor form with template/image/nested vectors; replacement/composition/merge/multidocument workflow."
+        },
+        {
+          "path": "docs/verification/increment-46-upstream-evidence.json",
+          "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -6205,7 +6241,7 @@
       "target_symbols": [
         "OfdReader.GetPageTextInRegion"
       ],
-      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity.",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortyFifthTests.cs",
@@ -6219,6 +6255,24 @@
         },
         {
           "path": "docs/verification/increment-45-upstream-region-evidence.json"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortySixthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Empty",
+            "Isolation",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_anchors.py",
+          "scope": "Published CJK two-page inherited-anchor form with template/image/nested vectors; replacement/composition/merge/multidocument workflow."
+        },
+        {
+          "path": "docs/verification/increment-46-upstream-evidence.json",
+          "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
         }
       ],
       "evidence_scope": "Bounded reviewed behavioral adaptation; fresh pinned Java BMP explicit-anchor/filter and real-package controls. Not Java API/class parity."
@@ -6229,7 +6283,7 @@
       "target_symbols": [
         "OfdReader.GetPageTextInRegion (local Deltas)"
       ],
-      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity.",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortyFifthTests.cs",
@@ -6243,6 +6297,24 @@
         },
         {
           "path": "docs/verification/increment-45-upstream-region-evidence.json"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortySixthTests.cs",
+          "test_functions": [
+            "Anchors",
+            "Empty",
+            "Isolation",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_text_anchors.py",
+          "scope": "Published CJK two-page inherited-anchor form with template/image/nested vectors; replacement/composition/merge/multidocument workflow."
+        },
+        {
+          "path": "docs/verification/increment-46-upstream-evidence.json",
+          "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
         }
       ],
       "evidence_scope": "Bounded reviewed behavioral adaptation; fresh pinned Java BMP explicit-anchor/filter and real-package controls. Not Java API/class parity."

@@ -23,7 +23,8 @@ public sealed partial class OfdReader
     public TextRegionUsage TextRegionUsage{get{EnsureOpen();return new(regionQueries,regionObjects,regionCodes,regionScalars,regionSelected,regionSnapshots,regionWork);}}
     /// <summary>Source TextCode baseline origins, XML/drawing order, not visible glyph ink or OCR.
     /// Default scope is direct host/PageBlock text; optional supported template/vector instances exclude annotations.
-    /// Explicit X/Y required on every nonempty TextCode. Whole Unicode scalars are preserved.
+    /// Missing X/Y independently inherit previous declared TextCode origins, including empty codes.
+    /// A nonempty code requires both axes to have been established. Whole Unicode scalars are preserved.
     /// Hidden/clipped text remains source text; clip, font shape and paint are not selection predicates.</summary>
     public IReadOnlyList<TextRegionHit> GetPageTextInRegion(int pageNumber,Box region,int documentIndex=0,
         bool includeTemplatesAndComposites=false,TextRegionLimits? limits=null)
@@ -69,14 +70,16 @@ public sealed partial class OfdReader
             var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode FillColor StrokeColor Clips Actions");
             var box=graphic.Boundary??throw new InvalidDataException("Region text object lacks Boundary.");var m=graphic.Style.Transform??AffineMatrix.Identity;
             if(new[]{m.A,m.B,m.C,m.D,m.E,m.F}.Any(v=>Math.Abs(v)>1e6))throw new NotSupportedException("Region text matrix coefficients exceed1000000.");
-            var codeIndex=0;
+            var codeIndex=0;double? originX=null,originY=null;
             foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
             {
                 Code();RegionCheck(code,"X Y DeltaX DeltaY","",true);var text=code.Value;if(text.Length>32768)throw new InvalidDataException("Region TextCode UTF16 length exceeds32768.");
                 var count=0;foreach(var rune in text.EnumerateRunes()){Scalar();count++;}if(count>16384)throw new InvalidDataException("Region TextCode scalar count exceeds16384.");
-                var dx=Deltas((string?)code.Attribute("DeltaX"),count);var dy=Deltas((string?)code.Attribute("DeltaY"),count);var index=codeIndex++;if(count==0)continue;
-                if(code.Attribute("X")is not{}x||code.Attribute("Y")is not{}y)throw new NotSupportedException("Region extraction requires explicit X and Y on each nonempty TextCode; inherited anchors are not inferred.");
-                var sx=Number(x.Value);var sy=Number(y.Value);var selectedText=new StringBuilder();var characters=new List<TextRegionCharacter>();var utf16=0;var scalarIndex=0;
+                var dx=Deltas((string?)code.Attribute("DeltaX"),count);var dy=Deltas((string?)code.Attribute("DeltaY"),count);var index=codeIndex++;
+                if(code.Attribute("X")is{}x)originX=Number(x.Value);if(code.Attribute("Y")is{}y)originY=Number(y.Value);
+                if(count==0)continue;
+                if(originX is not{}sx||originY is not{}sy)throw new NotSupportedException("Region extraction requires both TextCode origin axes to be established before nonempty content.");
+                var selectedText=new StringBuilder();var characters=new List<TextRegionCharacter>();var utf16=0;var scalarIndex=0;
                 foreach(var rune in text.EnumerateRunes())
                 {
                     Charge(8);var px=m.A*sx+m.C*sy+m.E+box.X;var py=m.B*sx+m.D*sy+m.F+box.Y;

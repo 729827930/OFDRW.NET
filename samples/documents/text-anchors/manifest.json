@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": "FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 442,
+      "sha256": "8619fa35694c2270322d739aa7fa36ad7d4639e0a4a4c382fd9b6e4044da062c"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3884,
+      "sha256": "58b57ee251af59d254f5465b670ed4eba4bee449fa396137938c03107055c812"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expanded.json",
+      "bytes": 6404,
+      "sha256": "9077070dfce778b1fcd4c985e5787ec48707d5b421d00a563da4614c84ce828d"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 864,
+      "sha256": "a1b18053f88a0860266dbf5be3c566cbe58db0a496ec531f6f80f8ebb68fe6d4"
+    },
+    {
+      "path": "field.json",
+      "bytes": 1669,
+      "sha256": "6b2ba9e8659f3bafc6f4c6342d5380bbf7ecc86d9ae3096bf2aaec631c5364a1"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1996,
+      "sha256": "927295590e9538817392d3003c518332b3bcc30cc06068fc398b14c8ffdb7833"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 251,
+      "sha256": "87c6409110fd83e84ee7d4c42b0805497f3b7702c4ffe1b4e93eaffc72158ff9"
+    },
+    {
+      "path": "second-line.json",
+      "bytes": 899,
+      "sha256": "1e014fd40daf8fa9011771c091618267687865a36dd7d66a40f287ebc011c68b"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 98896,
+      "sha256": "d71c9d5ca91ae01176f22b1ef747ad1c9220f87949517a3960bf472021df3c55"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 35342,
+      "sha256": "85930e918050d4ab82a5c3b75ceb19e95e548ae314570c10fe476757e034578d"
+    }
+  ]
+}
