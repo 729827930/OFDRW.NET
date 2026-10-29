@@ -8792,10 +8792,11 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Direct TextCode values in XML order. Region/keyword/layout/semantic reading order and image extraction remain pending.",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Existing literal extraction retained; extensible filters, semantic reading order/image extraction pending.",
       "target_symbols": [
         "OfdReader.GetPageText",
-        "OfdReader.ExtractText"
+        "OfdReader.ExtractText",
+        "OfdReader.GetPageTextInRegion"
       ],
       "evidence": [
         {
@@ -8806,6 +8807,19 @@
             "BlankPage",
             "WriterRoundTrip"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyFifthTests.cs",
+          "test_functions": [
+            "Geometry",
+            "Deltas",
+            "Boundaries",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-45-upstream-region-evidence.json"
         }
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -8840,9 +8854,28 @@
           "name": "DeltaTool"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/TextRegions.cs",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity.",
+      "target_symbols": [
+        "OfdReader.GetPageTextInRegion (local Deltas)"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortyFifthTests.cs",
+          "test_functions": [
+            "Geometry",
+            "Deltas",
+            "Boundaries",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-45-upstream-region-evidence.json"
+        }
+      ],
+      "evidence_scope": "Bounded reviewed behavioral adaptation; fresh pinned Java BMP explicit-anchor/filter and real-package controls. Not Java API/class parity."
     },
     {
       "module": "ofdrw-reader",
@@ -9604,9 +9637,28 @@
           "name": "RegionTextExtractorFilter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/TextRegions.cs",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity.",
+      "target_symbols": [
+        "OfdReader.GetPageTextInRegion"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortyFifthTests.cs",
+          "test_functions": [
+            "Geometry",
+            "Deltas",
+            "Boundaries",
+            "Pipeline",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-45-upstream-region-evidence.json"
+        }
+      ],
+      "evidence_scope": "Bounded reviewed behavioral adaptation; fresh pinned Java BMP explicit-anchor/filter and real-package controls. Not Java API/class parity."
     },
     {
       "module": "ofdrw-reader",

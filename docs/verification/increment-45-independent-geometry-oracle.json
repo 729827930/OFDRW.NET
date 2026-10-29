@@ -1,0 +1,40 @@
+{
+  "points": [
+    {
+      "Text": "A",
+      "Utf16Offset": 0,
+      "X": 25,
+      "Y": 40
+    },
+    {
+      "Text": "𠀀",
+      "Utf16Offset": 1,
+      "X": 32,
+      "Y": 46
+    },
+    {
+      "Text": "B",
+      "Utf16Offset": 3,
+      "X": 39,
+      "Y": 52
+    },
+    {
+      "Text": "C",
+      "Utf16Offset": 4,
+      "X": 46,
+      "Y": 58
+    }
+  ],
+  "halfOpenQuery": [
+    25,
+    40,
+    14,
+    12
+  ],
+  "expectedText": "A𠀀",
+  "expectedScalarIndices": [
+    0,
+    1
+  ],
+  "note": "x′=2*x+3*y+7+Boundary.x; y′=x+4*y+11+Boundary.y. Right edge x=39 and bottom edge y=52 exclude B; C is also outside."
+}

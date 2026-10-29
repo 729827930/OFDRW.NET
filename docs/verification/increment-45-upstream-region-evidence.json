@@ -1,0 +1,56 @@
+{
+  "pin": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sourceHashes": {
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ContentExtractor.java": "cfcc446ba73cd4c2b0676b799e163671feb62c9f50ebb3ef06de4668c3ef7b2b",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/extractor/ExtractorFilter.java": "279c3f9929bec07ad4a1cb5b5d4f0c28a5a3e849ec1f2ce6a81d54bac0de3a83",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/extractor/RegionTextExtractorFilter.java": "590949a4ffe340f344113fd82ff8cd217a2e6434abc7e9e8e873ca00722bdeeb",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/DeltaTool.java": "0dfa838875be1d35c6be5a0e1e2ea4feb737057ac86f6108279cc327357cc820"
+  },
+  "compile": {
+    "command": [
+      "java",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "-encoding",
+      "UTF-8",
+      "-cp",
+      "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+      "-d",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/classes",
+      "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/ContentExtractor.java",
+      "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/extractor/ExtractorFilter.java",
+      "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/extractor/RegionTextExtractorFilter.java",
+      "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/DeltaTool.java"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "controls": {
+    "command": [
+      "java",
+      "-Djava.awt.headless=true",
+      "--class-path",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/RegionReference.java"
+    ],
+    "exitCode": 0,
+    "stdout": "FILTER_LOCATION\tfile:/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/classes/\nPASS\thalf-open\tBC\nPASS\tg-repeat-tail\tCDE\nPASS\tmissing-delta-zero\tABC\nPASS\tctm-before-boundary\tBC\nPASS\tnegative-delta\tBC\nPASS\tdelta-y\tBC\nPASS\tomitted-origin-java-zero\tABC\nCHECKS\t7\n",
+    "stderr": ""
+  },
+  "package": {
+    "command": [
+      "java",
+      "-Djava.awt.headless=true",
+      "--class-path",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/RegionPackageReference.java",
+      "/workspace/OFDRW.NET/artifacts/local-increment-45/publish-final/assets/region-form.ofd"
+    ],
+    "exitCode": 0,
+    "stdout": "EXTRACTOR_LOCATION\tfile:/workspace/OFDRW.NET/artifacts/local-increment-45/java-reference/classes/\nPASS\tpage1\tfield=[ABC123]\tbody=[\u4e2d\u6587\u6d4b\u8bd5, ABC123]\nPASS\tpage2\tfield=[ABC123]\tbody=[\u4e2d\u6587\u6d4b\u8bd5, ABC123]\n",
+    "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n",
+    "assetSha256": "5a8926e31ecfb098e170f11a769dbc3db328a4226da9f665d7f9db07dc40151f",
+    "harnessSha256": "6429ef6d34b17dcff0c937440a7ea643fed5944ff0e863d4427933ec18756dfe"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "scope": "Independent raw source baseline geometry/Unicode/hidden-text, malformed controls, query-local budgets and failed-query/query-cap accounting. Does not claim paint, ink, OCR, Windows or macOS acceptance.",
+  "published": "/workspace/OFDRW.NET/artifacts/local-increment-45/publish-verified/published",
+  "controls": 15,
+  "negativeControls": 12,
+  "budgetControls": 5,
+  "apiCommand": [
+    "/workspace/.toolchains/dotnet/dotnet",
+    "run",
+    "--project",
+    "/workspace/OFDRW.NET/artifacts/local-increment-45/independent/probe",
+    "--configuration",
+    "Release",
+    "-p:PublishedDir=/workspace/OFDRW.NET/artifacts/local-increment-45/publish-verified/published",
+    "--",
+    "/workspace/OFDRW.NET/artifacts/local-increment-45/independent",
+    "/workspace/OFDRW.NET/artifacts/local-increment-45/independent/verified"
+  ],
+  "sourceHashes": {
+    "src/Ofdrw.Reader/TextRegions.cs": "2393a4927fc2462309b318e63a6d7c3c9676c13f714c0ad05020b015e38970fa",
+    "src/Ofdrw.Core/Graphics.cs": "c5fa27781c401d4ac6e80ea5501a6e37535ca77c2f09149e3c7557afa7db76b0",
+    "samples/Ofdrw.Cli/RegionTextCommands.cs": "8f09afec663bcb4366bf5020e6e6b00454769dcf43ad3e72d784d4bfb5ea7a3a",
+    "samples/Ofdrw.Cli/Program.cs": "2ee5ae1db8c0fec0d49f4ff8f60daad597ba030e6cbf4ea03d455c6e2e9bafa9",
+    "scripts/acceptance_region_text.py": "44858e3b72ebb8dc7e8018a54fe91ee825d5d17bb5a5af5ae827adabd516f9d8",
+    "tests/Ofdrw.Tests/FortyFifthTests.cs": "fc1f9db019954153caa11f6ece5f3094bb5b58a96fcf3231b286bab3c0cdf658",
+    ".github/workflows/ci.yml": "d1f6bbf214af2404c667fbba8882d052e344c36329e790efa9acfe2f7f9f08dc"
+  },
+  "publishedDllHashes": {
+    "Ofdrw.Cli.dll": "e7c27e93a9bb52bc56551955c4c5e6672f501c2d55c4b7ff41f5d3f99f00c028",
+    "Ofdrw.Converter.dll": "f2e7a625a9e5b9902a0987f4497cbe83116b85d2c8aeb5a68a6a7c9367b3fe76",
+    "Ofdrw.Core.dll": "f37269984e7c5434dd66e26dddb918c825d4f091e64357b88485ac972333fa16",
+    "Ofdrw.Font.dll": "0b4dfce842b6d980c910c2cad939e6985f1dcd52f3e5c48a31936ccc87555ee8",
+    "Ofdrw.Graphics.dll": "aa6ee74a0aba3e2f9c07fc52a5deb1d25a7c16f6c63f0084063455a265b21221",
+    "Ofdrw.Imaging.dll": "d36a16d1c8161cc158eb50e904ef4f726a79d7bb81628969ff50567c94f3bae4",
+    "Ofdrw.Layout.dll": "9b3deb338cf8c9f19ad92caac42a7f4a72a0f52c977e58eaf724044c8d4b0d4c",
+    "Ofdrw.Packaging.dll": "5382866d2cca7858150b43a338420dd888a06f96d2af96e2982d229df04d1d97",
+    "Ofdrw.Reader.dll": "6bed2fdc6ea0ae4d154f53a8a0f0b9bd588aaa651399a47d8b8ce908904a70cc",
+    "Ofdrw.Tool.dll": "ce2133bce21181c674473f0f7fe60d75ba1c988f07cfdd849d51514d9fa36cf2",
+    "Ofdrw.Writer.dll": "b61e983e351c9788aef29b6ad20b9b9e4d7c73a91b5fc878be3cdb45d1cd9ff2"
+  },
+  "fixtureHashes": {
+    "CharDirection.ofd": "f2a407d4dd55f0d56f079f106bed0b86a91608ebce0fb67cbc8dd429b7b3f62c",
+    "ReadDirection.ofd": "ce11b409c0e12caa22c1bddefda51a0965174a62dae78cc7b855561ce79b4f75",
+    "cgtransform.ofd": "eb54a5c759de5f2c65faa718bd6ccf45cbce553ee7b275a04799b7e44e7d8d5f",
+    "geometry.ofd": "81cc50a087e6a38daf48864002242e43bfb7e2a8b75311bdb9328c6a3e56a92b",
+    "hidden.ofd": "3ec493b69c7237cd284b07e1ef082d3d514b6248718246c3414996045f1693bc",
+    "infinity.ofd": "d95bc18ef91f7f51eeb468bae4a5300c06ab4f5fa6d5f71ff97b03504d27d2aa",
+    "nan.ofd": "47145d1c0039aaae422bebeff62e1c7ec73383055416063dd33986097d031e0e",
+    "overflow.ofd": "797e407a523f8e86eebb72647ed1d88c4f2f64580720f4b60b391b6728066701",
+    "repeat-huge.ofd": "70d5895d3e20f5c69668a986d7c63619d7b9d60b6acbda9153ac6a72c49de0b3",
+    "repeat-negative.ofd": "24772b10270c4847f4f06fda95b17f622ca9a54c03c555a51447fb483fa39b30",
+    "repeat-nonnumeric.ofd": "aa8b7c6c6630565c10bfcba55dfa9f4b8b1b8081c437dbdebde376a08f5800fe",
+    "repeat-truncated.ofd": "e33164366661a0e4af864aeb1ed92e3a89f1f0696236812347e50d1c969d2288",
+    "repeat-zero.ofd": "f0452ceb8e586b1e76df5a524c878cde96674522880207819c47d39beda6f280",
+    "second-anchor.ofd": "f15faafa20585e61a2c7c50f91ba92b36a2439d7a6f6ebae8aa2908ffe3e9a2a",
+    "tiny-positive-region.ofd": "4b2cc193861bbafb352b9e5916dc14273d26dabeaf7716c9e5752f7f84f75fc9"
+  },
+  "api": {
+    "Pass": true,
+    "BudgetFailures": [
+      "Region text selected/output reservation budget exceeded before allocation.",
+      "Region Unicode scalar budget exceeded.",
+      "Region text selected/output reservation budget exceeded before allocation.",
+      "Region text XML snapshot budget exceeded before cloning.",
+      "Region text work budget exceeded."
+    ],
+    "Usage": {
+      "Queries": 6,
+      "Objects": 6,
+      "Codes": 4,
+      "Scalars": 13,
+      "SelectedScalars": 3,
+      "SnapshotCharacters": 1200,
+      "Work": 122
+    },
+    "Queries": 256
+  },
+  "remainingReviewBlockers": [],
+  "priorFourteenControlsUnchanged": true,
+  "tinyPositiveExtentRegression": {
+    "before": "tiny-positive-before.json: empty Hits on publish-final",
+    "after": "A at baseline (1000000000,22) for region width/height 1e-300",
+    "zeroDimensions": "ArgumentOutOfRangeException preserved"
+  }
+}

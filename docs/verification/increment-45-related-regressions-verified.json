@@ -1,0 +1,18 @@
+{
+  "workflows": [
+    {
+      "name": "edit",
+      "exitCode": 0,
+      "checks": 78,
+      "overallPassed": true
+    },
+    {
+      "name": "multicode",
+      "exitCode": 0,
+      "checks": 32,
+      "overallPassed": true
+    }
+  ],
+  "callsAtExpectedExit": 110,
+  "fullLibraryVisualAcceptancePassed": false
+}
