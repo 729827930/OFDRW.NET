@@ -1,0 +1,60 @@
+{
+  "scope": "owned CJK form with one embedded unsigned OTC and exact named face selections; not full visual acceptance",
+  "files": [
+    {
+      "path": "FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 329,
+      "sha256": "f850de741cfaec4446a59eca1d9d46c52a2f5c5c75a3705abdd96ec2d0f8e922"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2757,
+      "sha256": "b78ff3c41f4bd5212841f949c5738854a7b244bf470483d96d402f47f129d85b"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 704,
+      "sha256": "11013a75ab43a402b19de688148152db0524e277b4de3e8b2dee48aaeb3e5b5f"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 764,
+      "sha256": "8a6363b4d46d86e7de49f5b2cfc609e75bf3f5a082d85459764e99d00503102c"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 7233,
+      "sha256": "e37f2cc82550f4b4a25ebe063d165d3a5f059a9e43ce2808da58cc899cac592b"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 192,
+      "sha256": "56c50856f435545db0fcf56065460054512eb34b7d0fbc9d56663f4a406c414e"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 186479,
+      "sha256": "79258ed41d306df9061ae1c9ef3db2ccd520590d9a01fe151fa0fd18856ecdb1"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 76304,
+      "sha256": "cc3d201aaf5f443bb2d7aa2e5a80d6c1c3cf87b429c8ab250f0dc285f31beeb2"
+    }
+  ]
+}

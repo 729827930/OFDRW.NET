@@ -5,7 +5,10 @@ namespace Ofdrw.Reader;
 public sealed record ResourceLimits(int MaxCatalogs=2048,int MaxPathVisits=10000,long MaxPathCharacters=1024*1024,
     int MaxDocuments=10000,int MaxParsedDefinitions=100000,long MaxDefinitionVisits=1000000,
     int MaxEffectiveEntries=200000,long MaxXmlNodes=1000000)
-{ public StyleLimits Styles { get; init; } = new(); }
+{
+    public StyleLimits Styles { get; init; } = new();
+    public EmbeddedFontLimits Fonts { get; init; } = new();
+}
 public sealed record ResourceUsage(int Catalogs,int PathVisits,long PathCharacters,int Documents,int ParsedDefinitions,
     long DefinitionVisits,int EffectiveEntries,long XmlNodes);
 

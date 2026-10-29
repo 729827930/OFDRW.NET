@@ -1,0 +1,1 @@
+Document plans and original generated form: project MIT. Embedded renamed CJK collection: SIL OFL 1.1, OFL.txt and FONT-COPYRIGHT.txt retained. CJK faces share original outlines with distinct names. No personal data. PDF uses existing Type3/vector outlines plus Unicode, not original font-file embedding or PDF/UA certification.

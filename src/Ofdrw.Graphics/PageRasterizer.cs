@@ -43,7 +43,7 @@ public static class PageRasterizer
         internal long Work, Intersections, FontBytes, ImagePixels, PatternBytes;
         internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
-        internal readonly Dictionary<string,SfntFont> Fonts=new(StringComparer.Ordinal);
+        internal readonly HashSet<SfntFont> Fonts=[];
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
         internal readonly Dictionary<string,(PngImage Image,bool IsJpeg)> Images=new(StringComparer.Ordinal);
         internal readonly Dictionary<GraphicObject,List<List<Point>>> Strokes=[];
@@ -255,9 +255,8 @@ public static class PageRasterizer
         {
             var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid text size.");
             var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("Preview horizontal scale outside1e-6..100.");
-            var id=OfdId.Parse(xml.RequireAttribute("Font"));_ = resources.GetFont(id);var res=resources.Get(id);
-            if(res.DataPath==null)throw new NotSupportedException("Text drawing requires an embedded font; system fallback is unsupported.");
-            if(!state.Fonts.TryGetValue(res.DataPath,out var font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");var bytes=resources.ReadFontData(id);state.FontBytes+=bytes.Length;if(state.FontBytes>64*1024*1024)throw new InvalidDataException("Page font byte limit exceeded.");font=SfntFont.Load(bytes);state.Fonts.Add(res.DataPath,font);}
+            var id=OfdId.Parse(xml.RequireAttribute("Font"));var font=resources.ResolveEmbeddedFont(id).Font;
+            if(!state.Fonts.Contains(font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");if(font.DataLength>64*1024*1024-state.FontBytes)throw new InvalidDataException("Page font byte limit exceeded.");state.FontBytes+=font.DataLength;state.Fonts.Add(font);}
             var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y)>();int offset=0;double originX=0,originY=0;
             foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
             {

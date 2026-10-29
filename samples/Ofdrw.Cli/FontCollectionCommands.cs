@@ -1,11 +1,24 @@
 using System.Globalization;
 using System.Text.Json;
 using Ofdrw.Font;
+using Ofdrw.Reader;
 
 internal static class FontCollectionCommands
 {
     internal static int Run(string[] args)
     {
+        if(args[0]=="inspect-fonts")
+        {
+            if(args.Length is<2 or>3)throw new ArgumentException("inspect-fonts input.ofd [one-based-document-number]");
+            var document=args.Length==3?int.Parse(args[2],NumberStyles.None,CultureInfo.InvariantCulture)-1:0;
+            using var reader=OfdReader.Open(args[1]);var catalog=reader.GetResources(document);
+            var resources=catalog.Resources.Where(r=>r.Descriptor.Font!=null).Take(65).ToArray();
+            if(resources.Length>64)throw new InvalidDataException("Font inspection output count exceeds64.");
+            var fonts=resources.Select(r=>{var f=catalog.ResolveEmbeddedFont(r.Descriptor.Id);return new{id=r.Descriptor.Id.ToString(),f.Path,f.FaceIndex,postScriptName=f.Font.GetUnicodeName(6),family=f.Font.GetUnicodeName(1),f.Font.DataLength,f.Font.IsCff};}).ToArray();
+            var output=JsonSerializer.SerializeToUtf8Bytes(new{fonts,usage=reader.EmbeddedFontUsage});
+            if(output.Length>2*1024*1024)throw new InvalidDataException("Font inspection output exceeds2MiB.");
+            Console.WriteLine(System.Text.Encoding.UTF8.GetString(output));return 0;
+        }
         if(args[0]=="font-collection-info")
         {
             if(args.Length!=2)throw new ArgumentException("font-collection-info collection.ttc-or-otc");

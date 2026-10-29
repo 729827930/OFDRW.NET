@@ -6,8 +6,8 @@ namespace Ofdrw.Reader;
 
 public sealed partial class OfdReader
 {
-    private readonly Dictionary<string,SfntFont> annotationFonts=new(StringComparer.Ordinal);
-    private readonly Dictionary<(string Path,ushort Glyph),GlyphOutline> annotationOutlines=[];
+    private readonly HashSet<SfntFont> annotationFonts=[];
+    private readonly Dictionary<(SfntFont Font,ushort Glyph),GlyphOutline> annotationOutlines=[];
     private long annotationFontBytes,annotationTextCharacters,annotationTextWork,annotationOutlineCommands;
     private void TextWork(long cost)
     {if(cost<0||cost>2*1024*1024-annotationTextWork)throw new InvalidDataException("Reader annotation text work budget exceeded.");annotationTextWork+=cost;}
@@ -23,13 +23,13 @@ public sealed partial class OfdReader
         if(definition.Text.Length>128*1024-annotationTextCharacters)throw new InvalidDataException("Reader annotation text character budget exceeded.");annotationTextCharacters+=definition.Text.Length;
         var resolved=catalog.Get(definition.Font);if(resolved.Descriptor.Kind!=ResourceKind.Font)throw new InvalidDataException("Text annotation Font must resolve to a Font resource.");
         var descriptor=resolved.Descriptor.ToXml();PathAnnotation.Check(descriptor,"ID FontName FamilyName","FontFile");if(resolved.DataPath==null)throw new NotSupportedException("Text annotations require an embedded font; system fallback is unsupported.");PathAnnotation.Check(descriptor.RequireElement("FontFile"),"","",true);
-        var path=resolved.DataPath??throw new NotSupportedException("Text annotations require an embedded font; system font fallback is unsupported.");
-        // Validate every alias before consulting the physical-file cache, independent of the body font cache.
-        if(!annotationFonts.TryGetValue(path,out var font))
+        var font=catalog.ResolveEmbeddedFont(definition.Font).Font;
+        // Validate every descriptor before consulting the selected-face cache.
+        if(!annotationFonts.Contains(font))
         {
             if(annotationFonts.Count>=8||annotationFontBytes>=32*1024*1024)throw new InvalidDataException("Reader annotation font count/byte budget exceeded.");
-            var data=ReadPart(path,Math.Min(16*1024*1024,32*1024*1024-annotationFontBytes));annotationFontBytes+=data.Length;font=SfntFont.Load(data);
-            if(!font.CanEmbedOutlines||(font.EmbeddingFlags!.Value&0x0100)!=0)throw new NotSupportedException("Text annotation font must permit outline embedding and subsetting.");annotationFonts.Add(path,font);
+            if(font.DataLength>16*1024*1024||font.DataLength>32*1024*1024-annotationFontBytes)throw new InvalidDataException("Reader annotation font byte budget exceeded.");annotationFontBytes+=font.DataLength;
+            if(!font.CanEmbedOutlines||(font.EmbeddingFlags!.Value&0x0100)!=0)throw new NotSupportedException("Text annotation font must permit outline embedding and subsetting.");annotationFonts.Add(font);
         }
         var runes=definition.Text.EnumerateRunes().ToArray();var measured=new List<double>(Math.Max(0,runes.Length-1));var matrix=definition.LocalTransform;var cursor=definition.X;var scale=definition.Size/font.UnitsPerEm;
         void Point(double x,double y)
@@ -40,10 +40,10 @@ public sealed partial class OfdReader
         for(var index=0;index<runes.Length;index++)
         {
             TextWork(1);var glyph=font.GetGlyphId(runes[index].Value);if(glyph==0)throw new NotSupportedException($"Text annotation font has no glyph for U+{runes[index].Value:X}.");
-            if(!annotationOutlines.TryGetValue((path,glyph),out var outline))
+            if(!annotationOutlines.TryGetValue((font,glyph),out var outline))
             {
                 if(annotationOutlines.Count>=4096)throw new InvalidDataException("Reader annotation unique glyph budget exceeded.");outline=font.GetOutline(glyph);TextWork((long)outline.DecodingWork+outline.Commands.Count);
-                if(outline.Commands.Count>200000-annotationOutlineCommands)throw new InvalidDataException("Reader annotation cached outline budget exceeded.");annotationOutlineCommands+=outline.Commands.Count;annotationOutlines.Add((path,glyph),outline);
+                if(outline.Commands.Count>200000-annotationOutlineCommands)throw new InvalidDataException("Reader annotation cached outline budget exceeded.");annotationOutlineCommands+=outline.Commands.Count;annotationOutlines.Add((font,glyph),outline);
             }
             foreach(var command in outline.Commands)for(var c=0;c<command.Values.Count;c+=2)Point(cursor+command.Values[c]*scale,definition.Y-command.Values[c+1]*scale);
             var advance=font.GetGlyphMetrics(glyph).AdvanceWidth*scale;

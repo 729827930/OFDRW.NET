@@ -16,7 +16,8 @@ public sealed partial class OfdReader : IDisposable
     private readonly Dictionary<int,IReadOnlyList<string>> documentResourcePaths=[];
     private readonly Dictionary<string,IReadOnlyList<string>> localResourcePaths=new(StringComparer.Ordinal);
     private readonly Dictionary<(ResourceCatalog Basis,string Paths),ResourceCatalog> scopedResources=[];
-    private readonly Dictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
+    private readonly EmbeddedFontCache embeddedFonts;
+    public EmbeddedFontUsage EmbeddedFontUsage {get{EnsureOpen();return embeddedFonts.Usage;}}
     private readonly Dictionary<int, OfdDocument> documents = [];
     private readonly Dictionary<int,string> documentPaths=[];
     private Dictionary<string,string>? canonicalPartPaths;
@@ -45,7 +46,7 @@ public sealed partial class OfdReader : IDisposable
     {
         this.package = package;
         this.parsing = parsing ?? new();
-        try { InitializeComposites(compositeLimits);resourceBudget=new(resourceLimits??new());Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
+        try { InitializeComposites(compositeLimits);resourceBudget=new(resourceLimits??new());embeddedFonts=new(resourceBudget.Limits.Fonts,EnsureOpen,GetPartLength,ReadPart);Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
         catch { package.Dispose(); throw; }
     }
 
@@ -165,7 +166,7 @@ public sealed partial class OfdReader : IDisposable
         if (documentResources.TryGetValue(documentIndex, out var cached)) return cached;
         var document=GetDocument(documentIndex);
         if(canonicalDocumentResources.TryGetValue(document,out cached)){documentResources.Add(documentIndex,cached);return cached;}
-        var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart,resourceBudget);
+        var result = new ResourceCatalog(GetResourcePaths(documentIndex), LoadResourceDocument, ReadPart,resourceBudget,embeddedFonts);
         canonicalDocumentResources.Add(document,result);
         documentResources.Add(documentIndex, result);
         return result;
@@ -209,7 +210,7 @@ public sealed partial class OfdReader : IDisposable
         // NUL cannot occur in a canonical package path (PackagePath rejects all controls), so the ordered key is unambiguous.
         var key=(basis,string.Join('\0',paths));
         if(scopedResources.TryGetValue(key,out var shared)){pageResources.Add((documentIndex,path),shared);return shared;}
-        var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart,resourceBudget,basis);
+        var result = new ResourceCatalog(paths, LoadResourceDocument, ReadPart,resourceBudget,embeddedFonts,basis);
         scopedResources.Add(key,result);
         pageResources.Add((documentIndex, path), result);
         return result;
@@ -284,12 +285,7 @@ public sealed partial class OfdReader : IDisposable
     private SfntFont LoadFont(ResourceCatalog catalog, OfdId id)
     {
         EnsureOpen();
-        _ = catalog.GetFont(id);
-        var path = catalog.Get(id).DataPath ?? throw new InvalidOperationException("Font is referenced by name and has no embedded metrics.");
-        if (fonts.TryGetValue(path, out var cached)) return cached;
-        var font = SfntFont.Load(catalog.ReadFontData(id));
-        fonts.Add(path, font);
-        return font;
+        return catalog.ResolveEmbeddedFont(id).Font;
     }
 
     public XDocument ReadXmlPart(string location) { EnsureOpen(); return parsing.NormalizeNamespaces(package.ReadXml(location)); }

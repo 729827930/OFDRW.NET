@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "pinnedUpstream": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "fileMappings": 570,
+  "fileStatusCounts": {
+    "Partial": 131,
+    "Pending": 439,
+    "Complete": 0
+  },
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "moduleDistribution": [
+    {
+      "module": "ofdrw-core",
+      "main_java_files": 174,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 91,
+        "Partial": 83,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-pkg",
+      "main_java_files": 14,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 13,
+        "Partial": 1,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-layout",
+      "main_java_files": 76,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 60,
+        "Partial": 16,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-font",
+      "main_java_files": 23,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 12,
+        "Partial": 11,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-full",
+      "main_java_files": 1,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 1,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-reader",
+      "main_java_files": 27,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 18,
+        "Partial": 9,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-sign",
+      "main_java_files": 36,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 36,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-gv",
+      "main_java_files": 1,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 1,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-gm",
+      "main_java_files": 51,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 51,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-converter",
+      "main_java_files": 86,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 79,
+        "Partial": 7,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-crypto",
+      "main_java_files": 17,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 17,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-tool",
+      "main_java_files": 6,
+      "status": "Partial",
+      "file_status_counts": {
+        "Pending": 2,
+        "Partial": 4,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-graphics2d",
+      "main_java_files": 7,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 7,
+        "Partial": 0,
+        "Complete": 0
+      }
+    },
+    {
+      "module": "ofdrw-archive",
+      "main_java_files": 51,
+      "status": "Pending",
+      "file_status_counts": {
+        "Pending": 51,
+        "Partial": 0,
+        "Complete": 0
+      }
+    }
+  ],
+  "csvJsonPathStatusEquality": true,
+  "onlyPromotedFile": "ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java",
+  "FontLoaderStatus": "Partial",
+  "relatedPartialNotesUpdated": [
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/ImageMaker.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/export/PDFExporterPDFBox.java",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDPageDeleter.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+    "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java"
+  ],
+  "sdkInvokedByThisAudit": false,
+  "generator": "Existing generate.py unchanged; statuses belong to migration-status.json, which generate.py reads.",
+  "scope": "Increment55: reader-owned embedded TTC/OTC selection uniquely matches PS/nameID6 or family/nameID1 with OrdinalIgnoreCase, probing FontName then FamilyName; missing or ambiguous matches refuse. Physical package path and selected face identity are scoped to the owning reader and reused across reader/native raster/PDF text/annotation/editor consumers with bounded source, face, bytes and work accounting. No system font discovery, replacement/default/fuzzy selection or #path index convention. Upstream findTtcFontIndex and loadExternalFont have different first/default/fuzzy rules; this restrictive subset is not complete FontLoader, font or converter module parity.",
+  "validation": "Python inventory validation and static source inspection only in this audit; SDK suite execution belongs to parent task."
+}

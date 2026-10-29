@@ -21,7 +21,7 @@ public sealed class OfdEditor
     private DocumentInfo metadata;
     private bool preserveNavigation=true;
     private int operations,work;
-    private readonly Dictionary<(OfdReader Reader,string Path),SfntFont> replacementFonts=[];
+    private readonly HashSet<SfntFont> replacementFonts=[];
     private int replacementFontBytes;
     public int PageCount=>pages.Count;
     public DocumentInfo Metadata=>metadata;
@@ -138,14 +138,14 @@ public sealed class OfdEditor
         ArgumentNullException.ThrowIfNull(texts);var count=texts.Count;if(count<1||count>limits.MaxTextCodes)throw new InvalidDataException("Replacement TextCode count limit exceeded.");var snapshot=new string[count];long characters=0;
         for(var i=0;i<count;i++){snapshot[i]=texts[i]??throw new ArgumentException("Replacement TextCode content must not be null.");characters+=snapshot[i].Length;if(characters>limits.MaxTextCharacters)throw new InvalidDataException("Combined replacement text character limit exceeded.");}
         var selected=SelectObject(number,objectId);var composition=Composition(selected.Page);
-        if(composition.Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed pieces requires Build/reopen/inspect first.");var id=TextReplacement.ValidateSource(selected.Object,multiple,limits.MaxTextCodes,count);var catalog=selected.Page.Reader.GetPageResources(selected.Page.Number,selected.Page.Document);_=catalog.GetFont(id);var path=catalog.Get(id).DataPath??throw new NotSupportedException("Replacement requires an embedded font; fallback is unsupported.");
-        if(operations>=limits.MaxOperations)throw new InvalidDataException("Editor operation limit exceeded.");var key=(selected.Page.Reader,path);var fresh=!replacementFonts.TryGetValue(key,out var font);var length=0;
+        if(composition.Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed pieces requires Build/reopen/inspect first.");var id=TextReplacement.ValidateSource(selected.Object,multiple,limits.MaxTextCodes,count);var catalog=selected.Page.Reader.GetPageResources(selected.Page.Number,selected.Page.Document);
+        if(operations>=limits.MaxOperations)throw new InvalidDataException("Editor operation limit exceeded.");var font=catalog.ResolveEmbeddedFont(id).Font;var fresh=!replacementFonts.Contains(font);var length=0;
         if(fresh)
         {
-            if(replacementFonts.Count>=limits.MaxFonts||replacementFontBytes>=limits.MaxFontBytes)throw new InvalidDataException("Replacement font cache limit exceeded.");var data=selected.Page.Reader.ReadPart(path,Math.Min(32*1024*1024,limits.MaxFontBytes-replacementFontBytes));length=data.Length;font=SfntFont.Load(data);
+            if(replacementFonts.Count>=limits.MaxFonts||font.DataLength>limits.MaxFontBytes-replacementFontBytes)throw new InvalidDataException("Replacement font cache limit exceeded.");length=font.DataLength;
         }
         var measured=TextReplacement.Measure(selected.Object,snapshot,font!,Math.Max(0,limits.MaxOperationWork-work-selected.Count-1));var result=composition.ReplaceText(selected.Ordinal,measured.Replacement);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1+measured.Work);
-        if(fresh){replacementFonts.Add(key,font!);replacementFontBytes+=length;}return this;
+        if(fresh){replacementFonts.Add(font);replacementFontBytes+=length;}return this;
     }
     /// <summary>Override selected source graphic appearance without changing shared
     /// DrawParams, paint flags or content. Hidden data is retained, not redacted.</summary>

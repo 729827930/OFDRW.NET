@@ -1,0 +1,312 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sources": [
+    {
+      "path": "LICENSE",
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/FontLoader.java",
+      "sha256": "cf4829ae0ce290b0352d97c9fd6c02030beaee0963f346223329fdb879f4809f"
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeCollection.java",
+      "sha256": "adf2158bc0c83e14f228f56b502e95c2d2009d5c792bf9b062c7a5c2faba9808"
+    },
+    {
+      "path": "ofdrw-font/src/main/java/org/ofdrw/converter/font/TrueTypeFont.java",
+      "sha256": "559a5c111b984fcd1c3eb5345bbc830e7b930b022e11771bb8d6c066ee3cdbd9"
+    }
+  ],
+  "rules": {
+    "findTtcFontIndex": "FontLoader.java:359-385: probes fontName then familyName; for each probe scan faces ascending; exact equalsIgnoreCase against PS or family; after BOTH exact probes fail, same order case-sensitive contains; first hit wins; no uniqueness check; fallback 0.",
+    "loadExternalFont": "FontLoader.java:870-963: split path#index. Only .ttc enters collection branch. Valid positive index < count bypasses name. Otherwise exact case-sensitive fontName PS wins; initial first face preference may shift to first name/family containing SC/TC/HK/TW/JP/KR/CJK case-insensitively; absent exact PS then first PS containing fontName. familyName is logged only, not matched. .otc uses TrueTypeFont.parse and actual tested collections return null.",
+    "pathIdentity": "FontLoader.java:422-446: withTtcIndex adds #n only for n>0; split accepts final #digits if no dot after #; #0 is not force-face-0 and invalid positive indices revert to name/default logic. parseFontAt:336 clamps indices, separate helper.",
+    "cacheIdentity": "FontLoader has name→path, alias→path and regex→path maps (lines53/58/63), singleton static default font; no parsed-font cache keyed reader/path/face in loadExternalFont, which reopens and parses on each call. The name map overwrites same key and is not collection-face uniqueness validation."
+  },
+  "licenses": {
+    "FontLoader": "No file-level license header; repository LICENSE is MIT, Copyright (c) 2020 Quan guanyu. Preserve project MIT notice.",
+    "TrueTypeCollection": "File begins ASF Apache-2.0 header (lines1-16), despite repository MIT. Header and ASF NOTICE/license duties must remain tracked for copied code.",
+    "fixtures": "Existing increment54 CJK renamed OFL derivative and original MIT synthetic geometry reused unchanged; no new external fonts."
+  },
+  "productBoundary": {
+    "selection": "Implemented embedded TTC/OTC unique exact OrdinalIgnoreCase match against PostScript nameID6 or family nameID1, probing FontName then FamilyName; missing/duplicate match rejected; no face0 default, fuzzy selection, #path index or system fallback. Intentional restrictive deviation, not complete FontLoader port.",
+    "identity": "Implemented reader-owned sources[path] array of immutable faces retaining FaceIndex, reused across catalogs and consumers. No cross-reader cache. Upstream name/path maps do not establish equivalent cache semantics. Named FiftyFifthTests cover same-path distinct faces and reader scopes.",
+    "casing": "Product uses StringComparison.OrdinalIgnoreCase for both PS/family; upstream find helper equalsIgnoreCase but loadExternalFont PS exact is case-sensitive."
+  },
+  "execution": {
+    "compileExitCode": 0,
+    "javaExitCode": 0,
+    "isolation": "Original unchanged FontLoader, OSinfo, FontWrapper compiled with retained classes/jars; private constructor reflected, init/getInstance never invoked; no system font scan, SDK, credentials, certificates or network. Not a full upstream project build.",
+    "limitations": "Only bounded original APIs and fixtures tested; no system replacement/default coverage, empty collection, duplicate names or entire FontLoader transplant claim. Existing Java CFF contour limitations remain."
+  },
+  "fontTools": {
+    "version": "4.61.1",
+    "collections": [
+      {
+        "path": "artifacts/local-increment-54/research/assets/cjk-cff-v1.otc",
+        "sha256": "11654c166618ec17b6758f790ed92ee9758b18af5d690857da4194f029a8a1be",
+        "count": 2,
+        "faces": [
+          {
+            "index": 0,
+            "names": {
+              "1": [
+                "Ofdrw Collection CJK One",
+                "Ofdrw Layout CJK"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Collection CJK One Regular",
+                "Ofdrw Layout CJK Regular"
+              ],
+              "6": [
+                "OfdrwCollectionCJKOne-Regular"
+              ],
+              "16": [
+                "Ofdrw Collection CJK One"
+              ],
+              "17": [
+                "Regular"
+              ]
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 757,
+            "u4e2dGlyph": "cid09544",
+            "u4e2dAdvance": 1000
+          },
+          {
+            "index": 1,
+            "names": {
+              "1": [
+                "Ofdrw Collection CJK Two",
+                "Ofdrw Layout CJK"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Collection CJK Two Regular",
+                "Ofdrw Layout CJK Regular"
+              ],
+              "6": [
+                "OfdrwCollectionCJKTwo-Regular"
+              ],
+              "16": [
+                "Ofdrw Collection CJK Two"
+              ],
+              "17": [
+                "Regular"
+              ]
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 757,
+            "u4e2dGlyph": "cid09544",
+            "u4e2dAdvance": 1000
+          }
+        ]
+      },
+      {
+        "path": "artifacts/local-increment-54/research/assets/mixed-v1.otc",
+        "sha256": "4e4e37f3bf8a0d37fbb56960b0109f75459b5350d1bd7b33552dfe13b222c684",
+        "count": 2,
+        "faces": [
+          {
+            "index": 0,
+            "names": {
+              "1": [
+                "Ofdrw Collection CJK One",
+                "Ofdrw Layout CJK"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Collection CJK One Regular",
+                "Ofdrw Layout CJK Regular"
+              ],
+              "6": [
+                "OfdrwCollectionCJKOne-Regular"
+              ],
+              "16": [
+                "Ofdrw Collection CJK One"
+              ],
+              "17": [
+                "Regular"
+              ]
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 757,
+            "u4e2dGlyph": "cid09544",
+            "u4e2dAdvance": 1000
+          },
+          {
+            "index": 1,
+            "names": {
+              "1": [
+                "Ofdrw Synthetic 1"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Synthetic 1 Regular"
+              ],
+              "6": [
+                "OfdrwSynthetic1-Regular"
+              ],
+              "16": [],
+              "17": []
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 3,
+            "u4e2dGlyph": "uni4E2D",
+            "u4e2dAdvance": 900
+          }
+        ]
+      },
+      {
+        "path": "artifacts/local-increment-54/research/assets/synthetic-v1.ttc",
+        "sha256": "4f9873ae39ec55eee6c60f7aac99e49feef7c8fb19dfef67ebe9313a73eaa20f",
+        "count": 2,
+        "faces": [
+          {
+            "index": 0,
+            "names": {
+              "1": [
+                "Ofdrw Synthetic 0"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Synthetic 0 Regular"
+              ],
+              "6": [
+                "OfdrwSynthetic0-Regular"
+              ],
+              "16": [],
+              "17": []
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 3,
+            "u4e2dGlyph": "uni4E2D",
+            "u4e2dAdvance": 600
+          },
+          {
+            "index": 1,
+            "names": {
+              "1": [
+                "Ofdrw Synthetic 1"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Synthetic 1 Regular"
+              ],
+              "6": [
+                "OfdrwSynthetic1-Regular"
+              ],
+              "16": [],
+              "17": []
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 3,
+            "u4e2dGlyph": "uni4E2D",
+            "u4e2dAdvance": 900
+          }
+        ]
+      },
+      {
+        "path": "artifacts/local-increment-54/research/assets/synthetic-v2-zero-dsig.ttc",
+        "sha256": "22e0eceee7644e6250a8cb7f391014cf3ced19ae03ed059ff80dda362ad05b23",
+        "count": 2,
+        "faces": [
+          {
+            "index": 0,
+            "names": {
+              "1": [
+                "Ofdrw Synthetic 0"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Synthetic 0 Regular"
+              ],
+              "6": [
+                "OfdrwSynthetic0-Regular"
+              ],
+              "16": [],
+              "17": []
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 3,
+            "u4e2dGlyph": "uni4E2D",
+            "u4e2dAdvance": 600
+          },
+          {
+            "index": 1,
+            "names": {
+              "1": [
+                "Ofdrw Synthetic 1"
+              ],
+              "2": [
+                "Regular"
+              ],
+              "4": [
+                "Ofdrw Synthetic 1 Regular"
+              ],
+              "6": [
+                "OfdrwSynthetic1-Regular"
+              ],
+              "16": [],
+              "17": []
+            },
+            "unitsPerEm": 1000,
+            "glyphCount": 3,
+            "u4e2dGlyph": "uni4E2D",
+            "u4e2dAdvance": 900
+          }
+        ]
+      }
+    ]
+  },
+  "javaEvidence": {
+    "path": "artifacts/local-increment-55/research/original-java-selection.json",
+    "sha256": "697e4cb0d7dde30d8c7a36b3c629b39a4a6034344f9e63a3050243c0f04a6dd5"
+  },
+  "researchFiles": [
+    {
+      "path": "artifacts/local-increment-55/research/SelectionReference.java",
+      "sha256": "0e4016ca15616b66ddccd4fda5d98efea2217b7857b269c423f71ccdbb5b5207"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/build_reference.py",
+      "sha256": "c77376162d66e73cda01e99b2947167743399120cb193d909840c3784a9ed69a"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/classpath.txt",
+      "sha256": "a7872d653cf290f4ff44de44bbd80ab3e2227d3f8eaaafb581177c9ba33eb114"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/compile.json",
+      "sha256": "cb4ce341964940f28119d47d102464422079526f3a03cfc14e8d987c903342f1"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/finalize_reference.py",
+      "sha256": "bf42a9dea2dfafa03eea151b26b14c6761cfa3d4f8cec56656caffe50ae95bf0"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/fonttools.json",
+      "sha256": "110c57157ae200584007b7c4f90a1e57b77bd8b1a7c7f92d15997cfece67adf2"
+    },
+    {
+      "path": "artifacts/local-increment-55/research/original-java-selection.json",
+      "sha256": "697e4cb0d7dde30d8c7a36b3c629b39a4a6034344f9e63a3050243c0f04a6dd5"
+    }
+  ]
+}

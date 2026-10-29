@@ -33,13 +33,17 @@ public sealed class SfntFontCollection
     private readonly byte[] bytes;
     private readonly Face[] faces;
     private readonly FontCollectionLimits limits;
+    private readonly Action<long>? aggregateCharge;
     private readonly Dictionary<int,SfntFont> fonts=[];
     private long work,expanded;
     public int Count=>faces.Length;
+    /// <summary>Validated canonical standalone size; does not allocate or select a face.</summary>
+    public int GetFaceLength(int index)
+    {if(index<0||index>=faces.Length)throw new ArgumentOutOfRangeException(nameof(index));return faces[index].Size;}
     public uint Version{get;}
-    private SfntFontCollection(ReadOnlySpan<byte> data,FontCollectionLimits limits)
+    private SfntFontCollection(ReadOnlySpan<byte> data,FontCollectionLimits limits,Action<long>? aggregateCharge=null)
     {
-        Validate(limits);this.limits=limits;
+        Validate(limits);this.limits=limits;this.aggregateCharge=aggregateCharge;
         if(data.Length>limits.MaxBytes)throw new InvalidDataException("Font collection byte budget exceeded.");
         if(data.Length<12)throw new InvalidDataException("Truncated font collection header.");
         bytes=data.ToArray();
@@ -85,7 +89,7 @@ public sealed class SfntFontCollection
     {
         if(l.MaxBytes is<1 or>128*1024*1024||l.MaxFaces is<1 or>256||l.MaxTablesPerFace is<1 or>256||l.MaxTableRecords is<1 or>65536||l.MaxExpandedBytes is<1 or>512*1024*1024||l.MaxWork is<1 or>2147483648)throw new ArgumentOutOfRangeException(nameof(l));
     }
-    private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("Font collection work budget exceeded.");work+=n;}
+    private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("Font collection work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
     private void Reserve(long n){if(n<0||n>limits.MaxExpandedBytes-expanded)throw new InvalidDataException("Font collection cumulative extraction/copy budget exceeded.");expanded+=n;}
     private static int Offset(uint n)=>n>int.MaxValue?throw new InvalidDataException("Font collection offset/length overflow."):(int)n;
     private void Range(int offset,int length){if(offset<0||length<0||(long)offset+length>bytes.Length)throw new InvalidDataException("Truncated font collection extent.");}
@@ -97,6 +101,10 @@ public sealed class SfntFontCollection
         {if(head&&i==8)continue;uint value=0;for(var j=0;j<4;j++)value=(value<<8)|(i+j<data.Length?data[i+j]:0u);sum=unchecked(sum+value);}return sum;
     }
     public static SfntFontCollection Load(ReadOnlySpan<byte> data,FontCollectionLimits? limits=null)=>new(data,limits??new());
+    /// <summary>Also charges every collection validation/copy operation to a caller aggregate budget,
+    /// including failed loads and extractions. The callback must reject before exceeding its limit.</summary>
+    public static SfntFontCollection Load(ReadOnlySpan<byte> data,FontCollectionLimits? limits,Action<long> aggregateCharge)
+    {ArgumentNullException.ThrowIfNull(aggregateCharge);return new(data,limits??new(),aggregateCharge);}
     /// <summary>Caller retains stream ownership. Reads from its current position, with actual byte bounds.</summary>
     public static SfntFontCollection Load(Stream input,FontCollectionLimits? limits=null)
     {

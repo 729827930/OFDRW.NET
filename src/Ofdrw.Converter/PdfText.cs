@@ -11,7 +11,7 @@ internal sealed record PdfTextRun(SfntFont Font,double Size,double HorizontalSca
 
 internal sealed class PdfFonts(PdfFile file, Action<long> charge)
 {
-    private readonly Dictionary<string,SfntFont> fonts=new(StringComparer.Ordinal);
+    private readonly HashSet<SfntFont> fonts=[];
     private readonly Dictionary<(SfntFont,ushort),GlyphOutline> outlines=[];
     private sealed record GlyphProgram(int Id,double Width,double XMin,double YMin,double XMax,double YMax);
     private readonly Dictionary<(SfntFont,ushort),GlyphProgram> programs=[];
@@ -24,7 +24,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
     internal IEnumerable<(string Name,int Id)> OutlineResources=>outlineForms.Values;
     internal IEnumerable<string> Notices()
     {
-        foreach(var font in fonts.Values)
+        foreach(var font in fonts)
         {
             var text=new StringBuilder();foreach(var id in new ushort[]{0,1,6,13,14})if(font.GetUnicodeName(id)is{}value)text.AppendLine($"name{id}: {value}");
             var declaration=font.GetUnicodeName(13)??"";
@@ -46,14 +46,13 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
     }
     internal PdfTextRun Layout(ResourceCatalog resources,XElement xml)
     {
-        var id=OfdId.Parse(xml.RequireAttribute("Font"));_=resources.GetFont(id);var path=resources.Get(id).DataPath;
-        if(path==null)throw new NotSupportedException("PDF text requires an embedded font; system fallback is unsupported.");
-        if(!fonts.TryGetValue(path,out var font))
+        var id=OfdId.Parse(xml.RequireAttribute("Font"));var font=resources.ResolveEmbeddedFont(id).Font;
+        if(!fonts.Contains(font))
         {
             if(fonts.Count>=32)throw new InvalidDataException("PDF font count limit exceeded.");
-            var bytes=resources.ReadFontData(id);fontBytes+=bytes.Length;if(fontBytes>64*1024*1024)throw new InvalidDataException("PDF font byte limit exceeded.");font=SfntFont.Load(bytes);
+            if(font.DataLength>64*1024*1024-fontBytes)throw new InvalidDataException("PDF font byte limit exceeded.");fontBytes+=font.DataLength;
             if(!font.CanEmbedOutlines || (font.EmbeddingFlags!.Value&0x0100)!=0)throw new NotSupportedException("PDF outline subsets require permitted OS/2 outline embedding and subsetting flags; caller must hold font rights.");
-            fonts.Add(path,font);
+            fonts.Add(font);
         }
         var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid PDF text size.");
         var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("PDF horizontal scale outside1e-6..100.");

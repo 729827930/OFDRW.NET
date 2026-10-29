@@ -1,0 +1,703 @@
+{
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/assets/font-loader-source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/assets/font-loader-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/synthetic.pdf",
+        "--flatten-annotations"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/assets/font-loader-source.ofd",
+        "1",
+        "400",
+        "320",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/synthetic.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/baseline54/edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/edited.ofd",
+        "2",
+        "260",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/baseline54/replace.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/replaced.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/repeated.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/case.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/family.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/unknown.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/cached-alias.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/fuzzy.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: No unique exact FontName/FamilyName match in embedded TTC/OTC collection; fallback and fuzzy replacement are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font selection names require at most4096 non-control Unicode characters.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.ofd",
+        "1",
+        "240",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/control.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font selection names require at most4096 non-control Unicode characters.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "0"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "2147483648"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Value was either too large or too small for an Int32.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/corrupt.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/corrupt.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Collection table checksum mismatch: CFF \n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/protected.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "260",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "environment": {
+    "PATH": "/workspace/OFDRW.NET/artifacts/local-increment-55/workflow-delivery/empty-path",
+    "DOTNET_ROOT": "/workspace/.toolchains/dotnet",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "LANG": "C.UTF-8"
+  },
+  "syntheticSelectedFaces": {
+    "fonts": [
+      {
+        "id": "1",
+        "Path": "Doc_0/Res/binary-1ea36b2f311d2c4754194770166d30f4cead2634b230855587c7b87465a4cc77.otf",
+        "FaceIndex": 0,
+        "postScriptName": "OfdrwSynthetic-Regula0",
+        "family": "OFDRW Synthetic",
+        "DataLength": 936,
+        "IsCff": false
+      },
+      {
+        "id": "2",
+        "Path": "Doc_0/Res/binary-1ea36b2f311d2c4754194770166d30f4cead2634b230855587c7b87465a4cc77.otf",
+        "FaceIndex": 1,
+        "postScriptName": "OfdrwSynthetic-Regula1",
+        "family": "OFDRW Synthetic",
+        "DataLength": 936,
+        "IsCff": false
+      }
+    ],
+    "usage": {
+      "Sources": 1,
+      "Faces": 2,
+      "InputBytes": 1892,
+      "DecodedBytes": 1872,
+      "Work": 21230,
+      "FailedSources": 0
+    }
+  },
+  "independentSynthetic": [
+    {
+      "face": 0,
+      "advance": 600,
+      "fontToolsLSBNormalizedBounds": [
+        20,
+        0,
+        520,
+        700
+      ],
+      "rawSourceWidth": 500
+    },
+    {
+      "face": 1,
+      "advance": 901,
+      "fontToolsLSBNormalizedBounds": [
+        20,
+        0,
+        820,
+        700
+      ],
+      "rawSourceWidth": 800
+    }
+  ],
+  "independentPDFDistinctWidths": [
+    600.0,
+    901.0,
+    1000.0,
+    1301.0
+  ],
+  "sourceSelection": {
+    "fonts": [
+      {
+        "id": "1",
+        "Path": "shared-cjk.otc",
+        "FaceIndex": 1,
+        "postScriptName": "OfdrwCollectionCJKTwo-Regular",
+        "family": "Ofdrw Collection CJK Two",
+        "DataLength": 118980,
+        "IsCff": true
+      },
+      {
+        "id": "2",
+        "Path": "shared-cjk.otc",
+        "FaceIndex": 0,
+        "postScriptName": "OfdrwCollectionCJKOne-Regular",
+        "family": "Ofdrw Collection CJK One",
+        "DataLength": 118980,
+        "IsCff": true
+      }
+    ],
+    "usage": {
+      "Sources": 1,
+      "Faces": 2,
+      "InputBytes": 217820,
+      "DecodedBytes": 237960,
+      "Work": 2537580,
+      "FailedSources": 0
+    }
+  },
+  "narrowSelection": {
+    "fonts": [
+      {
+        "id": "1",
+        "Path": "shared-cjk.otc",
+        "FaceIndex": 1,
+        "postScriptName": "OfdrwCollectionCJKTwo-Regular",
+        "family": "Ofdrw Collection CJK Two",
+        "DataLength": 118980,
+        "IsCff": true
+      },
+      {
+        "id": "2",
+        "Path": "shared-cjk.otc",
+        "FaceIndex": 0,
+        "postScriptName": "OfdrwCollectionCJKOne-Regular",
+        "family": "Ofdrw Collection CJK One",
+        "DataLength": 118980,
+        "IsCff": true
+      }
+    ],
+    "usage": {
+      "Sources": 1,
+      "Faces": 2,
+      "InputBytes": 217820,
+      "DecodedBytes": 237960,
+      "Work": 2537580,
+      "FailedSources": 0
+    }
+  },
+  "nativeCJKOriginalStrictZero": true,
+  "mergedSelection": {
+    "fonts": [
+      {
+        "id": "1",
+        "Path": "Doc_0/Res/binary-11654c166618ec17b6758f790ed92ee9758b18af5d690857da4194f029a8a1be.otc",
+        "FaceIndex": 1,
+        "postScriptName": "OfdrwCollectionCJKTwo-Regular",
+        "family": "Ofdrw Collection CJK Two",
+        "DataLength": 118980,
+        "IsCff": true
+      },
+      {
+        "id": "2",
+        "Path": "Doc_0/Res/binary-11654c166618ec17b6758f790ed92ee9758b18af5d690857da4194f029a8a1be.otc",
+        "FaceIndex": 0,
+        "postScriptName": "OfdrwCollectionCJKOne-Regular",
+        "family": "Ofdrw Collection CJK One",
+        "DataLength": 118980,
+        "IsCff": true
+      },
+      {
+        "id": "237",
+        "Path": "Doc_0/Res/binary-11654c166618ec17b6758f790ed92ee9758b18af5d690857da4194f029a8a1be.otc",
+        "FaceIndex": 1,
+        "postScriptName": "OfdrwCollectionCJKTwo-Regular",
+        "family": "Ofdrw Collection CJK Two",
+        "DataLength": 118980,
+        "IsCff": true
+      },
+      {
+        "id": "238",
+        "Path": "Doc_0/Res/binary-11654c166618ec17b6758f790ed92ee9758b18af5d690857da4194f029a8a1be.otc",
+        "FaceIndex": 0,
+        "postScriptName": "OfdrwCollectionCJKOne-Regular",
+        "family": "Ofdrw Collection CJK One",
+        "DataLength": 118980,
+        "IsCff": true
+      }
+    ],
+    "usage": {
+      "Sources": 1,
+      "Faces": 2,
+      "InputBytes": 217820,
+      "DecodedBytes": 237960,
+      "Work": 2538284,
+      "FailedSources": 0
+    }
+  },
+  "imageInteriors": {
+    "source": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ]
+    ],
+    "pdftocairo": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ]
+    ],
+    "pdftoppm": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ]
+    ]
+  },
+  "sourceNarrowEditedMergedPages": [
+    4,
+    8,
+    5,
+    12
+  ],
+  "nativeRotateMergeStrictZero": true,
+  "repeatedPDFBytesExact": true,
+  "scope": "Exact unique Unicode PS/family collection names only. No fuzzy/default/indexclamp/system/font replacement. Cached immutable font identity is owning reader + package path + selected face; all candidates must be supported. Standalone alias behavior retained."
+}

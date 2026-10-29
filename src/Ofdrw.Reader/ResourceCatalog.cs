@@ -14,6 +14,7 @@ public sealed class ResourceCatalog
     private readonly ResourceCatalog? basis;
     private readonly Func<string, byte[]> readPart;
     private readonly ResourceBudget budget;
+    private readonly EmbeddedFontCache fonts;
     private IReadOnlyList<ResolvedResource>? effective;
     public IReadOnlyList<ResolvedResource> Resources
     {
@@ -26,11 +27,12 @@ public sealed class ResourceCatalog
         }
     }
 
-    internal ResourceCatalog(IEnumerable<string> paths, Func<string, ResourceDocument> loadDocument, Func<string, byte[]> readPart, ResourceBudget budget, ResourceCatalog? basis = null)
+    internal ResourceCatalog(IEnumerable<string> paths, Func<string, ResourceDocument> loadDocument, Func<string, byte[]> readPart, ResourceBudget budget, EmbeddedFontCache fonts, ResourceCatalog? basis = null)
     {
         this.basis = basis;
         this.readPart = readPart;
         this.budget = budget;budget.Catalog();
+        this.fonts = fonts;
         foreach (var path in paths)
         {
             var document = loadDocument(path);
@@ -58,6 +60,13 @@ public sealed class ResourceCatalog
     public MediaResource GetMedia(OfdId id) => Get(id).Descriptor.Media ?? throw new InvalidDataException($"Resource {id} is not multimedia.");
     public byte[] ReadData(OfdId id) => readPart(Get(id).DataPath ?? throw new InvalidOperationException($"Resource {id} references no embedded binary data."));
     public byte[] ReadFontData(OfdId id) { _ = GetFont(id); return ReadData(id); }
+    /// <summary>Standalone fonts retain existing descriptor-alias semantics. Collections require
+    /// a unique exact FontName, then FamilyName match against Unicode PS/family names. No fallback.</summary>
+    public ResolvedEmbeddedFont ResolveEmbeddedFont(OfdId id)
+    {
+        var descriptor=GetFont(id);var path=Get(id).DataPath??throw new NotSupportedException("Font requires embedded data; system fallback is unsupported.");
+        return fonts.Load(path,descriptor.FontName,descriptor.FamilyName);
+    }
     public byte[] ReadImageData(OfdId id)
     {
         if (!string.Equals(GetMedia(id).Type, "Image", StringComparison.OrdinalIgnoreCase))

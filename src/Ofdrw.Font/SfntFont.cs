@@ -18,6 +18,8 @@ public sealed partial class SfntFont
     private readonly int cmapOffset;
     private readonly int cmapLength;
     private readonly int cmapCount;
+    /// <summary>Owned standalone SFNT byte length, for caller aggregate cache budgets.</summary>
+    public int DataLength => bytes.Length;
     public ushort UnitsPerEm { get; }
     public ushort GlyphCount { get; }
     public short Ascender { get; }
