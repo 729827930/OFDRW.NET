@@ -51,15 +51,24 @@ public sealed record GraphicStyle(AffineMatrix? Transform = null, OfdId? DrawPar
     double? LineWidth = null, byte? Alpha = null, bool? Visible = null, ClipSet? Clips = null,
     OfdColor? FillColor = null, OfdColor? StrokeColor = null)
 {
+    public string? Cap {get;init;}
+    public string? Join {get;init;}
+    public IReadOnlyList<double>? DashPattern {get;init;}
+    public double? DashOffset {get;init;}
+    public double? MiterLimit {get;init;}
     internal void Apply(XElement element)
     {
         DrawParameter?.Validate();
         if (LineWidth is { } width && (!double.IsFinite(width) || width < 0)) throw new ArgumentOutOfRangeException(nameof(LineWidth));
+        new DrawingParameterDefinition(LineWidth:LineWidth,Cap:Cap,Join:Join,DashPattern:DashPattern,DashOffset:DashOffset,MiterLimit:MiterLimit).Validate();
         element.SetAttributeValue("CTM", Transform?.ToString());
         element.SetAttributeValue("DrawParam", DrawParameter?.ToString());
         element.SetAttributeValue("LineWidth", LineWidth is { } line ? OfdXml.Number(line) : null);
         element.SetAttributeValue("Alpha", Alpha);
         element.SetAttributeValue("Visible", Visible is { } visible ? XmlConvert.ToString(visible) : null);
+        if(Cap!=null)element.SetAttributeValue("Cap",Cap);if(Join!=null)element.SetAttributeValue("Join",Join);
+        if(DashPattern!=null)element.SetAttributeValue("DashPattern",string.Join(' ',DashPattern.Select(OfdXml.Number)));
+        if(DashOffset is{}offset)element.SetAttributeValue("DashOffset",OfdXml.Number(offset));if(MiterLimit is{}miter)element.SetAttributeValue("MiterLimit",OfdXml.Number(miter));
         if (Clips is not null) { element.Element(OfdXml.Namespace + "Clips")?.Remove(); element.Add(Clips.ToXml()); }
         if (FillColor is not null) { element.Element(OfdXml.Namespace + "FillColor")?.Remove(); element.Add(FillColor.ToXml("FillColor")); }
         if (StrokeColor is not null) { element.Element(OfdXml.Namespace + "StrokeColor")?.Remove(); element.Add(StrokeColor.ToXml("StrokeColor")); }
@@ -72,7 +81,9 @@ public sealed record GraphicStyle(AffineMatrix? Transform = null, OfdId? DrawPar
         e.Attribute("Visible") is { } visible ? XmlConvert.ToBoolean(visible.Value) : null,
         e.Element(OfdXml.Namespace + "Clips") is { } clips ? new ClipSet(clips) : null,
         e.Element(OfdXml.Namespace + "FillColor") is { } fill ? OfdColor.Parse(fill) : null,
-        e.Element(OfdXml.Namespace + "StrokeColor") is { } stroke ? OfdColor.Parse(stroke) : null);
+            e.Element(OfdXml.Namespace + "StrokeColor") is { } stroke ? OfdColor.Parse(stroke) : null)
+        {Cap=(string?)e.Attribute("Cap"),Join=(string?)e.Attribute("Join"),DashPattern=e.Attribute("DashPattern")is{}dash?DrawingParameterDefinition.ParseDashPattern(dash.Value):null,
+            DashOffset=e.Attribute("DashOffset")is{}offset?OfdXml.ParseNumber(offset.Value):null,MiterLimit=e.Attribute("MiterLimit")is{}miter?OfdXml.ParseNumber(miter.Value):null};
 }
 
 public sealed record RgbColor(byte Red, byte Green, byte Blue, byte Alpha = 255)

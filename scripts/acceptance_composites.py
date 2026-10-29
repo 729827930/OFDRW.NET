@@ -186,7 +186,7 @@ try:
  bad('nested-self-cycle',respath,lambda x:nested(unit_element(x)))
  def action(u):ET.SubElement(u.find(q+'Content')[0],q+'Actions')
  bad('child-action',respath,lambda x:action(unit_element(x)))
- for label,fn in [('wrapper-alpha',lambda w:w.set('Alpha','128')),('wrapper-alpha-zero',lambda w:w.set('Alpha','0')),('wrapper-skew',lambda w:w.set('CTM','1 .1 0 1 0 0')),('wrapper-singular',lambda w:w.set('CTM','0 0 0 1 0 0')),('wrapper-missing-resource',lambda w:w.set('ResourceID','900001')),('wrapper-wrong-kind',lambda w:w.set('ResourceID',unit.find(q+'Content/'+q+'ImageObject').attrib['ResourceID'])),('wrapper-style',lambda w:w.set('LineWidth','1'))]:bad(label,tplpath,lambda x,fn=fn:fn(next(x.iter(q+'CompositeObject'))))
+ for label,fn in [('wrapper-alpha',lambda w:w.set('Alpha','128')),('wrapper-alpha-zero',lambda w:w.set('Alpha','0')),('wrapper-skew',lambda w:w.set('CTM','1 .1 0 1 0 0')),('wrapper-singular',lambda w:w.set('CTM','0 0 0 1 0 0')),('wrapper-missing-resource',lambda w:w.set('ResourceID','900001')),('wrapper-wrong-kind',lambda w:w.set('ResourceID',unit.find(q+'Content/'+q+'ImageObject').attrib['ResourceID'])),('wrapper-invalid-line',lambda w:w.set('LineWidth','-1'))]:bad(label,tplpath,lambda x,fn=fn:fn(next(x.iter(q+'CompositeObject'))))
  run(['create-composite',work/'created.ofd',font],expected=1);run(['convert-pdf',source,work/'source.pdf','--flatten-annotations','--embed-attachments'],expected=1)
  # A plain composite-only package must still validate aggregate output expansion after repeated page copies.
  budget=dict(parts);bdoc=ET.fromstring(budget[dp]);common=bdoc.find(q+'CommonData')

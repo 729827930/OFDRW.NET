@@ -1,0 +1,146 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstream": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "bytes": 2343,
+      "sha256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "bytes": 15345,
+      "sha256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java",
+      "bytes": 12026,
+      "sha256": "bbfd7a520e7840200eabf39ef3f27d2f382d5a862e4aac45f3b1f9a6b28457e6"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_Color.java",
+      "bytes": 8775,
+      "sha256": "25ecbe446ba751d00a9bfce318319c48b1a0ded48eeb9ef0d99c367559beafe4"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/image/CT_Image.java",
+      "bytes": 4079,
+      "sha256": "9b04ea7e8430555a5a4fc89cf2634e91c8018d3ea06a5c17db33d01339395dfc"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/graph/pathObj/CT_Path.java",
+      "bytes": 6645,
+      "sha256": "8a10d2f280d9780f3c8f5eef4cad3430c886b9048573b662784b63c34ab1e829"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "bytes": 100822,
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "bytes": 10890,
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/DrawParamResolver.java",
+      "bytes": 10327,
+      "sha256": "2dd4c30c9c5a433aa020b6a1f1dcbe8ec34cf8f87bf1e6e142d7dc50b77e6f01"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/renderer/Graphics2DRenderer.java",
+      "bytes": 32679,
+      "sha256": "d7d1f70c959f0f43cb47a645e5fef25bf5d042a6870be3629858a40e4a86eff6"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "bytes": 50638,
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0"
+    },
+    {
+      "path": "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+      "bytes": 4331919,
+      "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+    }
+  ],
+  "productReadOnlySnapshots": [
+    {
+      "path": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "bytes": 33397,
+      "sha256": "9c4ca5ba29aeed5b4f188899ad895aee194ebfd58c55ea0f1447224bc1bbbb6d"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfExporter.cs",
+      "bytes": 33739,
+      "sha256": "11745776aab8c6133486c8967b097fe0a1188ebecbc2fdf1801ba8e7bb142df0"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Composites.cs",
+      "bytes": 18468,
+      "sha256": "73c65dc0174fb5a083b1d685b4651aefa563e96414e4e4860b57787a8b983197"
+    },
+    {
+      "path": "src/Ofdrw.Core/Colors.cs",
+      "bytes": 8481,
+      "sha256": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a"
+    }
+  ],
+  "oldControlInputs": [
+    {
+      "path": "artifacts/local-increment-35/independent/raw-colour.json",
+      "bytes": 2600,
+      "sha256": "e72a940a7f2060cc25fb96c4dc388a7e91fe004a2dd8ff2cc0edab99faee044b"
+    },
+    {
+      "path": "artifacts/local-increment-35/independent/probe-source/raw_colour_pdf.py",
+      "bytes": 3347,
+      "sha256": "6006177e49c852e353137768994d99996cb2ba43221b5070bfa0d915307e407a"
+    },
+    {
+      "path": "artifacts/local-increment-35/independent/raw-colour/independent.pdf",
+      "bytes": 1147,
+      "sha256": "abbad94859fc775457eea38b406a69a694cf2ff6e61f3fc3598f5eaa6114536c"
+    },
+    {
+      "path": "artifacts/local-increment-35/independent/raw-colour/pdftocairo.png",
+      "bytes": 770,
+      "sha256": "73303e9ed7a047043d5f26910f942a04317dcc26e6891f34e4415a4314e558aa"
+    },
+    {
+      "path": "artifacts/local-increment-35/independent/raw-colour/pdftoppm.png",
+      "bytes": 757,
+      "sha256": "e38e240b31aaad496d4e01fedad1e8b5968a02a193958162f495c7fe3de02af5"
+    }
+  ],
+  "ownArtifacts": [
+    {
+      "path": "analyze_precision.py",
+      "bytes": 10077,
+      "sha256": "2d5390c43794a2d8caf2f7638f0a85bbd5597e69fdb72df2556d586fb3c56cfa"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 1420,
+      "sha256": "a36e6a5b0b8eb9292bcef5db90ef91e3a88d60cc4fa58d5e7462ffc1e49559b7"
+    },
+    {
+      "path": "mapping-recommendations.json",
+      "bytes": 7923,
+      "sha256": "c1ee6f1f939390bc7309151155f2f26fb1539100d0ba89d5265c5df4afcf8820"
+    },
+    {
+      "path": "precision-analysis.json",
+      "bytes": 3802,
+      "sha256": "82c1f64a9f3e56502ae471ff9afd5891ebce4fcc069b2fe7b088d43eea6183c9"
+    },
+    {
+      "path": "report.md",
+      "bytes": 8893,
+      "sha256": "d5b19e87a8e897f81241d347f0e7690d18bbb39366dc070d3e8f29ca937fc496"
+    },
+    {
+      "path": "source-evidence.json",
+      "bytes": 9454,
+      "sha256": "20978a63be8585308d86bb232f7638b5d0be973011123fa66f25f1581fb6bb24"
+    }
+  ]
+}

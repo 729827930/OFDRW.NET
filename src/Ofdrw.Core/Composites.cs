@@ -81,9 +81,10 @@ public sealed class CompositeGraphicUnit
     public static CompositeXmlCost ValidateInstance(GraphicObject owner,OfdId? layerDrawParameter=null)
     {
         if(owner.Name!=OfdXml.Namespace+"CompositeObject")throw new InvalidDataException("Expected CompositeObject.");
-        var cost=owner.CompositeCost;var e=owner.ToXml();Check(e,"ID Boundary ResourceID CTM Alpha Visible","Clips");OfdNavigation.Unique(e,"Clips");
+        var cost=owner.CompositeCost;var e=owner.ToXml();Check(e,"ID Boundary ResourceID CTM Alpha Visible DrawParam LineWidth Cap Join DashPattern DashOffset MiterLimit","Clips");OfdNavigation.Unique(e,"Clips");
         _=OfdId.Parse(e.RequireAttribute("ID"));_=OfdId.Parse(e.RequireAttribute("ResourceID"));OfdObjectLink.ValidateBoundary(Box.Parse(e.RequireAttribute("Boundary")));
         layerDrawParameter?.Validate(); // Reader validates the actual document-scoped dependency closure.
+        var style=owner.Style;style.DrawParameter?.Validate();new DrawingParameterDefinition(LineWidth:style.LineWidth,Cap:style.Cap,Join:style.Join,DashPattern:style.DashPattern,DashOffset:style.DashOffset,MiterLimit:style.MiterLimit).Validate();
         if(e.Attribute("Alpha")is{}alpha&&byte.Parse(alpha.Value,System.Globalization.CultureInfo.InvariantCulture)!=255)throw new NotSupportedException("Composite group opacity is unsupported; wrapper Alpha must be255.");
         if(e.Attribute("Visible")is{}visible)_=XmlConvert.ToBoolean(visible.Value);
         var matrix=owner.Style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
@@ -113,8 +114,17 @@ public sealed class CompositeGraphicUnit
         }
     }
     /// <summary>Conservative projected clone cost used before allocating an expanded instance.</summary>
-    public CompositeXmlCost ExpansionCost(CompositeXmlCost owner)=>new(checked(4*(Cost.Nodes+Objects.Count*(owner.Nodes+32))),checked(4*(Cost.Characters+Objects.Count*(owner.Characters+2048))));
+    public CompositeXmlCost ExpansionCost(CompositeXmlCost owner)=>new(checked(4*(Cost.Nodes+owner.Nodes+Objects.Count*(owner.Nodes+32))),checked(4*(Cost.Characters+owner.Characters+Objects.Count*(owner.Characters+2048))));
     public IReadOnlyList<GraphicObject> Expand(GraphicObject owner,OfdId? layerDrawParameter=null)
+    {
+        var style=owner.Style;
+        if(style.DrawParameter!=null||style.LineWidth!=null||style.Cap!=null||style.Join!=null||style.DashPattern!=null||style.DashOffset!=null||style.MiterLimit!=null)
+            throw new NotSupportedException("Styled Composite expansion requires its scoped parent context; use the reader's renderable sequence.");
+        return ExpandGeometry(owner,layerDrawParameter);
+    }
+    /// <summary>Placed geometry only. The caller must retain the separately resolved
+    /// wrapper style context; this method alone is not a rendered style projection.</summary>
+    public IReadOnlyList<GraphicObject> ExpandGeometry(GraphicObject owner,OfdId? layerDrawParameter=null)
     {
         var estimate=ExpansionCost(ValidateInstance(owner,layerDrawParameter));if(estimate.Nodes>100000||estimate.Characters>4*1024*1024)throw new InvalidDataException("One expanded composite exceeds bounded clone work.");
         var outer=owner.Boundary!.Value;var parent=owner.Style.Transform??AffineMatrix.Identity;var root=owner.ToXml();var visible=root.Attribute("Visible")is not{}v||XmlConvert.ToBoolean(v.Value);var result=new List<GraphicObject>();

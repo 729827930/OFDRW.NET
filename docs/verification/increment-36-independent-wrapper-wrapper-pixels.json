@@ -1,0 +1,421 @@
+{
+  "passed": true,
+  "selectedInteriorAssertions": 18,
+  "actualPDFPaints": [
+    [
+      [
+        255,
+        0,
+        0
+      ],
+      0.7843137254901961
+    ],
+    [
+      [
+        255,
+        0,
+        0
+      ],
+      0.7843137254901961
+    ],
+    [
+      [
+        10,
+        20,
+        30
+      ],
+      0.5019607843137255
+    ],
+    [
+      [
+        0,
+        255,
+        0
+      ],
+      0.5019607843137255
+    ],
+    [
+      [
+        0,
+        255,
+        0
+      ],
+      0.5019607843137255
+    ],
+    [
+      [
+        10,
+        20,
+        30
+      ],
+      0.5019607843137255
+    ]
+  ],
+  "actualPDFPaintsMatchPerInstanceParentAndLeafStyles": true,
+  "centres": [
+    {
+      "backend": "native",
+      "xMM": 10,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "native",
+      "xMM": 25,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "native",
+      "xMM": 40,
+      "yMM": 10,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "native",
+      "xMM": 10,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "native",
+      "xMM": 25,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "native",
+      "xMM": 40,
+      "yMM": 30,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 10,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 25,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 40,
+      "yMM": 10,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 10,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 25,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "cairo",
+      "xMM": 40,
+      "yMM": 30,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 10,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 25,
+      "yMM": 10,
+      "expected": [
+        255,
+        55,
+        55
+      ],
+      "actual": [
+        255,
+        55,
+        55
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 40,
+      "yMM": 10,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 10,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 25,
+      "yMM": 30,
+      "expected": [
+        127,
+        255,
+        127
+      ],
+      "actual": [
+        127,
+        255,
+        127
+      ],
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "backend": "splash",
+      "xMM": 40,
+      "yMM": 30,
+      "expected": [
+        132,
+        137,
+        142
+      ],
+      "actual": [
+        132,
+        137,
+        142
+      ],
+      "tolerance": 0,
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/wrapper-source.ofd",
+        "1",
+        "240",
+        "180",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/native.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/packaged/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/wrapper-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/wrapper.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/wrapper.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/cairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/wrapper.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-36/independent/wrapper/splash"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "sourceSHA256": "4d3429c651f992645977a43e596385714692d0893de998b16f0954940ad25300",
+  "geometryPurpose": "Selected exact filled interiors only; not a fullbuffer mask/edge gate",
+  "fullLibraryVisualAcceptancePassed": false
+}

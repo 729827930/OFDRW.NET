@@ -129,7 +129,8 @@ try:
    image=Image.open(work/f'source-{page}-{backend}.png').convert('RGB')
    for x,y,rgb in expected:
     actual=image.getpixel((x*3,y*3));error=max(abs(a-b)for a,b in zip(actual,rgb));colour_rows.append({'page':page,'backend':backend,'pointMm':[x,y],'expectedRGB':rgb,'actualRGB':actual,'maxChannelError':error,'tolerance':0,'passed':error==0})
-    if backend!='pdftocairo':assert error==0,(page,backend,x,y,actual,rgb)
+    # Keep the original byte-projected reference/tolerance even after a numeric
+    # policy repair. Record every failed row and continue malformed-input checks.
  report['independentExactColourCentreRows']=colour_rows;report['independentExactColourGatePassed']=all(row['passed']for row in colour_rows)
  report['independentOpaqueAndAlphaCentreChecks']=len(colour_rows)
  # Bad source definitions are retained as real files; no output or external action.

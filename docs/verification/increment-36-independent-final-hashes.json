@@ -1,0 +1,694 @@
+{
+  "phase": 36,
+  "runtimeCohort": "artifacts/local-increment-36/packaged-guarded/published",
+  "runtimeSourceFiles": [
+    {
+      "path": "samples/Ofdrw.Cli/AnnotationCommands.cs",
+      "bytes": 10289,
+      "sha256": "5a19eeee6fc6af2e16950033e5519073772a2fd7d1fcbe67d0c10d3848f3f0aa"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/AttachmentCommands.cs",
+      "bytes": 4402,
+      "sha256": "653105a1b7791635dda20d9cd14099509e916fc029ddd337d8f1df18e6267bb5"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/CompositeCommands.cs",
+      "bytes": 4523,
+      "sha256": "d4cb3cf1823cda36d1c172057a74333744ed0fdace9cef1723d538f9650dad9f"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/EditCommands.cs",
+      "bytes": 10952,
+      "sha256": "9e62beb541d73121d49dbd8b703c31c7054378d874a013a3d8c23f7d9949998b"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/LinkCommands.cs",
+      "bytes": 7303,
+      "sha256": "c8c6958541befdf254087c6f2103f62071d8910aeb8027a8b5aeef5ad3771382"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/NavigationCommands.cs",
+      "bytes": 3685,
+      "sha256": "ae0739e8ed1fdc4401e4dd1fdfdfc524a6e3df1a098055c90205751525443385"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/PageBlockCommands.cs",
+      "bytes": 4984,
+      "sha256": "9814720cab1cb339e7475ace514b08178b9c38cd4b746959b22d4256d6a8079c"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/PrecisionCommands.cs",
+      "bytes": 4477,
+      "sha256": "8ced73631a6d0992094a9418b4217b32ada6856bd7d9bfc3214c7d22a43d9337"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/Program.cs",
+      "bytes": 22042,
+      "sha256": "b546449f9620ddfdc742237f5612b0979cc980adc860a249390befb6ee57a23e"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/RichCommands.cs",
+      "bytes": 3265,
+      "sha256": "dda5c81769ef135e15009e4fc90b5c6499e84add531837230de36111a5224c8a"
+    },
+    {
+      "path": "samples/Ofdrw.Cli/StyleCommands.cs",
+      "bytes": 4597,
+      "sha256": "43688bc09174cf2f2a525289efedee0d22acd4fbdbca5dc04f91ab7b06ff7c8c"
+    },
+    {
+      "path": "src/Ofdrw.Converter/JpegImageInfo.cs",
+      "bytes": 477,
+      "sha256": "1bfc97477c8607140baf45ce155c95a64c0a4f9ae2bf6c1f2b3ccd61d19a3b07"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfAttachments.cs",
+      "bytes": 3724,
+      "sha256": "9ecd96c3d64d22b2ff612fa1298080982e3eb6e43bdf93a4aa3341e58a11524f"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfExporter.cs",
+      "bytes": 33739,
+      "sha256": "11745776aab8c6133486c8967b097fe0a1188ebecbc2fdf1801ba8e7bb142df0"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfFile.cs",
+      "bytes": 4336,
+      "sha256": "c3067b54b9cc11a071674cebe83ee03eab70caa15a3d8715d120eb30283b1808"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfNavigation.cs",
+      "bytes": 3439,
+      "sha256": "f646d4f6e283b72d30d481213a73da4c1b56a092504bf9d8b0487bd1092224cc"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfObjectLinks.cs",
+      "bytes": 1440,
+      "sha256": "90bbd2a95227e6a6d57f9d99ad18a7729bddf5e2bd86caba1f815b1d3816b4b5"
+    },
+    {
+      "path": "src/Ofdrw.Converter/PdfText.cs",
+      "bytes": 13036,
+      "sha256": "8026e276fdd0ebf52f26930ee508999579df147951052d842a7c2e7633d5addc"
+    },
+    {
+      "path": "src/Ofdrw.Core/AnnotationAppearances.cs",
+      "bytes": 9680,
+      "sha256": "918b0c16e6d89be31d6eb1f05c52ed6f7bfdbfd31676569ea245cae79dcbf0d1"
+    },
+    {
+      "path": "src/Ofdrw.Core/Annotations.cs",
+      "bytes": 12757,
+      "sha256": "1b792179027ed0a4a081969000da78f9c9cac03281e9c3b5d10371f188a1e36c"
+    },
+    {
+      "path": "src/Ofdrw.Core/Attachments.cs",
+      "bytes": 5166,
+      "sha256": "d434f57b0b52f6aeab22ea77550b334397d36fc32b3e8e756b22cf8db81da205"
+    },
+    {
+      "path": "src/Ofdrw.Core/BasicTypes.cs",
+      "bytes": 1928,
+      "sha256": "49cfef2870b06241e6d4ae724609ecc7a6af6296440c2a422ff01ad72a46dfb4"
+    },
+    {
+      "path": "src/Ofdrw.Core/Clipping.cs",
+      "bytes": 7944,
+      "sha256": "98afba42f58311a19c8160e8167b5d009b7a146d85f553d6c5ca118cbdc76f6b"
+    },
+    {
+      "path": "src/Ofdrw.Core/Colors.cs",
+      "bytes": 8481,
+      "sha256": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a"
+    },
+    {
+      "path": "src/Ofdrw.Core/Composites.cs",
+      "bytes": 14567,
+      "sha256": "7c214230397f220b470d5b03e98de46c542a9bae48f5a784f78b4c2a52fb154d"
+    },
+    {
+      "path": "src/Ofdrw.Core/DepthLimitedXmlReader.cs",
+      "bytes": 2378,
+      "sha256": "d846937c37dcc46d36f3c62349a36c810a93fe5661c2abe1bad2a3b8421f2211"
+    },
+    {
+      "path": "src/Ofdrw.Core/DocumentModels.cs",
+      "bytes": 9168,
+      "sha256": "3f6aec0e50e29bcb37fc23fcabf0d39ea77a8def429f1c2d6a8cbb8cab138f8f"
+    },
+    {
+      "path": "src/Ofdrw.Core/DrawingParameters.cs",
+      "bytes": 4003,
+      "sha256": "e71024407ec02c416c1ab5d6e026c3cd53747d771999f4442e93e51f8d01ac2f"
+    },
+    {
+      "path": "src/Ofdrw.Core/Geometry.cs",
+      "bytes": 3757,
+      "sha256": "1068df59e477659af9ee05dcbfa59f6bc88bb36d4729b2e587ab4ad2ee38fd09"
+    },
+    {
+      "path": "src/Ofdrw.Core/Graphics.cs",
+      "bytes": 9820,
+      "sha256": "47122c488a4c1742dd1259aaba61e10c79c78f4dd006f0f5068ecef9ee9a9de1"
+    },
+    {
+      "path": "src/Ofdrw.Core/GroupedAnnotations.cs",
+      "bytes": 7216,
+      "sha256": "761f72f80c04a1a92f2dd2e574bd1ee40c933d01b1c819ef4f92093b025cbab4"
+    },
+    {
+      "path": "src/Ofdrw.Core/LinkRegion.cs",
+      "bytes": 4010,
+      "sha256": "3ced088c3a1a711a8c615dbe72e9423bb768ea2df6cf191582ae85b9e859e3fe"
+    },
+    {
+      "path": "src/Ofdrw.Core/Navigation.cs",
+      "bytes": 10781,
+      "sha256": "a1cbdc4ea26fc4d1d428e9bfa582d77fa1f91e7ecbf1eb35bd302ce617d909eb"
+    },
+    {
+      "path": "src/Ofdrw.Core/ObjectLinks.cs",
+      "bytes": 6724,
+      "sha256": "70e41002e297a4f91240feecd6c58e6c52e62814041de4826c955a6eca20c43f"
+    },
+    {
+      "path": "src/Ofdrw.Core/OfdParsingOptions.cs",
+      "bytes": 1756,
+      "sha256": "9c7947424ee4e1f659a59fa43ddcc35ba9639619a160e3bf4c98491a18194162"
+    },
+    {
+      "path": "src/Ofdrw.Core/OfdXml.cs",
+      "bytes": 4490,
+      "sha256": "f3f9e648c644635249563772430426e691d7ec80a539b8db7af87524d910513a"
+    },
+    {
+      "path": "src/Ofdrw.Core/OpacityMath.cs",
+      "bytes": 859,
+      "sha256": "1e997a05e0c19fb345380c127d25ebf071ce2cf9a56d3c4350ffac96272a9c6b"
+    },
+    {
+      "path": "src/Ofdrw.Core/PageBlocks.cs",
+      "bytes": 9212,
+      "sha256": "956472f2e0b808be1ab640f9da486ade9a29ec0f0622cb3c180ccb4a6be891a4"
+    },
+    {
+      "path": "src/Ofdrw.Core/PageModels.cs",
+      "bytes": 8532,
+      "sha256": "33a55988e5bae38e8f597681962345ccecdc102a1fbfaee7f2d26718a554ce22"
+    },
+    {
+      "path": "src/Ofdrw.Core/PathGeometry.cs",
+      "bytes": 3915,
+      "sha256": "b27036e0cdab163c0ad3bf105dce1e1c218da8cee043e3fd5b8f52b43790c569"
+    },
+    {
+      "path": "src/Ofdrw.Core/ResourceModels.cs",
+      "bytes": 4535,
+      "sha256": "34fcf2520b78bccea7bad9c9c9ea69b651e2e030def6192d3498798ea7db8f1e"
+    },
+    {
+      "path": "src/Ofdrw.Core/TextAnnotations.cs",
+      "bytes": 12110,
+      "sha256": "41e5522e830e964bc4f7fb3b44a79918b7f334ba927140cc703a965b68366291"
+    },
+    {
+      "path": "src/Ofdrw.Core/XmlSnapshot.cs",
+      "bytes": 2259,
+      "sha256": "7887c7642a0e1990afe36eba747f008e416b755c1c15faeed3497ea330c36344"
+    },
+    {
+      "path": "src/Ofdrw.Font/CffOutlines.cs",
+      "bytes": 18073,
+      "sha256": "e5acaf6db77f60a9b6260666cab0576a0ff38b3d6b6f4bf06c6e02c3d7eae47b"
+    },
+    {
+      "path": "src/Ofdrw.Font/Outlines.cs",
+      "bytes": 9726,
+      "sha256": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7"
+    },
+    {
+      "path": "src/Ofdrw.Font/SfntFont.cs",
+      "bytes": 15279,
+      "sha256": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029"
+    },
+    {
+      "path": "src/Ofdrw.Font/SimpleShaping.cs",
+      "bytes": 13746,
+      "sha256": "f0db21bdd5f207f2f07f8075db37d757eb29c5e5bfe71d9ca68423b98409afee"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PageRasterizer.cs",
+      "bytes": 33757,
+      "sha256": "bd0ae527c068d48a94d448e514cf34d7e68ad417c97d3a8f99c240402c632555"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PngImage.cs",
+      "bytes": 382,
+      "sha256": "04e7d7ae37a0a954525b94497baf5b2ad7e8707403275a4425a3f3b9f5c4bf7d"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/PolygonRasterizer.cs",
+      "bytes": 4936,
+      "sha256": "60ecc25cfedfb4e2593f7bbcdfc46ceda02dba5852784e70907552fda75117f0"
+    },
+    {
+      "path": "src/Ofdrw.Graphics/StrokeGeometry.cs",
+      "bytes": 11292,
+      "sha256": "20c972f42556470633023c38e0744dc8a814ee37349672f2ce8770e2017e1824"
+    },
+    {
+      "path": "src/Ofdrw.Imaging/IccRgbProfile.cs",
+      "bytes": 7790,
+      "sha256": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252"
+    },
+    {
+      "path": "src/Ofdrw.Imaging/JpegDecoder.cs",
+      "bytes": 18964,
+      "sha256": "41fc75861939fe8e967d2a0279938b43adf5d76d443146091927a75ce44de04d"
+    },
+    {
+      "path": "src/Ofdrw.Imaging/JpegImageInfo.cs",
+      "bytes": 10687,
+      "sha256": "7086da286d608de6475fd508a2e9f7560d5a5ea7792d98ad10c732375f9a5ab1"
+    },
+    {
+      "path": "src/Ofdrw.Imaging/PngImage.cs",
+      "bytes": 6130,
+      "sha256": "f85e85e9a03378bed4e0f43a2b86e5442a09cef7df4c0cd7ab34f17b596b9aec"
+    },
+    {
+      "path": "src/Ofdrw.Layout/FlowDocument.cs",
+      "bytes": 23097,
+      "sha256": "e25409b7797c3cd1a1d4e00e1fb972071198134374f1d28e7f9e6e15bc917a95"
+    },
+    {
+      "path": "src/Ofdrw.Layout/RichFlow.cs",
+      "bytes": 7991,
+      "sha256": "c70af367f54b7dc9fdb5cf76aff2feea4efe8a65d731384ef9e030a0af8a1c72"
+    },
+    {
+      "path": "src/Ofdrw.Packaging/AssemblyInfo.cs",
+      "bytes": 86,
+      "sha256": "618ce7570d5fcbe946a634350626d0e89d13139171c642c8d1fecdd02c801b33"
+    },
+    {
+      "path": "src/Ofdrw.Packaging/OfdPackage.cs",
+      "bytes": 6673,
+      "sha256": "b26344c80e51632a3ce27bb018f24b54b4486a985da34e92edfa4fe0d6052d60"
+    },
+    {
+      "path": "src/Ofdrw.Packaging/OfdPackageBuilder.cs",
+      "bytes": 1954,
+      "sha256": "d91fcfe9d302938a0c999a3a0999a2314cae8411fed989b67454dfa321584cd2"
+    },
+    {
+      "path": "src/Ofdrw.Packaging/PackagePath.cs",
+      "bytes": 2360,
+      "sha256": "cbd6f2c5daf38beaa83da46147c72a8cb7068f0587a92f177b033c7803b10b3c"
+    },
+    {
+      "path": "src/Ofdrw.Packaging/ZipDirectoryGuard.cs",
+      "bytes": 3071,
+      "sha256": "102ce81b01eca2018c3aedde846b5521394fe7107aa6cf57672ce66ed012a8e1"
+    },
+    {
+      "path": "src/Ofdrw.Reader/AnnotationImages.cs",
+      "bytes": 2367,
+      "sha256": "3e29c9f93e8417c5540e0b350822640699bcd42118016e5104e6f822170d1085"
+    },
+    {
+      "path": "src/Ofdrw.Reader/AnnotationTexts.cs",
+      "bytes": 5046,
+      "sha256": "6c021156bb511ec32f719bd32da068591ae202fb4698a9421974876559f49da4"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Annotations.cs",
+      "bytes": 14946,
+      "sha256": "11834ee569fdeae2739e199ab42ba5c6eecd6a48d5c0539ac83e32c8d0eca19a"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Attachments.cs",
+      "bytes": 3631,
+      "sha256": "58e60dce0b3bf30de098c1f8076ee1bffb90f61678293eaaaa7a01a836e45d55"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Composites.cs",
+      "bytes": 18752,
+      "sha256": "98a122bebd9e64e0a950b6b13c5140fdcea6f1cb2f66aef9393918d73a632647"
+    },
+    {
+      "path": "src/Ofdrw.Reader/Navigation.cs",
+      "bytes": 4021,
+      "sha256": "829e187566fe98b20943abba2e6e982ff66b556d55fc3f93381ae0e35517a5db"
+    },
+    {
+      "path": "src/Ofdrw.Reader/ObjectLinks.cs",
+      "bytes": 6927,
+      "sha256": "3b4e255be512a0917853ce3dea99bbc5d43ffdd6442dc977f253163a9b067556"
+    },
+    {
+      "path": "src/Ofdrw.Reader/OfdReader.cs",
+      "bytes": 19785,
+      "sha256": "0e95f4d39b57e5d383c20c94bd542e2e159e6050cf8d001a0541d87fb907c118"
+    },
+    {
+      "path": "src/Ofdrw.Reader/PageStructures.cs",
+      "bytes": 2562,
+      "sha256": "3fae18e40d7b12a4edf8918fe4671dba895d909102a2dde0c83935ada5246e68"
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceCatalog.cs",
+      "bytes": 8455,
+      "sha256": "9068d81dd250fd702a613ed4c4e650904afa7f4354d541bf4bc8e5e024f08c56"
+    },
+    {
+      "path": "src/Ofdrw.Reader/ResourceLimits.cs",
+      "bytes": 3037,
+      "sha256": "f7166c93887715f9a10eb90e492a2455d7b0f3a0b27f8e2272578f32e18aa26f"
+    },
+    {
+      "path": "src/Ofdrw.Reader/StyleCache.cs",
+      "bytes": 7149,
+      "sha256": "c5d1ebb8a70e4c5ed038dfffa6e1d5c1756596cde26a755b13f27be215fa9820"
+    },
+    {
+      "path": "src/Ofdrw.Tool/NavigationCollector.cs",
+      "bytes": 2799,
+      "sha256": "b3882ef46246ba175c5744768b7516c170a9d0a00ce6161cf9f148635ae03cc4"
+    },
+    {
+      "path": "src/Ofdrw.Tool/ObjectAppearance.cs",
+      "bytes": 2228,
+      "sha256": "7490547b2aa354bb44470ca3985f091c29775e3194751f93e06dc6356eeabc86"
+    },
+    {
+      "path": "src/Ofdrw.Tool/ObjectLinkCollector.cs",
+      "bytes": 1354,
+      "sha256": "cb98c956dfa7ad15dec09e8d9238b2838623d602556ce6d7cddc3ac2039ed4a2"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
+      "bytes": 23882,
+      "sha256": "7dac1feba5e45a3674d23428a1dc4be3f595c4acce0f878f176bd5d08a902e65"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdAttachmentEditor.cs",
+      "bytes": 8627,
+      "sha256": "c83b07b3447b1426a960ee0d86c05dafde6b57b5f0e47783f4000944c10b6c7f"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdEditor.cs",
+      "bytes": 20022,
+      "sha256": "b39c98506860df2700d12e6ea221a4c88bae6f26fa14a46f643b26e3054c8eab"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdLinkEditor.cs",
+      "bytes": 8264,
+      "sha256": "d7c1ae39f790abf3d4f57a5bc7c03cb4245c984276b7e8e5dc5222e1824f9f1a"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdMerger.cs",
+      "bytes": 39147,
+      "sha256": "42b5d0e5a3b6fbb0ec0187e7621d4c2e1ee1c5e8966b35e762ebfebe5de9dabd"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdNavigationEditor.cs",
+      "bytes": 4511,
+      "sha256": "a5368132e4e91d15635f146e91cffd1688a7e8dad7662f6a0977a803b6fafa8b"
+    },
+    {
+      "path": "src/Ofdrw.Tool/PageComposition.cs",
+      "bytes": 30751,
+      "sha256": "fd4ed225c0ad020b085ca4e267cfc3df59d402a6bfea6d0d4a059747af890091"
+    },
+    {
+      "path": "src/Ofdrw.Tool/TextReplacement.cs",
+      "bytes": 7114,
+      "sha256": "3eec6c0c954ef9d78bad1a93833701676bf675406d3941620ecf4a276d89157d"
+    },
+    {
+      "path": "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "bytes": 23890,
+      "sha256": "427037a7d2fab9c30af8f227329b11529799c8c62de62f9fb7400ef3c33af7a5"
+    },
+    {
+      "path": "src/Ofdrw.Writer/PngEncoder.cs",
+      "bytes": 2705,
+      "sha256": "66a258ae10da992ec53448b324cdfbff997c338de040e43c0a9a25287e45cb6d"
+    }
+  ],
+  "publishedOwnedDLLs": [
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Cli.dll",
+      "bytes": 160768,
+      "sha256": "20603189f9e40aab8faf95d97fb4f35d62a8151b96d3fe178d5def960ed3a404"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Converter.dll",
+      "bytes": 89088,
+      "sha256": "5736b37cac0875b69bffadf038d878e2d25ca4279a1abb5dcb727f09ffe2e4de"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Core.dll",
+      "bytes": 236544,
+      "sha256": "56dbd1fe1ae240825ca2ed7994e7df3df7e3a08fe860711f0e5748e4c1c8b66e"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Font.dll",
+      "bytes": 62976,
+      "sha256": "8661ba7ae2c60be12812d688167e7a3e8327958cd238380a2b7c6d2b5e79f509"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Graphics.dll",
+      "bytes": 66048,
+      "sha256": "4bb3fd62ced06d8944e4d0346a631ec43de72d09234890f06d3a337c2dc30af5"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Imaging.dll",
+      "bytes": 51200,
+      "sha256": "535c19617276c37c740b4b2ba68efe14c27c98666fe0f82690ff184cc7d97163"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Layout.dll",
+      "bytes": 76800,
+      "sha256": "4c5d98d1ade5918239fd9bc37e32edd2bba225ff6e03089e8383260bacb28732"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Packaging.dll",
+      "bytes": 17920,
+      "sha256": "d9f174a6a686e787f2f02f2eb7c6961d85980fdf3c6c2f22de1b5bc1e1394baf"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Reader.dll",
+      "bytes": 133120,
+      "sha256": "ae3daa17d802bb798cb727a36a99b3eb68549441ee792b49679bd6ba2b41a1e3"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Tool.dll",
+      "bytes": 186368,
+      "sha256": "b465009c0049dfedb857739541a592744582429d5d3b60f8dc31f3cb99c63920"
+    },
+    {
+      "path": "artifacts/local-increment-36/packaged-guarded/published/Ofdrw.Writer.dll",
+      "bytes": 35840,
+      "sha256": "341324086844d497caf3f1b7ed10013cc71fb5140617d2dbad570e12cf7b3e0b"
+    }
+  ],
+  "docsAndHelpers": [
+    {
+      "path": "README.md",
+      "bytes": 34121,
+      "sha256": "3fab1d5bd018af4d09630671a09eaf2ff0c412a20ab6bf3b73ecc1c3eb9842c3"
+    },
+    {
+      "path": "docs/INCREMENT-36.md",
+      "bytes": 8012,
+      "sha256": "bf6fce975d0a4feb7cae27d05418f03636e0fc550b05e452b44da32c4f4da68e"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 50492,
+      "sha256": "11f5959bfb301d4451377e243cf9600b855cd5750fd8c668ece468a01a5b301c"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 24312,
+      "sha256": "d57eb5d5ca57a684920cdd3d213b97200b90f2a94c219d9c87537524268f6316"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 25067,
+      "sha256": "3406b7a34c05f9a222ffad6cf6d57dc0283fd3cc8ff0e72945771f05caec9e03"
+    },
+    {
+      "path": "docs/DEPENDENCIES.md",
+      "bytes": 36138,
+      "sha256": "339dc0da747ec958ec3c4140996bedef772fa1c0ba9f10f16a5af4684567b249"
+    },
+    {
+      "path": "docs/UPSTREAM.md",
+      "bytes": 9814,
+      "sha256": "61d566a984a3fca33c799858a292b28b181a996d6b3691aac7c6cb56818e31f5"
+    },
+    {
+      "path": "docs/REVIEW.md",
+      "bytes": 60388,
+      "sha256": "66d7cb7ccf974cb028e22aaa11c7e9f1151ce07672378d3ab3b436822eea8747"
+    },
+    {
+      "path": "docs/inventory/migration-status.json",
+      "bytes": 353713,
+      "sha256": "d5fb1709b76817832c4dfe9eef3c23231220aa7d9e079c10b2060182f9ff51d7"
+    },
+    {
+      "path": "scripts/preserve_precision_samples.py",
+      "bytes": 6473,
+      "sha256": "098c0334941bf9232ab192cf6292f491fcba140cc6c2e936b2f49541b18e6f2f"
+    },
+    {
+      "path": "scripts/acceptance_precision.py",
+      "bytes": 15963,
+      "sha256": "a9609af7c273958f2e9ad2c118d3768210a546c73263b5e3f7fecf314092ca5f"
+    },
+    {
+      "path": "scripts/diagnose_precision.py",
+      "bytes": 3245,
+      "sha256": "b2edcb0e85f83c1d102d62945e3d97949e84a77638c7e2100c01153a57b89ebe"
+    },
+    {
+      "path": "artifacts/local-increment-36/recover.py",
+      "bytes": 12839,
+      "sha256": "be92a7ae5683a2ed786c47deec543fd5178cba15449f737a328ec2c362519a73"
+    },
+    {
+      "path": "artifacts/local-increment-36/finalize-local.py",
+      "bytes": 4355,
+      "sha256": "716cac401407f7ed1c4893dbf029576f8001e2622116dafcd65aaf8fad5c1ebf"
+    }
+  ],
+  "publicSampleFiles": [
+    {
+      "path": "samples/documents/precision/README.md",
+      "bytes": 3725,
+      "sha256": "cf2a4510c12c9dd9ec00d280752659743dedc7b91778d5934dc914b33b36d9c7"
+    },
+    {
+      "path": "samples/documents/precision/centre-checks.json",
+      "bytes": 7802,
+      "sha256": "55518cbc62f4c3ae0290a8981bee690c01f5cf6435e20042bc747f0407dd8a33"
+    },
+    {
+      "path": "samples/documents/precision/edited.ofd",
+      "bytes": 103028,
+      "sha256": "2394c5400ecb16ae240ec1b589f73e8fa1e06ab8a3defbf6e65d4d349e61014f"
+    },
+    {
+      "path": "samples/documents/precision/edited.pdf",
+      "bytes": 87478,
+      "sha256": "d5b223c5c8a2441bd806446ef00ec906e2941d2f2411fec340d341dadd654402"
+    },
+    {
+      "path": "samples/documents/precision/manifest.json",
+      "bytes": 1878,
+      "sha256": "05864382afe87f24237d8699c68c8ab6b649ab7c874cdda071bc7ef5bb23892e"
+    },
+    {
+      "path": "samples/documents/precision/page-plan.json",
+      "bytes": 338,
+      "sha256": "c3b944cb9f084810fccbf89336b32e7bccd1a910ddb0497cdbe68b46a8bbc3f9"
+    },
+    {
+      "path": "samples/documents/precision/preview.png",
+      "bytes": 4649,
+      "sha256": "807ab3d86d0d12a586ffa6ecec166a139c56c87e6ae9f11cd780c269f68f99a5"
+    },
+    {
+      "path": "samples/documents/precision/raw-alpha.pdf",
+      "bytes": 641,
+      "sha256": "7f962b30906f438aa1a30ced2d6afa15763f5dc1c4717c6d28e21adb57c36597"
+    },
+    {
+      "path": "samples/documents/precision/raw-diagnosis.json",
+      "bytes": 10352,
+      "sha256": "293aaf454c37b547858bea15f0918f68f227ae71b19459ef9f3b25abcb728730"
+    },
+    {
+      "path": "samples/documents/precision/simple.ofd",
+      "bytes": 6086,
+      "sha256": "270f7528ead516391101d3f4ea7522f8b06b57d87d17f4018decef0665adc150"
+    },
+    {
+      "path": "samples/documents/precision/simple.pdf",
+      "bytes": 33821,
+      "sha256": "3ab0748aa70f24220556113a38f81d1333efb6fbddddbd087bec4b88df44adac"
+    },
+    {
+      "path": "samples/documents/precision/source.ofd",
+      "bytes": 102054,
+      "sha256": "f7fbbe9522f95a7f2b695b53c02cfefccb2dc236ac274d78bc9eb9d2b10b6799"
+    },
+    {
+      "path": "samples/documents/precision/source.pdf",
+      "bytes": 62123,
+      "sha256": "db9dadd5c33813aa36ced4a485fcf0fe1deffd222e2be1df030d62089c7b8172"
+    }
+  ],
+  "ownAuthoredProbeSources": [
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/WrapperProbe-before-catch-fix.cs.txt",
+      "bytes": 5806,
+      "sha256": "b07bb89173e4d5db5839e7f2baeca2369caf5ecdba4b644a616adc5211616a63"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/WrapperProbe-initial.cs.txt",
+      "bytes": 5803,
+      "sha256": "471861e734597722104df76c39ba56cef2bb6d9a748eb7c11fd83b45aaf212ff"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/WrapperProbe.cs",
+      "bytes": 5830,
+      "sha256": "d063c01eec1276a74f25aa5277b472ca42bad88c87e169f6082b4f41386aa3f9"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/WrapperProbe.rsp",
+      "bytes": 19768,
+      "sha256": "ea1e6bc257a4b8ce5032375bd726b52ccb5216abe901af38b40e9bb083bef56c"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/alpha_after.py",
+      "bytes": 2300,
+      "sha256": "4f4388d31c19cbc9610e72af0463acbdd6d5c18e2c15c4771cd669d2092f0de5"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/alpha_after_guarded.py",
+      "bytes": 2316,
+      "sha256": "dd5a89752d95c3a6f099459d3b5f849ca0ee1c4a0a3e16fa1b35ad9d937996e4"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/alpha_before.py",
+      "bytes": 3338,
+      "sha256": "eede2fb77f19dd5f0ee02f3166b303b84cf1b05a3236e32b83e8890df265f928"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/image_alpha.py",
+      "bytes": 4116,
+      "sha256": "ba74bd8c48871a257a1b0e35bd9802d0e7e79ab9772dc65bfaab703efe8c2b8b"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/image_cache_fixed.py",
+      "bytes": 5640,
+      "sha256": "c0cd17fc445fa839ddb8782f12c8238398ab4e79eb8ebcd3c63d729140ab783d"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/opaque_geometry.py",
+      "bytes": 3469,
+      "sha256": "2fe6cc126a12fa03c05841baedcf73be31f26c20bacaa036f4f22d3501beaa92"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/probe-source/wrapper_pixels.py",
+      "bytes": 2797,
+      "sha256": "c7a0a0eec697482cf9f44039eac5e195bade07669feab955d77d07a9a689d5bd"
+    }
+  ]
+}

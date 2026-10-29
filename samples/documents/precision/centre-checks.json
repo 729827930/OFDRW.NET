@@ -1,0 +1,512 @@
+{
+  "passed": false,
+  "finiteFunctionalAcceptancePassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "tolerance": 0,
+  "rows": [
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        29,
+        14
+      ],
+      "expectedRGB": [
+        127,
+        127,
+        255
+      ],
+      "actualRGB": [
+        127,
+        127,
+        255
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        44,
+        14
+      ],
+      "expectedRGB": [
+        71,
+        180,
+        118
+      ],
+      "actualRGB": [
+        71,
+        180,
+        118
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        84,
+        59
+      ],
+      "expectedRGB": [
+        167,
+        147,
+        227
+      ],
+      "actualRGB": [
+        167,
+        147,
+        227
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        18,
+        29
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "native",
+      "pointMm": [
+        14,
+        104
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        29,
+        14
+      ],
+      "expectedRGB": [
+        127,
+        127,
+        255
+      ],
+      "actualRGB": [
+        127,
+        127,
+        255
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        44,
+        14
+      ],
+      "expectedRGB": [
+        71,
+        180,
+        118
+      ],
+      "actualRGB": [
+        70,
+        180,
+        117
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        84,
+        59
+      ],
+      "expectedRGB": [
+        167,
+        147,
+        227
+      ],
+      "actualRGB": [
+        167,
+        147,
+        227
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        18,
+        29
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        187
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "pointMm": [
+        14,
+        104
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        162,
+        218,
+        186
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        186
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        29,
+        14
+      ],
+      "expectedRGB": [
+        127,
+        127,
+        255
+      ],
+      "actualRGB": [
+        127,
+        127,
+        255
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        44,
+        14
+      ],
+      "expectedRGB": [
+        71,
+        180,
+        118
+      ],
+      "actualRGB": [
+        71,
+        180,
+        118
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        84,
+        59
+      ],
+      "expectedRGB": [
+        167,
+        147,
+        227
+      ],
+      "actualRGB": [
+        167,
+        147,
+        227
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        18,
+        29
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        186
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "pointMm": [
+        14,
+        104
+      ],
+      "expectedRGB": [
+        162,
+        218,
+        186
+      ],
+      "actualRGB": [
+        163,
+        218,
+        186
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 3,
+      "backend": "native",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        198,
+        198,
+        198
+      ],
+      "actualRGB": [
+        198,
+        198,
+        198
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 3,
+      "backend": "pdftocairo",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        198,
+        198,
+        198
+      ],
+      "actualRGB": [
+        190,
+        190,
+        190
+      ],
+      "maxChannelError": 8,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 3,
+      "backend": "pdftoppm",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        198,
+        198,
+        198
+      ],
+      "actualRGB": [
+        190,
+        190,
+        190
+      ],
+      "maxChannelError": 8,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 4,
+      "backend": "native",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        78,
+        184,
+        123
+      ],
+      "actualRGB": [
+        78,
+        184,
+        123
+      ],
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "page": 4,
+      "backend": "pdftocairo",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        78,
+        184,
+        123
+      ],
+      "actualRGB": [
+        78,
+        183,
+        123
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "page": 4,
+      "backend": "pdftoppm",
+      "pointMm": [
+        14,
+        14
+      ],
+      "expectedRGB": [
+        78,
+        184,
+        123
+      ],
+      "actualRGB": [
+        78,
+        183,
+        123
+      ],
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    }
+  ]
+}

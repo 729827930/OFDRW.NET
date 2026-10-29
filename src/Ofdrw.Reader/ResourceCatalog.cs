@@ -71,13 +71,22 @@ public sealed class ResourceCatalog
     /// <summary>Validate the supported full Relative chain without allocating a public XML snapshot.</summary>
     public void ValidateDrawingParameters(OfdId id) => _=budget.Styles.Parameters(this,id);
     internal DrawingParameterDefinition DrawingParameterFields(OfdId id) => budget.Styles.RawParameters(this,id).Fields;
+    internal DrawingParameterDefinition? CompositeParameters(GraphicObject owner)
+    {
+        var inline=owner.Style;var pen=inline.DrawParameter is{}id?budget.Styles.Parameters(this,id).Fields:null;
+        if(pen==null&&inline.LineWidth==null&&inline.Cap==null&&inline.Join==null&&inline.DashPattern==null&&inline.DashOffset==null&&inline.MiterLimit==null)return null;
+        return new(inline.LineWidth??pen?.LineWidth,pen?.StrokeColor,pen?.FillColor,null,inline.Cap??pen?.Cap,inline.Join??pen?.Join,inline.DashPattern??pen?.DashPattern,inline.DashOffset??pen?.DashOffset,inline.MiterLimit??pen?.MiterLimit);
+    }
     public ColorSpaceDefinition GetColorSpace(OfdId id)
     {
         var descriptor=Get(id).Descriptor;if(descriptor.Kind!=ResourceKind.ColorSpace)throw new InvalidDataException("Resource is not a color space.");
         return budget.Styles.ColorSpace(descriptor);
     }
     public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic,PageLayer? layer=null,OfdId? defaultColorSpace=null,bool approximateDeviceCmyk=false)
+        =>ResolveStyleWithParent(graphic,null,layer,defaultColorSpace,approximateDeviceCmyk);
+    public ResolvedGraphicStyle ResolveStyleWithParent(GraphicObject graphic,DrawingParameterDefinition? parent,PageLayer? layer=null,OfdId? defaultColorSpace=null,bool approximateDeviceCmyk=false)
     {
+        parent?.Validate();if(parent?.Relative!=null)throw new ArgumentException("Parent context must have an already resolved Relative chain.",nameof(parent));
         if(graphic.Kind is not("TextObject"or"PathObject"or"ImageObject"))throw new NotSupportedException($"Style resolution for {graphic.Name} is not implemented.");
         var local=graphic.ToXml();var declared=graphic.Style;
         var own=declared.DrawParameter is{}oid?budget.Styles.Parameters(this,oid).Fields:null;
@@ -88,15 +97,15 @@ public sealed class ResourceCatalog
             if(color==null)return missing;var cs=color.ColorSpace??defaultColorSpace;
             return color.Resolve(cs is{}id?GetColorSpace(id):DefaultRgb,approximateDeviceCmyk);
         }
-        var width=Number("LineWidth",own?.LineWidth??fallback?.LineWidth,0.353);var miter=Number("MiterLimit",own?.MiterLimit??fallback?.MiterLimit,3.528);var offset=Number("DashOffset",own?.DashOffset??fallback?.DashOffset,0);
+        var width=Number("LineWidth",own?.LineWidth??parent?.LineWidth??fallback?.LineWidth,0.353);var miter=Number("MiterLimit",own?.MiterLimit??parent?.MiterLimit??fallback?.MiterLimit,3.528);var offset=Number("DashOffset",own?.DashOffset??parent?.DashOffset??fallback?.DashOffset,0);
         if(width<0||miter<0)throw new InvalidDataException("Negative line width or miter limit.");
-        var join=(string?)local.Attribute("Join")??own?.Join??fallback?.Join??"Miter";var cap=(string?)local.Attribute("Cap")??own?.Cap??fallback?.Cap??"Butt";
+        var join=(string?)local.Attribute("Join")??own?.Join??parent?.Join??fallback?.Join??"Miter";var cap=(string?)local.Attribute("Cap")??own?.Cap??parent?.Cap??fallback?.Cap??"Butt";
         if(!new[]{"Miter","Round","Bevel"}.Contains(join,StringComparer.OrdinalIgnoreCase)||!new[]{"Butt","Round","Square"}.Contains(cap,StringComparer.OrdinalIgnoreCase))throw new InvalidDataException("Unknown line join/cap.");
-        var dash=local.Attribute("DashPattern")is{}d?DrawingParameterDefinition.ParseDashPattern(d.Value):own?.DashPattern??fallback?.DashPattern??Array.Empty<double>();
+        var dash=local.Attribute("DashPattern")is{}d?DrawingParameterDefinition.ParseDashPattern(d.Value):own?.DashPattern??parent?.DashPattern??fallback?.DashPattern??Array.Empty<double>();
         var isText=graphic.Kind=="TextObject";
         return new(width,join,cap,offset,dash,miter,
-            Color(declared.FillColor??own?.FillColor??fallback?.FillColor,isText?new(0,0,0):new(0,0,0,0)),
-            Color(declared.StrokeColor??own?.StrokeColor??fallback?.StrokeColor,isText?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
+            Color(declared.FillColor??own?.FillColor??parent?.FillColor??fallback?.FillColor,isText?new(0,0,0):new(0,0,0,0)),
+            Color(declared.StrokeColor??own?.StrokeColor??parent?.StrokeColor??fallback?.StrokeColor,isText?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
     }
     private static readonly ColorSpaceDefinition DefaultRgb=new();
 
@@ -105,5 +114,6 @@ public sealed class ResourceCatalog
 /// <summary>A layer's origin is retained so page-specific resource IDs remain in the correct scope.</summary>
 public sealed record SceneLayer(string PagePath, bool IsTemplate, PageLayer Layer, ResourceCatalog Resources, OfdId? DefaultColorSpace = null, bool IsAnnotation = false,int TemplateInstance = -1,OfdId? CompositeOwnerId=null,OfdId? CompositeResourceId=null)
 {
-    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, bool approximateDeviceCmyk = false) => Resources.ResolveStyle(graphic, Layer, DefaultColorSpace, approximateDeviceCmyk);
+    public DrawingParameterDefinition? ParentDrawingParameters {get;init;}
+    public ResolvedGraphicStyle ResolveStyle(GraphicObject graphic, bool approximateDeviceCmyk = false) => Resources.ResolveStyleWithParent(graphic,ParentDrawingParameters,Layer,DefaultColorSpace,approximateDeviceCmyk);
 }

@@ -155,7 +155,7 @@ public sealed partial class OfdReader
         catch(Exception error)when(CompositeError(error)){compositeLayerStyles.Add(key,ExceptionDispatchInfo.Capture(error));throw;}
     }
     /// <summary>Render-only vector expansion; raw GetDrawingSequence and page object identity remain unchanged.
-    /// Group opacity, parent style inheritance, nested vectors and ambiguous resource scope are refused.</summary>
+    /// Wrapper drawing fields are instance-local; group opacity, nested vectors and ambiguous resource scope refuse.</summary>
     public IReadOnlyList<SceneLayer> GetRenderableSequence(int pageNumber,int documentIndex=0)
     {
         var document=GetDocument(documentIndex);var key=(document,CanonicalPartPath(GetPagePath(pageNumber,documentIndex)),document.Pages[pageNumber-1].Id);
@@ -164,25 +164,26 @@ public sealed partial class OfdReader
         try
         {
             var sources=GetDrawingSequence(pageNumber,documentIndex);if(!sources.Any(s=>s.Layer.Objects.Any(o=>o.Kind=="CompositeObject")))return sources;
-            var planned=new List<(SceneLayer Source,GraphicObject Owner,CompositeGraphicUnit? Vector)>();long objects=0,chars=0,nodes=0;var instances=0;
+            var planned=new List<(SceneLayer Source,GraphicObject Owner,CompositeGraphicUnit? Vector,DrawingParameterDefinition? Parent)>();long objects=0,chars=0,nodes=0;var instances=0;
             foreach(var source in sources)foreach(var owner in source.Layer.Objects)
             {
-                if(owner.Kind!="CompositeObject"){objects++;planned.Add((source,owner,null));continue;}
+                if(owner.Kind!="CompositeObject"){objects++;planned.Add((source,owner,null,null));continue;}
                 var ownerCost=CompositeGraphicUnit.ValidateInstance(owner,source.Layer.DrawParameter);var vector=BoundVector(source.Resources,owner.ResourceId!.Value,documentIndex);var cost=vector.ExpansionCost(ownerCost);
                 if(source.Layer.DrawParameter is{}layerParameter)ValidateCompositeLayerStyle(source.Resources,layerParameter,documentIndex);
+                if(owner.Style.DrawParameter is{}wrapperParameter)ValidateCompositeLayerStyle(source.Resources,wrapperParameter,documentIndex);
                 if(cost.Nodes>100000||cost.Characters>4*1024*1024)throw new InvalidDataException("Composite instance exceeds projected clone bounds.");
                 objects+=vector.Objects.Count;chars+=cost.Characters;nodes+=cost.Nodes;instances++;
                 if(instances>compositeLimits.MaxInstances-compositeInstances||objects>compositeLimits.MaxExpandedObjects-compositeObjects||chars>compositeLimits.MaxExpandedCharacters-compositeExpandedChars||nodes>compositeLimits.MaxExpandedNodes-compositeExpandedNodes)throw new InvalidDataException("Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.");
-                planned.Add((source,owner,vector));
+                planned.Add((source,owner,vector,source.Resources.CompositeParameters(owner)));
             }
             if(objects>4096||objects>compositeLimits.MaxExpandedObjects-compositeObjects)throw new InvalidDataException("Expanded vector page exceeds4096objects or reader aggregate object budget.");
             compositeInstances+=instances;compositeObjects+=(int)objects;compositeExpandedChars+=chars;compositeExpandedNodes+=nodes;
             var result=new List<SceneLayer>();
             foreach(var item in planned)
             {
-                var items=item.Vector==null?new[]{item.Owner}:item.Vector.Expand(item.Owner,item.Source.Layer.DrawParameter);
+                var items=item.Vector==null?new[]{item.Owner}:item.Vector.ExpandGeometry(item.Owner,item.Source.Layer.DrawParameter);
                 // Unique snapshots per placement keep rasterizer stroke/clip caches instance-local.
-                result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(items.ToArray()),Entries=null},CompositeOwnerId=item.Vector==null?null:item.Owner.Id,CompositeResourceId=item.Vector==null?null:item.Owner.ResourceId});
+                result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(items.ToArray()),Entries=null},CompositeOwnerId=item.Vector==null?null:item.Owner.Id,CompositeResourceId=item.Vector==null?null:item.Owner.ResourceId,ParentDrawingParameters=item.Parent});
             }
             cached=result.AsReadOnly();compositeScenes.Add(key,cached);return cached;
         }

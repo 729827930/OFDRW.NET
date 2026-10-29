@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "purpose": "Actual minimal owned managed CLI before precision/native-media-cache fixes; replay same owned OFDs with currentCLI for comparison",
+  "minimalBeforeDirectory": "precision-before-cli",
+  "entryAssembly": "Ofdrw.Cli.dll",
+  "dotnetFramework": "Microsoft.NETCore.App10.0.14 external installed framework; not copied",
+  "beforeFiles": [
+    {
+      "name": "Ofdrw.Cli.dll",
+      "bytes": 154624,
+      "sha256": "4e586e84ff1f441469856cdf508c036a483516cf5d27b310d82b336c472f7367"
+    },
+    {
+      "name": "Ofdrw.Converter.dll",
+      "bytes": 88576,
+      "sha256": "704b3fc9c9e037e4bd5b69d7a9dcffaa6e073a6d15d4756702687b76cd28b93e"
+    },
+    {
+      "name": "Ofdrw.Core.dll",
+      "bytes": 233984,
+      "sha256": "b8feb92fafde81dd4f4a21c892338a25ccfa7230db5d6fe9975d1c8106844ec7"
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "bytes": 62976,
+      "sha256": "2e9e0443ca9346a67c6972d8191a9784cf5029949229aee0859ee45465855511"
+    },
+    {
+      "name": "Ofdrw.Graphics.dll",
+      "bytes": 64512,
+      "sha256": "657781d8565c992dcd79ffc66c27b8676cd884d3f0aadacb652688a84fef645e"
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "bytes": 51200,
+      "sha256": "b8556b07b5eedfa02a747c407de26f86440970e217b6f7f7937d42d948cdcf9b"
+    },
+    {
+      "name": "Ofdrw.Layout.dll",
+      "bytes": 76800,
+      "sha256": "6e4ce2a56adf1ce1cd9c6b449612580d77528afbab8b7114d8a4009e8cee1d6b"
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "bytes": 17920,
+      "sha256": "78d62ce2c1c819d8017dc07e1137931a09929c9d1b1417aaf927913cc8ed4549"
+    },
+    {
+      "name": "Ofdrw.Reader.dll",
+      "bytes": 131584,
+      "sha256": "2718649117120a0aae44d48d01030b4715589dde9f748020b58e1b8d2ad98abb"
+    },
+    {
+      "name": "Ofdrw.Tool.dll",
+      "bytes": 186368,
+      "sha256": "199d8797894ceb9d18efb997a3ac5c950587c0df22a326226de5602da4b87430"
+    },
+    {
+      "name": "Ofdrw.Writer.dll",
+      "bytes": 35840,
+      "sha256": "df94331de50dfda11f5eef180a6e45f4d565641da7bc4855be8d779774dd6405"
+    },
+    {
+      "name": "Ofdrw.Cli.deps.json",
+      "bytes": 4401,
+      "sha256": "7c70b84d50b562103a3b446b2d60181151385520f8257f1cd3e22911b493336a"
+    },
+    {
+      "name": "Ofdrw.Cli.runtimeconfig.json",
+      "bytes": 330,
+      "sha256": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f"
+    }
+  ],
+  "sameManagedCliClosureActuallyExecuted": true,
+  "precisionInput": "before-controls/alpha-source.ofd",
+  "precisionBeforeReferences": "before-controls/alpha-before.json",
+  "cachedMediaInput": "image-alpha/image-alpha-source.ofd",
+  "cachedMediaArgs": [
+    "render",
+    "<input>",
+    "3",
+    "1",
+    "1",
+    "<newOutput.png>"
+  ],
+  "cachedMediaBefore": {
+    "exitCode": 0,
+    "outputExists": true
+  },
+  "cachedMediaCurrentExpected": {
+    "exitCode": 1,
+    "outputExists": false
+  },
+  "beforePrecisionActual": [
+    {
+      "page": 1,
+      "actualBefore": [
+        163,
+        218,
+        186
+      ],
+      "matchesOriginalBefore": true
+    },
+    {
+      "page": 2,
+      "actualBefore": [
+        190,
+        190,
+        190
+      ],
+      "matchesOriginalBefore": true
+    },
+    {
+      "page": 3,
+      "actualBefore": [
+        78,
+        183,
+        123
+      ],
+      "matchesOriginalBefore": true
+    }
+  ],
+  "ownSourcesOnly": true,
+  "noExternalNativeApphostOrThirdPartyDllCopied": true,
+  "license": "repository MIT; existing notices remain in source"
+}

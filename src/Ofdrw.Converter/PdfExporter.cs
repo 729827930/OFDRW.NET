@@ -53,7 +53,7 @@ public static class PdfExporter
         private readonly PdfAttachments attachments;
         private readonly PdfNavigation navigation;
         private readonly PdfObjectLinks links;
-        private readonly Dictionary<(byte Fill,byte Stroke),(string Name,int Id)> alphas=[];
+        private readonly Dictionary<(int Fill,int Stroke),(string Name,int Id)> alphas=[];
         private readonly Dictionary<string,(string Name,int Id,bool Isolated,bool IsPng)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
@@ -159,9 +159,9 @@ public static class PdfExporter
             output.AppendLine($"q {N(box.X)} {N(box.Y)} {N(box.Width)} {N(box.Height)} re W n");
             Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);
             var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));output.AppendLine(Matrix(matrix)+" cm");
-            var fillAlpha=(byte)((style.Fill.Alpha*style.Alpha+127)/255);var strokeAlpha=(byte)((style.Stroke.Alpha*style.Alpha+127)/255);
-            if(graphic.Kind=="ImageObject")fillAlpha=style.Alpha;
-            if(!alphas.TryGetValue((fillAlpha,strokeAlpha),out var alpha)){alpha=("GS"+(alphas.Count+1),file.Add($"<< /Type /ExtGState /ca {N(fillAlpha/255d)} /CA {N(strokeAlpha/255d)} >>"));alphas.Add((fillAlpha,strokeAlpha),alpha);}output.AppendLine($"/{alpha.Name} gs");
+            var fillAlpha=OpacityMath.Product(style.Fill.Alpha,style.Alpha);var strokeAlpha=OpacityMath.Product(style.Stroke.Alpha,style.Alpha);
+            if(graphic.Kind=="ImageObject")fillAlpha=OpacityMath.Product(255,style.Alpha);
+            if(!alphas.TryGetValue((fillAlpha,strokeAlpha),out var alpha)){alpha=("GS"+(alphas.Count+1),file.Add($"<< /Type /ExtGState /ca {N(OpacityMath.Normalize(fillAlpha))} /CA {N(OpacityMath.Normalize(strokeAlpha))} >>"));alphas.Add((fillAlpha,strokeAlpha),alpha);}output.AppendLine($"/{alpha.Name} gs");
             output.AppendLine($"{Color(style.Fill)} rg {Color(style.Stroke)} RG");
             switch(graphic.Kind)
             {
@@ -205,7 +205,7 @@ public static class PdfExporter
                     Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
                 case "ImageObject":
-                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<255);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
+                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
             }
             output.AppendLine("Q");
         }

@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "mode": "Static Python AST/source guard/actual-input hash review only; canonical preservation/finalizer/recovery not executed by reviewer",
+  "files": [
+    {
+      "path": "scripts/preserve_precision_samples.py",
+      "bytes": 6473,
+      "sha256": "098c0334941bf9232ab192cf6292f491fcba140cc6c2e936b2f49541b18e6f2f"
+    },
+    {
+      "path": "scripts/acceptance_precision.py",
+      "bytes": 15963,
+      "sha256": "a9609af7c273958f2e9ad2c118d3768210a546c73263b5e3f7fecf314092ca5f"
+    },
+    {
+      "path": "scripts/diagnose_precision.py",
+      "bytes": 3245,
+      "sha256": "b2edcb0e85f83c1d102d62945e3d97949e84a77638c7e2100c01153a57b89ebe"
+    },
+    {
+      "path": "artifacts/local-increment-36/recover.py",
+      "bytes": 12839,
+      "sha256": "be92a7ae5683a2ed786c47deec543fd5178cba15449f737a328ec2c362519a73"
+    },
+    {
+      "path": "artifacts/local-increment-36/finalize-local.py",
+      "bytes": 4355,
+      "sha256": "716cac401407f7ed1c4893dbf029576f8001e2622116dafcd65aaf8fad5c1ebf"
+    }
+  ],
+  "original6596EntriesSHAWillBePreserved": true,
+  "actualCanonicalArchiveBefore": {
+    "path": "artifacts/OFDRW.NET.samples.zip",
+    "bytes": 77830979,
+    "sha256": "e9dfa36696bf67f389b555f8bebb7ec65149755379dc0f89d96ef7d7755cf7f2"
+  },
+  "newMain88FiniteFunctionalTrueOverallFalseAnd24StrictZeroRowsGuarded": true,
+  "rawFailedGateGuarded": true,
+  "original180RowsEightGatesEqualityGuarded": true,
+  "thirteenOwnedBeforeNamesAndAllFileHashesVerified": true,
+  "singlePreCacheGraphicsNamesAndSHAWhitelisted": true,
+  "beforeOld35CliClosureActuallyExecutedByReviewer": true,
+  "singleGraphicsDllSwapIsAPlannedRecoveryControlNotYetExecutedByReviewer": true,
+  "freshCloneAttachmentPortableCountCorrected48To44": true,
+  "finalizerSelectsActualGuardedAlphaReceipt": true,
+  "futureFormalRecoveryAndRemoteNotClaimed": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

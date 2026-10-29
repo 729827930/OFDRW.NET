@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "candidateFileCount": 1935,
+  "findings": [],
+  "scope": "Independent OFDRW.NET candidate paths only; selected filename/type and literal token patterns, not exhaustive assurance",
+  "newRuntimeDependency": false
+}

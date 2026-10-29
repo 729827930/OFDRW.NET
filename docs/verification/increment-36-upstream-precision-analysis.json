@@ -1,0 +1,146 @@
+{
+  "method": "independent Fraction arithmetic plus reading existing pixels only; no render executed",
+  "singleObject": [
+    {
+      "model": "unrounded-normalized-product",
+      "opacity": "1024/2601",
+      "opacityDecimal": 0.39369473279507883,
+      "whiteOverFractions": [
+        "422615/2601",
+        "565975/2601",
+        "484055/2601"
+      ],
+      "nearestFinalRGB": [
+        162,
+        218,
+        186
+      ]
+    },
+    {
+      "model": "existing-byte100-policy",
+      "opacity": "20/51",
+      "opacityDecimal": 0.39215686274509803,
+      "whiteOverFractions": [
+        "8305/51",
+        "11105/51",
+        "9505/51"
+      ],
+      "nearestFinalRGB": [
+        163,
+        218,
+        186
+      ]
+    }
+  ],
+  "bitmapAlphaModel": {
+    "objectAlphaByte": 128,
+    "pixelAlphaByte": 200,
+    "opacity": "1024/2601",
+    "sameProductAsColorAlpha": true,
+    "qualification": "Source-over adaptation for intrinsic straight bitmap alpha, not an OFD-specific rounding clause. Binary OFD ImageMask and colour-management are separate."
+  },
+  "cumulativeQuantizationCounterexample": {
+    "sourceRGB": [
+      1,
+      1,
+      1
+    ],
+    "objectAlphaByte": 64,
+    "objectCount": 2,
+    "firstExactChannel": "48769/255",
+    "firstRoundedChannel": 191,
+    "secondExactChannel": "9331199/65025",
+    "roundedOnlyAtEnd": 144,
+    "secondWithIntermediateRGB8": "7309/51",
+    "roundedEveryObject": 143
+  },
+  "nonisolatedWrapperCounterexample": {
+    "wrapperOpacity": "128/255",
+    "twoOpaqueOverlappingRedLeaves": true,
+    "isolatedGroupOverlapRGB": [
+      255,
+      127,
+      127
+    ],
+    "perLeafMultipliedOverlapRGB": [
+      255,
+      63,
+      63
+    ],
+    "conclusion": "Per-leaf multiplication cannot stand in for an isolated wrapper group."
+  },
+  "existingRawControl": [
+    {
+      "backend": "pdftocairo",
+      "actualStoredCa100RGB": [
+        162,
+        217,
+        186
+      ],
+      "unchangedOldExpectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "strictTolerance": 0,
+      "originalGatePassed": false,
+      "maxChannelError": 1,
+      "matchesIncrement35Receipt": true,
+      "blue128Control": [
+        127,
+        127,
+        255
+      ],
+      "opaquePrecomposedControl": [
+        163,
+        218,
+        186
+      ],
+      "input": {
+        "path": "artifacts/local-increment-35/independent/raw-colour/pdftocairo.png",
+        "bytes": 770,
+        "sha256": "73303e9ed7a047043d5f26910f942a04317dcc26e6891f34e4415a4314e558aa"
+      }
+    },
+    {
+      "backend": "pdftoppm",
+      "actualStoredCa100RGB": [
+        162,
+        217,
+        186
+      ],
+      "unchangedOldExpectedRGB": [
+        163,
+        218,
+        186
+      ],
+      "strictTolerance": 0,
+      "originalGatePassed": false,
+      "maxChannelError": 1,
+      "matchesIncrement35Receipt": true,
+      "blue128Control": [
+        127,
+        127,
+        255
+      ],
+      "opaquePrecomposedControl": [
+        163,
+        218,
+        186
+      ],
+      "input": {
+        "path": "artifacts/local-increment-35/independent/raw-colour/pdftoppm.png",
+        "bytes": 757,
+        "sha256": "e38e240b31aaad496d4e01fedad1e8b5968a02a193958162f495c7fe3de02af5"
+      }
+    }
+  ],
+  "oldStrictZeroGatePassed": false,
+  "allOld109And225VisualFailuresRetained": true,
+  "limitations": [
+    "No new exact-product PDF backend output was rendered or predicted as a backend pixel guarantee.",
+    "No checked local standard clause specifies intermediate/final rounding, linear-light blending, or composite group isolation.",
+    "The model composites the existing encoded RGB channels; no claim of colour-managed or linear-light fidelity.",
+    "The observed one-channel backend difference does not identify its internal quantization algorithm."
+  ]
+}

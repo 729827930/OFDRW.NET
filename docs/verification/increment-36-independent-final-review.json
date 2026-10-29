@@ -1,0 +1,253 @@
+{
+  "phase": 36,
+  "complete": true,
+  "pending": [],
+  "boundedRuntimeReviewPassed": true,
+  "finiteScopeSignoff": true,
+  "boundedScopeSignoff": true,
+  "noOutstandingBoundedFindings": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "runtimeCohort": "artifacts/local-increment-36/packaged-guarded/published",
+  "scope": "Selected exact byte-factor opacity products and double per-sample RGB source-over/final quantization in existing declared RGB space; selected per-instance Composite wrapper DrawParam/line field fallback; native image descriptor cache validation. No group opacity, general ICC/linear-light/PDF-viewer parity claim.",
+  "findings": [],
+  "fixedFindings": [
+    {
+      "severity": "P2",
+      "area": "PageRasterizer.LoadImage descriptor validation after path-cache hit",
+      "status": "fixed and independently replayed on guarded",
+      "preExistingBefore36": true,
+      "input": "image-alpha/image-alpha-source.ofd",
+      "inputSHA256": "705b61b923b3a8a083c29eefc750e494c2dc368f013332c2e09b3e6531ebda28",
+      "before": "Correct PNG resource warmed cache; subsequent same-path descriptor claiming GIF, wrong PNG/JPEG codec or non-image type was accepted and wrote pixels. Original malformed PNGs/report retained.",
+      "after": "Each descriptor type/format checked before cache access; cached actual codec retained. Same original input refuses exit1/no output;8format+2type alias controls and valid aliases independently pass."
+    }
+  ],
+  "independentEvidence": {
+    "sameThreeActualBeforeAndFinalGuardedFractionControls": {
+      "combinedColour200Object128": {
+        "before": [
+          163,
+          218,
+          186
+        ],
+        "after": [
+          162,
+          218,
+          186
+        ]
+      },
+      "sixtyFiveBlackAlpha1": {
+        "before": [
+          190,
+          190,
+          190
+        ],
+        "after": [
+          198,
+          198,
+          198
+        ]
+      },
+      "twoLayers2016080Alpha128": {
+        "before": [
+          78,
+          183,
+          123
+        ],
+        "after": [
+          78,
+          184,
+          123
+        ]
+      },
+      "unchangedSourceSHA256": "42aae8f6e8908b56704b44f2a4609c2b4eb5b33a35a95c5cfd3a1eb3ad29d53d"
+    },
+    "pdfActualPaintAlphaControl": "Initial36 parsed actual per-page fill GS for1/65/2paints, products25600/255/32640 over65025; finalguarded export resource values also match. No PDF raster pass inferred.",
+    "wrapperAPIAssertions": 155,
+    "wrapperSelectedInteriorStrictZeroAssertions": 18,
+    "wrapperActualPDFPaints": 6,
+    "wrapperCacheAliasScopes": 8,
+    "wrapperFourLibraryDependenciesByteExactToFinalGuarded": true,
+    "ownWrapperRenderColourOracleCohort": "initial36 packaged; later guarded difference is native media validation, not wrapper/style logic. Four style API DLLs byteexact, selected pixel evidence not relabelled as newly rerun finalguarded.",
+    "positiveIntrinsicObjectAlphaFinalGuarded": [
+      [
+        162,
+        218,
+        186
+      ],
+      [
+        51,
+        172,
+        103
+      ]
+    ],
+    "nativeFormatAliasControls": 8,
+    "nativeTypeAliasControls": 2,
+    "fiveBeforeCurrentOpaqueGeometryBuffersByteExact": true,
+    "opaqueControlQualification": "Original broad opaque drawing; opaque-derived strokes; THREE opaque-derived TTFbase/90/180 inputs. These are separate controls, not replacements for the unmodified historical failed TTF inputs. Original inputs, references and failed outputs retained.",
+    "oldManagedBeforeCLIClosureActuallyExecuted": {
+      "ownedFileCount": 13,
+      "bytes": 1109115,
+      "noNativeApphostOrExternalDLL": true,
+      "manifest": "minimal-replay-manifest.json"
+    },
+    "single36PreCacheGraphicsSnapshot": "native-cache-before-manifest.json; SHA verified. Isolated swap against restored final source is a future recovery test, not independently preclaimed."
+  },
+  "parentReceiptsReadAndVerified": {
+    "standaloneTests": 460,
+    "failures": 0,
+    "freshPublishChecks": 23,
+    "newPrecisionCommands": 88,
+    "finiteFunctionalAcceptancePassed": true,
+    "overallPrecisionPassed": false,
+    "precisionExpectedExitCode": 1,
+    "strictZeroRows": 24,
+    "backendPassDistribution": {
+      "pdftocairo": {
+        "passed": 4,
+        "total": 8
+      },
+      "pdftoppm": {
+        "passed": 3,
+        "total": 8
+      },
+      "native": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "rawIndependentPdfCompleted": true,
+    "rawIndependentPdfPassed": false,
+    "frozen35FullReplay": {
+      "commit": "25317c6f174adf6c6aa88b8cfd429f4e3929f170",
+      "tests": 449,
+      "historicalOriginalOutputsPreserved": true,
+      "oldStyleOverallPassed": false
+    },
+    "currentClip180RowsEightGatesExactlyEqualToOriginal32": true,
+    "historicalPDFPairAudit": {
+      "pairs": 31,
+      "oldBytesExact": 29,
+      "stylePairsChangedOnlyCaLiteral": 2,
+      "allHistoricalRuntimeBytesExact": false
+    },
+    "readmeSixCommandsFiveOutputsExactReceiptPassed": true,
+    "publicManifestPayloadHashesIndependentlyVerified": 11,
+    "publicEmbeddedFontExactlyMatchesAudited118608ByteLayoutOFLFixture": true
+  },
+  "remainingKnownLimitations": [
+    {
+      "kind": "newVisualFailures",
+      "detail": "Native8/8 Fraction centres pass; Cairo4/8 and Splash3/8 pass at unchanged tolerance0. Nine of24rows remain failed, overall precision workflow exit1/passedfalse. Raw independent PDF controls reproduce selected raster differences without OFD; no internal-backend-algorithm proof."
+    },
+    {
+      "kind": "numericPolicy",
+      "detail": "Double source-over is higher precision, not exact arbitrary rational arithmetic. It is a selected declared RGB-space policy, not established full OFD intermediate rounding/ICC/linear-light semantics. Group opacity remains unsupported."
+    },
+    {
+      "kind": "historicalOutputs",
+      "detail": "Current precision correction changes old alpha/RGB snapshots; old25317runtime replay and original references remain independently frozen. No claim that all historical outputs reproduce under current source."
+    },
+    {
+      "kind": "historicalVisualFailures",
+      "detail": "Original Composite Splash29, wide-rich SplashIoU.943089, nativeTTF3pixels/max13, Cairo2, PNGedges, Java origin/Region-first getter and all other retained failure gates remain false."
+    },
+    {
+      "kind": "unverified",
+      "detail": "Full schema/API/module parity, general styles/nested vectors/group opacity, GUI, Windows/macOS, PDF/UA accessibility, cryptography/signatures are not established."
+    }
+  ],
+  "harnessNotes": [
+    "Owned WrapperProbe initial compile used nonexistent DocumentInfo.Id; corrected to DocId. Initial expected-quota exception catch omitted InvalidDataException; corrected and rerun155checks. Both original sources/logs retained; no product change for either.",
+    "Fresh-clone recovery attachment pipeline expected48conditional commands; static review identified only44portable commands without old local24directory. Driver corrected to44; original48rootreceipt remains actual evidence.",
+    "Documentation clarified that three TTF opaque controls are derived; historicalTTFinputs contain Alpha128 and remain unmodified."
+  ],
+  "deliveryHelperReview": {
+    "file": "helper-static-review.json",
+    "mode": "static guards/hash inspection; no canonical helper execution or copied-root sandbox in this closing review",
+    "all6596PriorEntriesToBePreserved": true,
+    "oneGraphicsAndThirteenFileBeforeWhitelistsVerified": true,
+    "newMainAndRawExpectedFailuresPreserved": true,
+    "formalPostCommitBundleRestoreRemoteVerificationIsFutureSeparateWork": true
+  },
+  "coverage": {
+    "sourceFiles": 570,
+    "Partial": 116,
+    "Pending": 454,
+    "Complete": 0,
+    "actualModules": 14,
+    "PartialModules": 7,
+    "PendingModules": 7,
+    "CompleteModules": 0,
+    "cardinalityNotCompletionPercent": true
+  },
+  "evidenceFiles": [
+    {
+      "path": "artifacts/local-increment-36/independent/early-assessment.json",
+      "bytes": 8896,
+      "sha256": "7379ff6ced05035c6485f6200cac92d6ef4a493f484724008dc7eaf049ccbe5e"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/before-controls/alpha-before.json",
+      "bytes": 3611,
+      "sha256": "a7f48b31eee8865bc81f016d732aaf4e391c1dbc1f94438c875bc23e88315f54"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/after-controls-guarded/alpha-after.json",
+      "bytes": 3086,
+      "sha256": "efb4b89e7d9c49e613bc60ac20e8b66655fee12c7b0cf248802489d493017c6f"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/after-controls/pdf-active-alpha.json",
+      "bytes": 697,
+      "sha256": "b6dd6d1546183d94a504a5149a093ea043d1c2218a27f6161b2fa30330e95802"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/opaque-geometry/opaque-geometry.json",
+      "bytes": 9692,
+      "sha256": "728b12c83ad36ef6e798674c95545903d3d79998811e03bbaeff8187e392f226"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/wrapper/wrapper-checks.json",
+      "bytes": 2903,
+      "sha256": "5aced9c5a89859bfdc558fc624fb67a352113fb3df91bc1195c2d21004085770"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/wrapper/wrapper-pixels.json",
+      "bytes": 7019,
+      "sha256": "4ef0ca05cf680c85e355c06af6ea66b2f6f7a59a88cb83e2faa6e60b40fdc283"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/image-alpha/image-alpha.json",
+      "bytes": 3195,
+      "sha256": "2d7e9a01224f40fcf40b4227019c301b6ce05b31a05a877a381228fc522cda33"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/cache-fixed/cache-fixed.json",
+      "bytes": 19395,
+      "sha256": "03864175db7c97bc54ac2742785804e0767e6d109e1376ccd17e66c65f487e99"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/minimal-replay-manifest.json",
+      "bytes": 3452,
+      "sha256": "100c73bd9df0cc3a0b7161e89b92961ad0601f4ef1152f2bda07cfb197745da8"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/native-cache-before-manifest.json",
+      "bytes": 884,
+      "sha256": "28ea23363978bb89ff0d512dc8226ff4bff9bddd73dfeafc8dde8624a8befae8"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/helper-static-review.json",
+      "bytes": 1910,
+      "sha256": "61fa2abbdc6467ecd939af24e173a09f9f2fa749f65132a1c2ebba2acbd9ccad"
+    },
+    {
+      "path": "artifacts/local-increment-36/independent/final-hashes.json",
+      "bytes": 23962,
+      "sha256": "2f0116bd14a469da531832b69d83a7c5ca7312e1d0dd866ad11a2d64b8572e3e"
+    }
+  ],
+  "reviewerProductGitNetworkWrites": false,
+  "reviewerDidNotRerunBroadSuite": true
+}

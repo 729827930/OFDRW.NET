@@ -8,7 +8,7 @@ namespace Ofdrw.Graphics;
 /// Unsupported text, images, strokes, curves and complex clips throw before any output is produced.</summary>
 public static class PolygonRasterizer
 {
-    private sealed record Fill(PolygonRegion Polygon, PolygonClip? Clip, Box Boundary, Rgba Color);
+    private sealed record Fill(PolygonRegion Polygon, PolygonClip? Clip, Box Boundary, Rgba Color,double Opacity);
     public static byte[] Render(OfdReader reader, int pageNumber, int width, int height, int documentIndex = 0)
     {
         if (width <= 0 || height <= 0 || (long)width * height > 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(width), "Preview is limited to 1M pixels.");
@@ -42,8 +42,7 @@ public static class PolygonRasterizer
                 var clip = graphic.Style.Clips?.Compile(boundary, graphic.Style.Transform);
                 vertices += Math.Max(1, polygon.VertexCount) + (clip?.EvaluationCost ?? 0);
                 if (vertices * width * height > 64 * 1024 * 1024L) throw new InvalidDataException("Polygon preview work limit exceeded.");
-                var color = style.Fill with { Alpha = (byte)((style.Fill.Alpha * style.Alpha + 127) / 255) };
-                fills.Add(new(polygon, clip, boundary, color));
+                fills.Add(new(polygon, clip, boundary, style.Fill,OpacityMath.Normalize(OpacityMath.Product(style.Fill.Alpha,style.Alpha))));
             }
         var pixels = Enumerable.Repeat((byte)255, width * height * 3).ToArray();
         for (var y = 0; y < height; y++)
@@ -51,17 +50,15 @@ public static class PolygonRasterizer
             {
                 var point = new Point(box.X + (x + 0.5) * box.Width / width, box.Y + (y + 0.5) * box.Height / height);
                 var offset = (y * width + x) * 3;
+                double red=255,green=255,blue=255;
                 foreach (var fill in fills)
                 {
                     if (point.X < fill.Boundary.X || point.Y < fill.Boundary.Y || point.X > fill.Boundary.X + fill.Boundary.Width || point.Y > fill.Boundary.Y + fill.Boundary.Height ||
                         !fill.Polygon.Contains(point) || fill.Clip is not null && !fill.Clip.Contains(point)) continue;
-                    var alpha = fill.Color.Alpha;
-                    pixels[offset] = Blend(fill.Color.Red, pixels[offset], alpha);
-                    pixels[offset + 1] = Blend(fill.Color.Green, pixels[offset + 1], alpha);
-                    pixels[offset + 2] = Blend(fill.Color.Blue, pixels[offset + 2], alpha);
+                    red+=(fill.Color.Red-red)*fill.Opacity;green+=(fill.Color.Green-green)*fill.Opacity;blue+=(fill.Color.Blue-blue)*fill.Opacity;
                 }
+                pixels[offset]=OpacityMath.Quantize(red);pixels[offset+1]=OpacityMath.Quantize(green);pixels[offset+2]=OpacityMath.Quantize(blue);
             }
         return pixels;
     }
-    private static byte Blend(byte foreground, byte background, byte alpha) => (byte)((foreground * alpha + background * (255 - alpha) + 127) / 255);
 }
