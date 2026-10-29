@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "boundedRuntimeScopeSignoff": true,
+  "pending": [],
+  "sourceSHA256": {
+    "src/Ofdrw.Layout/FlowImageAsset.cs": "b7f75be1a5da9c38885d31f668a82505a38feb5e315846f101bc22c1fbcd2416",
+    "src/Ofdrw.Layout/FlowDocument.cs": "d78c23e6ac7518bc4f155445992c2bfa1c09071d502244dc4604fcad1d89da89",
+    "samples/Ofdrw.Cli/TableCommands.cs": "b3b6658246e5f5a224e62fededb794c726b00076186e1bf5951676a5b5b501aa",
+    "tests/Ofdrw.Tests/FortyEighthTests.cs": "c3e20d3ab8600b9afdddbadda926ceff259e578ee9157b91bd5d902a4bd3d6a2",
+    "tests/Ofdrw.Tests/Program.cs": "6d2f75dc3af859964ba078c99cea8722fa308277b444515a2b2cf0e989591dd7"
+  },
+  "publishedOwnedDLLSHA256": {
+    "Ofdrw.Cli.dll": "cbd864ccf48663f3f91b865e871954e21ab0436d90fcf867520546d60b4345fb",
+    "Ofdrw.Converter.dll": "93f0a55d48192da32e541aaa3494278c7eb84766e8110ba40b7f8744fc7fde23",
+    "Ofdrw.Core.dll": "331c396c5dae915ccb399beeb8dda2ba42c44fa6eab20db4dd4cde14dfadfc8b",
+    "Ofdrw.Font.dll": "785d637bd097945a0063896f0ac4a643ee22cb455de8e0805e0e6edeb8e6458c",
+    "Ofdrw.Graphics.dll": "000b39628f9628708f25fb9d556d27961ddae38d863fa16bfa135dc3da9699d8",
+    "Ofdrw.Imaging.dll": "93605ba7426904125400dd83422c5124ea7a7da3cecb0e982cf2b6704818fc7f",
+    "Ofdrw.Layout.dll": "ef6d85ef5257a5fcbeb039df86676c9822e0ebb37e0ce317d58752c18b55943e",
+    "Ofdrw.Packaging.dll": "74614d0123c3dba41e883ac84cbee2be824687fc8bb543c08014467274160726",
+    "Ofdrw.Reader.dll": "01027645237a853e0eca23bb758c6280681775cdfc3ff57d3ba6c4c5c3a3e7a4",
+    "Ofdrw.Tool.dll": "606010722dd139870c2a7f490aa333b9e0b41b98afd149a2d60a6b30d90484cb",
+    "Ofdrw.Writer.dll": "3c7b54e643a180c24ef7280a3b519853cc8db51e493e1f17f63504e59e668303"
+  },
+  "evidence": "portable-final/review-summary.json",
+  "controls": 22,
+  "negativeCLIControls": 18,
+  "independentGeometryPlacements": 9,
+  "nativeRGBExactSamples": 36,
+  "PNGResourceAndPDFExtractedPixelsExact": true,
+  "JPEGResourceAndPDFDCTCompressedBytesExact": true,
+  "apiAtomicLateCellFailures": 4,
+  "apiBudgetFailures": 5,
+  "exactRepeatedHeaderImagesAllowed": 4,
+  "assetSnapshotAndRepeatBuildExact": true,
+  "legacy47CompiledCellCtorDeconstructPassed": true,
+  "legacy47TextTableOFDBytesExact": true,
+  "scope": "Bounded explicit-sized image-only cells, source/emitted image budgets and sharedasset resource identity; no natural/fit/crop/clipping/rich image-text cell/general table/fullbackendvisual/JavaAPI parity signoff",
+  "blockers": []
+}

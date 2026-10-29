@@ -26,7 +26,12 @@ public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=
 /// <summary>Plain unshaped cell text. Null Style inherits the table default; MinimumHeight is the
 /// whole cell's minimum height in mm, including table padding. Rows grow to fit measured content.
 /// Center is the pinned Cell default; the legacy string-table API retains Top.</summary>
-public sealed record FlowTableCell(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0);
+public sealed record FlowTableCell(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0)
+{
+    /// <summary>Image-only cell: Text must be empty; horizontal placement belongs to Image.
+    /// The existing constructor/deconstruction remains unchanged.</summary>
+    public FlowCellImage? Image {get;init;}
+}
 public sealed record FlowLimits(int MaxBlocks=10000,int MaxScalars=100000,int MaxPages=1000,int MaxLines=20000,int MaxOutputGlyphs=100000,int MaxCells=10000,int MaxGlyphs=4096,int MaxOutlineCommands=500000,long MaxWork=16000000,long MaxBinaryBytes=64*1024*1024,int MaxImages=256,int MaxSpans=10000,int MaxTextObjects=20000);
 public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,string Text,int SourceStart,int SourceLength,bool HardBreak,double X,double Y,double Width,double Height,double Baseline);
 public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines);
@@ -38,7 +43,7 @@ public sealed partial class FlowDocument
     private abstract record Block;
     private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
     private sealed record Image(byte[] Bytes,string Format,int PixelsX,int PixelsY,double? Width,double After):Block;
-    private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight);
+    private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight,FlowCellImage? Image=null);
     private sealed record Table(TableCell[][] Rows,double[] Weights,double Padding,bool RepeatHeader):Block;
     private sealed record FontData(byte[] Bytes,SfntFont Metrics,string Name);
     private readonly List<FontData> fonts=[];
@@ -88,13 +93,18 @@ public sealed partial class FlowDocument
         =>AddTableCore(rows,columnWeights,style,padding,repeatHeader,(text,defaults)=>new(text,defaults,FlowVerticalAlignment.Top,0));
     /// <summary>Automatically wrapped plain cells with independent explicit styles and vertical
     /// placement of measured line boxes. Unsplittable rows and repeated headers use existing budgets.
-    /// No spanning, rich/image cells, synthesized weight, row clipping or fixed-height truncation.</summary>
+    /// No spanning, rich cells, synthesized weight, row clipping or fixed-height truncation.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddTableCore(rows,columnWeights,style,padding,repeatHeader,(cell,defaults)=>
         {
             ArgumentNullException.ThrowIfNull(cell);
             if(!Enum.IsDefined(cell.VerticalAlignment)||!double.IsFinite(cell.MinimumHeight)||cell.MinimumHeight is <0 or >5000)throw new ArgumentException("Invalid flow cell vertical alignment/minimum height.");
-            return new(cell.Text,cell.Style is{}s?TableStyle(s):defaults,cell.VerticalAlignment,cell.MinimumHeight);
+            if(cell.Image is{}image)
+            {
+                ArgumentNullException.ThrowIfNull(image.Asset);
+                if(cell.Text!=""||cell.Style!=null||!Enum.IsDefined(image.Alignment)||!double.IsFinite(image.Width)||!double.IsFinite(image.Height)||image.Width is <=0 or >5000||image.Height is <=0 or >5000)throw new ArgumentException("Image cells require empty text, no text style, valid alignment and positive finite dimensions up to5000mm.");
+            }
+            return new(cell.Text,cell.Style is{}s?TableStyle(s):defaults,cell.VerticalAlignment,cell.MinimumHeight,cell.Image);
         });
     private ParagraphStyle TableStyle(TableTextStyle style)
     {
@@ -106,18 +116,23 @@ public sealed partial class FlowDocument
         if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");
         if(columnWeights.Count is <1 or >16||rows.Count==0||!double.IsFinite(padding)||padding<0||columnWeights.Any(v=>!double.IsFinite(v)||v<=0)||!double.IsFinite(columnWeights.Sum()))throw new ArgumentException("Invalid flow table geometry.");
         if(rows.Count>(limits.MaxCells-cells)/columnWeights.Count)throw new InvalidDataException("Flow cell budget exceeded.");
-        var copied=new TableCell[rows.Count][];var nextText=textUnits;
+        var copied=new TableCell[rows.Count][];var nextText=textUnits;var nextBinary=binaryBytes;var nextPixels=imagePixels;var nextImages=imageCount;
         for(var i=0;i<rows.Count;i++)
         {
             var row=rows[i];if(row==null||row.Count!=columnWeights.Count)throw new ArgumentException("Table row/column counts differ.");copied[i]=new TableCell[row.Count];
             for(var j=0;j<row.Count;j++)
             {
                 var cell=resolve(row[j],paragraph);var text=cell.Text;ArgumentNullException.ThrowIfNull(text);
+                if(cell.Image is{}image)
+                {
+                    if(++nextImages>limits.MaxImages||image.Asset.Bytes.Length>limits.MaxBinaryBytes-nextBinary||(long)image.Asset.PixelWidth*image.Asset.PixelHeight>8*1024*1024-nextPixels)throw new InvalidDataException("Flow table image count/byte/pixel budget exceeded.");
+                    nextBinary+=image.Asset.Bytes.Length;nextPixels+=(long)image.Asset.PixelWidth*image.Asset.PixelHeight;
+                }
                 if(text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=text.Length;
                 copied[i][j]=cell with{Text=text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n')};
             }
         }
-        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader));textUnits=nextText;cells+=rows.Count*columnWeights.Count;return this;
+        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader));textUnits=nextText;cells+=rows.Count*columnWeights.Count;binaryBytes=nextBinary;imagePixels=nextPixels;imageCount=nextImages;return this;
     }
     public FlowResult Build()=>new Engine(this).Build();
     public void Write(string path)=>Build().Package.Write(path);
@@ -137,6 +152,9 @@ public sealed partial class FlowDocument
         private double y;
         private int pages,scalars,outputGlyphs,commands,preparedLines;
         private int textObjects;
+        private int outputImages;
+        private long outputImagePixels;
+        private readonly Dictionary<FlowImageAsset,OfdId> cellImages=new(ReferenceEqualityComparer.Instance);
         private long work;
         internal Engine(FlowDocument owner)
         {
@@ -224,8 +242,12 @@ public sealed partial class FlowDocument
         private void DrawTable(Table table,int block)
         {
             var weights=table.Weights;var widths=weights.Select(v=>width*(v/weights.Sum())).ToArray();
-            var rows=table.Rows.Select(row=>row.Select((cell,i)=>Wrap(cell.Text,cell.Style,widths[i]-2*table.Padding,false)).ToArray()).ToArray();
-            var heights=rows.Select((row,i)=>{Charge(row.Length);return Math.Max(row.Max(cell=>cell.Sum(l=>l.Height))+2*table.Padding,table.Rows[i].Max(cell=>cell.MinimumHeight));}).ToArray();
+            var rows=table.Rows.Select(row=>row.Select((cell,i)=>
+            {
+                if(cell.Image is not{}image)return Wrap(cell.Text,cell.Style,widths[i]-2*table.Padding,false);
+                Charge(1);if(image.Width>widths[i]-2*table.Padding)throw new NotSupportedException("Flow cell image exceeds its inner column width; no implicit fit or clipping.");return new List<Line>();
+            }).ToArray()).ToArray();
+            var heights=rows.Select((row,i)=>{Charge(row.Length);return Math.Max(row.Select((cell,j)=>table.Rows[i][j].Image?.Height??cell.Sum(l=>l.Height)).Max()+2*table.Padding,table.Rows[i].Max(cell=>cell.MinimumHeight));}).ToArray();
             var header=table.RepeatHeader?heights[0]:0;
             if(heights.Any(h=>h>height)||table.RepeatHeader&&heights.Skip(1).Any(h=>h+header>height))throw new NotSupportedException("Flow table header plus unsplit row exceeds a fresh page.");
             Ensure(heights[0]+(table.RepeatHeader&&rows.Length>1?heights[1]:0));
@@ -237,14 +259,25 @@ public sealed partial class FlowDocument
                 for(var col=0;col<=widths.Length;col++){Rect(Math.Min(gridX,owner.page.Left+width-border),top,border,h,new(50,50,50));if(col<widths.Length)gridX+=widths[col];}
                 var x=owner.page.Left;for(var col=0;col<widths.Length;col++)
                 {
-                    var cell=table.Rows[index][col];Charge(rows[index][col].Count+1);var free=Math.Max(0,h-2*table.Padding-rows[index][col].Sum(line=>line.Height));
+                    var cell=table.Rows[index][col];Charge(rows[index][col].Count+1);var free=Math.Max(0,h-2*table.Padding-(cell.Image?.Height??rows[index][col].Sum(line=>line.Height)));
                     var offset=cell.VerticalAlignment switch{FlowVerticalAlignment.Center=>free/2,FlowVerticalAlignment.Bottom=>free,_=>0};
-                    var yy=top+table.Padding+offset;foreach(var line in rows[index][col]){DrawLine(line,cell.Style,x+table.Padding,yy,widths[col]-2*table.Padding,block,index,col,table.RepeatHeader&&index==0);yy+=line.Height;}x+=widths[col];
+                    var yy=top+table.Padding+offset;
+                    if(cell.Image is{}image)
+                    {
+                        EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
+                        if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
+                        var space=widths[col]-2*table.Padding-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+table.Padding+dx,yy,image.Width,image.Height));
+                    }
+                    else foreach(var line in rows[index][col]){DrawLine(line,cell.Style,x+table.Padding,yy,widths[col]-2*table.Padding,block,index,col,table.RepeatHeader&&index==0);yy+=line.Height;}x+=widths[col];
                 }
                 y+=h;
             }
             Row(0,false);
             for(var i=1;i<rows.Length;i++){if(y+heights[i]>bottom+1e-9){NewPage();if(table.RepeatHeader)Row(0,true);}Row(i,false);}
+        }
+        private void EmittedImage(int pixelsX,int pixelsY)
+        {
+            if(++outputImages>owner.limits.MaxImages||(long)pixelsX*pixelsY>8*1024*1024-outputImagePixels)throw new InvalidDataException("Flow emitted image count/pixel budget exceeded.");outputImagePixels+=(long)pixelsX*pixelsY;Charge(1);
         }
         private void DrawParagraph(Paragraph paragraph,int block)
         {
@@ -304,7 +337,7 @@ public sealed partial class FlowDocument
                         DrawParagraph(p,index);break;
                     case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;
                     case Image image:
-                        var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
+                        var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);EmittedImage(image.PixelsX,image.PixelsY);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;
                 }
             }

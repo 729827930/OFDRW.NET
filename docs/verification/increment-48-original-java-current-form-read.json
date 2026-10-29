@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "functionalPassed": true,
+  "exitCode": 0,
+  "scope": "Actual original OFDReader package/model/resource decode only; no raster/PDF/ink parity claim",
+  "adapter": {
+    "path": "docs/verification/increment-48-java-reference/CurrentImageFormRead.java",
+    "sha256": "aa3a2339a78ef2743cfe57556299efd48ea32ce78b69a1af7103c4f5b1c0cc49"
+  },
+  "readerCodeSource": "READER_LOCATION\tfile:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/",
+  "command": [
+    "java",
+    "-Djava.awt.headless=true",
+    "--class-path",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/research/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+    "/workspace/OFDRW.NET/artifacts/local-increment-48/research/CurrentImageFormRead.java",
+    "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edited.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged.ofd"
+  ],
+  "retainedFullResearchEvidence": {
+    "path": "artifacts/local-increment-48/research/current-image-form-read.json",
+    "sha256": "2eb8c5a4313417edb2a270ae8f10585d002edf0ee6ad448b59a0ae6d090e2186",
+    "stdoutSha256": "f20bc5c5b33ac299899ee6cd6ab54cc9fc1e02e9792e72458e06e322a9681fae",
+    "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+  },
+  "independentCheckerFailures": [
+    {
+      "stage": "independent Python ZIP resource enumeration",
+      "reason": "KeyError resource2 on edited package because checker only searched filenames endingRes.xml; actual scoped resources are Resources/Scope_0.xml. Original Java allfour reads had exited0.",
+      "correction": "Enumerate actual Res root elements regardless part filename; no product/fixture/Java changes."
+    },
+    {
+      "stage": "independent Python ZIP path resolution",
+      "reason": "Scoped resources use valid package-root absolute MediaFile path /Doc_0/Res/binary-hash.png; ZIP entry names omit root slash.",
+      "correction": "Strip package-root leading slash after normalized resource resolution; no product/fixture/Java changes."
+    }
+  ],
+  "checks": "Original typed TextObject/ImageObject XML compared fully with independent ZIP/XML, in serialized object order; resolved fonts/resources, positive text sizes, image Boundary/CTM; original raw image bytes SHA256 and ImageIO decoded dimensions matched independent ZIP payloads and Pillow dimensions. No raster/ink/PDF backend parity claim.",
+  "files": [
+    {
+      "name": "source.ofd",
+      "sha256": "46222a84238fe26ddead542337fb95c712c13d373099cc3a0682bcdb4dc2f920",
+      "pages": 3,
+      "fonts": 1,
+      "javaObjects": 41,
+      "javaTextObjects": 30,
+      "javaImageObjects": 11,
+      "resources": [
+        {
+          "id": "34",
+          "format": "JPEG",
+          "length": 137,
+          "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95",
+          "width": 8,
+          "height": 8
+        },
+        {
+          "id": "13",
+          "format": "PNG",
+          "length": 92,
+          "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667",
+          "width": 4,
+          "height": 2
+        }
+      ],
+      "fullSourceXmlModelAndOrderEquality": true,
+      "resourceBytesAndDecodedDimensionsEquality": true,
+      "textXmlOrderSha256": "14855088a54064bf1f976a191fccf6e7d218f69043773da3eaa24b1d574c373c"
+    },
+    {
+      "name": "narrow.ofd",
+      "sha256": "046602b86d1045210958c893c3567eed530b7895d07ea833cec8597ba2015692",
+      "pages": 4,
+      "fonts": 1,
+      "javaObjects": 72,
+      "javaTextObjects": 60,
+      "javaImageObjects": 12,
+      "resources": [
+        {
+          "id": "14",
+          "format": "PNG",
+          "length": 92,
+          "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667",
+          "width": 4,
+          "height": 2
+        },
+        {
+          "id": "41",
+          "format": "JPEG",
+          "length": 137,
+          "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "fullSourceXmlModelAndOrderEquality": true,
+      "resourceBytesAndDecodedDimensionsEquality": true,
+      "textXmlOrderSha256": "a6cfdefde6433afbb44c94597a0bc3be5874ed03d867b747ba7e14eb3f5da1bf"
+    },
+    {
+      "name": "edited.ofd",
+      "sha256": "6501e2639ae46a69e41859113572e2a3e176e4eb47668b0012ad255cbda70f9a",
+      "pages": 4,
+      "fonts": 1,
+      "javaObjects": 56,
+      "javaTextObjects": 41,
+      "javaImageObjects": 15,
+      "resources": [
+        {
+          "id": "2",
+          "format": "PNG",
+          "length": 92,
+          "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667",
+          "width": 4,
+          "height": 2
+        },
+        {
+          "id": "3",
+          "format": "JPEG",
+          "length": 137,
+          "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "fullSourceXmlModelAndOrderEquality": true,
+      "resourceBytesAndDecodedDimensionsEquality": true,
+      "textXmlOrderSha256": "a1651cdcef03a305262e57426eb88c13234eb654ba50e3ffedb90df54b89004a"
+    },
+    {
+      "name": "merged.ofd",
+      "sha256": "8d3dba56dbe0bcc20c28818738b4d3a5bbc4c805e15c08faddfb4df0df4ab80b",
+      "pages": 7,
+      "fonts": 2,
+      "javaObjects": 113,
+      "javaTextObjects": 90,
+      "javaImageObjects": 23,
+      "resources": [
+        {
+          "id": "121",
+          "format": "PNG",
+          "length": 92,
+          "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667",
+          "width": 4,
+          "height": 2
+        },
+        {
+          "id": "122",
+          "format": "JPEG",
+          "length": 137,
+          "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95",
+          "width": 8,
+          "height": 8
+        },
+        {
+          "id": "2",
+          "format": "PNG",
+          "length": 92,
+          "sha256": "245f3c686777724c79a4dbe14199fa2b866c467470ef131a4883e5e139ff7667",
+          "width": 4,
+          "height": 2
+        },
+        {
+          "id": "3",
+          "format": "JPEG",
+          "length": 137,
+          "sha256": "9c2cd5b056a60ad9c094ae985cff6151124767e505907d81d8e28c211a6b9b95",
+          "width": 8,
+          "height": 8
+        }
+      ],
+      "fullSourceXmlModelAndOrderEquality": true,
+      "resourceBytesAndDecodedDimensionsEquality": true,
+      "textXmlOrderSha256": "830e33e00fc5272e957aa883c437db311e1330c6807fd7347edc70817ccd767c"
+    }
+  ]
+}

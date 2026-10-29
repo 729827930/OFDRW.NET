@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "styledTable47Calls": 24,
+  "styledTable47ProductsByteExactToOriginal47": [
+    "replaced.pdf",
+    "overflow.json",
+    "regions.json",
+    "narrow.ofd",
+    "merged.pdf",
+    "unknown.json",
+    "merged-first.png",
+    "replaced.ofd",
+    "input.json",
+    "repeated.ofd",
+    "edit.json",
+    "narrow.pdf",
+    "replace.json",
+    "source.png",
+    "edited.ofd",
+    "rotated.png",
+    "bad-font.json",
+    "protected.ofd",
+    "duplicate.json",
+    "edited.pdf",
+    "merged.ofd",
+    "narrow-input.json",
+    "source.pdf",
+    "source.ofd"
+  ],
+  "anchor46Calls": 33,
+  "plainPagination": {
+    "kind": "plain",
+    "passed": 1200,
+    "mismatch": 0,
+    "cases": 1200,
+    "scope": "Independent exhaustive suffix feasibility/page assignment using unconstrained measured line heights, not a second metrics implementation",
+    "errors": []
+  },
+  "richPagination": {
+    "kind": "rich",
+    "passed": 1200,
+    "mismatch": 0,
+    "cases": 1200,
+    "scope": "Independent exhaustive suffix feasibility/page assignment using unconstrained measured line heights, not a second metrics implementation",
+    "errors": []
+  },
+  "fullLibraryVisualAcceptancePassed": false
+}

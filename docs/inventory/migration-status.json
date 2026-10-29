@@ -6326,7 +6326,7 @@
         "FlowTableCell",
         "FlowDocument.AddStyledTable"
       ],
-      "notes": "Increment47: Immutable text-cell style override and whole-cell minimum integrated into existing unsplit automatic table rows/header pagination. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "notes": "Increment47: Immutable text-cell style override and whole-cell minimum integrated into existing unsplit automatic table rows/header pagination. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
@@ -6344,6 +6344,26 @@
         {
           "path": "docs/verification/increment-47-upstream-cell-evidence.json",
           "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyEighthTests.cs",
+          "test_functions": [
+            "Assets",
+            "Geometry",
+            "Pagination",
+            "Atomic",
+            "Overflow",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Layout/FlowImageAsset.cs",
+          "scope": "Immutable actually decoded bounded PNG/JPEG asset and explicit FlowCellImage record."
+        },
+        {
+          "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
+          "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
@@ -6355,7 +6375,7 @@
         "FlowDocument.AddStyledTable",
         "TableTextStyle"
       ],
-      "notes": "Increment47: Bounded per-cell explicit font/size/line-spacing/horizontal-alignment/RGBA and measured Top/Center/Bottom placement. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "notes": "Increment47: Bounded per-cell explicit font/size/line-spacing/horizontal-alignment/RGBA and measured Top/Center/Bottom placement. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
@@ -6373,6 +6393,26 @@
         {
           "path": "docs/verification/increment-47-upstream-cell-evidence.json",
           "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyEighthTests.cs",
+          "test_functions": [
+            "Assets",
+            "Geometry",
+            "Pagination",
+            "Atomic",
+            "Overflow",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Layout/FlowImageAsset.cs",
+          "scope": "Immutable actually decoded bounded PNG/JPEG asset and explicit FlowCellImage record."
+        },
+        {
+          "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
+          "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
@@ -6384,7 +6424,7 @@
         "FlowAlignment",
         "TableTextStyle.Alignment"
       ],
-      "notes": "Increment47: Selected Left/Center/Right cell text horizontal placement; start/end aliases and full mutable canvas API remain pending. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "notes": "Increment47: Selected Left/Center/Right cell text horizontal placement; start/end aliases and full mutable canvas API remain pending. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
@@ -6402,6 +6442,26 @@
         {
           "path": "docs/verification/increment-47-upstream-cell-evidence.json",
           "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyEighthTests.cs",
+          "test_functions": [
+            "Assets",
+            "Geometry",
+            "Pagination",
+            "Atomic",
+            "Overflow",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Layout/FlowImageAsset.cs",
+          "scope": "Immutable actually decoded bounded PNG/JPEG asset and explicit FlowCellImage record."
+        },
+        {
+          "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
+          "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
@@ -6413,7 +6473,7 @@
         "FlowVerticalAlignment",
         "FlowTableCell.VerticalAlignment"
       ],
-      "notes": "Increment47: Top/Center/Bottom measured cell content placement; typed-cell default Center, legacy table default Top. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "notes": "Increment47: Top/Center/Bottom measured cell content placement; typed-cell default Center, legacy table default Top. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md. Increment48: existing typed-cell adapter additionally supports immutable bounded decoded PNG/JPEG assets with explicit independent positive dimensions<=5000mm, image horizontal Left/Center/Right and common cell vertical Top/Center/Bottom. Image cells require empty Text/null Style; row growth and strict body/header fit, atomic aggregate input image/byte/pixel reservations, per-build identity resource reuse and emitted header occurrence limits. No natural/aspect-only sizing, auto-fit/clip, mixed text/image cell, GIF/BMP or full mutable Cell/Canvas API.29actual original image coordinate controls retain natural3.78PPM/reset/null/overflow differences; no renderer parity claim. No new status/dependency/font. See docs/verification/increment-48-upstream-report.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
@@ -6431,6 +6491,26 @@
         {
           "path": "docs/verification/increment-47-upstream-cell-evidence.json",
           "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FortyEighthTests.cs",
+          "test_functions": [
+            "Assets",
+            "Geometry",
+            "Pagination",
+            "Atomic",
+            "Overflow",
+            "Budgets",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Layout/FlowImageAsset.cs",
+          "scope": "Immutable actually decoded bounded PNG/JPEG asset and explicit FlowCellImage record."
+        },
+        {
+          "path": "docs/verification/increment-48-upstream-image-cell-evidence.json",
+          "scope": "29 actual original Java image geometry/content controls; no stubs/ink claim."
         }
       ],
       "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."

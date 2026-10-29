@@ -1,0 +1,208 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- layout-table samples/documents/image-table/input.json artifacts/image-table-example/source.ofd tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf --image samples/documents/image-table/logo.png --image samples/documents/image-table/gray.jpg",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "samples/documents/image-table/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd",
+        "tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "samples/documents/image-table/logo.png",
+        "--image",
+        "samples/documents/image-table/gray.jpg"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/image-table-example/source.ofd artifacts/image-table-example/source.pdf",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- render artifacts/image-table-example/source.ofd 1 240 200 artifacts/image-table-example/preview.png",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- layout-table samples/documents/image-table/narrow-input.json artifacts/image-table-example/narrow.ofd tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf --image samples/documents/image-table/logo.png --image samples/documents/image-table/gray.jpg",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "samples/documents/image-table/narrow-input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/narrow.ofd",
+        "tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "samples/documents/image-table/logo.png",
+        "--image",
+        "samples/documents/image-table/gray.jpg"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/image-table-example/narrow.ofd artifacts/image-table-example/narrow.pdf",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/narrow.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/narrow.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- extract-region artifacts/image-table-example/source.ofd 1 0 0 120 100 > artifacts/image-table-example/regions.json",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd",
+        "1",
+        "0",
+        "0",
+        "120",
+        "100"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- edit-ofd samples/documents/image-table/edit.json artifacts/image-table-example/edited.ofd artifacts/image-table-example/source.ofd",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "samples/documents/image-table/edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/image-table-example/edited.ofd artifacts/image-table-example/edited.pdf",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- edit-ofd samples/documents/image-table/replace.json artifacts/image-table-example/replaced.ofd artifacts/image-table-example/source.ofd",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "samples/documents/image-table/replace.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/image-table-example/replaced.ofd artifacts/image-table-example/replaced.pdf",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/replaced.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- merge-ofd artifacts/image-table-example/merged.ofd artifacts/image-table-example/source.ofd artifacts/image-table-example/narrow.ofd",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "README": "dotnet run --project samples/Ofdrw.Cli -c Release --no-build -- convert-pdf artifacts/image-table-example/merged.ofd artifacts/image-table-example/merged.pdf",
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/readme-replay/merged.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "allTwelveExpectedProductsByteExact": true,
+  "products": [
+    {
+      "path": "source.ofd",
+      "sha256": "46222a84238fe26ddead542337fb95c712c13d373099cc3a0682bcdb4dc2f920"
+    },
+    {
+      "path": "source.pdf",
+      "sha256": "853cd0be9690b6be654233c8df3dbc5fc36d99257761e341eb7971cc60fb821f"
+    },
+    {
+      "path": "narrow.ofd",
+      "sha256": "046602b86d1045210958c893c3567eed530b7895d07ea833cec8597ba2015692"
+    },
+    {
+      "path": "narrow.pdf",
+      "sha256": "adc97256f8b484bda57fb6f8a9324fbcfba5b286225a73ab676e56d4bbb65ea3"
+    },
+    {
+      "path": "edited.ofd",
+      "sha256": "6501e2639ae46a69e41859113572e2a3e176e4eb47668b0012ad255cbda70f9a"
+    },
+    {
+      "path": "edited.pdf",
+      "sha256": "acfd3f7dffcbbceaf9445f6ecb33bea93bf9c82572b6a1d98d0d9e6342c1127b"
+    },
+    {
+      "path": "replaced.ofd",
+      "sha256": "329faedc6398b4dbf85e7624e4edae38600e80e5be2d6e03d6484fa6f3403294"
+    },
+    {
+      "path": "replaced.pdf",
+      "sha256": "98c02c6923bacdb5bad5f02cb9c66e0b96af96ac54e213d307af055c95398767"
+    },
+    {
+      "path": "merged.ofd",
+      "sha256": "8d3dba56dbe0bcc20c28818738b4d3a5bbc4c805e15c08faddfb4df0df4ab80b"
+    },
+    {
+      "path": "merged.pdf",
+      "sha256": "30906754a392ac18b9809d017cfd6b4f58b51658cedda8f2fe3b0006afd2b001"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "ca8366847eeaa238ad3246f8246524eceb9b669a2b5c6e4d5ffaa99a7bb2c2ea"
+    },
+    {
+      "path": "regions.json",
+      "sha256": "6105fce4660eb8aab9a4cf38e26ecdd4c7041ea532ef33408133332f93bfe1c6"
+    }
+  ]
+}

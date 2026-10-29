@@ -1,0 +1,614 @@
+{
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/repeated.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow-input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "extract-region",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+        "1",
+        "0",
+        "0",
+        "120",
+        "100"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edit.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/edited.ofd",
+        "2",
+        "200",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/replace.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/replaced.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/replaced.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/narrow.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/merged-first.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/overflow.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/overflow.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow table header plus unsplit row exceeds a fresh page.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/bad-font.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/bad-font.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown flow font.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/duplicate.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/duplicate.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate property 'rows' encountered during deserialization of type 'TableCommands+Input'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/unknown.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/unknown.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON property 'spans' could not be mapped to any .NET member contained in type 'TableCommands+CellInput'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/protected.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/protected.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "layout-table input.json output.ofd font1 [font2 ... font16] [--image path ...]\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/wide-image.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/wide-image.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow cell image exceeds its inner column width; no implicit fit or clipping.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/invalid-image-index.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/invalid-image-index.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Table image resource index does not name an explicit --image argument.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/mixed-text-image.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/mixed-text-image.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Image cells require empty text, no text style, valid alignment and positive finite dimensions up to5000mm.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/image-text-style.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/image-text-style.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Image cells require empty text, no text style, valid alignment and positive finite dimensions up to5000mm.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/implicit-image-path.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/implicit-image-path.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON property 'path' could not be mapped to any .NET member contained in type 'TableCommands+ImageInput'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/missing-image.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Table image resource index does not name an explicit --image argument.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/unused-image.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/authored-jpeg.jpg",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/never-opened.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Every explicit table image must be referenced by the input.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/input.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/workflow-verified/corrupt-jpeg.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/cell-logo.png",
+        "--image",
+        "/workspace/OFDRW.NET/artifacts/local-increment-48/publish-final/assets/corrupt-entropy.jpg"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Wrong JPEG restart sequence.\n"
+    }
+  ],
+  "sourcePages": 3,
+  "narrowPages": 4,
+  "orderedPDFText": {
+    "source": [
+      "编号内容1中文表格自动分页，内容不能丢失。2中文表格自动分页，内容不能丢失。3中文表格自动分页，内容不能丢失。",
+      "编号内容4中文表格自动分页，内容不能丢失。5中文表格自动分页，内容不能丢失。6中文表格自动分页，内容不能丢失。",
+      "编号内容7中文表格自动分页，内容不能丢失。8中文表格自动分页，内容不能丢失。"
+    ],
+    "narrow": [
+      "编号内容1中文表格自动分页，内容不能丢失。2中文表格自动分页，内容不能丢失。",
+      "编号内容3中文表格自动分页，内容不能丢失。4中文表格自动分页，内容不能丢失。",
+      "编号内容5中文表格自动分页，内容不能丢失。6中文表格自动分页，内容不能丢失。",
+      "编号内容7中文表格自动分页，内容不能丢失。8中文表格自动分页，内容不能丢失。"
+    ]
+  },
+  "ordinaryPDFExtractionWithInferredSpacing": {
+    "source": [
+      "编号 内容\n1\n中文表格自动分页，内容不\n能丢失。\n2\n中文表格自动分页，内容不\n能丢失。\n3\n中文表格自动分页，内容不\n能丢失。",
+      "编号 内容\n4\n中文表格自动分页，内容不\n能丢失。\n5\n中文表格自动分页，内容不\n能丢失。\n6\n中文表格自动分页，内容不\n能丢失。",
+      "编号 内容\n7\n中文表格自动分页，内容不\n能丢失。\n8\n中文表格自动分页，内容不\n能丢失。"
+    ],
+    "narrow": [
+      "编\n号\n内容\n1\n中文表格\n自动分\n页，内容\n不能丢\n失。\n2\n中文表格\n自动分\n页，内容\n不能丢\n失。",
+      "编\n号\n内容\n3\n中文表格\n自动分\n页，内容\n不能丢\n失。\n4\n中文表格\n自动分\n页，内容\n不能丢\n失。",
+      "编\n号\n内容\n5\n中文表格\n自动分\n页，内容\n不能丢\n失。\n6\n中文表格\n自动分\n页，内容\n不能丢\n失。",
+      "编\n号\n内容\n7\n中文表格\n自动分\n页，内容\n不能丢\n失。\n8\n中文表格\n自动分\n页，内容\n不能丢\n失。"
+    ]
+  },
+  "PDFEmbeddedImagePayloads": {
+    "source": {
+      "resources": 2,
+      "PNGDecodedRGBExact": true,
+      "JPEGCompressedBytesExact": true,
+      "JPEGIndependentPillowDecodedGray128": true
+    },
+    "narrow": {
+      "resources": 2,
+      "PNGDecodedRGBExact": true,
+      "JPEGCompressedBytesExact": true,
+      "JPEGIndependentPillowDecodedGray128": true
+    }
+  },
+  "quarterTurnNative": {
+    "tolerance": 0,
+    "maxError": 0,
+    "differentChannels": 0,
+    "passed": true
+  },
+  "mergedNative": {
+    "tolerance": 0,
+    "maxError": 0,
+    "differentChannels": 0,
+    "passed": true
+  },
+  "coloredLinePresence": {
+    "source": [
+      107,
+      356,
+      113,
+      356,
+      113,
+      356,
+      113
+    ],
+    "pdftocairo": [
+      106,
+      359,
+      114,
+      359,
+      114,
+      359,
+      114
+    ],
+    "pdftoppm": [
+      109,
+      357,
+      117,
+      356,
+      117,
+      357,
+      117
+    ]
+  },
+  "imageCenterColors": {
+    "source": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ]
+    ],
+    "pdftocairo": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ]
+    ],
+    "pdftoppm": [
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        230,
+        20,
+        30
+      ],
+      [
+        128,
+        128,
+        128
+      ],
+      [
+        230,
+        20,
+        30
+      ]
+    ]
+  },
+  "scope": "Explicit PNG/JPEG image-cell dimensions/alignment, immutable resources and whole-row pagination; no implicit sizing/fit/clip/text-and-image cell; existing measured text subset remains."
+}

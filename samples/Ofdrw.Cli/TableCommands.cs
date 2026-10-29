@@ -7,7 +7,9 @@ using Ofdrw.Layout;
 
 internal static class TableCommands
 {
-    private sealed record Input(IReadOnlyList<IReadOnlyList<FlowTableCell>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null);
+    private sealed record ImageInput(int Resource,double Width,double Height,FlowAlignment Alignment=FlowAlignment.Left);
+    private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null);
+    private sealed record Input(IReadOnlyList<IReadOnlyList<CellInput>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -25,16 +27,34 @@ internal static class TableCommands
     }
     internal static int Layout(string[] args)
     {
-        if(args.Length is <4 or >19)throw new ArgumentException("layout-table input.json output.ofd font1 [font2 ... font16]");
+        if(args.Length is <4 or >531)throw new ArgumentException("layout-table input.json output.ofd font1 [font2 ... font16] [--image path ...]");
+        var split=3;while(split<args.Length&&!args[split].StartsWith("--",StringComparison.Ordinal))split++;
+        if(split-3 is <1 or >16)throw new ArgumentException("layout-table requires1..16 explicitly named fonts before image flags.");
+        var imagePaths=new List<string>();for(var i=split;i<args.Length;i+=2)
+        {if(args[i]!="--image"||i+1>=args.Length||args[i+1].StartsWith("--",StringComparison.Ordinal)||imagePaths.Count>=256)throw new ArgumentException("Table images require up to256 explicit --image path pairs.");imagePaths.Add(args[i+1]);}
         using var input=File.OpenRead(args[1]);if(input.Length>1024*1024)throw new InvalidDataException("Table JSON input exceeds1MiB.");
         var raw=new byte[(int)input.Length];input.ReadExactly(raw);if(input.ReadByte()!=-1)throw new InvalidDataException("Table input grew during bounded read.");
         var text=new UTF8Encoding(false,true).GetString(raw);if(text.StartsWith('\uFEFF'))text=text[1..];
         var options=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,MaxDepth=32,AllowDuplicateProperties=false};
         options.Converters.Add(new ColorConverter());options.Converters.Add(new JsonStringEnumConverter<FlowAlignment>(JsonNamingPolicy.CamelCase,false));options.Converters.Add(new JsonStringEnumConverter<FlowVerticalAlignment>(JsonNamingPolicy.CamelCase,false));
         var data=JsonSerializer.Deserialize<Input>(text,options)??throw new JsonException("Table document cannot be null.");
+        if(data.Rows.Count==0||data.Rows.Count>10000||data.Rows.Any(row=>row==null||row.Count is <1 or >16)||data.Rows.Sum(row=>(long)row.Count)>10000)throw new InvalidDataException("Table CLI cell count/row shape exceeds bounds.");
+        var used=new HashSet<int>();foreach(var row in data.Rows)foreach(var cell in row)
+        {
+            if(cell==null)throw new JsonException("Null table cell.");if(cell.Image is{}image)
+            {if(image.Resource<1||image.Resource>imagePaths.Count)throw new ArgumentException("Table image resource index does not name an explicit --image argument.");used.Add(image.Resource);}
+        }
+        if(used.Count!=imagePaths.Count)throw new ArgumentException("Every explicit table image must be referenced by the input.");
         var flow=new FlowDocument(data.Page,data.Info);
-        for(var i=3;i<args.Length;i++){using var font=File.OpenRead(args[i]);flow.AddFont("Caller licensed font "+(i-2),SfntFont.ReadBoundedBytes(font));}
-        flow.AddStyledTable(data.Rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader);
+        for(var i=3;i<split;i++){using var font=File.OpenRead(args[i]);flow.AddFont("Caller licensed font "+(i-2),SfntFont.ReadBoundedBytes(font));}
+        var assets=new List<FlowImageAsset>();long imageBytes=0,pixels=0;
+        foreach(var path in imagePaths)
+        {
+            using var file=File.OpenRead(path);if(file.Length>32*1024*1024||file.Length>64*1024*1024-imageBytes)throw new InvalidDataException("Table image file byte budget exceeded.");
+            var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("Table image grew during bounded read.");imageBytes+=bytes.Length;var asset=new FlowImageAsset(bytes);if((long)asset.PixelWidth*asset.PixelHeight>8*1024*1024-pixels)throw new InvalidDataException("Table CLI decoded image pixel budget exceeded.");pixels+=(long)asset.PixelWidth*asset.PixelHeight;assets.Add(asset);
+        }
+        var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){Image=cell.Image is{}image?new(assets[image.Resource-1],image.Width,image.Height,image.Alignment):null}).ToArray()).ToArray();
+        flow.AddStyledTable(rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader);
         var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }
 }
