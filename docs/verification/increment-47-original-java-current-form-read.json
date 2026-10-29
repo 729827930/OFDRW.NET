@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "functionalPassed": true,
+  "exitCode": 0,
+  "scope": "Original Java OFDReader read/count/model geometry/style only; no raster/PDF/render parity claim",
+  "adapter": {
+    "path": "docs/verification/increment-47-java-reference/CurrentFormRead.java",
+    "sha256": "2585ef8c10145f94f4fcda26d2e53c6a9d3972f909d0e0cc911cd73a0fc41678"
+  },
+  "readerCodeSource": "READER_LOCATION\tfile:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/",
+  "command": [
+    "java",
+    "-Djava.awt.headless=true",
+    "--class-path",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/research/classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/research/CurrentFormRead.java",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/workflow-final/source.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/workflow-final/narrow.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/workflow-final/edited.ofd",
+    "/workspace/OFDRW.NET/artifacts/local-increment-47/workflow-final/merged.ofd"
+  ],
+  "retainedFullResearchEvidence": {
+    "path": "artifacts/local-increment-47/research/current-form-read.json",
+    "sha256": "e005e7c9c08695dd96fe09680c4354c8d8ec8cb53b366b5c5d82e762df9f3fd8",
+    "stdoutSha256": "3112f3fdd32ecc5dcd55266e1cc56f318e4de8584dd646e40f86d476fb879578",
+    "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+  },
+  "checks": "Original OFDReader and typed TextObject traversal; each positive Size, Boundary and resolved Font verified. Complete typed TextObject XML model matched independent source ZIP/XML, including every attribute, color/alpha, code text and order. No rasterization/PDF/ink interoperability claim.",
+  "files": [
+    {
+      "name": "source.ofd",
+      "sha256": "db7801738187ff31c2e1962915091ba1a70fe553df8356da60629da2009ad8ad",
+      "pages": 3,
+      "fonts": 2,
+      "javaTextObjects": 41,
+      "textXmlOrderSha256": "a07696ef95b543779e7be8a7d05332a162c97d82d64045df04051cdfbac1fec9",
+      "fullSourceXmlModelEquality": true
+    },
+    {
+      "name": "narrow.ofd",
+      "sha256": "9845c5abc5447c2ad2552f09e56daf59fa451fc72d851efbf2202ee7df68f56f",
+      "pages": 4,
+      "fonts": 2,
+      "javaTextObjects": 80,
+      "textXmlOrderSha256": "31b764a66f5ffa4ec57107a1d70482c2a27f4482f8fddcfbd6b0175c81414e3d",
+      "fullSourceXmlModelEquality": true
+    },
+    {
+      "name": "edited.ofd",
+      "sha256": "971a784ecc8e2b12103fd4db839eaa7366c8397557cc57eb58f05e8d72714882",
+      "pages": 4,
+      "fonts": 2,
+      "javaTextObjects": 56,
+      "textXmlOrderSha256": "05d830809013c597e669ee0247925661239146b78c16830bfb75dadf286fca5c",
+      "fullSourceXmlModelEquality": true
+    },
+    {
+      "name": "merged.ofd",
+      "sha256": "e53a059c07d991a1535e533195af009abeab4fe6fcab79e6f8cbdd702a1a41f3",
+      "pages": 7,
+      "fonts": 4,
+      "javaTextObjects": 121,
+      "textXmlOrderSha256": "613ea148de6fee5cf0813060debc513d769ca4f3bc40d3a6f67f5ab1ae921e65",
+      "fullSourceXmlModelEquality": true
+    }
+  ]
+}

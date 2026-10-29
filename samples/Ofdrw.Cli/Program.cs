@@ -9,6 +9,7 @@ using Ofdrw.Packaging;
 try
 {
     if(args.Length>0&&args[0]=="extract-region")return RegionTextCommands.Run(args);
+    if(args.Length>0&&args[0]=="layout-table")return TableCommands.Layout(args);
     if(args.Length>0&&args[0]=="create-pattern-sample")return PatternCommands.Run(args);
     if(args.Length>0&&args[0]=="create-affine-composite")return AffineCompositeCommands.Run(args);
     if(args.Length>0&&args[0]=="create-multistop-sample")return MultiStopCommands.Run(args);

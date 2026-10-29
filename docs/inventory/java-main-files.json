@@ -7582,9 +7582,33 @@
           "name": "Cell"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "notes": "Increment47: Immutable text-cell style override and whole-cell minimum integrated into existing unsplit automatic table rows/header pagination. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "target_symbols": [
+        "FlowTableCell",
+        "FlowDocument.AddStyledTable"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
+          "test_functions": [
+            "Vertical",
+            "Styles",
+            "Legacy",
+            "Pagination",
+            "Empty",
+            "Atomic",
+            "Bounds",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-47-upstream-cell-evidence.json",
+          "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        }
+      ],
+      "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -7607,9 +7631,33 @@
           "name": "Img"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "notes": "Increment47: Bounded per-cell explicit font/size/line-spacing/horizontal-alignment/RGBA and measured Top/Center/Bottom placement. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "target_symbols": [
+        "FlowDocument.AddStyledTable",
+        "TableTextStyle"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
+          "test_functions": [
+            "Vertical",
+            "Styles",
+            "Legacy",
+            "Pagination",
+            "Empty",
+            "Atomic",
+            "Bounds",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-47-upstream-cell-evidence.json",
+          "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        }
+      ],
+      "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -7791,9 +7839,33 @@
           "name": "TextAlign"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "notes": "Increment47: Selected Left/Center/Right cell text horizontal placement; start/end aliases and full mutable canvas API remain pending. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "target_symbols": [
+        "FlowAlignment",
+        "TableTextStyle.Alignment"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
+          "test_functions": [
+            "Vertical",
+            "Styles",
+            "Legacy",
+            "Pagination",
+            "Empty",
+            "Atomic",
+            "Bounds",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-47-upstream-cell-evidence.json",
+          "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        }
+      ],
+      "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -7859,9 +7931,33 @@
           "name": "VerticalAlign"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "notes": "Increment47: Top/Center/Bottom measured cell content placement; typed-cell default Center, legacy table default Top. Actual pinned original CellContentDrawer/DrawContext11controls retained. Measured font/outline line boxes differ from Java fontSize+lineSpace baselines; null alignment/input validation, scalar-safe wrapping and strict overflow rejection deliberately differ. MinimumHeight is an original .NET automatic table extension, not an upstream named Cell/Table API. No fixed-height clipping, row/cell spans or splitting, image/rich cells, synthesized bold/italic, decorations, fallback, justification or complete Canvas/Cell/Java API/module parity. No new dependency/font. See docs/verification/increment-47-upstream-report.md.",
+      "target_symbols": [
+        "FlowVerticalAlignment",
+        "FlowTableCell.VerticalAlignment"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FortySeventhTests.cs",
+          "test_functions": [
+            "Vertical",
+            "Styles",
+            "Legacy",
+            "Pagination",
+            "Empty",
+            "Atomic",
+            "Bounds",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-47-upstream-cell-evidence.json",
+          "scope": "Fresh actual original Java coordinate/content controls; no stubs or raster interoperability claim."
+        }
+      ],
+      "evidence_scope": "Bounded implemented typed-cell behavior and named tests; not complete Java API parity."
     },
     {
       "module": "ofdrw-layout",

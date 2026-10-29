@@ -1,0 +1,1 @@
+Owned form/input/plans and original project code: MIT. Embedded licensed font: existing audited Ofdrw Layout CJK OFL1.1 subset, exact copyright and license included. No personal/business input. PDF contains selected vector glyph outlines/Unicode, not original font programs. No new runtime dependency.

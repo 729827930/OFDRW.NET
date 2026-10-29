@@ -1,0 +1,17 @@
+{
+  "platform": "Debian13linux-x64 .NET10.0.14",
+  "sha256": {
+    "source.ofd": "db7801738187ff31c2e1962915091ba1a70fe553df8356da60629da2009ad8ad",
+    "source.pdf": "fefc7c9bbe0ac1ae5aeb2fbdfe315693ae919cd407d20a6dc047a53d574c53c6",
+    "narrow.ofd": "9845c5abc5447c2ad2552f09e56daf59fa451fc72d851efbf2202ee7df68f56f",
+    "narrow.pdf": "6f2a685cd45b6952e447c74235c46737952f916ac30f868344aa3ad24b621219",
+    "edited.ofd": "971a784ecc8e2b12103fd4db839eaa7366c8397557cc57eb58f05e8d72714882",
+    "edited.pdf": "13991acd4400daae944184f201f2090932678da7ea663b2d288fa464b9b59b72",
+    "replaced.ofd": "37b52db8768c59ae01cbd0d6a87b4b6b70e3b7a5e6244f41175b7c30762ccd7d",
+    "replaced.pdf": "c75c1a22541ea1c02d6e542af6b2806e586337d3005f6573212e34ce45ff1357",
+    "merged.ofd": "e53a059c07d991a1535e533195af009abeab4fe6fcab79e6f8cbdd702a1a41f3",
+    "merged.pdf": "9f416e51d8f3da910226fab8810d1085e699acad695ebc61c2fda8d8ba8a8f70",
+    "preview.png": "f8d5bfd78b86c6f47383539f5ba1ec0f39ae525911dba8b5e62ecaad13aa6223",
+    "regions.json": "991b75cd0160ebd99c0c9fe412e96ab4d7714173e3c359f77c164c6709933611"
+  }
+}
