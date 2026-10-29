@@ -1,0 +1,10 @@
+{
+  "counterexampleAccepted": true,
+  "reportGuardsExtracted": 5,
+  "missingCairoOriginalGates": true,
+  "retainedOnly12NativeRows": 12,
+  "noCalls": 0,
+  "actualExpected180Rows27Calls": true,
+  "helperSHA256": "5716f83589924d0738b6459693d07a58666066b8a8cfcb48dc8705725d1d6bcd",
+  "canonicalFilesystemUntouched": true
+}

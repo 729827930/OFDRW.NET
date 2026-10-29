@@ -1,0 +1,16 @@
+{
+  "retrievedUTC": "2026-10-29T02:16:31.398776+00:00",
+  "url": "https://raw.githubusercontent.com/tsdgeos/poppler_mirror/master/splash/Splash.cc",
+  "browserURL": "https://github.com/tsdgeos/poppler_mirror/blob/master/splash/Splash.cc",
+  "primaryMirrorDiscovery": "https://poppler.freedesktop.org/ links tsdgeos/poppler_mirror as CI repository; repository identifies itself as Poppler mirror",
+  "commitSHA": null,
+  "gitBlobSHA1": "83abdb0e7c2e6bbd39d50e21f474fa3cae963cfe",
+  "sha256": "4a1bbe5493e5fb9295a55873222aed74ef6455e2075f5ee1ae0a1b891f41311e",
+  "license": "Source header: all Poppler changes GPL version2 or later; complete GPL2 text retained locally",
+  "exactInstalledVersionSourceVerified": false,
+  "retention": "Local reference only. Do not copy into MIT repository, docs recovery, release/package or source inventory. No runtime linkage or copied implementation.",
+  "networkLimitations": [
+    "Official tarball and GitLab source via shell returned proxy403; web GitLab/cgit/Debian source inaccessible. No escalation or install attempted. Repeated denied routes stopped.",
+    "Master mirror succeeds, release tag request404; release commit was not established. Source content hash is exact; commitSHA remains null."
+  ]
+}

@@ -14,7 +14,7 @@
 
 `samples/documents/regions/README.md` 保留第二十九批的历史限制说明；当前非零原点与平移范围以第三十批说明为准，旧样例及原始验证证据不变。
 
-可复用矢量样例见 [Composite OFD/PDF、CLI 生成及页编辑复现](samples/documents/composites/README.md)。支持文档级单层 Path/Text/Image 资源、精确定位和三层裁剪；包装对象 Alpha 必须255，组透明度、父级绘制参数继承、嵌套和页级遮蔽资源闭包明确拒绝。独立裁剪压力样例的 Splash 最大通道误差29超过容差1，仍未通过；没有修改坐标或门槛，候选硬裁剪已撤回。实际源码覆盖112 Partial /458 Pending /0 Complete，完整移植尚未完成。
+可复用矢量样例见 [Composite OFD/PDF、CLI 生成及页编辑复现](samples/documents/composites/README.md)。支持文档级单层 Path/Text/Image 资源、精确定位和三层裁剪；包装对象 Alpha 必须255，组透明度、父级绘制参数继承、嵌套和页级遮蔽资源闭包明确拒绝。独立裁剪压力样例的 Splash 最大通道误差29超过容差1，仍未通过；公共样例也存在边缘差异，不能称全部视觉通过。[冻结的四页失败与复现命令](samples/documents/composite-clipping/README.md)、[第三十二批分层诊断](docs/INCREMENT-32.md) 保留原参考和门槛，没有产品回退。实际源码覆盖112 Partial /458 Pending /0 Complete，完整移植尚未完成。
 
 ## 当前可运行的功能
 
@@ -215,7 +215,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 已可按精确字符串 ID 读取、增改删、显式导出中文文本/PDF/零字节附件；[可复现小样例](samples/documents/attachments/README.md) 与 [完整范围及测试证据](docs/INCREMENT-24.md)。附件不执行、不自动解包，显示名称不作为输出路径。第二十四批曾拒绝附件合并/PDF；当前第二十五批已支持上述有界保留与显式嵌入。未启用嵌入选项、同 ID 冲突或无载荷元数据等情况仍明确拒绝，绝不是脱敏。独立审查发现并修复了 STORED/DEFLATED ZIP 内容与 CRC 不符仍能导出的缺陷；CRC 只检测损坏，不是签章。
 
-固定570份上游主源码当前映射为 **103 Partial / 467 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增的四个 Partial 对应附件模型、列表、作者包装及 OFDDoc 的附件行为；第二十六批新增八个导航相关映射，第二十七批新增两个有限动作包装映射。两者均不代表完整 API 或模块完成；详见清单逐项目标/剩余行为。
+固定570份上游主源码当前映射为 **112 Partial / 458 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增附件映射，第二十六/二十七批新增有限导航/动作映射，第二十九批新增四个 Region 结构映射，第三十一批新增五个单层 Composite 映射。第三十二批是渲染诊断，没有新增运行时行为或提升覆盖状态；详见清单逐项目标/剩余行为。
 
 ## 附件合并与 PDF 嵌入
 

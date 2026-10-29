@@ -1,0 +1,270 @@
+{
+  "diagnosticCompleted": true,
+  "sample": "samples/documents/composites/source.ofd/pdf",
+  "sourceOFDHash": "92c12e0cb77d542610de39b364e856efd6db2986b80d283ccdc82840f36679ae",
+  "sourcePDFHash": "3c7120414e9ffc59b401148bcd2c1c097d1840d3e901858a86e4623b70e42aea",
+  "sameTolerance": 1,
+  "allSelectedUnobstructedROIsPassed": false,
+  "oracle": "Exact Fraction object-local boundary translation/quarterturn+nominal/child/wrapper intersection and straight-alpha source-over; only source-geometry-isolated pixel regions, not product renderer as reference",
+  "results": [
+    {
+      "page": 1,
+      "backend": "native",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 1800,
+      "maxChannelError": 0,
+      "passedTolerance1": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 1800,
+      "maxChannelError": 1,
+      "passedTolerance1": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 1800,
+      "maxChannelError": 0,
+      "passedTolerance1": true
+    },
+    {
+      "page": 2,
+      "backend": "native",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 2,
+      "pixels": 1800,
+      "maxChannelError": 0,
+      "passedTolerance1": true
+    },
+    {
+      "page": 2,
+      "backend": "pdftocairo",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 2,
+      "pixels": 1800,
+      "maxChannelError": 2,
+      "passedTolerance1": false
+    },
+    {
+      "page": 2,
+      "backend": "pdftoppm",
+      "roiPixels": [
+        48,
+        90,
+        168,
+        105
+      ],
+      "derivedWorldPaintIntersection": [
+        "17",
+        "18",
+        "55",
+        "38"
+      ],
+      "repeatedFillCount": 2,
+      "pixels": 1800,
+      "maxChannelError": 1,
+      "passedTolerance1": true
+    },
+    {
+      "page": 3,
+      "backend": "native",
+      "roiPixels": [
+        120,
+        222,
+        135,
+        228
+      ],
+      "derivedWorldPaintIntersection": [
+        "61/2",
+        "18",
+        "121/2",
+        "75"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 90,
+      "maxChannelError": 0,
+      "passedTolerance1": true
+    },
+    {
+      "page": 3,
+      "backend": "pdftocairo",
+      "roiPixels": [
+        120,
+        222,
+        135,
+        228
+      ],
+      "derivedWorldPaintIntersection": [
+        "61/2",
+        "18",
+        "121/2",
+        "75"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 90,
+      "maxChannelError": 1,
+      "passedTolerance1": true
+    },
+    {
+      "page": 3,
+      "backend": "pdftoppm",
+      "roiPixels": [
+        120,
+        222,
+        135,
+        228
+      ],
+      "derivedWorldPaintIntersection": [
+        "61/2",
+        "18",
+        "121/2",
+        "75"
+      ],
+      "repeatedFillCount": 1,
+      "pixels": 90,
+      "maxChannelError": 18,
+      "passedTolerance1": false
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/samples/documents/composites/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-32/independent/public-roi/pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-f",
+        "1",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "/workspace/OFDRW.NET/samples/documents/composites/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-32/independent/public-roi/pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/composites/source.ofd",
+        "1",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-32/independent/public-roi/native-1.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/composites/source.ofd",
+        "2",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-32/independent/public-roi/native-2.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/packaged-final/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/composites/source.ofd",
+        "3",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-32/independent/public-roi/native-3.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "doesNotProveAllPublicSamplePixelsUnaffected": true,
+  "noGeneralVisualAcceptanceOrReferenceChange": true
+}

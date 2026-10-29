@@ -1,0 +1,12 @@
+{
+  "pinnedUpstream": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "mainJavaFiles": 570,
+  "Partial": 112,
+  "Pending": 458,
+  "Complete": 0,
+  "partialModules": 7,
+  "pendingModules": 7,
+  "newRuntimeBehavior": false,
+  "statusChanges": [],
+  "reason": "Only diagnosis and frozen fixtures; no new API/behavior or parity claim."
+}

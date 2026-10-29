@@ -1,0 +1,39 @@
+{
+  "license": "MIT; self-generated no-font/no-personal-data regression documents",
+  "sourceCheckpoint": "026cf055ebfcfcf31cf892ebc9f069872283be05",
+  "originalFullBufferTolerance": 1,
+  "visualGatePassed": false,
+  "expectedSplashMaxChannelError": [
+    29,
+    29,
+    29,
+    29
+  ],
+  "files": [
+    {
+      "path": "clip-flags.ofd",
+      "bytes": 2910,
+      "sha256": "04d0b7010067a7f861dbb8c5001550caf022c7ac2be6b927d8cdc2b4d748a7fd"
+    },
+    {
+      "path": "clip-flags.pdf",
+      "bytes": 14929,
+      "sha256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335"
+    },
+    {
+      "path": "geometry-page-3.png",
+      "bytes": 343,
+      "sha256": "ba26d3dea3bc7183e5b58c9f95e813e1fe6b3984eec3a14962ff030bf33babc3"
+    },
+    {
+      "path": "splash-page-3.png",
+      "bytes": 276,
+      "sha256": "59445dd7df63750b8e2e48b13a17e5010f1ef6ee455f87839b322d05ae806d9d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2031,
+      "sha256": "6ead32b0e4e6af68cf7feff5d2f1fafcb3b5dfefc8dca162aab64b7fb2d6cca0"
+    }
+  ]
+}

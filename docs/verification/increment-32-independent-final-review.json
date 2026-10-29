@@ -1,0 +1,162 @@
+{
+  "complete": true,
+  "pending": [],
+  "phase": 32,
+  "reviewer": "gpt-6.1-sol",
+  "boundedScopeSignoff": true,
+  "boundedRuntimeReviewPassed": true,
+  "noOutstandingBoundedFindings": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "diagnosticOnly": true,
+  "runtimeChanged": false,
+  "noRuntimeFixAccepted": true,
+  "noSafeSemanticsPreservingCorrectionEstablished": true,
+  "conclusion": "The four original failures reproduce outside OFD/product code, remain present with exact integer device geometry, and are not removed by tested softmask dictionary variants. Evidence supports transparency-group edge coverage and mask composition; no precise installed scanner-source mapping or formal conformance conclusion is claimed. Publicsource/edited sample regions are affected. Original gates remain false.",
+  "ownEvidence": {
+    "rawClassicPDFPages": 88,
+    "rawSoftMaskVariantsAtTwoCoordinateScales": 80,
+    "rawDirectPlainControls": 8,
+    "maskVariantBackendComparisons": 176,
+    "originalFourDefaultAndAAControls": 16,
+    "publicSourceAndEditedBackendROIComparisons": 21,
+    "selectedNativeROIsExact": 7,
+    "sameTolerance": 1,
+    "sourcePage3SplashMax": 18,
+    "sourcePage3GhostPixels": 15,
+    "editedPage4SplashMax": 18,
+    "editedPage4GhostPixels": 15,
+    "repeatedSource2AndEdited1_2CairoMax": 2,
+    "sourcePage1ROI": {
+      "native": 0,
+      "cairo": 1,
+      "splash": 0
+    },
+    "editedPage3RotatedSource1ROI": {
+      "native": 0,
+      "cairo": 1,
+      "splash": 0
+    }
+  },
+  "originalFourDefaultMaxima": {
+    "Cairo": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "Splash": [
+      29,
+      29,
+      29,
+      29
+    ]
+  },
+  "aaOffIsDiagnosisNotFix": {
+    "SplashMaxima": [
+      235,
+      235,
+      235,
+      235
+    ],
+    "acceptanceChanged": false
+  },
+  "findings": [
+    {
+      "id": "PUBLIC-COMPOSITE-SAMPLE-IMPACT",
+      "status": "known_unaccepted_visual_failure_documented",
+      "description": "Sourcepage3 nominal edge and editedpage4 crop expose15Splash ghostpixels max18; repeatedfill sourcepage2/editedpages1,2 hasCairo2; flat controls sharing samePDF exporter do not detect common mask/rendering error."
+    },
+    {
+      "id": "PRESERVER-TRUNCATED-REPORT",
+      "severity": "workflow_guard",
+      "status": "fixed_verified",
+      "before": "Original five report assertions accepted missingCairo/12rows/0calls",
+      "after": "Exact current guard requires27calls/180rows/exact8originalgates/12uniqueNativecases/fullfalse/no bias; originalcounterexample rejected, copied-root negatives rejected before archive writes",
+      "evidence": [
+        "preserver-guard-before.json",
+        "preserver-guard-after.json",
+        "preserve-sandbox.json"
+      ]
+    },
+    {
+      "id": "ALPHA-INFERENCE-AMBIGUITY",
+      "status": "qualified_and_initial_reviewer_harness_retained",
+      "description": "EdgeRGB permits31or32 under8bit rounding; actual installed26.05probe separately observes4/16->32 and1/16->4, without per-mask/per-pixel mapping. Earlier uniqueness assertion is a reviewer harness error, not product failure."
+    }
+  ],
+  "installedAAProbeAssessment": {
+    "sourceReadOnlyAndForwardsUnchangedArguments": true,
+    "actualObservedCounts": {
+      "4of16_toGamma32": 924,
+      "1of16_toGamma4": 16
+    },
+    "totalObservations": 940,
+    "outputHashesUnchanged": true,
+    "notReexecutedByReviewer": true,
+    "ABI": "Pinned x64libpoppler.so.160 offsets; no general API guarantee",
+    "exactInstalledSourceVersionOrScannerLineProved": false,
+    "everyPDFMaskToLogRowMappingProved": false,
+    "GPLDownloadedSourceAndBinariesNotInNewArchive": true
+  },
+  "rootOnlyEvidence": {
+    "freshStandaloneTests": 419,
+    "failures": 0,
+    "freshPublishedChecks": 23,
+    "compositePortableCalls": 125,
+    "diagnosticCalls": 27,
+    "diagnosticRows": 180,
+    "diagnosticExitCode": 1,
+    "ownDuplicateFullSuiteRun": false
+  },
+  "scriptReview": {
+    "sourceXMLFractionAllSixWorldBounds": true,
+    "paintedPathActuallyParsed": true,
+    "frozenSourceAndBaselineHashes": true,
+    "AAOffAndExtraResolutionsSeparated": true,
+    "originalDefaultGateNotReplaced": true,
+    "expectedExit1OnVisualFailure": true
+  },
+  "publicSamples": {
+    "newDiagnosticManifestPayloads": 5,
+    "newDiagnosticManifestBytes": 20489,
+    "existingCompositeManifestPayloads": 10,
+    "originalOFD_PDFReferenceBytesUnchanged": true,
+    "READMEAndManifestDocumentationRefreshed": true,
+    "onlySpecifiedROIsVerified": true,
+    "simpleSampleAndAllOtherPixelsUnverified": true
+  },
+  "preservationSandbox": "preserve-sandbox.json",
+  "sourceAndPublishedHashes": "source-published-hashes.json",
+  "reviewedDocsScriptsHelpersHashes": "reviewed-document-hashes.json",
+  "authoredProbeSources": "authored-probes-manifest.json",
+  "recoveryAndFinalizeReview": {
+    "staticSyntaxAndScopeOnly": true,
+    "new419suiteExpected1Diagnostic180Rows27CallsAndHistoricalReplayInspected": true,
+    "notExecutedByReviewer": true,
+    "futureCommitRecoveryPushNotClaimed": true
+  },
+  "allHistoricalFailureGatesRetained": true,
+  "noReferenceCoordinateThresholdOrRendererAcceptanceSubstitution": true,
+  "noProductGitNetworkInstallOtherProjectOrCredentialAccessByReviewer": true,
+  "unverified": [
+    "allunexaminedpublicsamplepixels",
+    "generalOFDGUIhit/copy/selection/accessibility",
+    "Windows/macOS",
+    "fullComposite/OFD/schema/APIparity",
+    "PDFUA/conformancecertification",
+    "genuinecryptography/signing"
+  ],
+  "evidenceHashes": {
+    "mask-variants.json": "77afde829105f2d37d84832082c41691a6455b9cbe80d95071c643f3fd4fe82f",
+    "aa-replay.json": "a893aacdcb0c40398784708c6a307e1ee0f269c1793ac5c6b391f59b7e93ae76",
+    "public-sample-roi.json": "b7f590ce22a40bdd21ee4ac4c13236fa0322ea3472485af83bf9401f74ed3ea8",
+    "edited-sample-roi.json": "4cf5115350bdf8de2451fc6ad7dce6587f338f3d3e115ec554670df3fd91b342",
+    "coverage-values.json": "a94fb4f260e5db66a582ea8db87571303db0b7c59e55eb44fdeca79ba6db95d0",
+    "preserver-guard-before.json": "7d5653efa4286230f650a8bb9ea296919af638fa1e03b11dc0773464782a802c",
+    "preserver-guard-after.json": "3fc90fe3aa7bbe42d33cf6a3e2206946ca3662dbd982b62d719f69e523c7da8e",
+    "preserve-sandbox.json": "0c6e313c2022edd71a8f49b6347ddf52461e15076ce37f339d32439aa6ef0d85",
+    "source-published-hashes.json": "4fb11c8db1b9286c65c7f4055ad631a0f7dc67ea0bfd42980b6326b9984a5d5f",
+    "reviewed-document-hashes.json": "742b36e07a54f4bbd1de3e5f1fd7067c2b8c6e7edea67f37d8268da9538ecf26",
+    "authored-probes-manifest.json": "bda8e137c640cc0a3cfdb90a624d7cf407871e382c4748cb79013273c4ea86fd"
+  }
+}

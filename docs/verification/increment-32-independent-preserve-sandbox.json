@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "exactHelperSHA256": "62947d1ae38823cb0111faceaafdd69bc601658a77b7871da46e26f1f960407d",
+  "sandboxOutsideIndependentRglob": "/workspace/OFDRW.NET/artifacts/local-increment-32/preserve-sandbox",
+  "copiedReceiptProspectiveCompleteFlagOnly": true,
+  "canonicalArchiveUnchanged": true,
+  "canonicalArchiveSHA256Before": "5d4bd0e0ce102124f836cfbce95aa3544e4f0a7be433a07b6292553c697ad220",
+  "canonicalArchiveSHA256After": "5d4bd0e0ce102124f836cfbce95aa3544e4f0a7be433a07b6292553c697ad220",
+  "allPriorPayloadHashesPreserved": 4719,
+  "helperReceipt": {
+    "priorEntriesPreserved": 4719,
+    "newManifestPayloads": 488,
+    "archiveEntries": 5208,
+    "sha256": "980242541fe43f6d501387f16204cb8fa6fc0eea7c67b3ecd7b7d2811d60e331",
+    "originalFourSplashPassed": false,
+    "fullLibraryVisualAcceptancePassed": false
+  },
+  "noInstalledBinaryPreloadLibraryDownloadedSourceDisassemblyCacheInNewArchive": true,
+  "falseFourClipAndPublicSampleGatesRetained": true,
+  "negativeGuards": [
+    {
+      "case": "truncated-original-counterexample",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "global-visual-true",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "cairo-missing",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "coordinate-bias-true",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    }
+  ],
+  "noCanonicalPreservationOrGitRecoveryPushClaim": true
+}

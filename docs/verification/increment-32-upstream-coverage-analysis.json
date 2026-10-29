@@ -1,0 +1,1163 @@
+{
+  "completed": true,
+  "originalFourSplashGatesStillFalse": true,
+  "gammaFormula": "round(255*(sampleCount/16)^1.5)",
+  "gammaTable": [
+    0,
+    4,
+    11,
+    21,
+    32,
+    45,
+    59,
+    74,
+    90,
+    108,
+    126,
+    145,
+    166,
+    187,
+    209,
+    231,
+    255
+  ],
+  "actualInstalled26_05AAObservations": [
+    {
+      "sampleCount": 1,
+      "sampleTotal": 16,
+      "gammaByte": 4,
+      "observations": 16
+    },
+    {
+      "sampleCount": 4,
+      "sampleTotal": 16,
+      "gammaByte": 32,
+      "observations": 924
+    }
+  ],
+  "alphaProductChecks": {
+    "div255(32*32)": 4,
+    "div255(32*4)": 1
+  },
+  "colourChecks": [
+    {
+      "representativeCandidateAlpha": 32,
+      "RGB": [
+        226,
+        236,
+        248
+      ],
+      "allCandidateAlphaValuesReproducingRGB": [
+        31,
+        32
+      ]
+    },
+    {
+      "representativeCandidateAlpha": 4,
+      "RGB": [
+        251,
+        253,
+        254
+      ],
+      "allCandidateAlphaValuesReproducingRGB": [
+        4
+      ]
+    },
+    {
+      "representativeCandidateAlpha": 1,
+      "RGB": [
+        254,
+        254,
+        255
+      ],
+      "allCandidateAlphaValuesReproducingRGB": [
+        1
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "RGBSHA256": "90ccbec677ea63a02d95ff45600d3577e83d62672e66ff268daf1c53c517457c",
+      "allDifferencesOutsideAnalyticIntersection": true,
+      "allDifferenceColoursReproducedByCandidateAlpha32_4_1": true,
+      "countByRepresentativeCandidateAlpha": {
+        "4": 1,
+        "32": 10
+      },
+      "pixels": [
+        {
+          "x": 51,
+          "y": 53,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 52,
+          "y": 53,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 53,
+          "y": 53,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 54,
+          "y": 53,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 53,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 54,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 55,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 56,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 58,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 59,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "RGBSHA256": "1d08d4dd4de03d175e3a69ca61882e63cf8750bd451b870a0756bf17252f2085",
+      "allDifferencesOutsideAnalyticIntersection": true,
+      "allDifferenceColoursReproducedByCandidateAlpha32_4_1": true,
+      "countByRepresentativeCandidateAlpha": {
+        "1": 1,
+        "32": 16,
+        "4": 12
+      },
+      "pixels": [
+        {
+          "x": 51,
+          "y": 57,
+          "actual": [
+            254,
+            254,
+            255
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            1
+          ],
+          "representativeCandidateAlpha": 1
+        },
+        {
+          "x": 52,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 53,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 54,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 56,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 57,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 58,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 59,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 60,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 61,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 62,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 63,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 64,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 65,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 66,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 67,
+          "y": 57,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 51,
+          "y": 58,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 59,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 60,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 61,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 62,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 63,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 64,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 65,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 66,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 67,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 68,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 51,
+          "y": 69,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "RGBSHA256": "c192c214e896a44b65727a10dfbb1a6db435b39dd0fc5bebdd19d5106b2c5985",
+      "allDifferencesOutsideAnalyticIntersection": true,
+      "allDifferenceColoursReproducedByCandidateAlpha32_4_1": true,
+      "countByRepresentativeCandidateAlpha": {
+        "4": 1,
+        "32": 2
+      },
+      "pixels": [
+        {
+          "x": 55,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 55,
+          "y": 58,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 59,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "RGBSHA256": "a549f666a5ac00c7f1fed91fb679fff67011b32d933421ec67682718425c498e",
+      "allDifferencesOutsideAnalyticIntersection": true,
+      "allDifferenceColoursReproducedByCandidateAlpha32_4_1": true,
+      "countByRepresentativeCandidateAlpha": {
+        "1": 1,
+        "4": 16,
+        "32": 16
+      },
+      "pixels": [
+        {
+          "x": 55,
+          "y": 57,
+          "actual": [
+            254,
+            254,
+            255
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            1
+          ],
+          "representativeCandidateAlpha": 1
+        },
+        {
+          "x": 56,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 57,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 58,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 59,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 60,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 61,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 62,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 63,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 64,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 65,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 66,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 67,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 68,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 69,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 70,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 71,
+          "y": 57,
+          "actual": [
+            251,
+            253,
+            254
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            4
+          ],
+          "representativeCandidateAlpha": 4
+        },
+        {
+          "x": 55,
+          "y": 58,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 59,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 60,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 61,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 62,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 63,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 64,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 65,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 66,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 67,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 68,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 69,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 70,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 71,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 72,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        },
+        {
+          "x": 55,
+          "y": 73,
+          "actual": [
+            226,
+            236,
+            248
+          ],
+          "candidateAlphaValuesReproducingRGB": [
+            31,
+            32
+          ],
+          "representativeCandidateAlpha": 32
+        }
+      ]
+    }
+  ],
+  "limitation": "RGB quantization does not uniquely identify output alpha: both31 and32 reproduce RGB(226,236,248) under the stated on-white integer formula. Candidate alpha32/4/1 reproduce the observed colours; the actual read-only interposer separately observes scan-count/gamma bytes (924 observations4/16->32 and16 observations1/16->4). Per-mask/per-output-pixel correspondence is unproved. This does not prove the exact scanner source line or normatively judge PDF conformance."
+}

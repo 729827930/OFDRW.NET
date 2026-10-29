@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "path": "probe-source/coverage_values-initial.txt",
+      "bytes": 2667,
+      "sha256": "0cb8e41bdc7c6887a88640f2a058dc78001425dc8b26deaa78462a3783bdbeaf"
+    },
+    {
+      "path": "probe-source/coverage_values.py",
+      "bytes": 2885,
+      "sha256": "5627317f0aec75f07da2bfd2d5a87b73481f19ded7a24bfded8d4cbc7884daa6"
+    },
+    {
+      "path": "probe-source/edited_sample_roi.py",
+      "bytes": 4111,
+      "sha256": "c9add68063e0fd49b36ec39d7a8f840d4c80a2b65b783850690bae69f50d77a4"
+    },
+    {
+      "path": "probe-source/mask_variants.py",
+      "bytes": 5377,
+      "sha256": "7f9c3598152b8bba90475cc751809982f524443f2dfe1106c0a6ea43a82c8350"
+    },
+    {
+      "path": "probe-source/preserve_sandbox.py",
+      "bytes": 5585,
+      "sha256": "aa8b77b5277aecdb18c1e63705a9c6d7cc2eb74473859be8bbf649fbc208dea5"
+    },
+    {
+      "path": "probe-source/preserver_guards.py",
+      "bytes": 1823,
+      "sha256": "ea5304e22cc36872df246d32d81bd99c9b588c9ad14b769cde55b851e9cb1af9"
+    },
+    {
+      "path": "probe-source/public_sample_roi.py",
+      "bytes": 4660,
+      "sha256": "4998629160e6f3cb4b2ab7b325d7ef7db63aecc6145aace74d230e4bc2496108"
+    },
+    {
+      "path": "probe-source/reproduce_aa.py",
+      "bytes": 1981,
+      "sha256": "90b9961bd12ce26b3f28f9a2186b5a2cb70a0a34f8a3bfaefc6305db935ea7b7"
+    }
+  ],
+  "scope": "Owned diagnostic probes, including initial failed uniqueness assumption; recorded workspace paths require corresponding31/32retained inputs. Public portable replay is scripts/diagnose_composite_clips.py."
+}

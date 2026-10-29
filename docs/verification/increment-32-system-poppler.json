@@ -1,0 +1,78 @@
+{
+  "command": [
+    "/usr/bin/pdftoppm",
+    "-png",
+    "-scale-to-x",
+    "120",
+    "-scale-to-y",
+    "120",
+    "/workspace/OFDRW.NET/artifacts/local-increment-31/independent/runtime/clip-flags.pdf",
+    "/workspace/OFDRW.NET/artifacts/local-increment-32/system-poppler/splash"
+  ],
+  "exitCode": 0,
+  "stderr": "",
+  "version": "pdftoppm version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC\n",
+  "originalTolerance": 1,
+  "pages": [
+    {
+      "page": 1,
+      "maxChannelError": 29,
+      "tolerance": 1,
+      "passed": false,
+      "pixelsExceed1": 11,
+      "differenceBox": [
+        51,
+        53,
+        55,
+        59
+      ],
+      "nonWhitePixels": 35,
+      "rgbSHA256": "90ccbec677ea63a02d95ff45600d3577e83d62672e66ff268daf1c53c517457c"
+    },
+    {
+      "page": 2,
+      "maxChannelError": 29,
+      "tolerance": 1,
+      "passed": false,
+      "pixelsExceed1": 28,
+      "differenceBox": [
+        51,
+        57,
+        67,
+        69
+      ],
+      "nonWhitePixels": 221,
+      "rgbSHA256": "1d08d4dd4de03d175e3a69ca61882e63cf8750bd451b870a0756bf17252f2085"
+    },
+    {
+      "page": 3,
+      "maxChannelError": 29,
+      "tolerance": 1,
+      "passed": false,
+      "pixelsExceed1": 3,
+      "differenceBox": [
+        55,
+        57,
+        55,
+        59
+      ],
+      "nonWhitePixels": 3,
+      "rgbSHA256": "c192c214e896a44b65727a10dfbb1a6db435b39dd0fc5bebdd19d5106b2c5985"
+    },
+    {
+      "page": 4,
+      "maxChannelError": 29,
+      "tolerance": 1,
+      "passed": false,
+      "pixelsExceed1": 32,
+      "differenceBox": [
+        55,
+        57,
+        71,
+        73
+      ],
+      "nonWhitePixels": 289,
+      "rgbSHA256": "a549f666a5ac00c7f1fed91fb679fff67011b32d933421ec67682718425c498e"
+    }
+  ]
+}

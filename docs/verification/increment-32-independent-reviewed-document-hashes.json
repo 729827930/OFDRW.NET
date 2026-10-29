@@ -1,0 +1,23 @@
+{
+  "README.md": "56da4c1daef024986f4fa7b58ba15f94e7582f3fb521b427d927c34d62dd09a5",
+  "docs/INCREMENT-32.md": "a8245e6dbc72e66e45e875803ba9a25df766bf23c1eae470deb62a7b2ba21f40",
+  "docs/ARCHITECTURE.md": "b362cdd871618e5e2ca06d5a3ddc114b1a9d92f69909e2ffae14b0becfe4a043",
+  "docs/DEPENDENCIES.md": "ac2cb7dd6bee8ebe879e676d9c294b084ef2d09a629f172f529bb54378947e21",
+  "docs/MIGRATION.md": "ef201558a417393e804a5729db562200a65cb0a4d2895ef5b7d2e1a487e305cd",
+  "docs/VALIDATION.md": "37ee91c960f622afdd8a4c54515f1c73c3a52d8ca05f07abdbfe5da2f0aabe4a",
+  "docs/UPSTREAM.md": "2323501621b4a1b1d8edbe2eeaa83f4559c88544094e42935fa52ab95a1a5e87",
+  "docs/inventory/migration-status.json": "db88a511baf5070d34364f5ea8ee0608d5e2c4cb932152abbcc3715234712dfd",
+  "docs/inventory/summary.json": "de04be7e8b4be5b20d28a9e013a80f42233600b74b5b5785b8174f94542d74b4",
+  "scripts/diagnose_composite_clips.py": "d21a8bc6c7ea315140c1cbd9df9e74d0ac6f08984a97e4226513c6dab91b795a",
+  "scripts/preserve_clip_diagnosis_samples.py": "62947d1ae38823cb0111faceaafdd69bc601658a77b7871da46e26f1f960407d",
+  "artifacts/local-increment-32/recover.py": "adf6902d0cbfa870239ac2cd9e32c85413d61084f054aaa30406bed82c7aa09e",
+  "artifacts/local-increment-32/finalize-local.py": "2c669e8761eb742b9336323896302ff18aaf64ddbb689502f993a089e1d3ffba",
+  "samples/documents/composites/manifest.json": "0033b8d7a9730b2538d5ddf4d2221bc92f12fdcd3fbf88929b4683e4b485b720",
+  "samples/documents/composites/README.md": "b587ffc49b8a7776ceeac338232abf51543ac60e883bf523b713c9a0ab9665ae",
+  "samples/documents/composite-clipping/manifest.json": "e3dc1e83c7b1cc54a80acff0f9d7dc725d6e5fd66db4150e7ecca20c978cb56f",
+  "samples/documents/composite-clipping/README.md": "6ead32b0e4e6af68cf7feff5d2f1fafcb3b5dfefc8dca162aab64b7fb2d6cca0",
+  "artifacts/local-increment-32/upstream/aa_trace.c": "e2ebc04ff690d277ca513fe8ba737b98865f517cd541cac8a20cf371d71becb8",
+  "artifacts/local-increment-32/upstream/report.md": "a7cb9ff84384f028bbd40bb59bdf792bb9c725f0a505b846a0e5ad3c3da09cff",
+  "artifacts/local-increment-32/upstream/coverage-analysis.json": "822cf8aa9a5e81f20e365fb25b7a5adef5ec13f4880ae648d79e89ebed5f80b4",
+  "artifacts/local-increment-32/upstream/source-manifest.json": "fb0b2ebdf07333078a53efbd87faf65fdde13304351867e322ac6fbbfaef6e8f"
+}

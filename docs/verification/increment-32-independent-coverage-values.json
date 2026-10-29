@@ -1,0 +1,53 @@
+{
+  "passedConsistencyChecks": true,
+  "originalFourBadPixelsAllOutsideIdealIntersection": true,
+  "originalBadPixels": 74,
+  "edgeColors": [
+    {
+      "actualRGB": [
+        251,
+        253,
+        254
+      ],
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 30,
+      "matching8BitMaskAlphas": [
+        4
+      ]
+    },
+    {
+      "actualRGB": [
+        226,
+        236,
+        248
+      ],
+      "expectedRGB": [
+        255,
+        255,
+        255
+      ],
+      "pixels": 44,
+      "matching8BitMaskAlphas": [
+        31,
+        32
+      ]
+    }
+  ],
+  "alpha31Or32CornerProductRoundsTo4": true,
+  "trackedPage3GhostAlpha160Times32ConsistentWith20": true,
+  "trackedPage3ObservedRGB": [
+    252,
+    238,
+    237
+  ],
+  "trackedPage3GhostPixelsConfirmed": 15,
+  "classification": "Observed colors are exactly consistent with nonzero antialiased softmask coverage (8bit alpha31or32 for edgeRGB and4 for cornerRGB), and that coverage multiplied by actual object alpha. Does not prove exact internal Splash implementation, filtering kernel, cache, or low-level root cause.",
+  "reviewerHarnessCorrection": "Initial uniqueness assertion for edge alpha was too strong: original opaque RGB permits31or32; prior source/log retained. No product/reference change.",
+  "unchangedOriginalTolerance": 1,
+  "productAlphaOrCoordinateBugProved": false,
+  "fullVisualGatePassed": false
+}
