@@ -1,0 +1,140 @@
+{
+  "diagnosticCompleted": true,
+  "allVisualPassed": false,
+  "currentNativeAllFourOldBuffersByteExact": true,
+  "sameRetainedJava33PixelsUsed": true,
+  "causeNotProven": true,
+  "independentFromComposite32Splash29": true,
+  "rows": [
+    {
+      "document": "no-font-block",
+      "page": 1,
+      "backend": "awt",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 109,
+      "tolerance": 1,
+      "passed": false,
+      "nativeRGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0"
+    },
+    {
+      "document": "no-font-block",
+      "page": 1,
+      "backend": "pdfbox",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0"
+    },
+    {
+      "document": "no-font-block",
+      "page": 2,
+      "backend": "awt",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2"
+    },
+    {
+      "document": "no-font-block",
+      "page": 2,
+      "backend": "pdfbox",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2"
+    },
+    {
+      "document": "no-font-flat",
+      "page": 1,
+      "backend": "awt",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 109,
+      "tolerance": 1,
+      "passed": false,
+      "nativeRGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0"
+    },
+    {
+      "document": "no-font-flat",
+      "page": 1,
+      "backend": "pdfbox",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0"
+    },
+    {
+      "document": "no-font-flat",
+      "page": 2,
+      "backend": "awt",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2"
+    },
+    {
+      "document": "no-font-flat",
+      "page": 2,
+      "backend": "pdfbox",
+      "unchangedNativeAllBytes": true,
+      "maxChannelError": 0,
+      "tolerance": 1,
+      "passed": true,
+      "nativeRGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2"
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/prior-awt-verified/no-font-block-1-native.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/prior-awt-verified/no-font-block-2-native.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/prior-awt-verified/no-font-flat-1-native.png"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/prior-awt-verified/no-font-flat-2-native.png"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

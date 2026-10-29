@@ -1,0 +1,157 @@
+{
+  "phase": 34,
+  "complete": true,
+  "pending": [],
+  "boundedRuntimeReviewPassed": true,
+  "boundedScopeSignoff": true,
+  "noOutstandingBoundedFindings": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "cohort": "artifacts/local-increment-34/packaged-guarded/published",
+  "independentApiAssertions": 134,
+  "independentPdfFontToolsAssertions": 384,
+  "actualVisibleGlyphShapeAndPositionComparisons": 42,
+  "maxWorldPositionErrorMm": 7.105427357601002e-15,
+  "allXNodeP2BeforeAndFixed": "minimal-replay-manifest.json",
+  "compositeResourceCountP2BeforeAndFixed": "minimal-replay-manifest.json",
+  "productGitNetworkMutationsByReviewer": false,
+  "fullStandaloneSuiteIndependentlyRerun": false,
+  "parentSuiteAndPipelineCountsSeparatelyAttributed": {
+    "tests": 439,
+    "published": 23,
+    "newPortable": 108
+  },
+  "notAccepted": [
+    "Old32CompositeSplash29 and all prior rendering failures",
+    "Old33JavaAwtPng109",
+    "New34JavaCrossNative225"
+  ],
+  "notTested": [
+    "OFDGUI and visual parity across all examples",
+    "Windows/macOS",
+    "PDFUA/accessibility",
+    "Fullschema/API/multileaf/generalappearance/nestedComposite/signature validity"
+  ],
+  "futureCommitRecoveryPushNotClaimed": true,
+  "findings": [
+    {
+      "severity": "P2",
+      "id": "VECTOR-RESOURCE-ALL-XNODE-COST",
+      "status": "fixed_verified_same_original_input_and_identical_probe_before_current",
+      "sourceLocations": [
+        {
+          "path": "src/Ofdrw.Core/Composites.cs",
+          "symbol": "CompositeGraphicUnit.Measure",
+          "linesAtBefore": [
+            17,
+            28
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Reader/OfdReader.cs",
+          "symbol": "LoadResourceDocument",
+          "lineAtBefore": 170
+        },
+        {
+          "path": "src/Ofdrw.Core/ResourceModels.cs",
+          "symbol": "ResourceDescriptor/ResourceDocument snapshot constructors",
+          "linesAtBefore": [
+            23,
+            46
+          ]
+        }
+      ],
+      "trigger": "Owned single-level vector has 1,000 XML comments below a valid PathObject; no unsupported graphics or huge allocation.",
+      "actualEvidence": "before/result.json",
+      "actualInputBytes": 1789,
+      "actualResourceXmlNodes": 1007,
+      "resourceLimit": 10,
+      "acceptedResourceUsageXmlNodes": 6,
+      "actualInputUnitNodes": 1005,
+      "reportedUnitCost": {
+        "Nodes": 4,
+        "Characters": 348
+      },
+      "expandedNodeLimit": 200,
+      "chargedExpandedNodes": 148,
+      "actualExpandedNodes": 1014,
+      "secondControl": "A 300,000-character XComment is accepted by Core CompositeGraphicUnit.Parse while Cost.Characters remains348, bypassing the intended256Ki per-definition bound.",
+      "impact": "Non-element XML is retained/copied but omitted from resource and expansion admission. Existing XML part/input limits constrain wire size, but do not make these named aggregate budgets correct. This probe proves small under-accounting, not an OOM/exhaustion claim.",
+      "recommendedFix": "Count every XNode plus name/attribute/text/comment/PI lexical cost before source/model/descriptor/expanded clone allocation; use long arithmetic. Resource reads and ID-audit node caches must share actual all-node costs, including top-level document/declaration where caller-owned XDocument snapshots retain them. Preserve opaque resource snapshot compatibility rather than interpreting unknown fields just to count them.",
+      "fixedEvidence": [
+        "nodes-after/result.json",
+        "resource-after/result.json",
+        "minimal-replay-manifest.json"
+      ]
+    },
+    {
+      "id": "COMPOSITE-RESOURCE-COUNT",
+      "severity": "P2",
+      "status": "fixed_verified_same_probe_before_current",
+      "beforeEvidence": [
+        "fixed/resource-overflow-before.ofd",
+        "minimal-resource-before-1.json"
+      ],
+      "currentEvidence": [
+        "minimal-resource-current.json",
+        "resource-after/result.json"
+      ],
+      "trigger": "Existing one CompositeGraphicUnit plus AddRectangle color space succeeded at MaxResources1; output actually had2resources.",
+      "fixObserved": "AddRectangle now refuses with output resource budget error; source includes CompositeGraphicUnit in input/admission and final resource counters."
+    }
+  ],
+  "independentEvidence": {
+    "api": "groups-final/api-checks.json",
+    "pdf": "pdf-oracle.json",
+    "minimalBeforeCurrent": "minimal-replay-manifest.json",
+    "harnessCorrectionsRetained": "harness-notes.json",
+    "preservation": "preserve-sandbox.json"
+  },
+  "sameProbeBeforeCurrentActuallyExecuted": true,
+  "minimalRetainedBeforeLibraryCounts": {
+    "CompositeNodeProbe": 4,
+    "FixedBudgetProbe": 5
+  },
+  "sourceAndPublishedHashes": "source-hashes.json",
+  "reviewedDocsSamplesHelpersHashes": "reviewed-files.json",
+  "authoredSources": "authored-source-manifest.json",
+  "preservation": {
+    "exactHelperSHA256": "0908c47edaf34b71551dcc9e833915e80d43751635aee785f7107c7276695c75",
+    "copiedRootReplayPassed": true,
+    "allPrior5666PayloadHashesPreserved": true,
+    "canonicalArchiveUnchanged": true,
+    "negativeGuards": 7,
+    "onlyAddedBinariesAreManifestWhitelistedOwnedBeforeClosures": true,
+    "sandboxOutsideIndependentRglob": true
+  },
+  "parentReferenceEvidenceSeparatelyAttributed": {
+    "JavaModels": "12/12",
+    "sameBackendTransparentGroupingBuffers": "6/6 exact",
+    "newJavaCrossNativeVisual": "4false,max225",
+    "prior33AwtImage": "109,0,109,0; currentNativeAllFourOldBuffersByteExact"
+  },
+  "parentFinalRuntimeReceiptsObserved": {
+    "tests": "packaged-guarded/tests.xml:439/0",
+    "publish": "packaged-guarded/acceptance.json:23",
+    "newWorkflow": "grouped-verified/acceptance.json:108",
+    "prior32": "legacy-regression/diagnosis.json:180rows+8gates exact, passed:false"
+  },
+  "remainingAfterCheckpoint": "Parent commit, full historical recovery and authorized delivery are not performed or preclaimed by this reviewer; a separate read-only post-recovery receipt can follow.",
+  "scopeLimits": [
+    "Transparent structural groups only: vector64groups/64existing primitive leaves/depth8; annotation64groups/exactlyoneexistingprimitive/depth8",
+    "No new frame, style, alpha or resource inheritance; existing wrapper/closure/style restrictions remain",
+    "Legacy Path-only annotation getters explicitly refuse grouped appearances",
+    "Absolute PDF positions/rawUnicode/visible glyph outlines and selected solid pixel/clip controls verified; group-flat equality is not full visual certification",
+    "Internal ID-element audit traversal retains its own input-byte/element/ID budgets; generic resource/model and clone snapshot all-node limits are separately enforced",
+    "Windows/macOS/OFDGUI/PDFUA/signature/fullschema/generalappearance/nestedComposite remain unverified or Unsupported"
+  ],
+  "evidenceHashes": {
+    "source-hashes.json": "d5a3f8662b9ec93144caad67a82ba25049bcbaeaaeb9ed25ff1baeabe6c414b1",
+    "reviewed-files.json": "ee31795ce9b308d34cc9429302395c5b0e7ecc2636b6c3d7bc2ee833af6967e7",
+    "authored-source-manifest.json": "e5318045dd1bb6060f1ffb4e2dc9f7097562533dd14143bca8a637fe5a332277",
+    "groups-final/api-checks.json": "5bdaefd4052d1ea0ed50778bc5530b8a80832d2285c7987fc98888efb3ecdc5e",
+    "pdf-oracle.json": "f5989856a8dd0527ee9765d85ddb2a5e90ac8cce3a3fccaa2dce8b5bdf50f928",
+    "minimal-replay-manifest.json": "e85030f4dbd209a36473b3a5c3a1cf28da418116a1218939088ee315493dbc69",
+    "preserve-sandbox.json": "6030c11590d14925306250a9edc8cc4f61b5299b299f887c116913d24403981f",
+    "harness-notes.json": "be0a8d973e86f2e382acf9daae47b3e01a899f3ac8f4d3fd8d745a6a5eab5ff2"
+  }
+}

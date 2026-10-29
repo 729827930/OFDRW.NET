@@ -20,6 +20,7 @@ public sealed class ResourceDescriptor
 
     public ResourceDescriptor(XElement element)
     {
+        _=XmlSnapshot.Measure(element,1000000,16*1024*1024);
         xml = new XElement(element);
         Id = OfdId.Parse(xml.RequireAttribute("ID"));
         Kind = xml.Name.LocalName switch
@@ -45,6 +46,7 @@ public sealed class ResourceDocument
 
     private ResourceDocument(XDocument document)
     {
+        _=XmlSnapshot.Measure(document,1000000,16*1024*1024);
         xml = new XDocument(document);
         var root = OfdXml.RequireRoot(xml, "Res");
         BaseLocation = (string?)root.Attribute("BaseLoc") ?? ".";

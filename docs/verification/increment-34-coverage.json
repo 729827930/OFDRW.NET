@@ -1,0 +1,29 @@
+{
+  "pinnedUpstream": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "topLevelModules": 14,
+  "moduleStatus": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "mainJavaSourceFiles": 570,
+  "sourceFileStatus": {
+    "Partial": 114,
+    "Pending": 456,
+    "Complete": 0
+  },
+  "existingPartialBehaviorMappingsExtended": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java"
+  ],
+  "newCompleteMappings": [],
+  "unit": "Java main-source-file bounded-behavior mapping, not class/API/function/module completion percentage"
+}

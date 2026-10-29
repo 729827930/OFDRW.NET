@@ -1,12 +1,12 @@
 # OFDRW.NET
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第三十一批加入文档级可复用 CompositeObject 矢量资源的有界读写、原生/PDF及合并页编辑链；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第三十四批补齐可复用矢量 Content 与单叶注释 Appearance 的透明 PageBlock 分组、编辑合并及预算防护；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第三十一批说明](docs/INCREMENT-31.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第三十四批说明](docs/INCREMENT-34.md)。
 
-模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。419 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
+模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。439 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
 
 显式 Region 样例见 [运行说明及真实 OFD/PDF](samples/documents/regions/README.md)。只更新目标会保留原点击区域；`Region:[x,y,width,height]` 明确设置区域，`DefaultBoundary:true` 才恢复默认矩形。Region 是对象局部坐标，解析后的 Boundary/HitTest 是页面世界坐标；纯源对象平移可用，其余源变换、曲线/多区域和无法等价表示的输入会明确拒绝，GUI 点击未验。
 
@@ -17,6 +17,8 @@
 有界嵌套页块已提供 `PageBlock.Parse/Create`、`PageLayer.Entries` 和 `AddBlock/FixedBlockBuilder`；保留既有叶对象次序，新增层级保留编辑、统一拒绝与缓存/聚合预算。[实际中文样例及命令](samples/documents/page-blocks/README.md)、[第三十三批范围与验证](docs/INCREMENT-33.md)。这不是首次支持展平读取/渲染；原四项视觉失败仍在。
 
 可复用矢量样例见 [Composite OFD/PDF、CLI 生成及页编辑复现](samples/documents/composites/README.md)。支持文档级单层 Path/Text/Image 资源、精确定位和三层裁剪；包装对象 Alpha 必须255，组透明度、父级绘制参数继承、嵌套和页级遮蔽资源闭包明确拒绝。独立裁剪压力样例的 Splash 最大通道误差29超过容差1，仍未通过；公共样例也存在边缘差异，不能称全部视觉通过。[冻结的四页失败与复现命令](samples/documents/composite-clipping/README.md)、[第三十二批分层诊断](docs/INCREMENT-32.md) 保留原参考和门槛，没有产品回退。实际源码覆盖114 Partial /456 Pending /0 Complete，完整移植尚未完成。
+
+向量与注释分组的 [两/三页中文 OFD、真实 PDF、预览和可复现计划](samples/documents/grouped-content/README.md) 已提供。向量支持64组/64叶/深8；注释支持64组/深8且恰好一个现有矩形、PNG或文字叶，支持保组更新、复制旋转合并和显式 PDF 展平。多叶外观、组样式/变换/透明度、嵌套 Composite 仍拒绝。14个上游模块为0完成/7部分/7未开始；570行是主源码文件映射，不能当模块或完成百分比。
 
 ## 当前可运行的功能
 
@@ -217,7 +219,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 已可按精确字符串 ID 读取、增改删、显式导出中文文本/PDF/零字节附件；[可复现小样例](samples/documents/attachments/README.md) 与 [完整范围及测试证据](docs/INCREMENT-24.md)。附件不执行、不自动解包，显示名称不作为输出路径。第二十四批曾拒绝附件合并/PDF；当前第二十五批已支持上述有界保留与显式嵌入。未启用嵌入选项、同 ID 冲突或无载荷元数据等情况仍明确拒绝，绝不是脱敏。独立审查发现并修复了 STORED/DEFLATED ZIP 内容与 CRC 不符仍能导出的缺陷；CRC 只检测损坏，不是签章。
 
-固定570份上游主源码当前映射为 **114 Partial / 456 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增附件映射，第二十六/二十七批新增有限导航/动作映射，第二十九批新增四个 Region 结构映射，第三十一批新增五个单层 Composite 映射。第三十二批是渲染诊断，没有新增运行时行为或提升覆盖状态；第三十三批新增两个有界PageBlock结构映射；详见清单逐项目标/剩余行为。
+固定570份上游主源码当前映射为 **114 Partial / 456 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增附件映射，第二十六/二十七批新增有限导航/动作映射，第二十九批新增四个 Region 结构映射，第三十一批新增五个单层 Composite 映射。第三十二批是渲染诊断，没有新增运行时行为或提升覆盖状态；第三十三批新增两个有界PageBlock结构映射；第三十四批扩展10个已有Partial映射，计数不变。详见清单逐项目标/剩余行为。
 
 ## 附件合并与 PDF 嵌入
 

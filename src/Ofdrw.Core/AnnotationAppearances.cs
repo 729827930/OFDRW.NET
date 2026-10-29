@@ -27,6 +27,9 @@ public abstract class AnnotationAppearance
     public abstract XElement ToXml();
     public abstract AnnotationAppearance WithLastModificationDate(DateOnly date);
     public abstract AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform);
+    public virtual IReadOnlyList<OfdId> DefinitionIds=>Array.AsReadOnly(new[]{Id,GraphicId});
+    public virtual AnnotationAppearance ReframePageWithIds(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform,Func<OfdId> allocate)
+        =>ReframePage(id,graphicId,boundary,viewport,appearanceVisible,pageTransform);
 }
 
 /// <summary>One PNG image filling a Watermark appearance. Rotation is clockwise0/90/180/270; no signature validity is implied.</summary>

@@ -1,0 +1,121 @@
+{
+  "method": "Independent row-vector affine arithmetic with Python Fraction; no renderer/product execution or viewer claim.",
+  "groupMatrix": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "annotation": {
+    "inputPoint": [
+      2,
+      3
+    ],
+    "leafCTM": [
+      0,
+      1,
+      -1,
+      0,
+      20,
+      0
+    ],
+    "leafBoundaryOrigin": [
+      0,
+      0
+    ],
+    "appearanceBoundary": [
+      30,
+      40,
+      20,
+      10
+    ],
+    "groupCount": 2,
+    "worldPoint": [
+      47,
+      42
+    ],
+    "translation": [
+      5,
+      -7
+    ],
+    "translatedWorldPoint": [
+      52,
+      35
+    ],
+    "page90Matrix": [
+      0,
+      1,
+      -1,
+      0,
+      80,
+      0
+    ],
+    "rotatedAppearanceBoundary": [
+      30,
+      30,
+      10,
+      20
+    ],
+    "reframedLeaf180Matrix": [
+      -1,
+      0,
+      0,
+      -1,
+      10,
+      20
+    ],
+    "rotatedWorldPoint": [
+      38,
+      47
+    ]
+  },
+  "vector": {
+    "inputPoint": [
+      1,
+      2
+    ],
+    "childCTM": [
+      1,
+      0,
+      0,
+      1,
+      3,
+      4
+    ],
+    "childBoundaryOrigin": [
+      2,
+      5
+    ],
+    "groupCount": 2,
+    "wrapperCTM": [
+      2,
+      0,
+      0,
+      3,
+      1,
+      2
+    ],
+    "wrapperBoundary": [
+      30,
+      40,
+      100,
+      100
+    ],
+    "nominalDimensions": [
+      20,
+      12
+    ],
+    "worldPoint": [
+      43,
+      75
+    ]
+  },
+  "opacityCounterexample": {
+    "twoOverlappingHalfOpaqueLeavesWithoutGroupAlpha": "3/4 at overlap",
+    "opaqueLeavesInIsolatedHalfAlphaGroup": "1/2 at overlap",
+    "consequence": "Do not turn unsupported group opacity into independent leaf alpha."
+  },
+  "scope": "These equations preserve existing bounded .NET frame choices; introducing PageBlock identity containers does not prove broader annotation or original Java render parity."
+}

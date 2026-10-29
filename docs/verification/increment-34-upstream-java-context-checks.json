@@ -1,0 +1,130 @@
+{
+  "diagnosticCompleted": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "Both rich model inputs expose two host pages",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual vector Content root has no ID requirement in getter",
+      "passed": true,
+      "detail": {
+        "normativeQualification": "Content type has no required PageBlock-element ID; this fixture has no root ID."
+      }
+    },
+    {
+      "name": "Grouped vector DFS kinds IDs and empty group match independent XML",
+      "passed": true,
+      "detail": {
+        "rows": [
+          [
+            "Content/0",
+            "PageBlock",
+            "5"
+          ],
+          [
+            "Content/0/0",
+            "PathObject",
+            "6"
+          ],
+          [
+            "Content/0/1",
+            "PageBlock",
+            "7"
+          ],
+          [
+            "Content/0/1/0",
+            "ImageObject",
+            "8"
+          ],
+          [
+            "Content/0/1/1",
+            "TextObject",
+            "9"
+          ],
+          [
+            "Content/0/2",
+            "PageBlock",
+            "10"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Flat vector DFS matches independent structural splice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Grouped and flat vector leaf order kinds IDs agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual nested vector TextCode remains Chinese",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Java host extractor excludes reusable vector and annotation text",
+      "passed": true,
+      "detail": "Expected narrow getPageContent scope; not .NET GetPageTextWithTemplates equality."
+    },
+    {
+      "name": "Three annotation model identities types Boundaries match independent XML",
+      "passed": true,
+      "detail": {
+        "sourceRecords": [
+          [
+            "11",
+            "18",
+            "Path",
+            "65 10 20 10",
+            "null"
+          ],
+          [
+            "11",
+            "24",
+            "Watermark",
+            "65 30 20 10",
+            "null"
+          ],
+          [
+            "14",
+            "28",
+            "Watermark",
+            "10 65 40 12",
+            "null"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "All three Appearance DFS trees preserve group IDs and primitive order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent flat annotation trees contain same primitive kinds IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Grouped and flat annotation leaf identities and text agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All Appearance roots have explicit Boundary and absent ID while descendant groups have IDs",
+      "passed": true,
+      "detail": "Explicit Boundary is current bounded input policy; no claim that AnnexA.4 marks it use=required."
+    }
+  ],
+  "count": 12,
+  "referenceKind": "Original pinned audited Java model/read APIs, own adapter; no CJK/PNG/composite rendering performed",
+  "richInputSidecarsNotValidated": "Navigation/attachments/links/annotation render flags were not independently validated by these model checks.",
+  "knownAWTImageMax109RemainsFalse": true,
+  "allLibraryVisualAcceptancePassed": false
+}

@@ -5,7 +5,8 @@ namespace Ofdrw.Core;
 
 public readonly record struct CompositeXmlCost(int Nodes,long Characters);
 
-/// <summary>Immutable bounded single-level CompositeGraphicUnit. Width/Height clip content; they do not auto-fit it.</summary>
+/// <summary>Immutable bounded CompositeGraphicUnit with transparent PageBlock structure.
+/// Nested vector instances remain unsupported. Width/Height clip content, without auto-fit.</summary>
 public sealed class CompositeGraphicUnit
 {
     private readonly XElement xml;
@@ -13,20 +14,12 @@ public sealed class CompositeGraphicUnit
     public double Width { get; }
     public double Height { get; }
     public IReadOnlyList<GraphicObject> Objects { get; }
+    public IReadOnlyList<PageBlockEntry> Entries { get; }
     public CompositeXmlCost Cost { get; }
     public XElement ToXml()=>new(xml);
     public static CompositeXmlCost Measure(XElement root)
     {
-        var nodes=0;long chars=0;
-        foreach(var e in root.DescendantsAndSelf())
-        {
-            if(++nodes>4096)throw new InvalidDataException("Composite definition/instance XML exceeds4096nodes.");
-            chars+=e.Name.ToString().Length+16;
-            foreach(var a in e.Attributes())chars+=a.Name.ToString().Length+a.Value.Length+4;
-            foreach(var t in e.Nodes().OfType<XText>())chars+=t.Value.Length;
-            if(chars>256*1024)throw new InvalidDataException("Composite definition/instance XML exceeds256KiCharacters.");
-        }
-        return new(nodes,chars);
+        return XmlSnapshot.Measure(root,4096,256*1024);
     }
     private CompositeGraphicUnit(XElement source)
     {
@@ -34,19 +27,23 @@ public sealed class CompositeGraphicUnit
         Id=OfdId.Parse(source.RequireAttribute("ID"));Width=OfdXml.ParseNumber(source.RequireAttribute("Width"));Height=OfdXml.ParseNumber(source.RequireAttribute("Height"));
         if(Width<.01||Height<.01||Width>5000||Height>5000)throw new NotSupportedException("Composite nominal dimensions require0.01..5000mm.");
         if(source.Elements().Count()!=1)throw new InvalidDataException("Composite resource requires exactly one Content.");
-        var content=source.RequireElement("Content");OfdNavigation.Check(content,"Content","ID","PathObject TextObject ImageObject");
-        var children=content.Elements().Take(65).ToArray();if(children.Length>64)throw new InvalidDataException("Composite resource exceeds64direct graphics; nesting is unsupported.");
+        var content=source.RequireElement("Content");OfdNavigation.Check(content,"Content","ID","PageBlock PathObject TextObject ImageObject");
+        var structure=PageBlockTree.Measure(content,true,true);
+        if(structure.Blocks>64||structure.Objects>64)throw new InvalidDataException("Composite resource exceeds64blocks/64graphic leaves.");
+        var children=content.Descendants().Where(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "PathObject"or"TextObject"or"ImageObject"or"CompositeObject").ToArray();
         var ids=new HashSet<OfdId>{Id};if(content.Attribute("ID")is{}block&&!ids.Add(OfdId.Parse(block.Value)))throw new InvalidDataException("Composite Content ID collision.");
+        foreach(var group in content.Descendants(OfdXml.Namespace+"PageBlock"))if(!ids.Add(OfdId.Parse(group.RequireAttribute("ID"))))throw new InvalidDataException("Composite group IDs must be unique.");
         foreach(var child in children)
         {
             ValidateLeaf(child);if(!ids.Add(OfdId.Parse(child.RequireAttribute("ID"))))throw new InvalidDataException("Composite child IDs must be unique.");
         }
-        xml=new(source);Objects=Array.AsReadOnly(xml.RequireElement("Content").Elements().Select(e=>new GraphicObject(e)).ToArray());
+        xml=new(source);Entries=PageBlockTree.Entries(xml.RequireElement("Content"));Objects=Array.AsReadOnly(PageBlockTree.Leaves(Entries).ToArray());
     }
     public static CompositeGraphicUnit Parse(XElement source)=>new(source);
     public static CompositeGraphicUnit Create(OfdId id,double width,double height,IEnumerable<XElement> objects)
     {
-        ArgumentNullException.ThrowIfNull(objects);var items=objects.Take(65).ToArray();if(items.Length>64)throw new InvalidDataException("Composite resource exceeds64direct graphics.");
+        ArgumentNullException.ThrowIfNull(objects);var items=objects.Take(129).ToArray();if(items.Length>128)throw new InvalidDataException("Composite resource input member budget exceeded.");
+        long nodes=4,chars=256;foreach(var item in items){var cost=Measure(item);nodes+=cost.Nodes;chars+=cost.Characters;if(nodes>4096||chars>256*1024)throw new InvalidDataException("Composite input budget exceeded before cloning.");}
         return Parse(OfdXml.Element("CompositeGraphicUnit",new XAttribute("ID",id),new XAttribute("Width",OfdXml.Number(width)),new XAttribute("Height",OfdXml.Number(height)),OfdXml.Element("Content",items.Select(e=>new XElement(e)))));
     }
     private static void Check(XElement e,string attrs,string children,bool text=false)=>OfdNavigation.Check(e,e.Name.LocalName,attrs,children,text);

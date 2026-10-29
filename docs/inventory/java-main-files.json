@@ -926,12 +926,15 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "target": "src/Ofdrw.Core/Annotations.cs; src/Ofdrw.Core/GroupedAnnotations.cs",
+      "notes": "Increment34: Annotation metadata/primitive identity remain separate from group IDs; replacements preserve tree, page reframe allocates group identities and global collision validation includes them. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
-        "AnnotationPage"
+        "AnnotationPage",
+        "GroupedAnnotation.DefinitionIds",
+        "GroupedAnnotation.ReplacePrimitive",
+        "GroupedAnnotation.ReframePageWithIds"
       ],
       "evidence": [
         {
@@ -1019,9 +1022,21 @@
         {
           "path": "scripts/acceptance_text_annotations.py",
           "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Annotations",
+            "Lifecycle",
+            "Pages"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
+      "evidence_scope": "Increment34: Annotation metadata/primitive identity remain separate from group IDs; replacements preserve tree, page reframe allocates group identities and global collision validation includes them. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -1147,12 +1162,16 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/Annotations.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "target": "src/Ofdrw.Core/Annotations.cs; src/Ofdrw.Core/GroupedAnnotations.cs; src/Ofdrw.Core/AnnotationAppearances.cs",
+      "notes": "Increment34: Exactly one existing canonical rectanglePath/PNG/plainText leaf may sit within64ID-only groups/depth8; explicit Appearance Boundary and existing primitive coordinates retained, no general mixed appearance. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
         "PathAnnotation",
         "RectangleAnnotation",
-        "AnnotationPage"
+        "AnnotationPage",
+        "GroupedAnnotation.Parse",
+        "GroupedAnnotation.Wrap",
+        "GroupedAnnotation.Primitive",
+        "GroupedAnnotation.DrawingObject"
       ],
       "evidence": [
         {
@@ -1240,9 +1259,20 @@
         {
           "path": "scripts/acceptance_text_annotations.py",
           "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Annotations",
+            "Malformed"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
+      "evidence_scope": "Increment34: Exactly one existing canonical rectanglePath/PNG/plainText leaf may sit within64ID-only groups/depth8; explicit Appearance Boundary and existing primitive coordinates retained, no general mixed appearance. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-core",
@@ -2441,12 +2471,13 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/PageBlocks.cs",
-      "notes": "Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
+      "target": "src/Ofdrw.Core/PageBlocks.cs; src/Ofdrw.Core/GroupedAnnotations.cs",
+      "notes": "Increment34: Typed group/graphic discrimination reused in vectors and single-primitive annotation contexts; unknown state and mixed/multiple/nested-vector leaves refuse; Java unknown skipping is not copied. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
       "target_symbols": [
         "PageBlockEntry",
         "PageBlockTree",
-        "PageLayer.Entries"
+        "PageLayer.Entries",
+        "GroupedAnnotation.Parse"
       ],
       "evidence": [
         {
@@ -2463,9 +2494,20 @@
             "OutputBudgets",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Vector",
+            "Malformed"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
+      "evidence_scope": "Increment34: Typed group/graphic discrimination reused in vectors and single-primitive annotation contexts; unknown state and mixed/multiple/nested-vector leaves refuse; Java unknown skipping is not copied. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
     },
     {
       "module": "ofdrw-core",
@@ -2499,13 +2541,16 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/PageBlocks.cs",
-      "notes": "Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
+      "notes": "Increment34: Direct Content/Appearance structural roots admitted at depth0, descendant PageBlocks start1; ID-only group trees checked before snapshots with finite counts/depth and XML cost. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
       "target_symbols": [
         "PageBlock",
         "Parse",
         "Create",
         "Entries",
-        "Objects"
+        "Objects",
+        "PageBlockTree.Measure",
+        "PageBlockTree.Entries",
+        "PageBlockTree.Leaves"
       ],
       "evidence": [
         {
@@ -2522,9 +2567,21 @@
             "OutputBudgets",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "VectorBounds",
+            "Annotations",
+            "Malformed"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
+      "evidence_scope": "Increment34: Direct Content/Appearance structural roots admitted at depth0, descendant PageBlocks start1; ID-only group trees checked before snapshots with finite counts/depth and XML cost. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
     },
     {
       "module": "ofdrw-core",
@@ -3273,15 +3330,19 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/Composites.cs",
-      "notes": "Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Direct single-level Content only; mutable Java API, nested vectors/blocks, parent state/group transparency/fallback and broader scope pending.",
+      "target": "src/Ofdrw.Core/Composites.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "notes": "Increment34: Vector Content supports ordered transparent PageBlocks,64groups/64Path-Text-Image leaves/depth8; optionalContentID is existing bounded tolerance; nested composites/actions/group state refuse. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Direct single-level Content only; mutable Java API, nested vectors/blocks, parent state/group transparency/fallback and broader scope pending.",
       "target_symbols": [
         "CompositeGraphicUnit",
         "Parse",
         "Create",
         "Expand",
         "ToXml",
-        "Objects"
+        "Objects",
+        "CompositeGraphicUnit.Parse",
+        "CompositeGraphicUnit.Create",
+        "CompositeGraphicUnit.Entries",
+        "FixedCompositeBuilder.AddBlock"
       ],
       "evidence": [
         {
@@ -3305,9 +3366,21 @@
             "Selectors",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Vector",
+            "VectorBounds",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Actual typed/writer/resource/native/PDF/page/merge behavior and source evidence reviewed for the stated bounded subset. No Complete claim."
+      "evidence_scope": "Increment34: Vector Content supports ordered transparent PageBlocks,64groups/64Path-Text-Image leaves/depth8; optionalContentID is existing bounded tolerance; nested composites/actions/group state refuse. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Actual typed/writer/resource/native/PDF/page/merge behavior and source evidence reviewed for the stated bounded subset. No Complete claim."
     },
     {
       "module": "ofdrw-core",
@@ -3324,14 +3397,17 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/Composites.cs",
-      "notes": "Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Direct single-level Content only; mutable Java API, nested vectors/blocks, parent state/group transparency/fallback and broader scope pending.",
+      "notes": "Increment34: Grouped resource tree retained separately from DFS leaf projection; groups add no frame, writer consumes raw ContentObjects so empty/nested groups survive. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Direct single-level Content only; mutable Java API, nested vectors/blocks, parent state/group transparency/fallback and broader scope pending.",
       "target_symbols": [
         "CompositeGraphicUnit",
         "Parse",
         "Create",
         "Expand",
         "ToXml",
-        "Objects"
+        "Objects",
+        "CompositeGraphicUnit.Entries",
+        "CompositeGraphicUnit.Objects",
+        "CompositeGraphicUnit.ToXml"
       ],
       "evidence": [
         {
@@ -3355,9 +3431,20 @@
             "Selectors",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Vector",
+            "VectorEquivalent"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Actual typed/writer/resource/native/PDF/page/merge behavior and source evidence reviewed for the stated bounded subset. No Complete claim."
+      "evidence_scope": "Increment34: Grouped resource tree retained separately from DFS leaf projection; groups add no frame, writer consumes raw ContentObjects so empty/nested groups survive. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Actual typed/writer/resource/native/PDF/page/merge behavior and source evidence reviewed for the stated bounded subset. No Complete claim."
     },
     {
       "module": "ofdrw-core",
@@ -6264,10 +6351,13 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs",
-      "notes": "Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "target": "src/Ofdrw.Tool/OfdAnnotationEditor.cs; src/Ofdrw.Core/GroupedAnnotations.cs",
+      "notes": "Increment34: Document-owned wrap/unwrap of finite rectangle/image/text appearance; update/move/remove retains primitive kind/identity and bounded group IDs/tree. Arbitrary layoutDrawer/interactive annotations remain unsupported. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment18: strict independent index/PageAnnot page-ID/path association and one filled, unstroked local rectangle Type=Path appearance; creator/date/Remark Unicode, default flags and ReadOnly. Dedicated unsigned single-document add/update/move/remove preserves base parts/IDs/resources; document color scope, original index-relative locations and appearance page-world/local coordinates. Full Java mutable APIs, annotation types/shapes/callbacks/flags/Parameters/interactive behavior remain pending. Missing malformed files reject instead of upstream silent skip. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
-        "OfdAnnotationEditor"
+        "OfdAnnotationEditor",
+        "OfdAnnotationEditor.WrapInPageBlocks",
+        "OfdAnnotationEditor.UnwrapPageBlocks",
+        "GroupedAnnotation.ReplacePrimitive"
       ],
       "evidence": [
         {
@@ -6354,9 +6444,21 @@
         {
           "path": "scripts/acceptance_text_annotations.py",
           "scope": "Real CJK/English/mixed lifecycle, page composition/merge/PDF, Java reader, pypdf order, FontTools metrics,15FreeType glyph gates and6RGBA coverage gates. New text slice passes; whole-library visual false remains."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Lifecycle",
+            "Pages",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
+      "evidence_scope": "Increment34: Document-owned wrap/unwrap of finite rectangle/image/text appearance; update/move/remove retains primitive kind/identity and bounded group IDs/tree. Arbitrary layoutDrawer/interactive annotations remain unsupported. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Actual owned/OFL two-page CJK/template/image OFD and PDF; original Java annotation reader, independent PDF text and alpha/order/origin pixels through native/Cairo/Splash. Partial only, no full renderer/platform/signature/API parity."
     },
     {
       "module": "ofdrw-layout",
@@ -8281,10 +8383,13 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/OfdReader.cs",
-      "notes": "Increment29: one exact closed axis-aligned explicit Region rectangle on zero-origin/identity-CTM owner only; raw Region Area Start/Line/Close is distinct from drawing Clip Area. Resolved actual hit rectangle and offline inclusive HitTest, normative Region-before-Goto ordering (pinned Java getAction first-child bug stays known false), target-only update preserves Region and explicit default reset required, shared-template/bounded merge/page target rebinding, identity composition and independent target quarter-turn. Nonzero owner origin/nonidentity source transform, multiple Areas/curves/CTM/Rule, duplicate/nonempty/foreign Clips, unknown transformed ancestor containers and partial hits explicitly refuse. No GUI/general Region/schema/Java mutable API parity. See docs/INCREMENT-29.md. Earlier scope/history: Increment28: reusable first-level template default-Boundary CLICK links; SourcePath/TemplateId/original ref ordinal preserve distinct instances. Physical template Set/Remove updates all hosts atomically after viewport/instance validation. Merge copies shared definitions once and rebinds scoped target pages after final IDs; quarter-turn composition flattens each instance with independent source/target mapping. Template Boundary shares host world coordinates; no placement offset from Template.Area. Ref ZOrder fallback Body differs from definition-order Area fallback, verified against pinned Java. Explicit Region, external/automatic/multiple actions, partial viewport/skew/clipped/hidden linked objects/linked overlay and edited nested template definitions refuse. Cached canonical path strings plus bounded path/ref work prevent reuse amplification; inspectors preflight exact QName/metadata/2MiB output. Full mutable/action/region/API parity pending. See docs/INCREMENT-28.md. Earlier scope/history: Increment27: bounded default-Boundary internal object CLICK links on direct host Text/Path/Image objects; strict single Goto directFit/explicitXYZ or declared bookmark, no action execution. Read/set/update/remove, source-scoped first-surviving page/point rebinding after merge/page edits, rectangle-preserving transforms, named-to-direct output resolution, native body preservation and PDF Link annotations. Page PO/DO, external/multiple/explicitRegion/template/hidden/clipped hosts, partial viewport, skew/non-axis transforms and linked overlays reject. 256/page,4096physical and resolved/input-output instances, shared canonical scope/failure caches and128MiB page-model inputwork. No GUI/full action/event/region/mutable API/module parity. See docs/INCREMENT-27.md. Earlier scope/history: Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target": "src/Ofdrw.Reader/OfdReader.cs; src/Ofdrw.Reader/Annotations.cs",
+      "notes": "Increment34: Parses finite grouped appearances, validates hidden/all group IDs and bounded scope work, caches canonical alias successes/failures; one translated primitive uses independent document resource scope. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment29: one exact closed axis-aligned explicit Region rectangle on zero-origin/identity-CTM owner only; raw Region Area Start/Line/Close is distinct from drawing Clip Area. Resolved actual hit rectangle and offline inclusive HitTest, normative Region-before-Goto ordering (pinned Java getAction first-child bug stays known false), target-only update preserves Region and explicit default reset required, shared-template/bounded merge/page target rebinding, identity composition and independent target quarter-turn. Nonzero owner origin/nonidentity source transform, multiple Areas/curves/CTM/Rule, duplicate/nonempty/foreign Clips, unknown transformed ancestor containers and partial hits explicitly refuse. No GUI/general Region/schema/Java mutable API parity. See docs/INCREMENT-29.md. Earlier scope/history: Increment28: reusable first-level template default-Boundary CLICK links; SourcePath/TemplateId/original ref ordinal preserve distinct instances. Physical template Set/Remove updates all hosts atomically after viewport/instance validation. Merge copies shared definitions once and rebinds scoped target pages after final IDs; quarter-turn composition flattens each instance with independent source/target mapping. Template Boundary shares host world coordinates; no placement offset from Template.Area. Ref ZOrder fallback Body differs from definition-order Area fallback, verified against pinned Java. Explicit Region, external/automatic/multiple actions, partial viewport/skew/clipped/hidden linked objects/linked overlay and edited nested template definitions refuse. Cached canonical path strings plus bounded path/ref work prevent reuse amplification; inspectors preflight exact QName/metadata/2MiB output. Full mutable/action/region/API parity pending. See docs/INCREMENT-28.md. Earlier scope/history: Increment27: bounded default-Boundary internal object CLICK links on direct host Text/Path/Image objects; strict single Goto directFit/explicitXYZ or declared bookmark, no action execution. Read/set/update/remove, source-scoped first-surviving page/point rebinding after merge/page edits, rectangle-preserving transforms, named-to-direct output resolution, native body preservation and PDF Link annotations. Page PO/DO, external/multiple/explicitRegion/template/hidden/clipped hosts, partial viewport, skew/non-axis transforms and linked overlays reject. 256/page,4096physical and resolved/input-output instances, shared canonical scope/failure caches and128MiB page-model inputwork. No GUI/full action/event/region/mutable API/module parity. See docs/INCREMENT-27.md. Earlier scope/history: Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Native metadata/page/template/area/resource and mixed scene sequence APIs. Signature, attachment, annotation, codec/rendering and complete Java API remain pending. Increment18 appends visible supported Path rectangle annotation appearances after body using document resources; PDF requires explicit flatten consent. No full annotation renderer parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
-        "OfdReader"
+        "OfdReader",
+        "OfdReader.GetAnnotationAppearances",
+        "OfdReader.AnnotationUsage",
+        "OfdReader.GetRenderableSequence"
       ],
       "evidence": [
         {
@@ -8490,9 +8595,21 @@
         {
           "path": "scripts/acceptance_regions.py",
           "scope": "Actual published CJK/Path/PNG/annotation/navigation/attachment source5/edited6/merged10page files; raw Region/PDF rectangle and false-positive hit membership, target/page/zoom/CJK baseline/Unicode, Poppler byte payload checks; explicit failure and output protection. Same-backend pixel controls not whole-library visual acceptance."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Annotations",
+            "Malformed",
+            "Aliases"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Bounded rectangle Region or defaultBoundary internal CLICK/Goto; remaining general actions/coordinates/full class parity pending."
+      "evidence_scope": "Increment34: Parses finite grouped appearances, validates hidden/all group IDs and bounded scope work, caches canonical alias successes/failures; one translated primitive uses independent document resource scope. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Bounded rectangle Region or defaultBoundary internal CLICK/Goto; remaining general actions/coordinates/full class parity pending."
     },
     {
       "module": "ofdrw-reader",
@@ -8638,10 +8755,13 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/ResourceCatalog.cs",
-      "notes": "Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Scoped public/document/page descriptor index, BaseLoc binary resolution, font/image raw data, selected DrawParam inheritance. Strict errors and PageRes support are explicit .NET differences; codecs and full resource rendering remain pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
+      "target": "src/Ofdrw.Reader/ResourceCatalog.cs; src/Ofdrw.Core/ResourceModels.cs; src/Ofdrw.Core/XmlSnapshot.cs; src/Ofdrw.Reader/OfdReader.cs",
+      "notes": "Increment34: Existing resource adaptation gains comment/PI/node/character admission before clone and repeated-failure caching; full grouped definition/expansion cost charged. These are.NET safeguards, not Java resource-scope/API parity. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Scoped public/document/page descriptor index, BaseLoc binary resolution, font/image raw data, selected DrawParam inheritance. Strict errors and PageRes support are explicit .NET differences; codecs and full resource rendering remain pending. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity.",
       "target_symbols": [
-        "ResourceCatalog"
+        "ResourceCatalog",
+        "XmlSnapshot.Measure",
+        "OfdReader.ResourceInputWorkBytes",
+        "OfdReader.ResourceCachedFailures"
       ],
       "evidence": [
         {
@@ -8698,9 +8818,20 @@
             "Selectors",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "NodeBudget",
+            "VectorBounds"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Selected implemented behavior only; Java API/rendering completeness remains pending."
+      "evidence_scope": "Increment34: Existing resource adaptation gains comment/PI/node/character admission before clone and repeated-failure caching; full grouped definition/expansion cost charged. These are.NET safeguards, not Java resource-scope/API parity. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Selected implemented behavior only; Java API/rendering completeness remains pending."
     },
     {
       "module": "ofdrw-reader",
@@ -12900,10 +13031,12 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/OfdMerger.cs",
-      "notes": "Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Increment30: explicit single-rectangle Region adopts the general object-internal Boundary-local path interpretation at identity graphicCTM. Finite nonzero owner origins resolve exactly once to page-world HitBox; raw local snapshot/contour and owner dimensions survive exact source world translations. Moved-owner viewport preflight refuses new drawing Clips; nontranslation source/graphicCTM/partialhit remain Unsupported. Action-specific frame and real OFDGUI hit parity remain unverified. No new Complete/Partial count. See docs/INCREMENT-30.md. Earlier scope/history: Increment29: one exact closed axis-aligned explicit Region rectangle on zero-origin/identity-CTM owner only; raw Region Area Start/Line/Close is distinct from drawing Clip Area. Resolved actual hit rectangle and offline inclusive HitTest, normative Region-before-Goto ordering (pinned Java getAction first-child bug stays known false), target-only update preserves Region and explicit default reset required, shared-template/bounded merge/page target rebinding, identity composition and independent target quarter-turn. Nonzero owner origin/nonidentity source transform, multiple Areas/curves/CTM/Rule, duplicate/nonempty/foreign Clips, unknown transformed ancestor containers and partial hits explicitly refuse. No GUI/general Region/schema/Java mutable API parity. See docs/INCREMENT-29.md. Earlier scope/history: Increment28: reusable first-level template default-Boundary CLICK links; SourcePath/TemplateId/original ref ordinal preserve distinct instances. Physical template Set/Remove updates all hosts atomically after viewport/instance validation. Merge copies shared definitions once and rebinds scoped target pages after final IDs; quarter-turn composition flattens each instance with independent source/target mapping. Template Boundary shares host world coordinates; no placement offset from Template.Area. Ref ZOrder fallback Body differs from definition-order Area fallback, verified against pinned Java. Explicit Region, external/automatic/multiple actions, partial viewport/skew/clipped/hidden linked objects/linked overlay and edited nested template definitions refuse. Cached canonical path strings plus bounded path/ref work prevent reuse amplification; inspectors preflight exact QName/metadata/2MiB output. Full mutable/action/region/API parity pending. See docs/INCREMENT-28.md. Earlier scope/history: Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
+      "target": "src/Ofdrw.Tool/OfdMerger.cs; src/Ofdrw.Tool/PageComposition.cs",
+      "notes": "Increment34: Merge/rotation/duplicate preserve grouped vector/annotation trees with fresh definition/group/leaf IDs and document-resource rebinding; fresh output validation retained; no arbitrary group transform support. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment31: bounded document-level reusable single-level CompositeGraphicUnit with Path/Text/Image children, immutable read/write and FixedCompositeBuilder generation; render-only fresh placed snapshots preserve raw wrapper/selector/link identity. ChildCTM/Boundary/wrapperCTM/Boundary equation, nominal+child+outer clipping with TransFlag, wrapperAlpha255 and no parent-style/shadow/nested/actions/fallback support. ContextualResourceID/fresh childIDs and fresh composite-only merge/composition output validation; cached numeric audit and aggregate definition/instance/clone/dependency work, confirmed direct GetComposite failure-work P2 fixed. Real CJK/PDF/native/CLI/resource/page pipelines; independent Splash clip-edge29>1 stays false and hard-clip candidate235 rejected. No whole-class/API/module parity. See docs/INCREMENT-31.md. Earlier scope/history: Increment30: explicit single-rectangle Region adopts the general object-internal Boundary-local path interpretation at identity graphicCTM. Finite nonzero owner origins resolve exactly once to page-world HitBox; raw local snapshot/contour and owner dimensions survive exact source world translations. Moved-owner viewport preflight refuses new drawing Clips; nontranslation source/graphicCTM/partialhit remain Unsupported. Action-specific frame and real OFDGUI hit parity remain unverified. No new Complete/Partial count. See docs/INCREMENT-30.md. Earlier scope/history: Increment29: one exact closed axis-aligned explicit Region rectangle on zero-origin/identity-CTM owner only; raw Region Area Start/Line/Close is distinct from drawing Clip Area. Resolved actual hit rectangle and offline inclusive HitTest, normative Region-before-Goto ordering (pinned Java getAction first-child bug stays known false), target-only update preserves Region and explicit default reset required, shared-template/bounded merge/page target rebinding, identity composition and independent target quarter-turn. Nonzero owner origin/nonidentity source transform, multiple Areas/curves/CTM/Rule, duplicate/nonempty/foreign Clips, unknown transformed ancestor containers and partial hits explicitly refuse. No GUI/general Region/schema/Java mutable API parity. See docs/INCREMENT-29.md. Earlier scope/history: Increment28: reusable first-level template default-Boundary CLICK links; SourcePath/TemplateId/original ref ordinal preserve distinct instances. Physical template Set/Remove updates all hosts atomically after viewport/instance validation. Merge copies shared definitions once and rebinds scoped target pages after final IDs; quarter-turn composition flattens each instance with independent source/target mapping. Template Boundary shares host world coordinates; no placement offset from Template.Area. Ref ZOrder fallback Body differs from definition-order Area fallback, verified against pinned Java. Explicit Region, external/automatic/multiple actions, partial viewport/skew/clipped/hidden linked objects/linked overlay and edited nested template definitions refuse. Cached canonical path strings plus bounded path/ref work prevent reuse amplification; inspectors preflight exact QName/metadata/2MiB output. Full mutable/action/region/API parity pending. See docs/INCREMENT-28.md. Earlier scope/history: Increment26 bounded inline document navigation: immutable Bookmarks/Outlines, optional targetless containers, one CLICK Goto direct Fit/explicitXYZ or declared bookmark name. Full world mm point/pageID lookup, first surviving page occurrence on merge, quarterturn/crop validation, missing/deleted targets and name conflicts reject, explicit whole-output ClearNavigation. PDF namedDests plus hierarchical outlines share existing attachment Names dictionary; actual signed visible-descendant counts, mm/origin/Y/zoom mapping. Per-model512outlines/256books/depth16/64KiBtext; shared canonical document/nav cache and preflight128defs/4096nodes/2048books/1MiB retained text +128MiB document-model inputwork. Full FitH/FitV/FitR, partial XYZ axes, auto/external/region actions, general clickable page/object links and mutable Java APIs pending. No module/class Complete. See docs/INCREMENT-26.md. Earlier scope/history: Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Selected real append/ordered-page merge, fresh IDs, effective resource/template scopes, binary/path rebasing, dedup and page areas. Strictly refuses signed/unported semantic content; does not reproduce upstream basename cache, missing-resource0, destination deletion or default-area loss. Mix/annotations and full API/content preservation pending. Increment13 whole-scene overlay and90/180/270rotation use a second bounded composition stage; allBody scene order, fresh object IDs, original DrawParam/font/image scopes, source viewports and target page hints. Java addMix appends Content and unions templates globally; managed whole-source layering is an explicit extension, not parity. Increment19: existing rectangle Path annotations now copy separately with selected/repeated/edited pages; fresh page/Annot/graphic/resource IDs, document DefaultCS binding independent of page shadows, metadata/date/flags/world bounds retained. Basic delete/reorder/move/duplicate/insert/crop works; annotated composition remains Unsupported. Resource catalogs/physical role IDs are cached with shared bounded traversal/parse/path/effective-index budgets; raw shadowed aliases are checked. No complete API/module parity. Increment20: rectangle-only quarter-turn/translation composition keeps separate PageAnnot identity and document resources, full world bounds, original metadata/dates/flags and a strict local rectangular viewport. Overlay requires explicit body-then-annotation tier consent; original-host text/affine/color editing leaves annotations independent. Source physical/application clips and empty child visibility are preserved, bounded validation precedes editor mutation. No general appearance/signature/module/API parity; actual Cairo analytic max2>1 and original AWT rotation comparisons remain false. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md.",
       "target_symbols": [
-        "OfdMerger"
+        "OfdMerger",
+        "OfdMerger.Build",
+        "GroupedAnnotation.ReframePageWithIds"
       ],
       "evidence": [
         {
@@ -13147,9 +13280,20 @@
             "Selectors",
             "Fixtures"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+          "test_functions": [
+            "Pages",
+            "Fixtures"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-34-upstream-java-context-checks.json",
+          "scope": "12 actual original-Java model checks; no full visual/host extraction parity"
         }
       ],
-      "evidence_scope": "Bounded rectangle Region or defaultBoundary internal CLICK/Goto; remaining general actions/coordinates/full class parity pending."
+      "evidence_scope": "Increment34: Merge/rotation/duplicate preserve grouped vector/annotation trees with fresh definition/group/leaf IDs and document-resource rebinding; fresh output validation retained; no arbitrary group transform support. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Bounded rectangle Region or defaultBoundary internal CLICK/Goto; remaining general actions/coordinates/full class parity pending."
     },
     {
       "module": "ofdrw-tool",

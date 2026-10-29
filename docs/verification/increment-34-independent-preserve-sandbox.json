@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "exactHelperSHA256": "0908c47edaf34b71551dcc9e833915e80d43751635aee785f7107c7276695c75",
+  "copiedRoot": "/workspace/OFDRW.NET/artifacts/local-increment-34/preserve-sandbox/root",
+  "allPrior5666PayloadHashesPreserved": true,
+  "canonicalArchiveUnchanged": true,
+  "canonicalArchiveSHA256": "38e97e4c04f39171b9b7c6e612702528e28225abacc76a085af58feb7dded922",
+  "normalReceipt": {
+    "priorEntriesPreserved": 5666,
+    "newManifestPayloads": 480,
+    "archiveEntries": 6147,
+    "archiveSHA256": "78d77d0822e7be1f0d8e41bd56b1d9c3cd8fcfdae53652ecff620c7e38ee5b66",
+    "fullLibraryVisualAcceptancePassed": false
+  },
+  "negativeGuards": [
+    {
+      "case": "missing108thCall",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "unacceptedFullVisualCannotBePromoted",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "truncatedOld180",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "newJava225FalseCannotBePromoted",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "incompleteReview",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "wrong439SuiteCount",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "alteredMinimalBeforeBinary",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    }
+  ],
+  "onlyNewBinaries": [
+    "increment-34/independent/minimal-node-before-bin/CompositeNodeProbe.dll",
+    "increment-34/independent/minimal-node-before-bin/Ofdrw.Core.dll",
+    "increment-34/independent/minimal-node-before-bin/Ofdrw.Font.dll",
+    "increment-34/independent/minimal-node-before-bin/Ofdrw.Packaging.dll",
+    "increment-34/independent/minimal-node-before-bin/Ofdrw.Reader.dll",
+    "increment-34/independent/minimal-resource-before-bin/FixedBudgetProbe.dll",
+    "increment-34/independent/minimal-resource-before-bin/Ofdrw.Core.dll",
+    "increment-34/independent/minimal-resource-before-bin/Ofdrw.Font.dll",
+    "increment-34/independent/minimal-resource-before-bin/Ofdrw.Packaging.dll",
+    "increment-34/independent/minimal-resource-before-bin/Ofdrw.Reader.dll",
+    "increment-34/independent/minimal-resource-before-bin/Ofdrw.Tool.dll"
+  ],
+  "minimalClosuresWhitelistedAndShaChecked": true,
+  "oldAndNewVisualFailuresAndActualBeforeOutputsRetained": true,
+  "prospectiveApprovalOnlyInSandbox": true,
+  "source": "probe-source/preserve_sandbox.py"
+}

@@ -1,0 +1,28 @@
+{
+  "onlyOwnedHarnessCorrections": true,
+  "issues": [
+    {
+      "case": "initialNodeProbeCompilation",
+      "error": "Used internal GraphicObject constructor",
+      "correction": "Use public OfdPage.Parse.Objects snapshot",
+      "initialSource": "probe-source/CompositeNodeProbe-initial.cs.txt",
+      "initialLog": "api-compile-initial.log"
+    },
+    {
+      "case": "initialFixedProbeCompilation",
+      "error": "Named RgbaColor instead of actual Rgba",
+      "correction": "Use public Rgba type",
+      "initialSource": "probe-source/FixedBudgetProbe-initial.cs.txt",
+      "initialLog": "fixed-compile-initial.log"
+    },
+    {
+      "case": "initialHiddenAnnotationTestLiteral",
+      "error": "C# escaped literal represented backslash-uE000 instead of private-use scalar; it was still refused for the supplied font/input, but did not prove intended private-use case",
+      "correction": "Use new string((char)0xE000,1) and rerun same134checks on guarded library cohort in fresh output directory",
+      "initialSource": "probe-source/GroupApiProbe-escaped-control.cs.txt",
+      "initialReport": "groups/api-checks.json",
+      "correctedReport": "groups-final/api-checks.json"
+    }
+  ],
+  "productFailureClaimsFromTheseIssues": false
+}

@@ -1,0 +1,148 @@
+{
+  "phase": 34,
+  "stage": "early pre-implementation independent audit",
+  "sourceBaseline": "increment33 46e6aead5891ed264d2fea97b0c32506049495a8; probes use its immutable packaged-guarded DLL copies",
+  "readOnlyProductGit": true,
+  "newDependenciesOrNetwork": false,
+  "confirmedFindings": [
+    {
+      "severity": "P2",
+      "id": "VECTOR-RESOURCE-ALL-XNODE-COST",
+      "status": "reported_pending_fix",
+      "sourceLocations": [
+        {
+          "path": "src/Ofdrw.Core/Composites.cs",
+          "symbol": "CompositeGraphicUnit.Measure",
+          "linesAtBefore": [
+            17,
+            28
+          ]
+        },
+        {
+          "path": "src/Ofdrw.Reader/OfdReader.cs",
+          "symbol": "LoadResourceDocument",
+          "lineAtBefore": 170
+        },
+        {
+          "path": "src/Ofdrw.Core/ResourceModels.cs",
+          "symbol": "ResourceDescriptor/ResourceDocument snapshot constructors",
+          "linesAtBefore": [
+            23,
+            46
+          ]
+        }
+      ],
+      "trigger": "Owned single-level vector has 1,000 XML comments below a valid PathObject; no unsupported graphics or huge allocation.",
+      "actualEvidence": "before/result.json",
+      "actualInputBytes": 1789,
+      "actualResourceXmlNodes": 1007,
+      "resourceLimit": 10,
+      "acceptedResourceUsageXmlNodes": 6,
+      "actualInputUnitNodes": 1005,
+      "reportedUnitCost": {
+        "Nodes": 4,
+        "Characters": 348
+      },
+      "expandedNodeLimit": 200,
+      "chargedExpandedNodes": 148,
+      "actualExpandedNodes": 1014,
+      "secondControl": "A 300,000-character XComment is accepted by Core CompositeGraphicUnit.Parse while Cost.Characters remains348, bypassing the intended256Ki per-definition bound.",
+      "impact": "Non-element XML is retained/copied but omitted from resource and expansion admission. Existing XML part/input limits constrain wire size, but do not make these named aggregate budgets correct. This probe proves small under-accounting, not an OOM/exhaustion claim.",
+      "recommendedFix": "Count every XNode plus name/attribute/text/comment/PI lexical cost before source/model/descriptor/expanded clone allocation; use long arithmetic. Resource reads and ID-audit node caches must share actual all-node costs, including top-level document/declaration where caller-owned XDocument snapshots retain them. Preserve opaque resource snapshot compatibility rather than interpreting unknown fields just to count them."
+    }
+  ],
+  "proposed34IntegrationRisks": [
+    {
+      "topic": "VectorContent structural blocks",
+      "recommendation": "Keep existing single-level vector-resource semantics: nested PageBlock is transparent ordered structure, not permission for nested Composite references. Content root may lack ID as CT_PageBlock base; actual nested PageBlock element IDs follow the standard requirement. Preserve raw hierarchy while Objects uses bounded DFS. Charge structural block+all-node scans and projected repeated-instance clones before expansion."
+    },
+    {
+      "topic": "IDs and original scopes",
+      "recommendation": "Every nested block and primitive descendant definition must enter document-unique composite audits, fresh ID rebinding and collision detection. Keep resource references document-scoped, reject PageRes shadows/wrong resource kinds, and use canonical physical descriptor/model keys so aliases do not multiply definitions or bypass admission."
+    },
+    {
+      "topic": "Annotation multi-leaf interface",
+      "recommendation": "Current AnnotationAppearance.GraphicId and DrawingObject are singular. A generalized tree must enumerate every primitive ID/object while preserving existing Path/Image/Text APIs without silently selecting only the first child. GetAnnotations legacy Path-only API should continue explicit refusal for structures it cannot represent."
+    },
+    {
+      "topic": "Annotation placement and clipping",
+      "recommendation": "Translate Appearance-local child Boundary origins exactly once, compose existing childCTM and quarter-turn/page transform in the same defined order, and keep Appearance nominal/viewport clips independent of leaf Boundary. Do not reinterpret transparent PageBlock as a new frame or drop child clip flags. No group opacity/inherited drawing-state approximation."
+    },
+    {
+      "topic": "Hidden validation and closed output",
+      "recommendation": "Validate all hidden children and complete document font/PNG/resource/Unicode/outline aggregates. Fresh-reader output closure must cover every supported grouped appearance after merge/basic/composition, including selected/repeated page copies, before returning bytes."
+    },
+    {
+      "topic": "Ordering and identities",
+      "recommendation": "Preserve DFS primitive paint order within each annotation and annotation sidecar tier order. Scene cache keys must continue logical PageID association for aliases. Child identities must remain independent of host object IDs, template IDs and link collectors."
+    },
+    {
+      "topic": "Editor transaction and growth",
+      "recommendation": "Prepare immutable whole appearance replacement before committing IDs/resources/semantic state; count repeated group/leaf/XML nodes, metadata and unique binary loads. Existing restrictive signed-input/flags/action/type refusal boundaries stay explicit."
+    }
+  ],
+  "retainedHarnessIssue": {
+    "kind": "own_compile_setup",
+    "initialError": "Attempted internal GraphicObject constructor; no product operation ran.",
+    "initialSource": "probe-source/CompositeNodeProbe-initial.cs.txt",
+    "initialLog": "api-compile-initial.log",
+    "correction": "Obtain the wrapper snapshot through public OfdPage.Parse.Objects; successful same intended probe output before/result.json."
+  },
+  "actualProbe": "probe-source/CompositeNodeProbe.cs",
+  "files": [
+    {
+      "path": "before/comment-unit.ofd",
+      "bytes": 1789,
+      "sha256": "b8278eb0008d6ad6f1ba1ff147858b4828bfbf922aa9d6f7a7f7e67784fefa21"
+    },
+    {
+      "path": "before/result.json",
+      "bytes": 1156,
+      "sha256": "fdb6eedf5ff7029b1fffb313f696d99e6491d4e492d4bd68b7be9c0203fba953"
+    },
+    {
+      "path": "api-before.log",
+      "bytes": 913,
+      "sha256": "28538ce43f911b5b281baf2945999edc204d4a58eb4c12f30283c48530ad40ab"
+    },
+    {
+      "path": "probe-source/CompositeNodeProbe.cs",
+      "bytes": 3213,
+      "sha256": "c13ba8115d978c6022705ed9d621f69272a25dec359377192c549c288632ef85"
+    },
+    {
+      "path": "probe-source/Composites-before.cs.txt",
+      "bytes": 13327,
+      "sha256": "19bd571f3fb4b78a363c0545554ab9d9b6074ed06c66be3bb94180fbb22873b7"
+    },
+    {
+      "path": "probe-source/ResourceModels-before.cs.txt",
+      "bytes": 4321,
+      "sha256": "bb5406074192bf7ef19e5d5580cdd05ffd48b6a8b9149e05f12c6f1435cd8646"
+    },
+    {
+      "path": "probe-source/OfdReader-before.cs.txt",
+      "bytes": 18140,
+      "sha256": "5327d4e6305936e3670df24eafb0d64932dcdc5a65ff959d8730d8a53559c242"
+    }
+  ],
+  "beforeRuntimeHashes": {
+    "Ofdrw.Tool.dll": "60fa8fae2c770637336904c4e58e7ec42b39f90be9e3f8c9f3160b3395fec194",
+    "Ofdrw.Font.dll": "177998cf80d3b2dce89f00339010fce4e2b88cd585bf463e032a0523d8156dff",
+    "Ofdrw.Cli.dll": "3128ce138aaafaa23ba88a40bbcd199c02d8af55e714bf903d25d6747f518a32",
+    "Ofdrw.Writer.dll": "cc53d4f2560fc34270f9117fe035c3f5c0904986675e97d232d4e9bd6a766219",
+    "Ofdrw.Converter.dll": "a665f90ebc70e3ab0ac49296baac1c2085b6a5df95cdbff24010ee48c83f2d29",
+    "Ofdrw.Core.dll": "95625b18719817bcd91c4752f781b4e51e0f57943fd2780a5cc8cf834183edf7",
+    "Ofdrw.Reader.dll": "fa28a7d25087fbc7e3c852056093d46cda85fde3ce5f1e992ae34e541f04af1b",
+    "Ofdrw.Packaging.dll": "7871565077a174b8d4ae53b1a3beec251c54f6054be39e965d1fe1f5518424ac",
+    "Ofdrw.Graphics.dll": "98cab1044005ac35f086c4a8acd0fbbeff40ecca466f96b2da51b8c5d752d90f",
+    "Ofdrw.Imaging.dll": "864b8c64c58504c27fb0ebfc535d55a4ec5d93a9c760da1ee5a26f46f688f19e",
+    "Ofdrw.Layout.dll": "fd77f1b2f6928d47f90f1eb9490025d41be06829d05dc152b0eb529ab9725a39"
+  },
+  "fullLibraryVisualAcceptancePassed": false,
+  "old32AndPriorJavaAwt109FailuresUnchanged": true,
+  "new34RuntimeAcceptanceNotYetRun": true,
+  "pending": [
+    "Root product fix and frozen34 delivery for replay and actual new feature validation"
+  ]
+}

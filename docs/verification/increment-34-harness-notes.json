@@ -1,0 +1,18 @@
+{
+  "productFailureRetained": "tests-budget.log:438/439; existing text Atomic128 exposed node admission underestimated all retained nodes; corrected OutputNodes, original test unchanged, final439/439",
+  "harnessAttempts": [
+    {
+      "path": "grouped-initial/acceptance.json",
+      "reason": "Overlay retained document navigation; existing explicit ClearNavigation policy refused. Added explicit operation; no product relaxation."
+    },
+    {
+      "path": "grouped-second/acceptance.json",
+      "reason": "Python structural control rewrote every XML prefix including unrelated DocInfo, changing embedded raw metadata. Control now only rewrites XML containing PageBlocks; source DocInfo bytes unchanged."
+    },
+    {
+      "path": "prior-awt",
+      "reason": "Initial diagnostic assertion incorrectly expected109 on both pages. Actual old and current page2 error0; independently inspected pixels and exact prior rows retained; final assertion109,0,109,0."
+    }
+  ],
+  "noVisualToleranceReferenceOrProductCoordinateChange": true
+}

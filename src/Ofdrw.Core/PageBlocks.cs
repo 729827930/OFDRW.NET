@@ -64,30 +64,8 @@ public static class PageBlockTree
 
     private static (int Nodes,long Characters) XmlCost(XNode source)
     {
-        var nodes = 0;var scheduled=0; long chars = 0;var pending=new Stack<(XNode Node,int Depth)>();
-        void Push(XNode node,int depth){if(++scheduled>MaxXmlNodes)throw new InvalidDataException("Page structure XML node admission budget exceeded.");pending.Push((node,depth));}
-        Push(source,0);
-        while(pending.TryPop(out var current))
-        {
-            if (++nodes > MaxXmlNodes) throw new InvalidDataException("Page structure XML node budget exceeded.");
-            if(current.Depth>OfdXml.DefaultMaxDepth)throw new InvalidDataException("Page structure XML depth budget exceeded before cloning.");
-            switch(current.Node)
-            {
-                case XElement e:
-                    chars+=(long)e.Name.LocalName.Length+e.Name.NamespaceName.Length+18;
-                    foreach(var a in e.Attributes())chars+=(long)a.Name.LocalName.Length+a.Name.NamespaceName.Length+a.Value.Length+6;
-                    foreach(var child in e.Nodes())Push(child,current.Depth+1);break;
-                case XDocument d:
-                    if(d.Declaration is{}declaration)chars+=(long)(declaration.Version?.Length??0)+(declaration.Encoding?.Length??0)+(declaration.Standalone?.Length??0)+24;
-                    foreach(var child in d.Nodes())Push(child,current.Depth);break;
-                case XText t:chars+=t.Value.Length;break;
-                case XComment c:chars+=(long)c.Value.Length+7;break;
-                case XProcessingInstruction pi:chars+=(long)pi.Target.Length+pi.Data.Length+5;break;
-                default:throw new NotSupportedException("Unsupported page XML node kind.");
-            }
-            if (chars > MaxCharacters) throw new InvalidDataException("Page structure XML character budget exceeded.");
-        }
-        return (nodes,chars);
+        var cost=XmlSnapshot.Measure(source,MaxXmlNodes,MaxCharacters);
+        return(cost.Nodes,cost.Characters);
     }
     internal static PageStructureStatistics MeasureMember(XElement source)
     {
@@ -117,7 +95,9 @@ public static class PageBlockTree
         if (source.Name == OfdXml.Namespace + "PageBlock") stack.Push((source,1));
         else
         {
-            var layers = source.Name == OfdXml.Namespace + "Layer" ? new[]{source} : source.Element(OfdXml.Namespace + "Content")?.Elements(OfdXml.Namespace + "Layer") ?? [];
+            var contentRoot=source.Name==OfdXml.Namespace+"Content"||source.Name==OfdXml.Namespace+"Appearance";
+            if(contentRoot)foreach(var item in source.Elements().Reverse())stack.Push((item,0));
+            var layers = contentRoot ? [] : source.Name == OfdXml.Namespace + "Layer" ? new[]{source} : source.Element(OfdXml.Namespace + "Content")?.Elements(OfdXml.Namespace + "Layer") ?? [];
             var layerCount=0;
             foreach (var layer in layers)
             {

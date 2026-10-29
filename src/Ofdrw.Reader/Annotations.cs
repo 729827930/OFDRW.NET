@@ -6,6 +6,11 @@ namespace Ofdrw.Reader;
 
 public sealed partial class OfdReader
 {
+    private readonly Dictionary<OfdDocument,IReadOnlyList<AnnotationAppearancePage>> canonicalAppearances=[];
+    private readonly Dictionary<OfdDocument,System.Runtime.ExceptionServices.ExceptionDispatchInfo> appearanceFailures=[];
+    private long appearanceInputBytes,appearanceNodes,appearanceCharacters;private int appearanceDefinitions;
+    public (int Scopes,int FailedScopes,int Definitions,long Nodes,long Characters) AnnotationUsage=>
+        (canonicalAppearances.Count,appearanceFailures.Count,appearanceDefinitions,appearanceNodes,appearanceCharacters);
     private readonly Dictionary<int,IReadOnlyList<AnnotationAppearancePage>> appearances=[];
     private readonly Dictionary<int,IReadOnlyList<AnnotationPage>> annotations=[];
     private readonly Dictionary<int,IReadOnlyDictionary<OfdId,AnnotationAppearancePage>> appearancePages=[];
@@ -37,11 +42,27 @@ public sealed partial class OfdReader
     public IReadOnlyList<AnnotationPage> GetAnnotations(int documentIndex=0)
     {
         EnsureOpen();if(annotations.TryGetValue(documentIndex,out var cached))return cached;var full=GetAnnotationAppearances(documentIndex);
-        if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
+        if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent grouped/image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
         var result=Array.AsReadOnly(full.Select(p=>new AnnotationPage(p.PageId,p.PartPath,Array.AsReadOnly(p.Annotations.Cast<PathAnnotation>().ToArray()))).ToArray());annotations.Add(documentIndex,result);return result;
     }
     /// <summary>Every supported Path/PNG/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
     public IReadOnlyList<AnnotationAppearancePage> GetAnnotationAppearances(int documentIndex=0)
+    {
+        EnsureOpen();if(appearances.TryGetValue(documentIndex,out var fast))return fast;var document=GetDocument(documentIndex);
+        if(canonicalAppearances.TryGetValue(document,out var cached)){appearances.Add(documentIndex,cached);return cached;}
+        if(appearanceFailures.TryGetValue(document,out var failure))failure.Throw();
+        if(canonicalAppearances.Count+appearanceFailures.Count>=128)throw new InvalidDataException("Annotation canonical scope admission exceeds128.");
+        try{cached=BuildAnnotationAppearances(documentIndex);canonicalAppearances.Add(document,cached);return cached;}
+        catch(Exception error)when(CompositeError(error)){appearanceFailures.Add(document,System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error));throw;}
+    }
+    private XDocument ReadAppearancePart(string path)
+    {
+        var length=GetPartLength(path);if(length>128*1024*1024-appearanceInputBytes)throw new InvalidDataException("Annotation input-work exceeds128MiB.");appearanceInputBytes+=length;
+        var input=package.ReadXml(path);var cost=XmlSnapshot.Measure(input,131072,16*1024*1024);
+        if(cost.Nodes>131072-appearanceNodes||cost.Characters>16*1024*1024-appearanceCharacters)throw new InvalidDataException("Annotation aggregate XML node/character budget exceeded before cloning.");
+        appearanceNodes+=cost.Nodes;appearanceCharacters+=cost.Characters;return parsing.NormalizeNamespaces(input);
+    }
+    private IReadOnlyList<AnnotationAppearancePage> BuildAnnotationAppearances(int documentIndex=0)
     {
         EnsureOpen();if(appearances.TryGetValue(documentIndex,out var old))return old;
         var document=GetDocument(documentIndex);var docXml=ReadXmlPart(GetDocumentPath(documentIndex)).Root!;
@@ -59,7 +80,7 @@ public sealed partial class OfdReader
             foreach(var descriptor in resources.Resources){resourceBudget.Visit(1);if(descriptor.DataFile is{}file){resourceBudget.Reference(basis,file);occupied.Add(PackagePath.Resolve(basis,file));}}
         }
         if(index=="OFD.xml"||occupied.Contains(index))throw new InvalidDataException("Annotation index aliases a document part.");
-        var xml=ReadXmlPart(index).Root!;if(xml.Name!=OfdXml.Namespace+"Annotations")throw new InvalidDataException("Expected Annotations index.");
+        var xml=ReadAppearancePart(index).Root!;if(xml.Name!=OfdXml.Namespace+"Annotations")throw new InvalidDataException("Expected Annotations index.");
         Collection(xml,"Page");var pageIds=new HashSet<OfdId>();var paths=new HashSet<string>(StringComparer.Ordinal){index};var total=0;long metadata=0;
         var result=new List<AnnotationAppearancePage>();var catalog=GetResources(documentIndex);
         foreach(var page in xml.Elements())
@@ -70,17 +91,25 @@ public sealed partial class OfdReader
             var loc=page.RequireElement("FileLoc");PathAnnotation.Check(loc,"","",true);
             var path=PackagePath.Resolve(PackagePath.Directory(index),loc.Value.Trim());
             if(path=="OFD.xml"||occupied.Contains(path)||!paths.Add(path))throw new InvalidDataException("Duplicate/aliased annotation part.");
-            var root=ReadXmlPart(path).Root!;if(root.Name!=OfdXml.Namespace+"PageAnnot")throw new InvalidDataException("Expected PageAnnot.");Collection(root,"Annot");var list=new List<AnnotationAppearance>();
+            var root=ReadAppearancePart(path).Root!;if(root.Name!=OfdXml.Namespace+"PageAnnot")throw new InvalidDataException("Expected PageAnnot.");Collection(root,"Annot");var list=new List<AnnotationAppearance>();
             foreach(var e in root.Elements())
             {
                 if(list.Count>=256||++total>4096)throw new InvalidDataException("Annotation count limit exceeded.");
+                if(appearanceDefinitions>=4096)throw new InvalidDataException("Reader aggregate annotation definitions exceeds4096.");appearanceDefinitions++;_=CompositeGraphicUnit.Measure(e);
                 AnnotationAppearance annotation;
-                if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                if(e.Element(OfdXml.Namespace+"Appearance")?.Descendants(OfdXml.Namespace+"PageBlock").Any()==true)
+                {
+                    var group=GroupedAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                    if(group.Primitive is TextAnnotation gt)_=ValidateAnnotationText(gt.Text,gt.Advances,catalog);
+                    if(group.Primitive is ImageAnnotation gi)_=ValidateAnnotationImage(gi.ResourceId,catalog);
+                    annotation=group;
+                }
+                else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
                 {var text=TextAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);_=ValidateAnnotationText(text.Text,text.Advances,catalog);annotation=text;}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}
                 metadata+=annotation.Metadata.Creator.Length+(annotation.Metadata.Remark?.Length??0);if(metadata>1024*1024)throw new InvalidDataException("Annotation metadata budget exceeded.");
-                if(!ids.Add(annotation.Id)||!ids.Add(annotation.GraphicId))throw new InvalidDataException("Annotation IDs collide with document/annotation definitions.");list.Add(annotation);
+                foreach(var definition in annotation.DefinitionIds)if(!ids.Add(definition))throw new InvalidDataException("Annotation/group IDs collide with document/annotation definitions.");list.Add(annotation);
             }
             result.Add(new(id,path,list.AsReadOnly()));
         }
@@ -123,7 +152,7 @@ public sealed partial class OfdReader
     }
     private PartDefinitions CacheDefinitionIds(string path,XDocument xml,bool chargeNodes)
     {
-        if(partDefinitions.TryGetValue(path,out var old))return old;var root=xml.Root!;var nodes=root.DescendantsAndSelf().LongCount();
+        if(partDefinitions.TryGetValue(path,out var old))return old;var root=xml.Root!;var nodes=XmlSnapshot.Measure(xml,1000000,16*1024*1024).Nodes;
         if(chargeNodes)resourceBudget.Xml(nodes);var count=root.DescendantsAndSelf().Count(e=>e.Attribute("ID")!=null);resourceBudget.Visit(count);
         // Keep opaque extension IDs lexical in the general resource snapshot. Numeric interpretation
         // belongs to the explicitly requested strict OFD definition graph, not basic catalog reading.

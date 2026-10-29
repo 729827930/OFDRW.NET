@@ -1,0 +1,62 @@
+{
+  "createdFrom": "increment34 guarded publish, owned MIT fixture; embedded audited OFL CJK asset; no personal data",
+  "functionalAcceptancePassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "files": [
+    {
+      "path": "edited.ofd",
+      "bytes": 102213,
+      "sha256": "2965c928b919750a83ffa1a9c2e60814963b3fb03183b186765099b5a90b2611"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 44163,
+      "sha256": "e9fc688483405104fd2175fb691026ea04648d0ef1737cc973a762e5ce9fadbb"
+    },
+    {
+      "path": "leaf-plan.json",
+      "bytes": 1211,
+      "sha256": "da0138dcf533e4f782d9517f4eea67bd620888cfd7a423e046497e2d8b19c665"
+    },
+    {
+      "path": "notes-only.ofd",
+      "bytes": 99714,
+      "sha256": "3de8d8275394b76b7da04c3b6432b5745b4ab9689a627c98e232a94548dd076e"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 337,
+      "sha256": "9025467ed6e2b25afeca52cea7f65a07a584bb2cec70cc881f5f8e04cb2c84d4"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 2037,
+      "sha256": "76a5b51deea1234d06dadedf660ff30e9f0c17f5cede00db34fc6dafa953514c"
+    },
+    {
+      "path": "simple.ofd",
+      "bytes": 3889,
+      "sha256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212"
+    },
+    {
+      "path": "simple.pdf",
+      "bytes": 10620,
+      "sha256": "cf60a5f8994d67b72d6a85ca2fba17b72482082ee99da23fa2c241117a54bf42"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 101361,
+      "sha256": "ac10d5bf650dca9ae6e78c4d82c041482645a2a9a5f1f3844b5a3ef4c123fc8d"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 37009,
+      "sha256": "93f181571f71f627363d2f0296fda353ea9ab07a2998de2db9fd5bb266554f07"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2956,
+      "sha256": "747588b90db3343620f7327d2a936be24ec2612b9e1e4dc181d1fd5c31365c6e"
+    }
+  ]
+}

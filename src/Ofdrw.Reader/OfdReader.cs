@@ -31,6 +31,10 @@ public sealed partial class OfdReader : IDisposable
     private readonly Dictionary<string, OfdPage> pages = new(StringComparer.Ordinal);
     private readonly Dictionary<int, ResourceCatalog> documentResources = [];
     private readonly Dictionary<string, ResourceDocument> resourceDocuments = new(StringComparer.Ordinal);
+    private readonly Dictionary<string,System.Runtime.ExceptionServices.ExceptionDispatchInfo> resourceFailures=new(StringComparer.Ordinal);
+    private long resourceInputBytes;
+    public int ResourceCachedFailures { get {EnsureOpen();return resourceFailures.Count;} }
+    public long ResourceInputWorkBytes { get {EnsureOpen();return resourceInputBytes;} }
     private readonly Dictionary<(int Document, string Path), ResourceCatalog> pageResources = [];
     private bool disposed;
     public OfdRoot Root { get; }
@@ -165,13 +169,24 @@ public sealed partial class OfdReader : IDisposable
     private ResourceDocument LoadResourceDocument(string path)
     {
         EnsureOpen();
+        path=CanonicalPartPath(path);
         if (resourceDocuments.TryGetValue(path, out var cached)) return cached;
-        var xml=ReadXmlPart(path);var root=OfdXml.RequireRoot(xml,"Res");
-        resourceBudget.Document(root.Elements().Sum(c=>c.Elements().Count()),root.DescendantsAndSelf().LongCount());
+        if(resourceFailures.TryGetValue(path,out var failure))failure.Throw();
+        if(resourceDocuments.Count+resourceFailures.Count>=resourceBudget.Limits.MaxDocuments)throw new InvalidDataException("Resource physical model admission budget exceeded.");
+        try
+        {
+        var length=GetPartLength(path);if(length>128*1024*1024-resourceInputBytes)throw new InvalidDataException("Resource XML input-work exceeds128MiB.");resourceInputBytes+=length;
+        var input=package.ReadXml(path);var cost=XmlSnapshot.Measure(input,1000000,16*1024*1024);
+        var inputRoot=input.Root??throw new InvalidDataException("Missing resource XML root.");
+        resourceBudget.Document(inputRoot.Elements().Sum(c=>c.Elements().Count()),cost.Nodes);
+        var xml=parsing.NormalizeNamespaces(input);
+        _=OfdXml.RequireRoot(xml,"Res");
         var document = ResourceDocument.Parse(xml);
         CacheDefinitionIds(path,xml,false);
         resourceDocuments.Add(path, document);
         return document;
+        }
+        catch(Exception error)when(CompositeError(error)){resourceFailures.Add(path,System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error));throw;}
     }
 
     public ResourceCatalog GetPageResources(int pageNumber, int documentIndex = 0) => ResourcesForPage(GetPagePath(pageNumber, documentIndex), documentIndex);

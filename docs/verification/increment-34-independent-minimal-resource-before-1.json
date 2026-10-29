@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "sameOriginalInput": "/workspace/OFDRW.NET/artifacts/local-increment-34/independent/before/comment-unit.ofd",
+  "actualUnitNodes": 1005,
+  "cost": {
+    "Nodes": 1005,
+    "Characters": 71362
+  },
+  "oversizedCommentRefused": "XML snapshot character budget exceeded before cloning.",
+  "resourceMax10Refused": "Aggregate parsed resource definition/XML budget exceeded.",
+  "resourceFailureSameException": true,
+  "resourceInputWorkStable": 71436,
+  "expandedMax200Refused": "Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.",
+  "expandedFailureSameExceptionAndUsage": true,
+  "resourceCount": {
+    "accepted": true,
+    "limit": 1,
+    "actual": 2
+  }
+}

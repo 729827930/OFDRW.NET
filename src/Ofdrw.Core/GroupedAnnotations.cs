@@ -1,0 +1,78 @@
+using System.Xml.Linq;
+
+namespace Ofdrw.Core;
+
+/// <summary>Transparent ID-bearing PageBlocks around exactly one previously supported
+/// rectangle/PNG/plain-text appearance. This is not a mixed or general appearance renderer.</summary>
+public sealed class GroupedAnnotation : AnnotationAppearance
+{
+    private readonly XElement xml;
+    public AnnotationAppearance Primitive { get; }
+    public PageStructureStatistics Structure { get; }
+    public override OfdId Id=>Primitive.Id;
+    public override OfdId GraphicId=>Primitive.GraphicId;
+    public override Box Boundary=>Primitive.Boundary;
+    public override Box? Viewport=>Primitive.Viewport;
+    public override bool AppearanceVisible=>Primitive.AppearanceVisible;
+    public override string AnnotationType=>Primitive.AnnotationType;
+    public override GraphicObject DrawingObject=>Primitive.DrawingObject;
+    public override IReadOnlyList<OfdId> DefinitionIds { get; }
+    public override XElement ToXml()=>new(xml);
+    private GroupedAnnotation(XElement owned,AnnotationAppearance primitive,PageStructureStatistics structure):base(primitive.Metadata)
+    {
+        xml=owned;Primitive=primitive;Structure=structure;
+        var ids=new List<OfdId>{Id,GraphicId};ids.AddRange(xml.RequireElement("Appearance").Descendants(OfdXml.Namespace+"PageBlock").Select(e=>OfdId.Parse(e.RequireAttribute("ID"))));
+        if(ids.Count!=ids.Distinct().Count())throw new InvalidDataException("Grouped annotation definition IDs collide.");DefinitionIds=ids.AsReadOnly();
+    }
+    public static AnnotationAppearance Unwrap(AnnotationAppearance item)=>item is GroupedAnnotation group?group.Primitive:item;
+    public static GroupedAnnotation Parse(XElement source,Func<OfdId,ColorSpaceDefinition> colorSpace,OfdId? defaultColorSpace=null,OfdParsingOptions? options=null)
+    {
+        _=CompositeGraphicUnit.Measure(source);PathAnnotation.Check(source,"ID Type Creator LastModDate Visible Print NoZoom NoRotate ReadOnly","Remark Appearance");
+        var appearance=source.RequireElement("Appearance");var statistics=Validate(appearance);
+        var flat=new XElement(source);var target=flat.RequireElement("Appearance");target.RemoveNodes();target.Add(new XElement(FindLeaf(appearance)));
+        AnnotationAppearance primitive=flat.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase)?PathAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):
+            FindLeaf(appearance).Name==OfdXml.Namespace+"TextObject"?TextAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):ImageAnnotation.Parse(flat,options);
+        return new(new XElement(source),primitive,statistics);
+    }
+    private static PageStructureStatistics Validate(XElement appearance)
+    {
+        if(appearance.Name!=OfdXml.Namespace+"Appearance"||appearance.Attributes().Any(a=>!a.IsNamespaceDeclaration&&a.Name!="Boundary"))throw new NotSupportedException("Grouped Appearance supports explicit Boundary only.");
+        _=Box.Parse(appearance.RequireAttribute("Boundary"));var cost=CompositeGraphicUnit.Measure(appearance);
+        var statistics=PageBlockTree.Measure(appearance,true,true);
+        if(statistics.Blocks is <1 or >64||statistics.Objects!=1)throw new NotSupportedException("Grouped annotation requires1..64transparent blocks and exactly one existing primitive leaf.");
+        var leaf=FindLeaf(appearance);if(leaf.Name.Namespace!=OfdXml.Namespace||leaf.Name.LocalName is not("PathObject"or"TextObject"or"ImageObject"))throw new NotSupportedException("Composite/multiple/general annotation leaves are unsupported.");
+        return statistics with{XmlNodes=cost.Nodes,Characters=cost.Characters};
+    }
+    private static XElement FindLeaf(XElement appearance)
+    {
+        var leaves=appearance.Descendants().Where(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "PathObject"or"TextObject"or"ImageObject"or"CompositeObject").Take(2).ToArray();
+        if(leaves.Length!=1)throw new NotSupportedException("Grouped annotation cannot discard extra or missing primitive leaves.");return leaves[0];
+    }
+    public static GroupedAnnotation Wrap(AnnotationAppearance item,IEnumerable<OfdId> groupIds)
+    {
+        ArgumentNullException.ThrowIfNull(item);ArgumentNullException.ThrowIfNull(groupIds);var ids=groupIds.Take(9).ToArray();if(ids.Length is <1 or >8)throw new InvalidDataException("Annotation wrap depth must be1..8.");foreach(var id in ids)id.Validate();
+        var raw=item.ToXml();var appearance=raw.RequireElement("Appearance");XElement? outer=null,previous=null;
+        foreach(var id in ids){var next=OfdXml.Element("PageBlock",new XAttribute("ID",id));if(previous==null)outer=next;else previous.Add(next);previous=next;}
+        previous!.Add(appearance.Nodes().ToArray());appearance.RemoveNodes();appearance.Add(outer!);
+        _=CompositeGraphicUnit.Measure(raw);var statistics=Validate(appearance);return new(raw,Unwrap(item),statistics);
+    }
+    public GroupedAnnotation ReplacePrimitive(AnnotationAppearance replacement)
+    {
+        if(replacement is GroupedAnnotation||replacement.Id!=Id||replacement.GraphicId!=GraphicId||replacement.GetType()!=Primitive.GetType())throw new NotSupportedException("Grouped appearance replacement must preserve primitive kind and identity.");
+        var raw=replacement.ToXml();var original=ToXml().RequireElement("Appearance");FindLeaf(original).ReplaceWith(new XElement(FindLeaf(raw.RequireElement("Appearance"))));original.SetAttributeValue("Boundary",replacement.Boundary);raw.RequireElement("Appearance").ReplaceWith(original);
+        _=CompositeGraphicUnit.Measure(raw);return new GroupedAnnotation(raw,replacement,Validate(raw.RequireElement("Appearance")));
+    }
+    public override AnnotationAppearance WithLastModificationDate(DateOnly date)=>ReplacePrimitive(Primitive.WithLastModificationDate(date));
+    public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform)
+    {
+        if(id!=Id||graphicId!=GraphicId)throw new NotSupportedException("Reidentified grouped annotations require an explicit group-ID allocator.");
+        return ReplacePrimitive(Primitive.ReframePage(id,graphicId,boundary,viewport,appearanceVisible,pageTransform));
+    }
+    public override AnnotationAppearance ReframePageWithIds(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform,Func<OfdId> allocate)
+    {
+        ArgumentNullException.ThrowIfNull(allocate);var replacement=Primitive.ReframePage(id,graphicId,boundary,viewport,appearanceVisible,pageTransform);var raw=replacement.ToXml();var original=ToXml().RequireElement("Appearance");
+        FindLeaf(original).ReplaceWith(new XElement(FindLeaf(raw.RequireElement("Appearance"))));original.SetAttributeValue("Boundary",boundary);
+        foreach(var block in original.Descendants(OfdXml.Namespace+"PageBlock")){var fresh=allocate();fresh.Validate();block.SetAttributeValue("ID",fresh);}
+        raw.RequireElement("Appearance").ReplaceWith(original);_=CompositeGraphicUnit.Measure(raw);return new GroupedAnnotation(raw,replacement,Validate(raw.RequireElement("Appearance")));
+    }
+}

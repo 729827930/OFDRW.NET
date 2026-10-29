@@ -1,0 +1,52 @@
+{
+  "probeCompleted": true,
+  "input": "/workspace/OFDRW.NET/artifacts/local-increment-34/independent/before/comment-unit.ofd",
+  "actualUnitNodes": 1005,
+  "reportedCoreCost": {
+    "Nodes": 4,
+    "Characters": 348
+  },
+  "oversizedCommentCharacters": 300000,
+  "oversizedComment": {
+    "accepted": true
+  },
+  "resourceLimit": {
+    "status": {
+      "accepted": true
+    },
+    "limit": 10,
+    "usage": {
+      "Catalogs": 1,
+      "PathVisits": 2,
+      "PathCharacters": 18,
+      "Documents": 1,
+      "ParsedDefinitions": 1,
+      "DefinitionVisits": 3,
+      "EffectiveEntries": 0,
+      "XmlNodes": 6
+    }
+  },
+  "expansionLimit": {
+    "status": {
+      "accepted": true
+    },
+    "limit": 200,
+    "actualExpandedNodes": 1014,
+    "usage": {
+      "Scenes": 1,
+      "Definitions": 1,
+      "Instances": 1,
+      "ExpandedObjects": 1,
+      "DefinitionCharacters": 348,
+      "ExpandedCharacters": 10004,
+      "ExpandedNodes": 148,
+      "AuditedIds": 5,
+      "CachedFailures": 0,
+      "AuditInputBytes": 72011,
+      "AuditNodes": 18,
+      "DependencyVisits": 1,
+      "DependencyCharacters": 348,
+      "DependencyNodes": 4
+    }
+  }
+}

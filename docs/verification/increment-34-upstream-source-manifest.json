@@ -1,0 +1,256 @@
+{
+  "observedUTC": "2026-10-29T04:28:58.749145+00:00",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstreamCheckoutCleanObserved": true,
+  "productBaseline": "46e6aead5891ed264d2fea97b0c32506049495a8",
+  "upstreamInputs": [
+    {
+      "path": "/workspace/ofdrw-upstream-reference/LICENSE",
+      "bytes": 1068,
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+      "bytes": 4331919,
+      "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "bytes": 5431,
+      "sha256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "bytes": 422,
+      "sha256": "6d9e879eb8c592e74857679a41996d0650762b39546531a5ccd31f09f3aeca9b"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "bytes": 1561,
+      "sha256": "ff4643a8768a7f7a57f5f5742a08f10acb6a9a4edd6b0ee2401f85e72f30de5d"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "bytes": 11888,
+      "sha256": "c8f887cc05dd618124ea63196f020d6550de2600787e0f682a5178bcfff5dbef"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "bytes": 1733,
+      "sha256": "d53b2c9f8721ef6eb7335b7770d4a3b6aca1d6470ff88af92670f419438c87ae"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "bytes": 1677,
+      "sha256": "ce462f7bfe8471dc0d48398cb8fbd73685fdbb6ddee78b0d317c268fa541bb89"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "bytes": 100822,
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "bytes": 50638,
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "bytes": 10890,
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40"
+    },
+    {
+      "path": "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "bytes": 25404,
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65"
+    }
+  ],
+  "productInputs": [
+    {
+      "path": "/workspace/OFDRW.NET/AGENTS.md",
+      "bytes": 1754,
+      "sha256": "2452ea958181b8666be7396c42714d2f4156fffc4b5ef36b8d37373a01d5a72e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/PageBlocks.cs",
+      "bytes": 10666,
+      "sha256": "214774fbec9fc84ce0ecd5843a483f9fedfe35da7d1b0941569b44aae15104ae"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/Composites.cs",
+      "bytes": 13327,
+      "sha256": "19bd571f3fb4b78a363c0545554ab9d9b6074ed06c66be3bb94180fbb22873b7"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/Annotations.cs",
+      "bytes": 12757,
+      "sha256": "1b792179027ed0a4a081969000da78f9c9cac03281e9c3b5d10371f188a1e36c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/AnnotationAppearances.cs",
+      "bytes": 9316,
+      "sha256": "e165bc3f1f3de0cc3d987eda61eb0defcf735b9874b179ad7750e3434a530ac7"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/TextAnnotations.cs",
+      "bytes": 12110,
+      "sha256": "41e5522e830e964bc4f7fb3b44a79918b7f334ba927140cc703a965b68366291"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/Annotations.cs",
+      "bytes": 12034,
+      "sha256": "62eb6aa064deb15409eb6b7e902450293532319368aaa19deb598fbbae505988"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/OfdReader.cs",
+      "bytes": 18140,
+      "sha256": "5327d4e6305936e3670df24eafb0d64932dcdc5a65ff959d8730d8a53559c242"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Reader/Composites.cs",
+      "bytes": 16085,
+      "sha256": "95169814f9f50a740a8f9583f60e48e6bd84ecf07b6e00ab1a12d2335b7a6f9d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdAnnotationEditor.cs",
+      "bytes": 21525,
+      "sha256": "5ea2109a2093b9c011377ef362cfff9b3217c4881e4accc49443399da88ac26c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/PageComposition.cs",
+      "bytes": 30662,
+      "sha256": "1e0be4c7f9db7cc4356cb1f159bf9b8b928bd600cb9bd6b69351284e442aca12"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdMerger.cs",
+      "bytes": 38872,
+      "sha256": "8b30996e2de12c6e336cc7eeb889fa12c59a67c19f8b3de98d6960c85876be13"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+      "bytes": 22030,
+      "sha256": "96ab5d840e5a95ab7aa6f29072dc42a3aa5aed58eecb83846d1b6234a6ccd6a4"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/reference-summary.json",
+      "bytes": 3713,
+      "sha256": "d61128e469bf4227efde6d76320a965a5712797afdf8606fb8f137807ba62e64"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-32/upstream/coverage-analysis.json",
+      "bytes": 24107,
+      "sha256": "822cf8aa9a5e81f20e365fb25b7a5adef5ec13f4880ae648d79e89ebed5f80b4"
+    }
+  ],
+  "mode": "Read-only source investigation; own evidence only; no new reference or product execution, downloads or dependency installation.",
+  "artifacts": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/PageBlockContextReference.java",
+      "bytes": 2449,
+      "sha256": "1ce70fd20562ebd1d497f4c93a96dd7b2a2ae8a186a14629530cfa7fee86399c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/audit_coverage.py",
+      "bytes": 8786,
+      "sha256": "dbe653cf9ea158c6d650d1a43c3cfc2b5b6aa5062b18188d8c2f33957664681b"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/coverage-audit.json",
+      "bytes": 981,
+      "sha256": "2eab84cdcf9e6afb1706a505479774a2e769246b3e5b68e721230b7a983a5a64"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/coverage-bindings.csv",
+      "bytes": 3670,
+      "sha256": "1160db5893d70e52475e062b1a3800bf2890e87a67353bcceba92bbcb77c1aa8"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/coverage-bindings.json",
+      "bytes": 14150,
+      "sha256": "6e7a6c7b28c7ad7749d7ece883658b9266928775a92df56c94cc8608ed8051d8"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/followup-summary.json",
+      "bytes": 3651,
+      "sha256": "3c3818788d1b4d4aaa8ddc8bf369f9a58c0908266b1db4755084d659d73b772a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/geometry-equations.json",
+      "bytes": 1853,
+      "sha256": "a8758e13a8ea823dc3816dc16bc4b5a525c3e00a14133f919e1bd7651d75290f"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-checks.json",
+      "bytes": 3388,
+      "sha256": "4374af3d27ec482b3a2250c46d1e7fd708a120161a597ccbdafee983eb417395"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-manifest.json",
+      "bytes": 9189,
+      "sha256": "e403f39cb927dbc40dc704014618b89e8dd179da8b72e9c3263bae5158fa8656"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-model.json",
+      "bytes": 5294,
+      "sha256": "7e8013397851e47787cd4622a002e1ee1ea0644a23e2af290179ed18c9f1e6d0"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-grouped-render-calls.json",
+      "bytes": 6423,
+      "sha256": "a4c76007ffd030a2caa49061576e7082e20181a12581874dea6ee33af1b1f171"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-grouped-render-checks.json",
+      "bytes": 9924,
+      "sha256": "063b4a6b57f60500ce7b9dec18b6e924dffbeaa0fcf8c4e5ab30eb27b61a49f8"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-grouped-render-manifest.json",
+      "bytes": 5003,
+      "sha256": "e90c6c0a19d105aea0806bc5cf483c511ec8e246b8c2dc09a5cc2e82eeb77b41"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/report.md",
+      "bytes": 13143,
+      "sha256": "ade5ffab8b6253ae12a00cdd400b926918f17fcbe07ef23d6c721b38b6364d9c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/run_context_reference.py",
+      "bytes": 7425,
+      "sha256": "5ad450bed1c6ed4661c13e3bc81d148be5259a6e297d118df9a567cc691dc294"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/run_grouped_render.py",
+      "bytes": 5503,
+      "sha256": "1b5911b4f3dc697f2483bba8296830a57099bcfdf65b27c96f6a0e2cd15dc3a3"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/source-evidence.json",
+      "bytes": 10778,
+      "sha256": "847bc4dcbd56ab830b9973ecf3010a9818dc48a4299cd3447bf16de6a9008428"
+    }
+  ],
+  "postImplementationAuditUTC": "2026-10-29T05:01:19.556548+00:00",
+  "postImplementationInputs": [
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.csv",
+      "sha256": "73382e042b0daa6dc1db9555f2a0855fcea5ba3e7cd425ae1dec54bbd90ee809"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/modules.json",
+      "sha256": "524dbdc1ae6128452bd60ee3f71c52d130506d5d41f4638d91cfebd0c7668e04"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/GroupedAnnotations.cs",
+      "sha256": "761f72f80c04a1a92f2dd2e574bd1ee40c933d01b1c819ef4f92093b025cbab4"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/src/Ofdrw.Core/XmlSnapshot.cs",
+      "sha256": "7887c7642a0e1990afe36eba747f008e416b755c1c15faeed3497ea330c36344"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/ThirtyFourthTests.cs",
+      "sha256": "76161871fc528fc4458fb86451c1ca8dcc10a5a9c9bdb986c7c2445f0d73c464"
+    }
+  ]
+}

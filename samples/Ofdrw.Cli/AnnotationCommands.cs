@@ -11,19 +11,19 @@ internal static class AnnotationCommands
     private sealed record Operation(string Action,int Page,uint? Id=null,int? Destination=null,double[]? Boundary=null,int[]? Color=null,
         string? Creator=null,string? LastModDate=null,string? Remark=null,bool? Visible=null,bool? ReadOnly=null,
         int? Image=null,byte? Alpha=null,int? Rotation=null,double[]? Viewport=null,bool? AppearanceVisible=null,
-        string? Text=null,uint? Font=null,double? Size=null,double? X=null,double? Y=null);
+        string? Text=null,uint? Font=null,double? Size=null,double? X=null,double? Y=null,int? Depth=null);
     public static int Run(string[] args)
     {
         if(args[0]=="inspect-annots")
         {
             if(args.Length!=2)throw new ArgumentException("inspect-annots input.ofd");using var r=OfdReader.Open(args[1]);
-            if(r.Root.Documents.Count>16)throw new InvalidDataException("Annotation inspection document limit exceeded.");long chars=0,count=0,pageCount=0;
+            if(r.Root.Documents.Count>16)throw new InvalidDataException("Annotation inspection document limit exceeded.");long chars=0,count=0,pageCount=0,reserved=1024;
             for(var d=0;d<r.Root.Documents.Count;d++)foreach(var page in r.GetAnnotationAppearances(d))
             {
-                chars+=page.PartPath.Length;if(++pageCount>1000||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate page/path limit exceeded.");
-                foreach(var a in page.Annotations){chars+=a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0)+(a is TextAnnotation text?text.Text.Text.Length:0);if(++count>4096||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate metadata limit exceeded.");}
+                chars+=page.PartPath.Length;reserved+=512+6L*page.PartPath.Length;if(reserved>2*1024*1024)throw new InvalidDataException("Annotation inspection output reservation exceeded.");if(++pageCount>1000||chars>256*1024)throw new InvalidDataException("Annotation inspection aggregate page/path limit exceeded.");
+                foreach(var a in page.Annotations){chars+=a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0)+(GroupedAnnotation.Unwrap(a) is TextAnnotation text?text.Text.Text.Length:0);reserved+=512+48L*a.DefinitionIds.Count+6L*(a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0)+(GroupedAnnotation.Unwrap(a) is TextAnnotation textValue?textValue.Text.Text.Length:0));if(++count>4096||chars>256*1024||reserved>2*1024*1024)throw new InvalidDataException("Annotation inspection aggregate metadata limit exceeded.");}
             }
-            var output=JsonSerializer.Serialize(Enumerable.Range(0,r.Root.Documents.Count).Select(d=>new{Document=d,Pages=r.GetAnnotationAppearances(d).Select(p=>new{PageID=p.PageId.Value,p.PartPath,Annotations=p.Annotations.Select(a=>new{ID=a.Id.Value,GraphicID=a.GraphicId.Value,Type=a.AnnotationType,AppearanceKind=a.DrawingObject.Kind,Text=(a as TextAnnotation)?.Text,FontID=(a as TextAnnotation)?.Text.Font.Value,Rectangle=(a as PathAnnotation)?.Rectangle,Image=(a as ImageAnnotation)?.Image,ResourceID=(a as ImageAnnotation)?.ResourceId.Value,ImageInfo=a is ImageAnnotation image?r.GetAnnotationImageInfo(image.ResourceId,d):null})})}),new JsonSerializerOptions{DefaultIgnoreCondition=JsonIgnoreCondition.WhenWritingNull});
+            var output=JsonSerializer.Serialize(Enumerable.Range(0,r.Root.Documents.Count).Select(d=>new{Document=d,Pages=r.GetAnnotationAppearances(d).Select(p=>new{PageID=p.PageId.Value,p.PartPath,Annotations=p.Annotations.Select(a=>new{ID=a.Id.Value,GraphicID=a.GraphicId.Value,Type=a.AnnotationType,AppearanceKind=a.DrawingObject.Kind,GroupBlocks=(a as GroupedAnnotation)?.Structure.Blocks,Text=(GroupedAnnotation.Unwrap(a) as TextAnnotation)?.Text,FontID=(GroupedAnnotation.Unwrap(a) as TextAnnotation)?.Text.Font.Value,Rectangle=(GroupedAnnotation.Unwrap(a) as PathAnnotation)?.Rectangle,Image=(GroupedAnnotation.Unwrap(a) as ImageAnnotation)?.Image,ResourceID=(GroupedAnnotation.Unwrap(a) as ImageAnnotation)?.ResourceId.Value,ImageInfo=GroupedAnnotation.Unwrap(a) is ImageAnnotation image?r.GetAnnotationImageInfo(image.ResourceId,d):null})})}),new JsonSerializerOptions{DefaultIgnoreCondition=JsonIgnoreCondition.WhenWritingNull});
             if(System.Text.Encoding.UTF8.GetByteCount(output)>2*1024*1024)throw new InvalidDataException("Annotation inspection output limit exceeded.");Console.WriteLine(output);return 0;
         }
         if(args.Length is <4 or >20)throw new ArgumentException("edit-annots plan.json output.ofd input.ofd [explicit-image.png ... up to16]");
@@ -44,6 +44,7 @@ internal static class AnnotationCommands
         foreach(var op in plan.Operations)
         {
             if(op==null)throw new ArgumentException("Null annotation operation.");
+            if(op.Depth!=null&&op.Action!="wrap-blocks")throw new ArgumentException("Depth applies only to wrap-blocks.");
             if(op.Action is "add" or "update")
             {
                 if(op.Text!=null||op.Font!=null||op.Size!=null||op.X!=null||op.Y!=null||op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Destination!=null||op.Action=="add"&&op.Id!=null||op.Action=="update"&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null)throw new ArgumentException("Incomplete/invalid rectangle operation.");
@@ -66,7 +67,9 @@ internal static class AnnotationCommands
             else
             {
                 if(op.Text!=null||op.Font!=null||op.Size!=null||op.X!=null||op.Y!=null||op.Image!=null||op.Alpha!=null||op.Rotation!=null||op.Viewport!=null||op.AppearanceVisible!=null||op.Id==null||op.Boundary!=null||op.Color!=null||op.Creator!=null||op.LastModDate!=null||op.Remark!=null||op.Visible!=null||op.ReadOnly!=null)throw new ArgumentException("Invalid move/remove operation fields.");
-                if(op.Action=="move"&&op.Destination is{}destination)editor.Move(op.Page,new(op.Id.Value),destination);
+                if(op.Action=="wrap-blocks"&&op.Destination==null&&op.Depth is{}depth)editor.WrapInPageBlocks(op.Page,new(op.Id.Value),depth);
+                else if(op.Action=="unwrap-blocks"&&op.Destination==null&&op.Depth==null)editor.UnwrapPageBlocks(op.Page,new(op.Id.Value));
+                else if(op.Action=="move"&&op.Destination is{}destination)editor.Move(op.Page,new(op.Id.Value),destination);
                 else if(op.Action=="remove"&&op.Destination==null)editor.Remove(op.Page,new(op.Id.Value));
                 else throw new ArgumentException("Unknown/incomplete annotation operation.");
             }

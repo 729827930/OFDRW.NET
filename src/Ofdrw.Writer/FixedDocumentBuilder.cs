@@ -192,13 +192,18 @@ public sealed class FixedPageBuilder
     /// the group has no transform/style/opacity or separate resource scope.</summary>
     public FixedPageBuilder AddBlock(Action<FixedBlockBuilder> content)
     {
+        objects.Add(CreateBlock(content).ToXml());return this;
+    }
+    internal PageBlock CreateBlock(Action<FixedBlockBuilder> content)
+    {
         ArgumentNullException.ThrowIfNull(content);
         if(blockDepth>=PageBlockTree.MaxDepth)throw new InvalidDataException("Writer PageBlock depth exceeds8.");
         var id=document.NextId();var detached=new FixedPageBuilder(document,id,id,null,true,blockDepth+1);
         content(new FixedBlockBuilder(detached,id));
-        objects.Add(PageBlock.Create(id,detached.objects).ToXml());
-        return this;
+        return PageBlock.Create(id,detached.objects);
     }
+    internal IEnumerable<XElement> ContentObjects=>objects;
+    internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
@@ -316,14 +321,21 @@ public sealed class FixedBlockBuilder
 public sealed class FixedCompositeBuilder
 {
     private readonly FixedPageBuilder page;
-    private int count;
+    private int count,blocks;
     private void Check(){if(count>=64)throw new InvalidDataException("Composite builder exceeds64children.");}
     internal FixedCompositeBuilder(FixedPageBuilder page)=>this.page=page;
+    public FixedCompositeBuilder AddBlock(Action<FixedBlockBuilder> content)
+    {
+        var block=page.CreateBlock(content);var xml=block.ToXml();_=CompositeGraphicUnit.Measure(xml);var statistics=PageBlockTree.Measure(xml,true,true);
+        if(statistics.Objects>64-count||statistics.Blocks>64-blocks)throw new InvalidDataException("Composite builder exceeds64leaves/64blocks.");
+        if(block.Objects.Any(o=>o.Kind=="CompositeObject"))throw new NotSupportedException("Nested vector instances inside PageBlocks remain unsupported.");
+        page.AppendBlock(block);count+=statistics.Objects;blocks+=statistics.Blocks;return this;
+    }
     public FixedCompositeBuilder AddPath(PathData path,Box boundary,bool stroke=true,bool fill=false,RgbColor? strokeColor=null,RgbColor? fillColor=null,GraphicStyle? style=null,bool evenOdd=false)
     {Check();page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);count++;return this;}
     public FixedCompositeBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)
     {Check();page.AddImage(image,boundary,style);count++;return this;}
-    internal IEnumerable<XElement> Objects()=>page.Build().Objects.Select(o=>o.ToXml());
+    internal IEnumerable<XElement> Objects()=>page.ContentObjects;
 }

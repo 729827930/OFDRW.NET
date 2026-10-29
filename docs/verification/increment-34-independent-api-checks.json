@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "assertions": 134,
+  "sourcePages": 2,
+  "mergedPages": 3,
+  "rotatedPages": 3,
+  "groupedAndFlatPdfBytesEqual": true,
+  "groupedAndFlatNativeBuffers": 2,
+  "mergedNativeSourceBuffers": 3,
+  "canonicalAnnotationAliases": 64,
+  "hiddenMalformedCachedAndRefused": true,
+  "allGroupedPrimitiveKinds": true,
+  "expectedRawPdfBaselines": [
+    {
+      "page": 1,
+      "text": "\u4E2D A",
+      "x": 56,
+      "y": 55
+    },
+    {
+      "page": 1,
+      "text": "\u4E2D A",
+      "x": 7,
+      "y": 21
+    },
+    {
+      "page": 1,
+      "text": "\u4E2D A",
+      "x": 43,
+      "y": 10
+    },
+    {
+      "page": 2,
+      "text": "\u4E2D A",
+      "x": 37,
+      "y": 35
+    },
+    {
+      "page": 2,
+      "text": "\u6587 B",
+      "x": 44,
+      "y": 46
+    }
+  ],
+  "fullLibraryVisualAcceptancePassed": false
+}

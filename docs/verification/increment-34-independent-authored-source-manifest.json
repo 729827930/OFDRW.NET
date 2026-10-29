@@ -1,0 +1,90 @@
+{
+  "sources": [
+    {
+      "path": "probe-source/CompositeNodeProbe-first-success.cs.txt",
+      "bytes": 3213,
+      "sha256": "c13ba8115d978c6022705ed9d621f69272a25dec359377192c549c288632ef85"
+    },
+    {
+      "path": "probe-source/CompositeNodeProbe-initial.cs.txt",
+      "bytes": 3125,
+      "sha256": "41c7fcc2c66d1f38b44747d732679edfe3ee18c49a60e51fe2bb8a3b07eeb97f"
+    },
+    {
+      "path": "probe-source/CompositeNodeProbe.cs",
+      "bytes": 1691,
+      "sha256": "ab08b3f20752abb9e9515899a22ce4361383c02d0baeed5e1ef170fc24d03851"
+    },
+    {
+      "path": "probe-source/CompositeNodeProbe.rsp",
+      "bytes": 19683,
+      "sha256": "6b177ff8cc0b4330339b0f098d60f0ea2421cd354ac2c72098e8a32fce730113"
+    },
+    {
+      "path": "probe-source/Composites-before.cs.txt",
+      "bytes": 13327,
+      "sha256": "19bd571f3fb4b78a363c0545554ab9d9b6074ed06c66be3bb94180fbb22873b7"
+    },
+    {
+      "path": "probe-source/FixedBudgetProbe-budget-original.cs.txt",
+      "bytes": 2657,
+      "sha256": "c34fb0aeaa516d45783c7b8edac603e211cdb853e23cd9643b9f69d1e254d915"
+    },
+    {
+      "path": "probe-source/FixedBudgetProbe-initial.cs.txt",
+      "bytes": 2662,
+      "sha256": "8c42209d2c99042d404b8b79313302af5ac9597615c70e61fbcf602113fb3873"
+    },
+    {
+      "path": "probe-source/FixedBudgetProbe.cs",
+      "bytes": 2768,
+      "sha256": "1d8faa02c72dd7ed9c6551246f27ab642036e8bb27e8febadea858416071d65e"
+    },
+    {
+      "path": "probe-source/FixedBudgetProbe.rsp",
+      "bytes": 19769,
+      "sha256": "f4a5345f3ec74b8550d947b951a3633ef6f2e6a1642aa0100ef22033673fee94"
+    },
+    {
+      "path": "probe-source/GroupApiProbe-escaped-control.cs.txt",
+      "bytes": 15280,
+      "sha256": "03c064a753ab1d0b8a58786377b4615192398f5aa4eb47b5f7afedbd14a8fbd7"
+    },
+    {
+      "path": "probe-source/GroupApiProbe.cs",
+      "bytes": 15297,
+      "sha256": "820f8515321d32e740930920855a573c7039fb398b7812e06a0677d6f5f2df07"
+    },
+    {
+      "path": "probe-source/GroupApiProbe.rsp",
+      "bytes": 20477,
+      "sha256": "77915495fce8ce48c266f2713445d22ab84db3147ecf2b67a26cdefd80ff83c4"
+    },
+    {
+      "path": "probe-source/OfdReader-before.cs.txt",
+      "bytes": 18140,
+      "sha256": "5327d4e6305936e3670df24eafb0d64932dcdc5a65ff959d8730d8a53559c242"
+    },
+    {
+      "path": "probe-source/ResourceModels-before.cs.txt",
+      "bytes": 4321,
+      "sha256": "bb5406074192bf7ef19e5d5580cdd05ffd48b6a8b9149e05f12c6f1435cd8646"
+    },
+    {
+      "path": "probe-source/pdf_oracle-initial.py.txt",
+      "bytes": 8418,
+      "sha256": "e316ed0ba66565602d745773a0c5f262c6861e0d34ae017b8838991724902dd2"
+    },
+    {
+      "path": "probe-source/pdf_oracle.py",
+      "bytes": 8420,
+      "sha256": "b8556030586d871ba600dcc05d34f0dfeaaf67b418d51ee7e35ef65d9443fc8e"
+    },
+    {
+      "path": "probe-source/preserve_sandbox.py",
+      "bytes": 6351,
+      "sha256": "c0d995955b126d90a2de5cae0421db3f4ee4f660b1d34459e11818a6a2e7acdd"
+    }
+  ],
+  "sameProbeMinimalClosures": "minimal-replay-manifest.json"
+}

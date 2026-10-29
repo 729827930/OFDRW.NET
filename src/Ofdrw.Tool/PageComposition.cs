@@ -141,7 +141,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(pages.Sum(p=>p.TextValidationWork+p.AnnotationValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement/annotation validation work limit exceeded.");foreach(var page in pages){page.ValidateTextFits();page.ValidateAnnotations(limits);page.ValidateLinks();}
         var totalAnnotations=pages.Sum(p=>p.Pieces.Sum(s=>(long)(s.Annotations?.Count??0)));if(totalAnnotations>limits.MaxAnnotations||totalAnnotations>4096||totalAnnotations>0&&pages.Count>1000)throw new InvalidDataException("Composed annotation/document instance budget exceeded.");
         if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0))>limits.MaxAnnotationCharacters)throw new InvalidDataException("Composed aggregate annotation metadata budget exceeded.");
-        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length)>128*1024)throw new InvalidDataException("Composed aggregate annotation text character budget exceeded.");
+        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Select(GroupedAnnotation.Unwrap).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length)>128*1024)throw new InvalidDataException("Composed aggregate annotation text character budget exceeded.");
         var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
         foreach(var page in pages)foreach(var piece in page.Pieces)
         {
@@ -166,11 +166,11 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         }
         void AddXml(string name,XDocument xml)
         {
-            nodes+=xml.Descendants().LongCount();if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");
+            nodes+=XmlSnapshot.Measure(xml,1000000,16*1024*1024).Nodes;if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");
             var root=new XElement(xml.Root!);root.DescendantsAndSelf().Attributes().Where(a=>a.IsNamespaceDeclaration).Remove();Add(name,OfdXml.Serialize(OfdXml.Document(root)));
         }
         foreach(var name in reader.Parts.Where(n=>n.StartsWith("Doc_0/Res/",StringComparison.Ordinal)||n.StartsWith("Doc_0/Resources/",StringComparison.Ordinal)))
-        {var data=reader.ReadPart(name,Math.Min(limits.MaxPartBytes,limits.MaxTotalBytes-bytes));if(name.StartsWith("Doc_0/Resources/",StringComparison.Ordinal))nodes+=reader.ReadXmlPart(name).Descendants().LongCount();if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");Add(name,data);}
+        {var data=reader.ReadPart(name,Math.Min(limits.MaxPartBytes,limits.MaxTotalBytes-bytes));if(name.StartsWith("Doc_0/Resources/",StringComparison.Ordinal))nodes+=XmlSnapshot.Measure(reader.ReadXmlPart(name),1000000,16*1024*1024).Nodes;if(nodes>limits.MaxNodes)throw new InvalidDataException("Composition XML node limit exceeded.");Add(name,data);}
         OfdId? rgb=null;const string rgbPath="Doc_0/Resources/EditedAppearance.xml";
         if(pages.SelectMany(p=>p.Pieces).Any(p=>p.ObjectAppearances?.Values.Any(a=>a.NeedsRgb)==true))
         {
@@ -251,7 +251,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                 }
                 foreach(var annotation in notes)
                 {
-                    var mapped=MapAnnotation(annotation,piece);pageAnnotations.Add(annotation.ReframePage(Next(),Next(),mapped.Boundary,mapped.Viewport,mapped.AppearanceVisible,piece.Transform));
+                    var mapped=MapAnnotation(annotation,piece);pageAnnotations.Add(annotation.ReframePageWithIds(Next(),Next(),mapped.Boundary,mapped.Viewport,mapped.AppearanceVisible,piece.Transform,Next));
                 }
             }
             var path=$"Doc_0/Pages/Page_{outputPages.Count}/Content.xml";var area=page.Area;

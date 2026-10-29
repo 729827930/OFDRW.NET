@@ -1,0 +1,110 @@
+{
+  "createdUTC": "2026-10-29T05:01:19.556548+00:00",
+  "inventory": {
+    "fileCounts": {
+      "Partial": 114,
+      "Pending": 456,
+      "Complete": 0
+    },
+    "moduleCounts": {
+      "Partial": 7,
+      "Pending": 7,
+      "Complete": 0
+    },
+    "sourceFiles": 570,
+    "actualPinnedSourceHashesVerified": 570,
+    "csvRowsChangedSince46e6aeaAtAudit": [],
+    "primaryBindingSuggestions": 10,
+    "bindingFile": "coverage-bindings.json",
+    "statusPromotionsSuggested": 0,
+    "claim": "Existing Partial mappings gain bounded behavior evidence; no full class/API/module completion is established."
+  },
+  "javaModel": {
+    "checks": 12,
+    "passed": 12,
+    "source": "Rich original grouped-source and independent grouped-flat snapshots",
+    "sourceMatchesCurrentGuardedPackagedBytes": true,
+    "vector": "Full DFS kinds/groupIDs/leafIDs including empty group and nestedChinese TextCode",
+    "annotations": "Three single-primitive Appearance trees with3/2/2groups and Path/Image/Text identity/order/Boundary; Appearance roots have noID",
+    "hostExtraction": "Original Java getPageContent remains host-only and returns empty on these vector-owned-text pages; vector/annotation getter text was separately present.",
+    "CJKVisualAcceptanceClaimed": false,
+    "receipt": "java-context-model.json"
+  },
+  "sameBackendRender": {
+    "newCLIInvocations": 5,
+    "newDependencies": 0,
+    "fontDeclarations": 0,
+    "CJKRendered": false,
+    "comparisonCount": 6,
+    "passed": 6,
+    "scope": "Native/AWT/PDFBox, two pages each; independently splice every PageBlock from vector/template/page/annotation XML; RGB buffers exact within each backend.",
+    "receipt": "java-grouped-render-checks.json"
+  },
+  "crossBackendRender": {
+    "comparisons": [
+      {
+        "backend": "awt",
+        "page": 1,
+        "maxChannelErrorVsNative": 225,
+        "pixelsExceedTolerance1": 112640,
+        "boundsInclusive": [
+          16,
+          24,
+          791,
+          407
+        ],
+        "toleranceUnchanged": 1,
+        "passedNativeComparison": false
+      },
+      {
+        "backend": "awt",
+        "page": 2,
+        "maxChannelErrorVsNative": 225,
+        "pixelsExceedTolerance1": 148992,
+        "boundsInclusive": [
+          48,
+          24,
+          483,
+          527
+        ],
+        "toleranceUnchanged": 1,
+        "passedNativeComparison": false
+      },
+      {
+        "backend": "pdfbox",
+        "page": 1,
+        "maxChannelErrorVsNative": 225,
+        "pixelsExceedTolerance1": 83968,
+        "boundsInclusive": [
+          40,
+          144,
+          791,
+          407
+        ],
+        "toleranceUnchanged": 1,
+        "passedNativeComparison": false
+      },
+      {
+        "backend": "pdfbox",
+        "page": 2,
+        "maxChannelErrorVsNative": 225,
+        "pixelsExceedTolerance1": 97792,
+        "boundsInclusive": [
+          40,
+          144,
+          483,
+          527
+        ],
+        "toleranceUnchanged": 1,
+        "passedNativeComparison": false
+      }
+    ],
+    "allNativeComparisonsPassed": false,
+    "interpretation": "The four max225 mismatches remain false. They appear equally in grouped and flat samples, so do not establish a new grouping difference or a newly proven exact source cause.",
+    "priorAWTImageMax109DifferentCorpusRemainsFalse": true,
+    "priorSplashMaskMax29AndOtherFailuresUnchanged": true
+  },
+  "productTests": "ThirtyFourthTests functions were inspected for source bindings; parent reports439/439. This delegated task did not rerun the product suite.",
+  "productRuntimeOrGitModifiedByThisTask": false,
+  "allLibraryVisualAcceptancePassed": false
+}

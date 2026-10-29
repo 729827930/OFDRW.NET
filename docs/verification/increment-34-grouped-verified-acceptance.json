@@ -1,0 +1,1745 @@
+{
+  "passed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stderr": "Usage: create-grouped-sample <new.ofd> [caller-licensed-font] | create-block-sample <new.ofd> [caller-licensed-font] | inspect-blocks <input.ofd> [document] [--strict-blocks] | create-composite <new.ofd> [caller-licensed-font] | inspect-composites <input.ofd> [document] | inspect-templates <input.ofd> [document] | inspect-links <input.ofd> [document] | edit-links <plan.json> <new.ofd> <input.ofd> | inspect-navigation <input.ofd> [document] | edit-navigation <plan.json> <new.ofd> <input.ofd> | inspect-attachments <input.ofd> [document] | extract-attachment <input.ofd> <id> <new.file> [document] | edit-attachments <plan.json> <new.ofd> <input.ofd> [explicit-payload ...] | inspect-annots <input.ofd> | edit-annots <plan.json> <new.ofd> <input.ofd> [explicit-image.png ...] | inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> [--flatten-annotations] [--embed-attachments] | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "create-grouped-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "create-grouped-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-simple.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "create-grouped-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "create-grouped-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/cli-cjk.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "create-grouped-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/missing.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/missing-font"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Could not find file '/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/missing-font'.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/notes-only.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-repeated.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/notes-only.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/unwrap-remove.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-finished.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-finished.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-finished.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/repeat-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/notes-only.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/collision.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Cross-document attachment ID collision; explicitly change source attachment IDs before merging. ID: grouped-data\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/second.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-flat-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.ofd",
+        "2",
+        "270",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat.ofd",
+        "2",
+        "270",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "270",
+        "-scale-to-y",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "270",
+        "-scale-to-y",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.ofd",
+        "3",
+        "300",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat.ofd",
+        "3",
+        "300",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-flat-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-3-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "240",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/edited-3-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-flat-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/overlay-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "3",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.ofd",
+        "3",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-3-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-3-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.ofd",
+        "4",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat.ofd",
+        "4",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-flat-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-4-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/merged-4-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat.ofd",
+        "1",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-1-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-1-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat.ofd",
+        "2",
+        "360",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-flat-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-2-pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-edited-2-pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/vector-alpha.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/vector-alpha.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/vector-alpha.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/vector-alpha.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-ctm.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-ctm.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-ctm.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-ctm.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-extra.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-extra.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Grouped annotation requires1..64transparent blocks and exactly one existing primitive leaf.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-extra.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-extra.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Grouped annotation requires1..64transparent blocks and exactly one existing primitive leaf.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-collision.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-collision.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Grouped annotation definition IDs collide.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-collision.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-collision.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Grouped annotation definition IDs collide.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-depth.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-depth.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PageBlock count/depth exceeds1024/8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-depth.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-depth.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PageBlock count/depth exceeds1024/8.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-hidden.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-hidden.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-hidden.ofd",
+        "1",
+        "120",
+        "90",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/annotation-hidden.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/bad-depth-0.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/bad-depth-0.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/notes-only.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'depth')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/bad-depth-9.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/bad-depth-9.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/notes-only.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'depth')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-annots",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/leaf-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/full-leaf-refused.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Merge does not support unported XML content on {http://www.ofdspec.org/2016}Document.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/no-consent.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/signed-edit.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: edit-ofd refuses declared signed source files.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/signed-merge.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/signed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Merging edits signed bytes; signed OFD inputs are refused, not retained as valid signatures.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-34/grouped-verified/protected.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    }
+  ],
+  "pixels": [
+    {
+      "document": "source",
+      "page": 1,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "source",
+      "page": 2,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "edited",
+      "page": 1,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "edited",
+      "page": 2,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "edited",
+      "page": 3,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "overlay",
+      "page": 1,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "overlay",
+      "page": 2,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "merged",
+      "page": 1,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "merged",
+      "page": 2,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "merged",
+      "page": 3,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "merged",
+      "page": 4,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "leaf-edited",
+      "page": 1,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    },
+    {
+      "document": "leaf-edited",
+      "page": 2,
+      "nativeBytesEqualIndependentGroupSplice": true,
+      "pdfBytesEqualIndependentGroupSplice": true,
+      "twoIndependentPdfBackendsRendered": true,
+      "fullVisualPassed": false
+    }
+  ],
+  "source": {
+    "pages": 2,
+    "groupBlocks": 10,
+    "annotations": 3,
+    "attachments": 2,
+    "text": [
+      "中文测试",
+      "中文测试\n中文测试"
+    ]
+  },
+  "independentTextBaselinesMm": [
+    [
+      [
+        36.0,
+        20.0
+      ]
+    ],
+    [
+      [
+        50.0,
+        41.00000000000001
+      ],
+      [
+        11.0,
+        73.0
+      ]
+    ]
+  ],
+  "edited": {
+    "pages": 3,
+    "groupBlocks": 15,
+    "annotations": 5,
+    "attachments": 2,
+    "text": [
+      "中文测试",
+      "中文测试",
+      "中文测试\n中文测试"
+    ]
+  },
+  "overlay": {
+    "pages": 2,
+    "groupBlocks": 15,
+    "annotations": 4,
+    "attachments": 2,
+    "text": [
+      "中文测试\n中文测试\n中文测试",
+      "中文测试\n中文测试"
+    ]
+  },
+  "merged": {
+    "pages": 4,
+    "groupBlocks": 20,
+    "annotations": 6,
+    "attachments": 4,
+    "text": [
+      "中文测试",
+      "中文测试\n中文测试",
+      "中文测试",
+      "中文测试\n中文测试"
+    ]
+  },
+  "independentOpaqueCentreChecks": 18,
+  "finiteFunctionalAcceptancePassed": true,
+  "oldVisualFailuresNotReclassified": true,
+  "groupedGeneralAppearancesSupported": false
+}

@@ -1,0 +1,196 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sourceEvidence": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "startLine": 14,
+      "endLine": 22,
+      "finding": "Content inherits child sequence, no added frame/style API",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "6d9e879eb8c592e74857679a41996d0650762b39546531a5ccd31f09f3aeca9b",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java#L14"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "startLine": 55,
+      "endLine": 78,
+      "finding": "Width/Height comments specify overflow clipping",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java#L55"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "startLine": 189,
+      "endLine": 213,
+      "finding": "Mixed block addition and Content model getter",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java#L189"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "startLine": 18,
+      "endLine": 45,
+      "finding": "Appearance extends CT_PageBlock and Java constructor/setter requires nonnull Boundary",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "ff4643a8768a7f7a57f5f5742a08f10acb6a9a4edd6b0ee2401f85e72f30de5d",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java#L18"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "startLine": 65,
+      "endLine": 69,
+      "finding": "Ordered inherited block content",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "ff4643a8768a7f7a57f5f5742a08f10acb6a9a4edd6b0ee2401f85e72f30de5d",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java#L65"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "startLine": 434,
+      "endLine": 453,
+      "finding": "Annot stores static Appearance",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "c8f887cc05dd618124ea63196f020d6550de2600787e0f682a5178bcfff5dbef",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java#L434"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 402,
+      "endLine": 409,
+      "finding": "Independent annotation style scope and content traversal",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L402"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 437,
+      "endLine": 445,
+      "finding": "Generic block Boundary contributes translation",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L437"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "startLine": 637,
+      "endLine": 667,
+      "finding": "Original composite matrix excludes wrapper Boundary translation",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java#L637"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 248,
+      "endLine": 253,
+      "finding": "Appearance Boundary passed as annotBox",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L248"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 286,
+      "endLine": 327,
+      "finding": "Text receives no annotBox; recursion preserves existing annot/composite arguments",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L286"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 617,
+      "endLine": 624,
+      "finding": "Path child Boundary mutated by annotation origin",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L617"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "startLine": 774,
+      "endLine": 784,
+      "finding": "Image may draw directly to whole Appearance box",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java#L774"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "startLine": 70,
+      "endLine": 85,
+      "finding": "Style scope resolution",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java#L70"
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "startLine": 94,
+      "endLine": 107,
+      "finding": "Container style merging differs from Layer/Object",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java#L94"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "startLine": 488,
+      "endLine": 501,
+      "finding": "Public/document resources loaded, PageRes explicitly ignored",
+      "evidenceKind": "direct inspected source; no new renderer execution",
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "url": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java#L488"
+    }
+  ],
+  "standardVisualEvidence": {
+    "path": "/workspace/ofdrw-upstream-reference/GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "physicalPDFPages": [
+      86,
+      87,
+      106,
+      111,
+      124,
+      125
+    ],
+    "printedPages": [
+      79,
+      80,
+      99,
+      104,
+      117,
+      118
+    ],
+    "noStandardImageRedistributed": true,
+    "directFindings": [
+      "Table61 describes static Appearance through CT_PageBlock",
+      "Annotation.xsd Appearance extends CT_PageBlock with Boundary; Boundary attribute has no use=required in inspected AnnexA.4",
+      "Res.xsd CT_VectorG.Content uses CT_PageBlock directly",
+      "Page.xsd ordinary PageBlock element adds required ID ST_ID"
+    ],
+    "qualifiedImplementationRequirement": "Java Appearance constructor/setter and current .NET subset require explicit Boundary; do not call that required by the inspected schema.",
+    "coordinateInterpretation": "Existing bounded .NET local-zero full-appearance leaf mapping retained; identity PageBlocks do not introduce new geometry. No new universal GUI or action-Region frame claim."
+  },
+  "recommendation": {
+    "vector": "Transparent PageBlock trees with current<=64 Path/Text/Image leaf subset and existing wrapper/scope/clip restrictions",
+    "annotation": "Exactly one existing finite rectangle/image/text leaf, optionally wrapped by transparent ID-bearing groups, with empty groups budgeted",
+    "unsupportedUnchanged": [
+      "mixed/multiple annotation drawable leaves",
+      "nested composites/cycles",
+      "group geometry/style/opacity/visibility",
+      "annotation group Actions/Region",
+      "arbitrary annotation child origins/CTMs",
+      "new annotation subtypes/print/zoom semantics",
+      "page-resource-only references or ambiguous shadowing"
+    ]
+  },
+  "preservedFailures": {
+    "priorNoFontJavaAWTVsNativeImageMax109": false,
+    "increment32FourSplashMaskGates": false,
+    "generalVisualAcceptance": false
+  },
+  "statusChangeByInvestigation": null
+}

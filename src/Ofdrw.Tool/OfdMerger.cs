@@ -74,7 +74,7 @@ public static class OfdMerger
         private long annotationTextCharacters;
         private uint id;
         private int nodes,resourceCount,parts,scopeCount;
-        private long bytes,binaryBytes;
+        private long bytes,binaryBytes,outputXmlNodes;
         private readonly IncrementalHash fingerprint=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         private OfdId Next()=>new(checked(++id));
         private void Add(string path,byte[] data)
@@ -91,6 +91,8 @@ public static class OfdMerger
         }
         private void AddXml(string path,XDocument xml)
         {
+            outputXmlNodes+=XmlSnapshot.Measure(xml,1000000,16*1024*1024).Nodes;
+            if(outputXmlNodes>limits.MaxNodes)throw new InvalidDataException("Merge all-node output XML budget exceeded before cloning.");
             // Pinned Java page-block dispatch uses the literal ofd prefix. Keep the
             // exact validated namespace URI and emit one canonical prefix for interoperability.
             var root=new XElement(xml.Root!);root.DescendantsAndSelf().Attributes().Where(a=>a.IsNamespaceDeclaration).Remove();
@@ -242,12 +244,12 @@ public static class OfdMerger
             if(input.Annotations.Count>limits.MaxAnnotationsPerPage||input.Annotations.Count>limits.MaxAnnotations-annotationCount)throw new InvalidDataException("Merge annotation instance budget exceeded.");
             var chars=input.Annotations.Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0));
             if(chars>limits.MaxAnnotationCharacters-annotationCharacters)throw new InvalidDataException("Merge annotation metadata budget exceeded.");
-            var text=input.Annotations.OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length);if(text>128*1024-annotationTextCharacters)throw new InvalidDataException("Merge annotation text character budget exceeded.");annotationTextCharacters+=text;
+            var text=input.Annotations.Select(GroupedAnnotation.Unwrap).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length);if(text>128*1024-annotationTextCharacters)throw new InvalidDataException("Merge annotation text character budget exceeded.");annotationTextCharacters+=text;
             // Annotation appearance resources use document scope, independently of page overrides/layers.
             var catalog=c.Reader.GetResources(c.Index);var scope=CopyScope(c,catalog);var root=OfdXml.Element("PageAnnot");
             foreach(var annotation in input.Annotations)
             {
-                var xml=annotation.ToXml();var count=xml.DescendantsAndSelf().Count();if(count>limits.MaxNodes-nodes)throw new InvalidDataException("Merge annotation XML node budget exceeded.");nodes+=count;
+                var xml=annotation.ToXml();var count=CompositeGraphicUnit.Measure(xml).Nodes;if(count>limits.MaxNodes-nodes)throw new InvalidDataException("Merge annotation XML node budget exceeded.");nodes+=count;
                 Rebind(xml,catalog,scope,c.Document.DefaultColorSpace,true);root.Add(xml);
             }
             if(nodes>limits.MaxNodes-3)throw new InvalidDataException("Merge annotation container/index budget exceeded.");nodes+=3;annotationCount+=input.Annotations.Count;annotationCharacters+=chars;

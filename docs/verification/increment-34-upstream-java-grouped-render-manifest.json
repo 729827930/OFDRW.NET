@@ -1,0 +1,99 @@
+{
+  "guardedRichFixtureMatchesAlreadyJavaCheckedSnapshot": true,
+  "inputs": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/published/Ofdrw.Cli",
+      "sha256": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/packaged-guarded/assets/grouped-source.ofd",
+      "sha256": "ac10d5bf650dca9ae6e78c4d82c041482645a2a9a5f1f3844b5a3ef4c123fc8d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/PageBlockReference.java",
+      "sha256": "784eb2f6ff656f258f210f9ffa175f7034167805e12fcabd68b05021066aad8e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/run_grouped_render.py",
+      "sha256": "1b5911b4f3dc697f2483bba8296830a57099bcfdf65b27c96f6a0e2cd15dc3a3"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference-manifest.json",
+      "sha256": "7d7fb6d665a09d650736ba3cffe819a2e60a49fee7c74a478a9b7568101fda68"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/no-font-grouped.ofd",
+      "sha256": "093b463e3517d033495dacc73c8116ded00460a1bc955ab965dd6eca0561a212"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/no-font-flat.ofd",
+      "sha256": "0de366f79a014c36e539cd4d8ba295f39b5c8097c9d948585c3497c67bd5b30e"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-awt-1.png",
+      "sha256": "14f5d818854c4740f1c6377d3542b8da28dfa7dcfcb1e64b5fc8b3fa10f2b9a2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-awt-2.png",
+      "sha256": "385708ec3f8fd420c5c60f6d84b972c5b1266f1204da12907e217278747bb37d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-native-1.png",
+      "sha256": "3d734fea9846c047958bd5e2f97d5279db9ac4453467c3f56998b0d1f795c685"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-native-2.png",
+      "sha256": "aeed0ed39261c082e22f0f45027c8c81a256bd2bbda9ae31780b3ac861818b60"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox-1.png",
+      "sha256": "f67d0f8bed673100338a3e5c3dc2fd3e8b95a1f0e63ab559ac54090f8c5c4f3c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox-2.png",
+      "sha256": "c6c9bec92cc40f48cfe88954cfbb5a61fab114633e13c278da3aed837cc2dd5a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-flat-pdfbox.pdf",
+      "sha256": "5191201c1f2589a8210ac1e8cfd25ec94d161eff55e3d7a76a52a9b33ef6a2d2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-awt-1.png",
+      "sha256": "14f5d818854c4740f1c6377d3542b8da28dfa7dcfcb1e64b5fc8b3fa10f2b9a2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-awt-2.png",
+      "sha256": "385708ec3f8fd420c5c60f6d84b972c5b1266f1204da12907e217278747bb37d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-native-1.png",
+      "sha256": "3d734fea9846c047958bd5e2f97d5279db9ac4453467c3f56998b0d1f795c685"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-native-2.png",
+      "sha256": "aeed0ed39261c082e22f0f45027c8c81a256bd2bbda9ae31780b3ac861818b60"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox-1.png",
+      "sha256": "f67d0f8bed673100338a3e5c3dc2fd3e8b95a1f0e63ab559ac54090f8c5c4f3c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox-2.png",
+      "sha256": "c6c9bec92cc40f48cfe88954cfbb5a61fab114633e13c278da3aed837cc2dd5a"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/grouped-render/images/no-font-grouped-pdfbox.pdf",
+      "sha256": "e1b9224561d705c2fcedbb5859134b92b1dde600d05bcd6d18ac7bf476d286da"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-grouped-render-checks.json",
+      "sha256": "063b4a6b57f60500ce7b9dec18b6e924dffbeaa0fcf8c4e5ab30eb27b61a49f8"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-grouped-render-calls.json",
+      "sha256": "a4c76007ffd030a2caa49061576e7082e20181a12581874dea6ee33af1b1f171"
+    }
+  ]
+}

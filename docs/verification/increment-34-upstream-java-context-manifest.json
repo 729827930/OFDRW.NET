@@ -1,0 +1,156 @@
+{
+  "sourceFixturePaths": [
+    "/tmp/ofdrw-third-assets-240739/grouped-source.ofd",
+    "/tmp/ofdrw-third-assets-240739/grouped-flat.ofd"
+  ],
+  "inputsAndOutputs": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/context-fixtures/grouped-source.ofd",
+      "sha256": "ac10d5bf650dca9ae6e78c4d82c041482645a2a9a5f1f3844b5a3ef4c123fc8d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/context-fixtures/grouped-flat.ofd",
+      "sha256": "aa2d7b8320413f975676bdafa79f4c82e4978ffc152df73d68c02842b21833c2"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/PageBlockContextReference.java",
+      "sha256": "1ce70fd20562ebd1d497f4c93a96dd7b2a2ae8a186a14629530cfa7fee86399c"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/run_context_reference.py",
+      "sha256": "5ad450bed1c6ed4661c13e3bc81d148be5259a6e297d118df9a567cc691dc294"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-model.json",
+      "sha256": "7e8013397851e47787cd4622a002e1ee1ea0644a23e2af290179ed18c9f1e6d0"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-checks.json",
+      "sha256": "4374af3d27ec482b3a2250c46d1e7fd708a120161a597ccbdafee983eb417395"
+    }
+  ],
+  "classPath": "/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+  "runtimeFiles": [
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar",
+      "sha256": "590f55ed5d68529239898a4a5c4f730b6e37f45d1cfa3fbe51f8485abe32c42d",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar",
+      "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar",
+      "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar",
+      "sha256": "235a9167a8a199be04b5326d92927ca0adeb90d11f69fe2e821b34ce8433b591",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar",
+      "sha256": "70feef9dd75ad064def05a3ce8975aeba515ee7d1be146d12199c8828a64174c",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar",
+      "sha256": "c80110fda57128563d3d0656bff78da8bf35a934cf54edfa10e8b76fc6389929",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar",
+      "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar",
+      "sha256": "fc224f0e2845a4b84a15a113b2e2445ce862fe455633193e2dfde28638e8acff",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar",
+      "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar",
+      "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar",
+      "sha256": "dc7429868aaf3d313c524b9aab846a405e89ca4927f35762ca4d1a60bce1d7f4",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar",
+      "sha256": "e5cf6dbb7b7ebc6b4eb088a6f6f76162fd8c1ad8d222bf5777b59de8ea7e47a7",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar",
+      "sha256": "ee00748a95c31474199d43bf72bfa34855cb468f83001ad328e26814da194279",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar",
+      "sha256": "f95d5f09bd7fec6584aef81091d5dd19ad8be28ce3a8fd315e9130383c223476",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar",
+      "sha256": "505acc59b3381bcbe90d1b93d9f76d10d5e2651486b95098204f7dd55d2e915a",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+      "sha256": "a25ad2a0be6b0bf9eb0e972abd09c34c0e797a3ce2a980d5ff035ff4cf078037",
+      "matchesPrior31Audit": true
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.class",
+      "sha256": "b52d4d7a3954b70bef4cdc98d5b6ea5ec43337db35a875bfcdfe3b24dfa1fa6e",
+      "prior31HashAvailable": false,
+      "matchesPrior31Audit": null
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/annotation/pageannot/Appearance.class",
+      "sha256": "af2c71055178cc7610f698c1df342f543698df1aed16e165ef3186c6094a8004",
+      "prior31HashAvailable": false,
+      "matchesPrior31Audit": null
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/org/ofdrw/core/compositeObj/Content.class",
+      "sha256": "a3a07cceca1039ea3d6f99ed70bba9c8b7c1c7ef4ac5bb2689d94ecef8f8090f",
+      "prior31HashAvailable": false,
+      "matchesPrior31Audit": null
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/org/ofdrw/reader/OFDReader.class",
+      "sha256": "014890b395b5c0ee08b135b0fe9ec2dfe4ce4761716f7210f47f4793e8411eaf",
+      "prior31HashAvailable": false,
+      "matchesPrior31Audit": null
+    },
+    {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/org/ofdrw/reader/ContentExtractor.class",
+      "sha256": "bb9928bc505959f36e7697795a3392fcfbc89211e57407d9a438ac384568fd5b",
+      "prior31HashAvailable": false,
+      "matchesPrior31Audit": null
+    }
+  ],
+  "classpathScope": "Reused previously audited classes/jars, no source edits or download. Hash absence means not independently hash-compared to prior31, not a new parity claim."
+}

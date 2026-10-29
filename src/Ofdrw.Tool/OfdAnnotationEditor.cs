@@ -39,7 +39,7 @@ public sealed class OfdAnnotationEditor
         definitionParts=reader.GetDefinitionParts().ToHashSet(StringComparer.Ordinal);
         void Canonical(string path){using var bytes=new MemoryStream(reader.ReadPart(path),false);if(OfdXml.Load(bytes).Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Annotation editing currently requires canonical 2016 XML parts; legacy namespace rewriting is not supported.");}
         foreach(var path in definitionParts.Append("OFD.xml"))Canonical(path);
-        inputResources=definitionParts.SelectMany(p=>reader.ReadXmlPart(p).Root!.DescendantsAndSelf()).Count(e=>e.Attribute("ID")!=null&&e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "Font" or "MultiMedia" or "DrawParam" or "ColorSpace");
+        inputResources=definitionParts.SelectMany(p=>reader.ReadXmlPart(p).Root!.DescendantsAndSelf()).Count(e=>e.Attribute("ID")!=null&&e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "Font" or "MultiMedia" or "DrawParam" or "ColorSpace" or "CompositeGraphicUnit");
         var document=reader.GetDocument();maximum=document.MaxUnitId;foreach(var id in reader.GetDefinitionIds())maximum=Math.Max(maximum,id.Value);
         reserved=reader.Parts.ToHashSet(StringComparer.Ordinal);var directory=PackagePath.Directory(reader.GetDocumentPath());var prefix=directory.Length==0?"":directory+"/";
         indexPath=document.Annotations is{}pointer?PackagePath.Resolve(directory,pointer.Trim()):Reserve(prefix+"Annots/OfdrwNet-Annotations.xml");
@@ -49,14 +49,15 @@ public sealed class OfdAnnotationEditor
         {
             Canonical(page.PartPath);
             pages.Add(page.PageId,page.Annotations.ToList());indexOrder.Add(page.PageId);pagePaths.Add(page.PageId,page.PartPath);originalAnnotationParts.Add(page.PartPath);
-            foreach(var annotation in page.Annotations){maximum=Math.Max(maximum,Math.Max(annotation.Id.Value,annotation.GraphicId.Value));}
+            foreach(var annotation in page.Annotations)foreach(var id in annotation.DefinitionIds)maximum=Math.Max(maximum,id.Value);
         }
         if(document.Annotations!=null)Canonical(indexPath);
         if(pages.Values.Sum(p=>p.Count)>this.limits.MaxAnnotations||pages.Values.Any(p=>p.Count>this.limits.MaxAnnotationsPerPage)||pages.Values.SelectMany(p=>p).Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0))>this.limits.MaxAnnotationCharacters)throw new InvalidDataException("Input annotation count/metadata budget exceeded.");
-        inputDefinitionNodes=definitionParts.Append("OFD.xml").Sum(p=>(long)reader.ReadXmlPart(p).Root!.DescendantsAndSelf().Count())-(reader.GetDocument().Annotations!=null?1:0);
+        inputDefinitionNodes=definitionParts.Append("OFD.xml").Sum(p=>
+        {var xml=reader.ReadXmlPart(p);if(p==reader.GetDocumentPath())xml.Root!.Elements(OfdXml.Namespace+"Annotations").Remove();return (long)XmlSnapshot.Measure(xml,1000000,16*1024*1024).Nodes;});
         inputBytes=reader.Parts.Sum(reader.GetPartLength);
         inputBinaryBytes=reader.Parts.Where(p=>p!="OFD.xml"&&!definitionParts.Contains(p)&&!originalAnnotationParts.Contains(p)).Sum(reader.GetPartLength);
-        inputImagePixels=pages.Values.SelectMany(p=>p).OfType<ImageAnnotation>().Select(a=>reader.GetAnnotationImageInfo(a.ResourceId)).DistinctBy(i=>i.PartPath).Sum(i=>(long)i.Width*i.Height);
+        inputImagePixels=pages.Values.SelectMany(p=>p).Select(GroupedAnnotation.Unwrap).OfType<ImageAnnotation>().Select(a=>reader.GetAnnotationImageInfo(a.ResourceId)).DistinctBy(i=>i.PartPath).Sum(i=>(long)i.Width*i.Height);
 
     }
     private string Reserve(string basis)
@@ -66,6 +67,20 @@ public sealed class OfdAnnotationEditor
     private (List<AnnotationAppearance> List,int Index,AnnotationAppearance Item) Find(int pageNumber,OfdId id)
     {id.Validate();var key=Page(pageNumber);if(!pages.TryGetValue(key,out var list))throw new KeyNotFoundException("Page has no annotations.");var index=list.FindIndex(a=>a.Id==id);if(index<0)throw new KeyNotFoundException("Annotation does not belong to the selected page.");var a=list[index];if(a.Metadata.ReadOnly)throw new NotSupportedException("ReadOnly annotation cannot be updated, moved or removed.");return(list,index,a);}
     private void Charge(){work+=1+pages.Values.Sum(p=>p.Count);if(work>4*1024*1024)throw new InvalidDataException("Annotation edit operation budget exceeded.");}
+    private static AnnotationAppearance PreserveGroups(AnnotationAppearance? old,AnnotationAppearance replacement)=>old is GroupedAnnotation group?group.ReplacePrimitive(replacement):replacement;
+    // Includes XDocument/root nodes, pointer text nodes and a possibly new ModDate.
+    // This is conservative when ModDate already existed, and precedes state publication.
+    private long OutputNodes(long notes,int active,bool newRgb,int assets)=>inputDefinitionNodes+notes+(active>0?4+5L*active:0)+(newRgb?6:0)+(assets>0?5+3L*assets:0)+2;
+    /// <summary>Wrap one existing supported primitive in transparent ID-bearing groups; no visual state is added.</summary>
+    public OfdAnnotationEditor WrapInPageBlocks(int pageNumber,OfdId id,int depth)
+    {
+        if(depth is <1 or >8)throw new ArgumentOutOfRangeException(nameof(depth));var found=Find(pageNumber,id);var next=maximum;var ids=Enumerable.Range(0,depth).Select(_=>new OfdId(checked(++next))).ToArray();
+        var replacement=GroupedAnnotation.Wrap(found.Item,ids);var nodes=pages.Values.SelectMany(v=>v).Where(a=>!ReferenceEquals(a,found.Item)).Sum(a=>(long)CompositeGraphicUnit.Measure(a.ToXml()).Nodes)+CompositeGraphicUnit.Measure(replacement.ToXml()).Nodes;
+        if(OutputNodes(nodes,pages.Values.Count(v=>v.Count>0),rgbId!=null,imageAssets.Count)>limits.MaxNodes)throw new InvalidDataException("Grouped annotation output node budget exceeded before mutation.");Charge();found.List[found.Index]=replacement;maximum=next;return this;
+    }
+    /// <summary>Explicitly remove structural wrappers; unused IDs/resources may remain. Not redaction.</summary>
+    public OfdAnnotationEditor UnwrapPageBlocks(int pageNumber,OfdId id)
+    {var found=Find(pageNumber,id);if(found.Item is not GroupedAnnotation group)throw new NotSupportedException("Annotation has no supported PageBlock wrappers.");Charge();found.List[found.Index]=group.Primitive;return this;}
     private void Budget(OfdId page,AnnotationMetadata? replacement=null,AnnotationAppearance? removed=null,bool adds=false,bool needsRgb=true,int newImages=0)
     {
         if((long)inputResources+imageAssets.Count+newImages+(rgbId!=null||needsRgb?1:0)>limits.MaxResources)throw new InvalidDataException("New annotation resource exceeds output resource budget.");
@@ -80,7 +95,7 @@ public sealed class OfdAnnotationEditor
     }
     public OfdAnnotationEditor UpdateRectangle(int pageNumber,OfdId id,RectangleAnnotation rectangle)
     {
-        ArgumentNullException.ThrowIfNull(rectangle);rectangle.Validate();var found=Find(pageNumber,id);if(found.Item is not PathAnnotation)throw new NotSupportedException("UpdateRectangle cannot replace an image annotation; use UpdateImage.");Budget(Page(pageNumber),new(rectangle.Creator,rectangle.LastModificationDate,rectangle.Remark,rectangle.Visible,rectangle.ReadOnly),found.Item);Charge();var next=maximum;var cs=rgbId??new OfdId(checked(++next));var annotation=PathAnnotation.Create(id,found.Item.GraphicId,cs,rectangle);found.List[found.Index]=annotation;maximum=next;rgbId=cs;return this;
+        ArgumentNullException.ThrowIfNull(rectangle);rectangle.Validate();var found=Find(pageNumber,id);if(GroupedAnnotation.Unwrap(found.Item) is not PathAnnotation)throw new NotSupportedException("UpdateRectangle requires a rectangle primitive.");Budget(Page(pageNumber),new(rectangle.Creator,rectangle.LastModificationDate,rectangle.Remark,rectangle.Visible,rectangle.ReadOnly),found.Item);Charge();var next=maximum;var cs=rgbId??new OfdId(checked(++next));var annotation=PathAnnotation.Create(id,found.Item.GraphicId,cs,rectangle);found.List[found.Index]=PreserveGroups(found.Item,annotation);maximum=next;rgbId=cs;return this;
     }
     /// <summary>Add one plain text line using an existing embedded document font; actual cmap/metrics/outlines validate fit before mutation.</summary>
     public OfdId AddText(int pageNumber,TextAnnotationDefinition definition)=>EditText(pageNumber,null,definition).Id;
@@ -90,16 +105,16 @@ public sealed class OfdAnnotationEditor
     private TextAnnotation EditText(int pageNumber,OfdId? id,TextAnnotationDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);definition.Validate();var page=Page(pageNumber);var found=id is{}old?Find(pageNumber,old):default;
-        if(id!=null&&found.Item is not TextAnnotation)throw new NotSupportedException("UpdateText requires an existing text annotation.");
+        if(id!=null&&GroupedAnnotation.Unwrap(found.Item) is not TextAnnotation)throw new NotSupportedException("UpdateText requires an existing text annotation.");
         Budget(page,new(definition.Creator,definition.LastModificationDate,definition.Remark,definition.Visible,definition.ReadOnly),found.Item,adds:id==null);Charge();
         var advances=reader.MeasureAnnotationText(definition);var next=maximum;var cs=rgbId??new OfdId(checked(++next));var aid=id??new OfdId(checked(++next));var gid=id!=null?found.Item!.GraphicId:new OfdId(checked(++next));var annotation=TextAnnotation.Create(aid,gid,cs,definition,advances);
         var active=pages.Values.Count(v=>v.Count>0)+(id==null&&(!pages.TryGetValue(page,out var current)||current.Count==0)?1:0);
         var outputParts=reader.Parts.Count-originalAnnotationParts.Count+(active>0?active+1:0)+1+(imageAssets.Count>0?imageAssets.Count+1:0);
         if(outputParts>limits.MaxParts)throw new InvalidDataException("Text annotation output part budget exceeded.");
-        long notes=pages.Values.SelectMany(v=>v).Where(a=>id==null||a.Id!=id.Value).Sum(a=>(long)a.ToXml().DescendantsAndSelf().Count());notes+=annotation.ToXml().DescendantsAndSelf().Count();
-        if(inputDefinitionNodes+notes+(active>0?2+3L*active:0)+4+(imageAssets.Count>0?3+2L*imageAssets.Count:0)>limits.MaxNodes)throw new InvalidDataException("Text annotation output XML node budget exceeded.");
+        long notes=pages.Values.SelectMany(v=>v).Where(a=>id==null||a.Id!=id.Value).Sum(a=>(long)CompositeGraphicUnit.Measure(a.ToXml()).Nodes);notes+=CompositeGraphicUnit.Measure(PreserveGroups(found.Item,annotation).ToXml()).Nodes;
+        if(OutputNodes(notes,active,true,imageAssets.Count)>limits.MaxNodes)throw new InvalidDataException("Text annotation output XML node budget exceeded.");
         if(id==null){if(!pages.TryGetValue(page,out var list)){list=[];pages.Add(page,list);indexOrder.Add(page);pagePaths.Add(page,Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Page-"+page+".xml"));}list.Add(annotation);}
-        else found.List[found.Index]=annotation;maximum=next;rgbId=cs;return annotation;
+        else found.List[found.Index]=PreserveGroups(found.Item,annotation);maximum=next;rgbId=cs;return annotation;
     }
     /// <summary>Add one validated PNG Watermark appearance. Supplied encoded bytes are snapshotted; duplicates within this editor share one new resource.</summary>
     public OfdId AddImage(int pageNumber,ImageAnnotationDefinition image,ReadOnlySpan<byte> png)
@@ -110,9 +125,9 @@ public sealed class OfdAnnotationEditor
     private ImageAnnotation EditImage(int pageNumber,OfdId? id,ImageAnnotationDefinition image,ReadOnlySpan<byte> png)
     {
         ArgumentNullException.ThrowIfNull(image);image.Validate();var page=Page(pageNumber);var found=id is{}old?Find(pageNumber,old):default;
-        if(id!=null&&found.Item is not ImageAnnotation)throw new NotSupportedException("UpdateImage cannot replace a rectangle annotation.");
+        if(id!=null&&GroupedAnnotation.Unwrap(found.Item) is not ImageAnnotation)throw new NotSupportedException("UpdateImage requires an image primitive.");
         Charge();imageInputWork+=png.Length;if(imageInputWork>128*1024*1024)throw new InvalidDataException("Annotation PNG input-work budget exceeded.");
-        var next=maximum;ImageAsset? asset=null;string? digest=null;var unique=false;var resource=(found.Item as ImageAnnotation)?.ResourceId;
+        var next=maximum;ImageAsset? asset=null;string? digest=null;var unique=false;var resource=(found.Item==null?null:GroupedAnnotation.Unwrap(found.Item) as ImageAnnotation)?.ResourceId;
         if(!png.IsEmpty)
         {
             if(png.Length>16*1024*1024||png.Length>limits.MaxPartBytes)throw new InvalidDataException("PNG annotation encoded asset limit exceeded.");
@@ -133,13 +148,12 @@ public sealed class OfdAnnotationEditor
         var outputParts=reader.Parts.Count-originalAnnotationParts.Count+(active>0?active+1:0)+(rgbId!=null?1:0)+(assets>0?assets+1:0);
         if(outputParts>limits.MaxParts)throw new InvalidDataException("Annotation image output part budget exceeded.");
         // Reserve actual record/container nodes before committing image identities/resources.
-        long notes=pages.Values.SelectMany(v=>v).Where(a=>id==null||a.Id!=id.Value).Sum(a=>(long)a.ToXml().DescendantsAndSelf().Count());notes+=annotation.ToXml().DescendantsAndSelf().Count();
-        var basis=inputDefinitionNodes;
-        if(basis+notes+(active>0?2+3L*active:0)+(rgbId!=null?4:0)+(assets>0?3+2L*assets:0)>limits.MaxNodes)throw new InvalidDataException("Annotation image output XML node budget exceeded.");
+        long notes=pages.Values.SelectMany(v=>v).Where(a=>id==null||a.Id!=id.Value).Sum(a=>(long)CompositeGraphicUnit.Measure(a.ToXml()).Nodes);notes+=CompositeGraphicUnit.Measure(PreserveGroups(found.Item,annotation).ToXml()).Nodes;
+        if(OutputNodes(notes,active,rgbId!=null,assets)>limits.MaxNodes)throw new InvalidDataException("Annotation image output XML node budget exceeded.");
         if(unique){imageResourcePath??=Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Images.xml");reserved.Add(asset!.Path);imageAssets.Add(digest!,asset);}
         if(id==null)
         {if(!pages.TryGetValue(page,out var list)){list=[];pages.Add(page,list);indexOrder.Add(page);pagePaths.Add(page,Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Page-"+page+".xml"));}list.Add(annotation);}
-        else found.List[found.Index]=annotation;
+        else found.List[found.Index]=PreserveGroups(found.Item,annotation);
         maximum=next;return annotation;
     }
     private string Available(string basis)
@@ -181,10 +195,11 @@ public sealed class OfdAnnotationEditor
             if(++parts>limits.MaxParts||data.LongLength>limits.MaxPartBytes||data.LongLength>limits.MaxTotalBytes-bytes)throw new InvalidDataException("Annotation output package budget exceeded.");bytes+=data.LongLength;
             if(path=="OFD.xml"||definitionParts.Contains(path)||changes.ContainsKey(path))
             {
-                using var xml=new MemoryStream(data,false);foreach(var e in OfdXml.Load(xml).Root!.DescendantsAndSelf())
+                using var xml=new MemoryStream(data,false);var parsed=OfdXml.Load(xml);nodes+=XmlSnapshot.Measure(parsed,1000000,16*1024*1024).Nodes;
+                if(nodes>limits.MaxNodes)throw new InvalidDataException("Annotation output XML node budget exceeded.");
+                foreach(var e in parsed.Root!.DescendantsAndSelf())
                 {
-                    if(++nodes>limits.MaxNodes)throw new InvalidDataException("Annotation output XML node budget exceeded.");
-                    if(e.Name.Namespace==OfdXml.Namespace&&e.Attribute("ID")!=null&&e.Name.LocalName is "Font" or "MultiMedia" or "DrawParam" or "ColorSpace")if(++resources>limits.MaxResources)throw new InvalidDataException("Annotation output resource budget exceeded.");
+                    if(e.Name.Namespace==OfdXml.Namespace&&e.Attribute("ID")!=null&&e.Name.LocalName is "Font" or "MultiMedia" or "DrawParam" or "ColorSpace" or "CompositeGraphicUnit")if(++resources>limits.MaxResources)throw new InvalidDataException("Annotation output resource budget exceeded.");
                 }
             }
             else {binaryBytes+=data.LongLength;if(binaryBytes>limits.MaxBinaryBytes)throw new InvalidDataException("Annotation output binary budget exceeded.");}
@@ -195,7 +210,7 @@ public sealed class OfdAnnotationEditor
         foreach(var asset in imageAssets.Values)Add(asset.Path,asset.Data);
         var ofd=reader.ReadXmlPart("OFD.xml");var info=ofd.Root!.RequireElement("DocBody").RequireElement("DocInfo");var date=modificationDate.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture);
         info.Elements(OfdXml.Namespace+"ModDate").Remove();info.Add(OfdXml.Element("ModDate",date));info.RequireElement("DocID").Value="annotation-edit-metadata";hash.AppendData(OfdXml.Serialize(ofd));
-        info.RequireElement("DocID").Value=Convert.ToHexString(hash.GetHashAndReset().AsSpan(0,16)).ToLowerInvariant();Add("OFD.xml",OfdXml.Serialize(ofd));return result;
+        info.RequireElement("DocID").Value=Convert.ToHexString(hash.GetHashAndReset().AsSpan(0,16)).ToLowerInvariant();Add("OFD.xml",OfdXml.Serialize(ofd));OfdMerger.ValidateAnnotationOutput(result);return result;
     }
     public void Write(string path)
     {

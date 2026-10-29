@@ -1,0 +1,678 @@
+{
+  "observedUTC": "2026-10-29T05:09:31.284211+00:00",
+  "passed": false,
+  "scope": "Read-only source/metadata/file-availability audit with explicitly declared finalize-copy fallback; no Java/tests/build execution.",
+  "finalizationAlreadyComplete": false,
+  "fileCounts": {
+    "Partial": 114,
+    "Pending": 456,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "sourceRows": 570,
+  "uniqueSourcePaths": 570,
+  "pinnedUpstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "pinnedSourceSHA256Checked": 570,
+  "pinnedSourceHashMismatches": [],
+  "csvJsonFieldMismatches": [],
+  "migrationStatusJsonMismatches": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "field": "evidence_scope"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "field": "target"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "field": "notes"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "field": "target_symbols"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "field": "evidence"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "field": "evidence_scope"
+    }
+  ],
+  "moduleChecks": [
+    {
+      "module": "ofdrw-core",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 76,
+        "Pending": 98,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-pkg",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 1,
+        "Pending": 13,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-layout",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 12,
+        "Pending": 64,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-font",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 10,
+        "Pending": 13,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-full",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 1,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-reader",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 7,
+        "Pending": 20,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-sign",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 36,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-gv",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 1,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-gm",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 51,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-converter",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 4,
+        "Pending": 82,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-crypto",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 17,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-tool",
+      "status": "Partial",
+      "fileStatusCounts": {
+        "Partial": 4,
+        "Pending": 2,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": false
+    },
+    {
+      "module": "ofdrw-graphics2d",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 7,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    },
+    {
+      "module": "ofdrw-archive",
+      "status": "Pending",
+      "fileStatusCounts": {
+        "Partial": 0,
+        "Pending": 51,
+        "Complete": 0
+      },
+      "usesGeneratorDefaultOverride": true
+    }
+  ],
+  "targets": {
+    "uniqueFilesChecked": 37,
+    "missing": []
+  },
+  "evidence": {
+    "uniquePathsChecked": 58,
+    "legacySemicolonStringRecordsHandled": 6,
+    "unexpectedMissing": [],
+    "declaredDeferredCopies": [
+      {
+        "destination": "docs/verification/increment-34-upstream-java-context-checks.json",
+        "destinationExistsNow": false,
+        "source": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/java-context-checks.json",
+        "sourceExists": true,
+        "sourceSHA256": "4374af3d27ec482b3a2250c46d1e7fd708a120161a597ccbdafee983eb417395",
+        "state": "Explicitly declared finalize copy pending; no claim copy already executed."
+      }
+    ]
+  },
+  "updatedPrimaryBindings": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "CompositeGraphicUnit.Create",
+        "CompositeGraphicUnit.Entries",
+        "CompositeGraphicUnit.Parse",
+        "FixedCompositeBuilder.AddBlock"
+      ],
+      "testFunctionsBound": [
+        "Fixtures",
+        "Vector",
+        "VectorBounds"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "CompositeGraphicUnit.Entries",
+        "CompositeGraphicUnit.Objects",
+        "CompositeGraphicUnit.ToXml"
+      ],
+      "testFunctionsBound": [
+        "Vector",
+        "VectorEquivalent"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "PageBlockTree.Entries",
+        "PageBlockTree.Leaves",
+        "PageBlockTree.Measure"
+      ],
+      "testFunctionsBound": [
+        "Annotations",
+        "Malformed",
+        "VectorBounds"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "GroupedAnnotation.Parse",
+        "PageBlockEntry"
+      ],
+      "testFunctionsBound": [
+        "Malformed",
+        "Vector"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "GroupedAnnotation.DrawingObject",
+        "GroupedAnnotation.Parse",
+        "GroupedAnnotation.Primitive",
+        "GroupedAnnotation.Wrap"
+      ],
+      "testFunctionsBound": [
+        "Annotations",
+        "Malformed"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "GroupedAnnotation.DefinitionIds",
+        "GroupedAnnotation.ReframePageWithIds",
+        "GroupedAnnotation.ReplacePrimitive"
+      ],
+      "testFunctionsBound": [
+        "Annotations",
+        "Lifecycle",
+        "Pages"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "OfdReader.AnnotationUsage",
+        "OfdReader.GetAnnotationAppearances",
+        "OfdReader.GetRenderableSequence"
+      ],
+      "testFunctionsBound": [
+        "Aliases",
+        "Annotations",
+        "Malformed"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "OfdReader.ResourceCachedFailures",
+        "OfdReader.ResourceInputWorkBytes",
+        "XmlSnapshot.Measure"
+      ],
+      "testFunctionsBound": [
+        "NodeBudget",
+        "VectorBounds"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "GroupedAnnotation.ReplacePrimitive",
+        "OfdAnnotationEditor.UnwrapPageBlocks",
+        "OfdAnnotationEditor.WrapInPageBlocks"
+      ],
+      "testFunctionsBound": [
+        "Fixtures",
+        "Lifecycle",
+        "Pages"
+      ],
+      "scopeNotePresent": true
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targetsPresent": true,
+      "symbolsBound": [
+        "GroupedAnnotation.ReframePageWithIds",
+        "OfdMerger.Build"
+      ],
+      "testFunctionsBound": [
+        "Fixtures",
+        "Pages"
+      ],
+      "scopeNotePresent": true
+    }
+  ],
+  "changedCSVRowsComparedTo46e6aea": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "changedFields": [
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "changedFields": [
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/edit/AnnotationRender.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "changedFields": [
+        "target",
+        "notes"
+      ],
+      "statusBefore": "Partial",
+      "statusAfter": "Partial"
+    }
+  ],
+  "historicalEarlyAudit": {
+    "path": "/workspace/OFDRW.NET/artifacts/local-increment-34/upstream/coverage-audit.json",
+    "sha256": "2eab84cdcf9e6afb1706a505479774a2e769246b3e5b68e721230b7a983a5a64",
+    "earlyCSV_SHA256": "f8a9a1071d74e4eb5373cd6e9e7bec1a9c55c59b6e5774c495db6d3e54942830",
+    "earlyChanges": [],
+    "meaning": "Earlier snapshot correctly reported zero CSV scope updates then; this separate final audit verifies later ten notes/targets/evidence updates. Early receipt is preserved."
+  },
+  "inputs": [
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.csv",
+      "sha256": "259f4eaa0bc3bf4d2fdd1716ec3374d756b99d4bb6bacb59bdad5bee46883a70"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/java-main-files.json",
+      "sha256": "31c77b68207dfdf60d078f6f840d50eeeed4ab79f2713ace7697deec899d5cef"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/migration-status.json",
+      "sha256": "623d900f3a6a352f35b9bc172715da4203be43a11000e2c5873739b86bbba48f"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/modules.json",
+      "sha256": "524dbdc1ae6128452bd60ee3f71c52d130506d5d41f4638d91cfebd0c7668e04"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/summary.json",
+      "sha256": "af5b5f4441358e5d50ad5da6dc6ef1e0844e8089dbfef8d69570c16cfa39834d"
+    },
+    {
+      "path": "/workspace/OFDRW.NET/docs/inventory/generate.py",
+      "sha256": "d3981b84d9b9550b06b190a64c007b9c1339e641156a39f8a51dbd473805185e"
+    }
+  ],
+  "errors": [
+    "Override/generated evidence mismatch",
+    "Module override notes differ: ofdrw-core",
+    "Module override notes differ: ofdrw-layout",
+    "Module override notes differ: ofdrw-reader",
+    "Module override notes differ: ofdrw-converter",
+    "Module override notes differ: ofdrw-tool"
+  ],
+  "runtimeOrGitMutation": false,
+  "referenceOrThresholdChanged": false,
+  "allLibraryParityClaimed": false
+}
