@@ -1,0 +1,14 @@
+{
+  "action": "Initial independent focused .NET API probe",
+  "command": "DOTNET_CLI_HOME=/tmp/independent51-dotnet DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 /workspace/.toolchains/dotnet/dotnet run --project artifacts/local-increment-51/independent/api -c Release -p:PublishedDir=/workspace/OFDRW.NET/samples/Ofdrw.Cli/bin/Release/net10.0 -- artifacts/local-increment-51/independent tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf artifacts/local-increment-50/independent/legacy/image.png",
+  "requestedPermission": "sandbox_permissions=require_escalated",
+  "approval": "Auto-review allowed, process exit0",
+  "time": "Tool gave no wall-clock timestamp; occurred before receipt of parent no-escalation instruction",
+  "reason": "Default home read-only, temporary home failed NuGet-Migrations named mutex",
+  "observedStdoutExcerpt": "Welcome to .NET 10.0! SDK Version: 10.0.403. Installed an ASP.NET Core HTTPS development certificate. To trust the certificate, run dotnet dev-certs https --trust",
+  "stdoutLocation": "Tool transcript chunk24722f; no original persistent stdout log captured",
+  "sideEffect": "SDK reported HTTPS development certificate installation; location and actual certificate state not inspected. No trust command invoked. Verification/cleanup remains pending parent decision.",
+  "workspacePermissionsChanged": false,
+  "credentialGenerationCannotBeExcluded": true,
+  "laterRuns": "Default sandbox only; source /tmp/ofdrw-env42.sh including DOTNET_GENERATE_ASPNET_CERTIFICATE=false. No certificate stores read, no deletion/trust/management performed."
+}

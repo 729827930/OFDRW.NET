@@ -1,0 +1,31 @@
+{
+  "functionalPassed": true,
+  "mainMappings": 570,
+  "mappingStatusCounts": {
+    "Partial": 129,
+    "Pending": 441,
+    "Complete": 0
+  },
+  "modules": 14,
+  "moduleStatusCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "pendingMappingsPreserved": {
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/StreamCollect.java": "Pending",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Div.java": "Pending",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/element/DivContainer.java": "Pending",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/Segment.java": "Pending",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/SegmentationEngine.java": "Pending",
+    "ofdrw-layout/src/main/java/org/ofdrw/layout/engine/render/ImgRender.java": "Pending"
+  },
+  "updatedExistingPartialMappings": 6,
+  "scope": "Existing bounded bindings only; no source class or module promotion; no Table or DivContainer composition API invented",
+  "originalJavaBlockAssertions": 23,
+  "originalJavaBlockExitCode": 0,
+  "actualDeliveredFormsReadExitCode": 0,
+  "fullXmlModelOrderAndResourceEquality": true,
+  "visualAcceptance": "Existing increment43/44 pixel references unchanged; increment50 Splash missing blank underline gate remains failed; no renderer or fontmetric parity inferred",
+  "sourceManifestSha256": "889fb247d1b052e117a4b75cd3da3490de255b0fc31e54d23694b73b3ebf730b"
+}

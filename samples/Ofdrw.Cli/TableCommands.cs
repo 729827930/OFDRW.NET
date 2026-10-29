@@ -8,7 +8,8 @@ using Ofdrw.Layout;
 internal static class TableCommands
 {
     private sealed record ImageInput(int Resource,double Width,double Height,FlowAlignment Alignment=FlowAlignment.Left);
-    private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null,IReadOnlyList<FlowSpan>? Spans=null);
+    private sealed record BlockInput(string? Text=null,IReadOnlyList<FlowSpan>? Spans=null,ImageInput? Image=null,TableTextStyle? Style=null,double After=0);
+    private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null,IReadOnlyList<FlowSpan>? Spans=null,IReadOnlyList<BlockInput>? Content=null);
     private sealed record Input(IReadOnlyList<IReadOnlyList<CellInput>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
@@ -39,10 +40,17 @@ internal static class TableCommands
         options.Converters.Add(new ColorConverter());options.Converters.Add(new JsonStringEnumConverter<FlowAlignment>(JsonNamingPolicy.CamelCase,false));options.Converters.Add(new JsonStringEnumConverter<FlowVerticalAlignment>(JsonNamingPolicy.CamelCase,false));
         var data=JsonSerializer.Deserialize<Input>(text,options)??throw new JsonException("Table document cannot be null.");
         if(data.Rows.Count==0||data.Rows.Count>10000||data.Rows.Any(row=>row==null||row.Count is <1 or >16)||data.Rows.Sum(row=>(long)row.Count)>10000)throw new InvalidDataException("Table CLI cell count/row shape exceeds bounds.");
-        var used=new HashSet<int>();foreach(var row in data.Rows)foreach(var cell in row)
+        var used=new HashSet<int>();var contentCount=0;
+        void Use(ImageInput? image)
+        {if(image==null)return;if(image.Resource<1||image.Resource>imagePaths.Count)throw new ArgumentException("Table image resource index does not name an explicit --image argument.");used.Add(image.Resource);}
+        foreach(var row in data.Rows)foreach(var cell in row)
         {
-            if(cell==null)throw new JsonException("Null table cell.");if(cell.Image is{}image)
-            {if(image.Resource<1||image.Resource>imagePaths.Count)throw new ArgumentException("Table image resource index does not name an explicit --image argument.");used.Add(image.Resource);}
+            if(cell==null)throw new JsonException("Null table cell.");Use(cell.Image);
+            if(cell.Content is{}content)
+            {
+                if(content.Count is <1 or >64||(contentCount+=content.Count)>20000)throw new InvalidDataException("Table CLI cell-content block count exceeds bounds.");
+                foreach(var part in content){if(part==null)throw new JsonException("Null table content block.");Use(part.Image);}
+            }
         }
         if(used.Count!=imagePaths.Count)throw new ArgumentException("Every explicit table image must be referenced by the input.");
         var flow=new FlowDocument(data.Page,data.Info);
@@ -53,7 +61,8 @@ internal static class TableCommands
             using var file=File.OpenRead(path);if(file.Length>32*1024*1024||file.Length>64*1024*1024-imageBytes)throw new InvalidDataException("Table image file byte budget exceeded.");
             var bytes=new byte[(int)file.Length];file.ReadExactly(bytes);if(file.ReadByte()!=-1)throw new InvalidDataException("Table image grew during bounded read.");imageBytes+=bytes.Length;var asset=new FlowImageAsset(bytes);if((long)asset.PixelWidth*asset.PixelHeight>8*1024*1024-pixels)throw new InvalidDataException("Table CLI decoded image pixel budget exceeded.");pixels+=(long)asset.PixelWidth*asset.PixelHeight;assets.Add(asset);
         }
-        var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){Image=cell.Image is{}image?new(assets[image.Resource-1],image.Width,image.Height,image.Alignment):null,Spans=cell.Spans}).ToArray()).ToArray();
+        FlowCellImage? Image(ImageInput? image)=>image is null?null:new(assets[image.Resource-1],image.Width,image.Height,image.Alignment);
+        var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){Image=Image(cell.Image),Spans=cell.Spans,Content=cell.Content?.Select(part=>new FlowCellBlock(part.Text,part.Spans,Image(part.Image),part.Style,part.After)).ToArray()}).ToArray()).ToArray();
         flow.AddStyledTable(rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader);
         var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }
