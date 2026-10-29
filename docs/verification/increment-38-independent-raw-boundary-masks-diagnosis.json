@@ -1,0 +1,60 @@
+{
+  "diagnosticCompleted": true,
+  "geometryAndThresholdChanged": false,
+  "comparisonTolerance": 1,
+  "passed": false,
+  "controls": [
+    {
+      "backend": "pdftoppm",
+      "size": [
+        240,
+        200
+      ],
+      "maxError": 9,
+      "differingPixels": 40,
+      "bbox": [
+        176,
+        15,
+        215,
+        15
+      ],
+      "at176x15": [
+        [
+          251,
+          244,
+          247
+        ],
+        [
+          254,
+          253,
+          254
+        ]
+      ],
+      "allDiffOutsideAnalyticInterior": true
+    },
+    {
+      "backend": "pdftocairo",
+      "size": [
+        240,
+        200
+      ],
+      "maxError": 0,
+      "differingPixels": 0,
+      "bbox": null,
+      "at176x15": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "allDiffOutsideAnalyticInterior": true
+    }
+  ],
+  "description": "Owned classic PDF1.7, constant RGB path with same two effective geometry constraints; hard-owner/two alpha-mask groups versus page-hard-boundary/three alpha-mask groups including repeated owner/nominal constraint. No OFD/font/image/typed runtime source. Both continuous geometric intersections equal rectangle88,8,20,18. No renderer algorithm or universal fix is inferred."
+}

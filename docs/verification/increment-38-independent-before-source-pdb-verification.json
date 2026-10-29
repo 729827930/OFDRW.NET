@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "sourceClassification": "reconstructed, PDB hash verified; not original source capture",
+  "reconstructedSourceSHA256": "93b98e1589a9d9f1f620017d4cdecb9993fc33889c442e272f912acc3e160a2b",
+  "pdbDocumentSHA256": "93b98e1589a9d9f1f620017d4cdecb9993fc33889c442e272f912acc3e160a2b",
+  "pdbSHA256": "c8b3a212e4c9fda36ce8d32ba35c738859ed7846f55ab7d58e66aae49d6fcd34",
+  "pdbGuid": "69902ec8-fdb7-4adc-b1c1-f34b870f03b2",
+  "codeViewGuidMatchesBeforeDLL": true,
+  "beforeReaderSHA256": "a82d66e8c40fe4dc793d4f91b2a206b8b3bf526c706c4dfc761811a03206218f",
+  "beforeReaderByteExactInitialPublished": true,
+  "pdbInspectorSource": "probe-source/PdbProbe.cs (owned BCL MetadataReader inspector; identical source reused from increment37 and already executed)"
+}

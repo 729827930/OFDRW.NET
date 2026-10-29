@@ -6,7 +6,7 @@ namespace Ofdrw.Core;
 public readonly record struct CompositeXmlCost(int Nodes,long Characters);
 
 /// <summary>Immutable bounded CompositeGraphicUnit with transparent PageBlock structure.
-/// Nested vector instances remain unsupported. Width/Height clip content, without auto-fit.</summary>
+/// Nested references require scoped, budgeted reader expansion. Width/Height clip content, without auto-fit.</summary>
 public sealed class CompositeGraphicUnit
 {
     private readonly XElement xml;
@@ -27,7 +27,7 @@ public sealed class CompositeGraphicUnit
         Id=OfdId.Parse(source.RequireAttribute("ID"));Width=OfdXml.ParseNumber(source.RequireAttribute("Width"));Height=OfdXml.ParseNumber(source.RequireAttribute("Height"));
         if(Width<.01||Height<.01||Width>5000||Height>5000)throw new NotSupportedException("Composite nominal dimensions require0.01..5000mm.");
         if(source.Elements().Count()!=1)throw new InvalidDataException("Composite resource requires exactly one Content.");
-        var content=source.RequireElement("Content");OfdNavigation.Check(content,"Content","ID","PageBlock PathObject TextObject ImageObject");
+        var content=source.RequireElement("Content");OfdNavigation.Check(content,"Content","ID","PageBlock PathObject TextObject ImageObject CompositeObject");
         var structure=PageBlockTree.Measure(content,true,true);
         if(structure.Blocks>64||structure.Objects>64)throw new InvalidDataException("Composite resource exceeds64blocks/64graphic leaves.");
         var children=content.Descendants().Where(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "PathObject"or"TextObject"or"ImageObject"or"CompositeObject").ToArray();
@@ -49,6 +49,7 @@ public sealed class CompositeGraphicUnit
     private static void Check(XElement e,string attrs,string children,bool text=false)=>OfdNavigation.Check(e,e.Name.LocalName,attrs,children,text);
     private static void ValidateLeaf(XElement root)
     {
+        if(root.Name==OfdXml.Namespace+"CompositeObject"){_=ValidateInstance(new GraphicObject(root));return;}
         foreach(var e in root.DescendantsAndSelf())
         {
             switch(e.Name.LocalName)
@@ -124,10 +125,12 @@ public sealed class CompositeGraphicUnit
         var style=owner.Style;
         if(style.DrawParameter!=null||style.LineWidth!=null||style.Cap!=null||style.Join!=null||style.DashPattern!=null||style.DashOffset!=null||style.MiterLimit!=null)
             throw new NotSupportedException("Styled Composite expansion requires its scoped parent context; use the reader's renderable sequence.");
+        if(Objects.Any(o=>o.Kind=="CompositeObject"))throw new NotSupportedException("Nested vector expansion requires scoped resources; use the reader renderable sequence.");
         return ExpandGeometry(owner,layerDrawParameter);
     }
     /// <summary>Placed geometry only. The caller must retain the separately resolved
-    /// wrapper style context; this method alone is not a rendered style projection.</summary>
+    /// wrapper style context; this method alone is not a rendered style projection.
+    /// Nested CompositeObjects remain references here, not silently rendered leaves.</summary>
     public IReadOnlyList<GraphicObject> ExpandGeometry(GraphicObject owner,OfdId? layerDrawParameter=null)
     {
         var estimate=ExpansionCost(ValidateInstance(owner,layerDrawParameter));if(estimate.Nodes>100000||estimate.Characters>4*1024*1024)throw new InvalidDataException("One expanded composite exceeds bounded clone work.");

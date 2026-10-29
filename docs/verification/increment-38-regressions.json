@@ -1,0 +1,56 @@
+{
+  "workflows": [
+    {
+      "name": "composites",
+      "calls": 125,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "overallPassed": true,
+      "finiteFunctionalAcceptancePassed": true
+    },
+    {
+      "name": "blocks",
+      "calls": 73,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "overallPassed": true,
+      "finiteFunctionalAcceptancePassed": true
+    },
+    {
+      "name": "grouped_content",
+      "calls": 108,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "overallPassed": true,
+      "finiteFunctionalAcceptancePassed": true
+    },
+    {
+      "name": "styles",
+      "calls": 87,
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "overallPassed": false,
+      "finiteFunctionalAcceptancePassed": true
+    },
+    {
+      "name": "precision",
+      "calls": 88,
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "overallPassed": false,
+      "finiteFunctionalAcceptancePassed": true
+    },
+    {
+      "name": "axial",
+      "calls": 75,
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "overallPassed": false,
+      "finiteFunctionalAcceptancePassed": true
+    }
+  ],
+  "expectedExitCalls": 556,
+  "fullLibraryVisualAcceptancePassed": false,
+  "exactOld51Style24Precision48AxialRowsUnchanged": true,
+  "nineOf24PrecisionAnd16Of48AxialFailuresRetained": true
+}

@@ -1,0 +1,43 @@
+{
+  "leafCount": 2,
+  "snapshotsFresh": true,
+  "sameSourceID": true,
+  "styles": [
+    {
+      "Fill": {
+        "Red": 0,
+        "Green": 255,
+        "Blue": 0,
+        "Alpha": 255
+      },
+      "LineWidth": 2
+    },
+    {
+      "Fill": {
+        "Red": 255,
+        "Green": 0,
+        "Blue": 0,
+        "Alpha": 255
+      },
+      "LineWidth": 3
+    }
+  ],
+  "cacheReturnsStableScene": true,
+  "usage": {
+    "Scenes": 1,
+    "Definitions": 2,
+    "Instances": 4,
+    "ExpandedObjects": 2,
+    "DefinitionCharacters": 649,
+    "ExpandedCharacters": 77720,
+    "ExpandedNodes": 1136,
+    "AuditedIds": 12,
+    "CachedFailures": 0,
+    "AuditInputBytes": 1681,
+    "AuditNodes": 31,
+    "DependencyVisits": 7,
+    "DependencyCharacters": 955,
+    "DependencyNodes": 12
+  },
+  "independentFullBufferByteExact": true
+}

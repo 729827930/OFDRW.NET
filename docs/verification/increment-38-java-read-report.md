@@ -1,0 +1,13 @@
+# Increment38 actual original-Java nested structure control
+
+**11/11 structural checks passed**, using the original already-audited Java21 classpath. No AWT/PDFBox rendering, new dependency/download, original implementation edit or product/Git mutation occurred. The owned adapter and complete command/stdout/stderr receipts are retained here.
+
+The frozen38 `publish-fixed/published/Ofdrw.Cli` actually ran `create-nested-composite` with the existing audited OFL CJK font. Its new `fixed-generated-source.ofd` is byte-identical to the parent's `nested-second/source.ofd`: SHA256 **e3528a91fbb9c1f92aa80b2e3f96b9fefee5339baa972e1c49c78ba536d61863**. `source-generation.json` records the exact command and hashes. The separately named test-assets/nested-source.ofd is a different test fixture and was not silently substituted.
+
+Original OFDReader reports2pages. Its resource/model getters expose3 reusable definitions; its typed CT_PageBlock/CompositeObject traversal follows9 wrapper occurrences,19 terminal Path/Text/Image leaves and4 transparent PageBlock occurrences, with maximum wrapper depth3. One resource is reused under different wrappers and through host/template frames. The own raw-XML recursive oracle independently reproduces the entire28-graphic-node sequence and getter Boundary/CTM/DrawParam/Alpha/Visible/Clips fields, along with group IDs, vector dimensions and direct member counts. Both host and template paths are represented.
+
+The control calls actual PageInfo.getOrderRelatedPageList and preserves its pinned missing-reference-ZOrder→Body behavior; it does not replace that with definition-order fallback. It validates structural order against the same explicitly documented actual reader rule. Definition IDs stay shared while instance contexts identify each placement. No geometry, inherited colour or composed clip-pixel result is inferred from merely reading those fields.
+
+`getter-checks.json` contains11 named checks, all definition getters, ordered instance rows with actual Java class names, group IDs and raw-XML expectations. `java-attempt-01.json` records successful source compilation/execution, JDK version, input/harness/classpath hashes and the retained known SLF4J no-binding warning. Selected loaded original class-file and jar hashes are in `manifest.json`. No compile/execution error occurred.
+
+These results do **not** prove Java rendering correctness: the known AWT Boundary/clip heuristics, PDFBox outer-frame/opacity replacement, original109/225 and other failed visual references remain unchanged. The parent-reported new nested Splash9>1 remains false; this adapter is not a visual oracle, does not exercise/fix the known Region action-getter defect, and executes no external action.

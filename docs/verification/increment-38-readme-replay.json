@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "create-nested-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/simple.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "create-nested-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/cjk.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/samples/documents/nested-composites/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/nested-composites/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/source.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/nested-composites/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/nested-composites/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/nested-composites/source.ofd",
+        "1",
+        "240",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/readme-replay/preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "outputFilesByteExact": 6,
+  "samplePayloadsVerified": 11,
+  "cleanEmptyPATH": true,
+  "newRuntimeDependency": false
+}

@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "name": "unclipped",
+      "maxError": 0,
+      "differingChannels": 0,
+      "passed": true
+    },
+    {
+      "name": "transflag-true",
+      "maxError": 0,
+      "differingChannels": 0,
+      "passed": true
+    },
+    {
+      "name": "transflag-false",
+      "maxError": 0,
+      "differingChannels": 0,
+      "passed": true
+    },
+    {
+      "name": "inherit-outer",
+      "maxError": 0,
+      "differingChannels": 0,
+      "passed": true
+    },
+    {
+      "name": "leaf-dp-fill",
+      "maxError": 0,
+      "differingChannels": 0,
+      "passed": true
+    }
+  ],
+  "oracle": "Manual integer world-rectangle intersections derived independently of Core expansion; 200x200 for physical100x100mm, full RGB buffers; no shared renderer/flattener reference."
+}

@@ -1,0 +1,19 @@
+{
+  "existingPartialRowsExtended": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/CT_Clip.java",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+    "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java"
+  ],
+  "newPartialRows": [],
+  "completeRows": []
+}

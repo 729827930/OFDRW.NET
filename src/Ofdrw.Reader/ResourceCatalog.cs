@@ -71,11 +71,11 @@ public sealed class ResourceCatalog
     /// <summary>Validate the supported full Relative chain without allocating a public XML snapshot.</summary>
     public void ValidateDrawingParameters(OfdId id) => _=budget.Styles.Parameters(this,id);
     internal DrawingParameterDefinition DrawingParameterFields(OfdId id) => budget.Styles.RawParameters(this,id).Fields;
-    internal DrawingParameterDefinition? CompositeParameters(GraphicObject owner)
+    internal DrawingParameterDefinition? CompositeParameters(GraphicObject owner,DrawingParameterDefinition? parent=null)
     {
         var inline=owner.Style;var pen=inline.DrawParameter is{}id?budget.Styles.Parameters(this,id).Fields:null;
-        if(pen==null&&inline.LineWidth==null&&inline.Cap==null&&inline.Join==null&&inline.DashPattern==null&&inline.DashOffset==null&&inline.MiterLimit==null)return null;
-        return new(inline.LineWidth??pen?.LineWidth,pen?.StrokeColor,pen?.FillColor,null,inline.Cap??pen?.Cap,inline.Join??pen?.Join,inline.DashPattern??pen?.DashPattern,inline.DashOffset??pen?.DashOffset,inline.MiterLimit??pen?.MiterLimit);
+        if(pen==null&&inline.LineWidth==null&&inline.Cap==null&&inline.Join==null&&inline.DashPattern==null&&inline.DashOffset==null&&inline.MiterLimit==null)return parent;
+        return new(inline.LineWidth??pen?.LineWidth??parent?.LineWidth,pen?.StrokeColor??parent?.StrokeColor,pen?.FillColor??parent?.FillColor,null,inline.Cap??pen?.Cap??parent?.Cap,inline.Join??pen?.Join??parent?.Join,inline.DashPattern??pen?.DashPattern??parent?.DashPattern,inline.DashOffset??pen?.DashOffset??parent?.DashOffset,inline.MiterLimit??pen?.MiterLimit??parent?.MiterLimit);
     }
     public ColorSpaceDefinition GetColorSpace(OfdId id)
     {

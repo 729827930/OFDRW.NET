@@ -1,0 +1,1272 @@
+{
+  "structuralReferenceCompleted": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "actualOriginalReaderTwoPages",
+      "passed": true
+    },
+    {
+      "name": "threeReusableDefinitions",
+      "passed": true
+    },
+    {
+      "name": "nineExpandedWrapperInstances",
+      "passed": true
+    },
+    {
+      "name": "nineteenOrderedTerminalLeaves",
+      "passed": true
+    },
+    {
+      "name": "fullRawXmlOracleOrderAndGetterFields",
+      "passed": true
+    },
+    {
+      "name": "transparentGroupIdsAndDfsOrder",
+      "passed": true
+    },
+    {
+      "name": "resourceDimensionsAndDirectMembers",
+      "passed": true
+    },
+    {
+      "name": "templateAndBodyResourceReuseBothPresent",
+      "passed": true
+    },
+    {
+      "name": "threeWrapperDepthActual",
+      "passed": true
+    },
+    {
+      "name": "fixedPublishedGenerationByteExactParentSource",
+      "passed": true
+    },
+    {
+      "name": "inputUnchanged",
+      "passed": true
+    }
+  ],
+  "definitions": [
+    {
+      "id": "5",
+      "widthGetter": 20.0,
+      "heightGetter": 18.0,
+      "contentIdGetter": null,
+      "directMemberCountGetter": 3
+    },
+    {
+      "id": "18",
+      "widthGetter": 70.0,
+      "heightGetter": 55.0,
+      "contentIdGetter": null,
+      "directMemberCountGetter": 1
+    },
+    {
+      "id": "10",
+      "widthGetter": 50.0,
+      "heightGetter": 40.0,
+      "contentIdGetter": null,
+      "directMemberCountGetter": 4
+    }
+  ],
+  "expandedTree": [
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23",
+      "type": "CompositeObject",
+      "id": "23",
+      "resourceId": "18",
+      "boundaryGetter": [
+        5.0,
+        5.0,
+        70.0,
+        55.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": "3",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20",
+      "type": "CompositeObject",
+      "id": "20",
+      "resourceId": "10",
+      "boundaryGetter": [
+        3.0,
+        4.0,
+        50.0,
+        40.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PathObject#12",
+      "type": "PathObject",
+      "id": "12",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13",
+      "type": "CompositeObject",
+      "id": "13",
+      "resourceId": "5",
+      "boundaryGetter": [
+        4.0,
+        3.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/PathObject#7",
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/ImageObject#8",
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.ImageObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/TextObject#9",
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.TextObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16",
+      "type": "CompositeObject",
+      "id": "16",
+      "resourceId": "5",
+      "boundaryGetter": [
+        28.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/PathObject#7",
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/ImageObject#8",
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.ImageObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/TextObject#9",
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.TextObject"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PathObject#17",
+      "type": "PathObject",
+      "id": "17",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host1/Frame1-body/Layer#25/CompositeObject#26",
+      "type": "CompositeObject",
+      "id": "26",
+      "resourceId": "5",
+      "boundaryGetter": [
+        88.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host1/Frame1-body/Layer#25/CompositeObject#26/Vector#5/Content/PathObject#7",
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host1/Frame1-body/Layer#25/CompositeObject#26/Vector#5/Content/ImageObject#8",
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.ImageObject"
+    },
+    {
+      "context": "Host1/Frame1-body/Layer#25/CompositeObject#26/Vector#5/Content/TextObject#9",
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.TextObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29",
+      "type": "CompositeObject",
+      "id": "29",
+      "resourceId": "18",
+      "boundaryGetter": [
+        10.0,
+        8.0,
+        85.0,
+        80.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        70.0,
+        0.0
+      ],
+      "drawParamGetter": "3",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20",
+      "type": "CompositeObject",
+      "id": "20",
+      "resourceId": "10",
+      "boundaryGetter": [
+        3.0,
+        4.0,
+        50.0,
+        40.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PathObject#12",
+      "type": "PathObject",
+      "id": "12",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13",
+      "type": "CompositeObject",
+      "id": "13",
+      "resourceId": "5",
+      "boundaryGetter": [
+        4.0,
+        3.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/PathObject#7",
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/ImageObject#8",
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.ImageObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/CompositeObject#13/Vector#5/Content/TextObject#9",
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.TextObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16",
+      "type": "CompositeObject",
+      "id": "16",
+      "resourceId": "5",
+      "boundaryGetter": [
+        28.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CompositeObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/PathObject#7",
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/ImageObject#8",
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.ImageObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15/CompositeObject#16/Vector#5/Content/TextObject#9",
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.TextObject"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PathObject#17",
+      "type": "PathObject",
+      "id": "17",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": [],
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.PathObject"
+    }
+  ],
+  "expandedTransparentGroups": [
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14",
+      "id": "14",
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CT_PageBlock"
+    },
+    {
+      "context": "Host1/Frame0-template/Layer#22/CompositeObject#23/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15",
+      "id": "15",
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CT_PageBlock"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14",
+      "id": "14",
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CT_PageBlock"
+    },
+    {
+      "context": "Host2/Frame0-body/Layer#28/CompositeObject#29/Vector#18/Content/CompositeObject#20/Vector#10/Content/PageBlock#14/PageBlock#15",
+      "id": "15",
+      "actualJavaClass": "org.ofdrw.core.basicStructure.pageObj.layer.block.CT_PageBlock"
+    }
+  ],
+  "readerMetadata": [
+    [
+      "MODEL_LOCATION",
+      "file:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes/"
+    ],
+    [
+      "PAGES",
+      "2"
+    ],
+    [
+      "PAGEINFO",
+      "1",
+      "24",
+      "0 0 120 100"
+    ],
+    [
+      "TEMPLATE",
+      "1",
+      "21"
+    ],
+    [
+      "PAGEINFO",
+      "2",
+      "27",
+      "0 0 120 100"
+    ],
+    [
+      "COUNTS",
+      "9",
+      "19",
+      "4",
+      "3"
+    ]
+  ],
+  "independentRawXmlExpectedSequence": [
+    {
+      "type": "CompositeObject",
+      "id": "23",
+      "resourceId": "18",
+      "boundaryGetter": [
+        5.0,
+        5.0,
+        70.0,
+        55.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": "3",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "20",
+      "resourceId": "10",
+      "boundaryGetter": [
+        3.0,
+        4.0,
+        50.0,
+        40.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "12",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "13",
+      "resourceId": "5",
+      "boundaryGetter": [
+        4.0,
+        3.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "16",
+      "resourceId": "5",
+      "boundaryGetter": [
+        28.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ]
+    },
+    {
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "17",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "26",
+      "resourceId": "5",
+      "boundaryGetter": [
+        88.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "29",
+      "resourceId": "18",
+      "boundaryGetter": [
+        10.0,
+        8.0,
+        85.0,
+        80.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        70.0,
+        0.0
+      ],
+      "drawParamGetter": "3",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ]
+    },
+    {
+      "type": "CompositeObject",
+      "id": "20",
+      "resourceId": "10",
+      "boundaryGetter": [
+        3.0,
+        4.0,
+        50.0,
+        40.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "12",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "13",
+      "resourceId": "5",
+      "boundaryGetter": [
+        4.0,
+        3.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "CompositeObject",
+      "id": "16",
+      "resourceId": "5",
+      "boundaryGetter": [
+        28.0,
+        8.0,
+        20.0,
+        18.0
+      ],
+      "ctmGetter": [
+        0.0,
+        1.0,
+        -1.0,
+        0.0,
+        18.0,
+        0.0
+      ],
+      "drawParamGetter": "4",
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": true,
+      "clipAreaCounts": [
+        1
+      ]
+    },
+    {
+      "type": "PathObject",
+      "id": "7",
+      "resourceId": null,
+      "boundaryGetter": [
+        -1.0,
+        -1.0,
+        24.0,
+        20.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 128,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "ImageObject",
+      "id": "8",
+      "resourceId": "2",
+      "boundaryGetter": [
+        2.0,
+        10.0,
+        8.0,
+        4.0
+      ],
+      "ctmGetter": [
+        8.0,
+        0.0,
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "TextObject",
+      "id": "9",
+      "resourceId": null,
+      "boundaryGetter": [
+        1.0,
+        1.0,
+        18.0,
+        8.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    },
+    {
+      "type": "PathObject",
+      "id": "17",
+      "resourceId": null,
+      "boundaryGetter": [
+        0.0,
+        0.0,
+        2.0,
+        2.0
+      ],
+      "ctmGetter": null,
+      "drawParamGetter": null,
+      "alphaGetter": 255,
+      "visibleGetter": true,
+      "clipTransFlagGetter": null,
+      "clipAreaCounts": []
+    }
+  ],
+  "resourceScope": "Actual pinned PublicRes/DocumentRes map for this fixture; no broader PageRes scope proof.",
+  "renderExecuted": false,
+  "geometricPlacementOrClipPixelsClaimed": false,
+  "AWTPdfboxVisualParityClaimed": false,
+  "originalFailedVisualGatesRetargeted": false,
+  "sourceSHA256": "e3528a91fbb9c1f92aa80b2e3f96b9fefee5339baa972e1c49c78ba536d61863",
+  "license": "Own MIT adapter; original audited classes/jars reused without modifications or copies."
+}

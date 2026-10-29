@@ -16,6 +16,9 @@ public sealed partial class OfdReader
     private readonly Dictionary<OfdDocument,ExceptionDispatchInfo?> compositeAudits=[];
     private readonly Dictionary<string,IReadOnlyList<OfdId>> compositePartIds=new(StringComparer.Ordinal);
     private readonly HashSet<(ResourceCatalog Scope,ResourceDescriptor Unit)> compositeClosures=[];
+    private readonly HashSet<(ResourceCatalog Scope,ResourceDescriptor Unit)> compositeAdmissions=[];
+    private readonly Dictionary<(ResourceCatalog Scope,ResourceDescriptor Unit),int> compositeHeights=[];
+    private const int MaxCompositeDepth=8;
     private readonly Dictionary<(ResourceCatalog Scope,ResourceDescriptor Unit),ExceptionDispatchInfo> compositeClosureFailures=[];
     private readonly Dictionary<(ResourceCatalog Scope,OfdId Id),ExceptionDispatchInfo?> compositeLayerStyles=[];
     private long compositeAuditBytes,compositeAuditNodes,compositeDependencyVisits,compositeDependencyChars,compositeDependencyNodes;
@@ -80,15 +83,21 @@ public sealed partial class OfdReader
         compositeDependencyVisits++;compositeDependencyChars+=cost.Characters;compositeDependencyNodes+=cost.Nodes;
     }
     private CompositeGraphicUnit BoundVector(ResourceCatalog scope,OfdId id,int document)
+        =>BoundVector(scope,id,document,new HashSet<ResourceDescriptor>(),1);
+    private CompositeGraphicUnit BoundVector(ResourceCatalog scope,OfdId id,int document,HashSet<ResourceDescriptor> active,int depth)
     {
+        if(depth>MaxCompositeDepth)throw new InvalidDataException("Composite reference depth exceeds8.");
         AuditCompositeIds(document);var basis=GetResources(document);ResolvedResource declared;
         try{declared=basis.Get(id);}catch(KeyNotFoundException){throw new NotSupportedException("Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.");}
         var resolved=scope.Get(id);if(!ReferenceEquals(declared.Descriptor,resolved.Descriptor)||declared.DescriptorPath!=resolved.DescriptorPath)throw new NotSupportedException("Composite resource shadowing across declaration/instance scopes is unsupported.");
         var vector=Vector(declared.Descriptor);var key=(scope,declared.Descriptor);
-        if(compositeClosures.Contains(key))return vector;if(compositeClosureFailures.TryGetValue(key,out var failed))failed.Throw();
-        if(compositeClosures.Count+compositeClosureFailures.Count>=compositeLimits.MaxInstances)throw new InvalidDataException("Composite dependency-scope admission budget exceeded.");
+        if(active.Contains(declared.Descriptor))throw new InvalidDataException("Cyclic CompositeGraphicUnit reference.");
+        if(compositeClosures.Contains(key)){if(depth+compositeHeights[key]-1>MaxCompositeDepth)throw new InvalidDataException("Composite cached reference depth exceeds8.");return vector;}if(compositeClosureFailures.TryGetValue(key,out var failed))failed.Throw();
+        if(compositeAdmissions.Count>=compositeLimits.MaxInstances)throw new InvalidDataException("Composite dependency-scope admission budget exceeded.");
+        compositeAdmissions.Add(key); // Reserve before traversing children, including pending ancestors.
         try
         {
+            active.Add(declared.Descriptor);var height=1;
             ChargeCompositeDependency(vector.Cost); // Every actual unit-child XML scan, including new alias catalogs.
             var checkedIds=new HashSet<OfdId>();var activeParameters=new HashSet<OfdId>();
             void Reference(OfdId target,ResourceKind kind,int depth=0)
@@ -116,16 +125,21 @@ public sealed partial class OfdReader
                 foreach(var e in graphic.ToXml().DescendantsAndSelf())foreach(var attribute in e.Attributes())
                 {
                     if(attribute.Name.Namespace!=XNamespace.None)continue;
-                    var kind=attribute.Name.LocalName switch{"Font"=>ResourceKind.Font,"ResourceID"=>ResourceKind.MultiMedia,"DrawParam"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>ResourceKind.Unknown};
-                    if(kind!=ResourceKind.Unknown)Reference(OfdId.Parse(attribute.Value),kind);
+                    var kind=attribute.Name.LocalName switch{"Font"=>ResourceKind.Font,"ResourceID"=>e.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"DrawParam"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>ResourceKind.Unknown};
+                    if(kind==ResourceKind.CompositeGraphicUnit)
+                    {
+                        ChargeCompositeDependency();var child=BoundVector(scope,OfdId.Parse(attribute.Value),document,active,depth+1);var descriptor=scope.Get(child.Id).Descriptor;height=Math.Max(height,1+compositeHeights[(scope,descriptor)]);
+                    }
+                    else if(kind!=ResourceKind.Unknown)Reference(OfdId.Parse(attribute.Value),kind);
                 }
             }
             if(GetDocument(document).DefaultColorSpace is{}defaultCs)Reference(defaultCs,ResourceKind.ColorSpace);
-            compositeClosures.Add(key);return vector;
+            compositeHeights.Add(key,height);compositeClosures.Add(key);return vector;
         }
-        catch(Exception error)when(CompositeError(error)){compositeClosureFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
+        catch(Exception error)when(CompositeError(error)){if(depth==1)compositeClosureFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
+        finally{active.Remove(declared.Descriptor);if(!compositeClosures.Contains(key)&&!compositeClosureFailures.ContainsKey(key))compositeAdmissions.Remove(key);}
     }
-    /// <summary>Document-scoped, single-level vector resource closure. No graphics/action execution.</summary>
+    /// <summary>Document-scoped acyclic vector resource closure, at most8definitions per reference path. No graphics/action execution.</summary>
     public CompositeGraphicUnit GetComposite(OfdId resourceId,int documentIndex=0)=>BoundVector(GetResources(documentIndex),resourceId,documentIndex);
     private void ValidateCompositeLayerStyle(ResourceCatalog scope,OfdId id,int document)
     {
@@ -155,7 +169,8 @@ public sealed partial class OfdReader
         catch(Exception error)when(CompositeError(error)){compositeLayerStyles.Add(key,ExceptionDispatchInfo.Capture(error));throw;}
     }
     /// <summary>Render-only vector expansion; raw GetDrawingSequence and page object identity remain unchanged.
-    /// Wrapper drawing fields are instance-local; group opacity, nested vectors and ambiguous resource scope refuse.</summary>
+    /// Wrapper drawing fields are instance-local; group opacity and ambiguous resource scope refuse.
+    /// Nested references are planned per occurrence before geometry clones and retain every viewport clip.</summary>
     public IReadOnlyList<SceneLayer> GetRenderableSequence(int pageNumber,int documentIndex=0)
     {
         var document=GetDocument(documentIndex);var key=(document,CanonicalPartPath(GetPagePath(pageNumber,documentIndex)),document.Pages[pageNumber-1].Id);
@@ -165,25 +180,63 @@ public sealed partial class OfdReader
         {
             var sources=GetDrawingSequence(pageNumber,documentIndex);if(!sources.Any(s=>s.Layer.Objects.Any(o=>o.Kind=="CompositeObject")))return sources;
             var planned=new List<(SceneLayer Source,GraphicObject Owner,CompositeGraphicUnit? Vector,DrawingParameterDefinition? Parent)>();long objects=0,chars=0,nodes=0;var instances=0;
+            void Plan(SceneLayer source,GraphicObject owner,CompositeGraphicUnit vector,CompositeXmlCost ownerCost,int ownerClipGroups,int depth)
+            {
+                if(depth>MaxCompositeDepth)throw new InvalidDataException("Composite expansion depth exceeds8.");
+                if(owner.Style.DrawParameter is{}wrapperParameter)ValidateCompositeLayerStyle(source.Resources,wrapperParameter,documentIndex);
+                var cost=vector.ExpansionCost(ownerCost);
+                if(cost.Nodes>100000||cost.Characters>4*1024*1024)throw new InvalidDataException("Composite instance exceeds projected clone bounds.");
+                chars=checked(chars+cost.Characters);nodes=checked(nodes+cost.Nodes);instances++;
+                if(instances>compositeLimits.MaxInstances-compositeInstances||objects>compositeLimits.MaxExpandedObjects-compositeObjects||chars>compositeLimits.MaxExpandedCharacters-compositeExpandedChars||nodes>compositeLimits.MaxExpandedNodes-compositeExpandedNodes)throw new InvalidDataException("Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.");
+                foreach(var child in vector.Objects)
+                {
+                    var clipGroups=ownerClipGroups+(child.Style.Clips?.ToXml().Elements().Count()??0)+2;
+                    if(clipGroups>128)throw new InvalidDataException("Nested composite accumulated clip groups exceed128 before cloning.");
+                    if(child.Kind!="CompositeObject")objects++;
+                    else
+                    {
+                        var childCost=CompositeGraphicUnit.ValidateInstance(child);var nested=BoundVector(source.Resources,child.ResourceId!.Value,documentIndex);
+                        // A placed owner carries child XML, inherited owner clips, two viewport clips,
+                        // and bounded matrix/path serialization. Do not use unique-definition counts
+                        // to discount repeated placements in a shared DAG.
+                        var projected=new CompositeXmlCost(checked(childCost.Nodes+ownerCost.Nodes+32),checked(childCost.Characters+ownerCost.Characters+2048));
+                        Plan(source,child,nested,projected,clipGroups,depth+1);
+                    }
+                    if(objects>4096||objects>compositeLimits.MaxExpandedObjects-compositeObjects)throw new InvalidDataException("Expanded vector page exceeds4096objects or reader aggregate object budget.");
+                }
+            }
             foreach(var source in sources)foreach(var owner in source.Layer.Objects)
             {
                 if(owner.Kind!="CompositeObject"){objects++;planned.Add((source,owner,null,null));continue;}
-                var ownerCost=CompositeGraphicUnit.ValidateInstance(owner,source.Layer.DrawParameter);var vector=BoundVector(source.Resources,owner.ResourceId!.Value,documentIndex);var cost=vector.ExpansionCost(ownerCost);
+                var ownerCost=CompositeGraphicUnit.ValidateInstance(owner,source.Layer.DrawParameter);var vector=BoundVector(source.Resources,owner.ResourceId!.Value,documentIndex);
                 if(source.Layer.DrawParameter is{}layerParameter)ValidateCompositeLayerStyle(source.Resources,layerParameter,documentIndex);
-                if(owner.Style.DrawParameter is{}wrapperParameter)ValidateCompositeLayerStyle(source.Resources,wrapperParameter,documentIndex);
-                if(cost.Nodes>100000||cost.Characters>4*1024*1024)throw new InvalidDataException("Composite instance exceeds projected clone bounds.");
-                objects+=vector.Objects.Count;chars+=cost.Characters;nodes+=cost.Nodes;instances++;
-                if(instances>compositeLimits.MaxInstances-compositeInstances||objects>compositeLimits.MaxExpandedObjects-compositeObjects||chars>compositeLimits.MaxExpandedCharacters-compositeExpandedChars||nodes>compositeLimits.MaxExpandedNodes-compositeExpandedNodes)throw new InvalidDataException("Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.");
+                Plan(source,owner,vector,ownerCost,owner.Style.Clips?.ToXml().Elements().Count()??0,1);
                 planned.Add((source,owner,vector,source.Resources.CompositeParameters(owner)));
             }
             if(objects>4096||objects>compositeLimits.MaxExpandedObjects-compositeObjects)throw new InvalidDataException("Expanded vector page exceeds4096objects or reader aggregate object budget.");
             compositeInstances+=instances;compositeObjects+=(int)objects;compositeExpandedChars+=chars;compositeExpandedNodes+=nodes;
             var result=new List<SceneLayer>();
+            void Place(SceneLayer source,GraphicObject owner,CompositeGraphicUnit vector,DrawingParameterDefinition? parent,OfdId? rootOwner,OfdId? rootResource,int depth)
+            {
+                if(depth>MaxCompositeDepth)throw new InvalidDataException("Composite placement depth exceeds8.");
+                var items=vector.ExpandGeometry(owner,source.Layer.DrawParameter);var run=new List<GraphicObject>();
+                void Flush()
+                {
+                    if(run.Count==0)return;
+                    result.Add(source with{Layer=source.Layer with{Objects=Array.AsReadOnly(run.ToArray()),Entries=null},CompositeOwnerId=rootOwner,CompositeResourceId=rootResource,ParentDrawingParameters=parent});run.Clear();
+                }
+                foreach(var child in items)
+                {
+                    if(child.Kind!="CompositeObject"){run.Add(child);continue;}
+                    Flush();var next=BoundVector(source.Resources,child.ResourceId!.Value,documentIndex);
+                    Place(source,child,next,source.Resources.CompositeParameters(child,parent),rootOwner,rootResource,depth+1);
+                }
+                Flush();
+            }
             foreach(var item in planned)
             {
-                var items=item.Vector==null?new[]{item.Owner}:item.Vector.ExpandGeometry(item.Owner,item.Source.Layer.DrawParameter);
-                // Unique snapshots per placement keep rasterizer stroke/clip caches instance-local.
-                result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(items.ToArray()),Entries=null},CompositeOwnerId=item.Vector==null?null:item.Owner.Id,CompositeResourceId=item.Vector==null?null:item.Owner.ResourceId,ParentDrawingParameters=item.Parent});
+                if(item.Vector==null)result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(new[]{item.Owner}),Entries=null},CompositeOwnerId=null,CompositeResourceId=null,ParentDrawingParameters=null});
+                else Place(item.Source,item.Owner,item.Vector,item.Parent,item.Owner.Id,item.Owner.ResourceId,1);
             }
             cached=result.AsReadOnly();compositeScenes.Add(key,cached);return cached;
         }

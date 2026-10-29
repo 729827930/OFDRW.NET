@@ -1,0 +1,336 @@
+{
+  "pinnedCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sources": [
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "bytes": 2343,
+      "sha256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e",
+      "lineRanges": [
+        [
+          11,
+          28
+        ],
+        [
+          56,
+          91
+        ]
+      ],
+      "claim": "GraphicUnit extension with ResourceID; same wrapper structure at any CT_PageBlock nesting level.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "bytes": 5431,
+      "sha256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "lineRanges": [
+        [
+          45,
+          111
+        ],
+        [
+          165,
+          215
+        ]
+      ],
+      "claim": "Width/Height clip, not fit; Content is CT_PageBlock and addContent accepts PageBlockType.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "bytes": 422,
+      "sha256": "6d9e879eb8c592e74857679a41996d0650762b39546531a5ccd31f09f3aeca9b",
+      "lineRanges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "claim": "Vector Content directly extends CT_PageBlock, completing the recursive type chain.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/Content.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "bytes": 1733,
+      "sha256": "d53b2c9f8721ef6eb7335b7770d4a3b6aca1d6470ff88af92670f419438c87ae",
+      "lineRanges": [
+        [
+          10,
+          20
+        ],
+        [
+          35,
+          70
+        ]
+      ],
+      "claim": "Recursive ordered member list follows original DOM order.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "bytes": 1677,
+      "sha256": "ce462f7bfe8471dc0d48398cb8fbd73685fdbb6ddee78b0d317c268fa541bb89",
+      "lineRanges": [
+        [
+          23,
+          65
+        ]
+      ],
+      "claim": "CompositeObject and PageBlock both accepted as members.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "bytes": 15345,
+      "sha256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+      "lineRanges": [
+        [
+          169,
+          229
+        ],
+        [
+          438,
+          486
+        ]
+      ],
+      "claim": "Generic wrapper line/DrawParam and ownAlpha/Boundary/CTM state.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/CT_Clip.java",
+      "bytes": 1594,
+      "sha256": "b9ccfd26967dffd9e3660746dd18ad7d34cd7a18a89c5b893d3e10ccf406d08f",
+      "lineRanges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "claim": "Areas within one Clip union; object-relative boundary origin.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/CT_Clip.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java",
+      "bytes": 2387,
+      "sha256": "5300938ff4c19e414263131e846501ef90de7b172f0d9857760e40666139bdd2",
+      "lineRanges": [
+        [
+          9,
+          16
+        ],
+        [
+          59,
+          108
+        ]
+      ],
+      "claim": "Top-level comment says Clip intersection; getter comment erroneously says union. TransFlag extension defaultsfalse.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "bytes": 100822,
+      "sha256": "82b98a904855b22039f2b867ca4ee6eed55dcd29ea76420b801edd0814cf0b24",
+      "lineRanges": [
+        [
+          420,
+          445
+        ],
+        [
+          480,
+          501
+        ],
+        [
+          506,
+          536
+        ],
+        [
+          638,
+          665
+        ],
+        [
+          1334,
+          1360
+        ],
+        [
+          1380,
+          1405
+        ]
+      ],
+      "claim": "Actual nested recursion and style scope; wrapper Boundary translation omitted; clip normalization heuristics differ from selected mm semantics.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/AWTMaker.java",
+      "inventoryStatus": "Pending",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "bytes": 10890,
+      "sha256": "9d0c7cfb9ce95f78ff95294e5c27e25ce859f620e6dd8d256cb5570d22a97e40",
+      "lineRanges": [
+        [
+          61,
+          103
+        ],
+        [
+          165,
+          205
+        ],
+        [
+          215,
+          225
+        ]
+      ],
+      "claim": "Parent scopes then closer wrapper/leaf DP and inline fields; Alpha/Fill/Stroke not inherited. Java missing-field default-reset caveat remains.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/style/StyleResolver.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "bytes": 25404,
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "lineRanges": [
+        [
+          398,
+          426
+        ],
+        [
+          478,
+          502
+        ]
+      ],
+      "claim": "Document-level resource lookup; PublicRes thenDocumentRes; PageRes ignored in actual Java.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "bytes": 33407,
+      "sha256": "1ff52126ce321ee7bb048a5c9a044bb94989fe4777a22f41c7b5e61cf7b5156a",
+      "lineRanges": [
+        [
+          292,
+          340
+        ]
+      ],
+      "claim": "Host template references resolved with page info; nested resources do not imply an auto-fit template frame.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "bytes": 50638,
+      "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+      "lineRanges": [
+        [
+          285,
+          324
+        ]
+      ],
+      "claim": "Recursive Composite branch replaces parent wrapper args with current wrapper rather than composing the entire chain.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    },
+    {
+      "path": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "bytes": 28533,
+      "sha256": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+      "lineRanges": [
+        [
+          100,
+          122
+        ]
+      ],
+      "claim": "ResourceID XPath rebinding includes nested occurrences; not proof of full geometry, cycles or scope correctness.",
+      "commitURL": "https://github.com/ofdrw/ofdrw/blob/cfff87a210109080fbdf2bdf4025da5c3a70d3a3/ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "inventoryStatus": "Partial",
+      "matchesPinnedInventorySHA": true
+    }
+  ],
+  "localScannedStandard": {
+    "path": "GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "bytes": 4331919,
+    "sha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13"
+  },
+  "existingPrimaryClauses": [
+    {
+      "pdfPage1Based": 28,
+      "printedPage": 21,
+      "clause": "7.7 figure17/table16",
+      "role": "PageBlock member choice permits Composite and PageBlock; recursive structure, no required renderer flattening."
+    },
+    {
+      "pdfPage1Based": 32,
+      "printedPage": 25,
+      "clause": "8.1.4–8.1.5",
+      "role": "Internal graphic coordinates Boundary-local; row-vector CTM/Boundary transformations."
+    },
+    {
+      "pdfPage1Based": 34,
+      "printedPage": 27,
+      "clause": "8.2.1",
+      "role": "Own fields override DrawParam; Relative inherits base."
+    },
+    {
+      "pdfPage1Based": 35,
+      "printedPage": 28,
+      "clause": "8.2.1",
+      "role": "Nearest relationship rule; wrapper cascade is an application, not a separately enumerated nested formula."
+    },
+    {
+      "pdfPage1Based": 56,
+      "printedPage": 49,
+      "clause": "8.4",
+      "role": "Area union within Clip; clips constrain object rendering."
+    },
+    {
+      "pdfPage1Based": 58,
+      "printedPage": 51,
+      "clause": "9.1 table34",
+      "role": "Boundary clipping/current container; graphic CTM/internal transform; multiple Clips intersect."
+    },
+    {
+      "pdfPage1Based": 78,
+      "printedPage": 71,
+      "clause": "13 figure71/table49",
+      "role": "Composite inherits GraphicUnit and references a reusable vector resource."
+    },
+    {
+      "pdfPage1Based": 79,
+      "printedPage": 72,
+      "clause": "13 figure72/table50",
+      "role": "Vector Width/Height clip out-of-range content; Content CT_PageBlock."
+    },
+    {
+      "pdfPage1Based": 111,
+      "printedPage": 104,
+      "clause": "Annex Res.xsd",
+      "role": "CT_VectorG Content typed CT_PageBlock; Content itself does not add required PageBlock ID."
+    },
+    {
+      "pdfPage1Based": 124,
+      "printedPage": 117,
+      "clause": "Annex Page.xsd",
+      "role": "CT_PageBlock choice recursively includes CompositeObject and PageBlock; ordinary PageBlock member has requiredID."
+    }
+  ],
+  "qualification": "Recursive equations and nearest-wrapper adaptation apply general rules to the allowed structure; not claimed as Java rendered parity or an explicit isolated-group specification.",
+  "license": "Java MIT, original notice preserved; scanned standard locally referenced, not redistributed; own analysis MIT."
+}

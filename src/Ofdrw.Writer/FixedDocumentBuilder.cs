@@ -18,6 +18,7 @@ public sealed class FixedDocumentBuilder
     private readonly Dictionary<string, byte[]> binaries = new(StringComparer.Ordinal);
     private readonly List<(TemplateDefinition Definition, FixedPageBuilder Page)> templates = [];
     private readonly Dictionary<OfdId,CompositeGraphicUnit> composites=[];
+    private readonly Dictionary<OfdId,int> compositeHeights=[];
     private uint lastId;
     public DocumentInfo Info { get; }
     public Box DefaultPageBox { get; }
@@ -73,7 +74,10 @@ public sealed class FixedDocumentBuilder
     public OfdId AddComposite(double width,double height,Action<FixedCompositeBuilder> content)
     {
         ArgumentNullException.ThrowIfNull(content);var id=NextId();var builder=new FixedCompositeBuilder(new FixedPageBuilder(this,id,NextId(),null,isTemplate:true));content(builder);
-        var vector=CompositeGraphicUnit.Create(id,width,height,builder.Objects());composites.Add(id,vector);return id;
+        var vector=CompositeGraphicUnit.Create(id,width,height,builder.Objects());
+        var depth=1;foreach(var child in vector.Objects.Where(o=>o.Kind=="CompositeObject"))depth=Math.Max(depth,1+compositeHeights[child.ResourceId!.Value]);
+        if(depth>8)throw new InvalidDataException("Composite definition reference depth exceeds8.");
+        composites.Add(id,vector);compositeHeights.Add(id,depth);return id;
     }
     internal bool HasComposite(OfdId id)=>composites.ContainsKey(id);
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
@@ -344,7 +348,7 @@ public sealed class FixedBlockBuilder
     public FixedBlockBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null){page.AddComposite(resourceId,boundary,style);return this;}
 }
 
-/// <summary>Document-owned single-level vector content. Children use nominal millimetre coordinates.</summary>
+/// <summary>Document-owned bounded vector content. Children use nominal millimetre coordinates.</summary>
 public sealed class FixedCompositeBuilder
 {
     private readonly FixedPageBuilder page;
@@ -355,7 +359,6 @@ public sealed class FixedCompositeBuilder
     {
         var block=page.CreateBlock(content);var xml=block.ToXml();_=CompositeGraphicUnit.Measure(xml);var statistics=PageBlockTree.Measure(xml,true,true);
         if(statistics.Objects>64-count||statistics.Blocks>64-blocks)throw new InvalidDataException("Composite builder exceeds64leaves/64blocks.");
-        if(block.Objects.Any(o=>o.Kind=="CompositeObject"))throw new NotSupportedException("Nested vector instances inside PageBlocks remain unsupported.");
         page.AppendBlock(block);count+=statistics.Objects;blocks+=statistics.Blocks;return this;
     }
     public FixedCompositeBuilder AddPath(PathData path,Box boundary,bool stroke=true,bool fill=false,RgbColor? strokeColor=null,RgbColor? fillColor=null,GraphicStyle? style=null,bool evenOdd=false)
@@ -364,5 +367,8 @@ public sealed class FixedCompositeBuilder
     {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)
     {Check();page.AddImage(image,boundary,style);count++;return this;}
+    /// <summary>Reference an already defined resource; the writer admits only backward, acyclic references.</summary>
+    public FixedCompositeBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null)
+    {Check();page.AddComposite(resourceId,boundary,style);count++;return this;}
     internal IEnumerable<XElement> Objects()=>page.ContentObjects;
 }

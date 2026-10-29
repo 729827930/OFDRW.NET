@@ -1,0 +1,45 @@
+{
+  "actualPDFConversions": 38,
+  "pdfByteExact": 38,
+  "byteExactSubtotals": {
+    "original31": 31,
+    "precision": 3,
+    "axial": 4
+  },
+  "actualNativeRenders": 9,
+  "rgbBuffersExact": 9,
+  "pngFilesByteExact": 9,
+  "trackedSampleFilesUnchanged": 232,
+  "allTrackedSampleBytesUnchanged": true,
+  "frozenPublishAllFilesUnchanged": true,
+  "frozenPublishFileCount": 25,
+  "priorHistoryArtifacts": [
+    {
+      "increment": 36,
+      "manifestFiles": 102,
+      "allPayloadHashesUnchanged": true
+    },
+    {
+      "increment": 37,
+      "manifestFiles": 113,
+      "allPayloadHashesUnchanged": true
+    }
+  ],
+  "originalFailedVisualGatesRetargeted": false,
+  "parentReportedFailuresRetained": [
+    9,
+    24,
+    16,
+    48
+  ],
+  "newNestedSplashGate": {
+    "max": 9,
+    "tolerance": 1,
+    "passed": false,
+    "reexecutedByThisAudit": false
+  },
+  "fullHistoricalNativeReplayClaimed": false,
+  "allHistoricalRuntimeBytesAcrossVersionsClaimed": false,
+  "fullLibraryVisualAcceptancePassed": false,
+  "suiteOrBuildExecuted": false
+}

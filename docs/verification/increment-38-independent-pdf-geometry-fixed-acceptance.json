@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/geometry-inputs/unclipped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/unclipped.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/unclipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/unclipped-pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/unclipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/unclipped-pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/publish-fixed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/geometry-inputs/transflag-false.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/transflag-false.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/transflag-false.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/transflag-false-pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "200",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/transflag-false.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-38/independent/pdf-geometry-fixed/transflag-false-pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "pixels": [
+    {
+      "case": "unclipped",
+      "backend": "pdftocairo",
+      "maxError": 0,
+      "differingChannels": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "case": "unclipped",
+      "backend": "pdftoppm",
+      "maxError": 32,
+      "differingChannels": 48,
+      "tolerance": 1,
+      "passed": false
+    },
+    {
+      "case": "transflag-false",
+      "backend": "pdftocairo",
+      "maxError": 0,
+      "differingChannels": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "case": "transflag-false",
+      "backend": "pdftoppm",
+      "maxError": 32,
+      "differingChannels": 8,
+      "tolerance": 1,
+      "passed": false
+    }
+  ],
+  "fullLibraryVisualAcceptancePassed": false,
+  "pdfOperators": [
+    {
+      "case": "unclipped",
+      "expectedWorldCTM": "0 2 -1 0 42 36",
+      "found": true,
+      "expectedRGB": [
+        0,
+        0,
+        1
+      ],
+      "foundRGB": true,
+      "fontEntries": 0
+    },
+    {
+      "case": "transflag-false",
+      "expectedWorldCTM": "0 2 -1 0 42 36",
+      "found": true,
+      "expectedRGB": [
+        0,
+        0,
+        1
+      ],
+      "foundRGB": true,
+      "fontEntries": 0
+    }
+  ],
+  "functionalPassed": true,
+  "passed": false
+}

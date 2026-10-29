@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "payloads": 11,
+  "totalBytes": 716109,
+  "allManifestHashesMatch": true,
+  "files": [
+    {
+      "path": "edited.ofd",
+      "bytes": 99299,
+      "sha256": "4e54ceb89f0b3f6ba41fe1f9a87a856b2ef78f0d7c790298aa94bd6e7b756d83",
+      "verified": true
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 138825,
+      "sha256": "eed20b34be2022b5a6b58108b8176aecc61df9f105aca198905fdfcf6c37206f",
+      "verified": true
+    },
+    {
+      "path": "flat.ofd",
+      "bytes": 98688,
+      "sha256": "01b9e6990564c94684c4bc85a31fca5397b7dc74cdf2d3284d6178faa527d623",
+      "verified": true
+    },
+    {
+      "path": "flat.pdf",
+      "bytes": 115128,
+      "sha256": "dc81ccb55b87cd3ac8a0a0b375bb58410f4778949298e1306937e8a9314bd55a",
+      "verified": true
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 337,
+      "sha256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f",
+      "verified": true
+    },
+    {
+      "path": "pixel-checks.json",
+      "bytes": 1779,
+      "sha256": "df0c790d3684d7309369aa7360dd659b17c11f49feeb569566bf87e8fb40fde0",
+      "verified": true
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1848,
+      "sha256": "b5c3453bb3a855b46e126133d6ff6c8c68c31b3dcd876ee6511658a5cfad2955",
+      "verified": true
+    },
+    {
+      "path": "simple.ofd",
+      "bytes": 3078,
+      "sha256": "06dcc0302ccc4f938805302728cd99dba587876bb0527fe51fe0ee87722b4a5e",
+      "verified": true
+    },
+    {
+      "path": "simple.pdf",
+      "bytes": 56961,
+      "sha256": "4ab7d786b23ae4dd575c859a5b64bcbe828b033792ef4fab5b32eca6a519745d",
+      "verified": true
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 99061,
+      "sha256": "e3528a91fbb9c1f92aa80b2e3f96b9fefee5339baa972e1c49c78ba536d61863",
+      "verified": true
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 101105,
+      "sha256": "9100b6ed801af14227c978f512934e13e20a6c1a7d45bcbfe6cbaf902c9ad4b6",
+      "verified": true
+    }
+  ],
+  "fontSourceSHA256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+  "embeddedFontByteExactKnownAuditedLayoutOFL": true,
+  "sourceZIPCRCValidated": true,
+  "READMECommandsReviewedStatically": true,
+  "literalREADMECommandsIndependentlyRerun": false,
+  "rootREADMEReplayNotReclassifiedAsOwnExecution": true,
+  "fullLibraryVisualAcceptancePassed": false
+}

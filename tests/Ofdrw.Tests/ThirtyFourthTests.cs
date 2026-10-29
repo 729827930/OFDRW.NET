@@ -54,7 +54,8 @@ internal static class ThirtyFourthTests
     {
         using var r=Basis();var xml=r.GetComposite(Unit(r)).ToXml();var group=xml.Descendants(OfdXml.Namespace+"PageBlock").First();group.SetAttributeValue("CTM","1 0 0 1 2 3");Throws<NotSupportedException>(()=>CompositeGraphicUnit.Parse(xml));
         xml=r.GetComposite(Unit(r)).ToXml();xml.Descendants(OfdXml.Namespace+"PageBlock").First().Attribute("ID")!.Remove();Throws<InvalidDataException>(()=>CompositeGraphicUnit.Parse(xml));
-        var d=new FixedDocumentBuilder();var first=d.AddComposite(20,10,b=>b.AddPath(Rect,new(0,0,20,10)));Throws<NotSupportedException>(()=>d.AddComposite(20,10,b=>b.AddBlock(c=>c.AddComposite(first,new(0,0,20,10)))));
+        var d=new FixedDocumentBuilder();var first=d.AddComposite(20,10,b=>b.AddPath(Rect,new(0,0,20,10)));
+        var nested=d.AddComposite(20,10,b=>b.AddBlock(c=>c.AddComposite(first,new(0,0,20,10))));d.AddPage().AddComposite(nested,new(0,0,20,10));using var nestedReader=Open(d.BuildPackage());nestedReader.ValidateAllComposites();Equal(1,nestedReader.GetRenderableSequence(1).Sum(s=>s.Layer.Objects.Count));
         Throws<InvalidDataException>(()=>d.AddComposite(20,10,b=>{for(var n=0;n<65;n++)b.AddBlock(_=>{});}));
     }
     private static OfdPackageBuilder Commented(OfdReader r,int count,int chars=0)=>Copy(r,(_,x)=>{var u=x.Descendants(OfdXml.Namespace+"CompositeGraphicUnit").FirstOrDefault();if(u==null)return;var leaf=u.Descendants(OfdXml.Namespace+"PathObject").First();for(var n=0;n<count;n++)leaf.Add(new XComment(chars==0?"":new string('x',chars)));});

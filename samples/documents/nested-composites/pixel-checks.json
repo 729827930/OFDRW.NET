@@ -1,0 +1,95 @@
+{
+  "overallPassed": false,
+  "originalToleranceUnchanged": true,
+  "independentFlatPixels": [
+    {
+      "page": 1,
+      "backend": "native",
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftocairo",
+      "tolerance": 1,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "backend": "pdftoppm",
+      "tolerance": 1,
+      "maxChannelError": 9,
+      "differentChannels": 120,
+      "passed": false
+    },
+    {
+      "page": 2,
+      "backend": "native",
+      "tolerance": 0,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "page": 2,
+      "backend": "pdftocairo",
+      "tolerance": 1,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    },
+    {
+      "page": 2,
+      "backend": "pdftoppm",
+      "tolerance": 1,
+      "maxChannelError": 0,
+      "differentChannels": 0,
+      "passed": true
+    }
+  ],
+  "textPositions": [
+    [
+      {
+        "text": "中文测试",
+        "xy": [
+          39.68503937007875,
+          232.44094488188978
+        ]
+      },
+      {
+        "text": "中文测试",
+        "xy": [
+          136.06299212598427,
+          229.60629921259843
+        ]
+      },
+      {
+        "text": "中文测试",
+        "xy": [
+          255.1181102362205,
+          243.77952755905514
+        ]
+      }
+    ],
+    [
+      {
+        "text": "中文测试",
+        "xy": [
+          189.92125984251973,
+          235.2755905511811
+        ]
+      },
+      {
+        "text": "中文测试",
+        "xy": [
+          187.08661417322836,
+          138.89763779527559
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "actualModules": 14,
+  "moduleStatuses": {
+    "Complete": 0,
+    "Partial": 7,
+    "Pending": 7
+  },
+  "mainJavaSourceFileMappings": 570,
+  "sourceStatuses": {
+    "Complete": 0,
+    "Partial": 120,
+    "Pending": 450
+  },
+  "extendedExistingPartialRows": 13,
+  "newPartialRows": 0,
+  "completeRows": 0,
+  "basis": "Actual source bindings and named tests; not APIs/modules/features/test percentages"
+}
