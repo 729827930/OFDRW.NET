@@ -1,0 +1,123 @@
+{
+  "method": "Own exact Fraction row-vector algebra; no product geometry helper or renderer.",
+  "equation": "pWorld = p * C_leaf * T_leafBoundary * C_inner * T_innerBoundary * C_outer * T_outerBoundary",
+  "inputPoint": [
+    "4",
+    "2"
+  ],
+  "matrices": [
+    [
+      "1",
+      "-1/5",
+      "3/10",
+      "1",
+      "1/2",
+      "-1"
+    ],
+    [
+      "1",
+      "0",
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    [
+      "4/5",
+      "3/5",
+      "-3/5",
+      "4/5",
+      "15",
+      "2"
+    ],
+    [
+      "1",
+      "0",
+      "0",
+      "1",
+      "5",
+      "7"
+    ],
+    [
+      "1",
+      "1/4",
+      "1/2",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "0",
+      "1",
+      "20",
+      "30"
+    ]
+  ],
+  "intermediatePoints": [
+    [
+      "51/10",
+      "1/5"
+    ],
+    [
+      "71/10",
+      "16/5"
+    ],
+    [
+      "469/25",
+      "441/50"
+    ],
+    [
+      "594/25",
+      "791/50"
+    ],
+    [
+      "3167/100",
+      "544/25"
+    ],
+    [
+      "5167/100",
+      "1294/25"
+    ]
+  ],
+  "worldPoint": [
+    "5167/100",
+    "1294/25"
+  ],
+  "flattenedMatrix": [
+    "57/50",
+    "67/100",
+    "13/100",
+    "89/100",
+    "937/20",
+    "473/10"
+  ],
+  "flattenedPointExact": true,
+  "innerExternalBoundaryInWorld": [
+    [
+      "57/2",
+      "153/4"
+    ],
+    [
+      "117/2",
+      "183/4"
+    ],
+    [
+      "71",
+      "283/4"
+    ],
+    [
+      "41",
+      "253/4"
+    ]
+  ],
+  "envelopeGhostPoint": [
+    "70",
+    "39"
+  ],
+  "ghostInsideEnvelope": true,
+  "ghostInsideActualPolygon": false,
+  "boundaryRule": "Each external Boundary is clipped in its parent before its own CTM; nominal Width/Height are local and transformed through their wrapper. Ancestor transforms turn rectangles into polygons, not widened bounding boxes.",
+  "groupOpacityInferred": false
+}

@@ -1,0 +1,9 @@
+{
+  "productFailure": false,
+  "originalPassed6000": true,
+  "originalWeakOwnerClip": "2,1,26,22 didnotintersecttestedleafpaint; true/false/noClip buffersidentical, cannotclaimitprovedownerflagsemantics.",
+  "newChallengeOwnerClip": "2,1,6,5 intersectsleafpaint; bothsourceXML andindependenthierarchyoracle useactualnewrect; originalcase/reference/report retained.",
+  "sourceGeometryOrToleranceCompensationForFailedGate": false,
+  "originalSHA256": "812bb0b08de8f4a1db0085d32b3e6880f52a59042d24513fdcaaa7b7a1b1382a",
+  "strengthenedSHA256": "d61f6327a394c543cb7ab21198ebd8686ffa6152db8f31978544e1562eba6557"
+}

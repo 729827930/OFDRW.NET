@@ -61,9 +61,9 @@ internal static class ThirtyEighthTests
     private static void Invalid()
     {
         using var good=Open(Simple().BuildPackage());
-        foreach(var kind in new[]{"self","mutual","wrong","alpha","skew","action"})
+        foreach(var kind in new[]{"self","mutual","wrong","alpha","unstable","action"})
         {
-            using var bad=Open(Copy(good,(n,x)=>{if(n!="Doc_0/PublicRes.xml")return;var units=x.Descendants(OfdXml.Namespace+"CompositeGraphicUnit").ToArray();var first=units[1].Descendants(OfdXml.Namespace+"CompositeObject").Single();if(kind=="self")first.SetAttributeValue("ResourceID",units[1].RequireAttribute("ID"));if(kind=="mutual")first.SetAttributeValue("ResourceID",units[2].RequireAttribute("ID"));if(kind=="wrong")first.SetAttributeValue("ResourceID",x.Descendants(OfdXml.Namespace+"DrawParam").Single().RequireAttribute("ID"));if(kind=="alpha")first.SetAttributeValue("Alpha",128);if(kind=="skew")first.SetAttributeValue("CTM","1 .2 0 1 0 0");if(kind=="action")first.Add(OfdXml.Element("Actions"));}));Throws(()=>bad.GetRenderableSequence(1));var u=bad.CompositeUsage;Throws(()=>bad.GetRenderableSequence(1));Equal(u,bad.CompositeUsage);
+            using var bad=Open(Copy(good,(n,x)=>{if(n!="Doc_0/PublicRes.xml")return;var units=x.Descendants(OfdXml.Namespace+"CompositeGraphicUnit").ToArray();var first=units[1].Descendants(OfdXml.Namespace+"CompositeObject").Single();if(kind=="self")first.SetAttributeValue("ResourceID",units[1].RequireAttribute("ID"));if(kind=="mutual")first.SetAttributeValue("ResourceID",units[2].RequireAttribute("ID"));if(kind=="wrong")first.SetAttributeValue("ResourceID",x.Descendants(OfdXml.Namespace+"DrawParam").Single().RequireAttribute("ID"));if(kind=="alpha")first.SetAttributeValue("Alpha",128);if(kind=="unstable")first.SetAttributeValue("CTM","1 1 1 1.0000000000001 0 0");if(kind=="action")first.Add(OfdXml.Element("Actions"));}));Throws(()=>bad.GetRenderableSequence(1));var u=bad.CompositeUsage;Throws(()=>bad.GetRenderableSequence(1));Equal(u,bad.CompositeUsage);
         }
     }
     private static void Budgets()

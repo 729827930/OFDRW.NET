@@ -1,0 +1,65 @@
+{
+  "actuallyReplayedFinalPublish": "artifacts/local-increment-41/publish-frozen/published",
+  "initialVerifiedResultsRetained": "artifacts/local-increment-41/upstream/history-audit",
+  "finalReplay50PDF9NativeActual": true,
+  "libraries": {
+    "Ofdrw.Cli.dll": {
+      "verifiedSHA256": "44c0b500da7d4641cb3b081c179d10cd9fa42d6715e40854f520ef7734741ab8",
+      "frozenSHA256": "d16895429851cba6c5bdb8a3bd54e1094be1fa76593286f4f5a17b4fab3d8f71",
+      "equal": false
+    },
+    "Ofdrw.Converter.dll": {
+      "verifiedSHA256": "743fa3a5feee50e6fcd4313441f986b3bdf841cfce8512644c48c3d8ac529ad7",
+      "frozenSHA256": "743fa3a5feee50e6fcd4313441f986b3bdf841cfce8512644c48c3d8ac529ad7",
+      "equal": true
+    },
+    "Ofdrw.Core.dll": {
+      "verifiedSHA256": "8ffea1038bae5f0fe009543d6b0dda81b736b607f48c913727c20c6ad3023631",
+      "frozenSHA256": "8ffea1038bae5f0fe009543d6b0dda81b736b607f48c913727c20c6ad3023631",
+      "equal": true
+    },
+    "Ofdrw.Font.dll": {
+      "verifiedSHA256": "df1994e9422d05d8d9a3a2f5c564015de05039d0f74fd8bcfc4bef4d7bf551bb",
+      "frozenSHA256": "df1994e9422d05d8d9a3a2f5c564015de05039d0f74fd8bcfc4bef4d7bf551bb",
+      "equal": true
+    },
+    "Ofdrw.Graphics.dll": {
+      "verifiedSHA256": "8c04b399395daeefb98262a0c7b0cf23f7e6986c8dbf84f20e3286a0fc26478a",
+      "frozenSHA256": "8c04b399395daeefb98262a0c7b0cf23f7e6986c8dbf84f20e3286a0fc26478a",
+      "equal": true
+    },
+    "Ofdrw.Imaging.dll": {
+      "verifiedSHA256": "2051c2ef7f292a684382bc02df3a07409a66debd1e0b295c9508f0a82a388c3e",
+      "frozenSHA256": "2051c2ef7f292a684382bc02df3a07409a66debd1e0b295c9508f0a82a388c3e",
+      "equal": true
+    },
+    "Ofdrw.Layout.dll": {
+      "verifiedSHA256": "d11bdfa5c76ee3faa5ee10102b51c5cb8285140d5e2bfc2915b059e910c576b6",
+      "frozenSHA256": "e955a6dd712d3adc020ca5b2a5718236758f40c5806d0fd36b7ea274986920a8",
+      "equal": false
+    },
+    "Ofdrw.Packaging.dll": {
+      "verifiedSHA256": "0f64d7cd8be05e50ed2b7755b4f30b3d16a415a340b56207e2ea402f80ff5536",
+      "frozenSHA256": "0f64d7cd8be05e50ed2b7755b4f30b3d16a415a340b56207e2ea402f80ff5536",
+      "equal": true
+    },
+    "Ofdrw.Reader.dll": {
+      "verifiedSHA256": "eb956fc7b979e95e5feef3ed53cf559405d837f521268a8b34382d211986c9e1",
+      "frozenSHA256": "eb956fc7b979e95e5feef3ed53cf559405d837f521268a8b34382d211986c9e1",
+      "equal": true
+    },
+    "Ofdrw.Tool.dll": {
+      "verifiedSHA256": "18cc3966eee8e8b40c1e3c7de9fcceee66501d0f3e00ef77ceeb8e6371614068",
+      "frozenSHA256": "87a7e4b4337e5e39059a9b2b3052b283e3f6115e086027584cd5248c499578c0",
+      "equal": false
+    },
+    "Ofdrw.Writer.dll": {
+      "verifiedSHA256": "ee995ae492b3b652c9cfa1bd5294a27bc829bd33388b7aa44159e80a1367e9e1",
+      "frozenSHA256": "383a6741d5eda8423c424697384373222fc343715913e2050c41d6cd2f064ce2",
+      "equal": false
+    }
+  },
+  "inferenceFromDLLSimilarityUsedInsteadOfFinalReplay": false,
+  "finalWriterChange": "Validate actual PreviewNextId snapshot/character cost before consuming identity.",
+  "finalToolChange": "TransformObject-only Composite selection; style/text editing still refuses."
+}

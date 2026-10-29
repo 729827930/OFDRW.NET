@@ -31,6 +31,7 @@ public sealed class FixedDocumentBuilder
     }
 
     internal OfdId NextId() => new(checked(++lastId));
+    internal OfdId PreviewNextId() => new(checked(lastId+1));
 
     /// <summary>References an installed viewer font. No font data is copied or embedded.</summary>
     public OfdId AddFont(string fontName, string? familyName = null)
@@ -319,7 +320,9 @@ public sealed class FixedPageBuilder
     public FixedPageBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null)
     {
         if(!document.HasComposite(resourceId))throw new ArgumentException("Composite resource must belong to this document.",nameof(resourceId));document.ValidateStyle(style);
-        objects.Add(new CompositeObject(document.NextId(),boundary,resourceId,style).ToXml());return this;
+        // Validate and snapshot every wrapper field before consuming a document identity.
+        var xml=new CompositeObject(document.PreviewNextId(),boundary,resourceId,style).ToXml();
+        _=document.NextId();objects.Add(xml);return this;
     }
 
     public FixedPageBuilder UseTemplate(OfdId template, LayerType? order = null)

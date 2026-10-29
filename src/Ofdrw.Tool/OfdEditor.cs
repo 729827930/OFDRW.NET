@@ -120,7 +120,7 @@ public sealed class OfdEditor
     /// before selection; content, hard Boundary and existing clips transform together.</summary>
     public OfdEditor TransformObject(int number,OfdId objectId,AffineMatrix worldTransform)
     {
-        var selected=SelectObject(number,objectId);var result=Composition(selected.Page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1);return this;
+        var selected=SelectObject(number,objectId,allowComposite:true);var result=Composition(selected.Page).TransformObject(selected.Ordinal,selected.Object.Boundary??throw new InvalidDataException("Selected object lacks Boundary."),worldTransform);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1);return this;
     }
     /// <summary>Replace a single plain Latin/Han TextCode using its embedded cmap/hmtx.
     /// Retains baseline/font/style; remeasures advances without shaping, fallback,
@@ -154,11 +154,11 @@ public sealed class OfdEditor
         ArgumentNullException.ThrowIfNull(appearance);var selected=SelectObject(number,objectId);appearance.Validate(selected.Object.Kind);
         var result=Composition(selected.Page).SetAppearance(selected.Ordinal,appearance);ApplyComposition(selected.Index,selected.Page,result,selected.Count+1);return this;
     }
-    private (int Index,Page Page,int Ordinal,GraphicObject Object,int Count) SelectObject(int number,OfdId objectId)
+    private (int Index,Page Page,int Ordinal,GraphicObject Object,int Count) SelectObject(int number,OfdId objectId,bool allowComposite=false)
     {
         var index=Index(number);objectId.Validate();var page=pages[index];var objects=page.Reader.GetPage(page.Number,page.Document).Objects;
         var matches=objects.Select((o,i)=>(Object:o,Ordinal:i)).Where(v=>v.Object.Id==objectId).Take(2).ToArray();if(matches.Length!=1)throw new ArgumentException("Object ID must identify exactly one original direct host object; inspect a materialized page for templates/mixed pieces.");
-        var selected=matches[0];if(selected.Object.Name.Namespace!=OfdXml.Namespace||selected.Object.Name.LocalName is not("PathObject"or"TextObject"or"ImageObject"))throw new NotSupportedException("This object kind is not supported by affine editing.");
+        var selected=matches[0];if(selected.Object.Name.Namespace!=OfdXml.Namespace||!(selected.Object.Name.LocalName is "PathObject"or"TextObject"or"ImageObject"||allowComposite&&selected.Object.Kind=="CompositeObject"))throw new NotSupportedException("This object kind is not supported by affine editing.");
         return(index,page,selected.Ordinal,selected.Object,objects.Count);
     }
     private static void ValidateCrop(Box physical,Box crop)

@@ -155,7 +155,7 @@ try:
  ('mutual-cycle',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('ResourceID',units(x)[2].attrib['ID'])),
  ('wrong-kind',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('ResourceID',x.find('.//'+q+'Font').attrib['ID'])),
  ('nested-alpha',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('Alpha','128')),
- ('nested-skew',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('CTM','1 .1 0 1 0 0')),
+ ('nested-unstable',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('CTM','1 1 1 1.0000000000001 0 0')),
  ('nested-action',lambda x:E.SubElement(units(x)[1].find('.//'+q+'CompositeObject'),q+'Actions')),
  ('nested-foreign',lambda x:units(x)[1].find('.//'+q+'CompositeObject').set('{urn:foreign}Alpha','255')),
  ]:bad(label,change)

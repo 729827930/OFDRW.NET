@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "idOneOwnerCharacters": 262144,
+  "actualProspectiveId": 18,
+  "actualProspectiveIdOwnerCharacters": 262145,
+  "actualLimit": 262144,
+  "refusedBeforeIDConsumption": true,
+  "beforeAfterPackageBytesExact": true,
+  "nextValidID": 18
+}

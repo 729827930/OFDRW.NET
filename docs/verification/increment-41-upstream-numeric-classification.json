@@ -1,0 +1,636 @@
+{
+  "retainedExternalRows": 5632,
+  "retainedStrictZeroFailures": 1824,
+  "retainedMaxError": 25,
+  "allRetainedGatesUnchanged": true,
+  "classificationOnlyNoNewPixelOracle": true,
+  "groups": [
+    {
+      "backend": "Cairo",
+      "case": "Axial16",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 27,
+      "failed": 27,
+      "maxError": 7
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial16",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 83,
+      "failed": 63,
+      "maxError": 1
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 2,
+      "failed": 2,
+      "maxError": 2
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 10,
+      "failed": 10,
+      "maxError": 5
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial16",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial3",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 110,
+      "failed": 84,
+      "maxError": 1
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial3",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 6
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial3",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 4,
+      "failed": 4,
+      "maxError": 1
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 106,
+      "failed": 71,
+      "maxError": 1
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 4,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 106,
+      "failed": 80,
+      "maxError": 1
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4b",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 6
+    },
+    {
+      "backend": "Cairo",
+      "case": "Axial4b",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial16",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 50,
+      "failed": 50,
+      "maxError": 11
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial16",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 60,
+      "failed": 60,
+      "maxError": 3
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial16",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial3",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 2,
+      "failed": 2,
+      "maxError": 2
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial3",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 108,
+      "failed": 107,
+      "maxError": 2
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial3",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial3",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 7,
+      "failed": 7,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 103,
+      "failed": 101,
+      "maxError": 2
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 7,
+      "failed": 7,
+      "maxError": 3
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 103,
+      "failed": 92,
+      "maxError": 2
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4b",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 4
+    },
+    {
+      "backend": "Cairo",
+      "case": "Radial4b",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial16",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 27,
+      "failed": 27,
+      "maxError": 3
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial16",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 83,
+      "failed": 83,
+      "maxError": 10
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 2,
+      "failed": 2,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 10,
+      "failed": 10,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial16",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial3",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 110,
+      "failed": 110,
+      "maxError": 4
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial3",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial3",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 4,
+      "failed": 4,
+      "maxError": 2
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 106,
+      "failed": 106,
+      "maxError": 4
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 4,
+      "failed": 4,
+      "maxError": 2
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 106,
+      "failed": 106,
+      "maxError": 3
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4b",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Axial4b",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 50,
+      "failed": 50,
+      "maxError": 25
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 60,
+      "failed": 60,
+      "maxError": 15
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial3",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 2,
+      "failed": 2,
+      "maxError": 10
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial3",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 108,
+      "failed": 105,
+      "maxError": 12
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial3",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial3",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 7,
+      "failed": 7,
+      "maxError": 11
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 103,
+      "failed": 103,
+      "maxError": 12
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "multiple-intervals",
+      "rows": 7,
+      "failed": 7,
+      "maxError": 8
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4b",
+      "coverage": "full-coverage",
+      "intervalClass": "single-interval",
+      "rows": 103,
+      "failed": 103,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4b",
+      "coverage": "partial-coverage",
+      "intervalClass": "single-interval",
+      "rows": 12,
+      "failed": 12,
+      "maxError": 9
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial4b",
+      "coverage": "unpainted",
+      "intervalClass": "none",
+      "rows": 230,
+      "failed": 0,
+      "maxError": 0
+    }
+  ],
+  "allMax25Rows": [
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "pixel": [
+        33,
+        26
+      ],
+      "paintSubsamples": 64,
+      "intervalIndices": [
+        12,
+        13
+      ],
+      "expectedRGB": [
+        109,
+        91,
+        149
+      ],
+      "actualRGB": [
+        84,
+        93,
+        152
+      ]
+    },
+    {
+      "backend": "Splash",
+      "case": "Radial16",
+      "pixel": [
+        54,
+        33
+      ],
+      "paintSubsamples": 64,
+      "intervalIndices": [
+        5,
+        6
+      ],
+      "expectedRGB": [
+        76,
+        102,
+        201
+      ],
+      "actualRGB": [
+        51,
+        110,
+        203
+      ]
+    }
+  ],
+  "coverageUsesExactFractionGeometry": "64sample lattice, nonzeroPhysicalBox, inverse shear, original hardBoundary/EvenOddhole/TransFlagtrueclip; not resampling backend pixels.",
+  "intervalMembershipQualification": "Scalar interval labels use native-float source positions after exact geometry; no tolerance or pass/fail result is derived from labels.",
+  "noNewRenderOrProductCommand": true
+}

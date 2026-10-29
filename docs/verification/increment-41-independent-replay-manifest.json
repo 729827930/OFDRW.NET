@@ -1,0 +1,236 @@
+{
+  "ownedClosures": [
+    {
+      "directory": "wrapper-before-bin",
+      "allowedNames": [
+        "Ofdrw.Core.dll",
+        "Ofdrw.Font.dll",
+        "Ofdrw.Imaging.dll",
+        "Ofdrw.Packaging.dll",
+        "Ofdrw.Writer.dll",
+        "WrapperAtomicProbe.dll",
+        "WrapperAtomicProbe.runtimeconfig.json"
+      ],
+      "files": [
+        {
+          "name": "Ofdrw.Core.dll",
+          "bytes": 258048,
+          "sha256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24"
+        },
+        {
+          "name": "Ofdrw.Font.dll",
+          "bytes": 62976,
+          "sha256": "92f3a3290a844283f67c836d14e9e0e908a70b6611265ca810f8dcb29aa78b93"
+        },
+        {
+          "name": "Ofdrw.Imaging.dll",
+          "bytes": 51200,
+          "sha256": "81f65699098d7530197e7187969405c1d4aafc7a434db521ae28b1f0affdc85e"
+        },
+        {
+          "name": "Ofdrw.Packaging.dll",
+          "bytes": 17920,
+          "sha256": "d5b09464da7817f94943dbe150935f35dc76f281cc7c542ccfa828e0ef539a9f"
+        },
+        {
+          "name": "Ofdrw.Writer.dll",
+          "bytes": 37376,
+          "sha256": "4558dcef98e979984e39efa1aa82275a41515f8e782ea80e87da829a3f872de1"
+        },
+        {
+          "name": "WrapperAtomicProbe.dll",
+          "bytes": 13824,
+          "sha256": "0962c05ccdba59c54f43049d9678d3e96867c4d78d4128a069e53254a2874b97"
+        },
+        {
+          "name": "WrapperAtomicProbe.runtimeconfig.json",
+          "bytes": 109,
+          "sha256": "30966c27d8359cb112e0406e4471e6ef834e6f1ec27cd88037f50e287f98e800"
+        }
+      ]
+    },
+    {
+      "directory": "probe-callers",
+      "allowedNames": [
+        "AffineApiProbe.dll",
+        "AffineApiProbe.runtimeconfig.json",
+        "WrapperCostProbe.dll",
+        "WrapperCostProbe.runtimeconfig.json"
+      ],
+      "files": [
+        {
+          "name": "AffineApiProbe.dll",
+          "bytes": 13312,
+          "sha256": "f65ef73f5e34fd866a63ec133078f3928cdb9bc39d45199787d6fd3630091d44"
+        },
+        {
+          "name": "AffineApiProbe.runtimeconfig.json",
+          "bytes": 109,
+          "sha256": "30966c27d8359cb112e0406e4471e6ef834e6f1ec27cd88037f50e287f98e800"
+        },
+        {
+          "name": "WrapperCostProbe.dll",
+          "bytes": 11776,
+          "sha256": "cd5c8d74649d5a731d10da57a966905e715bdb581407b6af02188622fef31dc5"
+        },
+        {
+          "name": "WrapperCostProbe.runtimeconfig.json",
+          "bytes": 109,
+          "sha256": "30966c27d8359cb112e0406e4471e6ef834e6f1ec27cd88037f50e287f98e800"
+        }
+      ]
+    }
+  ],
+  "wrapperManifest": "wrapper-replay-manifest.json",
+  "executions": {
+    "wrapperAtomic": {
+      "entryAssembly": "WrapperAtomicProbe.dll",
+      "argv": [],
+      "beforeDirectory": "wrapper-before-bin",
+      "current": "sameconsumer/runtimeconfig withfivefreshpublishedOwnedLibraries",
+      "writerOnlySwap": "samebefore7fileclosure replacingONLYfreshOfdrw.Writer.dll",
+      "expected": "wrapper-replay-manifest.json bothExpected/beforeExpected/currentExpected pluspercase4exactnames"
+    },
+    "api": {
+      "entryAssembly": "AffineApiProbe.dll",
+      "argv": [
+        "<new-affine-geometry-dir>/full-affine-controls.ofd"
+      ],
+      "copyFromProbeCallers": [
+        "AffineApiProbe.dll",
+        "AffineApiProbe.runtimeconfig.json"
+      ],
+      "freshOwnedLibraries": [
+        "Ofdrw.Core.dll",
+        "Ofdrw.Reader.dll",
+        "Ofdrw.Packaging.dll",
+        "Ofdrw.Font.dll",
+        "Ofdrw.Imaging.dll"
+      ],
+      "expected": {
+        "passed": true,
+        "assertions": 71
+      }
+    },
+    "cost": {
+      "entryAssembly": "WrapperCostProbe.dll",
+      "argv": [],
+      "copyFromProbeCallers": [
+        "WrapperCostProbe.dll",
+        "WrapperCostProbe.runtimeconfig.json"
+      ],
+      "freshOwnedLibraries": [
+        "Ofdrw.Core.dll",
+        "Ofdrw.Writer.dll",
+        "Ofdrw.Packaging.dll",
+        "Ofdrw.Font.dll",
+        "Ofdrw.Imaging.dll"
+      ],
+      "expected": {
+        "passed": true,
+        "idOneOwnerCharacters": 262144,
+        "actualProspectiveId": 18,
+        "actualProspectiveIdOwnerCharacters": 262145,
+        "actualLimit": 262144,
+        "refusedBeforeIDConsumption": true,
+        "beforeAfterPackageBytesExact": true,
+        "nextValidID": 18
+      }
+    }
+  },
+  "python": {
+    "geometry": {
+      "source": "probe-source/affine_geometry.py",
+      "arguments": [
+        "--published",
+        "<freshpub>",
+        "--work-dir",
+        "<newgeometry>"
+      ],
+      "report": "acceptance.json",
+      "expected": {
+        "passed": true,
+        "rows": 6000,
+        "checks": 8
+      }
+    },
+    "real": {
+      "source": "probe-source/replay_real_affine.py",
+      "arguments": [
+        "--published",
+        "<freshpub>",
+        "--work-dir",
+        "<newreal>",
+        "--font",
+        "<existingOFLfont>"
+      ],
+      "report": "commands.json",
+      "expected": {
+        "allExpected": true,
+        "checks": 13
+      },
+      "sourceFactorization": "Same13actualcommands inreal-affine/commands.json; extractedintoportablesource, notyetexecutednewflagform."
+    },
+    "pdfPositions": {
+      "source": "probe-source/pdf_affine_positions.py",
+      "arguments": [
+        "--work-dir",
+        "<newreal>"
+      ],
+      "report": "pdf-position-checks.json",
+      "expected": {
+        "passed": true,
+        "results": 4,
+        "totalGlyphs": 112,
+        "totalImageFrames": 28
+      }
+    },
+    "classification": {
+      "source": "probe-source/classify_numeric.py",
+      "arguments": [
+        "--numeric-dir",
+        "<archivedincrement40>/independent/numeric",
+        "--work-dir",
+        "<newclassify>"
+      ],
+      "report": "classification.json",
+      "expected": "geometryRows equalsclassification-parts/geometry.json; classifiedExternalRows equalscairo.json+splash.json; summaryexact6rows;1824failures"
+    },
+    "raw": {
+      "source": "probe-source/raw_numeric_controls.py",
+      "arguments": [
+        "--numeric-dir",
+        "<archivedincrement40>/independent/numeric",
+        "--geometry-json",
+        "<newclassify>/classification.json",
+        "--work-dir",
+        "<newraw>"
+      ],
+      "report": "diagnosis.json",
+      "expected": "same3520rows6constantrows17pages2externalcalls; diagnosticCompletedtrue,passedfalse"
+    },
+    "highres": {
+      "source": "probe-source/highres_worst_case.py",
+      "arguments": [
+        "--raw-dir",
+        "<newraw>",
+        "--work-dir",
+        "<newhighres>"
+      ],
+      "report": "diagnosis.json",
+      "expected": "same440rows4calls,passedfalse; originalstrict0unchanged"
+    },
+    "edge": {
+      "source": "probe-source/object_edge_raw.py",
+      "arguments": [
+        "--affine-dir",
+        "<freshmain75directory>",
+        "--work-dir",
+        "<newedge>"
+      ],
+      "report": "diagnosis.json",
+      "expected": "same3rawcontrols12RGBrows/2jointcoveragecases/6calls; main4/5stillfalse, noacceptedrepresentationfix"
+    }
+  },
+  "proofScope": "Alloriginalversions executedactual. Optionalpathflags only andnewreal13commandfactorization awaitactualfreshrecovery; no priorclaimthoseflagformsran. No frameworks/toolchains/thirdparty assemblies archived."
+}

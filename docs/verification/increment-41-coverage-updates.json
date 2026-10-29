@@ -1,0 +1,209 @@
+{
+  "bindings": [
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_Composite.java",
+      "sourceSHA256": "dcc56e86e1e7c8bbd807baa2f28ecccd72d01c1622f95b9b284b810b366ac39e",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit.ValidateInstance",
+        "CompositeObject.ToXml",
+        "FixedPageBuilder.AddComposite"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Model",
+        "FortyFirstTests.Atomic"
+      ],
+      "implementedScope": "Bounded nonsingular six-parameter wrapper CTM now admits shear, oblique rotation and reflection; snapshots the actual upcoming ID before allocation, so invalid wrapper XML/character cost consumes no identity.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "sourceSHA256": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Core/Graphics.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit.ExpandGeometry",
+        "GraphicObject.TransformPoint"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Model",
+        "FortyFirstTests.Order"
+      ],
+      "implementedScope": "Composite internal CTM follows original child CTM and child Boundary translation; current-container external Boundary remains a separate clipping constraint.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/compositeObj/CT_VectorG.java",
+      "sourceSHA256": "e7c390baf9cbf94a73304fd6be96579165a7327f95b58d5f04fdb160f08b4807",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Reader/Composites.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit.ExpandGeometry",
+        "OfdReader.GetRenderableSequence"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Order",
+        "FortyFirstTests.Clips",
+        "FortyFirstTests.Limits"
+      ],
+      "implementedScope": "Nested nominal vector bounds and child bounds become independently transformed polygon clips, preserving ordered leaves and existing depth/closure budgets without any Boundary autofit.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/clips/Clips.java",
+      "sourceSHA256": "5300938ff4c19e414263131e846501ef90de7b172f0d9857760e40666139bdd2",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Core/Composites.cs",
+        "src/Ofdrw.Core/Clipping.cs",
+        "src/Ofdrw.Converter/PdfExporter.cs"
+      ],
+      "targetSymbols": [
+        "CompositeGraphicUnit.ExpandGeometry",
+        "ClipSet",
+        "PdfExporter"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Clips",
+        "FortyFirstTests.Editing"
+      ],
+      "implementedScope": "General affine ancestor clipping preserves separate intersecting Clip groups, Area-local matrices and TransFlag semantics; flattened clips are marked false to avoid a second object transformation.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "sourceSHA256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/Composites.cs",
+        "src/Ofdrw.Reader/ResourceCatalog.cs"
+      ],
+      "targetSymbols": [
+        "OfdReader.BoundVector",
+        "ResourceCatalog"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Limits",
+        "FortyFirstTests.Styles",
+        "FortyFirstTests.Editing"
+      ],
+      "implementedScope": "General affine instances reuse the existing document-scoped vector/resource closure and style contexts; shadowed/PageRes-only dependencies, cycles and exhausted budgets remain rejected, including hidden invalid content.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-reader/src/main/java/org/ofdrw/reader/OFDReader.java",
+      "sourceSHA256": "1ff52126ce321ee7bb048a5c9a044bb94989fe4777a22f41c7b5e61cf7b5156a",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Reader/Composites.cs"
+      ],
+      "targetSymbols": [
+        "OfdReader.GetRenderableSequence",
+        "OfdReader.CompositeUsage"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Order",
+        "FortyFirstTests.Limits"
+      ],
+      "implementedScope": "Cached bounded scene expansion exposes general affine nested instances with stable occurrence order and failure accounting; no new broad page/template behavior is claimed.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/DrawContext.java",
+      "sourceSHA256": "2d5141b22bb0d665478d75dc2bcc048e9f0cb7b624a8d68346973edc52b3c013",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
+        "src/Ofdrw.Core/Composites.cs"
+      ],
+      "targetSymbols": [
+        "FixedPageBuilder.AddComposite",
+        "CompositeObject"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Model",
+        "FortyFirstTests.Order"
+      ],
+      "implementedScope": "Existing fixed-writer adaptation accepts the same general six-parameter matrix category for bounded Composite placement; this is not a port of the full DrawContext canvas API.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-layout/src/main/java/org/ofdrw/layout/OFDDoc.java",
+      "sourceSHA256": "ed6611a7b117975cdf663326f8db0aee3c8832fe933d0507ea5969da7c6da188",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Writer/FixedDocumentBuilder.cs"
+      ],
+      "targetSymbols": [
+        "FixedDocumentBuilder.PreviewNextId",
+        "FixedPageBuilder.AddComposite"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Atomic"
+      ],
+      "implementedScope": "Document allocator role gains an independently tested failed-composite-add atomicity contract: actual upcoming ID is validated/snapshotted before increment, then reused unchanged. No Java failure-atomicity parity is asserted.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    },
+    {
+      "sourcePath": "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java",
+      "sourceSHA256": "7e9258916ebe73f5e8dd97a2a6e795c987021a8eee2b7c2e2785e1da7f336aa6",
+      "statusBefore": "Partial",
+      "statusAfter": "Partial",
+      "targets": [
+        "src/Ofdrw.Tool/OfdMerger.cs",
+        "src/Ofdrw.Tool/PageComposition.cs",
+        "src/Ofdrw.Tool/OfdEditor.cs"
+      ],
+      "targetSymbols": [
+        "OfdMerger",
+        "PageComposition.Transform",
+        "OfdEditor.TransformObject",
+        "OfdEditor.SelectObject"
+      ],
+      "namedTestFunctions": [
+        "FortyFirstTests.Editing",
+        "FortyFirstTests.Styles"
+      ],
+      "implementedScope": "Merge and page composition retain bounded general-affine vector closure. TransformObject now admits Composite only for geometric editing, with original-Boundary quadrilateral clipping; SetObjectAppearance/ReplaceText retain their prior refusal.",
+      "remaining": "Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "evidenceScope": "Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+    }
+  ],
+  "newStatusPromotions": [],
+  "expectedCounts": {
+    "Partial": 121,
+    "Pending": 449,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  }
+}

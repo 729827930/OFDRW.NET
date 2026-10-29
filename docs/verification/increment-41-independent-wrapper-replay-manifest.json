@@ -1,0 +1,88 @@
+{
+  "entryAssembly": "WrapperAtomicProbe.dll",
+  "minimalBeforeDirectory": "wrapper-before-bin",
+  "beforeFiles": [
+    {
+      "name": "Ofdrw.Core.dll",
+      "bytes": 258048,
+      "sha256": "992237770f2f392f88500f297764de3e83f838c1f9a929a162f6a40a701c2d24"
+    },
+    {
+      "name": "Ofdrw.Font.dll",
+      "bytes": 62976,
+      "sha256": "92f3a3290a844283f67c836d14e9e0e908a70b6611265ca810f8dcb29aa78b93"
+    },
+    {
+      "name": "Ofdrw.Imaging.dll",
+      "bytes": 51200,
+      "sha256": "81f65699098d7530197e7187969405c1d4aafc7a434db521ae28b1f0affdc85e"
+    },
+    {
+      "name": "Ofdrw.Packaging.dll",
+      "bytes": 17920,
+      "sha256": "d5b09464da7817f94943dbe150935f35dc76f281cc7c542ccfa828e0ef539a9f"
+    },
+    {
+      "name": "Ofdrw.Writer.dll",
+      "bytes": 37376,
+      "sha256": "4558dcef98e979984e39efa1aa82275a41515f8e782ea80e87da829a3f872de1"
+    },
+    {
+      "name": "WrapperAtomicProbe.dll",
+      "bytes": 13824,
+      "sha256": "0962c05ccdba59c54f43049d9678d3e96867c4d78d4128a069e53254a2874b97"
+    },
+    {
+      "name": "WrapperAtomicProbe.runtimeconfig.json",
+      "bytes": 109,
+      "sha256": "30966c27d8359cb112e0406e4471e6ef834e6f1ec27cd88037f50e287f98e800"
+    }
+  ],
+  "requiredOwnedLibraries": [
+    "Ofdrw.Core.dll",
+    "Ofdrw.Writer.dll",
+    "Ofdrw.Packaging.dll",
+    "Ofdrw.Font.dll",
+    "Ofdrw.Imaging.dll"
+  ],
+  "probeSource": "probe-source/WrapperAtomicProbe.cs",
+  "probeSourceSHA256": "af1cff2ce2d06d34a735ac8dbfc1750c13b8a63ce2f1853747196d055f6d2eec",
+  "bothExpected": {
+    "diagnosticCompleted": true,
+    "allFourRefused": true,
+    "onlyOriginalIdentityWrapperUsedForValidControl": true
+  },
+  "beforeExpected": {
+    "allFailedCallsByteAtomic": false,
+    "nextValidIdentityMatchesControlAll": false
+  },
+  "currentExpected": {
+    "allFailedCallsByteAtomic": true,
+    "nextValidIdentityMatchesControlAll": true
+  },
+  "actualCases": [
+    "alpha128",
+    "boundaryzero",
+    "near-singular",
+    "oversize"
+  ],
+  "expectedPerCaseBefore": {
+    "refused": true,
+    "byteAtomic": false,
+    "nextValidIdentityMatchesUntouchedControl": false
+  },
+  "expectedPerCaseCurrent": {
+    "refused": true,
+    "byteAtomic": true,
+    "nextValidIdentityMatchesUntouchedControl": true
+  },
+  "onlyWriterSwap": {
+    "replaceOnly": "Ofdrw.Writer.dll",
+    "otherFourOwnedLibrariesAndSameConsumerRetained": "before",
+    "expectedEqualsCurrent": true,
+    "actualReport": "wrapper-only-writer-swap.json"
+  },
+  "beforeProduct": "increment40 publish-verified originalimmutableownedDLLs",
+  "actualBeforeAndFinalAndOnlyWriterSwapExecuted": true,
+  "noFrameworkSDKThirdPartyLibrariesIncluded": true
+}

@@ -1,0 +1,45 @@
+{
+  "diagnosticCompleted": true,
+  "allFourRefused": true,
+  "allFailedCallsByteAtomic": true,
+  "nextValidIdentityMatchesControlAll": true,
+  "onlyOriginalIdentityWrapperUsedForValidControl": true,
+  "checks": [
+    {
+      "kind": "alpha128",
+      "refused": true,
+      "exceptionType": "System.NotSupportedException",
+      "byteAtomic": true,
+      "nextValidIdentityMatchesUntouchedControl": true,
+      "beforeBytes": 1290,
+      "afterBytes": 1290
+    },
+    {
+      "kind": "boundaryzero",
+      "refused": true,
+      "exceptionType": "System.ArgumentOutOfRangeException",
+      "byteAtomic": true,
+      "nextValidIdentityMatchesUntouchedControl": true,
+      "beforeBytes": 1290,
+      "afterBytes": 1290
+    },
+    {
+      "kind": "near-singular",
+      "refused": true,
+      "exceptionType": "System.NotSupportedException",
+      "byteAtomic": true,
+      "nextValidIdentityMatchesUntouchedControl": true,
+      "beforeBytes": 1290,
+      "afterBytes": 1290
+    },
+    {
+      "kind": "oversize",
+      "refused": true,
+      "exceptionType": "System.NotSupportedException",
+      "byteAtomic": true,
+      "nextValidIdentityMatchesUntouchedControl": true,
+      "beforeBytes": 1290,
+      "afterBytes": 1290
+    }
+  ]
+}

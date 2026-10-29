@@ -94,7 +94,7 @@ public sealed class CompositeGraphicUnit
         if(e.Attribute("Alpha")is{}alpha&&byte.Parse(alpha.Value,System.Globalization.CultureInfo.InvariantCulture)!=255)throw new NotSupportedException("Composite group opacity is unsupported; wrapper Alpha must be255.");
         if(e.Attribute("Visible")is{}visible)_=XmlConvert.ToBoolean(visible.Value);
         var matrix=owner.Style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
-        if(!OfdObjectLink.Rectilinear(matrix)||!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12||new[]{matrix.A,matrix.B,matrix.C,matrix.D}.Any(v=>Math.Abs(v)>1000)||Math.Abs(matrix.E)>1e6||Math.Abs(matrix.F)>1e6)throw new NotSupportedException("Composite wrapper CTM must be bounded nonsingular and axis-preserving.");
+        if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12||new[]{matrix.A,matrix.B,matrix.C,matrix.D}.Any(v=>Math.Abs(v)>1000)||Math.Abs(matrix.E)>1e6||Math.Abs(matrix.F)>1e6)throw new NotSupportedException("Composite wrapper CTM must be bounded and nonsingular.");
         // Validate clip structure even when the wrapper is hidden. No unknown flag/shape is dropped.
         if(e.Element(OfdXml.Namespace+"Clips")is{}clips)ValidateClip(clips);
         return cost;

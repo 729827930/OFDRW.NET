@@ -1,0 +1,18 @@
+{
+  "modificationDate": "2026-10-29",
+  "operations": [
+    {
+      "action": "transform-object",
+      "page": 1,
+      "object": 23,
+      "matrix": [
+        0.8,
+        0.6,
+        -0.6,
+        0.8,
+        0,
+        0
+      ]
+    }
+  ]
+}

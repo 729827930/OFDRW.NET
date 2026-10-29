@@ -1,0 +1,71 @@
+{
+  "source": "Owned deterministic general-affine samples with MIT/OFLnotices;17page rawPDF is diagnostic only",
+  "fullLibraryVisualAcceptancePassed": false,
+  "files": [
+    {
+      "path": "edited.ofd",
+      "bytes": 99315,
+      "sha256": "45d14683c5b216e65a39c8532f9b03178c5e7412204ea223589599dd1125684e"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 123372,
+      "sha256": "41fae99451ead6f8897491a8677e163b0b46f7f033115cad7a573614dea6c03e"
+    },
+    {
+      "path": "object-edited.ofd",
+      "bytes": 99015,
+      "sha256": "86e1708e87083f7209d99eaff8f93c7f0024abcba96ccbfa0271490e1de303f6"
+    },
+    {
+      "path": "object-edited.pdf",
+      "bytes": 93056,
+      "sha256": "70148a8c1f1479e657ab63d315abdee54990c81f447463f35df683f8c5594498"
+    },
+    {
+      "path": "object-plan.json",
+      "bytes": 247,
+      "sha256": "8c81f9dcaf187b2cb9ad3b562f40b59c74b4dde50825594cc92e62cda07dd5e0"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 337,
+      "sha256": "d3b76e5f4a8bad7f901360d9559dd6d4c80dd64ae9a5d0359e5b04e294af5f4f"
+    },
+    {
+      "path": "pixel-checks.json",
+      "bytes": 1733,
+      "sha256": "36f8460b0b67d91ea3d7a65b46c6d15a462c4f9f3c8116cebb99f12c563c5efb"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 4132,
+      "sha256": "11655968258a42247a9c7d1aa27b1ae7e8d45e7629193a99c0eebfb0cce3a44b"
+    },
+    {
+      "path": "raw-control.pdf",
+      "bytes": 33552,
+      "sha256": "026f70a456dbf36811ee9cbf1d552f8c23c719e3690480bc6f20a31372f4fa39"
+    },
+    {
+      "path": "simple.ofd",
+      "bytes": 3100,
+      "sha256": "dcea520295ffb381e415fb6f31cdc6e94efeff19409e97e4a072c51174803a4e"
+    },
+    {
+      "path": "simple.pdf",
+      "bytes": 45817,
+      "sha256": "8a24305971a7f7b60a2dc929f66bfc44acde2ba75219e72b052bd14507a6bb0d"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 99081,
+      "sha256": "d3c3309e8f41d0d767458ef018aa86ab4e54aefcbe9a5e493a8d89c484814e42"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 90413,
+      "sha256": "666b27074b3cd3c9bf2b8ec2d944cd1552d91562e94e1ea7577ec733eba90728"
+    }
+  ]
+}

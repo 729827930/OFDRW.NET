@@ -19,7 +19,7 @@ internal static class ThirtyFirstTests
         ("composite child opacity is retained but wrapper group opacity inheritance refuses",Opacity),
         ("composite nested cycles actions foreign XML and duplicate children refuse",Malformed),
         ("composite missing wrong-kind page-only shadow and numeric ID collisions refuse",Resources),
-        ("composite direct paints and singular skew matrices refuse",Wrappers),
+        ("composite direct paints and singular or unstable matrices refuse",Wrappers),
         ("composite definition expansion ID audit and scene budgets precede cloning",Budgets),
         ("composite direct closure failures and overlimit physical definitions are cached before repeated work",ClosureFailures),
         ("composite canonical document aliases reuse body cache without charging again",Aliases),
@@ -27,7 +27,7 @@ internal static class ThirtyFirstTests
         ("composite merge refreshes resource child and page IDs and preserves reusable definitions",Merge),
         ("composite raw template links survive rotation composition without child selector confusion",LinkedTemplates),
         ("composite page rotation overlay crop and unrelated body edits preserve actual drawing",Editing),
-        ("composite wrapper and resource child IDs are not direct editable host selectors",Selectors),
+        ("host composite affine selection keeps resource child IDs and appearance inaccessible",Selectors),
         ("composite real CJK PNG annotations attachments navigation and CLI fixture bytes",Fixtures),
     ];
     private static readonly DateOnly Date=new(2026,10,29);
@@ -95,7 +95,7 @@ internal static class ThirtyFirstTests
     }
     private static void Wrappers()
     {
-        using var r=Basis();foreach(var change in new Action<XElement>[] {e=>e.Add(new RgbColor(1,2,3).ToElement("FillColor")),e=>e.SetAttributeValue("CTM","1 .1 0 1 0 0"),e=>e.SetAttributeValue("CTM","0 0 0 1 0 0")})
+        using var r=Basis();foreach(var change in new Action<XElement>[] {e=>e.Add(new RgbColor(1,2,3).ToElement("FillColor")),e=>e.SetAttributeValue("CTM","1 1 1 1.0000000000001 0 0"),e=>e.SetAttributeValue("CTM","0 0 0 1 0 0")})
         {using var bad=Mutate(r,(p,x)=>{if(p==r.GetPagePath(3))change(Wrapper(x));});Throws(()=>bad.GetRenderableSequence(3));}
     }
     private static void Budgets()
@@ -131,7 +131,11 @@ internal static class ThirtyFirstTests
         var host=a.GetPage(1).Objects.Single().Id!.Value;using var color=Open(new OfdEditor(a,modificationDate:Date).SetObjectAppearance(1,host,new(FillColor:new(10,20,30))).Build());color.ValidateAllComposites();Equal(true,PdfExporter.Build(color).Length>1000);
     }
     private static void Selectors()
-    {using var a=Basis();var wrapper=a.GetPage(3).Objects.Single().Id!.Value;Throws(()=>new OfdEditor(a).TransformObject(3,wrapper,new(1,0,0,1,2,3)));Throws(()=>new OfdEditor(a).TransformObject(3,a.GetComposite(Uid(a)).Objects[0].Id!.Value,new(1,0,0,1,2,3)));}
+    {
+        using var a=Basis();var wrapper=a.GetPage(3).Objects.Single().Id!.Value;var point=a.GetRenderableSequence(3).First().Layer.Objects.First().TransformPoint(new(1,1));
+        using var moved=Open(new OfdEditor(a,modificationDate:Date).TransformObject(3,wrapper,new(1,0,0,1,2,3)).Build());var actual=moved.GetRenderableSequence(3).First().Layer.Objects.First().TransformPoint(new(1,1));Equal(true,Math.Abs(actual.X-point.X-2)<1e-9&&Math.Abs(actual.Y-point.Y-3)<1e-9);
+        Throws(()=>new OfdEditor(a).SetObjectAppearance(3,wrapper,new(Visible:false)));Throws(()=>new OfdEditor(a).TransformObject(3,a.GetComposite(Uid(a)).Objects[0].Id!.Value,new(1,0,0,1,2,3)));
+    }
     private static void Fixtures()
     {
         using var a=Basis(true);var e=new OfdAnnotationEditor(a,Date);e.AddRectangle(1,new(new(95,70,10,5),new(180,40,80),"OFDRW.NET",Date,ReadOnly:false));var font=a.GetResources().Resources.Single(v=>v.Descriptor.Kind==ResourceKind.Font).Descriptor.Id;e.AddText(2,new(new(10,85,65,12),font,"中文 OFD",3,1,6,new(20,50,140),"OFDRW.NET",Date,ReadOnly:false));using var ann=Open(e.Build());using var attached=Open(new OfdAttachmentEditor(ann).Add(new("vector-text","中文.txt"),Encoding.UTF8.GetBytes("Composite owned payload")).Add(new("vector-empty","empty.bin"),[]).Build());using var nav=Open(new OfdNavigationEditor(attached).Set(new([new("Vector End",new(attached.GetDocument().Pages[2].Id))],[new("矢量目标",new(Bookmark:"Vector End"))])).Build());var id=nav.GetTemplate(Tid(nav)).Objects.First().Id!.Value;using var final=Open(new OfdLinkEditor(nav).SetTemplate(Tid(nav),id,new(Bookmark:"Vector End")).Build());final.ValidateAllComposites();var dir=ThirdTests.AssetDirectory;Directory.CreateDirectory(dir);new OfdLinkEditor(final).Build().Write(Path.Combine(dir,"composite-source.ofd"),overwrite:true);PdfExporter.Write(final,Path.Combine(dir,"composite-source.pdf"),flattenAnnotations:true,embedAttachments:true);

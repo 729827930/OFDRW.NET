@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "payloads": 13,
+  "bytes": 693170,
+  "allManifestHashesAndLengths": true,
+  "allOfdCRCValid": true,
+  "embeddedFonts": [
+    {
+      "sample": "object-edited.ofd",
+      "fontPart": "Doc_0/Res/binary-8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703.otf",
+      "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+    },
+    {
+      "sample": "edited.ofd",
+      "fontPart": "Doc_0/Res/binary-8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703.otf",
+      "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+    },
+    {
+      "sample": "source.ofd",
+      "fontPart": "Doc_0/Res/font-1.otf",
+      "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+    }
+  ],
+  "newFontOrRuntimeDependency": false,
+  "readmeReplayIsParentEvidenceNotReviewerRerun": true,
+  "mainOverallVisualFalseExplicit": true,
+  "rawControlNoUniversalBackendCauseClaim": true,
+  "fontSourceNotices": "ExistingLayoutFont provenance.json/OFL.txt/COPYRIGHT.txt androotMITretained; no duplicatebarefontnewsource.",
+  "manifestSHA256": "b56fd5f3565e2e892d82b45227cffec374772403deb8e7506f1ed9926b4722a7",
+  "readmeSHA256": "5af7658a04f8ca5236b2e6756dcf6cb32ce3507cff110a0d267b2b8e937486c3"
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "docs/inventory/generate.py",
+    "--upstream",
+    "/workspace/ofdrw-upstream-reference"
+  ],
+  "exitCode": 0,
+  "stdout": "{\n  \"modules\": 14,\n  \"main_java_files\": 570,\n  \"test_java_files\": 258,\n  \"non_java_src_files\": 137,\n  \"pom_files\": 15,\n  \"dependency_declarations\": 92,\n  \"build_plugin_declarations\": 6,\n  \"profile_declarations\": 0,\n  \"main_file_status_counts\": {\n    \"Pending\": 449,\n    \"Partial\": 121,\n    \"Complete\": 0\n  },\n  \"external_direct_coordinates\": [\n    \"com.itextpdf:font-asian:7.2.6\",\n    \"com.itextpdf:kernel:7.2.6\",\n    \"com.itextpdf:layout:7.2.6\",\n    \"com.twelvemonkeys.imageio:imageio-tiff:3.13.0\",\n    \"commons-io:commons-io:2.16.1\",\n    \"jaxen:jaxen:1.2.0\",\n    \"net.lingala.zip4j:zip4j:2.11.3\",\n    \"org.apache.commons:commons-compress:1.28.0\",\n    \"org.apache.logging.log4j:log4j-slf4j-impl:2.16.0\",\n    \"org.apache.pdfbox:fontbox:2.0.27\",\n    \"org.apache.pdfbox:jbig2-imageio:3.0.3\",\n    \"org.apache.pdfbox:pdfbox:2.0.27\",\n    \"org.apache.xmlgraphics:batik-all:1.19\",\n    \"org.bouncycastle:bcpkix-jdk18on:1.85\",\n    \"org.bouncycastle:bcprov-jdk18on:1.85\",\n    \"org.dom4j:dom4j:2.1.4\",\n    \"org.junit.jupiter:junit-jupiter-api:5.5.2\",\n    \"org.slf4j:slf4j-api:1.7.36\",\n    \"org.ujmp:ujmp-core:0.3.0\"\n  ]\n}\n",
+  "stderr": "",
+  "runtimeEdited": false,
+  "gitMutation": false
+}
