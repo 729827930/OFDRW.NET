@@ -1,0 +1,21 @@
+{
+  "review": "increment57 independent review",
+  "product": "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli.dll",
+  "result": "Accepted after Java trim semantics correction",
+  "originalFinding": "IsNullOrWhiteSpace incorrectly excluded NBSP/ideographic-space source codes; initial published CLI reproduced zero matches, corrected publish returns two each",
+  "checks": {
+    "finalCliProbes": 7,
+    "independentDifferentialQueries": 12,
+    "differentialSourceCodes": 65
+  },
+  "executionEnvironment": {
+    "sdkEnvironmentSourced": "/tmp/ofdrw-env42.sh",
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "sandbox": "default",
+    "longSuiteRepeated": false,
+    "originalJavaExecuted": false
+  },
+  "scope": "Static source review plus independent Python stdlib fixture/matching oracle against published CLI; no product changes",
+  "remaining": "Root must finish final workspace restore postcheck"
+}

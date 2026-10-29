@@ -28,10 +28,17 @@ public sealed partial class OfdReader
     /// Hidden/clipped text remains source text; clip, font shape and paint are not selection predicates.</summary>
     public IReadOnlyList<TextRegionHit> GetPageTextInRegion(int pageNumber,Box region,int documentIndex=0,
         bool includeTemplatesAndComposites=false,TextRegionLimits? limits=null)
+        => ReadPageSourceText(pageNumber,region,documentIndex,includeTemplatesAndComposites,limits);
+    private static void ValidateTextRegion(Box region)
     {
-        EnsureOpen();region.Validate();var l=limits??new();
-        if(l.MaxObjects is<1 or>10000||l.MaxCodes is<1 or>10000||l.MaxScalars is<1 or>100000||l.MaxSelectedScalars is<1 or>16384||l.MaxHits is<1 or>4096||l.MaxSnapshotCharacters is<1 or>4*1024*1024||l.MaxWork is<1 or>1000000||l.MaxOutputReservationBytes is<1 or>2*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
+        region.Validate();
         if(new[]{region.X,region.Y,region.Width,region.Height,region.X+region.Width,region.Y+region.Height}.Any(v=>!double.IsFinite(v)||Math.Abs(v)>1e9))throw new NotSupportedException("Text region bounds must be finite within1000000000mm.");
+    }
+    private IReadOnlyList<TextRegionHit> ReadPageSourceText(int pageNumber,Box? selectedRegion,int documentIndex,
+        bool includeTemplatesAndComposites,TextRegionLimits? limits)
+    {
+        EnsureOpen();if(selectedRegion is{} validated)ValidateTextRegion(validated);var l=limits??new();
+        if(l.MaxObjects is<1 or>10000||l.MaxCodes is<1 or>10000||l.MaxScalars is<1 or>100000||l.MaxSelectedScalars is<1 or>16384||l.MaxHits is<1 or>4096||l.MaxSnapshotCharacters is<1 or>4*1024*1024||l.MaxWork is<1 or>1000000||l.MaxOutputReservationBytes is<1 or>2*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(regionQueries>=256)throw new InvalidDataException("Reader region query budget exceeded.");regionQueries++;
         long objects=0,codes=0,scalars=0,selected=0,snapshots=0,work=0,reservation=0;var result=new List<TextRegionHit>();
         void Charge(long n=1){if(n>l.MaxWork-work||n>16000000-regionWork)throw new InvalidDataException("Region text work budget exceeded.");work+=n;regionWork+=n;}
@@ -85,7 +92,7 @@ public sealed partial class OfdReader
                     Charge(8);var px=m.A*sx+m.C*sy+m.E+box.X;var py=m.B*sx+m.D*sy+m.F+box.Y;
                     if(!double.IsFinite(px)||!double.IsFinite(py)||Math.Abs(px)>1e9||Math.Abs(py)>1e9)throw new NotSupportedException("Transformed region text baseline exceeds finite coordinate bounds.");
                     // Difference tests retain a positive sub-ULP extent at a large region origin.
-                    if(px>=region.X&&px-region.X<region.Width&&py>=region.Y&&py-region.Y<region.Height)
+                    if(selectedRegion is not{} region||px>=region.X&&px-region.X<region.Width&&py>=region.Y&&py-region.Y<region.Height)
                     {
                         var extra=128L+rune.Utf16SequenceLength*6L+(characters.Count==0?256+source.Path.Length*6L:0);
                         if(selected>=l.MaxSelectedScalars||regionSelected>=200000||extra>l.MaxOutputReservationBytes-reservation||characters.Count==0&&result.Count>=l.MaxHits)throw new InvalidDataException("Region text selected/output reservation budget exceeded before allocation.");

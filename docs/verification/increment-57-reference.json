@@ -1,0 +1,136 @@
+{
+  "upstream_commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "executed": "Python stdlib XML traversal and independent Unicode matching; no original Java calls executed",
+  "source_sha256": {
+    "LICENSE": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/keyword/KeywordExtractor.java": "6d10b9b90179e97117d590bac266c3d4a5f82b85e5f8c2ce52851d616d266865",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/keyword/KeywordPosition.java": "ebfea1cb6740f9ee291a99070ff440fb91ea09d60524861c1d26ea2fb5cb87dd",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/keyword/KeywordResource.java": "1ee96bc36d20d4ce0ac58c690ebdfa209c384896badf85c599d40226e3e1b61a",
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/DeltaTool.java": "0dfa838875be1d35c6be5a0e1e2ea4feb737057ac86f6108279cc327357cc820",
+    "ofdrw-reader/src/test/resources/multiKeywordInTextCode.ofd": "7a75782bb2ee91f84f999101fbcee7cde85c24f2abcc3ea98467509b97329c7e"
+  },
+  "fixture_keyword": "打发",
+  "fixture_hits": [
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 0,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          31.75,
+          29.4638
+        ],
+        [
+          35.432900000000004,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 2,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          39.158,
+          29.4638
+        ],
+        [
+          42.8409,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 4,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          46.566,
+          29.4638
+        ],
+        [
+          50.2489,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 6,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          53.974000000000004,
+          29.4638
+        ],
+        [
+          57.6569,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 8,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          61.382,
+          29.4638
+        ],
+        [
+          65.0649,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 12,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          76.11359999999999,
+          29.4638
+        ],
+        [
+          79.79650000000001,
+          29.4638
+        ]
+      ]
+    },
+    {
+      "path": "Doc_0/Pages/Page_0/Content.xml",
+      "object_id": "4",
+      "code_index": 0,
+      "utf16_start": 23,
+      "utf16_length": 2,
+      "baselines": [
+        [
+          116.6255,
+          29.4638
+        ],
+        [
+          120.3084,
+          29.4638
+        ]
+      ]
+    }
+  ],
+  "synthetic_controls": 5,
+  "limitation": "No Java KeywordExtractor/KeywordPosition/KeywordResource/DeltaTool/OFDReader, FontLoader, AWT or render calls executed. XML fixture geometry only; not upstream bounding-box equivalence."
+}

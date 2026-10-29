@@ -1,0 +1,65 @@
+{
+  "description": "Owned/OFL source keyword sample; 12 local documented commands, bounded source baselines only",
+  "files": [
+    {
+      "path": "DRAW-FONT-COPYRIGHT.txt",
+      "bytes": 184,
+      "sha256": "7abb29832e3b2e635d7e7ae7bf471277497393320c6720333daff0d45e747b0d"
+    },
+    {
+      "path": "LAYOUT-FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 351,
+      "sha256": "b59aa52015565c20a4d385ac4a21a4a11cab4346e788f156fde0694c8b209e75"
+    },
+    {
+      "path": "MIT-LICENSE.txt",
+      "bytes": 1068,
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2455,
+      "sha256": "b31943eb0c4722cf65704b437eb7c2370915582eaf4576c27bb9fd63f413b758"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 1823,
+      "sha256": "705ad28d4998a1c0a6fa4fe1301ebf08e44faa8305ea882b90e45900d0991e1e"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "afc081ace2b1d343ca473779d0e0ee9a5c20649bb97b0011b10d607b0b27b340"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 1034,
+      "sha256": "398789b18252b08425596761e06ed276d676ed8502b376a1ffeaf0e5da898bdf"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1180,
+      "sha256": "a2c5c97665daf444e98a79a23cd1d33b19ddc17c166347889eb4178df07236e3"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 147148,
+      "sha256": "0cf2ad97d1aa1ec94d667ede4727a5742685847d32b874d4faf9eb7999a53194"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 51898,
+      "sha256": "06d46722dcaffb429f4689ee3feb588cb7a5a7b6db48d86c43fdcb3c52569167"
+    }
+  ]
+}

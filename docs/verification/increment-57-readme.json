@@ -1,0 +1,178 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "inputs/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "inputs/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "inputs/source.ofd",
+        "1",
+        "0",
+        "0",
+        "10",
+        "10",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "inputs/source.ofd",
+        "source.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "inputs/source.ofd",
+        "1",
+        "200",
+        "160",
+        "preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "edit-ofd",
+        "inputs/edit.json",
+        "edited.ofd",
+        "inputs/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "edited.ofd",
+        "2",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "edited.ofd",
+        "edited.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "merge-ofd",
+        "merged.ofd",
+        "inputs/source.ofd",
+        "edited.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "merged.ofd",
+        "5",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "merged.ofd",
+        "merged.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "inputs/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "不存在"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "passed": true,
+  "sha256": {
+    "direct.json": "b88df7d1e5868207b08c75b1c7fa5beed4ff604635de38ae3d9414ff16efd113",
+    "expanded.json": "08a73e89b30dca30ea02127dc879f207791114718b989e8a93978ca757833c5e",
+    "region.json": "1be0ca16052cc0705024baaa657e3cef1061d887870936fb2a9c1ed7b3d898bc",
+    "source.pdf": "06d46722dcaffb429f4689ee3feb588cb7a5a7b6db48d86c43fdcb3c52569167",
+    "preview.png": "a2c5c97665daf444e98a79a23cd1d33b19ddc17c166347889eb4178df07236e3",
+    "edited.ofd": "170c926fa1462c00fa7a4a426fc85a9a4a47da6ce92bbd3b4cbda89f5ad91db8",
+    "edited-search.json": "8803c57fed4d0a83420760ddffd609a122216a88d9a595c789a239cc5aae31a9",
+    "edited.pdf": "72dfc07469135ed64f3eed76fde678208df501f8824946070860d7934b0ee4d5",
+    "merged.ofd": "533c7d66f2137c1e496ab18363847cc0243e12a70e6727110ce24b7cd96dbc22",
+    "merged-search.json": "bdbe58c292ef5ac34c17509a4146a890ad2a4b10b0e22f50dee15394a4612408",
+    "merged.pdf": "bc8464d1a07a936f746232e81179d77532c0504d8dd1404ce80da946490df3b7",
+    "absent.json": "4bc4b187c950d2652879e64b0ed16b769b25c70e2c72c2d80884b6d7279d2e5c"
+  }
+}

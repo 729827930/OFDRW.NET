@@ -1,0 +1,131 @@
+[
+  {
+    "args": [
+      "search-source",
+      "inputs/source.ofd",
+      1,
+      -1000,
+      -1000,
+      2000,
+      2000,
+      "中文"
+    ],
+    "stdout": "direct.json"
+  },
+  {
+    "args": [
+      "search-source",
+      "inputs/source.ofd",
+      1,
+      -1000,
+      -1000,
+      2000,
+      2000,
+      "中文",
+      "--include-templates"
+    ],
+    "stdout": "expanded.json"
+  },
+  {
+    "args": [
+      "search-source",
+      "inputs/source.ofd",
+      1,
+      0,
+      0,
+      10,
+      10,
+      "中文",
+      "--include-templates"
+    ],
+    "stdout": "region.json"
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "inputs/source.ofd",
+      "source.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "inputs/source.ofd",
+      1,
+      200,
+      160,
+      "preview.png"
+    ]
+  },
+  {
+    "args": [
+      "edit-ofd",
+      "inputs/edit.json",
+      "edited.ofd",
+      "inputs/source.ofd"
+    ]
+  },
+  {
+    "args": [
+      "search-source",
+      "edited.ofd",
+      2,
+      -1000,
+      -1000,
+      2000,
+      2000,
+      "中文",
+      "--include-templates"
+    ],
+    "stdout": "edited-search.json"
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "edited.ofd",
+      "edited.pdf"
+    ]
+  },
+  {
+    "args": [
+      "merge-ofd",
+      "merged.ofd",
+      "inputs/source.ofd",
+      "edited.ofd"
+    ]
+  },
+  {
+    "args": [
+      "search-source",
+      "merged.ofd",
+      5,
+      -1000,
+      -1000,
+      2000,
+      2000,
+      "中文",
+      "--include-templates"
+    ],
+    "stdout": "merged-search.json"
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "merged.ofd",
+      "merged.pdf"
+    ]
+  },
+  {
+    "args": [
+      "search-source",
+      "inputs/source.ofd",
+      1,
+      0,
+      0,
+      100,
+      80,
+      "不存在"
+    ],
+    "stdout": "absent.json"
+  }
+]

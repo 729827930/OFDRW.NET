@@ -10372,9 +10372,35 @@
           "name": "KeywordExtractor"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/SourceTextSearch.cs",
+      "notes": "Increment57: bounded contained-match branch only: single well-formed Unicode keyword, exact Ordinal/non-overlapping complete TextCode matching before half-open all-baseline region filtering, immutable source identity/UTF16/scalar-baseline results; explicit template/Composite scope, KMP and shared region/query/output budgets, Java trim cutoff preserved. No cross-Code/multiple keyword/AWT font rectangle/system lookup/OCR/redaction/full class parity. See docs/INCREMENT-57.md.",
+      "target_symbols": [
+        "FindSourceTextInRegion",
+        "SourceTextMatch",
+        "SourceTextSearchLimits",
+        "SourceTextSearchUsage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/FiftySeventhTests.cs",
+          "test_functions": [
+            "Repeated",
+            "Regions",
+            "Geometry",
+            "Budgets",
+            "Isolation",
+            "Workflow"
+          ]
+        },
+        {
+          "path": "docs/verification/increment-57-reference.json"
+        },
+        {
+          "path": "scripts/acceptance_source_search.py"
+        }
+      ],
+      "evidence_scope": "Reviewed contained matching selection and exact source baseline adaptation; not upstream AWT rectangles, cross-code logic or whole-class/API parity."
     },
     {
       "module": "ofdrw-reader",

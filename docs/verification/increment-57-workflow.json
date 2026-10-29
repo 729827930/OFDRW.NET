@@ -1,0 +1,591 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "10",
+        "10",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "不存在"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文测驗"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edit.json",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.ofd",
+        "2",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.ofd",
+        "2",
+        "160",
+        "200",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.ofd",
+        "5",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.ofd",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/merged.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/multi-document.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "中文",
+        "1",
+        "--include-templates"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/multi-document.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文",
+        "2"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        ""
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Source keyword UTF16 length must be1..256. (Parameter 'keyword')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Source keyword UTF16 length must be1..256. (Parameter 'keyword')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文",
+        "--include-templates",
+        "--include-templates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Duplicate --include-templates.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文",
+        "--unknown"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown or duplicate search-source argument.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "0",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Page numbers start at one. (Parameter 'pageNumber')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.ofd",
+        "1",
+        "0",
+        "0",
+        "-1",
+        "80",
+        "中文"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Box coordinates must be finite and dimensions positive. (Parameter 'width')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/bounded-output.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "A"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Region text selected/output reservation budget exceeded before allocation.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/bad-path.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Package path escapes the archive root.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/dtd.ofd",
+        "1",
+        "0",
+        "0",
+        "100",
+        "80",
+        "中文"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/nbsp.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        " "
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/ideographic.ofd",
+        "1",
+        "-1000",
+        "-1000",
+        "2000",
+        "2000",
+        "　"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/workspace/ofdrw-upstream-reference/ofdrw-reader/src/test/resources/multiKeywordInTextCode.ofd",
+        "1",
+        "0",
+        "0",
+        "1000",
+        "1000",
+        "打发"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Empty DocID.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment57/publish-reviewed/published/Ofdrw.Cli",
+        "search-source",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/upstream-geometry-control.ofd",
+        "1",
+        "0",
+        "0",
+        "1000",
+        "1000",
+        "打发"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "160",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.pdf",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "160",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/source.pdf",
+        "/tmp/ofdrw-increment57/workflow-final-ordered/pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "originalJavaExecuted": false,
+  "originalUpstreamFixtureRejectedEmptyDocID": true,
+  "upstreamXMLSevenMatches": true,
+  "upstreamControlContainer": "Owned/OFL valid package, original TextObject source geometry unchanged except physical ID/font references; no original font payload copied or rendered.",
+  "renderSmokeDeclaredWordPositions": {
+    "source": {
+      "declaredWordRegionsDarkPixels": [
+        15,
+        24,
+        24,
+        24,
+        24
+      ],
+      "wholePageDarkPixels": 177,
+      "initialArbitraryWholePage200GatePassed": false
+    },
+    "pdftocairo": {
+      "declaredWordRegionsDarkPixels": [
+        19,
+        25,
+        25,
+        25,
+        19
+      ],
+      "wholePageDarkPixels": 191,
+      "initialArbitraryWholePage200GatePassed": false
+    },
+    "pdftoppm": {
+      "declaredWordRegionsDarkPixels": [
+        20,
+        31,
+        31,
+        31,
+        31
+      ],
+      "wholePageDarkPixels": 238,
+      "initialArbitraryWholePage200GatePassed": true
+    }
+  },
+  "initialSmoke200ThresholdRetained": 200,
+  "initialSmokeIsIndependentVisualOracle": false,
+  "sourceEditedMergedPages": [
+    3,
+    4,
+    7
+  ],
+  "sourceFiveIndependentBaselines": [
+    [
+      3,
+      7
+    ],
+    [
+      7,
+      22
+    ],
+    [
+      27,
+      22
+    ],
+    [
+      7,
+      42
+    ],
+    [
+      61,
+      61
+    ]
+  ],
+  "nativeRotateAndMergeStrictZero": true,
+  "PDFOrderedTextFiveKeywordsPerPage": true,
+  "vectorPDFNotPageBitmap": true,
+  "multipleDocumentIdentityPreserved": true,
+  "UnicodeTrimCompatibility": true,
+  "sourceBytesSHA256": "0cf2ad97d1aa1ec94d667ede4727a5742685847d32b874d4faf9eb7999a53194",
+  "scope": "Same complete TextCode Ordinal/nonoverlap selection before region filter; baseline source coordinates and identity, no glyph boxes/cross-code/OCR/redaction. Full visual acceptance remains false."
+}
