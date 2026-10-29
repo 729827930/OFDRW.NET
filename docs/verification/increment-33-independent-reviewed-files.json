@@ -1,0 +1,141 @@
+{
+  "readOnlyStaticReviewFiles": [
+    {
+      "path": "README.md",
+      "bytes": 32385,
+      "sha256": "30799d7167a5e6400436b537d7c51de28cf71c44b09c5444583ffde027dd7a8a"
+    },
+    {
+      "path": "docs/INCREMENT-33.md",
+      "bytes": 8844,
+      "sha256": "3e653aa327cf1d4c15007cfe29520244ec554c6fd2e80eb668db9d0d88bef8c6"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 50492,
+      "sha256": "11f5959bfb301d4451377e243cf9600b855cd5750fd8c668ece468a01a5b301c"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 24312,
+      "sha256": "d57eb5d5ca57a684920cdd3d213b97200b90f2a94c219d9c87537524268f6316"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 25067,
+      "sha256": "3406b7a34c05f9a222ffad6cf6d57dc0283fd3cc8ff0e72945771f05caec9e03"
+    },
+    {
+      "path": "docs/DEPENDENCIES.md",
+      "bytes": 36138,
+      "sha256": "339dc0da747ec958ec3c4140996bedef772fa1c0ba9f10f16a5af4684567b249"
+    },
+    {
+      "path": "docs/UPSTREAM.md",
+      "bytes": 9814,
+      "sha256": "61d566a984a3fca33c799858a292b28b181a996d6b3691aac7c6cb56818e31f5"
+    },
+    {
+      "path": "docs/inventory/migration-status.json",
+      "bytes": 317849,
+      "sha256": "623d900f3a6a352f35b9bc172715da4203be43a11000e2c5873739b86bbba48f"
+    },
+    {
+      "path": "scripts/acceptance_blocks.py",
+      "bytes": 10986,
+      "sha256": "95e9321088d2dceea1dbb7928ed6a6e3e6a5aadb823b902be50ed3fbec80e4f6"
+    },
+    {
+      "path": "scripts/preserve_block_samples.py",
+      "bytes": 6369,
+      "sha256": "e0f62a5451bd4aafaed9129b1f8bd52600f78119f365a511bf82df74683a8d74"
+    },
+    {
+      "path": "artifacts/local-increment-33/recover.py",
+      "bytes": 62354,
+      "sha256": "1ccaf4d18e026cb4bd3a95b235532add6acde0eb1d823a6317876dd4d578e006"
+    },
+    {
+      "path": "artifacts/local-increment-33/finalize-local.py",
+      "bytes": 3277,
+      "sha256": "45c6a0b23129db4c6efb5bb0f1b1aaf9d64f18c52aa58dd8ec1e175972a24cb8"
+    },
+    {
+      "path": "samples/documents/page-blocks/FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "samples/documents/page-blocks/README.md",
+      "bytes": 3306,
+      "sha256": "ee4f50261bf580ebdbd9e3ee90e0e17cc947672c23e7df2f1258942055ed56bf"
+    },
+    {
+      "path": "samples/documents/page-blocks/edited.ofd",
+      "bytes": 101977,
+      "sha256": "d703324de3db284c9833b52fb16321749bb9723936550e608bab6ff66c3a487b"
+    },
+    {
+      "path": "samples/documents/page-blocks/edited.pdf",
+      "bytes": 34737,
+      "sha256": "3b90a793aa1fde25445943c76a3a598afdbe07326349f360396085513611b9b9"
+    },
+    {
+      "path": "samples/documents/page-blocks/manifest.json",
+      "bytes": 1931,
+      "sha256": "2b3163be1b65a27b5e44d416a767a7ac2066d2369bacb610e894a5cb6ca90e34"
+    },
+    {
+      "path": "samples/documents/page-blocks/page-plan.json",
+      "bytes": 472,
+      "sha256": "f385e21ac02b662adc7d8afd721686275f060912118cd9e6110b870738efb45e"
+    },
+    {
+      "path": "samples/documents/page-blocks/preview.png",
+      "bytes": 1871,
+      "sha256": "60062b1117e3f51c8834123ac21107c9cf71b0f42cb6a05de4dfd3d7d1c0138e"
+    },
+    {
+      "path": "samples/documents/page-blocks/second.ofd",
+      "bytes": 99460,
+      "sha256": "b2bfb89f0936c18ec64689fedc2b8d0a3dd1c3fb530c9e4dcec6777dd712a41e"
+    },
+    {
+      "path": "samples/documents/page-blocks/simple.ofd",
+      "bytes": 2489,
+      "sha256": "f39a17ea5f53acabe53db515159136bd02f173a8ab1117fdef7c201fd2c2e053"
+    },
+    {
+      "path": "samples/documents/page-blocks/simple.pdf",
+      "bytes": 3198,
+      "sha256": "fff85d1b7960c3c7324dbe0007f53de75d36f51b7d8e4093990102c107240292"
+    },
+    {
+      "path": "samples/documents/page-blocks/source.ofd",
+      "bytes": 100954,
+      "sha256": "8b42fed7e32af2b09b516b1ec6eac2ab6ff937210e65957571719f82c961e6f3"
+    },
+    {
+      "path": "samples/documents/page-blocks/source.pdf",
+      "bytes": 30931,
+      "sha256": "9b5ace795eb53e3c394477b0f2ee6647757fa1afedbc5ef25c4509d1def82059"
+    }
+  ],
+  "recoveryAndFinalizerNotExecuted": true,
+  "reviewedPolicies": [
+    "Transparent structural DFS, original 4field PageLayer API preserved, finite node/character/model/scene admission",
+    "Partial source mapping only; 114Partial456Pending0Complete and seven Partial/seven Pending modules",
+    "No full visual, GUI/platform/PDFUA/signature or schema parity claims",
+    "Main flat byte equality and rendered centres distinguished from absolute full-page visual parity",
+    "Current cohort provenance explicit; historical receipts remain historical",
+    "Only three original MIT pre-header proof files retained with SHA guards; all other binary/cache trees excluded"
+  ],
+  "recoverAndFinalizeParsedWithoutExecution": true,
+  "currentParentReceiptsObserved": {
+    "tests": 429,
+    "publishedChecks": 23,
+    "blockDriverCommands": 73,
+    "compositeRegressionCommands": 125,
+    "prior32All180RowsAnd8GatesExact": true
+  }
+}

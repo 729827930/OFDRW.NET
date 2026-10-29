@@ -1,0 +1,151 @@
+{
+  "pixelDifferenceCount": 6400,
+  "pixelDifferenceBoundsInclusive": [
+    120,
+    240,
+    199,
+    319
+  ],
+  "nativeImageWorldBoundary": [
+    10,
+    30,
+    20,
+    10
+  ],
+  "pixelScalePerMM": 8,
+  "sampleRow": 280,
+  "samples": [
+    {
+      "x": 80,
+      "awt": [
+        240,
+        30,
+        20
+      ],
+      "native": [
+        240,
+        30,
+        20
+      ]
+    },
+    {
+      "x": 100,
+      "awt": [
+        240,
+        30,
+        20
+      ],
+      "native": [
+        240,
+        30,
+        20
+      ]
+    },
+    {
+      "x": 120,
+      "awt": [
+        239,
+        30,
+        21
+      ],
+      "native": [
+        240,
+        30,
+        20
+      ]
+    },
+    {
+      "x": 140,
+      "awt": [
+        184,
+        43,
+        71
+      ],
+      "native": [
+        240,
+        30,
+        20
+      ]
+    },
+    {
+      "x": 159,
+      "awt": [
+        132,
+        55,
+        118
+      ],
+      "native": [
+        240,
+        30,
+        20
+      ]
+    },
+    {
+      "x": 160,
+      "awt": [
+        129,
+        55,
+        121
+      ],
+      "native": [
+        20,
+        80,
+        220
+      ]
+    },
+    {
+      "x": 180,
+      "awt": [
+        74,
+        68,
+        171
+      ],
+      "native": [
+        20,
+        80,
+        220
+      ]
+    },
+    {
+      "x": 200,
+      "awt": [
+        20,
+        80,
+        220
+      ],
+      "native": [
+        20,
+        80,
+        220
+      ]
+    },
+    {
+      "x": 220,
+      "awt": [
+        20,
+        80,
+        220
+      ],
+      "native": [
+        20,
+        80,
+        220
+      ]
+    },
+    {
+      "x": 239,
+      "awt": [
+        20,
+        80,
+        220
+      ],
+      "native": [
+        20,
+        80,
+        220
+      ]
+    }
+  ],
+  "sourceCauseProved": false,
+  "interpretation": "Observed transition colours are consistent with image sampling/interpolation differences; source cause not newly traced. Grouped/flat Java outputs byte identical. The native-vs-AWT tolerance1 comparison remains false."
+}

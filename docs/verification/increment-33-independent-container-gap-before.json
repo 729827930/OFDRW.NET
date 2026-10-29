@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "cohort": "packaged-release",
+  "cases": [
+    {
+      "case": "layer-ctm",
+      "command": "render-polygons",
+      "exitCode": 0,
+      "outputExists": true,
+      "stderr": ""
+    },
+    {
+      "case": "layer-ctm",
+      "command": "render",
+      "exitCode": 1,
+      "outputExists": false,
+      "stderr": "Unsupported: Unsupported Content/Layer/PageBlock properties.\n"
+    },
+    {
+      "case": "layer-ctm",
+      "command": "convert-pdf",
+      "exitCode": 1,
+      "outputExists": false,
+      "stderr": "Unsupported: PDF export does not support Layer property/child.\n"
+    },
+    {
+      "case": "duplicate-content",
+      "command": "render-polygons",
+      "exitCode": 0,
+      "outputExists": true,
+      "stderr": ""
+    },
+    {
+      "case": "duplicate-content",
+      "command": "render",
+      "exitCode": 1,
+      "outputExists": false,
+      "stderr": "Duplicate page Content.\n"
+    },
+    {
+      "case": "duplicate-content",
+      "command": "convert-pdf",
+      "exitCode": 1,
+      "outputExists": false,
+      "stderr": "Duplicate PDF source Content.\n"
+    }
+  ]
+}

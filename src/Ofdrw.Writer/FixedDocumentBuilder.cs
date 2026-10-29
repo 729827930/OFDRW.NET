@@ -180,12 +180,25 @@ public sealed class FixedPageBuilder
     private readonly Box? physicalBox;
     private PageArea? area;
     private readonly bool isTemplate;
+    private readonly int blockDepth;
     private readonly List<XElement> objects = [];
     private readonly List<TemplateReference> templates = [];
     public OfdId Id { get; }
 
-    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false) =>
-        (this.document, Id, this.layerId, this.physicalBox, this.isTemplate) = (document, id, layerId, physicalBox, isTemplate);
+    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false, int blockDepth = 0) =>
+        (this.document, Id, this.layerId, this.physicalBox, this.isTemplate, this.blockDepth) = (document, id, layerId, physicalBox, isTemplate, blockDepth);
+
+    /// <summary>Add an ordered structural group. Child positions stay in page coordinates;
+    /// the group has no transform/style/opacity or separate resource scope.</summary>
+    public FixedPageBuilder AddBlock(Action<FixedBlockBuilder> content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        if(blockDepth>=PageBlockTree.MaxDepth)throw new InvalidDataException("Writer PageBlock depth exceeds8.");
+        var id=document.NextId();var detached=new FixedPageBuilder(document,id,id,null,true,blockDepth+1);
+        content(new FixedBlockBuilder(detached,id));
+        objects.Add(PageBlock.Create(id,detached.objects).ToXml());
+        return this;
+    }
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
@@ -282,6 +295,21 @@ public sealed class FixedPageBuilder
     }
 
     internal OfdPage Build() => OfdPage.Create(layerId, [], area==null?physicalBox:null, objects, templates, area);
+}
+
+/// <summary>Document-owned builder for an ID-bearing, bounded transparent PageBlock.</summary>
+public sealed class FixedBlockBuilder
+{
+    private readonly FixedPageBuilder page;
+    public OfdId Id { get; }
+    internal FixedBlockBuilder(FixedPageBuilder page,OfdId id)=>(this.page,Id)=(page,id);
+    public FixedBlockBuilder AddBlock(Action<FixedBlockBuilder> content){page.AddBlock(content);return this;}
+    public FixedBlockBuilder AddPath(PathData path,Box boundary,bool stroke=true,bool fill=false,RgbColor? strokeColor=null,RgbColor? fillColor=null,GraphicStyle? style=null,bool evenOdd=false)
+    {page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);return this;}
+    public FixedBlockBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);return this;}
+    public FixedBlockBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null){page.AddImage(image,boundary,style);return this;}
+    public FixedBlockBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null){page.AddComposite(resourceId,boundary,style);return this;}
 }
 
 /// <summary>Document-owned single-level vector content. Children use nominal millimetre coordinates.</summary>

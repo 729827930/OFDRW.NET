@@ -21,9 +21,11 @@ public sealed class OfdPage
     public IReadOnlyList<TextObject> TextObjects { get; }
     public IReadOnlyList<OfdObjectLink> Links { get; }
     public bool HasTemplates => Templates.Count > 0;
+    public PageStructureStatistics Structure { get; }
 
-    private OfdPage(XDocument document)
+    private OfdPage(XDocument document, OfdParsingOptions? parsing = null)
     {
+        Structure = PageBlockTree.MeasurePage(document, !(parsing?.AllowAnonymousPageBlocks ?? true));
         xml = new XDocument(document);
         var root = OfdXml.RequireRoot(xml, "Page");
         Links = OfdObjectLink.ParsePage(xml);
@@ -33,10 +35,12 @@ public sealed class OfdPage
             OfdId.Parse(t.RequireAttribute("TemplateID")), t.Attribute("ZOrder") is { } order ? GraphicXml.ParseLayerType(order.Value, LayerType.Background) : null)).ToArray());
         ResourcePaths = Array.AsReadOnly(root.Elements(OfdXml.Namespace + "PageRes").Select(e => e.Value.Trim()).ToArray());
         var content = root.Element(OfdXml.Namespace + "Content");
-        Layers = Array.AsReadOnly(content?.Elements(OfdXml.Namespace + "Layer").Select(l => new PageLayer(
+        Layers = Array.AsReadOnly(content?.Elements(OfdXml.Namespace + "Layer").Select(l => {
+            var entries = PageBlockTree.Entries(l);
+            return new PageLayer(
             OfdId.Parse(l.RequireAttribute("ID")), GraphicXml.ParseLayerType((string?)l.Attribute("Type"), LayerType.Body),
             l.Attribute("DrawParam") is { } draw ? OfdId.Parse(draw.Value) : null,
-            Array.AsReadOnly(GraphicXml.Flatten(l).Select(e => new GraphicObject(e)).ToArray()))).ToArray() ?? []);
+            Array.AsReadOnly(PageBlockTree.Leaves(entries).ToArray())) { Entries=entries }; }).ToArray() ?? []);
         Objects = Array.AsReadOnly(Layers.SelectMany(l => l.Objects).ToArray());
         TextObjects = Array.AsReadOnly(Objects.Where(o => o.Name == OfdXml.Namespace + "TextObject").Select(o => o.ToXml()).Select(t => new TextObject(
             OfdId.Parse(t.RequireAttribute("ID")), Box.Parse(t.RequireAttribute("Boundary")), OfdId.Parse(t.RequireAttribute("Font")),
@@ -47,7 +51,7 @@ public sealed class OfdPage
                 (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1)).ToArray());
     }
 
-    public static OfdPage Parse(XDocument document) => new(document);
+    public static OfdPage Parse(XDocument document, OfdParsingOptions? parsing = null) => new(document,parsing);
 
     public static OfdPage Create(OfdId layerId, IEnumerable<TextObject> textObjects, Box? physicalBox = null,
         IEnumerable<XElement>? additionalObjects = null, IEnumerable<TemplateReference>? templates = null, PageArea? pageArea = null)
@@ -73,7 +77,16 @@ public sealed class OfdPage
                     c.DeltaY is null ? null : new XAttribute("DeltaY", c.DeltaY), c.Text))));
             text.Style?.Apply(layer.Elements().Last());
         }
-        if (additionalObjects is not null) layer.Add(additionalObjects.Select(e => new XElement(e)));
+        if (additionalObjects is not null)
+        {
+            long nodes=1,characters=128;
+            foreach(var item in additionalObjects)
+            {
+                var cost=PageBlockTree.Measure(item);nodes+=cost.XmlNodes;characters+=cost.Characters;
+                if(nodes>PageBlockTree.MaxXmlNodes||characters>PageBlockTree.MaxCharacters)throw new InvalidDataException("Page writer additional XML budget exceeded before cloning.");
+                layer.Add(new XElement(item));
+            }
+        }
         return new OfdPage(OfdXml.Document(OfdXml.Element("Page",
             pageArea?.ToElement("Area") ?? (physicalBox is null ? null : OfdXml.Element("Area", OfdXml.Element("PhysicalBox", physicalBox))),
             templates?.Select(t => OfdXml.Element("Template", new XAttribute("TemplateID", t.Id), t.Order is null ? null : new XAttribute("ZOrder", t.Order))),

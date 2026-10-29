@@ -153,7 +153,7 @@ public sealed partial class OfdReader
             {
                 var items=item.Vector==null?new[]{item.Owner}:item.Vector.Expand(item.Owner,item.Source.Layer.DrawParameter);
                 // Unique snapshots per placement keep rasterizer stroke/clip caches instance-local.
-                result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(items.ToArray())},CompositeOwnerId=item.Vector==null?null:item.Owner.Id,CompositeResourceId=item.Vector==null?null:item.Owner.ResourceId});
+                result.Add(item.Source with{Layer=item.Source.Layer with{Objects=Array.AsReadOnly(items.ToArray()),Entries=null},CompositeOwnerId=item.Vector==null?null:item.Owner.Id,CompositeResourceId=item.Vector==null?null:item.Owner.ResourceId});
             }
             cached=result.AsReadOnly();compositeScenes.Add(key,cached);return cached;
         }

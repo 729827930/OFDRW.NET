@@ -177,12 +177,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             if(reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)>=limits.MaxResources)throw new InvalidDataException("Appearance RGB resource count limit exceeded.");
             rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
         }
-        var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
+        var anyPageBlocks=false;var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
         var navigation=new NavigationCollector();var links=new ObjectLinkCollector(navigation);var linkedPages=new List<(string Path,XDocument Page,long Reservation)>();if(attachmentDocuments!=null)foreach(var source in attachmentDocuments)navigation.Register(source.Reader,source.DocumentIndex);
         foreach(var source in imports)navigation.Register(source.Reader,source.Document);
         foreach(var page in pages)
         {
-            var content=OfdXml.Element("Content");var pageLinkSources=new List<(OfdId Id,OfdReader Reader,int Document,OfdDestination Destination)>();var pageAnnotations=new List<AnnotationAppearance>();
+            var content=OfdXml.Element("Content");var pageLinkSources=new List<(OfdId Id,OfdReader Reader,int Document,OfdDestination Destination)>();var pageAnnotations=new List<AnnotationAppearance>();var pageBlocks=0;
             foreach(var piece in page.Pieces)
             {
                 var originalLinks=piece.Reader.GetPageLinks(piece.Number,piece.Document);var originalObjects=piece.Reader.GetPage(piece.Number,piece.Document).Objects;
@@ -195,6 +195,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                 {
                     // Fixed common Type preserves whole-source scene order after Reader's Type sort.
                     var layer=OfdXml.Element("Layer",new XAttribute("ID",Next()),new XAttribute("Type","Body"),source.Layer.DrawParameter is{}dp?new XAttribute("DrawParam",dp):null);
+                    var grouped=source.Layer.Entries?.Any(e=>e.Block!=null)==true;
+                    var transformed=grouped?new Queue<XElement>():null;
                     foreach(var graphic in source.Layer.Objects)
                     {
                         var xml=graphic.ToXml();expandedNodes+=xml.DescendantsAndSelf().LongCount()+piece.Viewports.Count*4L+1;if(expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition expanded XML node limit exceeded.");
@@ -228,7 +230,22 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                                 region=physical.Links.Single(l=>l.ObjectId==link.ObjectId).Region!;
                             }
                             xml.Add(OfdObjectLink.Actions(new(link.Destination),region));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));
-                        }layer.Add(xml);
+                        }if(transformed==null)layer.Add(xml);else transformed.Enqueue(xml);
+                    }
+                    if(transformed!=null)
+                    {
+                        void Emit(IEnumerable<PageBlockEntry> entries,XElement parent)
+                        {
+                            foreach(var entry in entries)
+                                if(entry.Block is{}block)
+                                {
+                                    if(++pageBlocks>PageBlockTree.MaxBlocks||++expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition PageBlock/XML budget exceeded before cloning.");
+                                    anyPageBlocks=true;var group=OfdXml.Element("PageBlock",new XAttribute("ID",Next()));parent.Add(group);Emit(block.Entries,group);
+                                }
+                                else parent.Add(transformed.Dequeue());
+                        }
+                        Emit(source.Layer.Entries!,layer);
+                        if(transformed.Count!=0)throw new InvalidDataException("Composition PageBlock/leaf order differs.");
                     }
                     content.Add(layer);
                 }
@@ -257,7 +274,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations,attachments:attachmentIndex,navigation:nav).ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
-        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);if(reader.GetResources().Resources.Any(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))OfdMerger.ValidateCompositeOutput(result);return result;
+        AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);if(reader.GetResources().Resources.Any(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))OfdMerger.ValidateCompositeOutput(result);if(anyPageBlocks)OfdMerger.ValidateStructureOutput(result);return result;
     }
     private static Box Translate(Box box,AffineMatrix world)=>new(box.X+world.E,box.Y+world.F,box.Width,box.Height);
     private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world,bool explicitRegion=false)

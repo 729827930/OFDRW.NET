@@ -1,0 +1,56 @@
+{
+  "phase": 33,
+  "status": "Complete targeted final guarded runtime review; supported bounded structural subset has no outstanding finding. Copied-root preservation replay passed.",
+  "productGitMutations": false,
+  "ownApiAssertions": 323,
+  "ownPdfFontToolsMatrixPixelAssertions": 98,
+  "maxBaselineErrorMm": 7.105427357601002e-15,
+  "actualJavaPdfBoxFiles": 6,
+  "sameInputLegacyGroupRefusalCommands": 9,
+  "actualNestedMergeCommands": 5,
+  "sampleApphostEquivalentCommands": 9,
+  "sampleOutputsExact": 8,
+  "fullLibraryVisualAcceptancePassed": false,
+  "findings": [
+    {
+      "id": "LEGACY-POLYGON-GROUP-ATTRS",
+      "status": "fixed_verified",
+      "before": "legacy-block-findings.json",
+      "after": "legacy-fixed.json"
+    },
+    {
+      "id": "DRAFT-COMMENT-PI-BUDGET",
+      "status": "fixed_verified",
+      "beforeSource": "probe-source/PageBlocks-comment-budget-before.cs.txt",
+      "after": "runtime/api-checks.json"
+    },
+    {
+      "id": "PROGRAMMATIC-DECLARATION-BUDGET",
+      "status": "root_found_fixed_verified",
+      "before": "header-before.json",
+      "after": "header-guarded.json",
+      "sameProbeReplay": "delivery-replay.json"
+    },
+    {
+      "id": "POLYGON-CONTAINER-PREFLIGHT",
+      "status": "fixed_verified",
+      "evidence": "container-gap-before.json",
+      "description": "Polygon succeeds for unsupported Layer CTM and duplicate Content hiding malformed second PageBlock; Native/PDF refuse.",
+      "after": "guarded-replay.json"
+    }
+  ],
+  "old32FailuresRetained": true,
+  "noGuiWindowsMacOSPdfUaWholeSchemaOrJavaRasterParityClaim": true,
+  "finalCohort": "packaged-guarded/published",
+  "guardedReplay": "guarded-replay.json",
+  "fullStandaloneSuiteIndependentlyRerun": false,
+  "parentSuiteEvidence": {
+    "path": "packaged-guarded/tests.xml",
+    "tests": {
+      "name": "Ofdrw.Foundation",
+      "tests": "429",
+      "failures": "0",
+      "time": "16.283338"
+    }
+  }
+}

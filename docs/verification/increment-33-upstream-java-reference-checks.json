@@ -1,0 +1,381 @@
+{
+  "diagnosticCompleted": true,
+  "allChecksPassed": false,
+  "checks": [
+    {
+      "name": "Java constructors/addPageBlock accept absent parent and child IDs",
+      "passed": true,
+      "detail": "Permissive model behavior; standard PageBlock element ID is required."
+    },
+    {
+      "name": "Java unknown child omitted by getPageBlocks",
+      "passed": true,
+      "detail": "Observed discrepancy from .NET visible-unknown snapshots; not full parity."
+    },
+    {
+      "name": "Rich nested input has two host pages",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested host recursive ordered kinds/IDs match independent XML",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Template two groups preserve exact recursive order/IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Host nested TextCode extraction returns CJK then empty page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Flattened input model and text match independent XML",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Nested and flat host leaf order/kinds/IDs agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reusable vector original model has expected path ID5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual template/vector text present but excluded from Java host extraction",
+      "passed": true,
+      "detail": {
+        "scope": "ContentExtractor.getPageContent only; not .NET GetPageTextWithTemplates or rendering."
+      }
+    },
+    {
+      "name": "Fresh empty-PATH no-font CLI output has no font declarations and two grouped pages",
+      "passed": true,
+      "detail": {
+        "fonts": 0,
+        "hostGroups": 4,
+        "font": null
+      }
+    },
+    {
+      "name": "Native nested and independently flattened no-font buffers agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Java AWT nested and flat buffers agree",
+      "passed": true,
+      "detail": [
+        {
+          "page": 1,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 109,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "52a23f31040daf8112ec61589a866288a23359609db6f56e1473b029c9f3331d",
+          "expectedTolerance": 1,
+          "passedNativeComparison": false
+        },
+        {
+          "page": 2,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        }
+      ]
+    },
+    {
+      "name": "Java PDFBOX nested and flat buffers agree",
+      "passed": true,
+      "detail": [
+        {
+          "page": 1,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        },
+        {
+          "page": 2,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        }
+      ]
+    },
+    {
+      "name": "Bounded no-font old Java backend buffers match native tolerance1",
+      "passed": false,
+      "detail": {
+        "knownDisagreementsPreservedFalse": true,
+        "backends": [
+          {
+            "backend": "awt",
+            "pages": [
+              {
+                "page": 1,
+                "size": [
+                  800,
+                  640
+                ],
+                "nestedVsFlatByteExact": true,
+                "maxChannelErrorVsNative": 109,
+                "sameSizeAsNative": true,
+                "RGBSHA256": "52a23f31040daf8112ec61589a866288a23359609db6f56e1473b029c9f3331d",
+                "expectedTolerance": 1,
+                "passedNativeComparison": false
+              },
+              {
+                "page": 2,
+                "size": [
+                  800,
+                  640
+                ],
+                "nestedVsFlatByteExact": true,
+                "maxChannelErrorVsNative": 0,
+                "sameSizeAsNative": true,
+                "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+                "expectedTolerance": 1,
+                "passedNativeComparison": true
+              }
+            ]
+          },
+          {
+            "backend": "pdfbox",
+            "pages": [
+              {
+                "page": 1,
+                "size": [
+                  800,
+                  640
+                ],
+                "nestedVsFlatByteExact": true,
+                "maxChannelErrorVsNative": 0,
+                "sameSizeAsNative": true,
+                "RGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0",
+                "expectedTolerance": 1,
+                "passedNativeComparison": true
+              },
+              {
+                "page": 2,
+                "size": [
+                  800,
+                  640
+                ],
+                "nestedVsFlatByteExact": true,
+                "maxChannelErrorVsNative": 0,
+                "sameSizeAsNative": true,
+                "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+                "expectedTolerance": 1,
+                "passedNativeComparison": true
+              }
+            ]
+          }
+        ],
+        "notClaimed": "CJK/CFF, composite wrapper coordinates/alpha, Region getters, full rendering parity."
+      }
+    }
+  ],
+  "renderObservations": [
+    {
+      "backend": "awt",
+      "pages": [
+        {
+          "page": 1,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 109,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "52a23f31040daf8112ec61589a866288a23359609db6f56e1473b029c9f3331d",
+          "expectedTolerance": 1,
+          "passedNativeComparison": false
+        },
+        {
+          "page": 2,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        }
+      ]
+    },
+    {
+      "backend": "pdfbox",
+      "pages": [
+        {
+          "page": 1,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "b087f0a69e696a51847bc96358b2e2b6fdc26ef3b666c411567e337eed4527e0",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        },
+        {
+          "page": 2,
+          "size": [
+            800,
+            640
+          ],
+          "nestedVsFlatByteExact": true,
+          "maxChannelErrorVsNative": 0,
+          "sameSizeAsNative": true,
+          "RGBSHA256": "397c8dd90dc288cc76e3873cd063a4cbfb0cca2909ec151b390fdecd78f4b6d2",
+          "expectedTolerance": 1,
+          "passedNativeComparison": true
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-home",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/PageBlockReference.java",
+        "model",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/assets/block-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/assets/block-flat.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/scope-extraction.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "CONSTRUCTOR\ttrue\t1\ttrue\nUNKNOWN\t2\t1\nPAGES\tblock-source.ofd\t2\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0\tPageBlock\t13\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/0\tPathObject\t14\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/1\tPageBlock\t15\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/1/0\tImageObject\t16\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/1/1\tTextObject\t17\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/1/2\tCompositeObject\t18\nTREE\tblock-source.ofd\tPAGE1\tLayer0/0/2\tPageBlock\t19\nTEXT\tblock-source.ofd\t1\t5Lit5paH5rWL6K+V\nTREE\tblock-source.ofd\tPAGE2\tLayer0/0\tPageBlock\t22\nTREE\tblock-source.ofd\tPAGE2\tLayer0/0/0\tPathObject\t23\nTEXT\tblock-source.ofd\t2\t\nTREE\tblock-source.ofd\tTEMPLATE6\tLayer0/0\tPageBlock\t8\nTREE\tblock-source.ofd\tTEMPLATE6\tLayer0/0/0\tPageBlock\t9\nTREE\tblock-source.ofd\tTEMPLATE6\tLayer0/0/0/0\tPathObject\t10\nTREE\tblock-source.ofd\tVECTOR3\tContent/0\tPathObject\t5\nPAGES\tblock-flat.ofd\t2\nTREE\tblock-flat.ofd\tPAGE1\tLayer0/0\tPathObject\t14\nTREE\tblock-flat.ofd\tPAGE1\tLayer0/1\tImageObject\t16\nTREE\tblock-flat.ofd\tPAGE1\tLayer0/2\tTextObject\t17\nTREE\tblock-flat.ofd\tPAGE1\tLayer0/3\tCompositeObject\t18\nTEXT\tblock-flat.ofd\t1\t5Lit5paH5rWL6K+V\nTREE\tblock-flat.ofd\tPAGE2\tLayer0/0\tPathObject\t23\nTEXT\tblock-flat.ofd\t2\t\nTREE\tblock-flat.ofd\tTEMPLATE6\tLayer0/0\tPathObject\t10\nTREE\tblock-flat.ofd\tVECTOR3\tContent/0\tPathObject\t5\nPAGES\tscope-extraction.ofd\t2\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0\tPageBlock\t13\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/0\tPathObject\t14\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/1\tPageBlock\t15\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/1/0\tImageObject\t16\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/1/1\tTextObject\t17\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/1/2\tCompositeObject\t18\nTREE\tscope-extraction.ofd\tPAGE1\tLayer0/0/2\tPageBlock\t19\nTEXT\tscope-extraction.ofd\t1\t5Lit5paH5rWL6K+V\nTREE\tscope-extraction.ofd\tPAGE2\tLayer0/0\tPageBlock\t22\nTREE\tscope-extraction.ofd\tPAGE2\tLayer0/0/0\tPathObject\t23\nTEXT\tscope-extraction.ofd\t2\t\nTREE\tscope-extraction.ofd\tTEMPLATE6\tLayer0/0\tPageBlock\t8\nTREE\tscope-extraction.ofd\tTEMPLATE6\tLayer0/0/0\tPageBlock\t9\nTREE\tscope-extraction.ofd\tTEMPLATE6\tLayer0/0/0/0\tPathObject\t10\nTREE\tscope-extraction.ofd\tTEMPLATE6\tLayer0/1\tPageBlock\t9997\nTREE\tscope-extraction.ofd\tTEMPLATE6\tLayer0/1/0\tTextObject\t9998\nTREE\tscope-extraction.ofd\tVECTOR3\tContent/0\tTextObject\t9996\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+        "create-block-sample",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-1.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-1.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-2.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-block-native-2.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd",
+        "1",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-1.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-1.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd",
+        "2",
+        "800",
+        "640",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-2.png"
+      ],
+      "exitCode": 0,
+      "stdout": "Rendered /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference/no-font-flat-native-2.png\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.awt.headless=true",
+        "-Djava.io.tmpdir=/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-tmp",
+        "-Duser.home=/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-home",
+        "--class-path",
+        "/workspace/OFDRW.NET/artifacts/local-increment-31/upstream/pdfbox-reference-classes:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/classes:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcpkix-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcprov-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/bcutil-jdk18on-1.85.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-compress-1.28.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/commons-io-2.16.1.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/dom4j-2.1.4.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jaxen-1.2.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/jbig2-imageio-3.0.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/slf4j-api-1.7.36.jar:/workspace/OFDRW.NET/artifacts/local-increment-12/tools/java/lib/zip4j-2.11.3.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-lang3-3.18.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/commons-logging-1.2.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/fontbox-2.0.27.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/independent/awt-tools/lib/ujmp-core-0.3.0.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/commons-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/io-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/kernel-7.2.6.jar:/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/lib/pdfbox-2.0.27.jar",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/PageBlockReference.java",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/java-reference",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-flat.ofd"
+      ],
+      "exitCode": 0,
+      "stdout": "RENDER\tno-font-block\tAWT\tOK\tFONT_CACHE=0\nRENDER\tno-font-block\tPDFBOX\tOK\nRENDER\tno-font-flat\tAWT\tOK\tFONT_CACHE=0\nRENDER\tno-font-flat\tPDFBOX\tOK\n",
+      "stderr": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nOct 29, 2026 3:19:53 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider loadDiskCache\nWARNING: New fonts found, font cache will be re-built\nOct 29, 2026 3:19:53 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider <init>\nWARNING: Building on-disk font cache, this may take a while\nOct 29, 2026 3:19:54 AM org.apache.pdfbox.pdmodel.font.FileSystemFontProvider <init>\nWARNING: Finished building on-disk font cache, found 485 fonts\nOct 29, 2026 3:19:54 AM org.apache.pdfbox.pdmodel.font.PDType1Font <init>\nWARNING: Using fallback font LiberationSans for base font Symbol\nOct 29, 2026 3:19:54 AM org.apache.pdfbox.pdmodel.font.PDType1Font <init>\nWARNING: Using fallback font LiberationSans for base font ZapfDingbats\n"
+    }
+  ],
+  "javaScope": "Existing audited pinned classes and jars; source launcher own adapter only. No new downloads/patches.",
+  "CJKRichFixtureRendered": false,
+  "allLibraryVisualAcceptancePassed": false,
+  "normativeID": "Standard PageBlock element ID required; actual Java constructor/getter accepts anonymous groups.",
+  "perMaskMappingProved": false
+}

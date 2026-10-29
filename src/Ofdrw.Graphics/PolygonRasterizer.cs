@@ -18,7 +18,10 @@ public static class PolygonRasterizer
         var host = reader.GetPage(pageNumber, documentIndex);
         foreach (var path in host.Templates.Select(t => reader.GetTemplatePath(t.Id, documentIndex)).Append(reader.GetPagePath(pageNumber, documentIndex)).Distinct())
         {
-            var content = reader.ReadXmlPart(path).Root?.Element(OfdXml.Namespace + "Content");
+            var root=reader.ReadXmlPart(path).Root!;
+            if(root.Attributes().Any(a=>!a.IsNamespaceDeclaration)||root.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("Area"or"Template"or"PageRes"or"Content")))throw new NotSupportedException("Polygon preview cannot interpret unknown Page properties.");
+            if(root.Elements(OfdXml.Namespace+"Content").Take(2).Count()>1)throw new InvalidDataException("Duplicate page Content.");
+            var content = root.Element(OfdXml.Namespace + "Content");
             if (content?.Elements().Any(e => e.Name != OfdXml.Namespace + "Layer") == true) throw new NotSupportedException("Polygon preview cannot interpret unknown page Content children.");
         }
         var fills = new List<Fill>(); long vertices = 0;

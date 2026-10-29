@@ -1,0 +1,7 @@
+{
+  "productFailure": false,
+  "initialError": "Top-level comment/PI control was prepended before an existing XMLdeclaration; XML parser correctly rejected declaration position before quota validator",
+  "corrected": "Removed optional mid-document declaration, preserving comment/PI payload and all intended limits",
+  "beforeLog": "api-run-initial.log",
+  "beforeInputs": "fixtures-initial"
+}

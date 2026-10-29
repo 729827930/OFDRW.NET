@@ -8,7 +8,8 @@ public sealed record OfdParsingOptions
 {
     public bool AllowNonPaddedDates { get; init; } = true;
     public bool AllowLegacyNamespace { get; init; }
-    public static OfdParsingOptions Strict => new() { AllowNonPaddedDates = false };
+    public bool AllowAnonymousPageBlocks { get; init; } = true;
+    public static OfdParsingOptions Strict => new() { AllowNonPaddedDates = false, AllowAnonymousPageBlocks = false };
     public const string LegacyNamespace = "http://www.ofdspec.org";
 
     public XDocument NormalizeNamespaces(XDocument document)

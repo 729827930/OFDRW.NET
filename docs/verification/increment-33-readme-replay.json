@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "publishedCohort": "packaged-guarded",
+  "calls": [
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- inspect-blocks samples/documents/page-blocks/source.ofd --strict-blocks",
+      "actualArgs": [
+        "inspect-blocks",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/source.ofd",
+        "--strict-blocks"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf samples/documents/page-blocks/source.ofd new-source.pdf --flatten-annotations --embed-attachments",
+      "actualArgs": [
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/source.ofd",
+        "new-source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- edit-ofd samples/documents/page-blocks/page-plan.json new-edited.ofd samples/documents/page-blocks/source.ofd",
+      "actualArgs": [
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/page-plan.json",
+        "new-edited.ofd",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/source.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf new-edited.ofd new-edited.pdf --flatten-annotations --embed-attachments",
+      "actualArgs": [
+        "convert-pdf",
+        "new-edited.ofd",
+        "new-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- merge-ofd new-merged.ofd samples/documents/page-blocks/source.ofd samples/documents/page-blocks/second.ofd",
+      "actualArgs": [
+        "merge-ofd",
+        "new-merged.ofd",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/source.ofd",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/second.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf new-merged.ofd new-merged.pdf --flatten-annotations --embed-attachments",
+      "actualArgs": [
+        "convert-pdf",
+        "new-merged.ofd",
+        "new-merged.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- create-block-sample new-simple.ofd",
+      "actualArgs": [
+        "create-block-sample",
+        "new-simple.ofd"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf new-simple.ofd new-simple.pdf",
+      "actualArgs": [
+        "convert-pdf",
+        "new-simple.ofd",
+        "new-simple.pdf"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "literalCommand": "dotnet run --project samples/Ofdrw.Cli -c Release -- render samples/documents/page-blocks/source.ofd 1 300 240 new-preview.png",
+      "actualArgs": [
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/page-blocks/source.ofd",
+        "1",
+        "300",
+        "240",
+        "new-preview.png"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "allEightOutputBytesExact": true,
+  "outputSHA256": {
+    "new-source.pdf": "9b5ace795eb53e3c394477b0f2ee6647757fa1afedbc5ef25c4509d1def82059",
+    "new-edited.ofd": "d703324de3db284c9833b52fb16321749bb9723936550e608bab6ff66c3a487b",
+    "new-edited.pdf": "3b90a793aa1fde25445943c76a3a598afdbe07326349f360396085513611b9b9",
+    "new-merged.ofd": "889ad611ceabd6441493c45e9b3a86b39a259cc090a9d7351a7c890ccdc007c8",
+    "new-merged.pdf": "f387d786dec0188cee7408107b207e8acdcf073520305ebc7a539686a5af447f",
+    "new-simple.ofd": "f39a17ea5f53acabe53db515159136bd02f173a8ab1117fdef7c201fd2c2e053",
+    "new-simple.pdf": "fff85d1b7960c3c7324dbe0007f53de75d36f51b7d8e4093990102c107240292",
+    "new-preview.png": "60062b1117e3f51c8834123ac21107c9cf71b0f42cb6a05de4dfd3d7d1c0138e"
+  }
+}

@@ -1,0 +1,1979 @@
+{
+  "passed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "windowsTested": false,
+  "macosTested": false,
+  "guiClickTested": false,
+  "checks": [
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli"
+      ],
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stderr": "Usage: create-block-sample <new.ofd> [caller-licensed-font] | inspect-blocks <input.ofd> [document] [--strict-blocks] | create-composite <new.ofd> [caller-licensed-font] | inspect-composites <input.ofd> [document] | inspect-templates <input.ofd> [document] | inspect-links <input.ofd> [document] | edit-links <plan.json> <new.ofd> <input.ofd> | inspect-navigation <input.ofd> [document] | edit-navigation <plan.json> <new.ofd> <input.ofd> | inspect-attachments <input.ofd> [document] | extract-attachment <input.ofd> <id> <new.file> [document] | edit-attachments <plan.json> <new.ofd> <input.ofd> [explicit-payload ...] | inspect-annots <input.ofd> | edit-annots <plan.json> <new.ofd> <input.ofd> [explicit-image.png ...] | inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> [--flatten-annotations] [--embed-attachments] | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "create-composite"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "create-composite output.ofd [caller-licensed-font]\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "inspect-composites input.ofd [zero-based-document]\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "0"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "1"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/missing-glyph.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/assets/synthetic.ttf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Caller font lacks the requested Chinese sample glyphs.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created-no-font.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created-no-font.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created-no-font.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "1",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.ofd",
+        "1",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-source-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "2",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.ofd",
+        "2",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-source-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "3",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.ofd",
+        "3",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-source.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-source-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/page-plan.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.ofd",
+        "1",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.ofd",
+        "1",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited-1-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-edited-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-edited-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-edited-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-edited-1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.ofd",
+        "3",
+        "300",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.ofd",
+        "3",
+        "300",
+        "360",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited-3-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "360",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-edited-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "360",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-edited-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "360",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-edited-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "3",
+        "-l",
+        "3",
+        "-singlefile",
+        "-scale-to-x",
+        "300",
+        "-scale-to-y",
+        "360",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-edited-3"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.ofd",
+        "4",
+        "330",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.ofd",
+        "4",
+        "330",
+        "270",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited-4-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "330",
+        "-scale-to-y",
+        "270",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-edited-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "330",
+        "-scale-to-y",
+        "270",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-edited-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "330",
+        "-scale-to-y",
+        "270",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-edited-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "4",
+        "-l",
+        "4",
+        "-singlefile",
+        "-scale-to-x",
+        "330",
+        "-scale-to-y",
+        "270",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-edited.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-edited-4"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/second.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdfdetach",
+        "-saveall",
+        "-o",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged-detached",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/merged.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped.ofd",
+        "2",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped.ofd",
+        "2",
+        "360",
+        "300",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped-2-native.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-clipped-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftoppm-flat-clipped-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/clipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-clipped-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "pdftocairo",
+        "-f",
+        "2",
+        "-l",
+        "2",
+        "-singlefile",
+        "-scale-to-x",
+        "360",
+        "-scale-to-y",
+        "300",
+        "-png",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/flat-clipped.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/pdftocairo-flat-clipped-2"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-zero.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite nominal dimensions require0.01..5000mm.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-zero.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite nominal dimensions require0.01..5000mm.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-zero.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite nominal dimensions require0.01..5000mm.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-nan.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid OFD number: NaN.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-nan.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid OFD number: NaN.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-nan.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid OFD number: NaN.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-thumb.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-thumb.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-thumb.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-substitute.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-substitute.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-substitute.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-singular.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite child CTM must be bounded and nonsingular.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-singular.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite child CTM must be bounded and nonsingular.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-singular.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite child CTM must be bounded and nonsingular.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-font-kind.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-font-kind.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-font-kind.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-image-kind.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-image-kind.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-image-kind.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite dependency has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/duplicate-child-id.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite documents require document-unique numeric definition IDs; shadowed/colliding IDs are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/duplicate-child-id.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite documents require document-unique numeric definition IDs; shadowed/colliding IDs are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/duplicate-child-id.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite documents require document-unique numeric definition IDs; shadowed/colliding IDs are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-foreign.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-foreign.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/unit-foreign.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/nested-self-cycle.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/nested-self-cycle.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/nested-self-cycle.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-action.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-action.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/child-action.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha-zero.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha-zero.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-alpha-zero.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite group opacity is unsupported; wrapper Alpha must be255.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-skew.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-skew.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-skew.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-singular.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-singular.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-singular.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite wrapper CTM must be bounded nonsingular and axis-preserving.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-missing-resource.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-missing-resource.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-missing-resource.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-wrong-kind.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite ResourceID has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-wrong-kind.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite ResourceID has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-wrong-kind.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Composite ResourceID has the wrong resource kind.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-style.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-style.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/wrapper-style.ofd",
+        "1",
+        "120",
+        "100",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/no.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "create-composite",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created.ofd",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/created.ofd' already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/source.pdf",
+        "--flatten-annotations",
+        "--embed-attachments"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "inspect-composites",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget-2.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget-copy-2.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged-guarded/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget-3.json",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget-copy-3.ofd",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/composites-verified/budget.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Reader aggregate composite instance/object/XML expansion budget exceeded before cloning.\n"
+    }
+  ],
+  "pdfs": {
+    "source": {
+      "pages": 3,
+      "templateDefinitions": 1,
+      "links": 3,
+      "explicitRegions": 0,
+      "attachments": 2,
+      "namedTargets": 1,
+      "maxRectangleErrorPoints": 0
+    },
+    "edited": {
+      "pages": 4,
+      "templateDefinitions": 0,
+      "links": 5,
+      "explicitRegions": 0,
+      "attachments": 2,
+      "namedTargets": 1,
+      "maxRectangleErrorPoints": 0
+    },
+    "merged": {
+      "pages": 6,
+      "templateDefinitions": 2,
+      "links": 6,
+      "explicitRegions": 0,
+      "attachments": 4,
+      "namedTargets": 2,
+      "maxRectangleErrorPoints": 0
+    }
+  },
+  "sourceBaselines": [
+    [
+      [
+        17.0,
+        26.0
+      ]
+    ],
+    [
+      [
+        17.0,
+        26.0
+      ],
+      [
+        67.0,
+        36.000000000000014
+      ],
+      [
+        17.0,
+        26.0
+      ]
+    ],
+    [
+      [
+        48.50000000000001,
+        18.0
+      ]
+    ]
+  ],
+  "sourceFlatControlExpandedChildren": 9,
+  "sourcePixels": [
+    {
+      "page": 1,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 2,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 2,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 3,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 3,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    }
+  ],
+  "editedBaselines": [
+    [
+      [
+        17.0,
+        26.0
+      ],
+      [
+        67.0,
+        36.000000000000014
+      ],
+      [
+        17.0,
+        26.0
+      ]
+    ],
+    [
+      [
+        17.0,
+        26.0
+      ],
+      [
+        67.0,
+        36.000000000000014
+      ],
+      [
+        17.0,
+        26.0
+      ]
+    ],
+    [
+      [
+        74.0,
+        16.999999999999986
+      ]
+    ],
+    [
+      [
+        48.500000000000014,
+        17.999999999999986
+      ]
+    ]
+  ],
+  "editedPixels": [
+    {
+      "page": 1,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 1,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 3,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 3,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 4,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 4,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    }
+  ],
+  "clippedPixels": [
+    {
+      "page": 2,
+      "renderer": "pdftoppm",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    },
+    {
+      "page": 2,
+      "renderer": "pdftocairo",
+      "maxChannel": 0,
+      "tolerance": 1,
+      "passed": true
+    }
+  ],
+  "functionalAcceptancePassed": true,
+  "independentFractionFlatControl": true,
+  "noBoundaryAutoFit": true,
+  "documentUniqueIdsAndFreshMergeChildren": true,
+  "plainOutputCompositeBudgetRefusal": true,
+  "groupOpacityAndUnsupportedInputsRefused": true,
+  "externalActionsNotExecuted": true,
+  "oldVisualFailuresUnchanged": true,
+  "rootFlatControlPixelsPassed": true
+}

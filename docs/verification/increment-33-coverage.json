@@ -1,0 +1,20 @@
+{
+  "pinnedUpstream": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "topLevelModules": 14,
+  "moduleStatus": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "mainJavaSourceFiles": 570,
+  "sourceFileStatus": {
+    "Partial": 114,
+    "Pending": 456,
+    "Complete": 0
+  },
+  "newPartialSources": [
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java",
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/PageBlockType.java"
+  ],
+  "unit": "Java main-source-file bounded-behavior mapping, not API/function/module completion percentage"
+}

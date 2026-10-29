@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "original32PixelRowsAll180ByteHashesAndValuesUnchanged": true,
+  "originalFourSplashPassed": false,
+  "originalPDFSHA256": "129d03393770de7ca2534b5e0cfe29ab6a25f85e05d2cce41552982827036335",
+  "runtimeFixForIncrement32": false,
+  "stage33RuntimeSourceChangesPresent": true,
+  "scope": "Frozen32PDF/pixel arrays only; not a runtime binary/source identity claim."
+}

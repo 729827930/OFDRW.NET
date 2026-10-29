@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "onlyThreeFilesRequired": true,
+  "beforeCounterexampleStillAccepted": {
+    "accepted": true,
+    "declaredEncodingCharacters": 8388609,
+    "countedCharacters": 288
+  },
+  "files": [
+    {
+      "path": "api-before-header-bin/Ofdrw.Core.dll",
+      "bytes": 221184,
+      "sha256": "2ddf0a85d1589750ddd1b4a36b6f9d500ef5045118e8c148be676fa38af47e32"
+    },
+    {
+      "path": "api-before-header-bin/HeaderProbe.dll",
+      "bytes": 7680,
+      "sha256": "88cd37134b77002c545d0b065078a7975682a7f5cec108e0b7bd9accf306ef8f"
+    },
+    {
+      "path": "api-before-header-bin/HeaderProbe.runtimeconfig.json",
+      "bytes": 330,
+      "sha256": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f"
+    }
+  ],
+  "source": "probe-source/HeaderProbe.cs",
+  "after": "header-guarded.json"
+}

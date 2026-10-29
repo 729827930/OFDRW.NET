@@ -81,12 +81,22 @@ public sealed partial class OfdReader : IDisposable
     private OfdPage LoadPage(string path)
     {
         EnsureOpen();
+        path=CanonicalPartPath(path);
         if (pages.TryGetValue(path, out var cached)) return cached;
+        if(pageFailures.TryGetValue(path,out var failure))failure.Throw();
+        if(pages.Count+pageFailures.Count>=2048)throw new InvalidDataException("Reader physical page/template model admission exceeds2048.");
+        try
+        {
         var length=package.GetPartLength(path);if(length>128*1024*1024-pageModelInputBytes)throw new InvalidDataException("Reader cumulative page model XML input exceeds128MiB.");pageModelInputBytes+=length;
-        var xml=ReadXmlPart(path);var pending=PreflightObjectLinks(xml);var page = OfdPage.Parse(xml);
+        var input=package.ReadXml(path);PageBlockTree.PreflightXml(input);
+        var xml=parsing.NormalizeNamespaces(input);var pending=PreflightObjectLinks(xml);
+        ChargePageStructure(PageBlockTree.MeasurePage(xml,!parsing.AllowAnonymousPageBlocks));
+        var page = OfdPage.Parse(xml,parsing);
         if(pending>0){physicalLinkedPages++;physicalLinks+=pending;}
         pages.Add(path, page);
         return page;
+        }
+        catch(Exception error)when(CompositeError(error)){pageFailures.Add(path,System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error));throw;}
     }
 
     public string GetTemplatePath(OfdId id, int documentIndex = 0)
@@ -186,24 +196,27 @@ public sealed partial class OfdReader : IDisposable
     }
 
     /// <summary>Orders whole template/host pages, then each page's layers; never recursively expands template-of-template nodes.</summary>
-    public IReadOnlyList<SceneLayer> GetDrawingSequence(int pageNumber, int documentIndex = 0)
+    private IReadOnlyList<SceneLayer> BuildDrawingSequence(int pageNumber, int documentIndex = 0)
     {
         var hostPath = GetPagePath(pageNumber, documentIndex);
         var host = LoadPage(hostPath);
         if (host.Templates.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
         var sources = new List<(string Path, bool IsTemplate, LayerType Order,int Instance)>();
-        long layerCount = 0, objectCount = 0;
+        long layerCount = 0, objectCount = 0, structureCount = 0;
         void AddSource(string path, bool template, LayerType order,int instance=-1)
         {
             if (sources.Count >= 4096) throw new InvalidDataException("Drawing scene source limit exceeded.");
             var page = LoadPage(path);
             layerCount += page.Layers.Count; objectCount += page.Objects.Count;
-            if (layerCount > 4096 || objectCount > 100000) throw new InvalidDataException("Expanded drawing scene layer/object limit exceeded.");
+            structureCount+=page.Structure.Blocks+page.Structure.Objects;
+            if (layerCount > 4096 || objectCount > 100000 || structureCount>100000) throw new InvalidDataException("Expanded drawing scene layer/object/container limit exceeded.");
             sources.Add((path, template, order,instance));
         }
         // Count every reference occurrence before creating any expanded SceneLayer array.
         for(var i=0;i<host.Templates.Count;i++){var reference=host.Templates[i];AddSource(GetTemplatePath(reference.Id,documentIndex),true,reference.Order??LayerType.Body,i);}
         AddSource(hostPath, false, LayerType.Body);
+        if(structureCount>1000000-sceneOccurrences)throw new InvalidDataException("Reader aggregate drawing scene occurrences exceeds1000000 before expansion.");
+        sceneOccurrences+=structureCount;
         var result=sources.OrderBy(s => s.Order).SelectMany(source => LoadPage(source.Path).Layers.OrderBy(l => l.Type)
             .Select(layer => new SceneLayer(source.Path, source.IsTemplate, layer, ResourcesForPage(source.Path, documentIndex), GetDocument(documentIndex).DefaultColorSpace,TemplateInstance:source.Instance))).ToList();
         var pageId=GetDocument(documentIndex).Pages[pageNumber-1].Id;
@@ -211,6 +224,7 @@ public sealed partial class OfdReader : IDisposable
             foreach(var annotation in page.Annotations.Where(a=>a.Metadata.Visible))
             {
                 if(++layerCount>4096||++objectCount>100000)throw new InvalidDataException("Expanded annotation scene limit exceeded.");
+                if(sceneOccurrences>=1000000)throw new InvalidDataException("Reader annotation scene occurrence budget exceeded before allocation.");sceneOccurrences++;
                 result.Add(new(page.PartPath,false,new(annotation.Id,LayerType.Foreground,null,Array.AsReadOnly(new[]{annotation.DrawingObject})),GetResources(documentIndex),GetDocument(documentIndex).DefaultColorSpace,true));
             }
         return result.AsReadOnly();

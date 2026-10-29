@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/workspace/OFDRW.NET/artifacts/local-increment-33/packaged/published/Ofdrw.Cli",
+    "create-block-sample",
+    "/workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd"
+  ],
+  "exitCode": 0,
+  "stdout": "Wrote /workspace/OFDRW.NET/artifacts/local-increment-33/upstream/no-font-block.ofd\n",
+  "stderr": ""
+}

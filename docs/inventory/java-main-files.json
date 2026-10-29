@@ -2440,9 +2440,32 @@
           "name": "PageBlockType"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageBlocks.cs",
+      "notes": "Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
+      "target_symbols": [
+        "PageBlockEntry",
+        "PageBlockTree",
+        "PageLayer.Entries"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Ids",
+            "Properties",
+            "Bounds",
+            "WriterBounds",
+            "Equivalent",
+            "Editing",
+            "Budgets",
+            "OutputBudgets",
+            "Fixtures"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
     },
     {
       "module": "ofdrw-core",
@@ -2474,9 +2497,34 @@
           "name": "CT_PageBlock"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/PageBlocks.cs",
+      "notes": "Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
+      "target_symbols": [
+        "PageBlock",
+        "Parse",
+        "Create",
+        "Entries",
+        "Objects"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ThirtyThirdTests.cs",
+          "test_functions": [
+            "Model",
+            "Ids",
+            "Properties",
+            "Bounds",
+            "WriterBounds",
+            "Equivalent",
+            "Editing",
+            "Budgets",
+            "OutputBudgets",
+            "Fixtures"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."
     },
     {
       "module": "ofdrw-core",

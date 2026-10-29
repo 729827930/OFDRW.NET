@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "exactHelperSHA256": "e0f62a5451bd4aafaed9129b1f8bd52600f78119f365a511bf82df74683a8d74",
+  "copiedRoot": "/workspace/OFDRW.NET/artifacts/local-increment-33/preserve-sandbox/root",
+  "canonicalArchiveUnchanged": true,
+  "canonicalArchiveSHA256": "7ecd1d4492d4cfe1230af7bb2b6a1a072cf8bb7b4131ed036826bcddda62d784",
+  "allPriorPayloadsHashPreserved": 5212,
+  "normalHelperReceipt": {
+    "priorEntriesPreserved": 5212,
+    "newManifestPayloads": 451,
+    "archiveEntries": 5664,
+    "archiveSHA256": "f29dd79c8adc590cc9c0effe1e550ef28750e57f070c478b375379d4ff4fc3e4",
+    "fullLibraryVisualAcceptancePassed": false
+  },
+  "negativeGuards": [
+    {
+      "case": "missing73rdCheck",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "falseGateCannotBecomeTrue",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "truncated180History",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "missingRetainedJavaFailure",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    },
+    {
+      "case": "incompleteReview",
+      "exitCode": 1,
+      "copiedArchiveUnchanged": true
+    }
+  ],
+  "newBinaryFilesOnlyOwnBeforeProof": [
+    "increment-33/independent/retained-before-header/HeaderProbe.dll",
+    "increment-33/independent/retained-before-header/Ofdrw.Core.dll"
+  ],
+  "newFailureEvidenceRetained": true,
+  "prospectiveReviewOnlyInsideSandbox": true,
+  "source": "probe-source/preserve_sandbox.py"
+}

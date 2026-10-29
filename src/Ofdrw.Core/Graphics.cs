@@ -133,7 +133,10 @@ public sealed class GraphicObject
     }
 }
 
-public sealed record PageLayer(OfdId Id, LayerType Type, OfdId? DrawParameter, IReadOnlyList<GraphicObject> Objects);
+public sealed record PageLayer(OfdId Id, LayerType Type, OfdId? DrawParameter, IReadOnlyList<GraphicObject> Objects)
+{
+    public IReadOnlyList<PageBlockEntry>? Entries { get; init; }
+}
 
 public static class GraphicXml
 {

@@ -25,6 +25,8 @@ public static class OfdMerger
     {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);_=reader.GetAnnotationAppearances();_=reader.GetAttachments();_=reader.GetNavigation();reader.ValidateAllLinks();}
     internal static void ValidateCompositeOutput(OfdPackageBuilder package)
     {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);reader.ValidateAllComposites();}
+    internal static void ValidateStructureOutput(OfdPackageBuilder package)
+    {using var bytes=new MemoryStream();package.Write(bytes);bytes.Position=0;using var reader=OfdReader.Open(bytes);for(var p=1;p<=reader.GetPageCount();p++)_=reader.GetDrawingSequence(p);}
     internal static void ValidateAnnotationBase(OfdReader reader,MergeLimits limits)=>new Merge(limits).ValidateAnnotationBase(reader);
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
         =>new Merge(limits).Build(sources,null,crops,metadata,attachmentDocuments,preserveNavigation);
@@ -66,7 +68,7 @@ public static class OfdMerger
         private readonly List<OfdAttachment> attachments=[];
         private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
         private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
-        private bool hasComposites;
+        private bool hasComposites,hasPageBlocks;
         private int annotationCount;
         private long annotationCharacters;
         private long annotationTextCharacters;
@@ -163,7 +165,7 @@ public static class OfdMerger
                 var digest=fingerprint.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);
                 var newId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant();
                 var docInfo=info??(editedMetadata is{}edited?edited with{DocId=newId}:new DocumentInfo(newId,Title:"Merged OFD",Creator:"OFDRW.NET"));
-                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent||links.HasContent)ValidateAnnotationOutput(output);if(hasComposites)ValidateCompositeOutput(output);return output;
+                AddXml("OFD.xml",new OfdRoot([new(docInfo,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachments.Count>0||nav.HasContent||links.HasContent)ValidateAnnotationOutput(output);if(hasComposites)ValidateCompositeOutput(output);if(hasPageBlocks)ValidateStructureOutput(output);return output;
             }
             finally{fingerprint.Dispose();}
         }
@@ -390,7 +392,7 @@ public static class OfdMerger
                 switch(e.Name.LocalName)
                 {
                     case"Layer":Check(e,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");break;
-                    case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");break;
+                    case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");hasPageBlocks=true;break;
                     case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");break;
                     case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
                     case"CompositeObject":_=CompositeObject.Parse(e);hasComposites=true;break;

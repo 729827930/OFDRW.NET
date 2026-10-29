@@ -1,0 +1,94 @@
+{
+  "createdUTC": "2026-10-29T03:22:14.982419+00:00",
+  "diagnosticCompleted": true,
+  "checkCount": 15,
+  "passedChecks": 14,
+  "failedChecks": [
+    "Bounded no-font old Java backend buffers match native tolerance1"
+  ],
+  "sourceFiles": "Existing audited pinned Java classes/jars, unmodified; exact first-classpath-match and jar hashes in java-reference-manifest.json. No downloads, new jar, service or runtime source modification.",
+  "actualJavaVersion": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+  "modelInputs": [
+    "artifacts/local-increment-33/packaged/assets/block-source.ofd",
+    "artifacts/local-increment-33/packaged/assets/block-flat.ofd",
+    "scope-extraction.ofd"
+  ],
+  "modelResults": {
+    "hostPagesPerInput": 2,
+    "hostSourceGroupIDs": [
+      13,
+      15,
+      19,
+      22
+    ],
+    "hostLeafIDsInOrder": [
+      [
+        14,
+        16,
+        17,
+        18
+      ],
+      [
+        23
+      ]
+    ],
+    "templateGroupIDs": [
+      8,
+      9
+    ],
+    "templateLeafID": 10,
+    "nestedHostTextCodeStrings": [
+      [
+        "中文测试"
+      ],
+      []
+    ],
+    "actualJavaGetPageContentExcludesAddedTemplateAndVectorText": true,
+    "addedTemplateText": "TEMPLATE_SCOPE",
+    "addedVectorText": "VECTOR_SCOPE",
+    "ordinaryConstructorAndAddDoNotRequireID": true,
+    "anonymousModelBehaviorConformsToRequiredPageBlockElementID": false,
+    "unknownChildGetterOmissionObserved": true,
+    "unknownRetentionAgreementWithDotNetVisibleUnknownSnapshots": false
+  },
+  "renderResults": {
+    "freshCLIPathEmpty": true,
+    "callerFontProvided": false,
+    "fontDeclarations": 0,
+    "AWTFontCacheSize": 0,
+    "PDFBoxInitialisesFontLibraryAndScansSystemFonts": true,
+    "javaImages": 8,
+    "javaPDFs": 2,
+    "nativeImages": 4,
+    "javaNestedFlatRGBByteExact": true,
+    "PDFBoxVsNativeMaxChannelPerPage": [
+      0,
+      0
+    ],
+    "AWTVsNativeMaxChannelPerPage": [
+      109,
+      0
+    ],
+    "AWTPage1DifferentPixels": 6400,
+    "AWTPage1DifferenceBoundsInclusive": [
+      120,
+      240,
+      199,
+      319
+    ],
+    "interpretation": "AWT sample transition colours differ only inside the scaled PNG boundary; compatible with different image interpolation, not a newly traced source cause. Grouped and flattened Java output buffers are exact. The actual native-vs-AWT tolerance1 comparison stays false."
+  },
+  "notEstablished": [
+    "CJK/CFF visual parity: rich CJK fixture was model-read only",
+    "Composite wrapper/alpha/clip parity: rich Composite was model-read only",
+    "Region-first Java action getter compatibility",
+    "Rendering or Java preservation of rich sidecar annotations/navigation/links/attachments: present in input but not validated by this control",
+    "Windows/macOS/GUI or whole-library visual acceptance"
+  ],
+  "normativeReference": {
+    "standard": "Local scanned GB/T33190-2016, physicalPDF124-125 / printed117-118",
+    "finding": "PageBlock element requires ST_ID ID; permissive Java constructor success does not establish standard conformance."
+  },
+  "companionStaticReport": "report.md describes the earlier preimplementation static inspection at its recorded HEAD; this JSON and java-reference-checks.json add the later executed controls.",
+  "reproduction": "run_reference.py is an immutable-output control: it refuses to overwrite owned generated fixtures. Existing java-model.json/java-render.json retain actual commands/stdout/stderr. Re-run only in a fresh corresponding evidence workspace after copying owned scripts; no product rebuild/suite required."
+}

@@ -1,0 +1,341 @@
+{
+  "passed": true,
+  "assertions": 98,
+  "maxBaselineErrorMm": 7.105427357601002e-15,
+  "fontToolsActualEmbeddedHmtx": [
+    {
+      "literal": "中 A",
+      "expectedActualEmbeddedHmtx": [
+        3.0,
+        0.672
+      ],
+      "emSizeMm": 3.0
+    },
+    {
+      "literal": "文 B",
+      "expectedActualEmbeddedHmtx": [
+        3.0,
+        0.672
+      ],
+      "emSizeMm": 3.0
+    },
+    {
+      "literal": "中 B",
+      "expectedActualEmbeddedHmtx": [
+        2.0,
+        0.448
+      ],
+      "emSizeMm": 2.0
+    },
+    {
+      "literal": "文 T",
+      "expectedActualEmbeddedHmtx": [
+        2.5,
+        0.56
+      ],
+      "emSizeMm": 2.5
+    }
+  ],
+  "exactRawUnicodeIncludingSpaces": true,
+  "sourceTemplateBodyCompositeTextOrder": true,
+  "noDuplicateSearchableTextInGlyphForms": true,
+  "rotatedNestedLeafLinkRectAndTargetVerified": true,
+  "results": [
+    {
+      "PDF": "nested.pdf",
+      "rawLogicalTextObjects": 4,
+      "literalsAndWorldBaselines": [
+        [
+          "文 T",
+          [
+            3.0,
+            38.0
+          ]
+        ],
+        [
+          "中 A",
+          [
+            4.199999999999999,
+            6.499999999999993
+          ]
+        ],
+        [
+          "中 B",
+          [
+            39.0,
+            28.0
+          ]
+        ],
+        [
+          "文 B",
+          [
+            19.000000000000004,
+            21.0
+          ]
+        ]
+      ],
+      "visibleGeometryFormsWithoutText": 5
+    },
+    {
+      "PDF": "flat.pdf",
+      "rawLogicalTextObjects": 4,
+      "literalsAndWorldBaselines": [
+        [
+          "文 T",
+          [
+            3.0,
+            38.0
+          ]
+        ],
+        [
+          "中 A",
+          [
+            4.199999999999999,
+            6.499999999999993
+          ]
+        ],
+        [
+          "中 B",
+          [
+            39.0,
+            28.0
+          ]
+        ],
+        [
+          "文 B",
+          [
+            19.000000000000004,
+            21.0
+          ]
+        ]
+      ],
+      "visibleGeometryFormsWithoutText": 5
+    },
+    {
+      "PDF": "rotated.pdf",
+      "rawLogicalTextObjects": 4,
+      "literalsAndWorldBaselines": [
+        [
+          "文 T",
+          [
+            7.0,
+            3.0
+          ]
+        ],
+        [
+          "中 A",
+          [
+            38.5,
+            4.199999999999996
+          ]
+        ],
+        [
+          "中 B",
+          [
+            17.0,
+            39.0
+          ]
+        ],
+        [
+          "文 B",
+          [
+            24.0,
+            19.0
+          ]
+        ]
+      ],
+      "visibleGeometryFormsWithoutText": 5
+    }
+  ],
+  "independentPixelCentres": [
+    {
+      "world": [
+        23.5,
+        5.5
+      ],
+      "expectedRGB": [
+        240,
+        20,
+        30
+      ],
+      "nativeRGB": [
+        240,
+        20,
+        30
+      ],
+      "pdftocairo": [
+        240,
+        20,
+        30
+      ],
+      "pdftoppm": [
+        240,
+        20,
+        30
+      ]
+    },
+    {
+      "world": [
+        26.5,
+        5.5
+      ],
+      "expectedRGB": [
+        20,
+        220,
+        40
+      ],
+      "nativeRGB": [
+        20,
+        220,
+        40
+      ],
+      "pdftocairo": [
+        20,
+        220,
+        40
+      ],
+      "pdftoppm": [
+        20,
+        220,
+        40
+      ]
+    },
+    {
+      "world": [
+        23.5,
+        8.5
+      ],
+      "expectedRGB": [
+        30,
+        50,
+        230
+      ],
+      "nativeRGB": [
+        30,
+        50,
+        230
+      ],
+      "pdftocairo": [
+        30,
+        50,
+        230
+      ],
+      "pdftoppm": [
+        30,
+        50,
+        230
+      ]
+    },
+    {
+      "world": [
+        26.5,
+        8.5
+      ],
+      "expectedRGB": [
+        230,
+        150,
+        20
+      ],
+      "nativeRGB": [
+        230,
+        150,
+        20
+      ],
+      "pdftocairo": [
+        230,
+        150,
+        20
+      ],
+      "pdftoppm": [
+        230,
+        150,
+        20
+      ]
+    },
+    {
+      "world": [
+        40,
+        22
+      ],
+      "expectedRGB": [
+        20,
+        80,
+        160
+      ],
+      "nativeRGB": [
+        20,
+        80,
+        160
+      ],
+      "pdftocairo": [
+        20,
+        80,
+        160
+      ],
+      "pdftoppm": [
+        20,
+        80,
+        160
+      ]
+    },
+    {
+      "world": [
+        8,
+        19
+      ],
+      "expectedRGB": [
+        237,
+        167,
+        137
+      ],
+      "nativeRGB": [
+        237,
+        167,
+        137
+      ],
+      "pdftocairo": [
+        237,
+        167,
+        137
+      ],
+      "pdftoppm": [
+        237,
+        167,
+        137
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/independent/runtime/nested.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/independent/runtime/pdftocairo"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/independent/runtime/nested.pdf",
+        "/workspace/OFDRW.NET/artifacts/local-increment-33/independent/runtime/pdftoppm"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "scope": "Structural grouping geometry/text/link and selected interiors only; grouped-flat bytes also checked separately. No global visual/GUI/PDFUA claim; old32mask/publicsample failures remain false."
+}

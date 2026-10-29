@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "actualCommands": 9,
+  "sameBeforeInputs": true,
+  "allThreePipelinesNowRefuseUnsupportedGroupProperties": true,
+  "results": [
+    {
+      "case": "ctm",
+      "command": "render-polygons",
+      "exitCode": 1,
+      "sourceSHA256": "8124a44ab39d27bae7a2db1f9142109b73480c39083d14971abc45337e678459",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "ctm",
+      "command": "render",
+      "exitCode": 1,
+      "sourceSHA256": "8124a44ab39d27bae7a2db1f9142109b73480c39083d14971abc45337e678459",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "ctm",
+      "command": "convert-pdf",
+      "exitCode": 1,
+      "sourceSHA256": "8124a44ab39d27bae7a2db1f9142109b73480c39083d14971abc45337e678459",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "hidden",
+      "command": "render-polygons",
+      "exitCode": 1,
+      "sourceSHA256": "673bd05faffd38a599aa2b4ea1677a9958cf83e97d14892480b53a4c7a2795d7",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "hidden",
+      "command": "render",
+      "exitCode": 1,
+      "sourceSHA256": "673bd05faffd38a599aa2b4ea1677a9958cf83e97d14892480b53a4c7a2795d7",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "hidden",
+      "command": "convert-pdf",
+      "exitCode": 1,
+      "sourceSHA256": "673bd05faffd38a599aa2b4ea1677a9958cf83e97d14892480b53a4c7a2795d7",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "empty-ctm",
+      "command": "render-polygons",
+      "exitCode": 1,
+      "sourceSHA256": "8a60a52a7a3675c151fc1ee8b85e545bb523fc59208be18720433e4ca3420c48",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "empty-ctm",
+      "command": "render",
+      "exitCode": 1,
+      "sourceSHA256": "8a60a52a7a3675c151fc1ee8b85e545bb523fc59208be18720433e4ca3420c48",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    },
+    {
+      "case": "empty-ctm",
+      "command": "convert-pdf",
+      "exitCode": 1,
+      "sourceSHA256": "8a60a52a7a3675c151fc1ee8b85e545bb523fc59208be18720433e4ca3420c48",
+      "noOutput": true,
+      "stderr": "Unsupported: PageBlock attributes other than ID are unsupported; group transform/style/opacity cannot be ignored.\n"
+    }
+  ]
+}
