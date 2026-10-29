@@ -1,0 +1,14 @@
+{
+  "finding": "Boundary fixture lacked explicit DocId, while recovery requires exact product bytes",
+  "runtimeBug": false,
+  "appropriateCorrection": "Explicit deterministic info.docId on sixteen-column positive fixture only",
+  "actualOFDChangedMembers": [
+    "OFD.xml"
+  ],
+  "actualPDFChangedMetadataKeys": [
+    "/OfdDocumentInfo0"
+  ],
+  "priorPassIssued": false,
+  "freshRecoveryCompleted": false,
+  "SDKInvokedByReview": false
+}

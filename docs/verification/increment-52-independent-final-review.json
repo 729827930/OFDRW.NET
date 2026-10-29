@@ -2,14 +2,14 @@
   "complete": true,
   "boundedScopeSignoff": true,
   "pending": [],
-  "scope": "Bounded increment52 source/runtime/docs/helper checkpoint before commit and actual fresh recovery; no full-library completion or visual signoff",
+  "scope": "Bounded increment52 fixture correction source/docs/helper checkpoint before correction commit and actual fresh recovery; initial recovery failure retained; no full-library/visual signoff",
   "findings": [],
   "sourceSHA256": {
     "AGENTS.md": "6a158bb6a66113d91bd9a60d909671ff87b2bf7bd5603d22b8eafdd132dff288",
     "Directory.Build.props": "0985042582797fa82aaed95e27663283aaf4c181f05a83e9c045b492d8d7c5aa",
     "OFDRW.NET.sln": "05900a53992f925058dc351c7b1a197a2d6f7f746d1ea0def8399ab1b6dafa1e",
     "README.md": "98623cf21595ec3cf0a77672ee245ae857bbe09bc3b2e51cc2247bc593e9bfd6",
-    "artifacts/local-increment-52/finalize-local.py": "ab15275521b7e4eaf270b66819187f1eb95f0c6b01aaf4bf9b5a1d89fec3010f",
+    "artifacts/local-increment-52/finalize-local.py": "186cca4d618439b3180646b31433be4d19f5c01f2639e2de6780ebcc821510c6",
     "artifacts/local-increment-52/independent/ASSET-LICENSE.txt": "ea6a255a79b293e3808954692d152a18b05f76bcf9473cb69b65f72a52599140",
     "artifacts/local-increment-52/independent/LICENSE": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c",
     "artifacts/local-increment-52/independent/api/Probe.csproj": "07cc88dc7e459578c6e188aa680a8d95d7c68db5297dbdbb84ae7ce9efcd4560",
@@ -29,8 +29,8 @@
     "artifacts/local-increment-52/independent/legacy/manifest.json": "d900a65b869d8022fdd3cd4b0e43df114b7cedf8f779aaccd315acf59c8a5a18",
     "artifacts/local-increment-52/independent/run.py": "7b616d8c67600b12b539e51367100fa2b0070eb98e44b0c0998e65717515d4a3",
     "artifacts/local-increment-52/push-verified.py": "4a999ca72c019f4d0236d251d45c83438caa325f54663e26a5db9eb1e6933a1a",
-    "artifacts/local-increment-52/recover.py": "ded1151e2725b70917d17622c8e0ed4f8d3750e69211ecc1ce29263c02d87a95",
-    "docs/INCREMENT-52.md": "356c99e0547f9bfbe3fd2f431f92bcb3ce77158d65d8e918adc715af49a749e0",
+    "artifacts/local-increment-52/recover.py": "328d65160335f96dc79b0ab640dda94422d8773410b4c2c8309e112d37e90ff3",
+    "docs/INCREMENT-52.md": "730388983df9017d093777b7c16fe46d10e329e45fabcd4ed04b377846cf5094",
     "docs/inventory/build-plugins.json": "24a49816c3f3d5b8b4dc9117bfd81478102acdc93f51f7bd6e253d57c0b7e84a",
     "docs/inventory/dependency-licenses.json": "9978bf69b830c14a52a9cca09b2a37e24bb232c7f777c9f948be1e710d86f5e6",
     "docs/inventory/java-main-files.csv": "85cb29a055d0763f80785e4f5a1121234265d63528239508ab22ee86c0f6b7b9",
@@ -97,7 +97,7 @@
     "scripts/acceptance_axial.py": "8d596865d14683ff277920e6714626b0b6dc44e6f1d8c7f9895fcc09b378ce41",
     "scripts/acceptance_blocks.py": "95e9321088d2dceea1dbb7928ed6a6e3e6a5aadb823b902be50ed3fbec80e4f6",
     "scripts/acceptance_cell_blocks.py": "7dc7734a237a4124ccef826200059b70251d6a53655184499f51eb6234634967",
-    "scripts/acceptance_column_spans.py": "87f3c0687f833656bd9adf2c8b602e4dd0452f5d2ca0ec67aad51eaede2f8196",
+    "scripts/acceptance_column_spans.py": "b020f215185aa2586f939ddd991461f559f382613a570c93d5964b98f4028e68",
     "scripts/acceptance_composites.py": "983d17fc5b29a2e5945300c81b531aec04226d15952454c9bb7901dd80986655",
     "scripts/acceptance_composition.py": "27c88ec26daf2e00fa55faf8fd86e907989f864553d8f488b39a6e6a7daff56a",
     "scripts/acceptance_drawing.py": "eaa55dca5923d8753dde11a7dace8f5198659456132a415ddce6ca08e917c983",
@@ -151,7 +151,7 @@
     "scripts/preserve_block_samples.py": "e0f62a5451bd4aafaed9129b1f8bd52600f78119f365a511bf82df74683a8d74",
     "scripts/preserve_cell_block_samples.py": "2a24ae5a316f752e6182772bc774ec6e1cb188a19dfbada4033a53558ae7bb79",
     "scripts/preserve_clip_diagnosis_samples.py": "62947d1ae38823cb0111faceaafdd69bc601658a77b7871da46e26f1f960407d",
-    "scripts/preserve_column_span_samples.py": "a8245e8c2277f18f3c24e272a063c853264e38c183c7b32c60cc4aecff57bc8d",
+    "scripts/preserve_column_span_samples.py": "9134636ebc739eb54e815a087afb0134a3ec5c00b22af9ea240b5a299b4f1f38",
     "scripts/preserve_composite_samples.py": "fea975935458c7bb87b5e1dfb7399fa91486f4bf5c2d16f1aa01bb78003d912c",
     "scripts/preserve_composition_samples.py": "5e948891e2b789d83b6ac2fd999b7b747ca22361c63d803b3fb3bc0d72632a36",
     "scripts/preserve_edit_samples.py": "cd6f896bf258ce364947dcff458f2b2eac89955d1b6a768b88eb9ef5444f7d0a",
@@ -336,7 +336,8 @@
     "tests/Ofdrw.Tests/TwentySecondTests.cs": "d342d021090f6b1b7f6fd30a31bc041cb5f0fa0bfed3828fab38710c3c69f1a7",
     "tests/Ofdrw.Tests/TwentySeventhTests.cs": "0b8a32faf8d763e155dfa0a83f4523fce66c8b00efcd018386f42bc6e556c91b",
     "tests/Ofdrw.Tests/TwentySixthTests.cs": "65647e4fd3871c224ead3fe00d0aca757b77892a254b12973e58ba1a889e9b60",
-    "tests/Ofdrw.Tests/TwentyThirdTests.cs": "dbec289ca0b4f8b66ab1e51bee2eddd9af644b056c6e0edb1c434e6d7c1db19d"
+    "tests/Ofdrw.Tests/TwentyThirdTests.cs": "dbec289ca0b4f8b66ab1e51bee2eddd9af644b056c6e0edb1c434e6d7c1db19d",
+    "artifacts/local-increment-52/recovery-fixture-correction.json": "708cbf81cb2b3c7ec06c26f45f541d6cc09794e104669956edd9e1103bf62417"
   },
   "publishedOwnedDLLSHA256": {
     "Ofdrw.Tool.dll": "53ee03bd4213b639e5f0502a422f1d15f9ef6e1afa22a6bb084274d0a5a610f3",
@@ -380,5 +381,16 @@
   "certificateBytesAudited": false,
   "escalationRequested": false,
   "actualFreshRecoveryPendingSeparatePostReview": true,
-  "futureGeneratedSelfProofCopiesExcludedFromSourceHashSet": true
+  "futureGeneratedSelfProofCopiesExcludedFromSourceHashSet": true,
+  "fixtureCorrectionReview": {
+    "passed": true,
+    "scope": "Explicit fixture ID and original Creator only; runtime unchanged",
+    "otherProductsActuallyByteCompared": 63,
+    "externalPNGDecodedRGBActuallyCompared": 2,
+    "full16OFDOnlyDocIDDifference": true,
+    "full16PDFContentStreamByteExactAndMetadataOnlyDocID": true,
+    "firstRecoveryFailurePreserved": true,
+    "initialCheckpointCommit": "261b63cecaa7d2488b138a1b22a298eb6f2a36bc",
+    "newFreshRecoveryPendingSeparatePostReview": true
+  }
 }
