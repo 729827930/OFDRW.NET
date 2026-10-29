@@ -1,0 +1,76 @@
+{
+  "scope": "increment30 bounded Boundary-local Region interpretation, identityCTM and pure source translations; action-specific GUI parity unverified",
+  "license": "Project MIT owned data; embedded OFL1.1 subset font notice retained",
+  "files": [
+    {
+      "path": "FONT-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3151,
+      "sha256": "c4f97132bbe23ec5ed128c1cc059234e0ddc81869d396dfdf3741e3e87520888"
+    },
+    {
+      "path": "base.ofd",
+      "bytes": 102433,
+      "sha256": "3d2de7dfa3fba66318d3c018e1712dee87970bae92a381b37495d19afaec871c"
+    },
+    {
+      "path": "crop-plan.json",
+      "bytes": 150,
+      "sha256": "705935a28480051fc764cc009a418676a6e7bb27020e1e46a6ad25fd37f4db4d"
+    },
+    {
+      "path": "default-plan.json",
+      "bytes": 136,
+      "sha256": "74c5acc01652bba49372d7b6c279b39d00f38efdbb2936ec251d06fe9acd7080"
+    },
+    {
+      "path": "edited.ofd",
+      "bytes": 104141,
+      "sha256": "f9e22487f4ede08644c9a9f220c3d48895b89ec530447142ab68ca8dc9fc7dac"
+    },
+    {
+      "path": "edited.pdf",
+      "bytes": 43288,
+      "sha256": "d8ad1a9a8cd7046aa95299371e9cdecfd7be5c8341895a316508f550953254b2"
+    },
+    {
+      "path": "link-plan.json",
+      "bytes": 638,
+      "sha256": "4e4fcde1c35a2a389b4fd4e518ba3ae261520cfff330cfe7821c352b36b4d18f"
+    },
+    {
+      "path": "page-plan.json",
+      "bytes": 490,
+      "sha256": "4e5518e02c918d41ef1ef7678c8f3c5713cc62857d1dd8af08eb2d57078edcce"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 1761,
+      "sha256": "5dad509708ea2f9086638441dc04a403a7f05988aef4c138a93662b93455bcf3"
+    },
+    {
+      "path": "remove-plan.json",
+      "bytes": 244,
+      "sha256": "2b656b8859f5354c1a31e37cb312fd009f564df4f3009b4a780abaf6c4c91f0a"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 102756,
+      "sha256": "9758c72de5c057ecb091f116d359fc4fb02ddb5ebdbefd0596fa239992541694"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 38072,
+      "sha256": "9de122b84de3ef53f2e6adfaad03909dce6a54affd5d76484d82990aed7991ba"
+    },
+    {
+      "path": "update-plan.json",
+      "bytes": 105,
+      "sha256": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d"
+    }
+  ]
+}

@@ -200,3 +200,5 @@ Increment28 introduces no runtime/test package/font download or copied implement
 
 
 Increment29 adds no package/font download, new runtime/native dependency or copied implementation. The original managed parser/hit and link lifecycle reuse BCL and existing audited OFL CJK/owned PNG/PDF payloads. Fourteen pinned MIT Java primary-source identities/quoted excerpts are recorded with hashes and full MIT notice, not product dependencies; already-audited JDK/JAR/Poppler/pypdf/Pillow remain isolated reference tools. Existing scanned standard was locally read, not redistributed or assigned root-MIT rights. Original Java getter failure and fullschema limits remain documented.
+
+Increment30: [bounded nonzero owner-local Region/identityCTM and pure world translation evidence, validation and remaining ambiguity](INCREMENT-30.md). No new dependencies/fonts or Complete mappings;107Partial/463Pending/0Complete. Action-specific/OFDGUI hit semantics and all historical visual failures remain unverified/failed. Next recommended core chain: bounded reusable composite vector resource expansion, not implemented in30.

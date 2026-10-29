@@ -38,10 +38,19 @@ public sealed class OfdLinkRegion
         for(var i=0;i<4;i++){var a=points[i];var b=points[(i+1)%4];if(!((a.X==b.X)^(a.Y==b.Y)))throw new NotSupportedException("Link Region edges must be nondegenerate and axis-aligned in contour order.");}
         return new(region,box);
     }
-    /// <summary>Conservative coordinate floor: page and owner-local coordinates coincide; no ambiguous CTM application.</summary>
+    /// <summary>Resolve object-internal path coordinates from the Boundary upper-left (§8.1.4).
+    /// Graphic CTM participation in action Regions is not established; only identity is supported.</summary>
+    public Box ToPageBox(Box boundary)
+    {
+        ValidateOwner(boundary,AffineMatrix.Identity);
+        var result=new Box(boundary.X+Rectangle.X,boundary.Y+Rectangle.Y,Rectangle.Width,Rectangle.Height);
+        OfdObjectLink.ValidateBoundary(result);return result;
+    }
+    /// <summary>Region data are object-local, independently of the host/template PageArea origin.</summary>
     public void ValidateOwner(Box boundary,AffineMatrix matrix)
     {
-        if(boundary.X!=0||boundary.Y!=0||matrix!=AffineMatrix.Identity)throw new NotSupportedException("Explicit link Region requires owner origin(0,0) and identity graphic CTM; other coordinate semantics are unimplemented.");
-        OfdObjectLink.ValidateViewport(Rectangle,new(boundary));
+        OfdObjectLink.ValidateBoundary(boundary);
+        if(matrix!=AffineMatrix.Identity)throw new NotSupportedException("Explicit link Region requires identity graphic CTM; CTM participation in activation geometry is unimplemented.");
+        OfdObjectLink.ValidateViewport(Rectangle,new(new Box(0,0,boundary.Width,boundary.Height)));
     }
 }

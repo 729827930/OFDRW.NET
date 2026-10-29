@@ -273,3 +273,5 @@ Increment28 current template links:373standalone cases/23fresh-published checks 
 
 
 Increment29:390standalone/23fresh publish checks and99new CLI/tool calls (38expected refusals) cover the conservative explicit Region rectangle chain. Actual5/6/5/10page mixedCJK files and16/19/16/32links, raw hit rectangles/false-positive exclusion/target rotations/CJK baselines/Unicode/15exact Poppler attachment records pass. Same-backend body controls are not whole-library fidelity. Existing template regression and independent review/recovery are separate. All historical visualfalse plus new known Java Region-first getAction bug remain. See INCREMENT-29.md.
+
+Increment30: [bounded nonzero owner-local Region/identityCTM and pure world translation evidence, validation and remaining ambiguity](INCREMENT-30.md). No new dependencies/fonts or Complete mappings;107Partial/463Pending/0Complete. Action-specific/OFDGUI hit semantics and all historical visual failures remain unverified/failed. Next recommended core chain: bounded reusable composite vector resource expansion, not implemented in30.

@@ -1,0 +1,106 @@
+{
+  "increment": 30,
+  "base": "eecb5c4d",
+  "stage": "early independent semantic judgment; not frozen runtime signoff",
+  "utc": "2026-10-28T23:44:17.471444+00:00",
+  "decision": "Legitimate bounded adaptation based on the general object-internal coordinate rule, provided it is explicitly documented as that interpretation rather than measured OFD viewer/action-specific parity. No full Region coordinate/CTM claim.",
+  "evidence": {
+    "specPath": "/workspace/ofdrw-upstream-reference/GBT_33190-2016_电子文件存储与交换格式版式文档.pdf",
+    "specSha256": "dae45301d0a3c906f8f172a2def2dee14df3bd2b62783bca402ca0a9ec4f9e13",
+    "directReviewerInspection": [
+      {
+        "page": 32,
+        "printedPage": 25,
+        "section": "8.1.4",
+        "observation": "Graphic internal data, with path and clipping data as examples, uses the Boundary upper-left local origin, mm/right/down axes. Drawing uses Boundary translation into object space and its internal transform/clipping."
+      },
+      {
+        "page": 80,
+        "printedPage": 73,
+        "section": "Action Figure73/Table51",
+        "observation": "Optional Region identifies activation regions; absent Region uses owning graphic/page external rectangle. The inspected action table does not give an explicit owner-local/graphicCTM combination formula."
+      }
+    ],
+    "method": "Existing local scanned PDF pages rendered temporarily with installed pdftoppm and directly inspected; no network, no scan page or full standard copied into evidence/archive.",
+    "upstream": "CT_GraphicUnit declares Boundary in current container/page coordinates and graphic CTM; CT_Action/CT_Region getters preserve raw data and are not viewer hit-test implementations. Region-first original getAction defect remains false."
+  },
+  "interpretationBoundary": {
+    "adopted": "Region rectangle is owner-local. With identity graphicCTM, worldHit.x=Boundary.x+Region.x and worldHit.y=Boundary.y+Region.y, dimensions unchanged.",
+    "notProved": "No action-specific independent OFD GUI hit execution or graphicCTM behavior proof. General path/clip language is support for the interpretation, not a new direct Region viewer measurement.",
+    "floor": "Exactly one existing strict positive axis rectangle; identity graphicCTM; nontransforming known ancestors; no drawing Clips requiring unsupported semantics; reject scale/shear/rotation/nonidentityCTM/partial hit crops.",
+    "legacy": "Zero-origin behavior remains the same special case. Default-Boundary behavior and all historical visual gates remain unchanged. Accepting formerly Unsupported nonzero-origin inputs is a disclosed increment30 contract expansion, not evidence that old refusal tests still pass unmodified."
+  },
+  "implementationRequirements": [
+    {
+      "topic": "local versus world public API",
+      "detail": "OfdLinkRegion.Rectangle/ToXml/CLI Region[] must explicitly mean owner-local. OfdObjectLink.Boundary remains owner-world drawing box; HitBox becomes translated world projection. ResolvedObjectLink.Boundary and HitTest remain page-world. Do not reuse the same field for both frames silently."
+    },
+    {
+      "topic": "validate local then world",
+      "detail": "Validate raw Region in local Box(0,0,Boundary.Width,Boundary.Height), not in the nonzero world Boundary. Then translate once and validate actual world hit against Physical/Application viewports and finite/range/endpoint checks. Nonzero or negative Boundary does not authorize negative/outside local coordinates."
+    },
+    {
+      "topic": "composition raw snapshot preservation",
+      "detail": "Carry original immutable local Region through collector and flattened object/template identity. Existing29 composition reconstructs Region from resolved world Boundary; this would double-translate under nonzero origins. Avoid roundtripping worldHit minus Boundary origin, which can alter fractional doubles or lose raw lexical geometry."
+    },
+    {
+      "topic": "translation closure",
+      "detail": "Only exact linear identity (A=D=1,B=C=0) with bounded finite E/F is allowed for the source-world edit. Translate owner Boundary and preserve raw local Region. Ensure generated graphicCTM remains identity, including composition of repeated translations."
+    },
+    {
+      "topic": "owner viewport check",
+      "detail": "Check the transformed owner Boundary against piece.Viewports when deciding whether composition would need new drawing Clips. The29 check inspects original owner; using it unchanged may admit a translated owner that later gains Clips and fails fresh closure. Preserve required drawing clips and refuse rather than remove them."
+    },
+    {
+      "topic": "avoid unnecessary floating frame changes",
+      "detail": "For a pure translation, preserve original width/height rather than recomputing max-min, which can change a dimension by one ULP and reject a local hit touching its edge. Do not compensate coordinates or enlarge hit boxes with epsilon."
+    },
+    {
+      "topic": "crop and origin separation",
+      "detail": "A crop changes PhysicalBox/PDF origin, not raw owner/Region world geometry. Validate every entire translated hit, refuse partial activation clipping; a wide owner with contained hit may remain readable while composition can still refuse if extra drawing Clips are needed."
+    },
+    {
+      "topic": "template scoping",
+      "detail": "Template owner Boundary is already in the established shared host-world geometry. Do not add template Area or host Physical origin to Region again. Validate every host instance and keep host/template numeric IDs distinct."
+    },
+    {
+      "topic": "target mapping independent",
+      "detail": "Resolve named/direct destination with existing reader/document/page scoping, independently from source Region translation. First surviving output target policy remains; source object translation must not implicitly move destination XYZ unless a separate target-page operation requires it."
+    },
+    {
+      "topic": "budgets and closure",
+      "detail": "No new rectangle count multiplier; retain256/page4096physical/resolved/output counts, canonical scope/failure caches and existing XML/work/part/byte caps. Validate finite translated endpoints and final fresh-reader output before returning. Failures do not commit source-world edits; Build failure does not roll back prior successful plan operations."
+    },
+    {
+      "topic": "versioned regression evidence",
+      "detail": "Keep29 nonzero-origin Unsupported reports as original version evidence. New30 success for the same newly admitted source is an explicit scope expansion. Update old driver contract cases honestly, preserving unchanged CTM/Clips/shape/output/visual checks."
+    }
+  ],
+  "plannedIndependentFrozenControls": [
+    "B=(40,50),R=(2,3,10,5) -> world42,53; source transform(+7,-5) -> B47,45 and world49,48, raw R byte/numeric unchanged; compare actual PDF rectangle using rational mm→pt and nonzero Physical origin.",
+    "Positive/negative/fractional owner origins; local region touching each owner edge; malformed local-negative/outside region which could look plausible in world space; strict nonidentity CTM/reflection/quarter/skew refusal.",
+    "Set/SetTemplate target-only preserves local Region; explicit default/reset/remove; direct/template ID collisions, repeated instances with different host Areas, first-surviving target rebind after merge/duplicate/crop.",
+    "Repeated pure translations and inverse translations; transformed owner requires drawingClips but hit remains inside -> documented refusal/atomic state, no dropped clipping; unchanged source/other part bytes.",
+    "Raw original Java getters for owner Boundary/local points plus explicit Goto child and preserved getAction knownfalse, no GUI claim. Independent PDFBox/pypdf actual geometry/destination extraction.",
+    "Zero-origin29 positives and sample output hashes remain unchanged where final semantics/output are intended unchanged; same small shared graph/canonical aliases/budgets, no OOM experiment or unrelated full suite repeat."
+  ],
+  "runtimeExecuted": false,
+  "productOrGitModified": false,
+  "networkOrNewDependencies": false,
+  "newAgents": false,
+  "sourceReadSha256": {
+    "/workspace/OFDRW.NET/AGENTS.md": "2452ea958181b8666be7396c42714d2f4156fffc4b5ef36b8d37373a01d5a72e",
+    "/workspace/OFDRW.NET/src/Ofdrw.Core/LinkRegion.cs": "3ced088c3a1a711a8c615dbe72e9423bb768ea2df6cf191582ae85b9e859e3fe",
+    "/workspace/OFDRW.NET/src/Ofdrw.Core/ObjectLinks.cs": "70e41002e297a4f91240feecd6c58e6c52e62814041de4826c955a6eca20c43f",
+    "/workspace/OFDRW.NET/src/Ofdrw.Reader/ObjectLinks.cs": "3b4e255be512a0917853ce3dea99bbc5d43ffdd6442dc977f253163a9b067556",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/PageComposition.cs": "d2f69b8c2156f4d4701c3d476bc6b0772227af84ef258eb12ba142cf8fb19734",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/ObjectLinkCollector.cs": "cb98c956dfa7ad15dec09e8d9238b2838623d602556ce6d7cddc3ac2039ed4a2",
+    "/workspace/OFDRW.NET/src/Ofdrw.Tool/OfdLinkEditor.cs": "d7c1ae39f790abf3d4f57a5bc7c03cb4245c984276b7e8e5dc5222e1824f9f1a",
+    "/workspace/OFDRW.NET/src/Ofdrw.Converter/PdfObjectLinks.cs": "90bbd2a95227e6a6d57f9d99ad18a7729bddf5e2bd86caba1f815b1d3816b4b5",
+    "/workspace/OFDRW.NET/docs/INCREMENT-29.md": "3cbeb0d515437d95f5a3cacddfb99fd8879e4fc42b488b9ad5d5f4a2648129b1",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java": "59af3956b48142e7e9dde79c873fc7c0f68b55985f33615cae630d41916e8ac7",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/action/CT_Action.java": "4b740850a851dfde4b9cb0b2f0a267b74f7f3a89a245ce65f7fa661452a25917",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/CT_Region.java": "8ca456b6b210f0e2c9c1c63be185e851fb936df02e4b923bcdda42cc04e40def",
+    "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/graph/tight/CT_Area.java": "d35f7014ba46de85bdce35f0201293c99dbe14126e81064461d6139888f0b94b"
+  }
+}

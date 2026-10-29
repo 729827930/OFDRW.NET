@@ -15,7 +15,7 @@ internal static class TwentyNinthTests
         ("explicit Region has one exact rectangular closed contour and normative child order",Model),
         ("rectangle parsing accepts both windings corners and redundant return but never an envelope",Contours),
         ("Region rejects curves unions foreign XML attributes mixed text and excessive point strings",Malformed),
-        ("Region coordinates require zero owner origin identity CTM and contained hit rectangle",Coordinates),
+        ("Region coordinates require identity CTM and contained owner-local hit rectangle",Coordinates),
         ("hit rectangle rather than whole owner determines physical application viewport eligibility",Viewport),
         ("target-only updates retain Region while explicit default reset changes activation area",Lifecycle),
         ("invalid Region update remove and world edits leave previous editor state intact",Atomic),
@@ -78,7 +78,7 @@ internal static class TwentyNinthTests
     {
         using var a=Plain();foreach(var matrix in new[]{"1 0 0 1 1 0","2 0 0 1 0 0","0 1 -1 0 0 0","1 0.0000001 0 1 0 0"})
         {using var changed=Mutate(a,(p,x)=>{if(p==a.GetTemplatePath(Tid(a)))x.Descendants(OfdXml.Namespace+"PathObject").First().SetAttributeValue("CTM",matrix);});Throws<NotSupportedException>(()=>new OfdLinkEditor(changed).SetTemplateRegion(Tid(changed),Tobj(changed),Target(changed),Region()));}
-        using var origin=Mutate(a,(p,x)=>{if(p==a.GetTemplatePath(Tid(a)))x.Descendants(OfdXml.Namespace+"PathObject").First().SetAttributeValue("Boundary","1 0 120 100");});Throws<NotSupportedException>(()=>new OfdLinkEditor(origin).SetTemplateRegion(Tid(origin),Tobj(origin),Target(origin),Region()));
+        using var origin=Mutate(a,(p,x)=>{if(p==a.GetTemplatePath(Tid(a)))x.Descendants(OfdXml.Namespace+"PathObject").First().SetAttributeValue("Boundary","1 0 120 100");});using var nonzero=Open(new OfdLinkEditor(origin).SetTemplateRegion(Tid(origin),Tobj(origin),Target(origin),Region()).Build());Equal(new Box(33,32,10,5),nonzero.GetPageLinks(1).Single().Boundary);
         Throws<NotSupportedException>(()=>new OfdLinkEditor(a).SetTemplateRegion(Tid(a),Tobj(a),Target(a),new(new(-1,1,4,4))));
     }
     private static void Viewport()

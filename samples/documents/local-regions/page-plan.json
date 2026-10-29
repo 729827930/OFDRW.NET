@@ -1,0 +1,36 @@
+{
+  "modificationDate": "2026-10-28",
+  "operations": [
+    {
+      "action": "transform-object",
+      "page": 2,
+      "object": 12,
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        -10,
+        7
+      ]
+    },
+    {
+      "action": "reorder",
+      "pages": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "action": "duplicate",
+      "page": 1,
+      "before": 2
+    },
+    {
+      "action": "rotate",
+      "page": 4,
+      "degrees": 90
+    }
+  ]
+}

@@ -115,3 +115,5 @@ Increment28 extends existing Partial action/template/reader/merge/PDF bindings w
 
 
 Increment29 adds four real bounded Partial mappings for CT_Region/CT_Area/Line/Close, based on strict rectangular wire/closed-corner parsing, managed lifecycle, hit testing, shared-template merge/PDF and target rebinding.107Partial/463Pending/0Complete;7Partial/7Pending modules. Generic Region, owner-offset/CTM semantics, other commands and complete class/mutable APIs are still pending; tests are behavior evidence, not completion percentages. Full pure .NET goal unchanged. See INCREMENT-29.md.
+
+Increment30: [bounded nonzero owner-local Region/identityCTM and pure world translation evidence, validation and remaining ambiguity](INCREMENT-30.md). No new dependencies/fonts or Complete mappings;107Partial/463Pending/0Complete. Action-specific/OFDGUI hit semantics and all historical visual failures remain unverified/failed. Next recommended core chain: bounded reusable composite vector resource expansion, not implemented in30.

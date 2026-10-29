@@ -1,0 +1,357 @@
+{
+  "increment": 30,
+  "base": "eecb5c4d6c0d09aa28a6f2c59d4ad781fe244b62",
+  "utc": "2026-10-29T00:02:38.170454+00:00",
+  "finalReportStatus": "complete",
+  "boundedRuntimeReviewPassed": true,
+  "boundedScopeSignoff": true,
+  "noOutstandingBoundedFindings": true,
+  "findings": [],
+  "fullLibraryVisualAcceptancePassed": false,
+  "actionSpecificFrameOrOFDGuiVerified": false,
+  "selectedCoordinateInterpretation": "General object-internal Boundary-upper-left-local rule from8.1.4 is applied to action Region, with identity graphicCTM; worldHit=ownerOrigin+rawLocalRectangle. This is a bounded adaptation interpretation, not a new action-specific/viewer proof.",
+  "ownChecks": {
+    "apiAssertions": 71,
+    "smallSharedGraphBudgetAssertions": 265,
+    "cliCalls": 29,
+    "cliAssertions": 102,
+    "pdfAssertions": 755,
+    "pdfFiles": 12,
+    "actualPdfLinks": 49,
+    "pdfMaxPointError": 5.684341886080802e-14,
+    "actualJavaPdfBoxCalls": 6,
+    "javaPdfBoxAssertions": 375,
+    "originalJavaRegionFirstGetActionCompatible": false,
+    "actualNewKnownFalseGetterInstances": 15,
+    "sampleManifestFiles": 14,
+    "sampleManifestBytes": 401666,
+    "sampleReadmeCalls": 7,
+    "sampleTrackedOutputsByteExact": 5,
+    "longSuiteRerun": false
+  },
+  "parentEvidenceReadSeparately": {
+    "standaloneTests": 402,
+    "freshPublishedChecks": 23,
+    "newDriverCalls": 68,
+    "expectedRefusalCalls": 27,
+    "versioned29DriverCalls": 99,
+    "unchanged28DriverCalls": 66,
+    "newDriverFunctionalPassed": true,
+    "fullLibraryVisualAcceptancePassed": false,
+    "newDriverSHA256": "b2c59bb8085163d3b2981cbbc533ce79f6ec943ab55292337197882cc23d0169",
+    "versionedBoundaryReceipt": "/workspace/OFDRW.NET/artifacts/local-increment-30/versioned-boundary.json",
+    "versionedBoundarySHA256": "36e5abcafe0b14d82d5439afeea1e26e2561699d5877d9121ccced9263192d91"
+  },
+  "validatedScope": [
+    "Positive/negative/fractional owner origins, raw local containment before world viewport projection, inclusive world hit and inactive gap.",
+    "Host/template ID scope collisions/repeated templates, physical local snapshot preservation, target-only/local/default/reset, merge target rebinding and crop independent page origin.",
+    "Pure host translations and materialize/reopen/inspect then one former template instance translation; independent target-onlyquarter mapping. Fractional dimension bits and local XML snapshot retained across translated/reopened inverse flow.",
+    "Moved owner requiring extra drawingClip even when small hit fits is rejected before API commit; last successful transformation remains. Scale/quarter/shear/source graphicCTM and bad local/world mixed inputs reject.",
+    "Shared small graph actual nonzero owner40,20:1physical Region,16refs,256distinctvalid scopes4096instances;257threfusal cached once and retryfree; merge257x16 refused before targetfinalization.",
+    "Source and selected translated native body bytes match own no-link control. PDF oracle uses authored local+world numeric truth/rational360/127, not managed-reader result.",
+    "Actual original Java raw Boundary/Region getters + explicit named Goto typed read and audited PDFBox annotation/destinations; no Java action executes.",
+    "Fresh emptyPATH apphost strictJSON/local arrays/null preserves/default reset/unsupportedmatrix/requiredClips/nooutput and existing-source protection."
+  ],
+  "knownFalseAndUnverified": [
+    "Original Java getAction Region-first bug remains false in15new actual instances; previous20increment29false receipts remain historical. Explicit Goto query is separate, not a repaired getter.",
+    "The action-specific local/page frame and CTM behavior remain unverified by OFD GUI; current chosen general-rule interpretation is explicit. No GUI click/overlap priority/fullschema/PDFUA/full-library parity claim.",
+    "All old richSplash.943089<.95/nativeTTF3pixel13/Cairochannel2/PNGSplash edges/originalJavaAWT/model failures remain false; no coordinate, reference, threshold or rendering fix claimed.",
+    "No Windows/macOS/new font/dependency/network/install/business/secrets/Git/product mutation/remote push. Fullsuite402 and main68/99/66 are parent-owned, not own repeated runs.",
+    "Wholebundle recovery/commit/authorized private fast-forward are parent-owned future operations, not executed or preclaimed here."
+  ],
+  "versionedContractChange": "The original29nonzeroBoundaryUnsupported source is intentionally newly admitted under30local interpretation. Only that legacydriver negative changes to invalid-local-origin; original full-ownertranslationstillrefuses becauseClips needed. No oldvisual gate waived.",
+  "fixedEvidenceGuardFindings": [
+    {
+      "status": "fixed source guard; no product runtime defect",
+      "severity": "P2 preservation-proof guard",
+      "target": "scripts/preserve_local_region_samples.py first acceptance precondition",
+      "beforeObserved": "Asserted the old regions-final/acceptance.json, while copying new local-regions-first outputs and declaring increment30 functional success.",
+      "afterObserved": "Requires actual local-regions-first report passed, exactly68commands, fullLibraryVisualAcceptancePassed false.",
+      "beforeHelperWholeFileHashRecorded": false,
+      "fixedSHA256": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+      "historicalReadmeClarification": "RootREADME explicitly labels regions/README increment29 historical; current30 semantics take precedence.",
+      "threeInvalidReportsActuallyRefusedBeforeArchiveWrite": true
+    }
+  ],
+  "harnessCorrections": [
+    {
+      "file": "compile-harness-correction.json",
+      "fact": "Own C# probe initially referenced GraphicObject.Transform rather than existing Style.Transform; corrected before runtime."
+    },
+    {
+      "file": "java-reference-calls-initial-labels.json",
+      "fact": "Owned reused launcher retained old displaylabels own-merge/own-target90 while actual command paths correctly used materialized-template-moved/cropped. Labels clarified in receipt with initialRunDisplayLabel; no extra calls or hidden rerun."
+    },
+    {
+      "file": "report-preparation-harness-correction.json",
+      "fact": "Own final-report preparation reused old stage29 directory name; corrected to actual regions-regression-final receipt before final output. No test removed or execution fabricated."
+    }
+  ],
+  "generatedMappingCounts": {
+    "Pending": 463,
+    "Partial": 107,
+    "Complete": 0
+  },
+  "moduleCounts": {
+    "Partial": 7,
+    "Pending": 7,
+    "Complete": 0
+  },
+  "noCompletePromotion": true,
+  "countsNotParityPercent": true,
+  "docsAndSampleReviewPassed": true,
+  "recoveryDriverStaticReviewPassed": true,
+  "recoveryDriverExecutedByReviewer": false,
+  "preservationSandbox": {
+    "passed": true,
+    "exactHelperSHA256": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+    "copiedHelperSHA256": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+    "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent",
+    "sandboxOutsideIndependentRecursiveInput": true,
+    "canonicalArchiveUnchangedSHA256": "2f34321d6f8b53b5f6a65be702ae8a52d88b58793bf1b3d0b6720a302d5f5759",
+    "allPriorPayloadHashesPreserved": 4070,
+    "manifestFilesAtSnapshot": 225,
+    "archiveEntriesAtSnapshot": 4296,
+    "allNewManifestHashesValidated": true,
+    "noDllJarClassCacheBinOrSuiteAssets": true,
+    "noScannedStandardPagesOrFullSpecPdfCopied": true,
+    "oldFalseAndOriginalJavaGetterFailureRetained": true,
+    "all14PublicManifestPayloadsIncluded": true,
+    "threeInvalidMainReportGuardsRefusedBeforeArchiveWrite": [
+      {
+        "label": "functional-false",
+        "exitCode": 1,
+        "assertionRefusalBeforeArchiveWrite": true,
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      {
+        "label": "wrong-count",
+        "exitCode": 1,
+        "assertionRefusalBeforeArchiveWrite": true,
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      {
+        "label": "full-visual-misclaim",
+        "exitCode": 1,
+        "assertionRefusalBeforeArchiveWrite": true,
+        "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      }
+    ],
+    "helperStdout": {
+      "priorEntriesPreserved": 4070,
+      "manifestFiles": 225,
+      "archiveEntries": 4296,
+      "archiveSHA256": "f7ef0980238731b1ec78980c9ff09f0adb76f252907b281ffddbf86f808b9889",
+      "fullLibraryVisualPassed": false
+    },
+    "sandboxArchiveSHA256": "f7ef0980238731b1ec78980c9ff09f0adb76f252907b281ffddbf86f808b9889",
+    "scope": "Exact helper in copied root/archive; currentbase read only; canonical archive/product/Git untouched; no recovery executed."
+  },
+  "reports": {
+    "runtime/api-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/runtime/api-checks.json",
+      "sha256": "741e2fc2adc2bbf016f6105dcedf45b001f2f6a4160db1d07b92378e7137ab5d"
+    },
+    "budget-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/budget-checks.json",
+      "sha256": "6c6bafcc54f1851e0663a831323134924328f9ae6c5fafa59d5ec31939e2d975"
+    },
+    "cli-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/cli-checks.json",
+      "sha256": "c8712e3a709c18b9586e97bc7a2c72d4f0e165464a24f055d3df03673fba0ba6"
+    },
+    "pdf-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/pdf-checks.json",
+      "sha256": "f38bf8836b1f7716b178d36cca31ffac5ce9af097e44ffe57ad8840ec7681601"
+    },
+    "java-reference-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/java-reference-checks.json",
+      "sha256": "89bf123d46709825c3fc44f82b18f965c2508f846e5ad4f3fa61553e04031e25"
+    },
+    "sample-docs-checks.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/sample-docs-checks.json",
+      "sha256": "1c8ee60870c301abe147c116d55b52390e56ffc39c94b484bcd1301d5f3d0042"
+    },
+    "early-assessment.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/early-assessment.json",
+      "sha256": "fb489344275da89f899ed5482d36aef7079a3a915e98b0148f8a9952d9a28a8f"
+    },
+    "compile-harness-correction.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/compile-harness-correction.json",
+      "sha256": "7fb8a223cf951186bb59ee02d3eef2a101fe852c3dcdf3749cc8f0a430ba3209"
+    },
+    "helper-guard-correction.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/helper-guard-correction.json",
+      "sha256": "4445d4d7cac231dd8f8b71d744d6c048a2f51ac932a0985ffbfd8c954fa202c9"
+    },
+    "preserve-sandbox.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/preserve-sandbox.json",
+      "sha256": "6e87b4bb5bc04a1030d443530233c334258207c9a0227fcc6f9921bf8697dcc5"
+    },
+    "report-preparation-harness-correction.json": {
+      "path": "/workspace/OFDRW.NET/artifacts/local-increment-30/independent/report-preparation-harness-correction.json",
+      "sha256": "7341fa86257d18a02eedf5d3a70b0a27a49bcb590b8b16929a2dcffed07d86ce"
+    }
+  },
+  "sourceSha256": {
+    "samples/Ofdrw.Cli/AnnotationCommands.cs": "8ab501de7bc295cfbe0b0e81caa77173d750e28a421c8ffd5a43b78f65c3488f",
+    "samples/Ofdrw.Cli/AttachmentCommands.cs": "653105a1b7791635dda20d9cd14099509e916fc029ddd337d8f1df18e6267bb5",
+    "samples/Ofdrw.Cli/EditCommands.cs": "9e62beb541d73121d49dbd8b703c31c7054378d874a013a3d8c23f7d9949998b",
+    "samples/Ofdrw.Cli/LinkCommands.cs": "c8c6958541befdf254087c6f2103f62071d8910aeb8027a8b5aeef5ad3771382",
+    "samples/Ofdrw.Cli/NavigationCommands.cs": "ae0739e8ed1fdc4401e4dd1fdfdfc524a6e3df1a098055c90205751525443385",
+    "samples/Ofdrw.Cli/Ofdrw.Cli.csproj": "87b9898d1b8f5c3a3240f3efa6a2b82790a3eb5e7ec494bf0e50d18cb01dd3ed",
+    "samples/Ofdrw.Cli/Program.cs": "4f2bc9fbce004ae89fc476ba903d5352a6074a167bb6077bbe6f4688cfc03808",
+    "samples/Ofdrw.Cli/RichCommands.cs": "dda5c81769ef135e15009e4fc90b5c6499e84add531837230de36111a5224c8a",
+    "src/Ofdrw.Converter/JpegImageInfo.cs": "1bfc97477c8607140baf45ce155c95a64c0a4f9ae2bf6c1f2b3ccd61d19a3b07",
+    "src/Ofdrw.Converter/Ofdrw.Converter.csproj": "50d42a9962aa70a1f77c96f54d56488f0a9bc41a4ae470feb325ba52893f4812",
+    "src/Ofdrw.Converter/PdfAttachments.cs": "9ecd96c3d64d22b2ff612fa1298080982e3eb6e43bdf93a4aa3341e58a11524f",
+    "src/Ofdrw.Converter/PdfExporter.cs": "f682d2cb1b5f1c1c668b1ce983996f8271e0571d65302fb385d2c3271008fb0b",
+    "src/Ofdrw.Converter/PdfFile.cs": "c3067b54b9cc11a071674cebe83ee03eab70caa15a3d8715d120eb30283b1808",
+    "src/Ofdrw.Converter/PdfNavigation.cs": "f646d4f6e283b72d30d481213a73da4c1b56a092504bf9d8b0487bd1092224cc",
+    "src/Ofdrw.Converter/PdfObjectLinks.cs": "90bbd2a95227e6a6d57f9d99ad18a7729bddf5e2bd86caba1f815b1d3816b4b5",
+    "src/Ofdrw.Converter/PdfText.cs": "8026e276fdd0ebf52f26930ee508999579df147951052d842a7c2e7633d5addc",
+    "src/Ofdrw.Core/AnnotationAppearances.cs": "e165bc3f1f3de0cc3d987eda61eb0defcf735b9874b179ad7750e3434a530ac7",
+    "src/Ofdrw.Core/Annotations.cs": "1b792179027ed0a4a081969000da78f9c9cac03281e9c3b5d10371f188a1e36c",
+    "src/Ofdrw.Core/Attachments.cs": "d434f57b0b52f6aeab22ea77550b334397d36fc32b3e8e756b22cf8db81da205",
+    "src/Ofdrw.Core/BasicTypes.cs": "49cfef2870b06241e6d4ae724609ecc7a6af6296440c2a422ff01ad72a46dfb4",
+    "src/Ofdrw.Core/Clipping.cs": "98afba42f58311a19c8160e8167b5d009b7a146d85f553d6c5ca118cbdc76f6b",
+    "src/Ofdrw.Core/Colors.cs": "2b794caa1c7ee0bab4649f2c7b8b12e3d80dfd10e3529aba7c1f7b4a563f8e0a",
+    "src/Ofdrw.Core/DepthLimitedXmlReader.cs": "d846937c37dcc46d36f3c62349a36c810a93fe5661c2abe1bad2a3b8421f2211",
+    "src/Ofdrw.Core/DocumentModels.cs": "3f6aec0e50e29bcb37fc23fcabf0d39ea77a8def429f1c2d6a8cbb8cab138f8f",
+    "src/Ofdrw.Core/Geometry.cs": "1068df59e477659af9ee05dcbfa59f6bc88bb36d4729b2e587ab4ad2ee38fd09",
+    "src/Ofdrw.Core/Graphics.cs": "7b2af95520be734a5a333f737b37730ce91f676d993ed7253f761fc42669bb80",
+    "src/Ofdrw.Core/LinkRegion.cs": "3ced088c3a1a711a8c615dbe72e9423bb768ea2df6cf191582ae85b9e859e3fe",
+    "src/Ofdrw.Core/Navigation.cs": "a1cbdc4ea26fc4d1d428e9bfa582d77fa1f91e7ecbf1eb35bd302ce617d909eb",
+    "src/Ofdrw.Core/ObjectLinks.cs": "70e41002e297a4f91240feecd6c58e6c52e62814041de4826c955a6eca20c43f",
+    "src/Ofdrw.Core/OfdParsingOptions.cs": "89e8ac01e2725bc04d589762f78aef88fccd033d3db3154a9e175e5c4f533689",
+    "src/Ofdrw.Core/OfdXml.cs": "f3f9e648c644635249563772430426e691d7ec80a539b8db7af87524d910513a",
+    "src/Ofdrw.Core/Ofdrw.Core.csproj": "edfa9a2e2ebd3b22299a51757660747d984dade7930e7521c3e229fe9dd0b0c4",
+    "src/Ofdrw.Core/PageModels.cs": "24055c16a4666101181c16db730e003ed928a377bbd23392b47489a01b028c63",
+    "src/Ofdrw.Core/PathGeometry.cs": "b27036e0cdab163c0ad3bf105dce1e1c218da8cee043e3fd5b8f52b43790c569",
+    "src/Ofdrw.Core/ResourceModels.cs": "b6a8bf8e170c64c31f350cd9e8aacab92a782eeca97c5c9098fb6da9817752f9",
+    "src/Ofdrw.Core/TextAnnotations.cs": "41e5522e830e964bc4f7fb3b44a79918b7f334ba927140cc703a965b68366291",
+    "src/Ofdrw.Font/CffOutlines.cs": "e5acaf6db77f60a9b6260666cab0576a0ff38b3d6b6f4bf06c6e02c3d7eae47b",
+    "src/Ofdrw.Font/Ofdrw.Font.csproj": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+    "src/Ofdrw.Font/Outlines.cs": "f8ff520b75ac1ad07e7f161557aa6f1af78152330a21fa377f06e7f0e7f6edd7",
+    "src/Ofdrw.Font/SfntFont.cs": "4d289169ac2288aedd8f502cef804edbfa80a5bf0433af82269e4923b1ad6029",
+    "src/Ofdrw.Font/SimpleShaping.cs": "f0db21bdd5f207f2f07f8075db37d757eb29c5e5bfe71d9ca68423b98409afee",
+    "src/Ofdrw.Graphics/Ofdrw.Graphics.csproj": "88259eaafdc03b0c4725e9965450588b109f70fa287a75117f0cb1c4f91c319b",
+    "src/Ofdrw.Graphics/PageRasterizer.cs": "765625903e84cfad7f7d2ca151576c78cf115de25d49438bc3b8460fe277bd4e",
+    "src/Ofdrw.Graphics/PngImage.cs": "04e7d7ae37a0a954525b94497baf5b2ad7e8707403275a4425a3f3b9f5c4bf7d",
+    "src/Ofdrw.Graphics/PolygonRasterizer.cs": "844cc52daeaab1a0ce99e05922fa9b2ca781b234d3d6ec46102986c713b87e45",
+    "src/Ofdrw.Graphics/StrokeGeometry.cs": "20c972f42556470633023c38e0744dc8a814ee37349672f2ce8770e2017e1824",
+    "src/Ofdrw.Imaging/IccRgbProfile.cs": "53edd57d35ead15bfaf9a72c500fcb6a141293ee79ae2bf3f8cd2c21e70bb252",
+    "src/Ofdrw.Imaging/JpegDecoder.cs": "41fc75861939fe8e967d2a0279938b43adf5d76d443146091927a75ce44de04d",
+    "src/Ofdrw.Imaging/JpegImageInfo.cs": "7086da286d608de6475fd508a2e9f7560d5a5ea7792d98ad10c732375f9a5ab1",
+    "src/Ofdrw.Imaging/Ofdrw.Imaging.csproj": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3",
+    "src/Ofdrw.Imaging/PngImage.cs": "f85e85e9a03378bed4e0f43a2b86e5442a09cef7df4c0cd7ab34f17b596b9aec",
+    "src/Ofdrw.Layout/FlowDocument.cs": "e25409b7797c3cd1a1d4e00e1fb972071198134374f1d28e7f9e6e15bc917a95",
+    "src/Ofdrw.Layout/Ofdrw.Layout.csproj": "0f1f6cd658e0e479c06a0662539e5a4090e6d9739ed46780871689f8779270f8",
+    "src/Ofdrw.Layout/RichFlow.cs": "c70af367f54b7dc9fdb5cf76aff2feea4efe8a65d731384ef9e030a0af8a1c72",
+    "src/Ofdrw.Packaging/AssemblyInfo.cs": "618ce7570d5fcbe946a634350626d0e89d13139171c642c8d1fecdd02c801b33",
+    "src/Ofdrw.Packaging/OfdPackage.cs": "b26344c80e51632a3ce27bb018f24b54b4486a985da34e92edfa4fe0d6052d60",
+    "src/Ofdrw.Packaging/OfdPackageBuilder.cs": "d91fcfe9d302938a0c999a3a0999a2314cae8411fed989b67454dfa321584cd2",
+    "src/Ofdrw.Packaging/Ofdrw.Packaging.csproj": "8777dd366aecd691a52c27c1d00b1f5c8a67abbcccd613c9ff4875e0d7b6476c",
+    "src/Ofdrw.Packaging/PackagePath.cs": "cbd6f2c5daf38beaa83da46147c72a8cb7068f0587a92f177b033c7803b10b3c",
+    "src/Ofdrw.Packaging/ZipDirectoryGuard.cs": "102ce81b01eca2018c3aedde846b5521394fe7107aa6cf57672ce66ed012a8e1",
+    "src/Ofdrw.Reader/AnnotationImages.cs": "3e29c9f93e8417c5540e0b350822640699bcd42118016e5104e6f822170d1085",
+    "src/Ofdrw.Reader/AnnotationTexts.cs": "6c021156bb511ec32f719bd32da068591ae202fb4698a9421974876559f49da4",
+    "src/Ofdrw.Reader/Annotations.cs": "62eb6aa064deb15409eb6b7e902450293532319368aaa19deb598fbbae505988",
+    "src/Ofdrw.Reader/Attachments.cs": "58e60dce0b3bf30de098c1f8076ee1bffb90f61678293eaaaa7a01a836e45d55",
+    "src/Ofdrw.Reader/Navigation.cs": "829e187566fe98b20943abba2e6e982ff66b556d55fc3f93381ae0e35517a5db",
+    "src/Ofdrw.Reader/ObjectLinks.cs": "3b4e255be512a0917853ce3dea99bbc5d43ffdd6442dc977f253163a9b067556",
+    "src/Ofdrw.Reader/OfdReader.cs": "ee29c04e7b379847ad30da5efb1d745afeb40c756389e2051859018275c80690",
+    "src/Ofdrw.Reader/Ofdrw.Reader.csproj": "bb3264d4e17854466dea19075b89590a58b861937d58139694770d3a336b7e8c",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "9ea5addb726891e9761687cf9df0a66de5dddcf46f4ed948cc680aee92b63e81",
+    "src/Ofdrw.Reader/ResourceLimits.cs": "e49adecbc9166e9d398b910577ef309af932daaedb19a5c75357f146361a1827",
+    "src/Ofdrw.Tool/NavigationCollector.cs": "b3882ef46246ba175c5744768b7516c170a9d0a00ce6161cf9f148635ae03cc4",
+    "src/Ofdrw.Tool/ObjectAppearance.cs": "7490547b2aa354bb44470ca3985f091c29775e3194751f93e06dc6356eeabc86",
+    "src/Ofdrw.Tool/ObjectLinkCollector.cs": "cb98c956dfa7ad15dec09e8d9238b2838623d602556ce6d7cddc3ac2039ed4a2",
+    "src/Ofdrw.Tool/OfdAnnotationEditor.cs": "5ea2109a2093b9c011377ef362cfff9b3217c4881e4accc49443399da88ac26c",
+    "src/Ofdrw.Tool/OfdAttachmentEditor.cs": "c83b07b3447b1426a960ee0d86c05dafde6b57b5f0e47783f4000944c10b6c7f",
+    "src/Ofdrw.Tool/OfdEditor.cs": "b39c98506860df2700d12e6ea221a4c88bae6f26fa14a46f643b26e3054c8eab",
+    "src/Ofdrw.Tool/OfdLinkEditor.cs": "d7c1ae39f790abf3d4f57a5bc7c03cb4245c984276b7e8e5dc5222e1824f9f1a",
+    "src/Ofdrw.Tool/OfdMerger.cs": "cdce70f52884af36cdcd7ed0f2be5de32b63b6b3d5314cab245e4e9f611461cf",
+    "src/Ofdrw.Tool/OfdNavigationEditor.cs": "a5368132e4e91d15635f146e91cffd1688a7e8dad7662f6a0977a803b6fafa8b",
+    "src/Ofdrw.Tool/Ofdrw.Tool.csproj": "430cf140f92f12f6c3f2ebe80cf7d2a30a94b71877baf39fa900ef0c5db4d693",
+    "src/Ofdrw.Tool/PageComposition.cs": "d2f69b8c2156f4d4701c3d476bc6b0772227af84ef258eb12ba142cf8fb19734",
+    "src/Ofdrw.Tool/TextReplacement.cs": "3eec6c0c954ef9d78bad1a93833701676bf675406d3941620ecf4a276d89157d",
+    "src/Ofdrw.Writer/FixedDocumentBuilder.cs": "6b6f5726fbce2532cf1623f455077572cfc2ba1d4289578811477b8aae0e8363",
+    "src/Ofdrw.Writer/Ofdrw.Writer.csproj": "087a4e2c69ef86c1a70d47530bdb0b4625904e74b58cd522d41d162cf97baaff",
+    "src/Ofdrw.Writer/PngEncoder.cs": "66a258ae10da992ec53448b324cdfbff997c338de040e43c0a9a25287e45cb6d"
+  },
+  "publishedSha256": {
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Cli.deps.json": "7c70b84d50b562103a3b446b2d60181151385520f8257f1cd3e22911b493336a",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Cli.dll": "a303b754e9341ea47f8462cf6bf4f4176af605073e0018f7232c59e4281c934a",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Converter.dll": "642737a4cfb8fda254e287644c3381508b8b1897fd79515898c9796a53bac497",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Core.dll": "70c9f00b4b74048613df89dc6fed8f580b10f8c3636755b3b61885569acfa963",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Font.dll": "92473b921829c327925f66338c086fa17912b29e4c794b145fd82414a68dfaae",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Graphics.dll": "7b30b99d2dedf4347a75738c61690c579d6e227a8adcf70a6a7157925fd1a66a",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Imaging.dll": "b9008a4e65d0b641e58bb8032fe8e1720e154abe9d2af71d92475b677d30f0c9",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Layout.dll": "e777a16534770d193af746ca4503c97b5f0f5b076eed8c9001e1e12fdb0a331b",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Packaging.dll": "63806ee5c165e9cc8439042acb26ef333ddeb7fa7dc07704979b59b5edd06e80",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Reader.dll": "4b9d958bee1e5e7fc7291af142cc239930e3ac54d525f839d9d9828d5fef90af",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Tool.dll": "9bd73f6cba6496f5916e3cfba0c6151af19ebedbba8df6bb8093938ed6fc5639",
+    "artifacts/local-increment-30/packaged/published/Ofdrw.Writer.dll": "3c3ec3953f4b1ec9519beadc2688ce1e517213b7e1b50dc157c3ab98831effa5"
+  },
+  "documentationAndScriptsSha256": {
+    "README.md": "712e9905034cb3ec7c65292dba81dc9b76396766d603e0aa6a39d49d65d4fa98",
+    "docs/INCREMENT-30.md": "8c43c0e3f2d2eb30d8694ee56979e175103c11c873d5ba3093226b3740031d38",
+    "docs/VALIDATION.md": "8adeb2f4590abfdbdedb856b9006ec45f86bfda6f9833317c034ccbf99ab75ac",
+    "docs/MIGRATION.md": "98c16ae47a4083bc7d04952cdb5234571f13f0f9b30f84e59731e0ab90c07820",
+    "docs/UPSTREAM.md": "1e599672fdddfcca6bb30b1965d63bb64752a07f6613d33e51ca4e590bd39ea2",
+    "docs/DEPENDENCIES.md": "a5fcb211bd02cc497070d1fbda8152cea5b2e86a9625d978b0381c69759e5d45",
+    "docs/ARCHITECTURE.md": "69034c3d7d36d4f896032ec04cda37fd0e11ce6b834f381f53a38247852a07b6",
+    "docs/inventory/migration-status.json": "8ce270172b01ab1ea7130c1b4988e6bf5c1315c6760bb475897037fd1cfa0513",
+    "docs/inventory/summary.json": "8d02bb4f343fb5d7dace706e7a0ba822e28ef78b1eec5a70b6c67515f92401de",
+    "docs/inventory/java-main-files.json": "2f842ae6efd0b98f3ce778a292a44fab9c1a59fc9c5bb7cdbef92f9f379abf54",
+    "docs/inventory/java-main-files.csv": "34ee893e7a1095e197d463395e28f32893c707e42254e13d31f4a1bdf3f4fa9a",
+    "scripts/acceptance_local_regions.py": "d9b2d1ae39ee38189698554e8ced5ddb4b3d52b6c34bdf0988158ef5edf11234",
+    "scripts/acceptance_regions.py": "0325e08a3f388f5bbb737ef67b7e36ab16910445820282ac690932457ddd48dc",
+    "scripts/preserve_local_region_samples.py": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+    "artifacts/local-increment-30/recover.py": "66233861125528612d446c454caf91f765d1edf90a63fb53a09384189e144648"
+  },
+  "publicSampleSha256": {
+    "samples/documents/local-regions/FONT-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "samples/documents/local-regions/README.md": "c4f97132bbe23ec5ed128c1cc059234e0ddc81869d396dfdf3741e3e87520888",
+    "samples/documents/local-regions/base.ofd": "3d2de7dfa3fba66318d3c018e1712dee87970bae92a381b37495d19afaec871c",
+    "samples/documents/local-regions/crop-plan.json": "705935a28480051fc764cc009a418676a6e7bb27020e1e46a6ad25fd37f4db4d",
+    "samples/documents/local-regions/default-plan.json": "74c5acc01652bba49372d7b6c279b39d00f38efdbb2936ec251d06fe9acd7080",
+    "samples/documents/local-regions/edited.ofd": "f9e22487f4ede08644c9a9f220c3d48895b89ec530447142ab68ca8dc9fc7dac",
+    "samples/documents/local-regions/edited.pdf": "d8ad1a9a8cd7046aa95299371e9cdecfd7be5c8341895a316508f550953254b2",
+    "samples/documents/local-regions/link-plan.json": "4e4fcde1c35a2a389b4fd4e518ba3ae261520cfff330cfe7821c352b36b4d18f",
+    "samples/documents/local-regions/manifest.json": "bad8e2da89aee73ad2d13c12ff6a9edc9b6440d3ebff2bee4648f7a4e7481497",
+    "samples/documents/local-regions/page-plan.json": "4e5518e02c918d41ef1ef7678c8f3c5713cc62857d1dd8af08eb2d57078edcce",
+    "samples/documents/local-regions/preview.png": "5dad509708ea2f9086638441dc04a403a7f05988aef4c138a93662b93455bcf3",
+    "samples/documents/local-regions/remove-plan.json": "2b656b8859f5354c1a31e37cb312fd009f564df4f3009b4a780abaf6c4c91f0a",
+    "samples/documents/local-regions/source.ofd": "9758c72de5c057ecb091f116d359fc4fb02ddb5ebdbefd0596fa239992541694",
+    "samples/documents/local-regions/source.pdf": "9de122b84de3ef53f2e6adfaad03909dce6a54affd5d76484d82990aed7991ba",
+    "samples/documents/local-regions/update-plan.json": "96bfc721453767c8c6311479651e307210440f0f818da7d1c48026715aa02c3d"
+  },
+  "authoredSourcesSha256": {
+    "probe-source/LinkPdfBoxReference.java": "2a473e571bc63307707d0bd266e43db7eb969a7c7d46e4ad381726d534cf3819",
+    "probe-source/LocalRuntimeProbe.cs": "f742c5e8726affb58bedced8d16bd90627525525c21e2e1c691bee11ac27e067",
+    "probe-source/LocalRuntimeProbe.rsp": "16753595152adeaab91846fa99443274e271026d8b6f30542efb3257c538147d",
+    "probe-source/RegionBudgetProbe.cs": "36f832fefd36eb308bf40f26f250b63a24a94839bffd4ba9ad14f401708cf1d3",
+    "probe-source/RegionBudgetProbe.rsp": "da93097a6dadc9f75dd4926e6954d4795079cb905c042e8e8b2a312b36633da2",
+    "probe-source/RegionJavaReference.java": "199c0dd20ae26cdceaad320af85c08ec3d5135474bad725a81cfa387b36e5fe1",
+    "probe-source/cli_controls.py": "e035f92011bc775488c774c85d7f3e66888fb63c1045bcad569fece9e6770341",
+    "probe-source/complete_receipt.py": "b3b19327500851fbbfab152b53d84f75abedf20d94ce940b80c150769175cce2",
+    "probe-source/generate_local.py": "831450b352617ea620f66f14c1d4fb85f59bc62b48f4c39a3703918f7ca4f24e",
+    "probe-source/pdf_oracle.py": "6f427785f3327b1e8b6a8258cca835082c9efdd308b793cdba5129d72be33f6c",
+    "probe-source/preserve_sandbox.py": "fea90b4bfbd509a3ffebe2872ce34b390324c3cd89bccc3290e9c5c95c180649",
+    "probe-source/review_sample.py": "b572c22ac32606f559e9e476a2b0945e2c7afb01e744cdec658b748e96dc9607",
+    "probe-source/run_java.py": "2ac9f0a35e1b1a5f3226348b0285292b3f39ada2e2be7817be0fc4dca792f5e8",
+    "probe-source/validate_java.py": "42d6d8ad5b310e7b2954380db88c7b72b3045313fb4b677116f50921a7ebedae",
+    "probe-source/write_final_review.py": "79d56d7c62cddbcbc492f55df910958d0e894ce3d394f2213d5f9f0540bce8b3"
+  },
+  "sourceAndPublishedRuntimeFiles": 85,
+  "environment": "Debian13linux-x64; existing SDK10.0.403/runtime10.0.14, existing licensed Java21/PDFBox2.0.27/pypdf; no own product build/publish/long suite.",
+  "preservationHelperReviewPassed": true,
+  "preservationSandboxReceiptSHA256": "6e87b4bb5bc04a1030d443530233c334258207c9a0227fcc6f9921bf8697dcc5",
+  "sourcePublishedUnchangedAtFinalization": true,
+  "primaryDocHashesRetakenAfterParentIndependentEvidenceParagraph": true,
+  "noFurtherRuntimeProbesPlanned": true
+}

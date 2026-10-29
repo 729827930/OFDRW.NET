@@ -3,10 +3,10 @@ using System.Xml.Linq;
 
 namespace Ofdrw.Core;
 
-/// <summary>One object CLICK internal Goto; omitted Region uses Boundary, explicit Region has a conservative rectangle coordinate floor.</summary>
+/// <summary>One object CLICK internal Goto; omitted Region uses Boundary, explicit Region is an object-local rectangle with identity graphic CTM.</summary>
 public sealed record OfdObjectLink(OfdId ObjectId, Box Boundary, NavigationTarget Target, OfdLinkRegion? Region=null)
 {
-    public Box HitBox=>Region?.Rectangle??Boundary;
+    public Box HitBox=>Region?.ToPageBox(Boundary)??Boundary;
     public static XElement Actions(NavigationTarget target,OfdLinkRegion? region=null)
     {
         ArgumentNullException.ThrowIfNull(target); target.Validate();

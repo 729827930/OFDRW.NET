@@ -104,17 +104,20 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             var originals=piece.Reader.GetPage(piece.Number,piece.Document).Objects;
             foreach(var link in links)
             {
+                Box? explicitHit=null;
                 var ordinal=link.IsTemplate?-1:Enumerable.Range(0,originals.Count).Single(i=>originals[i].Id==link.ObjectId);
                 var world=ordinal<0?piece.Transform:piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
                 if(link.HasExplicitRegion)
                 {
-                    if(world!=AffineMatrix.Identity)throw new NotSupportedException("Source transforms of explicit Region links require unimplemented coordinate semantics.");
-                    var owner=(link.IsTemplate?piece.Reader.GetTemplate(link.TemplateId!.Value,piece.Document).Objects:originals).Single(o=>o.Id==link.ObjectId).Boundary!.Value;
-                    if(piece.Viewports.Any(v=>owner.X<v.X||owner.Y<v.Y||owner.X+owner.Width>v.X+v.Width||owner.Y+owner.Height>v.Y+v.Height))throw new NotSupportedException("Explicit Region composition requiring additional drawing Clips is unimplemented; preserve the source or remove the link explicitly.");
+                    if(world.A!=1||world.B!=0||world.C!=0||world.D!=1)throw new NotSupportedException("Explicit Region source transforms support exact world translations only; nonidentity graphic CTM participation is unimplemented.");
+                    var physical=link.IsTemplate?piece.Reader.GetTemplate(link.TemplateId!.Value,piece.Document):piece.Reader.GetPage(piece.Number,piece.Document);
+                    var owner=physical.Links.Single(l=>l.ObjectId==link.ObjectId);var moved=Translate(owner.Boundary,world);
+                    explicitHit=owner.Region!.ToPageBox(moved);
+                    if(piece.Viewports.Any(v=>moved.X<v.X||moved.Y<v.Y||moved.X+moved.Width>v.X+v.Width||moved.Y+moved.Height>v.Y+v.Height))throw new NotSupportedException("Explicit Region composition requiring additional drawing Clips is unimplemented; preserve the source or remove the link explicitly.");
                 }
                 if(!OfdObjectLink.Rectilinear(world))throw new NotSupportedException("Object links require axis-preserving rectangle transforms; shear/arbitrary rotation would enlarge the hit region.");
                 if(ordinal>=0&&piece.ObjectAppearances?.GetValueOrDefault(ordinal)?.Visible==false)throw new NotSupportedException("Remove an object link before hiding its object.");
-                var boundary=Map(link.Boundary,world);OfdObjectLink.ValidateViewport(boundary,Area);
+                var boundary=explicitHit??Map(link.Boundary,world);OfdObjectLink.ValidateViewport(boundary,Area);
                 foreach(var viewport in piece.Viewports)OfdObjectLink.ValidateViewport(boundary,new(viewport));
             }
         }
@@ -213,8 +216,19 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                             }
                             link=originalLinks.FirstOrDefault(l=>l.IsTemplate&&l.TemplateInstance==source.TemplateInstance&&l.ObjectId==map[graphic.Id!.Value]);
                         }
-                        Transform(xml,piece,world);var objectId=Next();xml.SetAttributeValue("ID",objectId);
-                        if(link!=null){xml.Add(OfdObjectLink.Actions(new(link.Destination),link.HasExplicitRegion?new OfdLinkRegion(link.Boundary):null));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));}layer.Add(xml);
+                        Transform(xml,piece,world,link?.HasExplicitRegion==true);var objectId=Next();xml.SetAttributeValue("ID",objectId);
+                        if(link!=null)
+                        {
+                            OfdLinkRegion? region=null;
+                            if(link.HasExplicitRegion)
+                            {
+                                // Translation changes Boundary, not object-local Region points. Carry the
+                                // original snapshot, avoiding subtract/add cancellation or a widened envelope.
+                                var physical=link.IsTemplate?piece.Reader.GetTemplate(link.TemplateId!.Value,piece.Document):originalHost;
+                                region=physical.Links.Single(l=>l.ObjectId==link.ObjectId).Region!;
+                            }
+                            xml.Add(OfdObjectLink.Actions(new(link.Destination),region));pageLinkSources.Add((objectId,piece.Reader,piece.Document,link.Destination));
+                        }layer.Add(xml);
                     }
                     content.Add(layer);
                 }
@@ -245,9 +259,10 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
         AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);return result;
     }
-    private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world)
+    private static Box Translate(Box box,AffineMatrix world)=>new(box.X+world.E,box.Y+world.F,box.Width,box.Height);
+    private static void Transform(XElement graphic,PagePiece piece,AffineMatrix world,bool explicitRegion=false)
     {
-        var before=Box.Parse(graphic.RequireAttribute("Boundary"));var after=Map(before,world);var original=graphic.Attribute("CTM")is{}ctm?AffineMatrix.Parse(ctm.Value):AffineMatrix.Identity;
+        var before=Box.Parse(graphic.RequireAttribute("Boundary"));var after=explicitRegion?Translate(before,world):Map(before,world);var original=graphic.Attribute("CTM")is{}ctm?AffineMatrix.Parse(ctm.Value):AffineMatrix.Identity;
         var move=new AffineMatrix(1,0,0,1,before.X,before.Y).Then(world).Then(new(1,0,0,1,-after.X,-after.Y));
         graphic.SetAttributeValue("Boundary",after);graphic.SetAttributeValue("CTM",original.Then(move));
         var clips=graphic.Element(OfdXml.Namespace+"Clips");

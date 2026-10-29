@@ -136,3 +136,5 @@ Increment28 adds immutable physical-template link provenance and source-scoped r
 
 
 Increment29 separates owner drawing Boundary from OfdObjectLink.HitBox/OfdLinkRegion and resolved actual world hit Boundary/HasExplicitRegion. Source coordinate support deliberately intersects page/local space at owner origin0 andidentityCTM; unknown ancestor transforms/ambiguous drawingClips refuse. Collector preserves Region, merge treats Region Area separately from clip Area, identity composition preserves source Region while target mappings may rotate. Target-only updates retain activation geometry; explicit default reset alone widens it. See INCREMENT-29.md.
+
+Increment30: [bounded nonzero owner-local Region/identityCTM and pure world translation evidence, validation and remaining ambiguity](INCREMENT-30.md). No new dependencies/fonts or Complete mappings;107Partial/463Pending/0Complete. Action-specific/OFDGUI hit semantics and all historical visual failures remain unverified/failed. Next recommended core chain: bounded reusable composite vector resource expansion, not implemented in30.

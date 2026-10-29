@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "exactHelperSHA256": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+  "copiedHelperSHA256": "5d861c975f1a4f9244f83a8d64fedb1ae5f2b39ea3e2845ff1252c539aaf5a71",
+  "sandboxRoot": "/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent",
+  "sandboxOutsideIndependentRecursiveInput": true,
+  "canonicalArchiveUnchangedSHA256": "2f34321d6f8b53b5f6a65be702ae8a52d88b58793bf1b3d0b6720a302d5f5759",
+  "allPriorPayloadHashesPreserved": 4070,
+  "manifestFilesAtSnapshot": 225,
+  "archiveEntriesAtSnapshot": 4296,
+  "allNewManifestHashesValidated": true,
+  "noDllJarClassCacheBinOrSuiteAssets": true,
+  "noScannedStandardPagesOrFullSpecPdfCopied": true,
+  "oldFalseAndOriginalJavaGetterFailureRetained": true,
+  "all14PublicManifestPayloadsIncluded": true,
+  "threeInvalidMainReportGuardsRefusedBeforeArchiveWrite": [
+    {
+      "label": "functional-false",
+      "exitCode": 1,
+      "assertionRefusalBeforeArchiveWrite": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "label": "wrong-count",
+      "exitCode": 1,
+      "assertionRefusalBeforeArchiveWrite": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "label": "full-visual-misclaim",
+      "exitCode": 1,
+      "assertionRefusalBeforeArchiveWrite": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/artifacts/local-increment-30/preserve-sandbox-independent/scripts/preserve_local_region_samples.py\", line 6, in <module>\n    assert accepted['passed']and len(accepted['checks'])==68 and accepted['fullLibraryVisualAcceptancePassed']is False\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "helperStdout": {
+    "priorEntriesPreserved": 4070,
+    "manifestFiles": 225,
+    "archiveEntries": 4296,
+    "archiveSHA256": "f7ef0980238731b1ec78980c9ff09f0adb76f252907b281ffddbf86f808b9889",
+    "fullLibraryVisualPassed": false
+  },
+  "sandboxArchiveSHA256": "f7ef0980238731b1ec78980c9ff09f0adb76f252907b281ffddbf86f808b9889",
+  "scope": "Exact helper in copied root/archive; currentbase read only; canonical archive/product/Git untouched; no recovery executed."
+}

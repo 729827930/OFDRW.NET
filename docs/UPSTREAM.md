@@ -71,3 +71,5 @@ Increment28 keeps the exact same upstream pin. Eleven executed Java assertions o
 
 
 Increment29 retains the same pin. Four newly Partial Region/Area/Line/Close bindings give107Partial/463Pending/0Complete.28executed isolated Java wire/getter assertions+4XML controls validate exact Start/Point1/Close and absent RegionCTM API. The standard scanned appendix proves Region-before-action sequence; original getAction Region-first failure remains expectedknownfalse. No viewer hit or fullschema claim. Source evidence/URLs/hashes/MIT notice are retained in verification/increment-29-upstream-report.md and recovery assets. See INCREMENT-29.md.
+
+Increment30: [bounded nonzero owner-local Region/identityCTM and pure world translation evidence, validation and remaining ambiguity](INCREMENT-30.md). No new dependencies/fonts or Complete mappings;107Partial/463Pending/0Complete. Action-specific/OFDGUI hit semantics and all historical visual failures remain unverified/failed. Next recommended core chain: bounded reusable composite vector resource expansion, not implemented in30.
