@@ -68,6 +68,7 @@ public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnl
 public sealed partial class FlowDocument
 {
     private abstract record Block;
+    private sealed record PageBreak:Block;
     private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
     private sealed record Image(byte[] Bytes,string Format,int PixelsX,int PixelsY,double? Width,double After):Block;
     private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight,FlowCellImage? Image=null,RichSpan[]? Spans=null,CellBlock[]? Content=null,int ColumnSpan=1,int RowSpan=1);
@@ -103,6 +104,10 @@ public sealed partial class FlowDocument
         ArgumentNullException.ThrowIfNull(text);if(text.Length>2L*limits.MaxScalars-textUnits)throw new InvalidDataException("Flow source text budget exceeded.");textUnits+=text.Length;
     }
     private void Add(Block block){if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");blocks.Add(block);}
+    /// <summary>Consume the current page's remaining body area, like the pinned PageAreaFiller.
+    /// The next block starts a fresh page. Leading/consecutive commands retain blank pages;
+    /// a trailing command does not eagerly create an extra page. Counts toward MaxBlocks.</summary>
+    public FlowDocument AddPageBreak(){Add(new PageBreak());return this;}
     public FlowDocument AddParagraph(string text,ParagraphStyle style)
     {Style(style);if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");Text(text);Add(new Paragraph(text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n'),style));return this;}
     public FlowDocument AddImage(ReadOnlySpan<byte> encoded,double? width=null,double after=2)
@@ -195,6 +200,7 @@ public sealed partial class FlowDocument
         private readonly double width,height,bottom;
         private FixedPageBuilder current=null!;
         private double y;
+        private bool pageBreakPending;
         private int pages,scalars,outputGlyphs,commands,preparedLines;
         private int textObjects,emittedLines;
         private int decorations;
@@ -210,13 +216,13 @@ public sealed partial class FlowDocument
         private void Charge(long n){if(n<0||n>owner.limits.MaxWork-work)throw new InvalidDataException("Flow layout work budget exceeded.");work+=n;}
         private void NewPage()
         {
-            if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;
+            if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;pageBreakPending=false;
             DrawPageText(owner.pageHeader,true);DrawPageText(owner.pageFooter,false);
         }
         private void Ensure(double amount)
         {
             if(!double.IsFinite(amount)||amount>height+1e-9)throw new NotSupportedException("Flow line/block/row cannot fit a fresh page; content is not discarded.");
-            if(pages==0||y+amount>bottom+1e-9)NewPage();
+            if(pages==0||pageBreakPending||y+amount>bottom+1e-9)NewPage();
         }
         private List<Glyph> Parse(string text,ParagraphStyle style)
         {
@@ -391,6 +397,12 @@ public sealed partial class FlowDocument
             {
                 switch(owner.blocks[index])
                 {
+                    case PageBreak:
+                        Charge(1);
+                        // The upstream analyzer opens a page before examining each segment,
+                        // including a filler following another filler or an exactly full page.
+                        if(pages==0||pageBreakPending||y==bottom)NewPage();
+                        y=bottom;pageBreakPending=true;break;
                     case Paragraph p:
                         DrawParagraph(p,index);break;
                     case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;

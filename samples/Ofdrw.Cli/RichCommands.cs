@@ -7,8 +7,8 @@ using Ofdrw.Layout;
 
 internal static class RichCommands
 {
-    private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null);
-    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans);
+    private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
+    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -33,9 +33,16 @@ internal static class RichCommands
         var options=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,MaxDepth=32,AllowDuplicateProperties=false};options.Converters.Add(new ColorConverter());
         var data=JsonSerializer.Deserialize<Input>(text,options)??throw new JsonException("Rich document cannot be null.");
         if(data.Paragraphs==null||data.Paragraphs.Count is <1 or >10000)throw new InvalidDataException("Rich input requires1..10000 paragraphs.");
-        var flow=new FlowDocument(data.Page);
+        var flow=new FlowDocument(data.Page,data.Info);
         for(var i=3;i<args.Length;i++){using var font=File.OpenRead(args[i]);flow.AddFont("Caller licensed font "+(i-2),SfntFont.ReadBoundedBytes(font));}
-        foreach(var paragraph in data.Paragraphs){if(paragraph==null)throw new JsonException("Null rich paragraph.");flow.AddRichParagraph(paragraph.Spans,paragraph.Style);}
+        flow.SetHeaderFooter(data.Header,data.Footer);
+        foreach(var paragraph in data.Paragraphs)
+        {
+            if(paragraph==null)throw new JsonException("Null rich paragraph.");
+            if(paragraph.PageBreakBefore)flow.AddPageBreak();
+            flow.AddRichParagraph(paragraph.Spans,paragraph.Style);
+            if(paragraph.PageBreakAfter)flow.AddPageBreak();
+        }
         var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }
 }

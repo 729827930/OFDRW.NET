@@ -7465,9 +7465,38 @@
           "name": "PageAreaFiller"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs",
+      "notes": "Increment74: bounded manual remaining-area exhaustion in single-column flow. Actual pinned analyzer initializes pages and consumes fillers lazily, including leading/consecutive blanks and exact-full trailing edge. Marker counts toward MaxBlocks/MaxWork; blank pages share MaxPages and page-text output budgets. CLI layout-rich before/after adapter; API composes with supported table/image/rich blocks. No floats, arbitrary segment placement or complete Div/PageAreaFiller API parity.",
+      "target_symbols": [
+        "FlowDocument.AddPageBreak",
+        "FlowDocument.Engine.Build",
+        "FlowDocument.Engine.Ensure"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SeventyFourthTests.cs",
+          "test_functions": [
+            "Blanks",
+            "Trailing",
+            "Mixed",
+            "Budgets",
+            "Stable"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_page_breaks.py",
+          "test_functions": [
+            "actual published CLI and independent single-page XML/native/PDF controls"
+          ]
+        },
+        {
+          "path": "docs/INCREMENT-74.md",
+          "test_functions": [
+            "actual original Java analyzer controls and support limits"
+          ]
+        }
+      ]
     },
     {
       "module": "ofdrw-layout",
