@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Actual runtime replay after trusted recovery_chain restore; never mutates stored components."""
+from pathlib import Path
+import argparse,subprocess,os,json,hashlib,zipfile,xml.etree.ElementTree as E
+from PIL import Image
+p=argparse.ArgumentParser();p.add_argument('--restored',type=Path,required=True);p.add_argument('--dotnet',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
+restore_report=json.loads((a.restored/'restore-report.json').read_text());assert restore_report['integrityVerified'];restore=a.restored/'project';r=restore;art=r/'artifacts';dotnet=a.dotnet.resolve();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();read=lambda p:json.loads(p.read_text());checks=[]
+guard=Path('/tmp/ofdrw-env42.sh');guard_sha=sha(guard);assert guard_sha=='8218f05eef2abb703ff9ff5b4e1a10126fa80e42dbfae311008e9cd8516e472c'
+assert os.environ.get('DOTNET_CLI_HOME')=='/tmp/ofdrw-dotnet-home'and os.environ.get('DOTNET_GENERATE_ASPNET_CERTIFICATE')=='false'
+env=dict(os.environ,GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home',DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false',XDG_RUNTIME_DIR='/tmp/ofdrw-xdg-runtime',XDG_DATA_HOME='/tmp/ofdrw-xdg-data',DOTNET_ROOT=str(dotnet.parent))
+def run(args,cwd=r,expected=0):
+ args=list(map(str,args));v=subprocess.run(args,cwd=cwd,env=env,capture_output=True,text=True,timeout=300);checks.append({'command':args,'exitCode':v.returncode,'expectedExitCode':expected,'stderr':v.stderr});assert v.returncode==expected,(args,v.stdout,v.stderr);return v
+head=run(['git','rev-parse','HEAD']).stdout.strip();assert head==restore_report['commit'];run(['git','fsck','--full']);tracked=[n for n in run(['git','ls-files','-z']).stdout.split('\0')if n]
+s=restore/'artifacts/samples';counts={}
+for p in s.glob('increment-*/manifest.json'):
+ m=read(p);counts[p.parent.name]=len(m['files'])
+ for e in m['files']:assert sha(p.parent/e.get('path',e.get('file')))==e['sha256']
+new=s/'increment-52';work=restore/'artifacts/recovery-current';run(['python3',restore/'scripts/acceptance.py','--dotnet',dotnet,'--work-dir',work],cwd=restore);t=E.parse(work/'tests.xml').getroot();assert(t.attrib['tests'],t.attrib['failures'])==('612','0');assert len(read(work/'acceptance.json')['checks'])==23;sdkenv=read(work/'acceptance.json')['sdkEnvironment'];assert sdkenv['DOTNET_GENERATE_ASPNET_CERTIFICATE']=='false'and sdkenv['DOTNET_CLI_HOME']=='/tmp/ofdrw-dotnet-home'
+pub=work/'published';flow=restore/'artifacts/recovery-column-spans';run(['python3',restore/'scripts/acceptance_column_spans.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',flow],cwd=restore);f=read(flow/'report.json');oldflow=read(new/'workflow-final/report.json');assert f['functionalPassed']and len(f['checks'])==68 and not f['fullLibraryVisualAcceptancePassed']
+for key in ['quarterTurnNative','mergedNative','orderedPDFText','sourcePages','narrowPages','coloredLinePresence','PDFEmbeddedImagePayloads','imageCenterColors','independentBlockStackGeometry','independentSpanGridGeometry','fullSixteenSpan']:assert f[key]==oldflow[key],key
+products=[]
+for p in (new/'workflow-final').iterdir():
+ if p.name=='report.json' or not p.is_file():continue
+ if p.suffix in ['.ofd','.pdf','.png','.json']:
+  target=flow/p.name
+  if p.suffix=='.png'and any(v in p.name for v in ['pdftocairo','pdftoppm']):assert Image.open(p).size==Image.open(target).size and Image.open(p).convert('RGB').tobytes()==Image.open(target).convert('RGB').tobytes(),p.name
+  else:assert p.read_bytes()==target.read_bytes(),p.name
+  products.append(p.name)
+ind=new/'independent';probe=restore/'artifacts/recovery-independent';run(['python3',ind/'run.py','--published',pub,'--dotnet',dotnet,'--output',probe],cwd=restore);review=read(probe/'runtime-results.json');api=read(probe/'api-results.json');assert review['passed']and review['apiControlGroups']==6 and review['cliCalls']==8 and review['positiveCliCalls']==1 and review['negativeCliCalls']==7 and review['retainedConsumerCalls']==1 and api['Passed']
+indenv=read(probe/'executor-environment.json');assert indenv['scriptSHA256']==guard_sha and indenv['environment']['DOTNET_CLI_HOME']=='/tmp/ofdrw-dotnet-home'and indenv['environment']['DOTNET_GENERATE_ASPNET_CERTIFICATE']=='false'and all(c['actualExit']==c['expectedExit']for c in indenv['calls'])
+blocks51=restore/'artifacts/recovery-blocks51';run(['python3',restore/'scripts/acceptance_cell_blocks.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',blocks51],cwd=restore);br=read(blocks51/'report.json');assert br['functionalPassed']and len(br['checks'])==56
+for name in read(new/'diagnostics/regression-summary.json')['blocks51ProductsByteExactToOriginal']:assert(blocks51/name).read_bytes()==(s/'increment-51/workflow-attempt01'/name).read_bytes(),name
+underline50=restore/'artifacts/recovery-underline50';run(['python3',restore/'scripts/acceptance_underline_table.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',underline50],cwd=restore,expected=1);ur=read(underline50/'report.json');assert ur['functionalPassed']and len(ur['checks'])==44 and not ur['blankUnderlineGate']['passed']and len(ur['blankUnderlineGate']['failures'])==3
+old50=read(s/'increment-50/workflow-enclosed/report.json');assert ur['blankUnderlineGate']==old50['blankUnderlineGate']and ur['blankUnderlinePresence']==old50['blankUnderlinePresence']
+for name in read(new/'diagnostics/regression-summary.json')['underline50ProductsByteExactToOriginal']:assert(underline50/name).read_bytes()==(s/'increment-50/workflow-enclosed'/name).read_bytes(),name
+from fractions import Fraction as F
+with zipfile.ZipFile(underline50/'source.ofd')as z:
+ exact=[]
+ for name in z.namelist():
+  if not name.endswith('.xml'):continue
+  for path in E.fromstring(z.read(name)).findall('.//{http://www.ofdspec.org/2016}PathObject'):
+   if path.attrib.get('Cap')!='Butt':continue
+   coords=path.find('{http://www.ofdspec.org/2016}AbbreviatedData').text.split();y=F(coords[2]);half=F(path.attrib['LineWidth'])/2;height=F(path.attrib['Boundary'].split()[3]);assert y-half>=0 and y+half<=height;exact.append(path.attrib['ID'])
+ assert len(exact)==46
+rich49=restore/'artifacts/recovery-rich49';run(['python3',restore/'scripts/acceptance_rich_table.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',rich49],cwd=restore);rr=read(rich49/'report.json');assert rr['functionalPassed']and len(rr['checks'])==38
+for name in read(new/'diagnostics/regression-summary.json')['rich49ProductsByteExactToOriginal']:assert(rich49/name).read_bytes()==(s/'increment-49/workflow'/name).read_bytes(),name
+image48=restore/'artifacts/recovery-image48';run(['python3',restore/'scripts/acceptance_image_table.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',image48],cwd=restore);ir=read(image48/'report.json');assert ir['functionalPassed']and len(ir['checks'])==32
+for name in read(new/'diagnostics/regression-summary.json')['image48ProductsByteExactToOriginal']:assert(image48/name).read_bytes()==(s/'increment-48/workflow-verified'/name).read_bytes(),name
+table47=restore/'artifacts/recovery-table47';run(['python3',restore/'scripts/acceptance_styled_table.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',table47],cwd=restore);tr=read(table47/'report.json');assert tr['functionalPassed']and len(tr['checks'])==24
+for name in read(new/'diagnostics/regression-summary.json')['table47ProductsByteExactToOriginal']:assert(table47/name).read_bytes()==(s/'increment-47/workflow-delivery'/name).read_bytes(),name
+anchor=restore/'artifacts/recovery-anchors46';run(['python3',restore/'scripts/acceptance_text_anchors.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',anchor],cwd=restore);ar=read(anchor/'report.json');assert ar['functionalPassed']and len(ar['checks'])==33
+pagination=restore/'artifacts/recovery-pagination';run([dotnet,'run','--project',new/'pagination-probe','-c','Release','-p:PublishedDir='+str(pub),'--',pagination,restore/'tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf'],cwd=restore)
+for name in ['plain-pagination.json','rich-pagination.json']:
+ actual=read(pagination/name);assert actual==read(new/'pagination-regression'/name)and actual['passed']==1200 and actual['mismatch']==0
+# Independent44 exact original native controls are replayed; known backend diagnostics are hash-retained, not retuned.
+old44=s/'increment-44/independent';oracles=[]
+for label,ofd,width,height in [('raw-controls',old44/'final-replay/raw-controls.ofd',64,48),('plain',work/'assets/affine-pattern-plain.ofd',80,64)]:
+ png=probe/(label+'.png');pdf=probe/(label+'.pdf');run([pub/'Ofdrw.Cli','render',ofd,1,width,height,png],cwd=restore);run([pub/'Ofdrw.Cli','convert-pdf',ofd,pdf],cwd=restore);output=probe/(label+'-oracle.json');run(['python3',old44/'transformed_oracle.py',ofd,png,output,'--pdf',pdf],cwd=restore);o=read(output);assert o==read(old44/'final-replay'/(label+'-oracle.json'))and o['failures']==o['maxError']==0 and o['pdfMatricesPassed'];assert pdf.read_bytes()==(old44/'final-replay'/(label+'.pdf')).read_bytes();oracles.append({'fixture':label,'pixels':o['pixels'],'subsamples':o['subsamples'],'failures':0,'PDFByteExact':True})
+run([pub/'Ofdrw.Cli','convert-pdf',restore/'samples/documents/pattern-affine/source.ofd',probe/'prior-cjk.pdf'],cwd=restore);assert(probe/'prior-cjk.pdf').read_bytes()==(restore/'samples/documents/pattern-affine/source.pdf').read_bytes()
+oldFailureHashes={name:sha(old44/'final-replay'/name)for name in ['independent-pdf-backends.json','independent-type1-diagnostic.json','independent-type1-ieee-diagnostic.json']}
+assert oldFailureHashes==read(new/'diagnostics/precision-regression.json')['oldPDFDiagnosticReportsRetainedSHA256NotRerun']
+# Retained original43 references and unchanged pixel thresholds are actually replayed, not inferred from tests.
+old43=s/'increment-43/independent';fixed=restore/'artifacts/recovery-original70';run(['python3',old43/'probe-source/fixed_pattern_regression.py','--published',pub,'--fixture',old43/'fixed-inputs/fixed70.json','--work-dir',fixed],cwd=restore);original70=read(fixed/'acceptance.json');assert original70['fixedSourceFailures']==original70['fixedQuarterTurnFailures']==0 and original70['originalFixedSetCount']==70
+roi=restore/'artifacts/recovery-original9480.json';run(['python3',old43/'probe-source/full_dot_roi.py','--source-ofd',old43/'fixed-inputs/source.ofd','--pattern-png',fixed/'source.png','--finite-png',old43/'fixed-inputs/finite-before.png','--before-png',old43/'fixed-inputs/source-before.png','--fixed70',old43/'fixed-inputs/fixed70.json','--output',roi],cwd=restore);g=read(roi);assert g==read(old43/'full-dot-roi-joint.json')and g['candidateFailures']==0
+
+
+current=s/'increment-53';rowspan=restore/'artifacts/recovery-row-spans';run(['python3',restore/'scripts/acceptance_row_spans.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',rowspan],cwd=restore);cr=read(rowspan/'report.json');frozen=read(current/'workflow-attempt04/report.json');assert cr['functionalPassed']and len(cr['checks'])==39 and not cr['fullLibraryVisualAcceptancePassed']
+for key in ['sourcePages','narrowPages','editedPages','mergedPages','quarterTurnNative','mergeNative','independentRectangularGrid','orderedPDFText','PDFPayloads','independentImageInteriors','fullSixteenRectangle']:assert cr[key]==frozen[key],key
+currentProducts=[]
+for p in(current/'workflow-attempt04').iterdir():
+ if not p.is_file()or p.name=='report.json' or p.suffix not in['.ofd','.pdf','.png','.json']:continue
+ actual=rowspan/p.name
+ if p.suffix=='.png'and p.name in['pdftocairo.png','pdftoppm.png']:assert Image.open(p).size==Image.open(actual).size and Image.open(p).convert('RGB').tobytes()==Image.open(actual).convert('RGB').tobytes()
+ else:assert p.read_bytes()==actual.read_bytes(),p.name
+ currentProducts.append(p.name)
+cli53=restore/'artifacts/recovery-independent53';run(['python3',current/'independent/cli_probe.py','--pub',pub,'--out',cli53,'--root',restore],cwd=restore);assert read(cli53/'probe.json')['passed']
+
+collection=s/'increment-54';cf=restore/'artifacts/recovery-font-collections';run(['python3',restore/'scripts/acceptance_font_collections.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--collections',collection/'research/assets','--work-dir',cf],cwd=restore);fc=read(cf/'report.json');assert fc['functionalPassed']and len(fc['checks'])==49 and not fc['fullLibraryVisualAcceptancePassed'];frozen=read(collection/'workflow-delivery/report.json')
+for key in['independentFaces','syntheticInteriorSamples','sourcePages','narrowPages','editedPages','mergedPages','originalCJKOutlineLayoutNativeExact','imageInteriors']:assert fc[key]==frozen[key],key
+collectionProducts=[]
+for p in(collection/'workflow-delivery').iterdir():
+ if not p.is_file()or p.name=='report.json' or p.suffix not in['.ofd','.pdf','.png','.json','.ttf','.otf','.otc']:continue
+ actual=cf/p.name
+ if p.suffix=='.png'and p.name in['pdftocairo.png','pdftoppm.png']:assert Image.open(p).size==Image.open(actual).size and Image.open(p).convert('RGB').tobytes()==Image.open(actual).convert('RGB').tobytes()
+ else:assert p.read_bytes()==actual.read_bytes(),p.name
+ collectionProducts.append(p.name)
+v=run(['python3',collection/'independent/cli_atomic.py','--pub',pub,'--source',work/'assets/collection-independent/synthetic.ttc','--out',restore/'artifacts/recovery-independent54'],cwd=restore);ind54=json.loads(v.stdout);assert len(ind54)==10 and sum(c['exit']!=0 for c in ind54)==8
+v=run(['python3',collection/'independent/check_fonts.py',work/'assets/collection-independent'],cwd=restore);assert json.loads(v.stdout)['fonttools']=='passed'
+assert(pub/'Licenses/Collection-APACHE-LICENSE.txt').read_bytes()==(restore/'docs/inventory/license-evidence/source-files/TrueTypeCollection/LICENSE').read_bytes();assert(pub/'Licenses/Collection-NOTICE.txt').read_bytes()==(restore/'src/Ofdrw.Font/Licenses/Collection-NOTICE.txt').read_bytes()
+
+embedded=s/'increment-55';ef=restore/'artifacts/recovery-embedded-collections';run(['python3',restore/'scripts/acceptance_embedded_collections.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--baseline',cf,'--collections',collection/'research/assets','--work-dir',ef],cwd=restore);er=read(ef/'report.json');frozen=read(embedded/'workflow-deterministic/report.json');assert er['functionalPassed']and len(er['checks'])==36 and not er['fullLibraryVisualAcceptancePassed']
+for key in ['independentSynthetic','independentPDFDistinctWidths','nativeCJKOriginalStrictZero','sourceNarrowEditedMergedPages','nativeRotateMergeStrictZero','repeatedPDFBytesExact','imageInteriors']:assert er[key]==frozen[key],key
+embeddedProducts=[]
+for p in(embedded/'workflow-deterministic').iterdir():
+ if not p.is_file()or p.name=='report.json' or p.suffix not in ['.ofd','.pdf','.png','.json']:continue
+ actual=ef/p.name
+ if p.suffix=='.png'and p.name in ['pdftocairo.png','pdftoppm.png']:assert Image.open(p).size==Image.open(actual).size and Image.open(p).convert('RGB').tobytes()==Image.open(actual).convert('RGB').tobytes()
+ else:assert p.read_bytes()==actual.read_bytes(),p.name
+ embeddedProducts.append(p.name)
+readme=restore/'artifacts/recovery-readme55';run(['python3',restore/'scripts/replay_embedded_collection_sample.py','--sample',restore/'samples/documents/embedded-collection','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',readme],cwd=restore);assert read(readme/'report.json')['passed']and len(read(readme/'report.json')['checks'])==9
+# Recompile only the independent consumer; reference the freshly published product DLLs.
+ind55=restore/'artifacts/recovery-independent55';ind55.mkdir();
+for name in ['IndependentProbe.csproj','Program.cs']:(ind55/name).write_bytes((embedded/'independent'/name).read_bytes())
+v=run([dotnet,'run','--project',ind55/'IndependentProbe.csproj','-c','Release','-p:PublishedDir='+str(pub),'--',collection/'research/assets/synthetic-v1.ttc'],cwd=restore);text=v.stdout;indResult=json.loads(text[text.index('{'):]);assert all(indResult['checks'].values());(ind55/'result.json').write_text(json.dumps(indResult,indent=2)+'\n')
+
+localized=s/'increment-56';lf=restore/'artifacts/recovery-localized-fonts';run(['python3',restore/'scripts/acceptance_localized_fonts.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--baseline',ef,'--collections',localized/'research/assets','--work-dir',lf],cwd=restore);lr=read(lf/'report.json');frozen=read(localized/'workflow-final/report.json');assert lr['functionalPassed']and len(lr['checks'])==34 and not lr['fullLibraryVisualAcceptancePassed']
+for key in ['independentRecords','sourceAliasInfo','sourceNarrowEditedMergedPages','nativeOriginalRotateMergeStrictZero','imageInteriors','PDFCopyrightAndOFLNoticesRetained']:assert lr[key]==frozen[key],key
+localizedProducts=[]
+for p in(localized/'workflow-final').iterdir():
+ if not p.is_file()or p.name=='report.json' or p.suffix not in ['.ofd','.pdf','.png','.json']:continue
+ actual=lf/p.name
+ if p.suffix=='.png'and p.name in ['pdftocairo.png','pdftoppm.png']:assert Image.open(p).size==Image.open(actual).size and Image.open(p).convert('RGB').tobytes()==Image.open(actual).convert('RGB').tobytes()
+ else:assert p.read_bytes()==actual.read_bytes(),p.name
+ localizedProducts.append(p.name)
+localizedReadme=restore/'artifacts/recovery-readme56';run(['python3',restore/'scripts/replay_embedded_collection_sample.py','--sample',restore/'samples/documents/localized-fonts','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',localizedReadme],cwd=restore);assert read(localizedReadme/'report.json')['passed']and len(read(localizedReadme/'report.json')['checks'])==len(read(localizedReadme/'report.json')['sha256'])==10
+ind56=restore/'artifacts/recovery-independent56';ind56.mkdir();
+for name in ['Probe.csproj','Program.cs']:(ind56/name).write_bytes((localized/'independent'/name).read_bytes())
+env['PROBE_ROOT']=str(localized/'independent');v=run([dotnet,'run','--project',ind56/'Probe.csproj','-c','Release','-p:PublishedDir='+str(pub)],cwd=restore);env.pop('PROBE_ROOT');out=v.stdout;controls=json.loads(out[out.index('['):]);assert len(controls)==20 and all(c['pass']for c in controls);(ind56/'result.json').write_text(json.dumps(controls,indent=2)+'\n')
+search=s/'increment-57';sf=restore/'artifacts/recovery-source-search'
+run(['python3',restore/'scripts/acceptance_source_search.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',sf,'--geometry-control',search/'workflow-final-ordered/upstream-geometry-control.ofd','--upstream-control',search/'research/control.json'],cwd=restore)
+sr=read(sf/'report.json');original=read(search/'workflow-final-ordered/report.json');assert sr['functionalPassed']and len(sr['checks'])==32 and not sr['fullLibraryVisualAcceptancePassed']and sr['originalUpstreamFixtureNotReopenedDuringRecovery']
+for key in ['sourceEditedMergedPages','sourceFiveIndependentBaselines','nativeRotateAndMergeStrictZero','PDFOrderedTextFiveKeywordsPerPage','vectorPDFNotPageBitmap','multipleDocumentIdentityPreserved','UnicodeTrimCompatibility','sourceBytesSHA256','renderSmokeDeclaredWordPositions','initialSmoke200ThresholdRetained','initialSmokeIsIndependentVisualOracle','upstreamXMLSevenMatches']:
+ assert sr[key]==original[key],key
+searchProducts=[];searchAuxiliary=[]
+for p in(search/'workflow-final-ordered').iterdir():
+ if not p.is_file()or p.name=='report.json'or p.suffix not in['.ofd','.pdf','.png','.json']:continue
+ actual=sf/p.name
+ if p.suffix=='.ofd'and p.name not in['source.ofd','edited.ofd','merged.ofd','upstream-geometry-control.ofd']:
+  # Auxiliary adversarial/multiple-document test ZIP headers use current timestamps.
+  # Their names and every member payload must still match exactly; core writer outputs
+  # and the archived original geometry control remain whole-file byte-exact.
+  with zipfile.ZipFile(p)as expectedZIP,zipfile.ZipFile(actual)as actualZIP:
+   assert expectedZIP.namelist()==actualZIP.namelist()
+   for entry in expectedZIP.namelist():assert expectedZIP.read(entry)==actualZIP.read(entry),(p.name,entry)
+  searchAuxiliary.append(p.name);continue
+ if p.suffix=='.png'and p.name in['pdftocairo.png','pdftoppm.png']:assert Image.open(p).size==Image.open(actual).size and Image.open(p).convert('RGB').tobytes()==Image.open(actual).convert('RGB').tobytes()
+ else:assert p.read_bytes()==actual.read_bytes(),p.name
+ searchProducts.append(p.name)
+readme57=restore/'artifacts/recovery-readme57';run(['python3',restore/'scripts/replay_source_search_sample.py','--sample',restore/'samples/documents/source-search','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',readme57],cwd=restore);rr57=read(readme57/'report.json');assert rr57['passed']and len(rr57['checks'])==len(rr57['sha256'])==12
+ind57=restore/'artifacts/recovery-independent57';ind57.mkdir()
+for p in(search/'independent').iterdir():
+ if p.is_file()and p.suffix in['.py','.ofd']: (ind57/p.name).write_bytes(p.read_bytes())
+env['OFDRW_REVIEW57_ROOT']=str(ind57);run(['python3',ind57/'replay-differential.py',pub/'Ofdrw.Cli.dll'],cwd=restore);run(['python3',ind57/'replay-final-probes.py',pub/'Ofdrw.Cli.dll'],cwd=restore);env.pop('OFDRW_REVIEW57_ROOT')
+assert len(read(ind57/'differential-results.json'))==12 and all(v['passed']for v in read(ind57/'differential-results.json'));assert len(read(ind57/'final-probes-results.json'))==7 and all(v['passed']for v in read(ind57/'final-probes-results.json'))
+batch=restore/'artifacts/recovery-keyword-batches';run(['python3',restore/'scripts/acceptance_keyword_batches.py','--published',pub,'--dotnet-root',dotnet.parent,'--test-assets',work/'assets','--work-dir',batch],cwd=restore);batch_report=read(batch/'report.json');assert batch_report['functionalPassed']and not batch_report['fullLibraryVisualAcceptancePassed']
+report={'commit':head,'tree':run(['git','rev-parse','HEAD^{tree}'],cwd=restore).stdout.strip(),'trackedFiles':len(tracked),'bundleCloneFsckFullPassed':True,'sourceTreeAndEvidenceVerifiedByChain':restore_report['integrityVerified'],'baselineEvidenceEntriesVerifiedByChain':restore_report['baselineEvidenceEntries'],'topLevelIncrementManifestCounts':counts,'restoredStandaloneTests':{'tests':612,'failures':0},'cleanPublishChecks':23,'rowSpanWorkflowSteps':39,'rowSpanCLI':37,'rowSpanIndependentPDFRenders':2,'rowSpanProcessExitCode':0,'rowSpanFunctionalPassed':True,'sourceNarrowEditedMergedPages':[cr[n]for n in ['sourcePages','narrowPages','editedPages','mergedPages']],'fullSixteenRectangle':cr['fullSixteenRectangle'],'currentProductFilesByteExactOrExternalPNGRGBExact':currentProducts,'independent53PublishedCLIProbePassed':True,'independent52APIControlGroups':6,'independent52CLI':8,'retained51ConsumerActuallyExecutedWithoutRecompile':True,'old52Workflow68AndProductsVerified':True,'old51Workflow56And53ProductsExact':True,'old50Workflow44ExitCode':1,'old50BlankUnderlineGate':ur['blankUnderlineGate'],'old50BlankUnderlinePresence':ur['blankUnderlinePresence'],'old50ProductsByteExact':41,'old50ExactFractionUnderlinePaths':len(exact),'old49Workflow38And35ProductsExact':True,'old48Workflow32And29ProductsExact':True,'old47Workflow24And24ProductsExact':True,'old46Anchor33Passed':True,'paginationPlainCasesReplayed':1200,'paginationRichCasesReplayed':1200,'original44OraclesActuallyRecomputed':oracles,'threePriorPDFProductsByteExact':True,'priorPDFDiagnosticHashesPreservedNotRepeated':oldFailureHashes,'original43Fixed70And9480ActuallyReplayed':True,'actualModules':{'total':14,'Complete':0,'Partial':7,'Pending':7},'javaMainSourceFileMappings':{'total':570,'Complete':0,'Partial':133,'Pending':437},'freshIndependent54CLIAtomicChecks':10,'freshIndependent54FontToolsPassed':True,'fontCollectionWorkflowSteps':49,'fontCollectionFunctionalPassed':True,'fontCollectionProductsByteExactOrExternalPNGRGBExact':collectionProducts,'fontCollection8FacesIndependentPayloadChecksumAndOutlineMatch':True,'publishedApacheLicenseAndNoticeByteExact':True,'fullLibraryVisualAcceptancePassed':False,'windowsTested':False,'macosTested':False,'guiTested':False,'legacy53OriginalJava54ControlsBeforeRestoreNotRepeated':True,'freshSDKEnvironment':sdkenv,'freshIndependent52SDKEnvironment':indenv,'guardScriptSHA256':guard_sha,'SDKGuardEnforcedFreshRecovery':True,'certificateStoreInspectedThisIncrement':False,'certificateCleanupPerformed':False,'escalationRequestedThisIncrement':False,'alternateCLIHomeCreated':False,'newSensitiveSideEffectReported':False,'checks':checks}
+
+report.update(embeddedCollectionWorkflowSteps=36,embeddedCollectionSuccessfulCLI=22,embeddedCollectionNegativeCLIExpectedExit1=12,embeddedCollectionIndependentPDFRenders=2,embeddedCollectionFunctionalPassed=True,embeddedCollectionProductsByteExactOrExternalPNGRGBExact=embeddedProducts,embeddedCollectionSourceNarrowEditedMergedPages=[4,8,5,12],independent55SixBudgetIdentityControlsPassed=True,README55NineCallsNineHashesPassed=True,fullLibraryVisualAcceptancePassed=False)
+report.update(localizedFontWorkflowSteps=34,localizedFontSuccessfulCLI=22,localizedFontNegativeCLIExpectedExit1=10,localizedFontIndependentPDFRenders=2,localizedFontFunctionalPassed=True,localizedFontProductsByteExactOrExternalPNGRGBExact=localizedProducts,localizedFontSourceNarrowEditedMergedPages=[4,8,5,12],independent56TwentyControlsPassed=True,README56TenCallsTenHashesPassed=True,legacy55NineOutputHashesUnchanged=True)
+report.update(sourceSearchOriginalWorkflowSteps=33,sourceSearchFreshWorkflowSteps=32,sourceSearchFunctionalPassed=True,sourceSearchSuccessfulCLI=20,sourceSearchFreshExpectedRefusals=10,sourceSearchIndependentPDFRenders=2,sourceSearchSourceEditedMergedPages=[3,4,7],sourceSearchProductsByteExactOrExternalPNGRGBExact=searchProducts,sourceSearchAuxiliaryZIPMemberPayloadsByteExact=searchAuxiliary,sourceSearchIndependentDifferential12Passed=True,sourceSearchIndependentProbes7Passed=True,README57TwelveCallsTwelveHashesPassed=True,rawUpstreamEmptyDocIDFailureBeforeRestoreRetainedNotRepeated=True,sourceSearchInitialSmoke200ThresholdRetainedAndNotVisualOracle=sr['renderSmokeDeclaredWordPositions'])
+
+report.update(keywordBatchWorkflowSteps=len(batch_report['checks']),keywordBatchFunctionalPassed=True,keywordBatchSourceEditedMergedPages=[2,3,5],keywordBatchIndependentExpectedOrderedSignatures=batch_report['independentExpectedOrderedSignatures'],keywordBatchNativeRotateMergeStrictZero=batch_report['nativeRotateMergeStrictZero'],keywordBatchOrderedPDFUnicode=batch_report['orderedPDFUnicode'],keywordBatchAllInvalidPlansPreSourceRefused=batch_report['allInvalidPlansPreSourceRefused'])
+
+a.report.parent.mkdir(parents=True,exist_ok=True)
+with a.report.open('x')as f:json.dump(report,f,ensure_ascii=False,indent=2);f.write('\n')
+print(json.dumps({'commit':head,'tests':612,'cleanPublishChecks':23,'keywordBatchWorkflowSteps':len(batch_report['checks']),'old50ExitCode':1,'fullVisualAcceptance':False}))

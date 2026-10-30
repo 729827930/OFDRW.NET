@@ -1,0 +1,408 @@
+{
+  "checks": [
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/expanded.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/direct.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/region.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/absent.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/expanded-repeat.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-increment58/workflow-initial/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/edit.json",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.ofd",
+        "2",
+        "160",
+        "200",
+        "/tmp/ofdrw-increment58/workflow-initial/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/source.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-increment58/workflow-initial/merged.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/total.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Keyword batch UTF16 limits exceeded. (Parameter 'keywords')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/region-limit.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Text region bounds must be finite within1000000000mm.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/page-zero.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'pageNumber')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/negative-document.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Specified argument was out of the range of valid values. (Parameter 'pageNumber')\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/empty.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid keyword batch region or keyword count.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/empty-last.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid source keyword string.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/surrogate.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Cannot read incomplete UTF-16 JSON text as string with missing low surrogate.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/too-many.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid keyword batch region or keyword count.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/duplicate.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown or duplicate keyword batch plan field.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/missing.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/unknown.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unknown or duplicate keyword batch plan field.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment58/publish-reviewed/published/Ofdrw.Cli",
+        "search-source-many",
+        "/tmp/ofdrw-increment58/workflow-initial/budget.ofd",
+        "/tmp/ofdrw-increment58/workflow-initial/budget.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Keyword batch match/output budget exceeded before allocation.\n"
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "160",
+        "/tmp/ofdrw-increment58/workflow-initial/source.pdf",
+        "/tmp/ofdrw-increment58/workflow-initial/pdftocairo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "200",
+        "-scale-to-y",
+        "160",
+        "/tmp/ofdrw-increment58/workflow-initial/source.pdf",
+        "/tmp/ofdrw-increment58/workflow-initial/pdftoppm"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "originalJavaExecuted": false,
+  "sourceEditedMergedPages": [
+    2,
+    3,
+    5
+  ],
+  "independentExpectedOrderedSignatures": [
+    [
+      0,
+      0,
+      3,
+      7
+    ],
+    [
+      2,
+      0,
+      3,
+      7
+    ],
+    [
+      0,
+      0,
+      7,
+      22
+    ],
+    [
+      0,
+      4,
+      23,
+      22
+    ],
+    [
+      1,
+      2,
+      15,
+      22
+    ],
+    [
+      2,
+      0,
+      7,
+      22
+    ],
+    [
+      2,
+      4,
+      23,
+      22
+    ],
+    [
+      0,
+      0,
+      7,
+      42
+    ],
+    [
+      2,
+      0,
+      7,
+      42
+    ],
+    [
+      1,
+      0,
+      61,
+      61
+    ]
+  ],
+  "orderedPDFUnicode": true,
+  "nativeRotateMergeStrictZero": true,
+  "duplicateKeywordsPreserved": true,
+  "allInvalidPlansPreSourceRefused": true,
+  "scope": "1..16 keywords, 1024 totalUTF16; same-Code source baselines and input order, not cross-Code/AWT boxes/OCR/redaction. Per-word single queries and all shared budgets remain charged."
+}
