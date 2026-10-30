@@ -1,0 +1,49 @@
+{
+  "license": "project MIT; all image pixel patterns self-generated",
+  "sourceCodeCopied": false,
+  "manualLiteralStreamsIndependentlyDecodedBy": "Pillow 12.3.0",
+  "files": [
+    {
+      "name": "palette87",
+      "width": 4,
+      "height": 3,
+      "gifSHA256": "5ea947eb75a17fd79ce5c8e04fe3f167a52b52d37fdea1e071ed9d29390a199e",
+      "rgbaSHA256": "331f8bdb8c2bb1bbca72f97b798d3987b0c79620677a3540e1ed18d08b8d2a2b"
+    },
+    {
+      "name": "transparent89",
+      "width": 4,
+      "height": 3,
+      "gifSHA256": "3292067ff1e2663135533db4e5b309665d3251c5844bac52c54b91c1e9e8bf4c",
+      "rgbaSHA256": "a4bb825069822921348be3e887b1511cea8c4b86cf14331e8ded958bc9247123"
+    },
+    {
+      "name": "local89",
+      "width": 7,
+      "height": 9,
+      "gifSHA256": "d83aacffdec1e07010c91a0dd56bc1c0d427630d29aedb65c94a77f208ec38bb",
+      "rgbaSHA256": "3cc33e22b51e0544597698b891c7ce947cf01c16a2dacca95fa15cb18d9e1982"
+    },
+    {
+      "name": "interlaced89",
+      "width": 9,
+      "height": 19,
+      "gifSHA256": "82bf632503f24b11543c169ea94889ba1a87da556ab18245b5b7dfd305e1b976",
+      "rgbaSHA256": "64e22de805b89d9ddbb52f27207c05472866c3794cc8f531a2307ee3c094928c"
+    },
+    {
+      "name": "deferred-clear",
+      "width": 64,
+      "height": 97,
+      "gifSHA256": "e74aaa711e9e4a911e3b91b8a459148887d10c21702ebc2cf56bd534e9bdc347",
+      "rgbaSHA256": "bdf4994bb7c606cb19ef6e0e5e8d83074b53f0e4f902cb04e73ae2bb1f473e23"
+    },
+    {
+      "name": "dictionary89",
+      "width": 129,
+      "height": 131,
+      "gifSHA256": "73c289dce39fcdf13138e6246c307714ebcd9bdcef6084bb007ee2dadd518397",
+      "rgbaSHA256": "809b7f8c20789318469b1e8f2522e5c29d178e173141b4f583e5ac58c065633c"
+    }
+  ]
+}

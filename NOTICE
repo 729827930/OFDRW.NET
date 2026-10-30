@@ -32,3 +32,8 @@ Copyright (c) 2006-2007, www.fontbox.org
 The full provenance NOTICE also includes a Unicode Script Property notice;
 this bounded collection adapter does not incorporate that data file.
 Licensed CJK collection test derivatives retain their OFL and copyright files.
+
+Increment68 implements a bounded GIF decoder from the public GIF89a format
+description, not third-party decoder source. The Graphics Interchange Format
+and GIF service mark belong to CompuServe Incorporated. Format reference:
+https://www.w3.org/Graphics/GIF/spec-gif89a.txt

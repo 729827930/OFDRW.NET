@@ -12,4 +12,4 @@ python3 scripts/replay_rectangle_sample.py --published /absolute/published --dot
 
 脚本实际运行 replay.json 的9条 CLI 命令，并比较9个输出的原始 SHA256。中间 base.ofd/second.ofd 可由命令重建，无需单独跟踪；6个代表性 OFD/PDF 及预览保存在本目录。不能把删除页面、裁剪或删附件引用当脱敏。
 
-这些文件沿用项目 MIT；内嵌的 OfdrwLayoutCJK-Regular.otf 是 tests/Ofdrw.Tests/Fixtures/LayoutFont 中已核实的 SIL OFL 1.1 测试字体，来源、修改说明及许可证保留在该目录及 THIRD-PARTY-NOTICES.md。未复制系统字体，未采用自动字体替代。详见 docs/INCREMENT-67.md。
+这些文件沿用项目 MIT；内嵌的 OfdrwLayoutCJK-Regular.otf 是 tests/Ofdrw.Tests/Fixtures/LayoutFont 中已核实的 SIL OFL 1.1 测试字体，来源、修改说明及许可证保留在该目录及仓库根目录 NOTICE。未复制系统字体，未采用自动字体替代。详见 docs/INCREMENT-67.md。

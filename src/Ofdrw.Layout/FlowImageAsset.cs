@@ -2,7 +2,7 @@ using Ofdrw.Graphics;
 
 namespace Ofdrw.Layout;
 
-/// <summary>Caller-owned image bytes are snapshotted after actual bounded PNG/JPEG/BMP decoding.
+/// <summary>Caller-owned image bytes are snapshotted after actual bounded PNG/JPEG/BMP/GIF decoding.
 /// No paths, external fetch, font lookup or payload execution. Share one immutable asset across cells.</summary>
 public sealed class FlowImageAsset
 {
@@ -17,6 +17,8 @@ public sealed class FlowImageAsset
         {var d=Ofdrw.Imaging.JpegDecoder.Decode(encoded,new(MaxPixels:4*1024*1024));PixelWidth=d.Width;PixelHeight=d.Height;Format="JPEG";}
         else if(encoded.StartsWith("BM"u8))
         {var d=Ofdrw.Imaging.BmpDecoder.Decode(encoded);PixelWidth=d.Width;PixelHeight=d.Height;Format="BMP";}
+        else if(encoded.StartsWith("GIF87a"u8)||encoded.StartsWith("GIF89a"u8))
+        {var d=Ofdrw.Imaging.GifDecoder.Decode(encoded);PixelWidth=d.Width;PixelHeight=d.Height;Format="GIF";}
         else
         {var d=PngImage.Decode(encoded);PixelWidth=d.Width;PixelHeight=d.Height;Format="PNG";}
         Bytes=encoded.ToArray();

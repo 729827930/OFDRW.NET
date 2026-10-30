@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第六十八批补齐有界单帧 GIF87a/89a 图片解码，贯通现有布局、原生显示、PDF及编辑合并；新增 `decode-gif`，修正第67批样例中的实际 NOTICE 路径。[真实中文4/5/9页与九条命令](samples/documents/gif-images/README.md)、[范围、独立验证及JDK交错差异](docs/INCREMENT-68.md)。动画、局部画布及未支持扩展明确拒绝，不静默取首帧；GIF注释仍未支持。全库移植、视觉验收和跨平台验收仍未完成。
+
 第六十七批增加有界 `FitR` 矩形页内目标，接入书签/大纲、正文及模板 CLICK、PDF、复制/旋转/裁剪/合并重绑定；缺省轴为0，四边必须完整可表示且在页面内。修复合并管线遗漏 Right/Bottom 的实际缺陷。[真实中文2/3/5页与九条复现命令](samples/documents/rectangle-navigation/README.md)、[上游语义和验收范围](docs/INCREMENT-67.md)。剪切、退化或部分裁剪的目标、外部动作及签名编辑明确拒绝；不是通用动作或全模块完成。旧视觉失败保持原门槛。
 
 第六十六批补齐四种 `ReadDirection` 的显式坐标读写及原生/PDF/编辑合并支持，并修复紧排竖向、反向PDF整词检索和提取顺序；原字形和基线保持。新 `AddPositionedText` 要求内嵌字体和两轴逐标量间距，不是自动竖排或复杂整形。[实际中文2/3/5页与八条命令](samples/documents/reading-direction/README.md)、[范围与验收](docs/INCREMENT-66.md)。完整移植及全库视觉验收仍未完成；旧失败原门槛保留。

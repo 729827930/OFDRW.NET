@@ -1,0 +1,1 @@
+Self-generated GIF/image patterns and documents: project MIT. Embedded OfdrwLayoutCJK-Regular font: SIL OFL1.1; actual provenance/COPYRIGHT/OFL files remain in tests/Ofdrw.Tests/Fixtures/LayoutFont. GIF format and GIF service mark belong to CompuServe Incorporated. No private or external user data. Root NOTICE also preserves Apache-2.0 source-specific font collection attribution.

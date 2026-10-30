@@ -8,7 +8,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Converter;
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
-/// searchable text layer, paths/strokes and PNG/JPEG/BMP images.
+/// searchable text layer, paths/strokes and PNG/JPEG/BMP/GIF images.
 /// Unsupported visual/document features fail before an output stream/file is written. Not PDF/A or full OFD parity.</summary>
 public static class PdfExporter
 {
@@ -391,10 +391,11 @@ public static class PdfExporter
             }
             var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);int objectId;var isolated=false;
             var actual=Ofdrw.Imaging.EncodedImageFormat.Detect(bytes);Ofdrw.Imaging.EncodedImageFormat.Validate(format,actual);
-            if(actual is "PNG" or "BMP")
+            if(actual is "PNG" or "BMP" or "GIF")
             {
                 PngImage png;
                 if(actual=="BMP"){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
+                else if(actual=="GIF"){var decoded=Ofdrw.Imaging.GifDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
                 else png=PngImage.Decode(bytes);
                 Charge(png.Rgba.Length);imagePixels+=(long)png.Width*png.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");var rgb=new byte[png.Width*png.Height*3];var alpha=new byte[png.Width*png.Height];
                 for(var i=0;i<alpha.Length;i++){png.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=png.Rgba[i*4+3];}
@@ -413,7 +414,7 @@ public static class PdfExporter
                     objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Intent /RelativeColorimetric",rgb);
                 }
             }
-            else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG/BMP are implemented.");
+            else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG/BMP/GIF are implemented.");
             var name="Im"+(images.Count+1);var image=(name,objectId,isolated,actual);images.Add(path,image);return ImageName(path,image,isolate);
         }
         private string ImageName(string path,(string Name,int Id,bool Isolated,string Format) image,bool isolate)
