@@ -20,6 +20,17 @@ internal sealed class NavigationCollector
     internal OfdDestination MapDestination(OfdReader reader,int document,OfdDestination d)
     {
         if(!targets.TryGetValue((reader,document,d.PageId),out var target))throw new NotSupportedException("Navigation/link target page was removed/not selected; explicitly remove its links/navigation before editing.");
+        if(d.Kind is DestinationKind.FitH or DestinationKind.FitV)
+        {
+            var m=target.Matrix;var horizontal=d.Kind==DestinationKind.FitH;var value=horizontal?d.Top??0:d.Left??0;DestinationKind kind;double axis;
+            if(m.B==0&&m.C==0&&m.A!=0&&m.D!=0)
+            {kind=d.Kind;axis=horizontal?m.D*value+m.F:m.A*value+m.E;}
+            else if(m.A==0&&m.D==0&&m.B!=0&&m.C!=0)
+            {kind=horizontal?DestinationKind.FitV:DestinationKind.FitH;axis=horizontal?m.C*value+m.E:m.B*value+m.F;}
+            else throw new NotSupportedException("FitH/FitV target transforms must preserve or exchange page axes without shear/degeneracy.");
+            var axisTarget=new OfdDestination(target.Id,kind,kind==DestinationKind.FitV?axis:null,kind==DestinationKind.FitH?axis:null);
+            OfdNavigation.ValidateDestination(axisTarget,target.Area);return axisTarget;
+        }
         var point=d.Kind==DestinationKind.XYZ?target.Matrix.Transform(new(d.Left!.Value,d.Top!.Value)):default;
         var result=d with{PageId=target.Id,Left=d.Kind==DestinationKind.XYZ?point.X:null,Top=d.Kind==DestinationKind.XYZ?point.Y:null};OfdNavigation.ValidateDestination(result,target.Area);return result;
     }

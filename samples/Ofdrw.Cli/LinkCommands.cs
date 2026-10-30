@@ -62,7 +62,7 @@ internal static class LinkCommands
             NavigationTarget target;
             if(item.DestinationPage is { } page)
             {
-                if(page<1||page>source.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=item.Type is null or "Fit"?DestinationKind.Fit:item.Type=="XYZ"?DestinationKind.XYZ:throw new NotSupportedException("Only Fit/complete XYZ internal targets are supported.");
+                if(page<1||page>source.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=item.Type switch{null or "Fit"=>DestinationKind.Fit,"XYZ"=>DestinationKind.XYZ,"FitH"=>DestinationKind.FitH,"FitV"=>DestinationKind.FitV,_=>throw new NotSupportedException("Only Fit/complete XYZ/bounded FitH/FitV internal targets are supported.")};
                 target=new(new(source.GetDocument().Pages[page-1].Id,kind,item.Left,item.Top,item.Zoom));
             }
             else

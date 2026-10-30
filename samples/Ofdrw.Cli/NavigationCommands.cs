@@ -21,7 +21,7 @@ internal static class NavigationCommands
         var plan=JsonSerializer.Deserialize<Plan>(data,new JsonSerializerOptions{UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,AllowDuplicateProperties=false,MaxDepth=48})??throw new JsonException("Navigation plan is missing.");
         if(plan.Bookmarks==null||plan.Outlines==null||plan.Bookmarks.Length>256||plan.Outlines.Length>512)throw new InvalidDataException("Navigation arrays/counts invalid.");using var reader=OfdReader.Open(args[3]);var count=0;
         OfdDestination Dest(int page,string type,double? left,double? top,double? zoom)
-        {if(page<1||page>reader.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=type=="Fit"?DestinationKind.Fit:type=="XYZ"?DestinationKind.XYZ:throw new NotSupportedException("Only Fit and XYZ navigation plans are supported.");return new(reader.GetDocument().Pages[page-1].Id,kind,left,top,zoom);}
+        {if(page<1||page>reader.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=type switch{"Fit"=>DestinationKind.Fit,"XYZ"=>DestinationKind.XYZ,"FitH"=>DestinationKind.FitH,"FitV"=>DestinationKind.FitV,_=>throw new NotSupportedException("Only Fit, complete XYZ and bounded FitH/FitV navigation plans are supported.")};return new(reader.GetDocument().Pages[page-1].Id,kind,left,top,zoom);}
         OfdOutline Node(OutlineSpec node,int depth)
         {
             if(node==null||depth>16||++count>512)throw new InvalidDataException("Navigation outline occurrence/depth limit.");if(node.Page!=null&&node.Bookmark!=null)throw new ArgumentException("Outline cannot target both page and bookmark.");
