@@ -92,17 +92,22 @@ public sealed partial class SfntFont
             {
                 Range((int)relative, 16, cmap.Length);
                 var declaredLength = U32(offset + 4);
-                if (declaredLength > int.MaxValue) throw new InvalidDataException("Invalid cmap format 12 length.");
+                if (declaredLength > int.MaxValue) throw new InvalidDataException("Invalid cmap group table length.");
                 length = (int)declaredLength;
             }
             else { Range((int)relative, 4, cmap.Length); length = U16(offset + 2); }
             Range((int)relative, length, cmap.Length);
             cmapOffset = offset; cmapLength = length; CmapFormat = format; priority = candidatePriority;
         }
-        if (priority < 0) throw new NotSupportedException("No supported Unicode cmap format 4 or 12 was found.");
-        if (CmapFormat == 12)
+        if (priority < 0)
         {
-            if (cmapLength < 16 || U16(cmapOffset + 2) != 0) throw new InvalidDataException("Invalid cmap format 12 header.");
+            var compatibility = SelectCompatibilityCmap(cmap, encodings);
+            cmapOffset = compatibility.Offset; cmapLength = compatibility.Length; CmapFormat = compatibility.Format;
+        }
+        if (CmapFormat is 12 or 13)
+        {
+            if (cmapLength < 16 || U16(cmapOffset + 2) != 0) throw new InvalidDataException("Invalid cmap group table header.");
+            if (CmapFormat == 13 && U32(cmapOffset + 8) != 0) throw new InvalidDataException("Unicode cmap language must be zero.");
             var groups = U32(cmapOffset + 12);
             if (groups > limits.MaxCmapGroups || 16L + 12L * groups > cmapLength) throw new InvalidDataException("Invalid cmap group count/extent.");
             cmapCount = (int)groups;
@@ -110,10 +115,20 @@ public sealed partial class SfntFont
             for (var i = 0; i < cmapCount; i++)
             {
                 var at = cmapOffset + 16 + 12 * i; var start = U32(at); var end = U32(at + 4); var glyph = U32(at + 8);
-                if (start > end || end > 0x10ffff || i > 0 && start <= previousEnd || (long)glyph + end - start >= GlyphCount)
-                    throw new InvalidDataException("Invalid/overlapping cmap format 12 group or glyph index.");
+                var lastGlyph = CmapFormat == 13 ? glyph : (long)glyph + end - start;
+                if (start > end || end > 0x10ffff || i > 0 && start <= previousEnd || lastGlyph >= GlyphCount)
+                    throw new InvalidDataException("Invalid/overlapping cmap group or glyph index.");
                 previousEnd = end;
             }
+        }
+        else if (CmapFormat == 6)
+        {
+            if (cmapLength < 10 || U16(cmapOffset + 4) != 0) throw new InvalidDataException("Invalid Unicode cmap format 6 header.");
+            var first = U16(cmapOffset + 6); cmapCount = U16(cmapOffset + 8);
+            if (cmapCount > limits.MaxCmapGroups || 10L + cmapCount * 2L != cmapLength || first + cmapCount > 65536)
+                throw new InvalidDataException("Invalid cmap format 6 range/array or entry budget exceeded.");
+            for (var i = 0; i < cmapCount; i++)
+                if (U16(cmapOffset + 10 + i * 2) >= GlyphCount) throw new InvalidDataException("cmap glyph exceeds maxp.numGlyphs.");
         }
         else
         {
@@ -180,16 +195,21 @@ public sealed partial class SfntFont
     public ushort GetGlyphId(int codePoint)
     {
         if (!Rune.IsValid(codePoint)) throw new ArgumentOutOfRangeException(nameof(codePoint));
+        if (CmapFormat == 6)
+        {
+            var index = codePoint - U16(cmapOffset + 6);
+            return index < 0 || index >= cmapCount ? (ushort)0 : U16(cmapOffset + 10 + index * 2);
+        }
         var low = 0; var high = cmapCount - 1;
         while (low <= high)
         {
             var middle = low + (high - low) / 2;
-            if (CmapFormat == 12)
+            if (CmapFormat is 12 or 13)
             {
                 var at = cmapOffset + 16 + middle * 12; var start = U32(at); var end = U32(at + 4);
                 if (codePoint < start) high = middle - 1;
                 else if (codePoint > end) low = middle + 1;
-                else return (ushort)(U32(at + 8) + codePoint - start);
+                else return (ushort)(U32(at + 8) + (CmapFormat == 13 ? 0 : codePoint - start));
             }
             else
             {

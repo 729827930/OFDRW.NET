@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "path": "LAYOUT-FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 520,
+      "sha256": "2af54a51608cc43db07f68d2d5a125560145849946e92a90bcd36fadb7d55d2f"
+    },
+    {
+      "path": "MIT-LICENSE.txt",
+      "bytes": 1068,
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1986,
+      "sha256": "67d1b7c5263c25237690efd4c9c51bce12e0a2dde1fd6b39dd9db838949d3ed1"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 972,
+      "sha256": "050d516e5dd1c3856238dcb7d05ed2bfe70c40d3d96d5d37087b2ccdb8e8e382"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "c86acf7c1d5579e565fb807e33f2fe23940afc683ed10501dfb1ceff9945c777"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 766,
+      "sha256": "107ef00ec79e8b401fd3bc2b45d2309fdc4b218e9d786c097940bde6dfa261b6"
+    },
+    {
+      "path": "input.json",
+      "bytes": 2803,
+      "sha256": "4ad4bb9747775afc506ed3b0254b7ad5af2bd85c0d7bfc4383763f4b979e3bbc"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 6729,
+      "sha256": "b8bfe0b1c2e54d9edd121cdc9f28197ac38192312e90c149a55be0c1e3ac8f46"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 182155,
+      "sha256": "6aeef8c8a6692ae2160c4c37d00d92ff522ae5d23a483705080dc25f529baaea"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 52208,
+      "sha256": "380a4477b247dbe8dda63f9630cb01680e5aaae0acbbbea512848b89e2d8bd2a"
+    }
+  ],
+  "scope": "Owned self-generated3page twoface OTC cmap6/13 sample, MIT/OFL, no personal data. Supplementary glyph aliases are explicit author choices."
+}

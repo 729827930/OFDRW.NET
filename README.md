@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第五十九批补齐Unicode `cmap` 格式6显式BMP数组和13恒定字形组，保持既有4/12选择优先级，不扫描或替换系统字体。617项测试/23发布检查及真实中文3/4/7页、共享内嵌集合、不同Unicode共用字形的PDF文字、独立FontTools/原Java映射及渲染控制见[范围与证据](docs/INCREMENT-59.md)、[实际OFD/PDF及九条命令](samples/documents/compatibility-cmaps/README.md)。**14模块0完整/7部分/7待做，570源码文件映射133部分/437待做/0完整，不能作为完成百分比。旧视觉失败、复杂整形/IVS/签章与Win/mac未验边界保持；下文各轮数字为历史快照。**
+
 第五十八批新增有界多关键词源文字检索：保留输入重复词，按源对象/TextCode、输入索引、原UTF16非重叠偏移输出，计划在打开文件前完整校验。612项测试/23发布检查，真实中文双字体2/3/5页链与独立控制见[范围说明](docs/INCREMENT-58.md)、[实际文件与十一条命令](samples/documents/keyword-batches/README.md)。恢复采用用户批准的[完整57基线＋持久增量链](docs/RECOVERY-CHAIN.md)，必须持有全部父包，哈希不等于签名真实性。**旧视觉失败、源基线非OCR/字形框/脱敏和完整移植未完成状态保持。14模块0完整/7部分/7待做，570源码映射133部分/437待做/0完整，不是完成率。**
 
 第五十七批新增有界源文字关键词检索：完整TextCode内Ordinal非重叠匹配后再按区域筛选，保留原UTF16索引、Unicode标量基线及模板/矢量来源身份；拒绝不完整Unicode和预算超限，不做跨段拼接或字体矩形猜测。606项测试/23发布检查及独立控制已验，真实中文双字体3/4/7页流程与历史恢复证据见[本轮范围](docs/INCREMENT-57.md)。**源基线不是可见字形框/OCR/脱敏；旧视觉失败原门槛保持。14模块0完整/7部分/7待做，570源码映射133部分/437待做/0完整，不能当完成率。**
@@ -30,7 +32,7 @@
 
 第四十四批补齐有界 Pattern 网格仿射 CTM：旋转、剪切、缩放、平移及负行列式变换，保持对象路径/裁剪坐标。524测试/23发布检查、真实中文编辑合并及独立精确原生像素通过；新增4组有限展开 PDF 视觉比较与极小剪切精度差异仍失败，未改门槛。[实际样例与命令](samples/documents/pattern-affine/README.md)、[范围与完整失败说明](docs/INCREMENT-44.md)。组透明度仍明确拒绝；完整移植未完成。
 
-将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 基础阶段，第四十三批修复Pattern原60个边缘失败、直线路径联合裁剪精度与旋转一致性，保留有界平铺和单元ID修复，保留一般仿射Composite/对象编辑及无效包装写入的原子校验，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
+将 [ofdrw/ofdrw](https://github.com/ofdrw/ofdrw) 逐步移植为纯 .NET 的独立项目。当前为 **0.1.0 增量移植阶段；以下为第四十三批历史范围：修复Pattern原60个边缘失败、直线路径联合裁剪精度与旋转一致性，保留有界平铺和单元ID修复，保留一般仿射Composite/对象编辑及无效包装写入的原子校验，保留8级嵌套Composite、精确Alpha及编辑合并；保留精确透明度修复；宽版富文本的Splash低分辨率像素门槛仍未通过**，不是完整移植或全兼容实现。运行时仅使用 .NET 基础类库，不调用 Java、不包装 Java 服务。
 
 上游基线：[`cfff87a210109080fbdf2bdf4025da5c3a70d3a3`](https://github.com/ofdrw/ofdrw/tree/cfff87a210109080fbdf2bdf4025da5c3a70d3a3)，根 Maven 版本 2.5.0。根许可证为 MIT，保留 `Copyright (c) 2020 Quan guanyu` 和完整许可文本；第三方代码、字体和依赖另见 [许可证审计](docs/DEPENDENCIES.md)。
 
@@ -42,7 +44,7 @@
 
 [矢量平铺样例](samples/documents/patterns/README.md) 支持 Object/Normal/identity-Pattern-CTM、单一不透明RGB8直线多边形单元、透明间隔/负相位、独立资源和ID、真实PDF Type1Pattern及编辑合并。514套件/23发布检查通过；50次CLI达到预期退出，十二个独立色心/间隔检查通过。剪切原生、旋转与PDF逐像素门槛仍失败，整体未验收通过；组透明度和通用CellContent继续拒绝。14模块仍0完成/7部分/7未开始；570 Java主源码文件映射为123Partial/447Pending/0Complete，不能当完成百分比。
 
-代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前范围见 [第四十三批说明](docs/INCREMENT-43.md)。
+代码仓库：[729827930/OFDRW.NET](https://github.com/729827930/OFDRW.NET)（私有）。已通过标准 Git 上传完整历史，并重新克隆核对源码、测试和许可证。完整移植尚未完成；当前已知宽版 Splash 像素门槛失败、额外原生旋转3像素差异、组合半透明注释的 Cairo 通道误差2超过容差1，以及原 Java AWT 非零原点/旋转显示差异，新增图片边界 Splash 逐像素检查也未通过。当前新增范围见 [第五十九批说明](docs/INCREMENT-59.md)，历史失败见相应原始批次。
 
 模板链接样例：[可直接打开的 OFD/PDF、计划和预览](samples/documents/template-links/README.md)。支持首层模板中默认 Boundary 的内部 CLICK 链接、物理模板增改删除与所有实例同步、旋转展开及合并目标重绑定；显式 Region 支持单矩形、非零对象原点与单位 CTM 的对象局部坐标子集；外部/自动动作和通用交互仍未支持。507 项测试与发布目录验收通过不代表全库兼容或旧视觉门槛通过。
 
@@ -267,7 +269,7 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 已可按精确字符串 ID 读取、增改删、显式导出中文文本/PDF/零字节附件；[可复现小样例](samples/documents/attachments/README.md) 与 [完整范围及测试证据](docs/INCREMENT-24.md)。附件不执行、不自动解包，显示名称不作为输出路径。第二十四批曾拒绝附件合并/PDF；当前第二十五批已支持上述有界保留与显式嵌入。未启用嵌入选项、同 ID 冲突或无载荷元数据等情况仍明确拒绝，绝不是脱敏。独立审查发现并修复了 STORED/DEFLATED ZIP 内容与 CRC 不符仍能导出的缺陷；CRC 只检测损坏，不是签章。
 
-固定570份上游主源码当前映射为 **121 Partial / 449 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增附件映射，第二十六/二十七批新增有限导航/动作映射，第二十九批新增四个 Region 结构映射，第三十一批新增五个单层 Composite 映射。第三十二批是渲染诊断，没有新增运行时行为或提升覆盖状态；第三十三批新增两个有界PageBlock结构映射；第三十四批扩展10个已有Partial映射；第三十五批新增两个有界样式解析器Partial映射，并扩展八个已有Partial映射。第三十六批扩展已有精度/样式行为，第三十七批新增四个有界轴向颜色结构映射，第三十八批扩展十三个既有Partial映射，第三十九批新增一个有界径向结构Partial并扩展八个既有Partial。详见清单逐项目标/剩余行为。
+固定570份上游主源码当前映射为 **133 Partial / 437 Pending / 0 Complete**（7 Partial/7 Pending 模块）。31329063 的实际旧值是89/481，87/483已过期。第二十四批新增附件映射，第二十六/二十七批新增有限导航/动作映射，第二十九批新增四个 Region 结构映射，第三十一批新增五个单层 Composite 映射。第三十二批是渲染诊断，没有新增运行时行为或提升覆盖状态；第三十三批新增两个有界PageBlock结构映射；第三十四批扩展10个已有Partial映射；第三十五批新增两个有界样式解析器Partial映射，并扩展八个已有Partial映射。第三十六批扩展已有精度/样式行为，第三十七批新增四个有界轴向颜色结构映射，第三十八批扩展十三个既有Partial映射，第三十九批新增一个有界径向结构Partial并扩展八个既有Partial。详见清单逐项目标/剩余行为。
 
 ## 附件合并与 PDF 嵌入
 

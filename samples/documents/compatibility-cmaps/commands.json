@@ -1,0 +1,73 @@
+[
+  {
+    "args": [
+      "inspect",
+      "inputs/source.ofd"
+    ],
+    "stdout": "inspection.json"
+  },
+  {
+    "args": [
+      "inspect-fonts",
+      "inputs/source.ofd"
+    ],
+    "stdout": "fonts.json"
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "inputs/source.ofd",
+      "source.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "inputs/source.ofd",
+      "1",
+      "240",
+      "180",
+      "preview.png"
+    ]
+  },
+  {
+    "args": [
+      "edit-ofd",
+      "inputs/edit.json",
+      "edited.ofd",
+      "inputs/source.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "edited.ofd",
+      "edited.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "edited.ofd",
+      "2",
+      "180",
+      "240",
+      "rotated.png"
+    ]
+  },
+  {
+    "args": [
+      "merge-ofd",
+      "merged.ofd",
+      "inputs/source.ofd",
+      "edited.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "merged.ofd",
+      "merged.pdf"
+    ]
+  }
+]

@@ -2331,11 +2331,11 @@
     },
     "ofdrw-font/src/main/java/org/ofdrw/converter/font/CmapSubtable.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Font/SfntFont.cs",
+      "target": "src/Ofdrw.Font/SfntFont.cs;src/Ofdrw.Font/CompatibilityCmaps.cs",
       "target_symbols": [
         "SfntFont"
       ],
-      "notes": "Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.",
+      "notes": "Increment59: original managed Unicode cmap6 trimmed BMP explicit GID arrays and cmap13 constant-GID groups; priority12>4>6>13, no system fallback. Selected extent/language/GID/entry-group budgets, immutable binary lookup, real renamed OFL CJK, FontTools and fixed original Java mapping, embedded mixed OTC/native/vectorPDF/editmerge. Format0/2/8/10/14, symbol legacy encodings, reverse lookup and complete API parity remain pending. Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirdTests.cs",
@@ -2343,6 +2343,16 @@
             "Cmap4",
             "Cmap12",
             "CmapMalformed"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/FiftyNinthTests.cs",
+          "test_functions": [
+            "Trimmed",
+            "Constant",
+            "Selection",
+            "Malformed",
+            "Budgets"
           ]
         }
       ],

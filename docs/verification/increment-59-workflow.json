@@ -1,0 +1,492 @@
+{
+  "functionalPassed": true,
+  "fullLibraryVisualAcceptancePassed": false,
+  "checks": [
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/source.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/six.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/tmp/ofdrw-increment59/workflow-final/source.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/source.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/source.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/source.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/source.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/control.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/four-control.otf",
+        "/tmp/ofdrw-increment59/workflow-final/twelve-control.otf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "inspect",
+        "/tmp/ofdrw-increment59/workflow-final/control.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/control.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/control.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/control.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/control.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "inspect-fonts",
+        "/tmp/ofdrw-increment59/workflow-final/collection.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/collection.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/collection.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/collection.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/collection.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-increment59/workflow-final/edit.json",
+        "/tmp/ofdrw-increment59/workflow-final/edited.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/collection.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/edited.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/edited.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/edited.ofd",
+        "2",
+        "180",
+        "240",
+        "/tmp/ofdrw-increment59/workflow-final/rotated.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-increment59/workflow-final/merged.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/source.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/edited.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/merged.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/merged.pdf"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/merged.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/merged.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/source.pdf",
+        "/tmp/ofdrw-increment59/workflow-final/pdftocairo-source"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftocairo",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/control.pdf",
+        "/tmp/ofdrw-increment59/workflow-final/pdftocairo-control"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/source.pdf",
+        "/tmp/ofdrw-increment59/workflow-final/pdftoppm-source"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/pdftoppm",
+        "-png",
+        "-singlefile",
+        "-scale-to-x",
+        "240",
+        "-scale-to-y",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/control.pdf",
+        "/tmp/ofdrw-increment59/workflow-final/pdftoppm-control"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/bad-six-0.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/bad-six.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "cmap glyph exceeds maxp.numGlyphs.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/bad-six-1.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/bad-six.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "cmap glyph exceeds maxp.numGlyphs.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/bad-embedded-six.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/protected-six.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/bad-embedded-six.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/bad-six.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "cmap glyph exceeds maxp.numGlyphs.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/bad-thirteen-0.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/bad-thirteen.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid/overlapping cmap group or glyph index.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/input.json",
+        "/tmp/ofdrw-increment59/workflow-final/bad-thirteen-1.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/bad-thirteen.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid/overlapping cmap group or glyph index.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-increment59/workflow-final/bad-embedded-thirteen.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/protected-thirteen.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-increment59/workflow-final/bad-embedded-thirteen.ofd",
+        "1",
+        "240",
+        "180",
+        "/tmp/ofdrw-increment59/workflow-final/bad-thirteen.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Invalid/overlapping cmap group or glyph index.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/missing.json",
+        "/tmp/ofdrw-increment59/workflow-final/missing.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/six.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Flow font has no glyph for U+41.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-increment59/publish-final/published/Ofdrw.Cli",
+        "layout-table",
+        "/tmp/ofdrw-increment59/workflow-final/malformed.json",
+        "/tmp/ofdrw-increment59/workflow-final/malformed.ofd",
+        "/tmp/ofdrw-increment59/workflow-final/six.otf",
+        "/tmp/ofdrw-increment59/workflow-final/thirteen.otf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The JSON value could not be converted to TableCommands+CellInput. Path: $.rows[1][0].text | LineNumber: 15 | BytePositionInLine: 24.\n"
+    }
+  ],
+  "environment": {
+    "PATH": "/tmp/ofdrw-increment59/workflow-final/empty-path",
+    "DOTNET_ROOT": "/workspace/.toolchains/dotnet",
+    "LANG": "C.UTF-8",
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home"
+  },
+  "platform": "Debian13linux-x64",
+  "windowsTested": false,
+  "macosTested": false,
+  "guiTested": false,
+  "independentFontTools": [
+    {
+      "font": "six",
+      "format": 6,
+      "mappedScalars": 4,
+      "explicitGIDs": {
+        "20013": 245,
+        "25991": 354,
+        "27979": 383,
+        "35797": 441
+      },
+      "allMappingsMetricsAndRealCJKBoundsVerified": true,
+      "wholeChecksumValid": true
+    },
+    {
+      "font": "four-control",
+      "format": 4,
+      "mappedScalars": 4,
+      "explicitGIDs": {
+        "20013": 245,
+        "25991": 354,
+        "27979": 383,
+        "35797": 441
+      },
+      "allMappingsMetricsAndRealCJKBoundsVerified": true,
+      "wholeChecksumValid": true
+    },
+    {
+      "font": "thirteen",
+      "format": 13,
+      "mappedScalars": 6,
+      "explicitGIDs": {
+        "20013": 245,
+        "25991": 354,
+        "27979": 383,
+        "35797": 441,
+        "131072": 245,
+        "131073": 245
+      },
+      "allMappingsMetricsAndRealCJKBoundsVerified": true,
+      "wholeChecksumValid": true
+    },
+    {
+      "font": "twelve-control",
+      "format": 12,
+      "mappedScalars": 6,
+      "explicitGIDs": {
+        "20013": 245,
+        "25991": 354,
+        "27979": 383,
+        "35797": 441,
+        "131072": 245,
+        "131073": 245
+      },
+      "allMappingsMetricsAndRealCJKBoundsVerified": true,
+      "wholeChecksumValid": true
+    }
+  ],
+  "sourcePages": 3,
+  "independentInputOrderedUnicodeExact": true,
+  "supplementaryDistinctUnicodeSharedGlyphPreserved": true,
+  "nativeControlStrictZero": true,
+  "vectorPDFNoPageImage": true,
+  "sharedEmbeddedCollectionDistinctFacesPreserved": true,
+  "editedPages": 4,
+  "mergedPages": 7,
+  "nativeRotateMergeStrictZero": true,
+  "independentPDFRendererControls": {
+    "pdftocairo": {
+      "all43200PixelsExactToSameMappingFormat4or12Control": true,
+      "crossBackendNativeParityNotClaimed": true
+    },
+    "pdftoppm": {
+      "all43200PixelsExactToSameMappingFormat4or12Control": true,
+      "crossBackendNativeParityNotClaimed": true
+    }
+  },
+  "scope": "Selected Unicode cmap6 explicit BMP arrays and cmap13 constant groups; existing cmap4/12 priority; real renamed OFL CJK outlines, two faces, shared glyph distinct Unicode, native/PDF/editmerge and explicit CLI refusal. Same-renderer control equivalence is not full cross-renderer visual parity."
+}
