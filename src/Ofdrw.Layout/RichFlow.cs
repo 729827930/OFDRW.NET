@@ -9,6 +9,10 @@ namespace Ofdrw.Layout;
 /// this follows the selected upstream Span/TxtGlyph advance convention.</summary>
 public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0)
 {
+    /// <summary>Keep each explicit hard-line fragment together. A fragment that cannot fit
+    /// is refused, never omitted. Separate spans remain separate wrapping units.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Integrity {get;init;}
     /// <summary>Null disables decoration. Explicit immutable geometry, no inherited flag.</summary>
     public FlowUnderline? Underline {get;init;}
 }
@@ -19,7 +23,7 @@ public sealed record FlowUnderline(double Offset=1.2,double Width=0);
 
 public sealed partial class FlowDocument
 {
-    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline);
+    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline,bool Integrity);
     private sealed record RichSpan(string Text,SpanStyle Style);
     private sealed record RichParagraph(RichSpan[] Spans,ParagraphStyle Style):Block;
     private sealed record RichRun(string Text,SpanStyle Style,double Offset,double Width,IReadOnlyList<double> Advances);
@@ -53,7 +57,7 @@ public sealed partial class FlowDocument
                 if(ch=='\n'&&previousCr){previousCr=false;continue;}
                 text.Append(ch=='\r'?'\n':ch);previousCr=ch=='\r';
             }
-            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline));
+            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline,span.Integrity));
         }
         nextSpans+=copied.Length;return copied;
     }
@@ -115,10 +119,15 @@ public sealed partial class FlowDocument
                     Charge(1);var g=glyphs[end].Glyph;var nextMin=Math.Min(min,advance+g.MinX);var nextMax=Math.Max(max,advance+g.MaxX);var nextAdvance=advance+g.Advance;
                     if(Math.Max(nextMax,nextAdvance)-nextMin>room+1e-9)break;
                     min=nextMin;max=nextMax;advance=nextAdvance;end++;
-                    if(end<glyphs.Count&&glyphs[end].Glyph.Cp!=10&&Safe(glyphs[end-1].Glyph,glyphs[end].Glyph)){safe=end;if(Preferred(glyphs[end-1].Glyph,glyphs[end].Glyph))preferred=end;}
+                    // Integrity is tied to the original span, not equal visual styles. A hard
+                    // break still ends a fragment; punctuation/NBSP restrictions remain in force.
+                    if(end<glyphs.Count&&glyphs[end].Glyph.Cp!=10&&
+                        !(glyphs[end-1].Span==glyphs[end].Span&&paragraph.Spans[glyphs[end].Span].Style.Integrity)&&
+                        Safe(glyphs[end-1].Glyph,glyphs[end].Glyph))
+                    {safe=end;if(Preferred(glyphs[end-1].Glyph,glyphs[end].Glyph))preferred=end;}
                 }
                 var hard=end<glyphs.Count&&glyphs[end].Glyph.Cp==10;
-                if(!hard&&end<glyphs.Count)end=preferred>at?preferred:safe>at?safe:throw new NotSupportedException("Flow glyph or unbreakable punctuation/NBSP sequence exceeds line width.");
+                if(!hard&&end<glyphs.Count)end=preferred>at?preferred:safe>at?safe:throw new NotSupportedException("Flow glyph, integrity fragment or unbreakable punctuation/NBSP sequence exceeds line width.");
                 var startUtf=at<glyphs.Count?glyphs[at].Glyph.Start:source.Length;var stopUtf=end>at?glyphs[end-1].Glyph.Start+glyphs[end-1].Glyph.Length:startUtf;
                 if(end-at>16384||stopUtf-startUtf>32768)throw new InvalidDataException("Flow line exceeds downstream text-glyph/UTF16 limit.");
                 advance=0;min=0;max=0;var up=0d;var down=0d;var gap=0d;var minimum=0d;

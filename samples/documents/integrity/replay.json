@@ -1,0 +1,92 @@
+{
+  "commands": [
+    {
+      "args": [
+        "layout-table",
+        "$sample/input.json",
+        "$work/source.ofd",
+        "$font"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "1",
+        "300",
+        "360",
+        "$work/preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "1",
+        "300",
+        "360",
+        "$work/merged-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "inspect",
+        "$work/source.ofd"
+      ],
+      "stdout": "inspect.json"
+    }
+  ],
+  "outputs": {
+    "source.ofd": "633a84637d2dfaf1a1f13402fe864ab5c2161860f62cdaf5be1d395da0dd5318",
+    "source.pdf": "28ad3e1dabdd10e53c9b29a8d6aac806c8362759b71338428c0393d0988b2272",
+    "preview.png": "bb46e7ab0312d4553f085e65adb43d98ca75ada917830a21577fc82b9ddc550c",
+    "edited.ofd": "650e575ea23aab4e4607cd8a500b40e26c0ef8ec0d2011a7fc02228298f4eee6",
+    "edited.pdf": "a9f602615e073c271582177d38616253ae3a6e8c66772450f9c35c8e70cf95cd",
+    "merged.ofd": "b10a5e8d6d7c59252e2cf72d753b96f2b09d552385a535e4afeda97c481c9b82",
+    "merged.pdf": "ce81bb1f71d2f5bcc4c4a84ed9ca257e8b6fe43a498db72ae73113a7b2f5f1d9",
+    "merged-preview.png": "bb46e7ab0312d4553f085e65adb43d98ca75ada917830a21577fc82b9ddc550c",
+    "inspect.json": "da25aad7826ce89b1559ad43829717b76c4b6a023b445d7aaa31c30198e67d80"
+  },
+  "expectedPages": {
+    "source": 2,
+    "edited": 3,
+    "merged": 5
+  }
+}
