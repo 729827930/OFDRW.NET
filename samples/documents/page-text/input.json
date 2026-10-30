@@ -1,0 +1,154 @@
+{
+  "rows": [
+    [
+      {
+        "text": "编号"
+      },
+      {
+        "text": "文字"
+      }
+    ],
+    [
+      {
+        "text": "1"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "2"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "3"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "4"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "5"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "6"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "7"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "8"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "9"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "10"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "11"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ],
+    [
+      {
+        "text": "12"
+      },
+      {
+        "text": "中文表单 中文表单 中文表单"
+      }
+    ]
+  ],
+  "columnWeights": [
+    2,
+    3
+  ],
+  "style": {
+    "font": 1,
+    "size": 3
+  },
+  "page": {
+    "width": 100,
+    "height": 60,
+    "left": 8,
+    "top": 12,
+    "right": 8,
+    "bottom": 12
+  },
+  "padding": 1,
+  "repeatHeader": true,
+  "info": {
+    "docId": "owned-page-text-sample70",
+    "title": "中文表单",
+    "creator": "OFDRW.NET automatic flow",
+    "creationDate": "2026-10-30"
+  },
+  "header": {
+    "text": "中文表单",
+    "font": 1,
+    "size": 3,
+    "alignment": "left",
+    "color": [
+      20,
+      40,
+      60
+    ]
+  },
+  "footer": {
+    "text": "页 {page}",
+    "font": 1,
+    "size": 3,
+    "alignment": "right",
+    "color": [
+      80,
+      30,
+      20
+    ]
+  }
+}

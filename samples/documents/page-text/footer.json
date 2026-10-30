@@ -1,0 +1,55 @@
+{
+  "Page": 1,
+  "Document": 0,
+  "Region": {
+    "X": 0,
+    "Y": 48,
+    "Width": 100,
+    "Height": 12
+  },
+  "Scope": "Direct host/PageBlock source baselines",
+  "Hits": [
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 1,
+      "ObjectId": {
+        "Value": 5
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u9875 1",
+      "Characters": [
+        {
+          "UnicodeScalar": 39029,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 86.663,
+            "Y": 55.308
+          }
+        },
+        {
+          "UnicodeScalar": 32,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 89.663,
+            "Y": 55.308
+          }
+        },
+        {
+          "UnicodeScalar": 49,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 90.335,
+            "Y": 55.308
+          }
+        }
+      ]
+    }
+  ]
+}

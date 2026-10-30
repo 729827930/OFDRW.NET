@@ -56,7 +56,12 @@ public sealed record FlowLine(int Page,int Block,int Row,int Column,bool Header,
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public int? ContentIndex {get;init;}
 }
-public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines);
+public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnlyList<FlowLine> Lines)
+{
+    /// <summary>Optional separate margin text trace. Existing body Lines/constructor/deconstruction remain unchanged.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowPageTextLine>? PageTexts {get;init;}
+}
 
 /// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
 /// Builds a new document; unsupported/overflow input fails before output. Not the complete Java layout API.</summary>
@@ -190,7 +195,7 @@ public sealed partial class FlowDocument
         private FixedPageBuilder current=null!;
         private double y;
         private int pages,scalars,outputGlyphs,commands,preparedLines;
-        private int textObjects;
+        private int textObjects,emittedLines;
         private int decorations;
         private int outputImages;
         private long outputImagePixels;
@@ -205,6 +210,7 @@ public sealed partial class FlowDocument
         private void NewPage()
         {
             if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;
+            DrawPageText(owner.pageHeader,true);DrawPageText(owner.pageFooter,false);
         }
         private void Ensure(double amount)
         {
@@ -266,16 +272,17 @@ public sealed partial class FlowDocument
             }
             return lines;
         }
-        private void DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null)
+        private FlowLine DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null,bool recordBody=true)
         {
-            if(result.Count>=owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
+            if(++emittedLines>owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
             if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift);
             else if(line.Text.Length>0)
             {
                 TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color));
             }
-            result.Add(new(pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex});
+            var trace=new FlowLine(pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex};
+            if(recordBody)result.Add(trace);return trace;
         }
         private void Rect(double x,double top,double w,double h,RgbColor color)
             =>current.AddPath(PathData.Parse($"M 0 0 L {OfdXml.Number(w)} 0 L {OfdXml.Number(w)} {OfdXml.Number(h)} L 0 {OfdXml.Number(h)} C"),new Box(x,top,w,h),stroke:false,fill:true,fillColor:color);
@@ -391,7 +398,7 @@ public sealed partial class FlowDocument
                     case Table table:DrawTable(table,index);break;
                 }
             }
-            return new(writer.BuildPackage(),pages,result.AsReadOnly());
+            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly()};
         }
     }
 }
