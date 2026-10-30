@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Graphics;
 
 /// <summary>Managed 8x supersampled RGB preview: filled paths, embedded unhinted glyf/CFF
-/// text and supported PNG/JPEG/BMP/GIF images. Bounded tiles share page budgets and resource caches.
+/// text and supported PNG/JPEG/BMP/GIF/TIFF images. Bounded tiles share page budgets and resource caches.
 /// Positive-width path strokes are expanded in source coordinates; unsupported semantics fail explicitly.</summary>
 public static class PageRasterizer
 {
@@ -413,6 +413,7 @@ public static class PageRasterizer
             if(actual=="JPEG"){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else if(actual=="BMP"){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else if(actual=="GIF"){var decoded=Ofdrw.Imaging.GifDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
+            else if(actual=="TIFF"){var decoded=Ofdrw.Imaging.TiffDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else image=PngImage.Decode(bytes);
             state.ImagePixels+=(long)image.Width*image.Height;
             if(state.ImagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");state.Images.Add(path,(image,actual));return image;

@@ -159,16 +159,17 @@ public sealed class FixedDocumentBuilder
     }
     public OfdId AddRgbaImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgba(width,height,pixels),"PNG");
 
-    /// <summary>Registers caller-encoded PNG/JPEG/BMP/GIF. PNG/JPEG registration checks bounded
-    /// bytes/signature; BMP/GIF are fully decoded before mutating state. Renderers validate all codecs.</summary>
+    /// <summary>Registers caller-encoded PNG/JPEG/BMP/GIF/TIFF. PNG/JPEG registration checks bounded
+    /// bytes/signature; BMP/GIF/TIFF are fully decoded before mutating state. Renderers validate all codecs.</summary>
     public OfdId AddEncodedImage(ReadOnlySpan<byte> data,string format)
     {
         var normalized=Ofdrw.Imaging.EncodedImageFormat.Normalize(format)??throw new ArgumentNullException(nameof(format));
         if(data.Length>32*1024*1024)throw new InvalidDataException("Encoded image byte budget exceeded.");
-        if(!(normalized switch {"PNG"=>data.StartsWith(new byte[]{137,80,78,71,13,10,26,10}),"JPEG"=>data.StartsWith(new byte[]{255,216}),"GIF"=>data.StartsWith("GIF87a"u8)||data.StartsWith("GIF89a"u8),_=>data.StartsWith("BM"u8)}))throw new InvalidDataException("Invalid encoded image signature.");
+        if(!(normalized switch {"PNG"=>data.StartsWith(new byte[]{137,80,78,71,13,10,26,10}),"JPEG"=>data.StartsWith(new byte[]{255,216}),"TIFF"=>data.StartsWith("II"u8)||data.StartsWith("MM"u8),"GIF"=>data.StartsWith("GIF87a"u8)||data.StartsWith("GIF89a"u8),_=>data.StartsWith("BM"u8)}))throw new InvalidDataException("Invalid encoded image signature.");
         if(normalized=="BMP")_ = Ofdrw.Imaging.BmpDecoder.Decode(data);
         if(normalized=="GIF")_ = Ofdrw.Imaging.GifDecoder.Decode(data);
-        var id=NextId();var extension=normalized switch {"PNG"=>"png","BMP"=>"bmp","GIF"=>"gif",_=>"jpg"};var file=$"image-{id}.{extension}";
+        if(normalized=="TIFF")_ = Ofdrw.Imaging.TiffDecoder.Decode(data);
+        var id=NextId();var extension=normalized switch {"PNG"=>"png","BMP"=>"bmp","GIF"=>"gif","TIFF"=>"tif",_=>"jpg"};var file=$"image-{id}.{extension}";
         binaries.Add($"Doc_0/Res/{file}",data.ToArray());media.Add(new(id,"Image",file,normalized));return id;
     }
 

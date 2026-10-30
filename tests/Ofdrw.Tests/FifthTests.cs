@@ -160,7 +160,7 @@ internal static class FifthTests
     }
     private static void EncodedImages()
     {
-        var d=new FixedDocumentBuilder();Throws<NotSupportedException>(()=>d.AddEncodedImage([1,2,3],"TIFF"));Throws<InvalidDataException>(()=>d.AddEncodedImage([1,2,3],"PNG"));var png=PngEncoder.EncodeRgb(1,1,[1,2,3]);var clone=(byte[])png.Clone();var id=d.AddEncodedImage(png,"PNG");png[0]=0;d.AddPage().AddImage(id,Box.A4);using var r=Open(d);Equal(true,r.GetResources().ReadImageData(id).SequenceEqual(clone));
+        var d=new FixedDocumentBuilder();Throws<NotSupportedException>(()=>d.AddEncodedImage([1,2,3],"WEBP"));Throws<InvalidDataException>(()=>d.AddEncodedImage([1,2,3],"TIFF"));Throws<InvalidDataException>(()=>d.AddEncodedImage([1,2,3],"PNG"));var png=PngEncoder.EncodeRgb(1,1,[1,2,3]);var clone=(byte[])png.Clone();var id=d.AddEncodedImage(png,"PNG");png[0]=0;d.AddPage().AddImage(id,Box.A4);using var r=Open(d);Equal(true,r.GetResources().ReadImageData(id).SequenceEqual(clone));
     }
     private static void Equal<T>(T e,T a){if(!EqualityComparer<T>.Default.Equals(e,a))throw new Exception($"Expected {e}, actual {a}.");}
     private static void Throws<T>(Action f)where T:Exception{try{f();}catch(T){return;}throw new Exception($"Expected {typeof(T).Name}.");}

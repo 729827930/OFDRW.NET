@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第七十二批增加有界TIFF图片解码、布局、原生显示、PDF和编辑合并，并修复线性灰度直接当RGB导致偏暗的16例真实缺陷。[中文样例/九条命令](samples/documents/tiff-images/README.md)、[TIFF子集、颜色依据与14项Magick零差失败](docs/INCREMENT-72.md)。压缩、多页、ICC等明确拒绝；全库和全视觉验收仍未完成。
+
 第七十一批增加富文本不可拆片段 `FlowSpan.Integrity`，可用于单号、金额、短中文标签及表格内容格；超宽明确拒绝，不丢文字。[真实中文样例与九条复现命令](samples/documents/integrity/README.md)、[固定上游语义及限制](docs/INCREMENT-71.md)。默认行为、原标点规则及页眉页脚范围保持；并非完整Java布局等价，旧视觉失败仍保留。
 
 第七十批增加自动布局页眉、页脚和当前页码：按真实字体度量放入已有边距，不移动正文；未知模板、缺字、复杂脚本和溢出明确拒绝。[中文3/4/7页真实样例与九条命令](samples/documents/page-text/README.md)、[上游onPage依据、11/21/12/23页独立验证及限制](docs/INCREMENT-70.md)。生成后是普通固定文字，复制/旋转/合并不自动重编号；不是任意页面回调或全布局完成。14模块仍0完整/7部分/7待做，570个主Java源码映射138部分/432待做，不是完成率。

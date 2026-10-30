@@ -114,6 +114,7 @@ public sealed partial class FlowDocument
         if(encoded.StartsWith(new byte[]{255,216})){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(encoded,new(MaxPixels:4*1024*1024));x=decoded.Width;y=decoded.Height;format="JPEG";}
         else if(encoded.StartsWith("BM"u8)){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(encoded);x=decoded.Width;y=decoded.Height;format="BMP";}
         else if(encoded.StartsWith("GIF87a"u8)||encoded.StartsWith("GIF89a"u8)){var decoded=Ofdrw.Imaging.GifDecoder.Decode(encoded);x=decoded.Width;y=decoded.Height;format="GIF";}
+        else if(encoded.StartsWith("II"u8)||encoded.StartsWith("MM"u8)){var decoded=Ofdrw.Imaging.TiffDecoder.Decode(encoded);x=decoded.Width;y=decoded.Height;format="TIFF";}
         else{var decoded=PngImage.Decode(encoded);x=decoded.Width;y=decoded.Height;format="PNG";}
         if((long)x*y>8*1024*1024-imagePixels)throw new InvalidDataException("Flow decoded-image pixel budget exceeded.");
         Add(new Image(encoded.ToArray(),format,x,y,width,after));binaryBytes+=encoded.Length;imagePixels+=(long)x*y;imageCount++;return this;

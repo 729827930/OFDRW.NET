@@ -1,0 +1,88 @@
+using System.Buffers.Binary;
+namespace Ofdrw.Imaging;
+
+public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
+public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
+/// <summary>Selected classic TIFF6: one IFD, uncompressed8-bit unsigned Gray/RGB,
+/// chunky top-left strips, either byte order. Unsupported interpretation tags refuse.
+/// Not complete Baseline TIFF, compressed/tiled/multipage/ICC/alpha support.</summary>
+public static class TiffDecoder
+{
+    // TIFF6 photo0/1 is linear. Display/PDF RGB uses8-bit sRGB, not raw linear samples.
+    // Full256-value IEC/W3C curve quantization is fixed; no per-platform Math.Pow path.
+    private static ReadOnlySpan<byte> LinearGrayToSrgb => [0,13,22,28,34,38,42,46,50,53,56,59,61,64,66,69,71,73,75,77,79,81,83,85,86,88,90,92,93,95,96,98,99,101,102,104,105,106,108,109,110,112,113,114,115,117,118,119,120,121,122,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,148,149,150,151,152,153,154,155,155,156,157,158,159,159,160,161,162,163,163,164,165,166,167,167,168,169,170,170,171,172,173,173,174,175,175,176,177,178,178,179,180,180,181,182,182,183,184,185,185,186,187,187,188,189,189,190,190,191,192,192,193,194,194,195,196,196,197,197,198,199,199,200,200,201,202,202,203,203,204,205,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,215,216,216,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,226,226,227,227,228,228,229,229,230,230,231,231,232,232,233,233,234,234,235,235,236,236,237,237,238,238,238,239,239,240,240,241,241,242,242,243,243,244,244,245,245,246,246,246,247,247,248,248,249,249,250,250,251,251,251,252,252,253,253,254,254,255,255];
+    public static TiffDecodedImage Decode(ReadOnlySpan<byte> bytes,TiffDecodeLimits? limits=null)=>new Parser(bytes,limits??new()).Decode();
+    private readonly record struct Field(ushort Type,uint Count,int At);
+    private ref struct Parser
+    {
+        private readonly ReadOnlySpan<byte> bytes;private readonly TiffDecodeLimits limits;private bool little;private long work;
+        private readonly Dictionary<ushort,Field> fields;private readonly List<(int Start,int End)> ranges;
+        public Parser(ReadOnlySpan<byte>b,TiffDecodeLimits l){bytes=b;limits=l;little=false;work=0;fields=[];ranges=[];}
+        private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("TIFF decoding work budget exceeded.");work+=n;}
+        private int Range(uint at,long count)
+        {if(at>int.MaxValue||count<0||count>bytes.Length||(long)at+count>bytes.Length)throw new InvalidDataException("TIFF range is truncated or outside input.");return(int)at;}
+        private ushort U16(int at)=>little?BinaryPrimitives.ReadUInt16LittleEndian(bytes.Slice(at,2)):BinaryPrimitives.ReadUInt16BigEndian(bytes.Slice(at,2));
+        private uint U32(int at)=>little?BinaryPrimitives.ReadUInt32LittleEndian(bytes.Slice(at,4)):BinaryPrimitives.ReadUInt32BigEndian(bytes.Slice(at,4));
+        private uint[] Numbers(ushort tag,uint? fallback=null,int maximum=4096,bool shortsOnly=false)
+        {
+            if(!fields.TryGetValue(tag,out var f))return fallback is{}v?[v]:throw new InvalidDataException($"Required TIFF tag {tag} is missing.");
+            if(f.Type!=3&&(shortsOnly||f.Type!=4)||f.Count==0||f.Count>maximum)throw new InvalidDataException("TIFF numeric tag type/count is invalid or exceeds budget.");
+            Charge(4L*f.Count);var a=new uint[(int)f.Count];for(var i=0;i<a.Length;i++)a[i]=f.Type==3?U16(f.At+i*2):U32(f.At+i*4);return a;
+        }
+        private uint One(ushort tag,uint? fallback=null,bool shortsOnly=false)=>Numbers(tag,fallback,1,shortsOnly)[0];
+        public TiffDecodedImage Decode()
+        {
+            if(limits.MaxBytes is <=0 or >32*1024*1024||limits.MaxPixels is <=0 or >4*1024*1024||limits.MaxWork<=0||limits.MaxEntries is <=0 or >256||limits.MaxStrips is <=0 or >4096)throw new ArgumentOutOfRangeException(nameof(limits));
+            if(bytes.Length>limits.MaxBytes)throw new InvalidDataException("TIFF input byte budget exceeded.");Charge(bytes.Length);
+            if(bytes.Length<8||!(bytes[..2].SequenceEqual("II"u8)||bytes[..2].SequenceEqual("MM"u8)))throw new InvalidDataException("Invalid TIFF header.");
+            little=bytes[0]=='I';if(U16(2)==43)throw new NotSupportedException("BigTIFF is unsupported.");if(U16(2)!=42)throw new InvalidDataException("Invalid classic TIFF version.");
+            var ifd=Range(U32(4),2);if(ifd<8||(ifd&1)!=0)throw new InvalidDataException("Invalid TIFF IFD offset.");
+            var entries=U16(ifd);if(entries==0||entries>limits.MaxEntries)throw new InvalidDataException("TIFF IFD entry budget exceeded.");
+            Range((uint)ifd,2L+entries*12L+4);ranges.Add((0,8));ranges.Add((ifd,ifd+2+entries*12+4));
+            if(U32(ifd+2+entries*12)!=0)throw new NotSupportedException("TIFF additional IFDs and multipage images are unsupported.");
+            ushort previous=0;
+            for(var i=0;i<entries;i++)
+            {
+                Charge(16);var at=ifd+2+i*12;var tag=U16(at);var type=U16(at+2);var count=U32(at+4);
+                if(i>0&&tag<=previous)throw new InvalidDataException("TIFF tags must be sorted and unique.");previous=tag;
+                var unit=type switch{1 or 2=>1,3=>2,4=>4,5=>8,_=>throw new NotSupportedException("TIFF field type is unsupported.")};
+                var length=(long)count*unit;if(count==0)throw new InvalidDataException("Empty TIFF field.");var value=at+8;
+                if(length>4){var offset=U32(value);value=Range(offset,length);if((value&1)!=0)throw new InvalidDataException("TIFF field value offset must be word-aligned.");ranges.Add((value,checked(value+(int)length)));}
+                fields.Add(tag,new(type,count,value));
+            }
+            foreach(var (tag,f)in fields)
+            {
+                if(tag is 254 or 255 or 256 or 257 or 258 or 259 or 262 or 266 or 273 or 274 or 277 or 278 or 279 or 280 or 281 or 284 or 296 or 317 or 339)continue;
+                if(tag is 269 or 270 or 271 or 272 or 285 or 305 or 306 or 315 or 316 or 33432)
+                {if(f.Type!=2||bytes[f.At+(int)f.Count-1]!=0)throw new InvalidDataException("Invalid TIFF descriptive ASCII field.");continue;}
+                if(tag is 282 or 283)
+                {if(f.Type!=5||f.Count!=1||U32(f.At+4)==0)throw new InvalidDataException("Invalid TIFF resolution rational.");continue;}
+                throw new NotSupportedException($"TIFF interpretation/extension tag {tag} is unsupported.");
+            }
+            if(One(254,0)!=0||One(255,1)!=1||One(259,1,true)!=1||One(266,1,true)!=1||One(274,1,true)!=1||One(284,1,true)!=1||One(317,1,true)!=1)throw new NotSupportedException("TIFF subfiles, compression, orientation, planar layout or prediction is unsupported.");
+            var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
+            var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
+            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned Gray8/RGB8 is supported.");
+            var bits=Numbers(258,1,3,true);if(bits.Length!=samples||bits.Any(v=>v!=8))throw new NotSupportedException("Only TIFF8-bit components are supported.");
+            var format=Numbers(339,1,3,true);if((fields.ContainsKey(339)?format.Length!=samples:format.Length!=1)||format.Any(v=>v!=1))throw new NotSupportedException("Only TIFF unsigned integer samples are supported.");
+            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("TIFF sample-range interpretation is unsupported.");}
+            var rows=One(278,uint.MaxValue);if(rows==0)throw new InvalidDataException("TIFF RowsPerStrip must be positive.");
+            var stripCount=((long)y+rows-1)/rows;if(stripCount>limits.MaxStrips)throw new InvalidDataException("TIFF strip count budget exceeded.");
+            var offsets=Numbers(273,null,limits.MaxStrips);var counts=Numbers(279,null,limits.MaxStrips);if(offsets.Length!=stripCount||counts.Length!=stripCount)throw new InvalidDataException("TIFF strip count disagrees with image geometry.");
+            for(var i=0;i<offsets.Length;i++)
+            {
+                Charge(8);var n=Math.Min((long)rows,(long)y-i*(long)rows)*x*samples;if(counts[i]!=n)throw new InvalidDataException("TIFF uncompressed strip byte count disagrees with geometry.");
+                var start=Range(offsets[i],n);ranges.Add((start,start+(int)n));
+            }
+            Charge(ranges.Count*16L);ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
+            Charge((long)x*y*4);var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=(int)samples)
+            {
+                if(samples==3){pixels[output++]=bytes[source];pixels[output++]=bytes[source+1];pixels[output++]=bytes[source+2];}
+                else{var raw=photo==0?(byte)(255-bytes[source]):bytes[source];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
+                pixels[output++]=255;
+            }
+            return new((int)x,(int)y,pixels,work);
+        }
+    }
+}
