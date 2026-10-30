@@ -2,6 +2,24 @@
 import importlib.util,pathlib,unittest,tempfile,json,zipfile,struct,stat,warnings
 spec=importlib.util.spec_from_file_location('recovery_chain',pathlib.Path(__file__).resolve().parents[2]/'scripts/recovery_chain.py');rc=importlib.util.module_from_spec(spec);spec.loader.exec_module(rc)
 class RecoveryTests(unittest.TestCase):
+ def test_source_snapshot_reuse_rechecks_both_inputs(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=pathlib.Path(d);source=root/'source';source.write_bytes(b'owned-source');r={'path':'source','bytes':source.stat().st_size,'sha256':rc.digest_file(source)};cache={}
+   first,created=rc.source_snapshot(root,r,root/'copy1',cache);self.assertTrue(created)
+   second,created=rc.source_snapshot(root,r,root/'copy2',cache);self.assertFalse(created);self.assertEqual(first,second);self.assertFalse((root/'copy2').exists())
+   source.write_bytes(b'changed-data')
+   with self.assertRaises(rc.RecoveryError):rc.source_snapshot(root,r,root/'copy3',cache)
+   source.write_bytes(b'owned-source');first.write_bytes(b'changed-data')
+   with self.assertRaises(rc.RecoveryError):rc.source_snapshot(root,r,root/'copy4',cache)
+ def test_source_snapshot_identity_and_failed_copy(self):
+  with tempfile.TemporaryDirectory()as d:
+   root=pathlib.Path(d);(root/'a').write_bytes(b'one');(root/'b').write_bytes(b'one');cache={};r={'path':'a','bytes':3,'sha256':rc.digest_file(root/'a')}
+   one,_=rc.source_snapshot(root,r,root/'copy1',cache);two,created=rc.source_snapshot(root,dict(r,path='b'),root/'copy2',cache);self.assertTrue(created);self.assertNotEqual(one,two)
+   for changed in[dict(r,bytes=2),dict(r,sha256='0'*64)]:
+    with self.assertRaises(rc.RecoveryError):rc.source_snapshot(root,changed,root/('bad'+str(len(cache))),cache)
+    self.assertEqual(2,len(cache))
+   (root/'a').unlink();(root/'a').symlink_to(root/'b')
+   with self.assertRaises(rc.RecoveryError):rc.source_snapshot(root,r,root/'no-link-copy',cache)
  def test_bounded_hash_growth(self):
   with tempfile.TemporaryDirectory()as d:
    p=pathlib.Path(d)/'owned';p.write_bytes(b'owned')

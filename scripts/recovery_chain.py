@@ -135,6 +135,21 @@ def checked_copy(store,r,target):
             count+=len(chunk);require(count<=r['bytes'],'Component grew during read');h.update(chunk);out.write(chunk)
     require(count==r['bytes']and h.hexdigest()==r['sha256'],'Component hash mismatch: '+r['path'])
 
+def source_snapshot(store,r,target,cache):
+    """Reuse only an already verified private snapshot, rechecking every input.
+    A checkpoint can reference an identical full source bundle more than once.
+    The path, length and hash must all agree; neither cache nor store may change.
+    """
+    key=(r['path'],r['bytes'],r['sha256'])
+    if key in cache:
+        original=file_path(store,r['path']);saved=cache[key]
+        require(original.stat().st_size==r['bytes']and digest_file(original,r['bytes'])==r['sha256'],'Repeated source component changed')
+        require(not saved.is_symlink()and saved.is_file()and saved.stat().st_size==r['bytes']and digest_file(saved,r['bytes'])==r['sha256'],'Private source snapshot changed')
+        return saved,False
+    checked_copy(store,r,target)
+    cache[key]=target
+    return target,True
+
 def preflight_zip(p):
     size=p.stat().st_size
     with p.open('rb')as f:f.seek(max(0,size-65557));tail=f.read()
@@ -220,9 +235,12 @@ def restore(store,checkpoint,output=None,scratch_root=None):
         require(found==BASE_MEMBERS,'Missing baseline tar member')
         baseline_report=read_json(scratch/'recovery-verification.json');require(baseline_report['commit']==base['source']['commit']and baseline_report['tree']==base['source']['tree']and baseline_report['trackedFiles']==base['source']['trackedFiles'],'Baseline source identity mismatch')
         index,total=zip_index(scratch/'OFDRW.NET.samples.zip');require(len(index)==base['sampleEntries'],'Baseline evidence entry count mismatch');baseline_entry_count=len(index)
-        zips=[scratch/'OFDRW.NET.samples.zip'];source_bundle=scratch/'OFDRW.NET.bundle'
+        zips=[scratch/'OFDRW.NET.samples.zip'];source_bundle=scratch/'OFDRW.NET.bundle';source_cache={};source_copies=source_reuses=source_copy_bytes=source_saved_bytes=0
         for n,(_,d)in enumerate(chain[1:],1):
-            source_bundle=scratch/f'source-{n}.bundle';evidence=scratch/f'evidence-{n}.zip';checked_copy(store,d['source']['file'],source_bundle);checked_copy(store,d['evidence']['file'],evidence)
+            source_bundle,created=source_snapshot(store,d['source']['file'],scratch/f'source-{n}.bundle',source_cache)
+            if created:source_copies+=1;source_copy_bytes+=d['source']['file']['bytes']
+            else:source_reuses+=1;source_saved_bytes+=d['source']['file']['bytes']
+            evidence=scratch/f'evidence-{n}.zip';checked_copy(store,d['evidence']['file'],evidence)
             extra,expanded=zip_index(evidence,d['evidence']['entries']);require(not(set(index)&set(extra)),'Incremental evidence overwrites previous payload')
             require(len(index)+len(extra)<=MAX_ENTRIES and total+expanded<=MAX_UNPACKED,'Aggregate evidence budget exceeded')
             index.update(extra);path_closure(index);total+=expanded;zips.append(evidence)
@@ -253,7 +271,7 @@ def restore(store,checkpoint,output=None,scratch_root=None):
             require(git(['diff','--no-ext-diff','--quiet'],destination)==b'','Restored source differs from Git tree')
         inventory=hashlib.sha256()
         for name,e in sorted(index.items()):inventory.update((name+'\0'+str(e['bytes'])+'\0'+e['sha256']+'\n').encode())
-        report={'integrityVerified':True,'runtimeRegressionExecuted':False,'checkpoint':checkpoint,'layers':[{'path':p,'id':d['id'],'kind':d['kind']}for p,d in chain],'commit':latest['commit'],'tree':latest['tree'],'trackedFiles':source_count,'evidenceEntries':len(index),'baselineEvidenceEntries':baseline_entry_count,'evidenceBytes':total,'evidenceInventorySHA256':inventory.hexdigest(),'baselineArchiveSHA256':base['archive']['sha256'],'sourceTreeRegularFilesOnly':True,'SDKInvoked':False,'networkInvoked':False,'output':str(output)if output else None}
+        report={'integrityVerified':True,'runtimeRegressionExecuted':False,'checkpoint':checkpoint,'layers':[{'path':p,'id':d['id'],'kind':d['kind']}for p,d in chain],'commit':latest['commit'],'tree':latest['tree'],'trackedFiles':source_count,'evidenceEntries':len(index),'baselineEvidenceEntries':baseline_entry_count,'evidenceBytes':total,'evidenceInventorySHA256':inventory.hexdigest(),'baselineArchiveSHA256':base['archive']['sha256'],'sourceTreeRegularFilesOnly':True,'SDKInvoked':False,'networkInvoked':False,'output':str(output)if output else None,'incrementSourceSnapshotsCopied':source_copies,'incrementSourceSnapshotsReused':source_reuses,'incrementSourceSnapshotCopiedBytes':source_copy_bytes,'incrementSourceSnapshotCopyBytesSaved':source_saved_bytes}
         if output is not None:(output/'restore-report.json').write_text(json.dumps(report,indent=2)+'\n')
         return report
 
