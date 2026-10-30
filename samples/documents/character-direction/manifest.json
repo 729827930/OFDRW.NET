@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "LICENSES.txt",
+      "bytes": 459,
+      "sha256": "812d3cd6b7f8a26c7122460b3164da0efc5e297737d5a3ed07f9c1670ffe8591"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2609,
+      "sha256": "7a4dcb29552c5bf34364cf0535c021a83cbbdfd44860255875eb90d6abfd6a7a"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 1351,
+      "sha256": "a028496b68ad1f1f8055fcb50b9ed3c85f81673930d3f36fe431cf4e52aef146"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "c86acf7c1d5579e565fb807e33f2fe23940afc683ed10501dfb1ceff9945c777"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 1019,
+      "sha256": "8b67f5df16d98afa4de81960846e9e5ef47c15bc8cd8c06e8727a35e3bf20641"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 3705,
+      "sha256": "b2ba98cc6bba35565aeb7435c5a93ca227fe652144e4970767c91d549c319060"
+    },
+    {
+      "path": "replace.json",
+      "bytes": 192,
+      "sha256": "14fb7af4b6588efac75aea4738f183e87419cede24ce1ff579a396bff7add11a"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 98339,
+      "sha256": "21016a09bd4b710898c516503eb319fdb19edb653f28a90b431fe1cdccf4b615"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 42573,
+      "sha256": "9a7effdf821aa820dac3f8988d64854dd996e0c26957d0c12c9eb9f12d2530fe"
+    }
+  ],
+  "scope": "Owned2page CharDirection sample, actualOFD/PDF/nativepreview and12call12hash replay; not fullcompatibility."
+}

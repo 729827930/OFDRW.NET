@@ -1,0 +1,3 @@
+Owned CJK/Latin form text, plans and runtime examples: OFDRW.NET contributors, MIT (root LICENSE).
+Embedded OfdrwLayoutCJK-Regular: existing tests/Ofdrw.Tests/Fixtures/LayoutFont under SIL OFL1.1; OFL.txt, COPYRIGHT.txt and provenance.json retained there. PDF outlines derive from that fixture.
+No personal data or new third-party runtime dependency. Java/PDFBox is isolated test reference only; actual audited Apache source NOTICE/LICENSE remains unchanged.

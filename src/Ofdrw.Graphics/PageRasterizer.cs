@@ -187,7 +187,7 @@ public static class PageRasterizer
                         }
                         else
                         {
-                            Check(item,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                            Check(item,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                             // Glyph size/HScale is applied before the millimetre pen; Area/object CTMs follow it.
                             GlyphOutlines(resources,item,(outline,map)=>Paint(outline.Commands,map,Bool(item,"Fill",true),Bool(item,"Stroke",false),false));
                         }
@@ -245,7 +245,7 @@ public static class PageRasterizer
         }
         private void Text(SceneLayer source,GraphicObject graphic,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,Rgba color,int opacity)
         {
-            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
+            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
             if(Bool(xml,"Stroke",false))throw new NotSupportedException("Text stroke is unsupported.");if(!Bool(xml,"Fill",true))return;
             if(!state.TextPaths.TryGetValue(graphic,out var paths))
             {paths=[];GlyphOutlines(source.Resources,xml,(outline,map)=>paths.Add(Flatten(outline.Commands,p=>matrix.Transform(map(p)),Device)));state.TextPaths.Add(graphic,paths);}
@@ -255,6 +255,7 @@ public static class PageRasterizer
         {
             var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid text size.");
             var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("Preview horizontal scale outside1e-6..100.");
+            var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));
             var id=OfdId.Parse(xml.RequireAttribute("Font"));var font=resources.ResolveEmbeddedFont(id).Font;
             if(!state.Fonts.Contains(font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");if(font.DataLength>64*1024*1024-state.FontBytes)throw new InvalidDataException("Page font byte limit exceeded.");state.FontBytes+=font.DataLength;state.Fonts.Add(font);}
             var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y)>();int offset=0;double originX=0,originY=0;
@@ -294,7 +295,8 @@ public static class PageRasterizer
                 }
                 if(outline.Commands.Count==0)continue;
                 var scale=size/font.UnitsPerEm;
-                paint(outline,p=>new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale));
+                if(direction==0)paint(outline,p=>new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale));
+                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(g.X,g.Y));paint(outline,glyphMatrix.Transform);}
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }

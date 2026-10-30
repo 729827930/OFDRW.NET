@@ -17,7 +17,7 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
     internal static OfdId ValidateSource(GraphicObject graphic,bool multiple,int maxCodes,int expectedCount)
     {
         if(graphic.Name!=OfdXml.Namespace+"TextObject")throw new NotSupportedException("Text replacement requires an original direct host TextObject.");
-        var xml=graphic.ToXml();var attrs="ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill".Split(' ');
+        var xml=graphic.ToXml();var attrs="ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill".Split(' ');
         if(xml.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!attrs.Contains(a.Name.LocalName)))||xml.Elements().Any(e=>e.Name!=OfdXml.Namespace+"TextCode"&&e.Name!=OfdXml.Namespace+"FillColor"&&e.Name!=OfdXml.Namespace+"StrokeColor"))throw new NotSupportedException("Text replacement rejects clips, explicit glyph mappings or unported text properties.");
         if(xml.Attribute("Stroke")is{}stroke&&XmlConvert.ToBoolean(stroke.Value)||xml.Attribute("Fill")is{}fill&&!XmlConvert.ToBoolean(fill.Value))throw new NotSupportedException("Text replacement requires filled, unstroked text.");
         var codes=xml.Elements(OfdXml.Namespace+"TextCode").Take(maxCodes+1).ToArray();
@@ -30,6 +30,7 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
     {
         var xml=graphic.ToXml();var codes=xml.Elements(OfdXml.Namespace+"TextCode").ToArray();var measured=new List<MeasuredTextCode>(codes.Length);var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;
         if(size<=0||size>1000||horizontal<1e-6||horizontal>100||!font.CanEmbedOutlines)throw new NotSupportedException("Replacement requires bounded text size/HScale and an embeddable outline font.");
+        var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));
         var matrix=graphic.Style.Transform??AffineMatrix.Identity;var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
         if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12||new[]{matrix.A,matrix.B,matrix.C,matrix.D}.Any(v=>Math.Abs(v)>1000)||Math.Abs(matrix.E)>1e6||Math.Abs(matrix.F)>1e6)throw new NotSupportedException("Replacement source text CTM must be bounded and nonsingular.");
         var boundary=graphic.Boundary??throw new InvalidDataException("Replacement source lacks Boundary.");var hull=new List<Point>();var outlines=new Dictionary<ushort,GlyphOutline>();var work=0;double anchorX=0,anchorY=0;var anyGlyph=false;
@@ -52,7 +53,8 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
             var glyph=font.GetGlyphId(cp);if(glyph==0)throw new NotSupportedException($"Replacement font has no glyph for U+{cp:X}.");
             if(!outlines.TryGetValue(glyph,out var outline)){outline=font.GetOutline(glyph);Charge(outline.DecodingWork+outline.Commands.Count);outlines.Add(glyph,outline);}
             var scale=size/font.UnitsPerEm;
-            foreach(var command in outline.Commands)for(var i=0;i<command.Values.Count;i+=2)Point(cursor+command.Values[i]*scale*horizontal,anchorY-command.Values[i+1]*scale);
+            var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(cursor,anchorY));
+            foreach(var command in outline.Commands)for(var i=0;i<command.Values.Count;i+=2){if(direction==0)Point(cursor+command.Values[i]*scale*horizontal,anchorY-command.Values[i+1]*scale);else{var p=glyphMatrix.Transform(new(command.Values[i],command.Values[i+1]));Point(p.X,p.Y);}}
             var advance=font.GetGlyphMetrics(glyph).AdvanceWidth*scale*horizontal;cursor+=advance;if(!double.IsFinite(cursor))throw new InvalidDataException("Replacement advance overflow.");advances.Add(advance);
             anyGlyph=true;
             }

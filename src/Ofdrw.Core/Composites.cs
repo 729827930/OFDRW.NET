@@ -54,7 +54,7 @@ public sealed class CompositeGraphicUnit
         {
             switch(e.Name.LocalName)
             {
-                case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");break;
+                case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));break;
                 case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");break;
                 case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips");break;
                 case"TextCode":Check(e,"X Y DeltaX DeltaY","",true);break;
@@ -72,7 +72,7 @@ public sealed class CompositeGraphicUnit
                 case"Clip":Check(e,"","Area");break;
                 case"Area":Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Composite clip Area requires one shape.");break;
                 case"Path":Check(e,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");break;
-                case"Text":Check(e,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");break;
+                case"Text":Check(e,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));break;
                 default:throw new NotSupportedException("Nested composites/blocks/actions/unknown vector content are unsupported.");
             }
             foreach(var name in new[]{"Clips","AbbreviatedData","FillColor","StrokeColor","Glyphs"})OfdNavigation.Unique(e,name);
@@ -112,7 +112,7 @@ public sealed class CompositeGraphicUnit
                 case"Clip":Check(e,"","Area");if(e.Elements().Count()is <1 or >128)throw new InvalidDataException("Composite clip Area count outside1..128.");break;
                 case"Area":Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Composite wrapper clip Area needs one shape.");break;
                 case"Path":Check(e,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");break;
-                case"Text":Check(e,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");break;
+                case"Text":Check(e,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));break;
                 case"TextCode":Check(e,"X Y DeltaX DeltaY","",true);break;
                 case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");break;
                 case"AbbreviatedData":case"Glyphs":Check(e,"","",true);break;

@@ -245,7 +245,11 @@ public sealed class FixedPageBuilder
     internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
-    public FixedPageBuilder AddText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
+    public FixedPageBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
+        IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+        =>AddOrientedText(text,boundary,font,size,0,x,y,advances,style,horizontalScale);
+    /// <summary>Per-glyph clockwise quarter-turn; explicit baseline anchors and DeltaX are not rotated.</summary>
+    public FixedPageBuilder AddOrientedText(string text, Box boundary, OfdId font, double size, int charDirection, double x = 0, double? y = null,
         IReadOnlyList<double>? advances = null, GraphicStyle? style = null, double horizontalScale = 1)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -256,13 +260,13 @@ public sealed class FixedPageBuilder
         var scalarCount = text.EnumerateRunes().Count();
         // Missing DeltaX means zero movement in OFD. Explicit uniform one-em
         // advances are the default here; this is not font measurement.
-        ValidateHScale(horizontalScale);
+        ValidateHScale(horizontalScale);TextOrientation.Validate(charDirection);
         advances ??= document.DefaultAdvances(font, text, size).Select(v=>v*horizontalScale).ToArray();
         if (advances is not null && advances.Count != Math.Max(0, scalarCount - 1))
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));
         var item = new TextObject(document.NextId(), boundary, font, size,
-            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale);
+            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale){CharDirection=charDirection};
         document.ValidateStyle(style);
         objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;
@@ -270,12 +274,15 @@ public sealed class FixedPageBuilder
 
     /// <summary>Opt-in Latin/Han liga+kern shaping; preserves UTF-16 cluster text and explicit origins.
     /// Requires an embedded font. Complex scripts, marks and full OpenType shaping are unsupported.</summary>
-    public FixedPageBuilder AddShapedText(string text, Box boundary, OfdId font, double size, double x = 0, double? y = null,
+    public FixedPageBuilder AddShapedText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
+        GraphicStyle? style=null,string script="latn",double horizontalScale=1)
+        =>AddOrientedShapedText(text,boundary,font,size,0,x,y,style,script,horizontalScale);
+    public FixedPageBuilder AddOrientedShapedText(string text, Box boundary, OfdId font, double size, int charDirection, double x = 0, double? y = null,
         GraphicStyle? style = null, string script = "latn", double horizontalScale = 1)
     {
         FixedDocumentBuilder.ValidateBox(boundary); document.ValidateStyle(style);
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
-        ValidateHScale(horizontalScale);
+        ValidateHScale(horizontalScale);TextOrientation.Validate(charDirection);
         var run = document.Shape(font, text, size, script);
         var codes = new List<TextCode>(); double cursor = x;
         foreach (var glyph in run.Glyphs)
@@ -284,7 +291,7 @@ public sealed class FixedPageBuilder
             cursor += glyph.Advance*horizontalScale;
             if (!double.IsFinite(cursor)) throw new ArgumentOutOfRangeException(nameof(size));
         }
-        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style, horizontalScale);
+        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style, horizontalScale){CharDirection=charDirection};
         var xml = OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml();
         var first = xml.Element(OfdXml.Namespace + "TextCode");
         foreach (var glyph in run.Glyphs)
@@ -360,6 +367,8 @@ public sealed class FixedBlockBuilder
     {page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);return this;}
     public FixedBlockBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);return this;}
+    public FixedBlockBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);return this;}
     public FixedBlockBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null){page.AddImage(image,boundary,style);return this;}
     public FixedBlockBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null){page.AddComposite(resourceId,boundary,style);return this;}
 }
@@ -381,6 +390,8 @@ public sealed class FixedCompositeBuilder
     {Check();page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);count++;return this;}
     public FixedCompositeBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
+    public FixedCompositeBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {Check();page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)
     {Check();page.AddImage(image,boundary,style);count++;return this;}
     /// <summary>Reference an already defined resource; the writer admits only backward, acyclic references.</summary>

@@ -1,0 +1,104 @@
+[
+  {
+    "args": [
+      "create-direction-sample",
+      "{font}",
+      "source.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "source.ofd",
+      "source.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "source.ofd",
+      "1",
+      "240",
+      "200",
+      "preview.png"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "source.ofd",
+      "2",
+      "240",
+      "200",
+      "second.png"
+    ]
+  },
+  {
+    "args": [
+      "extract-region",
+      "source.ofd",
+      "1",
+      "0",
+      "0",
+      "120",
+      "100",
+      "--include-templates"
+    ],
+    "stdout": "anchors.json"
+  },
+  {
+    "args": [
+      "edit-ofd",
+      "inputs/edit.json",
+      "edited.ofd",
+      "source.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "edited.ofd",
+      "edited.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "edited.ofd",
+      "2",
+      "200",
+      "240",
+      "rotated.png"
+    ]
+  },
+  {
+    "args": [
+      "edit-ofd",
+      "inputs/replace.json",
+      "replaced.ofd",
+      "source.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "replaced.ofd",
+      "replaced.pdf"
+    ]
+  },
+  {
+    "args": [
+      "merge-ofd",
+      "merged.ofd",
+      "source.ofd",
+      "edited.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "merged.ofd",
+      "merged.pdf"
+    ]
+  }
+]

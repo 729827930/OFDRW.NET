@@ -162,7 +162,7 @@ public static class PdfExporter
             switch(graphic.Kind)
             {
                 case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
-                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
                 case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
@@ -204,7 +204,8 @@ public static class PdfExporter
                     foreach(var glyph in run.Glyphs)
                     {
                         Charge(1);if(fonts.OutlineForm(run.Font,glyph)is not{}form)continue;
-                        var scale=run.Size/run.Font.UnitsPerEm;output.AppendLine($"q {N(scale*run.HorizontalScale)} 0 0 {N(-scale)} {N(glyph.X)} {N(glyph.Y)} cm /{form} Do Q");
+                        var scale=run.Size/run.Font.UnitsPerEm;var glyphMatrix=TextOrientation.GlyphMatrix(run.CharDirection,scale,run.HorizontalScale,new(glyph.X,glyph.Y));
+                        output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
                     }
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()
@@ -214,7 +215,7 @@ public static class PdfExporter
                     textLayer.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
                     foreach(var glyph in run.Glyphs)
                     {
-                        var encoded=fonts.Register(run.Font,glyph);
+                        var encoded=fonts.RegisterOriented(run.Font,glyph,run.CharDirection,run.HorizontalScale);
                         if(currentFont!=encoded.Font||!initialized||baseline!=glyph.Y)
                         {
                             Flush();
@@ -322,11 +323,11 @@ public static class PdfExporter
                     }
                     else
                     {
-                        Check(item,"Font Size HScale CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                        Check(item,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                         var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;
-                            var glyphMatrix=new AffineMatrix(scale*run.HorizontalScale,0,0,-scale,glyph.X,glyph.Y);
+                            var glyphMatrix=TextOrientation.GlyphMatrix(run.CharDirection,scale,run.HorizontalScale,new(glyph.X,glyph.Y));
                             var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(content,data,glyphMatrix);PaintClip(content,Bool(item,"Stroke",false),Bool(item,"Fill",true),false);
                         }
                     }
