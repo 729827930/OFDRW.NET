@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第六十九批逐例定位原20个小尺寸交错GIF差异：原输入、预期像素和Java失败字节不变；80个隔离控制及三种独立解码器证明已测Java存在短首块问题，其中8例另有空交错阶段问题，未发现本产品解码缺陷，未扩功能或修改运行时。[逐例归因、复现和限制](docs/INCREMENT-69.md)、[20例表](docs/GIF-INTERLACE-CASES.csv)。原Java20失败仍保留，不计为互操作通过。
+
 第六十八批补齐有界单帧 GIF87a/89a 图片解码，贯通现有布局、原生显示、PDF及编辑合并；新增 `decode-gif`，修正第67批样例中的实际 NOTICE 路径。[真实中文4/5/9页与九条命令](samples/documents/gif-images/README.md)、[范围、独立验证及JDK交错差异](docs/INCREMENT-68.md)。动画、局部画布及未支持扩展明确拒绝，不静默取首帧；GIF注释仍未支持。全库移植、视觉验收和跨平台验收仍未完成。
 
 第六十七批增加有界 `FitR` 矩形页内目标，接入书签/大纲、正文及模板 CLICK、PDF、复制/旋转/裁剪/合并重绑定；缺省轴为0，四边必须完整可表示且在页面内。修复合并管线遗漏 Right/Bottom 的实际缺陷。[真实中文2/3/5页与九条复现命令](samples/documents/rectangle-navigation/README.md)、[上游语义和验收范围](docs/INCREMENT-67.md)。剪切、退化或部分裁剪的目标、外部动作及签名编辑明确拒绝；不是通用动作或全模块完成。旧视觉失败保持原门槛。

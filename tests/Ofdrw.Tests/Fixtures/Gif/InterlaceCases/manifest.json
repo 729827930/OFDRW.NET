@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "origin": "Unmodified owned increment68 original20manual interlaced GIFs; original expected and failedJava pixels preserved",
+  "originalJavaIdentity": [
+    "21.0.12.1",
+    "Debian",
+    "com.sun.imageio.plugins.gif.GIFImageReader"
+  ],
+  "cases": [
+    {
+      "file": "interlace-h1-localFalse-transNone.gif",
+      "width": 5,
+      "height": 1,
+      "sha256": "1596c130b4e978a21b6aaebf97db4d97a9a37d37e8802ab711441c8fa5a13e42",
+      "rgbaHex": "0a141effc85028ff28be5aff505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff"
+    },
+    {
+      "file": "interlace-h1-localFalse-trans2.gif",
+      "width": 5,
+      "height": 1,
+      "sha256": "da2d7b2b05cc172e554a918f51a1b718a12ce4db5b85113ffb8c1d842e35520f",
+      "rgbaHex": "0a141effc85028ff28be5a00505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff"
+    },
+    {
+      "file": "interlace-h1-localTrue-transNone.gif",
+      "width": 5,
+      "height": 1,
+      "sha256": "a52327f5538b0ea6fff83eb24cd4fab999aee871cd8643bf9762b1e97f51fa00",
+      "rgbaHex": "f00a14ff009628ff463cdcffb4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff"
+    },
+    {
+      "file": "interlace-h1-localTrue-trans2.gif",
+      "width": 5,
+      "height": 1,
+      "sha256": "a8793c1bf40d4ed76328192dca65f2eda2c5ea3bd67640ff9a93d1afa53ee96b",
+      "rgbaHex": "f00a14ff009628ff463cdc00b4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff"
+    },
+    {
+      "file": "interlace-h2-localFalse-transNone.gif",
+      "width": 5,
+      "height": 2,
+      "sha256": "d0e551a1b444a0a2429f2341beb5df53d8857669075a182907c4c6b284fcba01",
+      "rgbaHex": "0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5aff28be5aff0a141effc85028ff28be5aff"
+    },
+    {
+      "file": "interlace-h2-localFalse-trans2.gif",
+      "width": 5,
+      "height": 2,
+      "sha256": "487994549692e7e7b5469629fe36bf65fe43958f43b331bf19a5e6b29e2c84f8",
+      "rgbaHex": "0a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a00",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5a0028be5a000a141effc85028ff28be5a00"
+    },
+    {
+      "file": "interlace-h2-localTrue-transNone.gif",
+      "width": 5,
+      "height": 2,
+      "sha256": "07a1a7331ab76a42c4af64e99371f75cba1b9c59ceb37a275ca7b5c6a72403e7",
+      "rgbaHex": "f00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdcff463cdcfff00a14ff009628ff463cdcff"
+    },
+    {
+      "file": "interlace-h2-localTrue-trans2.gif",
+      "width": 5,
+      "height": 2,
+      "sha256": "be5dd0c43a6e847cc7afe5ab62e703241f81d0961b065781e65fb27c2018e2ea",
+      "rgbaHex": "f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdc00463cdc00f00a14ff009628ff463cdc00"
+    },
+    {
+      "file": "interlace-h3-localFalse-transNone.gif",
+      "width": 5,
+      "height": 3,
+      "sha256": "71241a1d4b4e5fdbca8f37b2ded7bd212d97f92f4e8e805c9d27359a69fccb46",
+      "rgbaHex": "0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5aff0a141effc85028ffc85028ffc85028ffc85028ffc85028ffc85028ff28be5affc85028ff"
+    },
+    {
+      "file": "interlace-h3-localFalse-trans2.gif",
+      "width": 5,
+      "height": 3,
+      "sha256": "31aeb33408a9a15d30b44039c9d6b3e402d9c6310c2f6ce6dbcc7beb347c4b23",
+      "rgbaHex": "0a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5a000a141effc85028ffc85028ffc85028ffc85028ffc85028ffc85028ff28be5a00c85028ff"
+    },
+    {
+      "file": "interlace-h3-localTrue-transNone.gif",
+      "width": 5,
+      "height": 3,
+      "sha256": "7e60f1bbab312673ae37fa970da1e59703a5c7516750d24a51b513139ac77c99",
+      "rgbaHex": "f00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdcfff00a14ff009628ff009628ff009628ff009628ff009628ff009628ff463cdcff009628ff"
+    },
+    {
+      "file": "interlace-h3-localTrue-trans2.gif",
+      "width": 5,
+      "height": 3,
+      "sha256": "d5fb49423cbbfb2d610005a8ef66b3e8ee35b4d5c7f74e660be7b2dbfd6c861b",
+      "rgbaHex": "f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdc00f00a14ff009628ff009628ff009628ff009628ff009628ff009628ff463cdc00009628ff"
+    },
+    {
+      "file": "interlace-h7-localFalse-transNone.gif",
+      "width": 5,
+      "height": 7,
+      "sha256": "82b91dd84999482339d8d3993fd9233fbd88eae5407ffa7c89b01edb5ef20bda",
+      "rgbaHex": "0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5aff28be5aff28be5aff28be5affc85028ffc85028ffc85028ffc85028ff28be5affc85028ff28be5aff0a141effc85028ffc85028ffc85028ff0a141eff0a141eff0a141eff505adcffc85028ff0a141eff0a141eff0a141effc85028ff0a141eff28be5aff0a141effc85028ffc85028ffc85028ff"
+    },
+    {
+      "file": "interlace-h7-localFalse-trans2.gif",
+      "width": 5,
+      "height": 7,
+      "sha256": "121dde34bdf959fad2e551c589514f8766a93f4e572edde2480b03e91ba63b28",
+      "rgbaHex": "0a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5a0028be5a0028be5a0028be5a00c85028ffc85028ffc85028ffc85028ff28be5a00c85028ff28be5a000a141effc85028ffc85028ffc85028ff0a141eff0a141eff0a141eff505adcffc85028ff0a141eff0a141eff0a141effc85028ff0a141eff28be5a000a141effc85028ffc85028ffc85028ff"
+    },
+    {
+      "file": "interlace-h7-localTrue-transNone.gif",
+      "width": 5,
+      "height": 7,
+      "sha256": "d487e79be080694a57d85071a822e44cefff94ee6955b457997ad9a267bdbaec",
+      "rgbaHex": "f00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdcff463cdcff463cdcff463cdcff009628ff009628ff009628ff009628ff463cdcff009628ff463cdcfff00a14ff009628ff009628ff009628fff00a14fff00a14fff00a14ffb4a01eff009628fff00a14fff00a14fff00a14ff009628fff00a14ff463cdcfff00a14ff009628ff009628ff009628ff"
+    },
+    {
+      "file": "interlace-h7-localTrue-trans2.gif",
+      "width": 5,
+      "height": 7,
+      "sha256": "bb7f61e50f0d21437bfdb891b807963d82b386693e8b4ef6ec08a2525a3d77ea",
+      "rgbaHex": "f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdc00463cdc00463cdc00463cdc00009628ff009628ff009628ff009628ff463cdc00009628ff463cdc00f00a14ff009628ff009628ff009628fff00a14fff00a14fff00a14ffb4a01eff009628fff00a14fff00a14fff00a14ff009628fff00a14ff463cdc00f00a14ff009628ff009628ff009628ff"
+    },
+    {
+      "file": "interlace-h9-localFalse-transNone.gif",
+      "width": 5,
+      "height": 9,
+      "sha256": "af262b81ec1de7056192d8c6c7cad0c561024f841d54f31ef54c6d4471f3d1f9",
+      "rgbaHex": "0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff28be5aff505adcff0a141effc85028ff28be5aff0a141effc85028ff28be5aff505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5aff0a141effc85028ffc85028ffc85028ff28be5aff0a141effc85028ffc85028ffc85028ff0a141eff0a141eff0a141effc85028ff0a141effc85028ffc85028ffc85028ff28be5affc85028ffc85028ffc85028ffc85028ff0a141eff0a141eff28be5aff28be5aff28be5aff28be5affc85028ffc85028ffc85028ff0a141effc85028ff0a141eff0a141eff0a141eff0a141eff505adcffc85028ff"
+    },
+    {
+      "file": "interlace-h9-localFalse-trans2.gif",
+      "width": 5,
+      "height": 9,
+      "sha256": "9aa55907862f20ef354960735da40a1142c13779322ec5be16f2c0a28395c9bc",
+      "rgbaHex": "0a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff28be5a00505adcff0a141effc85028ff28be5a000a141effc85028ff28be5a00505adcff0a141eff",
+      "originalJavaRGBAHex": "0a141eff0a141eff0a141eff0a141eff0a141eff28be5a000a141effc85028ffc85028ffc85028ff28be5a000a141effc85028ffc85028ffc85028ff0a141eff0a141eff0a141effc85028ff0a141effc85028ffc85028ffc85028ff28be5a00c85028ffc85028ffc85028ffc85028ff0a141eff0a141eff28be5a0028be5a0028be5a0028be5a00c85028ffc85028ffc85028ff0a141effc85028ff0a141eff0a141eff0a141eff0a141eff505adcffc85028ff"
+    },
+    {
+      "file": "interlace-h9-localTrue-transNone.gif",
+      "width": 5,
+      "height": 9,
+      "sha256": "53e7ca847b2107535120ded8fb6c98952ca384c8fab99d74071fd7ab336aea53",
+      "rgbaHex": "f00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff463cdcffb4a01efff00a14ff009628ff463cdcfff00a14ff009628ff463cdcffb4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdcfff00a14ff009628ff009628ff009628ff463cdcfff00a14ff009628ff009628ff009628fff00a14fff00a14fff00a14ff009628fff00a14ff009628ff009628ff009628ff463cdcff009628ff009628ff009628ff009628fff00a14fff00a14ff463cdcff463cdcff463cdcff463cdcff009628ff009628ff009628fff00a14ff009628fff00a14fff00a14fff00a14fff00a14ffb4a01eff009628ff"
+    },
+    {
+      "file": "interlace-h9-localTrue-trans2.gif",
+      "width": 5,
+      "height": 9,
+      "sha256": "a719ca2f3202faa3d429715a485dee2655fe4ccd7db4e847fd3379aecee1957b",
+      "rgbaHex": "f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff463cdc00b4a01efff00a14ff009628ff463cdc00f00a14ff009628ff463cdc00b4a01efff00a14ff",
+      "originalJavaRGBAHex": "f00a14fff00a14fff00a14fff00a14fff00a14ff463cdc00f00a14ff009628ff009628ff009628ff463cdc00f00a14ff009628ff009628ff009628fff00a14fff00a14fff00a14ff009628fff00a14ff009628ff009628ff009628ff463cdc00009628ff009628ff009628ff009628fff00a14fff00a14ff463cdc00463cdc00463cdc00463cdc00009628ff009628ff009628fff00a14ff009628fff00a14fff00a14fff00a14fff00a14ffb4a01eff009628ff"
+    }
+  ]
+}
