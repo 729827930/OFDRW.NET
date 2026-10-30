@@ -157,15 +157,16 @@ public sealed class FixedDocumentBuilder
     }
     public OfdId AddRgbaImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgba(width,height,pixels),"PNG");
 
-    /// <summary>Registers caller-encoded PNG/JPEG with bounded bytes and signature checks.
-    /// Full codec validation is performed by the destination renderer/converter; this method does not decode JPEG.</summary>
+    /// <summary>Registers caller-encoded PNG/JPEG/BMP. PNG/JPEG registration checks bounded
+    /// bytes/signature; BMP is fully decoded before mutating state. Renderers validate all codecs.</summary>
     public OfdId AddEncodedImage(ReadOnlySpan<byte> data,string format)
     {
-        var normalized=format?.ToUpperInvariant();
-        if(normalized is not ("PNG" or "JPEG" or "JPG"))throw new NotSupportedException("Only PNG/JPEG image registration is implemented.");
-        if(data.Length>32*1024*1024 || (normalized=="PNG" ? !data.StartsWith(new byte[]{137,80,78,71,13,10,26,10}) : !data.StartsWith(new byte[]{255,216})))throw new InvalidDataException("Invalid/bounded encoded image signature.");
-        var id=NextId();var file=$"image-{id}.{(normalized=="PNG"?"png":"jpg")}";
-        binaries.Add($"Doc_0/Res/{file}",data.ToArray());media.Add(new(id,"Image",file,normalized=="PNG"?"PNG":"JPEG"));return id;
+        var normalized=Ofdrw.Imaging.EncodedImageFormat.Normalize(format)??throw new ArgumentNullException(nameof(format));
+        if(data.Length>32*1024*1024)throw new InvalidDataException("Encoded image byte budget exceeded.");
+        if(!(normalized switch {"PNG"=>data.StartsWith(new byte[]{137,80,78,71,13,10,26,10}),"JPEG"=>data.StartsWith(new byte[]{255,216}),_=>data.StartsWith("BM"u8)}))throw new InvalidDataException("Invalid encoded image signature.");
+        if(normalized=="BMP")_ = Ofdrw.Imaging.BmpDecoder.Decode(data);
+        var id=NextId();var extension=normalized switch {"PNG"=>"png","BMP"=>"bmp",_=>"jpg"};var file=$"image-{id}.{extension}";
+        binaries.Add($"Doc_0/Res/{file}",data.ToArray());media.Add(new(id,"Image",file,normalized));return id;
     }
 
     public FixedPageBuilder AddTemplate(string? name = null, Box? physicalBox = null, LayerType order = LayerType.Background)

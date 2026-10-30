@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "path": "LICENSES.txt",
+      "bytes": 380,
+      "sha256": "81077bfc9e4f79bf08bce1ad3c8d8f12fb785653f7a99a173e2bdda33e979a98"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2647,
+      "sha256": "1fae8334942512f6ba6dd72bf801cbc87f1e0b1097ad80f0a007b016a36c6469"
+    },
+    {
+      "path": "bgrx.bmp",
+      "bytes": 114,
+      "sha256": "01e833b7363cdbd1c6768e76e7b9b6486108ad9183f21a21102c622fcc2ed78a"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 967,
+      "sha256": "180e1c224a499e419c7cf5e5de6a40ed5d4025310edff0cc31abb9f656b4051d"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 214,
+      "sha256": "c86acf7c1d5579e565fb807e33f2fe23940afc683ed10501dfb1ceff9945c777"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 924,
+      "sha256": "bdf4410fda6279e7d4cef0e7cc4aa7cc54aa63ddf6046e84d2a994ef7abdda68"
+    },
+    {
+      "path": "input.json",
+      "bytes": 5367,
+      "sha256": "2d47ceb7e16e4f01181273036b428060a9489d748b04a6f9dc6ce93dbaf9fd9d"
+    },
+    {
+      "path": "logo.bmp",
+      "bytes": 102,
+      "sha256": "fcc0fb88ceb5c6acfb34e470cc8aefa0cc5409ce446f8e40ab23b44722306bd7"
+    },
+    {
+      "path": "narrow-input.json",
+      "bytes": 5366,
+      "sha256": "ba6fdce0dcf9885b09c646b51e34871e00c3ca700410aada35682495b8f77d76"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 4691,
+      "sha256": "725b2e807b4c6ef7ee7c6f9cd993de922cf80db6e702b3d7aff707091fb565c0"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 100677,
+      "sha256": "b441352609240f15ecc476ec3d932340a3db49192fbca4babf9ac289bb565c09"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 46740,
+      "sha256": "7980e970d54cc66400ef5eb6e550aacd3ded4d51424492c3f1b52ae3b853ed9c"
+    }
+  ],
+  "scope": "Owned minimal BMP input and actual CJK sourceOFD/PDF/nativepreview plus eleven-command replay; not whole-library acceptance."
+}

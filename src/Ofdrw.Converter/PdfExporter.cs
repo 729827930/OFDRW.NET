@@ -8,7 +8,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Converter;
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
-/// searchable text layer, paths/strokes and PNG/JPEG images.
+/// searchable text layer, paths/strokes and PNG/JPEG/BMP images.
 /// Unsupported visual/document features fail before an output stream/file is written. Not PDF/A or full OFD parity.</summary>
 public static class PdfExporter
 {
@@ -54,7 +54,7 @@ public static class PdfExporter
         private readonly PdfNavigation navigation;
         private readonly PdfObjectLinks links;
         private readonly Dictionary<(int Fill,int Stroke),(string Name,int Id)> alphas=[];
-        private readonly Dictionary<string,(string Name,int Id,bool Isolated,bool IsPng)> images=new(StringComparer.Ordinal);
+        private readonly Dictionary<string,(string Name,int Id,bool Isolated,string Format)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
@@ -363,24 +363,27 @@ public static class PdfExporter
         private string Image(ResourceCatalog resources,OfdId id,bool isolate)
         {
             var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("PDF resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("PDF image has no data.");
-            if(media.Format is{}format && !new[]{"PNG","JPEG","JPG"}.Contains(format.ToUpperInvariant()))throw new NotSupportedException("Declared PDF image format is unsupported.");
+            var format=Ofdrw.Imaging.EncodedImageFormat.Normalize(media.Format);
             if(images.TryGetValue(path,out var cached))
             {
-                if(media.Format!=null&&media.Format.Equals("PNG",StringComparison.OrdinalIgnoreCase)!=cached.IsPng)throw new InvalidDataException("Image bytes do not match declared Format.");
+                Ofdrw.Imaging.EncodedImageFormat.Validate(format,cached.Format);
                 return ImageName(path,cached,isolate);
             }
             var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);int objectId;var isolated=false;
-            if(media.Format?.Equals("PNG",StringComparison.OrdinalIgnoreCase)==true && !bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}) || new[]{"JPEG","JPG"}.Contains(media.Format?.ToUpperInvariant()) && !bytes.AsSpan().StartsWith(new byte[]{255,216}))throw new InvalidDataException("Image bytes do not match declared Format.");
-            if(bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}))
+            var actual=Ofdrw.Imaging.EncodedImageFormat.Detect(bytes);Ofdrw.Imaging.EncodedImageFormat.Validate(format,actual);
+            if(actual is "PNG" or "BMP")
             {
-                var png=PngImage.Decode(bytes);Charge(png.Rgba.Length);imagePixels+=(long)png.Width*png.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");var rgb=new byte[png.Width*png.Height*3];var alpha=new byte[png.Width*png.Height];
+                PngImage png;
+                if(actual=="BMP"){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
+                else png=PngImage.Decode(bytes);
+                Charge(png.Rgba.Length);imagePixels+=(long)png.Width*png.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");var rgb=new byte[png.Width*png.Height*3];var alpha=new byte[png.Width*png.Height];
                 for(var i=0;i<alpha.Length;i++){png.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=png.Rgba[i*4+3];}
                 var mask=alpha.Any(v=>v!=255)?file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceGray /BitsPerComponent 8",alpha):0;
                 objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8"+(mask==0?"":$" /SMask {mask} 0 R"),rgb);
                 if(mask!=0)
                 { objectId=IsolatedImage(objectId);isolated=true; }
             }
-            else if(bytes.AsSpan().StartsWith(new byte[]{255,216}))
+            else if(actual=="JPEG")
             {
                 var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);var jpeg=decoded.Info;imagePixels+=(long)jpeg.Width*jpeg.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");
                 if(jpeg.Profile==null)objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /Device{(jpeg.Components==1?"Gray":"RGB")} /BitsPerComponent 8 /Filter /DCTDecode"+(jpeg.ColorTransform is{}ct?$" /DecodeParms << /ColorTransform {ct} >>":""),bytes,false);
@@ -390,10 +393,10 @@ public static class PdfExporter
                     objectId=file.Stream($"/Type /XObject /Subtype /Image /Width {jpeg.Width} /Height {jpeg.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Intent /RelativeColorimetric",rgb);
                 }
             }
-            else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG are implemented.");
-            var name="Im"+(images.Count+1);var image=(name,objectId,isolated,bytes.AsSpan().StartsWith(new byte[]{137,80,78,71}));images.Add(path,image);return ImageName(path,image,isolate);
+            else throw new NotSupportedException("PDF image format is unsupported; only selected PNG/JPEG/BMP are implemented.");
+            var name="Im"+(images.Count+1);var image=(name,objectId,isolated,actual);images.Add(path,image);return ImageName(path,image,isolate);
         }
-        private string ImageName(string path,(string Name,int Id,bool Isolated,bool IsPng) image,bool isolate)
+        private string ImageName(string path,(string Name,int Id,bool Isolated,string Format) image,bool isolate)
         {
             if(!isolate||image.Isolated)return image.Name;
             // An isolated group applies the object's constant alpha and clip mask

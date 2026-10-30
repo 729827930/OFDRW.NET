@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Graphics;
 
 /// <summary>Managed 8x supersampled RGB preview: filled paths, embedded unhinted glyf/CFF
-/// text and supported PNG/JPEG images. Bounded tiles share page budgets and resource caches.
+/// text and supported PNG/JPEG/BMP images. Bounded tiles share page budgets and resource caches.
 /// Positive-width path strokes are expanded in source coordinates; unsupported semantics fail explicitly.</summary>
 public static class PageRasterizer
 {
@@ -45,7 +45,7 @@ public static class PageRasterizer
         internal int Segments, OutlineCommands;
         internal readonly HashSet<SfntFont> Fonts=[];
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
-        internal readonly Dictionary<string,(PngImage Image,bool IsJpeg)> Images=new(StringComparer.Ordinal);
+        internal readonly Dictionary<string,(PngImage Image,string Format)> Images=new(StringComparer.Ordinal);
         internal readonly Dictionary<GraphicObject,List<List<Point>>> Strokes=[];
         internal readonly Dictionary<GraphicObject,List<List<Point>>> FillPaths=[];
         internal readonly Dictionary<GraphicObject,PathData> Paths=[];
@@ -400,18 +400,19 @@ public static class PageRasterizer
         private PngImage LoadImage(ResourceCatalog resources,OfdId id)
         {
             var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("Image has no binary data.");
-            var format=media.Format?.ToUpperInvariant();if(format is not(null or "PNG" or "JPEG" or "JPG"))throw new NotSupportedException("Page image format is unsupported.");
+            var format=Ofdrw.Imaging.EncodedImageFormat.Normalize(media.Format);
             if(state.Images.TryGetValue(path,out var cached))
             {
-                if(format!=null&&(format=="PNG")==cached.IsJpeg)throw new InvalidDataException("Image bytes do not match declared Format.");
+                Ofdrw.Imaging.EncodedImageFormat.Validate(format,cached.Format);
                 return cached.Image;
             }
             var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);PngImage image;
-            var jpeg=bytes.AsSpan().StartsWith(new byte[]{255,216});
-            if(format=="PNG"&&jpeg || format is "JPEG" or "JPG" && !jpeg)throw new InvalidDataException("Image bytes do not match declared Format.");
-            if(jpeg){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}else image=PngImage.Decode(bytes);
+            var actual=Ofdrw.Imaging.EncodedImageFormat.Detect(bytes);Ofdrw.Imaging.EncodedImageFormat.Validate(format,actual);
+            if(actual=="JPEG"){var decoded=Ofdrw.Imaging.JpegDecoder.Decode(bytes,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
+            else if(actual=="BMP"){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
+            else image=PngImage.Decode(bytes);
             state.ImagePixels+=(long)image.Width*image.Height;
-            if(state.ImagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");state.Images.Add(path,(image,jpeg));return image;
+            if(state.ImagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");state.Images.Add(path,(image,actual));return image;
         }
         private void Image(PngImage image,AffineMatrix matrix,Box boundary,uint[]?clip,byte alpha)
         {

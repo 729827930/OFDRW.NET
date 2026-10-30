@@ -1,0 +1,3 @@
+Owned BMP patterns and JSON plans: original OFDRW.NET contributors, MIT (root LICENSE).
+OFD embedded OfdrwLayoutCJK-Regular: existing test fixture under SIL OFL1.1; see tests/Ofdrw.Tests/Fixtures/LayoutFont/{OFL.txt,COPYRIGHT.txt,provenance.json}.
+PDF glyph outlines derive from that licensed fixture. No personal data, downloaded images, new codec library or runtime dependency.
