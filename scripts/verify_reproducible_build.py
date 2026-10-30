@@ -90,10 +90,16 @@ def main():
                        SOURCE_DATE_EPOCH=str(epoch), DOTNET_GENERATE_ASPNET_CERTIFICATE='false',
                        DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false', DOTNET_ROOT=str(dotnet.parent))
             published = checkout / 'artifacts/repro-published'
+            # dotnet --output forwards an unescaped MSBuild property: a comma
+            # in the checkout can silently truncate PublishDir. Escape the
+            # property list separators before MSBuild unescapes the path.
+            publish_property = str(published) + os.sep
+            for character, escaped in [('%', '%25'), (';', '%3B'), (',', '%2C')]:
+                publish_property = publish_property.replace(character, escaped)
             started = time.time()
             run([dotnet, 'publish', 'samples/Ofdrw.Cli', '-c', 'Release', '--self-contained', 'false',
                  '--disable-build-servers', '-p:UseSharedCompilation=false', '-p:BuildInParallel=false',
-                 '--nologo', '-o', published], cwd=checkout, env=env)
+                 '--nologo', '-p:PublishDir=' + publish_property], cwd=checkout, env=env)
             inventory = {p.relative_to(published).as_posix(): {'bytes': p.stat().st_size, 'sha256': sha(p)}
                          for p in sorted(published.rglob('*')) if p.is_file()}
             dlls = [n for n in inventory if n.endswith('.dll')]
