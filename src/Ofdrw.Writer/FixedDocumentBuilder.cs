@@ -87,6 +87,8 @@ public sealed class FixedDocumentBuilder
         composites.Add(id,vector);compositeHeights.Add(id,depth);return id;
     }
     internal bool HasComposite(OfdId id)=>composites.ContainsKey(id);
+    internal SfntFont PositionedFont(OfdId id)=>fontMetrics.TryGetValue(id,out var font)?font:throw new NotSupportedException("Positioned text requires an explicit embedded font; viewer/system fallback is unsupported.");
+
     internal bool HasFont(OfdId id) => fonts.Any(f => f.Id == id);
     internal bool HasImage(OfdId id) => media.Any(m => m.Id == id && m.Type == "Image");
     internal bool HasTemplate(OfdId id) => templates.Any(t => t.Definition.Id == id);
@@ -272,6 +274,38 @@ public sealed class FixedPageBuilder
         return this;
     }
 
+    /// <summary>Write explicit scalar-gap coordinates. ReadDirection is metadata, not an automatic
+    /// layout request: DX/DY are world-local offsets and are never rotated, scaled or negated.
+    /// Every array needs exactly one finite gap per scalar pair. Plain Latin/Han only;
+    /// canvas alignment, vertical metrics/substitution, shaping and automatic replacement are unsupported.</summary>
+    public FixedPageBuilder AddPositionedText(string text,Box boundary,OfdId font,double size,Point origin,
+        IReadOnlyList<double> deltaX,IReadOnlyList<double> deltaY,int readDirection=0,int charDirection=0,
+        GraphicStyle? style=null,double horizontalScale=1)
+    {
+        ArgumentNullException.ThrowIfNull(text);ArgumentNullException.ThrowIfNull(deltaX);ArgumentNullException.ThrowIfNull(deltaY);
+        FixedDocumentBuilder.ValidateBox(boundary);document.ValidateStyle(style);ValidateHScale(horizontalScale);
+        TextOrientation.Validate(readDirection);TextOrientation.Validate(charDirection);
+        if(!document.HasFont(font))throw new ArgumentException("The font must belong to this document.",nameof(font));
+        if(!double.IsFinite(size)||size<=0||size>1000)throw new ArgumentOutOfRangeException(nameof(size));
+        var metrics=document.PositionedFont(font);
+        if(text.Length>32768)throw new InvalidDataException("Positioned text UTF16 budget exceeds32768.");
+        var remaining=text.AsSpan();var count=0;
+        while(!remaining.IsEmpty)
+        {
+            if(Rune.DecodeFromUtf16(remaining,out var rune,out var consumed)!=System.Buffers.OperationStatus.Done)throw new ArgumentException("Positioned text contains invalid UTF16.",nameof(text));remaining=remaining[consumed..];var cp=rune.Value;
+            if(!(cp is >=0x20 and <=0x24f or >=0x3000 and <=0x303f or >=0x3400 and <=0x9fff or >=0xff01 and <=0xff60 or >=0xffe0 and <=0xffe6 or >=0x20000 and <=0x323af)||Rune.GetUnicodeCategory(rune)is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark or System.Globalization.UnicodeCategory.EnclosingMark or System.Globalization.UnicodeCategory.Format or System.Globalization.UnicodeCategory.Control)throw new NotSupportedException("Positioned text supports plain printable Latin/Han; shaping, marks and BiDi are unsupported.");
+            if(metrics.GetGlyphId(cp)==0)throw new NotSupportedException($"Positioned font has no glyph for U+{cp:X}.");
+            if(++count>16384)throw new InvalidDataException("Positioned text scalar budget exceeds16384.");
+        }
+        var gaps=Math.Max(0,count-1);if(deltaX.Count!=gaps||deltaY.Count!=gaps)throw new ArgumentException("Supply explicit DX and DY for every Unicode scalar gap, including zero gaps.");
+        static void Coordinate(double value){if(!double.IsFinite(value)||Math.Abs(value)>1e9)throw new ArgumentOutOfRangeException(nameof(value),"Positioned baseline/delta must be finite and bounded.");}
+        var x=origin.X;var y=origin.Y;Coordinate(x);Coordinate(y);var dx=new string[gaps];var dy=new string[gaps];
+        for(var i=0;i<gaps;i++){var vx=deltaX[i];var vy=deltaY[i];Coordinate(vx);Coordinate(vy);x+=vx;y+=vy;Coordinate(x);Coordinate(y);dx[i]=OfdXml.Number(vx);dy[i]=OfdXml.Number(vy);}
+        var code=new TextCode(text,origin.X,origin.Y,gaps==0?null:string.Join(' ',dx),gaps==0?null:string.Join(' ',dy));
+        var item=new TextObject(document.NextId(),boundary,font,size,Array.AsReadOnly(new[]{code}),style,horizontalScale){CharDirection=charDirection,ReadDirection=readDirection};
+        objects.Add(OfdPage.Create(layerId,[item]).Layers.Single().Objects.Single().ToXml());return this;
+    }
+
     /// <summary>Opt-in Latin/Han liga+kern shaping; preserves UTF-16 cluster text and explicit origins.
     /// Requires an embedded font. Complex scripts, marks and full OpenType shaping are unsupported.</summary>
     public FixedPageBuilder AddShapedText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
@@ -367,6 +401,8 @@ public sealed class FixedBlockBuilder
     {page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);return this;}
     public FixedBlockBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);return this;}
+    public FixedBlockBuilder AddPositionedText(string text,Box boundary,OfdId font,double size,Point origin,IReadOnlyList<double> deltaX,IReadOnlyList<double> deltaY,int readDirection=0,int charDirection=0,GraphicStyle? style=null,double horizontalScale=1)
+    {page.AddPositionedText(text,boundary,font,size,origin,deltaX,deltaY,readDirection,charDirection,style,horizontalScale);return this;}
     public FixedBlockBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);return this;}
     public FixedBlockBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null){page.AddImage(image,boundary,style);return this;}
@@ -390,6 +426,8 @@ public sealed class FixedCompositeBuilder
     {Check();page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);count++;return this;}
     public FixedCompositeBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
+    public FixedCompositeBuilder AddPositionedText(string text,Box boundary,OfdId font,double size,Point origin,IReadOnlyList<double> deltaX,IReadOnlyList<double> deltaY,int readDirection=0,int charDirection=0,GraphicStyle? style=null,double horizontalScale=1)
+    {Check();page.AddPositionedText(text,boundary,font,size,origin,deltaX,deltaY,readDirection,charDirection,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)

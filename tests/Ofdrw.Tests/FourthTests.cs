@@ -153,7 +153,7 @@ internal static class FourthTests
         var d=new FixedDocumentBuilder();var f=d.AddFont("Missing");d.AddPage().AddText("A",Box.A4,f,4);using(var r=Open(d.BuildPackage()))Throws<NotSupportedException>(()=>PageRasterizer.Render(r,1,30,40));
         var stroked=new FixedDocumentBuilder();stroked.AddPage().AddPath(PathData.Parse("M 0 0 L 1 0 L 1 1 C"),Box.A4,stroke:true,fill:true,style:new(LineWidth:0));using(var r=Open(stroked.BuildPackage()))Throws<NotSupportedException>(()=>PageRasterizer.Render(r,1,30,40));
         using var rr=Open(Document().BuildPackage());Throws<ArgumentOutOfRangeException>(()=>PageRasterizer.Render(rr,1,2000,2000));
-        using var altered=TextReader("<TextCode X='1' Y='2'>A</TextCode>"," ReadDirection='90'");Throws<NotSupportedException>(()=>PageRasterizer.Render(altered,1,100,100));
+        using var altered=TextReader("<TextCode X='1' Y='2'>A</TextCode>"," ReadDirection='45'");Throws<NotSupportedException>(()=>PageRasterizer.Render(altered,1,100,100));
     }
     private static void SceneExpansion()
     {

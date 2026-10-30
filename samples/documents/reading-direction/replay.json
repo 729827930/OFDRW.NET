@@ -1,0 +1,81 @@
+{
+  "commands": [
+    {
+      "args": [
+        "create-reading-sample",
+        "$font",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "1",
+        "240",
+        "200",
+        "$work/preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit-plan.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "extract-region",
+        "$work/source.ofd",
+        "1",
+        "0",
+        "0",
+        "120",
+        "100",
+        "--include-templates"
+      ],
+      "stdout": "source-region.json"
+    }
+  ],
+  "outputs": {
+    "source.ofd": "bf2d0831d59c6ac7b32907b67e646e1422a7be4391ba1818812c280e200a0ee9",
+    "source.pdf": "c9693bc2aafaa3325a80c7bb674f605ee31402bd623ba4068c4668f563e90f30",
+    "preview.png": "a70bc6bc94860ee6b9b324d865bba9a5cc327b310ec898a9bed5c197605feb4f",
+    "edited.ofd": "c741ae70d6837ed2b92a44eff12b4dde435027b1a553b2bd34243315939b2702",
+    "edited.pdf": "6b5e87fa7dfe2cb5e58338664ef6edb50c50070cc1d92a5ec5a203bb857646a8",
+    "merged.ofd": "e558140e6dca5a96a6d1e382d6fd1c02bb6d4e2f3480c09d38e4f857179391eb",
+    "merged.pdf": "90512947e6beee393a97b99e00061808f9483018d7db90767bc9919e4d373a27",
+    "source-region.json": "9c7e4efd632adf45597483593662612dbc2393b1ce00149e45a3315391fa7534"
+  }
+}

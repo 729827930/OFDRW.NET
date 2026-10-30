@@ -74,8 +74,8 @@ public sealed partial class OfdReader
         {
             Object();var ordinal=instance++;var graphic=source.Graphic;if(graphic.Kind!="TextObject")continue;
             var cost=graphic.SnapshotCost;if(cost.Characters>l.MaxSnapshotCharacters-snapshots||cost.Characters>64*1024*1024-regionSnapshots)throw new InvalidDataException("Region text XML snapshot budget exceeded before cloning.");snapshots+=cost.Characters;regionSnapshots+=cost.Characters;Charge(cost.Nodes);
-            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode FillColor StrokeColor Clips Actions");
-            _=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));
+            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode FillColor StrokeColor Clips Actions");
+            _=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
             var box=graphic.Boundary??throw new InvalidDataException("Region text object lacks Boundary.");var m=graphic.Style.Transform??AffineMatrix.Identity;
             if(new[]{m.A,m.B,m.C,m.D,m.E,m.F}.Any(v=>Math.Abs(v)>1e6))throw new NotSupportedException("Region text matrix coefficients exceed1000000.");
             var codeIndex=0;double? originX=null,originY=null;

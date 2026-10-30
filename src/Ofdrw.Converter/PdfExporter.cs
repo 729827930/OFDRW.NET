@@ -162,7 +162,7 @@ public static class PdfExporter
             switch(graphic.Kind)
             {
                 case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
-                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
                 case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
@@ -212,6 +212,9 @@ public static class PdfExporter
                     {
                         if(!openRun)return;textLayer.Append(tokens).AppendLine("] TJ");tokens.Clear();openRun=false;
                     }
+                    var reading=PdfFonts.ReadingFrame(run);
+                    if(reading==0)
+                    {
                     textLayer.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
                     foreach(var glyph in run.Glyphs)
                     {
@@ -226,6 +229,22 @@ public static class PdfExporter
                         if(!openRun){textLayer.Append('[');openRun=true;}
                         var adjustment=(cursor-glyph.X)*1000/(run.Size*run.HorizontalScale);if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
                         tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm)*run.HorizontalScale;
+                    }
+                    }
+                    else
+                    {
+                        var frame=TextOrientation.GlyphMatrix(reading,1,1,new(0,0));var origin=run.Glyphs[0];
+                        textLayer.AppendLine("BT 3 Tr 100 Tz");
+                        textLayer.AppendLine($"{N(frame.A)} {N(frame.B)} {N(frame.C)} {N(frame.D)} {N(origin.X)} {N(origin.Y)} Tm");cursor=0;
+                        foreach(var glyph in run.Glyphs)
+                        {
+                            var encoded=fonts.RegisterReading(run.Font,glyph,reading,run.CharDirection,run.HorizontalScale);
+                            if(currentFont!=encoded.Font){Flush();textLayer.AppendLine($"/{encoded.Font} {N(run.Size)} Tf");currentFont=encoded.Font;}
+                            if(!openRun){textLayer.Append('[');openRun=true;}
+                            var along=reading==90?glyph.Y-origin.Y:reading==270?origin.Y-glyph.Y:origin.X-glyph.X;
+                            var adjustment=(cursor-along)*1000/run.Size;if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
+                            tokens.Append($"<{encoded.Code:X2}> ");cursor=along+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm);
+                        }
                     }
                     Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
@@ -323,7 +342,7 @@ public static class PdfExporter
                     }
                     else
                     {
-                        Check(item,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                        Check(item,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                         var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;

@@ -411,7 +411,7 @@ public static class OfdMerger
                 {
                     case"Layer":Check(e,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");break;
                     case"PageBlock":Check(e,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");hasPageBlocks=true;break;
-                    case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));break;
+                    case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)e.Attribute("ReadDirection"));break;
                     case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
                     case"CompositeObject":_=CompositeObject.Parse(e);hasComposites=true;break;
                     case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");Unique(e,"Clips","Actions");break;
@@ -437,7 +437,7 @@ public static class OfdMerger
                     case"Line":case"Close":if(e.Parent?.Parent?.Name!=OfdXml.Namespace+"Region")throw new NotSupportedException("Region command outside supported link Area.");break;
                     case"Area":if(e.Parent?.Name==OfdXml.Namespace+"Region"){_=OfdLinkRegion.Parse(e.Parent);break;}Check(e,"CTM DrawParam","Path Text");if(e.Elements().Count()!=1)throw new InvalidDataException("Merge Clip Area needs one shape.");break;
                     case"Path":Check(e,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");Unique(e,"AbbreviatedData");break;
-                    case"Text":Check(e,"Font Size HScale CharDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));break;
+                    case"Text":Check(e,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)e.Attribute("ReadDirection"));break;
                     default:throw new NotSupportedException($"Merge does not support {e.Name}.");
                 }
             }

@@ -6124,7 +6124,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/TextAnnotations.cs;src/Ofdrw.Core/TextOrientation.cs;src/Ofdrw.Converter/PdfText.cs",
-      "notes": "Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
+      "notes": "Increment66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
       "target_symbols": [
         "TextAnnotationDefinition",
         "TextAnnotation"
@@ -6175,7 +6175,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/TextOrientation.cs;src/Ofdrw.Core/PageModels.cs",
-      "notes": "Increment62 bounded clockwise0/90/180/270 and JavaASCIItrim-empty default semantics, typedinitproperty/serializer, native/PDFglyphgeometry and independent originalJava16matrix controls. C#adapter rather than exact Javaenum/getInstance overload API; ReadDirection/verticalshaping and wholeclass parity remain unsupported/unverified.",
+      "notes": "Increment66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 bounded clockwise0/90/180/270 and JavaASCIItrim-empty default semantics, typedinitproperty/serializer, native/PDFglyphgeometry and independent originalJava16matrix controls. C#adapter rather than exact Javaenum/getInstance overload API; ReadDirection/verticalshaping and wholeclass parity remain unsupported/unverified.",
       "target_symbols": [
         "TextOrientation.Parse",
         "TextOrientation.Validate",

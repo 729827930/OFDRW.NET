@@ -93,7 +93,7 @@ internal static class FifthTests
             using var changed=RootMutation(Basic(),part,root=>root.Add(OfdXml.Element(part=="OFD.xml"?"Unknown":part.EndsWith("Document.xml",StringComparison.Ordinal)?"Annotations":"Actions")));
             Throws<NotSupportedException>(()=>PdfExporter.Build(changed));
         }
-        using var unknown=RootMutation(Basic(),"Doc_0/Pages/Page_0/Content.xml",root=>root.Descendants(OfdXml.Namespace+"TextObject").Single().SetAttributeValue("ReadDirection",90));Throws<NotSupportedException>(()=>PdfExporter.Build(unknown));
+        using var unknown=RootMutation(Basic(),"Doc_0/Pages/Page_0/Content.xml",root=>root.Descendants(OfdXml.Namespace+"TextObject").Single().SetAttributeValue("ReadDirection",45));Throws<NotSupportedException>(()=>PdfExporter.Build(unknown));
         var parameters=Basic();var param=parameters.AddDrawingParameters(lineWidth:1);parameters.AddPage().AddPath(PathData.Parse("M 0 0 L 2 2"),Box.A4,style:new(DrawParameter:param));
         using var unknownParameter=RootMutation(parameters,"Doc_0/PublicRes.xml",root=>root.Descendants(OfdXml.Namespace+"DrawParam").Single().SetAttributeValue("FutureStyle",1));Throws<NotSupportedException>(()=>PdfExporter.Build(unknownParameter));
         using var signed=RootMutation(Basic(),"OFD.xml",root=>root.Element(OfdXml.Namespace+"DocBody")!.Add(OfdXml.Element("Signatures","S.xml")));Throws<NotSupportedException>(()=>PdfExporter.Build(signed));

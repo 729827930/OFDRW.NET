@@ -1,0 +1,421 @@
+{
+  "Page": 1,
+  "Document": 0,
+  "Region": {
+    "X": 0,
+    "Y": 0,
+    "Width": 120,
+    "Height": 100
+  },
+  "Scope": "Host/template/vector source baselines; annotations excluded",
+  "Hits": [
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 0,
+      "ObjectId": {
+        "Value": 6
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 15,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 18,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 21,
+            "Y": 13
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 1,
+      "ObjectId": {
+        "Value": 7
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 75,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 78,
+            "Y": 13
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 81,
+            "Y": 13
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 2,
+      "ObjectId": {
+        "Value": 8
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 15,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 18,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 21,
+            "Y": 35
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 3,
+      "ObjectId": {
+        "Value": 9
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 75,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 78,
+            "Y": 35
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 81,
+            "Y": 35
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 4,
+      "ObjectId": {
+        "Value": 10
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 49
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 52
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 55
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 58
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 5,
+      "ObjectId": {
+        "Value": 11
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 49
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 52
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 55
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 58
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 6,
+      "ObjectId": {
+        "Value": 12
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 71
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 74
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 77
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 12,
+            "Y": 80
+          }
+        }
+      ]
+    },
+    {
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 7,
+      "ObjectId": {
+        "Value": 13
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Text": "\u4E2D\u6587\u4E2D\u6587",
+      "Characters": [
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 0,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 71
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 1,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 74
+          }
+        },
+        {
+          "UnicodeScalar": 20013,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 77
+          }
+        },
+        {
+          "UnicodeScalar": 25991,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 72,
+            "Y": 80
+          }
+        }
+      ]
+    }
+  ]
+}

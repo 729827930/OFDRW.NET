@@ -7,7 +7,8 @@ using Ofdrw.Reader;
 namespace Ofdrw.Converter;
 
 internal sealed record PdfPlacedGlyph(ushort Id,string Text,double X,double Y);
-internal sealed record PdfTextRun(SfntFont Font,double Size,double HorizontalScale,IReadOnlyList<PdfPlacedGlyph> Glyphs,int CharDirection=0);
+internal sealed record PdfTextRun(SfntFont Font,double Size,double HorizontalScale,IReadOnlyList<PdfPlacedGlyph> Glyphs,int CharDirection=0)
+{internal int ReadDirection{get;init;}};
 
 internal sealed class PdfFonts(PdfFile file, Action<long> charge)
 {
@@ -21,6 +22,9 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
     private readonly Dictionary<(SfntFont Font,ushort Glyph,string Text,int Direction,double Scale),(FontGroup Group,int Code)> orientedCodes=[];
     private readonly Dictionary<(SfntFont Font,ushort Glyph,int Direction,double Scale),GlyphProgram> orientedPrograms=[];
     private readonly Dictionary<(SfntFont Font,int Direction,double Scale),FontGroup> orientedGroups=[];
+    private readonly Dictionary<(SfntFont Font,ushort Glyph,string Text,int Reading,int Character,double Scale),(FontGroup Group,int Code)> readingCodes=[];
+    private readonly Dictionary<(SfntFont Font,ushort Glyph,int Reading,int Character,double Scale),GlyphProgram> readingPrograms=[];
+    private readonly Dictionary<(SfntFont Font,int Reading,int Character,double Scale),FontGroup> readingGroups=[];
     private const int MaxFontGroups=256;
     private long fontBytes;
     private int outlineCommands,glyphInstances;
@@ -61,7 +65,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
         }
         var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid PDF text size.");
         var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("PDF horizontal scale outside1e-6..100.");
-        var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));
+        var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
         var all=new StringBuilder();var scalars=new List<(Rune Rune,int Start,int Length,double X,double Y)>();double originX=0,originY=0;
         foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
         {
@@ -94,7 +98,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             if(++glyphInstances>100000)throw new InvalidDataException("PDF document glyph-instance limit exceeded.");
             glyphs.Add(new(gid,text.Substring(scalar.Start,length),scalar.X,scalar.Y));
         }
-        if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,horizontal,glyphs.AsReadOnly(),direction);
+        if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,horizontal,glyphs.AsReadOnly(),direction){ReadDirection=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))};
     }
     internal GlyphOutline Outline(SfntFont font,ushort id)
     {
@@ -106,7 +110,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
     {
         if(codes.TryGetValue((font,glyph.Id,glyph.Text),out var existing))return(existing.Group.Name,existing.Code);
         if(glyph.Text.Length>256)throw new NotSupportedException("PDF Unicode clusters longer than256 UTF16 code units are unsupported.");
-        if(codes.Count+orientedCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
         var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Direction==0&&g.Chars.Count<255);
         if(group==null){if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
         if(!programs.TryGetValue((font,glyph.Id),out var program))
@@ -130,7 +134,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
         var key=(font,glyph.Id,glyph.Text,direction,horizontal);
         if(orientedCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
         _=Register(font,glyph); // Shared bounded original outline, width and Unicode validation.
-        if(codes.Count+orientedCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
         var groupKey=(font,direction,horizontal);
         if(!orientedGroups.TryGetValue(groupKey,out var group)||group.Chars.Count==255)
         {
@@ -156,6 +160,51 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
         }
         group.Chars.Add((program.Id,glyph.Text,program.Width));group.XMin=Math.Min(group.XMin,program.XMin);group.XMax=Math.Max(group.XMax,program.XMax);group.YMin=Math.Min(group.YMin,program.YMin);group.YMax=Math.Max(group.YMax,program.YMax);
         var code=group.Chars.Count;orientedCodes.Add(key,(group,code));return(group.Name,code);
+    }
+    // Use a reading frame only when every actual source baseline agrees with it.
+    // Irregular/diagonal coordinates and a horizontal run merely labelled90 retain
+    // the old exact placement/text behavior; metadata never moves a source origin.
+    internal static int ReadingFrame(PdfTextRun run)
+    {
+        var direction=run.ReadDirection;if(direction==0||run.Glyphs.Count<2)return 0;
+        var first=run.Glyphs[0];var last=first;var progress=false;
+        foreach(var glyph in run.Glyphs.Skip(1))
+        {
+            var aligned=direction==180?glyph.Y==first.Y:glyph.X==first.X;
+            var step=direction==90?glyph.Y-last.Y:direction==270?last.Y-glyph.Y:last.X-glyph.X;
+            if(!aligned||step<0)return 0;if(step>0)progress=true;last=glyph;
+        }
+        return progress?direction:0;
+    }
+    internal (string Font,int Code) RegisterReading(SfntFont font,PdfPlacedGlyph glyph,int reading,int character,double horizontal)
+    {
+        TextOrientation.Validate(reading);TextOrientation.Validate(character);
+        if(reading==0||!double.IsFinite(horizontal)||horizontal<1e-6||horizontal>100)throw new InvalidDataException("Invalid PDF reading font frame.");
+        var key=(font,glyph.Id,glyph.Text,reading,character,horizontal);if(readingCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
+        _=Register(font,glyph);
+        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        var groupKey=(font,reading,character,horizontal);
+        if(!readingGroups.TryGetValue(groupKey,out var group)||group.Chars.Count==255)
+        {if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve(),1000+reading);groups.Add(group);readingGroups[groupKey]=group;}
+        var programKey=(font,glyph.Id,reading,character,horizontal);
+        if(!readingPrograms.TryGetValue(programKey,out var program))
+        {
+            var outline=Outline(font,glyph.Id);var original=programs[(font,glyph.Id)];
+            // Quarter-turn reading frames include the font-Y inversion, are orthogonal
+            // involutions, and are their own inverse. B * (B * V) = V: keep original
+            // visible glyph ink/bounds at its original baseline. Tz stays100; HScale
+            // belongs to glyph X before CharDirection, not to vertical reading advance.
+            var inverseFrame=TextOrientation.GlyphMatrix(reading,1,1,new(0,0));
+            var matrix=TextOrientation.GlyphMatrix(character,1,horizontal,new(0,0)).Then(inverseFrame);
+            var points=new List<Point>();var pointCount=outline.Commands.Sum(c=>c.Values.Count/2);charge(pointCount*2L+outline.Commands.Count*8L);
+            foreach(var command in outline.Commands)for(var i=0;i<command.Values.Count;i+=2)points.Add(matrix.Transform(new(command.Values[i],command.Values[i+1])));
+            var xmin=points.Select(p=>p.X).DefaultIfEmpty(0).Min();var xmax=points.Select(p=>p.X).DefaultIfEmpty(0).Max();var ymin=points.Select(p=>p.Y).DefaultIfEmpty(0).Min();var ymax=points.Select(p=>p.Y).DefaultIfEmpty(0).Max();
+            var body=new StringBuilder();body.AppendLine($"{PdfFile.Number(original.Width)} 0 d0");
+            if(outline.Commands.Count>0){PdfExporter.AppendPath(body,new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray()))),matrix);body.AppendLine("f");}
+            charge(body.Length);program=new(file.Stream("",body.ToString()),original.Width,xmin,ymin,xmax,ymax);readingPrograms.Add(programKey,program);
+        }
+        group.Chars.Add((program.Id,glyph.Text,program.Width));group.XMin=Math.Min(group.XMin,program.XMin);group.XMax=Math.Max(group.XMax,program.XMax);group.YMin=Math.Min(group.YMin,program.YMin);group.YMax=Math.Max(group.YMax,program.YMax);
+        var code=group.Chars.Count;readingCodes.Add(key,(group,code));return(group.Name,code);
     }
     internal string? OutlineForm(SfntFont font,PdfPlacedGlyph glyph)
     {
