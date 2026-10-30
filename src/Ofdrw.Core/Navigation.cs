@@ -1,15 +1,25 @@
 using System.Xml;
 using System.Xml.Linq;
+using System.Text.Json.Serialization;
 
 namespace Ofdrw.Core;
 
-public enum DestinationKind { Fit, XYZ, FitH, FitV }
+public enum DestinationKind { Fit, XYZ, FitH, FitV, FitR }
 /// <summary>Direct page target in world mm. XYZ requires both axes. FitH Top and FitV Left default to0 per OFD, not PDF retained position.</summary>
 public sealed record OfdDestination(OfdId PageId,DestinationKind Kind=DestinationKind.Fit,double? Left=null,double? Top=null,double? Zoom=null)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public double? Right { get; init; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public double? Bottom { get; init; }
     public void Validate()
     {
         PageId.Validate();if(!Enum.IsDefined(Kind))throw new NotSupportedException("Unsupported navigation destination type.");
+        if(Kind==DestinationKind.FitR)
+        {
+            if(Zoom!=null)throw new NotSupportedException("FitR does not accept Zoom.");
+            foreach(var value in new[]{Left??0,Top??0,Right??0,Bottom??0})if(!double.IsFinite(value)||Math.Abs(value)>1e9)throw new InvalidDataException("FitR coordinates must be finite and bounded.");
+            if((Right??0)<=(Left??0)||(Bottom??0)<=(Top??0))throw new NotSupportedException("FitR requires a positive-area rectangle; no clamping/reordering is performed.");return;
+        }
+        if(Right!=null||Bottom!=null)throw new NotSupportedException("Right/Bottom are supported only by FitR.");
         if(Kind==DestinationKind.Fit){if(Left!=null||Top!=null||Zoom!=null)throw new NotSupportedException("Fit destinations cannot carry XYZ coordinates in this subset.");return;}
         if(Kind is DestinationKind.FitH or DestinationKind.FitV)
         {
@@ -21,15 +31,16 @@ public sealed record OfdDestination(OfdId PageId,DestinationKind Kind=Destinatio
         foreach(var value in new[]{Left,Top})if(!double.IsFinite(value!.Value)||Math.Abs(value.Value)>1e9)throw new InvalidDataException("Navigation coordinates must be finite and bounded.");
         if(Zoom is{}z&&(!double.IsFinite(z)||z!=0&&(z<.1||z>64)))throw new InvalidDataException("Navigation Zoom must be0or0.1..64.");
     }
-    public XElement ToXml(){Validate();return OfdXml.Element("Dest",new XAttribute("Type",Kind),new XAttribute("PageID",PageId),Left==null?null:OfdXml.Element("Left",OfdXml.Number(Left.Value)),Top==null?null:OfdXml.Element("Top",OfdXml.Number(Top.Value)),Zoom==null?null:OfdXml.Element("Zoom",OfdXml.Number(Zoom.Value)));}
+    public XElement ToXml(){Validate();return OfdXml.Element("Dest",new XAttribute("Type",Kind),new XAttribute("PageID",PageId),Left==null?null:OfdXml.Element("Left",OfdXml.Number(Left.Value)),Right==null?null:OfdXml.Element("Right",OfdXml.Number(Right.Value)),Top==null?null:OfdXml.Element("Top",OfdXml.Number(Top.Value)),Bottom==null?null:OfdXml.Element("Bottom",OfdXml.Number(Bottom.Value)),Zoom==null?null:OfdXml.Element("Zoom",OfdXml.Number(Zoom.Value)));}
     internal static OfdDestination Parse(XElement e)
     {
-        OfdNavigation.Check(e,"Dest","Type PageID","Left Top Zoom");foreach(var name in new[]{"Left","Top","Zoom"})OfdNavigation.Unique(e,name);
-        var type=e.RequireAttribute("Type").Trim();var kind=type.Equals("Fit",StringComparison.OrdinalIgnoreCase)?DestinationKind.Fit:type.Equals("XYZ",StringComparison.OrdinalIgnoreCase)?DestinationKind.XYZ:type.Equals("FitH",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitH:type.Equals("FitV",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitV:throw new NotSupportedException("Only Fit, complete XYZ and bounded FitH/FitV internal destinations are supported.");
+        OfdNavigation.Check(e,"Dest","Type PageID","Left Right Top Bottom Zoom");foreach(var name in new[]{"Left","Right","Top","Bottom","Zoom"})OfdNavigation.Unique(e,name);
+        var type=e.RequireAttribute("Type").Trim();var kind=type.Equals("Fit",StringComparison.OrdinalIgnoreCase)?DestinationKind.Fit:type.Equals("XYZ",StringComparison.OrdinalIgnoreCase)?DestinationKind.XYZ:type.Equals("FitH",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitH:type.Equals("FitV",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitV:type.Equals("FitR",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitR:throw new NotSupportedException("Only Fit, complete XYZ and bounded FitH/FitV/FitR internal destinations are supported.");
+        if(kind==DestinationKind.FitR&&e.RequireAttribute("Type").Any(c=>c>0x20&&char.IsWhiteSpace(c)))throw new FormatException("Non-ASCII whitespace in FitR type.");
         double? Value(string name)
         {
             var item=e.Element(OfdXml.Namespace+name);if(item==null)return null;OfdNavigation.Check(item,name,"","",true);
-            if(kind==DestinationKind.FitH&&name=="Top"||kind==DestinationKind.FitV&&name=="Left")
+            if(kind==DestinationKind.FitH&&name=="Top"||kind==DestinationKind.FitV&&name=="Left"||kind==DestinationKind.FitR&&name!="Zoom")
             {
                 var text=item.Value;var start=0;var end=text.Length;
                 while(start<end&&text[start]<=0x20)start++;while(end>start&&text[end-1]<=0x20)end--;
@@ -40,7 +51,7 @@ public sealed record OfdDestination(OfdId PageId,DestinationKind Kind=Destinatio
             }
             return OfdXml.ParseNumber(item.Value.Trim());
         }
-        var result=new OfdDestination(OfdId.Parse(e.RequireAttribute("PageID")),kind,Value("Left"),Value("Top"),Value("Zoom"));result.Validate();return result;
+        var result=new OfdDestination(OfdId.Parse(e.RequireAttribute("PageID")),kind,Value("Left"),Value("Top"),Value("Zoom")){Right=Value("Right"),Bottom=Value("Bottom")};result.Validate();return result;
     }
 }
 public sealed record OfdBookmark(string Name,OfdDestination Destination);
@@ -97,6 +108,11 @@ public sealed class OfdNavigation
     public static void ValidateDestination(OfdDestination destination,PageArea area)
     {
         destination.Validate();var box=area.EffectiveBox??Box.A4;box.Validate();if(destination.Kind==DestinationKind.Fit)return;
+        if(destination.Kind==DestinationKind.FitR)
+        {
+            bool ContainsRectangle(Box b)=>(destination.Left??0)>=b.X&&(destination.Top??0)>=b.Y&&(destination.Right??0)<=b.X+b.Width&&(destination.Bottom??0)<=b.Y+b.Height;
+            if(!ContainsRectangle(box)||area.ApplicationBox is{}rectangleApplication&&!ContainsRectangle(rectangleApplication))throw new NotSupportedException("FitR rectangle lies outside physical/application viewport; partial clipping is unsupported.");return;
+        }
         if(destination.Kind is DestinationKind.FitH or DestinationKind.FitV)
         {
             var horizontal=destination.Kind==DestinationKind.FitH;var coordinate=horizontal?destination.Top??0:destination.Left??0;

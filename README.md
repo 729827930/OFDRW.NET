@@ -1,8 +1,10 @@
 # OFDRW.NET
 
+第六十七批增加有界 `FitR` 矩形页内目标，接入书签/大纲、正文及模板 CLICK、PDF、复制/旋转/裁剪/合并重绑定；缺省轴为0，四边必须完整可表示且在页面内。修复合并管线遗漏 Right/Bottom 的实际缺陷。[真实中文2/3/5页与九条复现命令](samples/documents/rectangle-navigation/README.md)、[上游语义和验收范围](docs/INCREMENT-67.md)。剪切、退化或部分裁剪的目标、外部动作及签名编辑明确拒绝；不是通用动作或全模块完成。旧视觉失败保持原门槛。
+
 第六十六批补齐四种 `ReadDirection` 的显式坐标读写及原生/PDF/编辑合并支持，并修复紧排竖向、反向PDF整词检索和提取顺序；原字形和基线保持。新 `AddPositionedText` 要求内嵌字体和两轴逐标量间距，不是自动竖排或复杂整形。[实际中文2/3/5页与八条命令](samples/documents/reading-direction/README.md)、[范围与验收](docs/INCREMENT-66.md)。完整移植及全库视觉验收仍未完成；旧失败原门槛保留。
 
-第六十五批补齐有界 `FitH`（宽度适配＋Top）/`FitV`（高度适配＋Left）页内目标，接入书签、大纲、对象CLICK链接、PDF及旋转/裁剪/合并重绑定；缺省轴采用原OFD语义0，不采用PDF保留位置的null。[真实中文2/3/5页样例与九条复现命令](samples/documents/axis-navigation/README.md)、[语义及验收边界](docs/INCREMENT-65.md)。不支持的FitR、部分XYZ、剪切轴变换、外部动作和签名编辑继续明确拒绝。完整移植及全库视觉验收未完成；14模块0完整/7部分/7待做，570个Java源码映射137部分/433待做/0完整，不是完成率。
+第六十五批补齐有界 `FitH`（宽度适配＋Top）/`FitV`（高度适配＋Left）页内目标，接入书签、大纲、对象CLICK链接、PDF及旋转/裁剪/合并重绑定；缺省轴采用原OFD语义0，不采用PDF保留位置的null。[真实中文2/3/5页样例与九条复现命令](samples/documents/axis-navigation/README.md)、[语义及验收边界](docs/INCREMENT-65.md)。当批未支持的FitR（已在第67批补齐有界子集）、部分XYZ、剪切轴变换、外部动作和签名编辑继续明确拒绝。完整移植及全库视觉验收未完成；14模块0完整/7部分/7待做，570个Java源码映射137部分/433待做/0完整，不是完成率。
 
 第六十四批增加非交错1/2/4位灰度/索引PNG，接入现有布局、原生显示、PDF、PNG注释和编辑合并；`decode-png input.png new.png` 可显式验证并转为RGBA8。修正tRNS高位透明值语义，未支持的16位、Adam7、动画和颜色管理仍明确拒绝。[范围与原始失败边界](docs/INCREMENT-64.md)记录独立像素、中文多页流程和恢复预算；完整移植及全库视觉验收仍未完成。
 

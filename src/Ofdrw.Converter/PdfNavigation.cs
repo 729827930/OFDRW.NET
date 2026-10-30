@@ -20,6 +20,13 @@ internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
         if(!pages.TryGetValue((document,destination.PageId),out var page))throw new InvalidDataException("PDF navigation target page is not exported.");
         if(destination.Kind==DestinationKind.Fit)return $"[{page.Page} 0 R /Fit]";
         const double k=72d/25.4;
+        if(destination.Kind==DestinationKind.FitR)
+        {
+            var left=((destination.Left??0)-page.Box.X)*k;var bottom=(page.Box.Y+page.Box.Height-(destination.Bottom??0))*k;
+            var right=((destination.Right??0)-page.Box.X)*k;var top=(page.Box.Y+page.Box.Height-(destination.Top??0))*k;
+            if(!(right>left&&top>bottom))throw new NotSupportedException("FitR conversion loses positive rectangle area at PDF numeric precision.");
+            return $"[{page.Page} 0 R /FitR {PdfFile.Number(left)} {PdfFile.Number(bottom)} {PdfFile.Number(right)} {PdfFile.Number(top)}]";
+        }
         if(destination.Kind==DestinationKind.FitH)return $"[{page.Page} 0 R /FitH {PdfFile.Number((page.Box.Y+page.Box.Height-(destination.Top??0))*k)}]";
         if(destination.Kind==DestinationKind.FitV)return $"[{page.Page} 0 R /FitV {PdfFile.Number(((destination.Left??0)-page.Box.X)*k)}]";
         var x=(destination.Left!.Value-page.Box.X)*k;var y=(page.Box.Y+page.Box.Height-destination.Top!.Value)*k;

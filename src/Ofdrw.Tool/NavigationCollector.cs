@@ -20,6 +20,14 @@ internal sealed class NavigationCollector
     internal OfdDestination MapDestination(OfdReader reader,int document,OfdDestination d)
     {
         if(!targets.TryGetValue((reader,document,d.PageId),out var target))throw new NotSupportedException("Navigation/link target page was removed/not selected; explicitly remove its links/navigation before editing.");
+        if(d.Kind==DestinationKind.FitR)
+        {
+            var m=target.Matrix;
+            if(!(m.B==0&&m.C==0&&m.A!=0&&m.D!=0||m.A==0&&m.D==0&&m.B!=0&&m.C!=0))throw new NotSupportedException("FitR target transforms must preserve rectangles without shear or degeneracy.");
+            var points=new[]{new Point(d.Left??0,d.Top??0),new Point(d.Right??0,d.Top??0),new Point(d.Right??0,d.Bottom??0),new Point(d.Left??0,d.Bottom??0)}.Select(m.Transform).ToArray();
+            var rectangle=new OfdDestination(target.Id,DestinationKind.FitR,points.Min(p=>p.X),points.Min(p=>p.Y)){Right=points.Max(p=>p.X),Bottom=points.Max(p=>p.Y)};
+            OfdNavigation.ValidateDestination(rectangle,target.Area);return rectangle;
+        }
         if(d.Kind is DestinationKind.FitH or DestinationKind.FitV)
         {
             var m=target.Matrix;var horizontal=d.Kind==DestinationKind.FitH;var value=horizontal?d.Top??0:d.Left??0;DestinationKind kind;double axis;

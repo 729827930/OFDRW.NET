@@ -7,7 +7,7 @@ using Ofdrw.Tool;
 internal static class LinkCommands
 {
     private sealed record Plan(LinkSpec[] Operations);
-    private sealed record LinkSpec(uint Object,int? Page=null,uint? Template=null,int? DestinationPage=null,string? Bookmark=null,string? Type=null,double? Left=null,double? Top=null,double? Zoom=null,bool Remove=false,double[]? Region=null,bool DefaultBoundary=false);
+    private sealed record LinkSpec(uint Object,int? Page=null,uint? Template=null,int? DestinationPage=null,string? Bookmark=null,string? Type=null,double? Left=null,double? Top=null,double? Zoom=null,bool Remove=false,double[]? Region=null,bool DefaultBoundary=false,double? Right=null,double? Bottom=null);
     public static int Run(string[] args)
     {
         if(args[0]=="inspect-templates")
@@ -57,16 +57,16 @@ internal static class LinkCommands
             if(item==null)throw new JsonException("Null link operation.");
             if((item.Page==null)==(item.Template==null))throw new JsonException("Specify exactly one Page or Template.");
             if(item.Remove)
-            {if(item.DestinationPage!=null||item.Bookmark!=null||item.Type!=null||item.Left!=null||item.Top!=null||item.Zoom!=null||item.Region!=null||item.DefaultBoundary)throw new JsonException("Remove cannot carry target fields.");if(item.Template is{}tid)editor.RemoveTemplate(new(tid),new(item.Object));else editor.Remove(item.Page!.Value,new(item.Object));continue;}
+            {if(item.DestinationPage!=null||item.Bookmark!=null||item.Type!=null||item.Left!=null||item.Top!=null||item.Zoom!=null||item.Right!=null||item.Bottom!=null||item.Region!=null||item.DefaultBoundary)throw new JsonException("Remove cannot carry target fields.");if(item.Template is{}tid)editor.RemoveTemplate(new(tid),new(item.Object));else editor.Remove(item.Page!.Value,new(item.Object));continue;}
             if((item.DestinationPage==null)==(item.Bookmark==null))throw new JsonException("Set requires exactly one DestinationPage or Bookmark.");
             NavigationTarget target;
             if(item.DestinationPage is { } page)
             {
-                if(page<1||page>source.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=item.Type switch{null or "Fit"=>DestinationKind.Fit,"XYZ"=>DestinationKind.XYZ,"FitH"=>DestinationKind.FitH,"FitV"=>DestinationKind.FitV,_=>throw new NotSupportedException("Only Fit/complete XYZ/bounded FitH/FitV internal targets are supported.")};
-                target=new(new(source.GetDocument().Pages[page-1].Id,kind,item.Left,item.Top,item.Zoom));
+                if(page<1||page>source.GetPageCount())throw new ArgumentOutOfRangeException(nameof(page));var kind=item.Type switch{null or "Fit"=>DestinationKind.Fit,"XYZ"=>DestinationKind.XYZ,"FitH"=>DestinationKind.FitH,"FitV"=>DestinationKind.FitV,"FitR"=>DestinationKind.FitR,_=>throw new NotSupportedException("Only Fit/complete XYZ/bounded FitH/FitV/FitR internal targets are supported.")};
+                target=new(new(source.GetDocument().Pages[page-1].Id,kind,item.Left,item.Top,item.Zoom){Right=item.Right,Bottom=item.Bottom});
             }
             else
-            {if(item.Type!=null||item.Left!=null||item.Top!=null||item.Zoom!=null)throw new JsonException("Bookmark targets cannot carry direct coordinate fields.");target=new(Bookmark:item.Bookmark);}
+            {if(item.Type!=null||item.Left!=null||item.Top!=null||item.Zoom!=null||item.Right!=null||item.Bottom!=null)throw new JsonException("Bookmark targets cannot carry direct coordinate fields.");target=new(Bookmark:item.Bookmark);}
             if(item.Region!=null&&item.DefaultBoundary)throw new JsonException("Region and DefaultBoundary cannot be combined.");
             if(item.Region is{}region)
             {if(region.Length!=4)throw new JsonException("Region requires[x,y,width,height].");var value=new OfdLinkRegion(new(region[0],region[1],region[2],region[3]));if(item.Template is{}t)editor.SetTemplateRegion(new(t),new(item.Object),target,value);else editor.SetRegion(item.Page!.Value,new(item.Object),target,value);}

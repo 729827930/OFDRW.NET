@@ -418,9 +418,9 @@ public static class OfdMerger
                     case"Actions":_=OfdObjectLink.ParseOwner(e.Parent!);Check(e,"","Action");break;
                     case"Action":Check(e,"Event","Region Goto");break;
                     case"Goto":Check(e,"","Dest Bookmark");break;
-                    case"Dest":Check(e,"Type PageID","Left Top Zoom");break;
+                    case"Dest":Check(e,"Type PageID","Left Right Top Bottom Zoom");break;
                     case"Bookmark":Check(e,"Name","");break;
-                    case"Left":case"Top":case"Zoom":Check(e,"","");break;
+                    case"Left":case"Right":case"Top":case"Bottom":case"Zoom":Check(e,"","");break;
                     case"TextCode":Check(e,"X Y DeltaX DeltaY","");break;
                     case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");Unique(e,"Glyphs");break;
                     case"AbbreviatedData":case"Glyphs":Check(e,"","");break;
