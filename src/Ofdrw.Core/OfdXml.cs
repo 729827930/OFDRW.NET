@@ -50,6 +50,7 @@ public static class OfdXml
         {
             Encoding = new UTF8Encoding(false, true),
             Indent = false,
+            NewLineHandling = NewLineHandling.Entitize,
             CloseOutput = false
         })) document.Save(writer);
         return stream.ToArray();
@@ -61,6 +62,18 @@ public static class OfdXml
         if (root?.Name != Namespace + name)
             throw new InvalidDataException($"Expected OFD {name} root in namespace {Namespace}.");
         return root;
+    }
+
+    /// <summary>Plain compact XML with semantic CR preserved as character references.
+    /// The historical no-CR representation is retained byte-for-byte.</summary>
+    public static string CompactText(XElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        if(!element.DescendantNodesAndSelf().OfType<XText>().Any(t=>t.Value.Contains('\r')))
+            return element.ToString(SaveOptions.DisableFormatting);
+        var text=new StringBuilder();
+        using(var writer=XmlWriter.Create(text,new XmlWriterSettings{OmitXmlDeclaration=true,Indent=false,NewLineHandling=NewLineHandling.Entitize}))element.WriteTo(writer);
+        return text.ToString();
     }
 
     public static XElement RequireElement(this XElement parent, string name) =>

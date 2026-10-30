@@ -168,11 +168,11 @@
     },
     "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/CT_DocInfo.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Core/DocumentModels.cs",
+      "target": "src/Ofdrw.Core/DocumentModels.cs;src/Ofdrw.Core/DocumentMetadata.cs",
       "target_symbols": [
         "DocumentInfo"
       ],
-      "notes": "Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
+      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; DocUsage/Cover/full mutable API and all metadata parity remain pending. Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -187,6 +187,14 @@
           "test_functions": [
             "Metadata",
             "Dates"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SixtiethTests.cs",
+          "test_functions": [
+            "Roundtrip",
+            "Workflow",
+            "Identity"
           ]
         }
       ],
@@ -7142,6 +7150,79 @@
         }
       ],
       "evidence_scope": "Reviewed contained matching selection and exact source baseline adaptation; not upstream AWT rectangles, cross-code logic or whole-class/API parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/Keywords.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "DocumentInfo.Keywords"
+      ],
+      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; DocUsage/Cover/full mutable API and all metadata parity remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SixtiethTests.cs",
+          "test_functions": [
+            "Roundtrip",
+            "Empty",
+            "Snapshots",
+            "Malformed",
+            "Budgets",
+            "Workflow",
+            "Identity"
+          ]
+        },
+        "scripts/acceptance_document_metadata.py"
+      ],
+      "evidence_scope": "Bounded observed behavior with independent reference and usability controls; not full Java API/module or visual parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/CustomData.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "DocumentCustomData"
+      ],
+      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; DocUsage/Cover/full mutable API and all metadata parity remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SixtiethTests.cs",
+          "test_functions": [
+            "Roundtrip",
+            "Empty",
+            "Snapshots",
+            "Malformed",
+            "Budgets",
+            "Workflow",
+            "Identity"
+          ]
+        },
+        "scripts/acceptance_document_metadata.py"
+      ],
+      "evidence_scope": "Bounded observed behavior with independent reference and usability controls; not full Java API/module or visual parity."
+    },
+    "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/CustomDatas.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentModels.cs",
+      "target_symbols": [
+        "DocumentInfo.CustomData",
+        "DocumentInfo.GetCustomDataValue"
+      ],
+      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; DocUsage/Cover/full mutable API and all metadata parity remain pending.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SixtiethTests.cs",
+          "test_functions": [
+            "Roundtrip",
+            "Empty",
+            "Snapshots",
+            "Malformed",
+            "Budgets",
+            "Workflow",
+            "Identity"
+          ]
+        },
+        "scripts/acceptance_document_metadata.py"
+      ],
+      "evidence_scope": "Bounded observed behavior with independent reference and usability controls; not full Java API/module or visual parity."
     }
   }
 }

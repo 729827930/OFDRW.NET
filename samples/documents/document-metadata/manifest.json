@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "path": "LAYOUT-FONT-COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "LICENSES.txt",
+      "bytes": 493,
+      "sha256": "ad676c62a2b074a86d954c16ba46445750ac78b04b229bdd5fba7e5b77665963"
+    },
+    {
+      "path": "MIT-LICENSE.txt",
+      "bytes": 1068,
+      "sha256": "94557368e78afdae1d2eb6cef65907a263573ea81da0d6f35f5cb7f1c7b1ce9c"
+    },
+    {
+      "path": "OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3011,
+      "sha256": "af06569acc54539464ac66067d810225ddfc45e32419eb6e55b7fc56760f8f03"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 1130,
+      "sha256": "7e843f4d10c8a0386d524b473f192a5f6bf22730c255189f43cc0f863a225234"
+    },
+    {
+      "path": "edit.json",
+      "bytes": 848,
+      "sha256": "2c6a59eedbb88e02d98c4a309f638731f268822cfe87e4bd30af7919b3977685"
+    },
+    {
+      "path": "expected-outputs.json",
+      "bytes": 863,
+      "sha256": "b57adec726c86be8a362bdec25f2b46e67a2ccb867c19ad41b516de253c8b204"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 6729,
+      "sha256": "b8bfe0b1c2e54d9edd121cdc9f28197ac38192312e90c149a55be0c1e3ac8f46"
+    },
+    {
+      "path": "source.ofd",
+      "bytes": 184482,
+      "sha256": "904c2ea8f65a15a82c7122e6519fa382bced159a3f936783f5fde793da68cd69"
+    },
+    {
+      "path": "source.pdf",
+      "bytes": 56280,
+      "sha256": "15ab0eb0c20d9aac525c416d922821aa1f8dde1e95485462ef281b720041dcc9"
+    }
+  ],
+  "scope": "Owned generated business metadata and real CJK test document, MIT/OFL, no personal/signature/key material."
+}

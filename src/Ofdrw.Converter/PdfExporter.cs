@@ -77,8 +77,16 @@ public static class PdfExporter
             {
                 var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);Check(body,"","DocInfo DocRoot");
                 if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
-                var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(info.ToString(SaveOptions.DisableFormatting)));
+                var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(OfdXml.CompactText(info)));
                 if(docIndex==indices[0]){var model=reader.Root.Documents[docIndex].Info;if(model.Title!=null)metadata.Append(" /Title ").Append(PdfFile.Unicode(model.Title));if(model.Author!=null)metadata.Append(" /Author ").Append(PdfFile.Unicode(model.Author));if(model.Creator!=null)metadata.Append(" /Creator ").Append(PdfFile.Unicode(model.Creator));}
+                if(docIndex==indices[0])
+                {
+                    var model=reader.Root.Documents[docIndex].Info;
+                    if(model.Subject!=null)metadata.Append(" /Subject ").Append(PdfFile.Unicode(model.Subject));
+                    // Standard display field; exact ordered list/custom values remain
+                    // lossless in the existing per-document OfdDocumentInfo XML item.
+                    if(model.Keywords!=null)metadata.Append(" /Keywords ").Append(PdfFile.Unicode(string.Join(", ",model.Keywords)));
+                }
                 if(docIndex==indices[0])
                 {
                     var model=reader.Root.Documents[docIndex].Info;

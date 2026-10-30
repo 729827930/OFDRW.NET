@@ -31,7 +31,11 @@ public static class OfdMerger
     internal static OfdPackageBuilder BuildEdited(IEnumerable<MergeSource> sources,IReadOnlyList<Box?> crops,DocumentInfo metadata,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true)
         =>new Merge(limits).Build(sources,null,crops,metadata,attachmentDocuments,preserveNavigation);
     internal static OfdPackageBuilder BuildForComposition(IEnumerable<MergeSource> sources,MergeLimits limits,IReadOnlyList<MergeSource>? attachmentDocuments)
-        =>new Merge(limits).Build(sources,null,attachmentDocuments:attachmentDocuments,preserveNavigation:false,preserveLinks:false);
+        =>new Merge(limits).Build(sources,null,attachmentDocuments:attachmentDocuments,preserveNavigation:false,preserveLinks:false,internalCompositionMetadata:true);
+    /// <summary>Use one explicit output metadata snapshot and derive a new content identity.
+    /// Other source metadata is not combined. Caller owns source readers and asset rights.</summary>
+    public static OfdPackageBuilder BuildWithMetadata(IEnumerable<MergeSource> sources,DocumentInfo metadata,MergeLimits? limits=null)
+    {ArgumentNullException.ThrowIfNull(metadata);DocumentMetadata.ValidateForEdit(metadata);return new Merge(limits??new()).Build(sources,null,editedMetadata:metadata);}
     public static OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info=null,MergeLimits? limits=null)
         =>new Merge(limits??new()).Build(sources,info);
     public static void Write(IEnumerable<MergeSource> sources,string path,DocumentInfo? info=null,MergeLimits? limits=null)
@@ -104,7 +108,7 @@ public static class OfdMerger
             if(contexts.Count>=limits.MaxSources)throw new InvalidDataException("Merge distinct document limit exceeded.");
             PreflightRoot(reader);result=new(reader,index);PreflightDocument(result,true,true,true);_=reader.GetNavigation(index);result.Annotations=reader.GetAnnotationAppearances(index).ToDictionary(p=>p.PageId);contexts.Add(key,result);return result;
         }
-        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true,bool preserveLinks=true)
+        internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true,bool preserveLinks=true,bool internalCompositionMetadata=false)
         {
             links=new(navigation);copyLinks=preserveLinks;
             try
@@ -120,6 +124,9 @@ public static class OfdMerger
                     ArgumentNullException.ThrowIfNull(source);ArgumentNullException.ThrowIfNull(source.Reader);
                     var context=ContextFor(source.Reader,source.DocumentIndex);
                     var numbers=source.Pages??Enumerable.Range(1,context.Document.Pages.Count).ToArray();
+                    var sourceInfo=source.Reader.Root.Documents[source.DocumentIndex].Info;
+                    if(numbers.Count>0&&info==null&&editedMetadata==null&&!internalCompositionMetadata&&DocumentMetadata.HasExtended(sourceInfo))
+                        throw new NotSupportedException("Merging extended document metadata requires an explicit output DocumentInfo or BuildWithMetadata policy.");
                     if(numbers.Count>0)CopyAttachments(context);
                     foreach(var number in numbers)
                     {
@@ -190,9 +197,14 @@ public static class OfdMerger
             foreach(var body in root.Elements())
             {
                 Check(body,"","DocInfo DocRoot");Unique(body,"DocInfo","DocRoot");
-                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate ModDate");
-                foreach(var entry in body.RequireElement("DocInfo").Elements())Check(entry,"","");
-                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate");Check(body.RequireElement("DocRoot"),"","");
+                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate ModDate Subject Abstract Keywords CustomDatas");
+                foreach(var entry in body.RequireElement("DocInfo").Elements())
+                {
+                    if(entry.Name.LocalName=="Keywords"){Check(entry,"","Keyword");foreach(var keyword in entry.Elements())Check(keyword,"","");}
+                    else if(entry.Name.LocalName=="CustomDatas"){Check(entry,"","CustomData");foreach(var custom in entry.Elements())Check(custom,"Name","");}
+                    else Check(entry,"","");
+                }
+                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate","Subject","Abstract","Keywords","CustomDatas");Check(body.RequireElement("DocRoot"),"","");
             }
         }
         internal void ValidateAnnotationBase(OfdReader reader)

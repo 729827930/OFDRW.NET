@@ -9,6 +9,8 @@ using Ofdrw.Packaging;
 try
 {
     if(args.Length>0&&args[0] is "font-collection-info"or"font-extract-face"or"inspect-fonts"or"inspect-font-aliases")return FontCollectionCommands.Run(args);
+    if(args.Length>0&&args[0]=="inspect-metadata")return MetadataCommands.Inspect(args);
+    if(args.Length>0&&args[0]=="merge-ofd")return MergeCommands.Run(args);
     if(args.Length>0&&args[0]=="extract-region")return RegionTextCommands.Run(args);
     if(args.Length>0&&args[0]=="search-source")return SourceSearchCommands.Run(args);
     if(args.Length>0&&args[0]=="search-source-many")return SourceKeywordBatchCommands.Run(args);
@@ -62,24 +64,7 @@ try
         IReadOnlyList<string>[] rows=[new[]{"编号","内容","说明"},..Enumerable.Range(1,12).Select(i=>(IReadOnlyList<string>)new[]{i.ToString(System.Globalization.CultureInfo.InvariantCulture),"中文表格自动分页，内容不能丢失。","示例项目 "+i})];
         flow.AddTable(rows,[1,3,2],new(id,Size:4));flow.AddParagraph("分页结束。",new(id));var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }
-    if(args.Length>=3&&args[0]=="merge-ofd")
-    {
-        var names=args.Skip(2).ToArray();if(names.Length>16)throw new InvalidDataException("CLI merge input count exceeds16.");
-        long bytes=0;foreach(var name in names){var length=new FileInfo(name).Length;if(length>128*1024*1024-bytes)throw new InvalidDataException("CLI merge total compressed input exceeds128MiB.");bytes+=length;}
-        var readers=new List<OfdReader>();
-        try
-        {
-            long copiedInput=0;
-            foreach(var name in names)
-            {
-                using var input=File.OpenRead(name);var remaining=128*1024*1024-copiedInput;if(remaining<=0)throw new InvalidDataException("CLI merge compressed-input budget exhausted.");
-                readers.Add(OfdReader.Open(input,new PackageLimits{MaxArchiveBytes=Math.Min(100*1024*1024,remaining)}));copiedInput+=input.Position;
-            }
-            Ofdrw.Tool.OfdMerger.Write(readers.SelectMany(r=>Enumerable.Range(0,r.Root.Documents.Count).Select(i=>new Ofdrw.Tool.MergeSource(r,i))),args[1]);
-            Console.WriteLine($"Merged {names.Length} input(s) into {Path.GetFullPath(args[1])}");return 0;
-        }
-        finally{foreach(var reader in readers)reader.Dispose();}
-    }
+
     if(args.Length==3 && args[0]=="decode-jpeg")
     {
         using var input=File.OpenRead(args[1]);using var data=new MemoryStream();var buffer=new byte[81920];int read;
@@ -250,7 +235,7 @@ try
         return 0;
     }
 
-    Console.Error.WriteLine("Usage: search-source-many <input.ofd> <plan.json> | search-source <input.ofd> <page> <x> <y> <width> <height> <keyword> [document] [--include-templates] | inspect-font-aliases <input.ofd> [document] | inspect-fonts <input.ofd> [document] | font-collection-info <collection.ttc-or-otc> | font-extract-face <collection> <new.ttf-or-otf> <zero-based-index> | extract-region <input.ofd> <page> <x> <y> <width> <height> [document] [--include-templates] | create-pattern-sample <new.ofd> [caller-licensed-font] | create-affine-composite <new.ofd> [caller-licensed-font] | create-multistop-sample <new.ofd> [caller-licensed-font] | create-radial-sample <new.ofd> [caller-licensed-font] | create-nested-composite <new.ofd> [caller-licensed-font] | create-axial-sample <new.ofd> [caller-licensed-font] | inspect-paints <input.ofd> | create-precision-sample <new.ofd> [caller-licensed-font] | create-style-sample <new.ofd> [caller-licensed-font] | inspect-styles <input.ofd> [document] | create-grouped-sample <new.ofd> [caller-licensed-font] | create-block-sample <new.ofd> [caller-licensed-font] | inspect-blocks <input.ofd> [document] [--strict-blocks] | create-composite <new.ofd> [caller-licensed-font] | inspect-composites <input.ofd> [document] | inspect-templates <input.ofd> [document] | inspect-links <input.ofd> [document] | edit-links <plan.json> <new.ofd> <input.ofd> | inspect-navigation <input.ofd> [document] | edit-navigation <plan.json> <new.ofd> <input.ofd> | inspect-attachments <input.ofd> [document] | extract-attachment <input.ofd> <id> <new.file> [document] | edit-attachments <plan.json> <new.ofd> <input.ofd> [explicit-payload ...] | inspect-annots <input.ofd> | edit-annots <plan.json> <new.ofd> <input.ofd> [explicit-image.png ...] | inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> [--flatten-annotations] [--embed-attachments] | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
+    Console.Error.WriteLine("Usage: inspect-metadata <input.ofd> [document] | search-source-many <input.ofd> <plan.json> | search-source <input.ofd> <page> <x> <y> <width> <height> <keyword> [document] [--include-templates] | inspect-font-aliases <input.ofd> [document] | inspect-fonts <input.ofd> [document] | font-collection-info <collection.ttc-or-otc> | font-extract-face <collection> <new.ttf-or-otf> <zero-based-index> | extract-region <input.ofd> <page> <x> <y> <width> <height> [document] [--include-templates] | create-pattern-sample <new.ofd> [caller-licensed-font] | create-affine-composite <new.ofd> [caller-licensed-font] | create-multistop-sample <new.ofd> [caller-licensed-font] | create-radial-sample <new.ofd> [caller-licensed-font] | create-nested-composite <new.ofd> [caller-licensed-font] | create-axial-sample <new.ofd> [caller-licensed-font] | inspect-paints <input.ofd> | create-precision-sample <new.ofd> [caller-licensed-font] | create-style-sample <new.ofd> [caller-licensed-font] | inspect-styles <input.ofd> [document] | create-grouped-sample <new.ofd> [caller-licensed-font] | create-block-sample <new.ofd> [caller-licensed-font] | inspect-blocks <input.ofd> [document] [--strict-blocks] | create-composite <new.ofd> [caller-licensed-font] | inspect-composites <input.ofd> [document] | inspect-templates <input.ofd> [document] | inspect-links <input.ofd> [document] | edit-links <plan.json> <new.ofd> <input.ofd> | inspect-navigation <input.ofd> [document] | edit-navigation <plan.json> <new.ofd> <input.ofd> | inspect-attachments <input.ofd> [document] | extract-attachment <input.ofd> <id> <new.file> [document] | edit-attachments <plan.json> <new.ofd> <input.ofd> [explicit-payload ...] | inspect-annots <input.ofd> | edit-annots <plan.json> <new.ofd> <input.ofd> [explicit-image.png ...] | inspect-objects <input.ofd> <page> [document] | edit-ofd <plan.json> <new.ofd> <base.ofd> [insert-sources...] | layout-rich <utf8.json> <new.ofd> <licensed-font> [more-fonts ...] | layout-text <font> <utf8.txt> <new.ofd> [width height] [--keep-together] [--orphans N] [--widows N] | create-layout-sample <font> <new.ofd> | merge-ofd <new.ofd> <input.ofd> [more.ofd ...] [--metadata-source source[:document]] | create-image-sample <font> <image.jpg> <new.ofd> | decode-jpeg <input.jpg> <new.png> | create-pdf-sample <font> <new.ofd> [jpeg] | convert-pdf <input.ofd> <new.pdf> [--flatten-annotations] [--embed-attachments] | font-probe <font> <text> [--shape] | create-drawing <font> <new.ofd> | render <file.ofd> <page> <width> <height> <new.png> | create|create-graphics <new.ofd> | create-measured <font.ttf> <new.ofd> <text> | inspect <file.ofd> [--legacy-namespace] [--strict-dates] | render-polygons <file.ofd> <page> <width> <height> <new.png>");
     return 2;
 }
 catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException or NotSupportedException or System.Xml.XmlException or JsonException)

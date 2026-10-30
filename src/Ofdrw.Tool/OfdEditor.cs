@@ -57,7 +57,7 @@ public sealed class OfdEditor
     {if(page<1||page>pages.Count+1)throw new ArgumentOutOfRangeException(nameof(page),"Insert position is1..PageCount+1.");return page-1;}
     private void ValidateMetadata(DocumentInfo info)
     {
-        long count=0;foreach(var value in new[]{info.Title,info.Author,info.Creator,info.CreatorVersion}){count+=value?.Length??0;if(count>limits.MaxMetadataCharacters)throw new InvalidDataException("Editor metadata character limit exceeded.");}
+        DocumentMetadata.ValidateForEdit(info,limits.MaxMetadataCharacters);
     }
     /// <summary>Replace the supported metadata snapshot. DocID is regenerated at Build;
     /// ModDate is the editor's fixed UTC-date policy (or explicit constructor date).</summary>

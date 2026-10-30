@@ -3,20 +3,25 @@ using System.Xml.Linq;
 
 namespace Ofdrw.Core;
 
-public sealed record DocumentInfo(string DocId, string? Title = null, string? Author = null,
+public sealed partial record DocumentInfo(string DocId, string? Title = null, string? Author = null,
     string? Creator = null, string? CreatorVersion = null, DateOnly? CreationDate = null, string? OriginalCreationDate = null,
     DateOnly? ModificationDate = null, string? OriginalModificationDate = null)
 {
     internal XElement ToElement()
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(DocId);
+        DocumentMetadata.ValidateExtended(this);
         return OfdXml.Element("DocInfo", OfdXml.Element("DocID", DocId),
             Title is null ? null : OfdXml.Element("Title", Title),
             Author is null ? null : OfdXml.Element("Author", Author),
+            Subject is null ? null : OfdXml.Element("Subject", Subject),
+            Abstract is null ? null : OfdXml.Element("Abstract", Abstract),
             CreationDate is null ? null : OfdXml.Element("CreationDate", CreationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
             ModificationDate is null ? null : OfdXml.Element("ModDate", ModificationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
+            Keywords is null ? null : OfdXml.Element("Keywords", Keywords.Select(s => OfdXml.Element("Keyword", s))),
             Creator is null ? null : OfdXml.Element("Creator", Creator),
-            CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion));
+            CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion),
+            CustomData is null ? null : OfdXml.Element("CustomDatas", CustomData.Select(d => OfdXml.Element("CustomData",new XAttribute("Name",d.Name),d.Value))));
     }
 
     internal static DocumentInfo Parse(XElement e, OfdParsingOptions options)
@@ -25,11 +30,12 @@ public sealed record DocumentInfo(string DocId, string? Title = null, string? Au
         var date = raw is null ? (DateOnly?)null : options.ParseDate(raw);
         var rawModified=e.Element(OfdXml.Namespace+"ModDate")?.Value.Trim();
         var modified=rawModified is null?(DateOnly?)null:options.ParseDate(rawModified);
-        return new(e.RequiredText("DocID"),
+        var result = new DocumentInfo(e.RequiredText("DocID"),
         (string?)e.Element(OfdXml.Namespace + "Title"), (string?)e.Element(OfdXml.Namespace + "Author"),
         (string?)e.Element(OfdXml.Namespace + "Creator"), (string?)e.Element(OfdXml.Namespace + "CreatorVersion"),
         date, date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) == raw ? null : raw,
         modified,modified?.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture)==rawModified?null:rawModified);
+        return DocumentMetadata.ParseExtended(e,result);
     }
 }
 
