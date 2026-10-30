@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第七十三批逐例解释原14个TIFF/Magick零差失败：实测Q16灰度及传递曲线正确，显式降8位使用截断，与产品/Java的最近8位舍入不同；121个灰度值完整预测原差异。[逐阶段证据、范围与复现](docs/INCREMENT-73.md)。原输入、预期及14个失败PNG原字节保留，仍为失败；本批未改产品实现、未扩大格式或降低门槛。
+
 第七十二批增加有界TIFF图片解码、布局、原生显示、PDF和编辑合并，并修复线性灰度直接当RGB导致偏暗的16例真实缺陷。[中文样例/九条命令](samples/documents/tiff-images/README.md)、[TIFF子集、颜色依据与14项Magick零差失败](docs/INCREMENT-72.md)。压缩、多页、ICC等明确拒绝；全库和全视觉验收仍未完成。
 
 第七十一批增加富文本不可拆片段 `FlowSpan.Integrity`，可用于单号、金额、短中文标签及表格内容格；超宽明确拒绝，不丢文字。[真实中文样例与九条复现命令](samples/documents/integrity/README.md)、[固定上游语义及限制](docs/INCREMENT-71.md)。默认行为、原标点规则及页眉页脚范围保持；并非完整Java布局等价，旧视觉失败仍保留。

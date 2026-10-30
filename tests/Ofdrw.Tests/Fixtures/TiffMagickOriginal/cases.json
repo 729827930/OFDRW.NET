@@ -1,0 +1,323 @@
+{
+  "kind": "Original14failed Magick display PNG bytes, never regenerated to redefine expectations",
+  "license": "MIT original project-generated pixel outputs, no personal data",
+  "baselineCommit": "cb3c1f8710aaf6d5b4fa6f5970ddde72a789f66f",
+  "baselineMasterSHA256": "33231697a0d6ad4cac1b9b8680fb4324bd0b53d9a507c74c14efc0340d68be79",
+  "sourceArchive": {
+    "path": "checkpoints/increment-72/evidence.zip",
+    "bytes": 11681673,
+    "sha256": "a8626980f82b171be0a17ad24d97ba8bc09b7e111a636cb24e05119055521acd"
+  },
+  "threshold": 0,
+  "originalPassed": false,
+  "records": [
+    {
+      "file": "ii-p0-1.tif",
+      "passed": false,
+      "differingChannels": 24,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p0-1-magick.png",
+      "originalByteSHA256": "906fac2b4429ea9bad8940861d9c95f3a6c5091f154159b2c7bf97cee24a63e4",
+      "originalBytes": 426,
+      "inputSHA256": "f5a4f0a9ad461d3e40c7b0494971b3b64c1cb306449f42c42a197b3b23080bf1",
+      "expectedPNG_SHA256": "894384b4b6757e9adb2eafcb06a802aa03a152cb5388808bb743b171e2df69c7",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p0-1-magick.png",
+        "bytes": 426,
+        "sha256": "906fac2b4429ea9bad8940861d9c95f3a6c5091f154159b2c7bf97cee24a63e4",
+        "mode": 384,
+        "mtimeNS": 1793398092206670384,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/906fac2b4429ea9bad8940861d9c95f3a6c5091f154159b2c7bf97cee24a63e4"
+      }
+    },
+    {
+      "file": "ii-p0-2.tif",
+      "passed": false,
+      "differingChannels": 48,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p0-2-magick.png",
+      "originalByteSHA256": "c288bfe3ef06fb8799224af9d8d2a9d4ddb5d5aa783b6d31d24185b8c48717e4",
+      "originalBytes": 448,
+      "inputSHA256": "b3c860fd8413a173d647377cde6a0939599ce45560d8d9d6ff58115f0c050aaa",
+      "expectedPNG_SHA256": "c410f7cf9af09f295b9f79b326b0d060eb2e8b83024847f9aa9cff4d3f201981",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p0-2-magick.png",
+        "bytes": 448,
+        "sha256": "c288bfe3ef06fb8799224af9d8d2a9d4ddb5d5aa783b6d31d24185b8c48717e4",
+        "mode": 384,
+        "mtimeNS": 1793398092278705422,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/c288bfe3ef06fb8799224af9d8d2a9d4ddb5d5aa783b6d31d24185b8c48717e4"
+      }
+    },
+    {
+      "file": "ii-p0-3.tif",
+      "passed": false,
+      "differingChannels": 21,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p0-3-magick.png",
+      "originalByteSHA256": "c5e42037443857923f4f60855b5cb4296edf123fdf7a644e319a2f20e180d305",
+      "originalBytes": 427,
+      "inputSHA256": "0cd7dd246d8171e72d56682b5c773d20057ec3a7e109439a02e7ae5d5deed8bc",
+      "expectedPNG_SHA256": "1f6e443d8ab1952109801024ac1638c4a40e26235e4d29833bed817f9287550a",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p0-3-magick.png",
+        "bytes": 427,
+        "sha256": "c5e42037443857923f4f60855b5cb4296edf123fdf7a644e319a2f20e180d305",
+        "mode": 384,
+        "mtimeNS": 1793398092347145165,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/c5e42037443857923f4f60855b5cb4296edf123fdf7a644e319a2f20e180d305"
+      }
+    },
+    {
+      "file": "ii-p1-1.tif",
+      "passed": false,
+      "differingChannels": 24,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p1-1-magick.png",
+      "originalByteSHA256": "6d094b92e3c1547c275505a33046af39d1996a41f2be0c85461eba3be257385c",
+      "originalBytes": 426,
+      "inputSHA256": "45d03ca785ca2ec4b5cff844bb629f2553dce3d80faa779e529c0620c9d739cd",
+      "expectedPNG_SHA256": "894384b4b6757e9adb2eafcb06a802aa03a152cb5388808bb743b171e2df69c7",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p1-1-magick.png",
+        "bytes": 426,
+        "sha256": "6d094b92e3c1547c275505a33046af39d1996a41f2be0c85461eba3be257385c",
+        "mode": 384,
+        "mtimeNS": 1793398092494984254,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/6d094b92e3c1547c275505a33046af39d1996a41f2be0c85461eba3be257385c"
+      }
+    },
+    {
+      "file": "ii-p1-2.tif",
+      "passed": false,
+      "differingChannels": 48,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p1-2-magick.png",
+      "originalByteSHA256": "be18c896624a778018bc1f73cdb81535f352776ae05c7d1efefcf4e03e0ab8f2",
+      "originalBytes": 448,
+      "inputSHA256": "565b129db342da4d7aa4050235b1d155b8c91dac7e6ac24a261023a70eaaca44",
+      "expectedPNG_SHA256": "c410f7cf9af09f295b9f79b326b0d060eb2e8b83024847f9aa9cff4d3f201981",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p1-2-magick.png",
+        "bytes": 448,
+        "sha256": "be18c896624a778018bc1f73cdb81535f352776ae05c7d1efefcf4e03e0ab8f2",
+        "mode": 384,
+        "mtimeNS": 1793398092571065274,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/be18c896624a778018bc1f73cdb81535f352776ae05c7d1efefcf4e03e0ab8f2"
+      }
+    },
+    {
+      "file": "ii-p1-3.tif",
+      "passed": false,
+      "differingChannels": 21,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "ii-p1-3-magick.png",
+      "originalByteSHA256": "be851437b940c2a1ceef6d82dedd9e95e76e652f61481c8847b3adc70bf822bc",
+      "originalBytes": 427,
+      "inputSHA256": "444e54f7cbb927552e326dd76473592b0fa8db0b0cdb2b8e7af34feab95f37fc",
+      "expectedPNG_SHA256": "1f6e443d8ab1952109801024ac1638c4a40e26235e4d29833bed817f9287550a",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/ii-p1-3-magick.png",
+        "bytes": 427,
+        "sha256": "be851437b940c2a1ceef6d82dedd9e95e76e652f61481c8847b3adc70bf822bc",
+        "mode": 384,
+        "mtimeNS": 1793398092639869486,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/be851437b940c2a1ceef6d82dedd9e95e76e652f61481c8847b3adc70bf822bc"
+      }
+    },
+    {
+      "file": "mm-p0-1.tif",
+      "passed": false,
+      "differingChannels": 24,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p0-1-magick.png",
+      "originalByteSHA256": "7a101bdbeb696f096f3628a33ca61223be73173ed7b951e2ce6d77b5c8fd440f",
+      "originalBytes": 426,
+      "inputSHA256": "ed5229002ba8d7667492e09bb9e8190cda473044c94ed4f98c54ef445c18d433",
+      "expectedPNG_SHA256": "894384b4b6757e9adb2eafcb06a802aa03a152cb5388808bb743b171e2df69c7",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p0-1-magick.png",
+        "bytes": 426,
+        "sha256": "7a101bdbeb696f096f3628a33ca61223be73173ed7b951e2ce6d77b5c8fd440f",
+        "mode": 384,
+        "mtimeNS": 1793398093094130815,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/7a101bdbeb696f096f3628a33ca61223be73173ed7b951e2ce6d77b5c8fd440f"
+      }
+    },
+    {
+      "file": "mm-p0-2.tif",
+      "passed": false,
+      "differingChannels": 48,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p0-2-magick.png",
+      "originalByteSHA256": "8db95d20c48c32968b1884454f05800cc40acb2e9f155c67b232f4d4af9fc909",
+      "originalBytes": 448,
+      "inputSHA256": "71d8ddfd09a6a51455b4ca3cdeaf6ad6025155a91490f202641cf83effc5d29a",
+      "expectedPNG_SHA256": "c410f7cf9af09f295b9f79b326b0d060eb2e8b83024847f9aa9cff4d3f201981",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p0-2-magick.png",
+        "bytes": 448,
+        "sha256": "8db95d20c48c32968b1884454f05800cc40acb2e9f155c67b232f4d4af9fc909",
+        "mode": 384,
+        "mtimeNS": 1793398093159519623,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/8db95d20c48c32968b1884454f05800cc40acb2e9f155c67b232f4d4af9fc909"
+      }
+    },
+    {
+      "file": "mm-p0-3.tif",
+      "passed": false,
+      "differingChannels": 21,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p0-3-magick.png",
+      "originalByteSHA256": "0d95a7c6b8da1a5ec0a55d72dd7d724e7637da07a4c221676eb8d61c39f85ac4",
+      "originalBytes": 427,
+      "inputSHA256": "046393382f95d4e92dce18cdaf9dbe2c803081d3e8c88486fcad3ed145887bf8",
+      "expectedPNG_SHA256": "1f6e443d8ab1952109801024ac1638c4a40e26235e4d29833bed817f9287550a",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p0-3-magick.png",
+        "bytes": 427,
+        "sha256": "0d95a7c6b8da1a5ec0a55d72dd7d724e7637da07a4c221676eb8d61c39f85ac4",
+        "mode": 384,
+        "mtimeNS": 1793398093227012061,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/0d95a7c6b8da1a5ec0a55d72dd7d724e7637da07a4c221676eb8d61c39f85ac4"
+      }
+    },
+    {
+      "file": "mm-p1-1.tif",
+      "passed": false,
+      "differingChannels": 24,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p1-1-magick.png",
+      "originalByteSHA256": "39007567ba4dbaec68e1b95b965d2091bebc8b431e6641a5d0aa00320c6d1f9d",
+      "originalBytes": 426,
+      "inputSHA256": "f1166dccdc8f1cd74ed051f325e407836ab68386fc0869ed66bfeaf32395008e",
+      "expectedPNG_SHA256": "894384b4b6757e9adb2eafcb06a802aa03a152cb5388808bb743b171e2df69c7",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p1-1-magick.png",
+        "bytes": 426,
+        "sha256": "39007567ba4dbaec68e1b95b965d2091bebc8b431e6641a5d0aa00320c6d1f9d",
+        "mode": 384,
+        "mtimeNS": 1793398093366062942,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/39007567ba4dbaec68e1b95b965d2091bebc8b431e6641a5d0aa00320c6d1f9d"
+      }
+    },
+    {
+      "file": "mm-p1-2.tif",
+      "passed": false,
+      "differingChannels": 48,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p1-2-magick.png",
+      "originalByteSHA256": "c0189d816d0de2e519e24688e8080b2513b591eafa0d8a968ed5000a662f6aea",
+      "originalBytes": 448,
+      "inputSHA256": "ea6f357ff78ee4b88c44f658125b3f99ef2fb17e2f81f39fc0b47c6edaaf1e81",
+      "expectedPNG_SHA256": "c410f7cf9af09f295b9f79b326b0d060eb2e8b83024847f9aa9cff4d3f201981",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p1-2-magick.png",
+        "bytes": 448,
+        "sha256": "c0189d816d0de2e519e24688e8080b2513b591eafa0d8a968ed5000a662f6aea",
+        "mode": 384,
+        "mtimeNS": 1793398093430361478,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/c0189d816d0de2e519e24688e8080b2513b591eafa0d8a968ed5000a662f6aea"
+      }
+    },
+    {
+      "file": "mm-p1-3.tif",
+      "passed": false,
+      "differingChannels": 21,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "mm-p1-3-magick.png",
+      "originalByteSHA256": "ae86e8720f499fa346c937edd5e5bf1777a7659360ab20bffed91f2ac2b5b9e9",
+      "originalBytes": 427,
+      "inputSHA256": "fe7b7aa4d86b057f1dbe89f06cb5350cabb2ede1c4ec393efd2c96524f427556",
+      "expectedPNG_SHA256": "1f6e443d8ab1952109801024ac1638c4a40e26235e4d29833bed817f9287550a",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/mm-p1-3-magick.png",
+        "bytes": 427,
+        "sha256": "ae86e8720f499fa346c937edd5e5bf1777a7659360ab20bffed91f2ac2b5b9e9",
+        "mode": 384,
+        "mtimeNS": 1793398093494348284,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/ae86e8720f499fa346c937edd5e5bf1777a7659360ab20bffed91f2ac2b5b9e9"
+      }
+    },
+    {
+      "file": "gray-ramp-p0.tif",
+      "passed": false,
+      "differingChannels": 363,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "gray-ramp-p0-magick.png",
+      "originalByteSHA256": "9e2c3c7a9b2084c053c9369b6f7615d9b1aaae27a63f387e9f2d21e8d5c5521a",
+      "originalBytes": 463,
+      "inputSHA256": "b7fc1745944f563b35fa03176eb72553224e793116686613084541d38788f7cd",
+      "expectedPNG_SHA256": "a9b51d0478ce775396cb15facda28938dfd5ad25ffa883c285d61ad875ee74aa",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/gray-ramp-p0-magick.png",
+        "bytes": 463,
+        "sha256": "9e2c3c7a9b2084c053c9369b6f7615d9b1aaae27a63f387e9f2d21e8d5c5521a",
+        "mode": 384,
+        "mtimeNS": 1793398093842850919,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/9e2c3c7a9b2084c053c9369b6f7615d9b1aaae27a63f387e9f2d21e8d5c5521a"
+      }
+    },
+    {
+      "file": "gray-ramp-p1.tif",
+      "passed": false,
+      "differingChannels": 363,
+      "maximumChannelError": 1,
+      "threshold": 0,
+      "rawOutputPreserved": "gray-ramp-p1-magick.png",
+      "originalByteSHA256": "22ed342892e3c13676ffcd2cf68a27d83dd30ab6fbaef6f6bac5a9a1d82affb6",
+      "originalBytes": 463,
+      "inputSHA256": "60c32200eebfb0bfcfeaf5bca6bdd6579d579b6a6a35ff951c738b652355d243",
+      "expectedPNG_SHA256": "a9b51d0478ce775396cb15facda28938dfd5ad25ffa883c285d61ad875ee74aa",
+      "sealed72LogicalReference": {
+        "root": "OwnedRun",
+        "path": "workflow-display/gray-ramp-p1-magick.png",
+        "bytes": 463,
+        "sha256": "22ed342892e3c13676ffcd2cf68a27d83dd30ab6fbaef6f6bac5a9a1d82affb6",
+        "mode": 384,
+        "mtimeNS": 1793398093916205668,
+        "archive": "checkpoints/increment-72/evidence.zip",
+        "entry": "increment-72/blobs/22ed342892e3c13676ffcd2cf68a27d83dd30ab6fbaef6f6bac5a9a1d82affb6"
+      }
+    }
+  ]
+}

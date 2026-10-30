@@ -288,6 +288,12 @@ tiff_sample72=restore/'artifacts/recovery-tiff-sample72';run(['python3',restore/
 ts72=read(tiff_sample72/'report.json');assert ts72['passed']and len(ts72['commands'])==len(ts72['outputs'])==9
 report.update(tiffWorkflowCalls=158,tiffExpectedRefusals=24,tiffIndependentDisplayCases=26,tiffSourceEditedMergedPages=[4,5,9],tiffNativeZeroPairs=22,tiffPDFZeroPairs=8,tiffOriginalSixteenGrayProductFailuresFixed=True,tiffMagickZeroThresholdFailuresStillFalse=14,tiffPublicSampleNineCommandsNineHashesPassed=True)
 
+tiff_quant73=restore/'artifacts/recovery-tiff-quantization73'
+run(['python3',restore/'scripts/diagnose_tiff_quantization.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',tiff_quant73],cwd=restore)
+tq73=read(tiff_quant73/'report.json');assert tq73['diagnosticsPassed']and not tq73['originalMagickPassed']and tq73['threshold']==0 and tq73['originalCases']==26 and tq73['originalMagickFailures']==14 and len(tq73['checks'])==161
+assert tq73['all14FrozenOriginalRGBABytesReproduced']and tq73['all14OriginalEncodedPNGBytesStillHashVerified']and tq73['all26PostTransferDepth8ExplainedByIntegerFloor']and not tq73['productImplementationChanged']
+report.update(tiffQuantizationDiagnosticCalls=161,tiffQuantizationOriginalFailuresStillFalse=14,tiffQuantizationOriginalCases=26,tiffQuantizationAllPostDepthFloorExplained=True,tiffQuantizationRuntimeChanged=False)
+
 a.report.parent.mkdir(parents=True,exist_ok=True)
 with a.report.open('x') as output:json.dump(report,output,indent=2);output.write('\n')
 print(json.dumps({'commit':head,'tests':705,'cleanPublishChecks':23,'packedPNGCalls':len(png64['checks']),'old50ExitCode':1,'fullVisualAcceptance':False}))
