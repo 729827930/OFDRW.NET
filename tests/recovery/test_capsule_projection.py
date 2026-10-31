@@ -73,9 +73,27 @@ class Projection(unittest.TestCase):
   with mock.patch.object(cap,'Store',Swap):
    with self.assertRaisesRegex(cap.rc.RecoveryError,'parent identity'):projection.project_point(self.store,p,[r['manifestSHA256']],parent/'next')
   self.assertEqual(list(parent.iterdir()),[])
- def test_manifest_must_be_selected_and_all_direct_payloads_explicit(self):
-  owned=self.root/'closed';owned.mkdir();(owned/'new.txt').write_bytes(b'new run bytes');r=snap.capture(self.store,self.point,[['Run',str(owned),[]]],self.store/'closed-native');point=cr.read_metadata(self.store/r['point']['path']);point['additionalEvidence']=[e for e in point['additionalEvidence']if e['sha256']==r['manifestSHA256']];p=self.store/'incomplete.json';p.write_text(json.dumps(point))
-  with self.assertRaisesRegex(cap.rc.RecoveryError,'retired direct recipe'):projection.project_point(self.store,p,[r['manifestSHA256']],self.store/'refused')
+ def test_native_transitive_payloads_retained_without_synthesizing_aliases(self):
+  owned=self.root/'closed';owned.mkdir();(owned/'new.txt').write_bytes(b'new run bytes');r=snap.capture(self.store,self.point,[['Run',str(owned),[]]],self.store/'closed-native');point=cr.read_metadata(self.store/r['point']['path']);point['additionalEvidence']=[e for e in point['additionalEvidence']if e['sha256']==r['manifestSHA256']];p=self.store/'only-root-alias.json';p.write_text(json.dumps(point));proof=projection.project_point(self.store,p,[r['manifestSHA256']],self.store/'transitive');self.assertEqual(proof['nativeRequiredNotInRootAliases'],1);new=cr.read_metadata(self.store/proof['newPoint']['path']);self.assertEqual(new['additionalEvidence'],point['additionalEvidence']);out=self.root/'transitive-native';snap.restore(self.store,new,r['manifestSHA256'],out);self.assertEqual((out/'Run/new.txt').read_bytes(),b'new run bytes')
+ def test_native_manifest_itself_must_be_an_explicit_root_alias(self):
+  owned=self.root/'closed';owned.mkdir();(owned/'new.txt').write_bytes(b'new run bytes');r=snap.capture(self.store,self.point,[['Run',str(owned),[]]],self.store/'closed-native');point=cr.read_metadata(self.store/r['point']['path']);point['additionalEvidence']=[e for e in point['additionalEvidence']if e['sha256']!=r['manifestSHA256']];p=self.store/'no-root-alias.json';p.write_text(json.dumps(point))
+  with self.assertRaisesRegex(cap.rc.RecoveryError,'Unselected'):projection.project_point(self.store,p,[r['manifestSHA256']],self.store/'refused')
   self.assertFalse((self.store/'refused').exists())
+ def test_typed_whole_retention_counts_extra_recipes_and_reuses_exact_ref(self):
+  pin=self.ext['providers'][-1];new,r=projection.project_catalog(self.store,self.ext,[self.live],self.store/'whole-retain',retain_whole=[pin]);self.assertEqual(new['providers'],self.ext['providers']);self.assertEqual(new['objects'],self.ext['objects'][:-1]);self.assertEqual(r['explicitSelectedDirectObjects'],1);self.assertEqual(r['extraWholeProviderRetentionObjects'],1);self.assertEqual(r['mixedRawBytesActuallyCopied'],0);self.assertEqual(r['retainedWholeProviderReferences'],[pin]);self.assertEqual(list((self.store/'whole-retain').glob('*.zip')),[])
+ def test_invalid_whole_refs_never_create_output(self):
+  pin=self.ext['providers'][-1]
+  for refs in[[pin,pin],[dict(pin,sha256='f'*64)],[dict(pin,bytes=True)],[dict(pin,path='../elsewhere')],'not-list']:
+   with self.assertRaises((cap.rc.RecoveryError,TypeError)):projection.project_catalog(self.store,self.ext,[self.live],self.store/'bad-whole',retain_whole=refs)
+   self.assertFalse((self.store/'bad-whole').exists())
+ def test_whole_retention_follows_both_chunks_of_cross_provider_recipe(self):
+  old_chunk,old_provider=cap.CHUNK,cap.PROVIDER
+  try:
+   cap.CHUNK=131072;cap.PROVIDER=250000;original=self.store/'tiny.zip'
+   with zipfile.ZipFile(original,'x',zipfile.ZIP_STORED)as z:z.writestr('x',b'A'*90000)
+   raw=bytes(range(256))*768;direct=self.store/'two-chunks.bin';direct.write_bytes(raw);c=cap.build(self.store,[cap.reference(self.store,original)],self.store/'split',[cap.reference(self.store,direct)]);recipe=c['objects'][0];self.assertEqual(len(recipe['chunks']),2);locations={e['sha256']:e['provider']for e in c['chunks']};self.assertEqual(len({locations[h]for h in recipe['chunks']}),2);pin=next(r for r in c['providers']if r['path']==locations[recipe['chunks'][0]]);new,proof=projection.project_catalog(self.store,c,[],self.store/'split-projection',retain_whole=[pin]);self.assertEqual(new['objects'],[recipe]);self.assertEqual(proof['extraWholeProviderRetentionObjects'],1)
+   with cap.Store(self.store,new)as resolver:
+    with resolver.direct(recipe['sha256'])as f:self.assertEqual(f.read(131072)+f.read(65536),raw)
+  finally:cap.CHUNK,cap.PROVIDER=old_chunk,old_provider
 
 if __name__=='__main__':unittest.main()
