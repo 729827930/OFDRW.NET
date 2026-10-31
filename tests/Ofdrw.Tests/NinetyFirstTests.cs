@@ -78,7 +78,7 @@ internal static class NinetyFirstTests
         using var exact=Open(source);Eq(1,exact.FindSourceTextAcrossCodes(1,All,"AB",limits:new(MaxMatches:1,MaxFragments:2,MaxWork:usage.Work,MaxOutputReservationBytes:usage.ReservedOutputBytes)).Count);Eq(usage,exact.SourceSpanSearchUsage);
         foreach(var l in new[]{new SourceSpanSearchLimits(MaxFragments:1),new(MaxWork:usage.Work-1),new(MaxOutputReservationBytes:usage.ReservedOutputBytes-1)})
         {using var bad=Open(source);Refuse(()=>bad.FindSourceTextAcrossCodes(1,All,"AB",limits:l));Eq(true,bad.SourceSpanSearchUsage.Work<=l.MaxWork);Eq(true,bad.SourceSpanSearchUsage.ReservedOutputBytes<=l.MaxOutputReservationBytes);var before=bad.SourceSpanSearchUsage;Refuse(()=>bad.FindSourceTextAcrossCodes(1,All,"AB",limits:l));Eq(true,bad.SourceSpanSearchUsage.Work>=before.Work);Eq(2L,bad.SourceSpanSearchUsage.Queries);}
-        using var matches=Open(Raw(new("ABAB",1,2,"1")));Refuse(()=>matches.FindSourceTextAcrossCodes(1,All,"AB",limits:new(MaxMatches:1)));Eq(1L,matches.SourceSpanSearchUsage.Matches);
+        using var matches=Open(Raw(new TextCode("ABAB",1,2,"1")));Refuse(()=>matches.FindSourceTextAcrossCodes(1,All,"AB",limits:new(MaxMatches:1)));Eq(1L,matches.SourceSpanSearchUsage.Matches);
         using var region=Open(source);Refuse(()=>region.FindSourceTextAcrossCodes(1,All,"AB",regionLimits:new(MaxSelectedScalars:1)));Eq(0L,region.SourceSpanSearchUsage.Matches);
         using var repeated=Open(source);for(var i=0;i<128;i++)Eq(0,repeated.FindSourceTextAcrossCodes(1,All,"Z").Count);Refuse(()=>repeated.FindSourceTextAcrossCodes(1,All,"Z"));Eq(128L,repeated.SourceSpanSearchUsage.Queries);
     }
