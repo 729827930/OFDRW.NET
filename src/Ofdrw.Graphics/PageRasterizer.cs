@@ -16,6 +16,23 @@ public static class PageRasterizer
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)
+        =>RenderCore(reader,pageNumber,width,height,documentIndex,null);
+
+    /// <summary>Ceil-sized opaque preview at an exact physical scale; fractional edge samples
+    /// outside PhysicalBox remain white. Existing native drawing limits still apply.</summary>
+    public static byte[] RenderAtPixelsPerMillimeter(OfdReader reader,int pageNumber,double pixelsPerMillimeter,int documentIndex=0)
+    {
+        ArgumentNullException.ThrowIfNull(reader);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter);
+    }
+    public static (int Width,int Height) SizeAtPixelsPerMillimeter(Box box,double pixelsPerMillimeter)
+    {
+        var x=box.Width*pixelsPerMillimeter;var y=box.Height*pixelsPerMillimeter;
+        if(!double.IsFinite(pixelsPerMillimeter)||pixelsPerMillimeter<=0||!double.IsFinite(x)||!double.IsFinite(y)||x<=0||y<=0||x>1024*1024||y>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Finite positive density and bounded physical extent required.");
+        var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
+        if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
+    }
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density)
     {
         if(width<=0||height<=0||(long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(width),"Page preview is limited to 1M pixels.");
         var tiles=new List<(int X,int Y,int Width,int Height)>();
@@ -30,7 +47,7 @@ public static class PageRasterizer
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
-        foreach(var tile in tiles)new Canvas(state,width,height,tile.X,tile.Y,tile.Width,tile.Height,pixels).Draw(result);
+        foreach(var tile in tiles)new Canvas(state,width,height,tile.X,tile.Y,tile.Width,tile.Height,pixels,density).Draw(result);
         return result;
     }
     private sealed record MaskShape(List<List<Point>> Contours,bool EvenOdd);
@@ -76,14 +93,14 @@ public static class PageRasterizer
             if(Sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("Page object limit exceeded.");
         }
     }
-    private sealed class Canvas(PageState state,int fullWidth,int fullHeight,int left,int top,int width,int height,double[] pixels)
+    private sealed class Canvas(PageState state,int fullWidth,int fullHeight,int left,int top,int width,int height,double[] pixels,double? density)
     {
         private readonly int w=width*Samples,h=height*Samples;
         private void Charge(long n=1)=>state.Charge(n);
         private void CountPoint(){if(++state.Segments>200000)throw new InvalidDataException("Flattened page segment limit exceeded.");Charge();}
         private double DeviceScale(AffineMatrix matrix)
         {
-            var sx=fullWidth*Samples/state.Box.Width;var sy=fullHeight*Samples/state.Box.Height;
+            var sx=density is{}ppm?ppm*Samples:fullWidth*Samples/state.Box.Width;var sy=density is{}ppmY?ppmY*Samples:fullHeight*Samples/state.Box.Height;
             var values=new[]{matrix.A*sx,matrix.B*sy,matrix.C*sx,matrix.D*sy};var max=values.Max(v=>Math.Abs(v));
             if(!double.IsFinite(max))throw new InvalidDataException("Stroke device scale is numerically unstable.");
             return max==0?0:max*Math.Sqrt(values.Sum(v=>Math.Pow(v/max,2)));
@@ -92,11 +109,11 @@ public static class PageRasterizer
         private Point Device(Point p)
         {
             if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Drawing coordinate limit exceeded.");
-            var x=(p.X-state.Box.X)*fullWidth*Samples/state.Box.Width-left*Samples;var y=(p.Y-state.Box.Y)*fullHeight*Samples/state.Box.Height-top*Samples;
+            var x=density is{}ppm?(p.X-state.Box.X)*ppm*Samples-left*Samples:(p.X-state.Box.X)*fullWidth*Samples/state.Box.Width-left*Samples;var y=density is{}ppmY?(p.Y-state.Box.Y)*ppmY*Samples-top*Samples:(p.Y-state.Box.Y)*fullHeight*Samples/state.Box.Height-top*Samples;
             if(!double.IsFinite(x)||!double.IsFinite(y)||Math.Abs(x)>1e12||Math.Abs(y)>1e12)throw new InvalidDataException("Device coordinate limit exceeded.");
             return new(x,y);
         }
-        private Point World(int x,int y)=>new(state.Box.X+(x+left*Samples+0.5)*state.Box.Width/(fullWidth*Samples),state.Box.Y+(y+top*Samples+0.5)*state.Box.Height/(fullHeight*Samples));
+        private Point World(int x,int y)=>density is{}ppm?new(state.Box.X+(x+left*Samples+0.5)/(ppm*Samples),state.Box.Y+(y+top*Samples+0.5)/(ppm*Samples)):new(state.Box.X+(x+left*Samples+0.5)*state.Box.Width/(fullWidth*Samples),state.Box.Y+(y+top*Samples+0.5)*state.Box.Height/(fullHeight*Samples));
         internal void Draw(byte[] result)
         {
             Array.Fill(pixels,255d,0,w*h*3);
@@ -139,6 +156,12 @@ public static class PageRasterizer
                         default:throw new NotSupportedException($"Page drawing does not support {graphic.Name}.");
                     }
                 }
+            // Ceil is storage extent, not rescaling of PhysicalBox. Discard all
+            // outside samples after composition, including exact pattern paint.
+            if(density is{}physicalPPM)
+                for(var y=0;y<h;y++)for(var x=0;x<w;x++)
+                    if(x+left*Samples+0.5>=state.Box.Width*physicalPPM*Samples||y+top*Samples+0.5>=state.Box.Height*physicalPPM*Samples)
+                    {var at=(y*w+x)*3;pixels[at]=pixels[at+1]=pixels[at+2]=255d;}
             for(var y=0;y<height;y++)for(var x=0;x<width;x++)for(var c=0;c<3;c++)
             {
                 double sum=0;for(var sy=0;sy<Samples;sy++)for(var sx=0;sx<Samples;sx++)sum+=pixels[((y*Samples+sy)*w+x*Samples+sx)*3+c];
@@ -341,7 +364,7 @@ public static class PageRasterizer
             {
                 if(!state.Patterns.TryGetValue((owner!,pattern),out exact))
                 {
-                    exact=new(pattern.Definition,owner!,state.Box,state.ApplicationBox,fullWidth,fullHeight,state.Charge);
+                    exact=new(pattern.Definition,owner!,state.Box,state.ApplicationBox,fullWidth,fullHeight,state.Charge,density);
                     if(exact.StorageBytes>4*1024*1024-state.PatternBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");
                     state.PatternBytes+=exact.StorageBytes;state.Patterns.Add((owner!,pattern),exact);
                 }

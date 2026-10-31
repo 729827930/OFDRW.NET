@@ -51,9 +51,9 @@ internal sealed class ExactPatternSampler
         private readonly Action<long> charge;
         internal long StorageBytes{get;}
         internal long Work{get;}
-        internal Frame(IReadOnlyList<Point[]> paths,bool rule,M m,Box page,int fullWidth,int fullHeight,Action<long> charge,TilingPattern? pattern=null)
+        internal Frame(IReadOnlyList<Point[]> paths,bool rule,M m,Box page,int fullWidth,int fullHeight,Action<long> charge,TilingPattern? pattern=null,double? density=null)
         {
-            this.charge=charge;var det=m.A*m.D-m.B*m.C;var x0=R.Of(page.X)+R.Of(page.Width)/new R((BigInteger)fullWidth*16,1);var y0=R.Of(page.Y)+R.Of(page.Height)/new R((BigInteger)fullHeight*16,1);var dx=R.Of(page.Width)/new R((BigInteger)fullWidth*8,1);var dy=R.Of(page.Height)/new R((BigInteger)fullHeight*8,1);
+            this.charge=charge;var det=m.A*m.D-m.B*m.C;var dx=density is{}ppm?new R(1,8)/R.Of(ppm):R.Of(page.Width)/new R((BigInteger)fullWidth*8,1);var dy=density is{}ppmY?new R(1,8)/R.Of(ppmY):R.Of(page.Height)/new R((BigInteger)fullHeight*8,1);var x0=R.Of(page.X)+dx/new R(2,1);var y0=R.Of(page.Y)+dy/new R(2,1);
             var coefficients=new[]{m.D*dx/det,(0-m.C)*dy/det,(m.D*(x0-m.E)-m.C*(y0-m.F))/det,(0-m.B)*dx/det,m.A*dy/det,(m.A*(y0-m.F)-m.B*(x0-m.E))/det};
             var points=paths.Select(p=>p.Select(v=>(X:R.Of(v.X),Y:R.Of(v.Y))).ToArray()).ToArray();var dimensions=pattern==null?new R[]{0,0,0,0}:new[]{R.Of(pattern.Width),R.Of(pattern.Height),R.Of(pattern.XStep),R.Of(pattern.YStep)};
             var values=coefficients.Concat(dimensions).Concat(points.SelectMany(p=>p).SelectMany(p=>new[]{p.X,p.Y})).ToArray();BigInteger denominator=1;
@@ -76,11 +76,11 @@ internal sealed class ExactPatternSampler
         if(data.Commands.Count>4096||data.Commands.Any(c=>c.Operator is not("M"or"S"or"L"or"C")))return null;
         var contours=new List<Point[]>();var current=new List<Point>();var closed=false;foreach(var c in data.Commands){if(c.Operator is"M"or"S"){if(current.Count>0)contours.Add(current.ToArray());current.Clear();closed=false;}else if(closed)return null;if(c.Operator=="C")closed=true;else current.Add(new(c.Operands[0],c.Operands[1]));}if(current.Count>0)contours.Add(current.ToArray());return contours.ToArray();
     }
-    internal ExactPatternSampler(TilingPattern pattern,GraphicObject graphic,Box page,Box? application,int fullWidth,int fullHeight,Action<long> charge)
+    internal ExactPatternSampler(TilingPattern pattern,GraphicObject graphic,Box page,Box? application,int fullWidth,int fullHeight,Action<long> charge,double? density=null)
     {
         var box=graphic.Boundary!.Value;var owner=M.Of(graphic.Style.Transform??AffineMatrix.Identity);var placement=M.Move(box.X,box.Y);var world=owner.Then(placement);
         var cellWorld=M.Of(pattern.Transform).Then(owner).Then(placement);
-        var cellPoints=Straight(pattern.Polygon)!;cell=new(cellPoints,pattern.EvenOdd,cellWorld,page,fullWidth,fullHeight,charge,pattern);StorageBytes=cell.StorageBytes;WorkPerSample=cell.Work;charge(StorageBytes);
+        var cellPoints=Straight(pattern.Polygon)!;cell=new(cellPoints,pattern.EvenOdd,cellWorld,page,fullWidth,fullHeight,charge,pattern,density);StorageBytes=cell.StorageBytes;WorkPerSample=cell.Work;charge(StorageBytes);
         var own=Straight(graphic.Path!);var definitions=new List<(Point[][] Points,bool Rule,M Matrix,int Group)>();var vertexCount=own?.Sum(p=>p.Length)??0;var set=graphic.Style.Clips;
         if(own==null||vertexCount>2048)return;
         if(set!=null)
@@ -97,9 +97,9 @@ internal sealed class ExactPatternSampler
                 groupIndex++;
             }
         }
-        Frame Make(Point[][] points,bool rule,M m){var f=new Frame(points,rule,m,page,fullWidth,fullHeight,charge);if(f.StorageBytes>4*1024*1024-StorageBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");charge(f.StorageBytes);StorageBytes+=f.StorageBytes;WorkPerSample+=f.Work;return f;}
+        Frame Make(Point[][] points,bool rule,M m){var f=new Frame(points,rule,m,page,fullWidth,fullHeight,charge,density:density);if(f.StorageBytes>4*1024*1024-StorageBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");charge(f.StorageBytes);StorageBytes+=f.StorageBytes;WorkPerSample+=f.Work;return f;}
         path=Make(own,((string?)graphic.ToXml().Attribute("Rule")??"NonZero")=="Even-Odd",world);groups=definitions.GroupBy(v=>v.Group).Select(g=>g.Select(v=>Make(v.Points,v.Rule,v.Matrix)).ToArray()).ToArray();
-        var sx=R.Of(page.Width)/new R((BigInteger)fullWidth*8,1);var sy=R.Of(page.Height)/new R((BigInteger)fullHeight*8,1);var half=new R(1,2);
+        var sx=density is{}ppm?new R(1,8)/R.Of(ppm):R.Of(page.Width)/new R((BigInteger)fullWidth*8,1);var sy=density is{}ppmY?new R(1,8)/R.Of(ppmY):R.Of(page.Height)/new R((BigInteger)fullHeight*8,1);var half=new R(1,2);
         (int Lo,int Hi) Bound(double start,double size,double origin,R step,int max)=>(((R.Of(start)-R.Of(origin))/step-half).CeilClamped(max),((R.Of(start)+R.Of(size)-R.Of(origin))/step-half).CeilClamped(max));
         (Left,Right)=Bound(box.X,box.Width,page.X,sx,fullWidth*8);(Top,Bottom)=Bound(box.Y,box.Height,page.Y,sy,fullHeight*8);
         if(application is{}app){var (l,r)=Bound(app.X,app.Width,page.X,sx,fullWidth*8);var (t,b)=Bound(app.Y,app.Height,page.Y,sy,fullHeight*8);Left=Math.Max(Left,l);Right=Math.Min(Right,r);Top=Math.Max(Top,t);Bottom=Math.Min(Bottom,b);}

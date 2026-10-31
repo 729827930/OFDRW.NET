@@ -13430,9 +13430,23 @@
           "name": "CanvasImageExporter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/CanvasPngExporter.cs;src/Ofdrw.Graphics/PageRasterizer.cs;src/Ofdrw.Writer/PngEncoder.cs;samples/Ofdrw.Cli/PngExportCommands.cs",
+      "notes": "Increment86: bounded stateless CanvasPngExporter builds opaque RGB8 PNG pages at physical PPM, ceil extents without stretch, Physical/ApplicationBox clipping, exact quarter-turn pixel permutation, pHYs, immutable metadata/owned bytes, ordered repeated selections and safe PAGE/SEQUENCE names. PNG ZIP+manifest is an explicit adaptation, defaultPPM2 rather than15; invalid pages/colliding PAGE names strictly refuse rather than skip/overwrite. Native1M/page,32occurrences,4Mtotal,32MiB encoded output and existing work budgets; staged no-overwrite output and caller reader/stream ownership. No transparent/custom backgrounds, JPEG/BMP encoding, arbitrary filename pattern, unlimited pixels, complete mutable API or module parity.",
+      "target_symbols": [
+        "CanvasPngExporter.Build",
+        "CanvasPngExporter.WriteArchive",
+        "PageRasterizer.RenderAtPixelsPerMillimeter"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightySixthTests.cs",
+        "scripts/acceptance_png_export.py",
+        "scripts/replay_png_export_sample.py",
+        "samples/documents/png-export/replay.json",
+        "docs/INCREMENT-86.md",
+        "docs/verification/increment-86-original-java.json"
+      ],
+      "remaining_scope": "Full upstream options/API/background/formats/legacy ImageExporter and renderer equivalence remain pending. Exact Java exporter source metadata executed on additional canonical directory control; original nonstandard Doc/ directory ClassCastException retained. Not a Java pixel/GUI or cross-platform pass."
     },
     {
       "module": "ofdrw-converter",
@@ -13481,9 +13495,22 @@
           "name": "ImageInfo"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/CanvasPngExporter.cs;src/Ofdrw.Graphics/PageRasterizer.cs;src/Ofdrw.Writer/PngEncoder.cs;samples/Ofdrw.Cli/PngExportCommands.cs",
+      "notes": "Increment86: bounded stateless CanvasPngExporter builds opaque RGB8 PNG pages at physical PPM, ceil extents without stretch, Physical/ApplicationBox clipping, exact quarter-turn pixel permutation, pHYs, immutable metadata/owned bytes, ordered repeated selections and safe PAGE/SEQUENCE names. PNG ZIP+manifest is an explicit adaptation, defaultPPM2 rather than15; invalid pages/colliding PAGE names strictly refuse rather than skip/overwrite. Native1M/page,32occurrences,4Mtotal,32MiB encoded output and existing work budgets; staged no-overwrite output and caller reader/stream ownership. No transparent/custom backgrounds, JPEG/BMP encoding, arbitrary filename pattern, unlimited pixels, complete mutable API or module parity.",
+      "target_symbols": [
+        "PngPageInfo",
+        "ExportedPngPage.Info"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightySixthTests.cs",
+        "scripts/acceptance_png_export.py",
+        "scripts/replay_png_export_sample.py",
+        "samples/documents/png-export/replay.json",
+        "docs/INCREMENT-86.md",
+        "docs/verification/increment-86-original-java.json"
+      ],
+      "remaining_scope": "Full upstream options/API/background/formats/legacy ImageExporter and renderer equivalence remain pending. Exact Java exporter source metadata executed on additional canonical directory control; original nonstandard Doc/ directory ClassCastException retained. Not a Java pixel/GUI or cross-platform pass."
     },
     {
       "module": "ofdrw-converter",
@@ -13498,9 +13525,21 @@
           "name": "IndexBase"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/CanvasPngExporter.cs;src/Ofdrw.Graphics/PageRasterizer.cs;src/Ofdrw.Writer/PngEncoder.cs;samples/Ofdrw.Cli/PngExportCommands.cs",
+      "notes": "Increment86: bounded stateless CanvasPngExporter builds opaque RGB8 PNG pages at physical PPM, ceil extents without stretch, Physical/ApplicationBox clipping, exact quarter-turn pixel permutation, pHYs, immutable metadata/owned bytes, ordered repeated selections and safe PAGE/SEQUENCE names. PNG ZIP+manifest is an explicit adaptation, defaultPPM2 rather than15; invalid pages/colliding PAGE names strictly refuse rather than skip/overwrite. Native1M/page,32occurrences,4Mtotal,32MiB encoded output and existing work budgets; staged no-overwrite output and caller reader/stream ownership. No transparent/custom backgrounds, JPEG/BMP encoding, arbitrary filename pattern, unlimited pixels, complete mutable API or module parity.",
+      "target_symbols": [
+        "ImageIndexBase"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightySixthTests.cs",
+        "scripts/acceptance_png_export.py",
+        "scripts/replay_png_export_sample.py",
+        "samples/documents/png-export/replay.json",
+        "docs/INCREMENT-86.md",
+        "docs/verification/increment-86-original-java.json"
+      ],
+      "remaining_scope": "Full upstream options/API/background/formats/legacy ImageExporter and renderer equivalence remain pending. Exact Java exporter source metadata executed on additional canonical directory control; original nonstandard Doc/ directory ClassCastException retained. Not a Java pixel/GUI or cross-platform pass."
     },
     {
       "module": "ofdrw-converter",

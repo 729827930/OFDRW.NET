@@ -9,7 +9,10 @@ public static class PngEncoder
 {
     public static byte[] EncodeRgb(int width, int height, ReadOnlySpan<byte> pixels) => Encode(width,height,pixels,3);
     public static byte[] EncodeRgba(int width, int height, ReadOnlySpan<byte> pixels) => Encode(width,height,pixels,4);
-    private static byte[] Encode(int width, int height, ReadOnlySpan<byte> pixels, int channels)
+    /// <summary>RGB8 with isotropic pHYs density in pixels per metre (unit=1).</summary>
+    public static byte[] EncodeRgb(int width,int height,ReadOnlySpan<byte> pixels,uint pixelsPerMeter)
+    {if(pixelsPerMeter==0)throw new ArgumentOutOfRangeException(nameof(pixelsPerMeter));return Encode(width,height,pixels,3,pixelsPerMeter);}
+    private static byte[] Encode(int width, int height, ReadOnlySpan<byte> pixels, int channels,uint? pixelsPerMeter=null)
     {
         if (width <= 0 || height <= 0 || (long)width * height > 16 * 1024 * 1024)
             throw new ArgumentOutOfRangeException(nameof(width), "PNG dimensions must be positive and at most 16M pixels.");
@@ -21,6 +24,10 @@ public static class PngEncoder
         BinaryPrimitives.WriteUInt32BigEndian(header.AsSpan(4), (uint)height);
         header[8] = 8; header[9] = channels==3?(byte)2:(byte)6; // 8 bits per channel, truecolor RGB.
         Chunk(output, "IHDR", header);
+        if(pixelsPerMeter is{}density)
+        {
+            Span<byte> physical=stackalloc byte[9];BinaryPrimitives.WriteUInt32BigEndian(physical,density);BinaryPrimitives.WriteUInt32BigEndian(physical[4..],density);physical[8]=1;Chunk(output,"pHYs",physical);
+        }
         using var data = new MemoryStream();
         using (var zlib = new ZLibStream(data, CompressionLevel.Optimal, true))
             for (var row = 0; row < height; row++)
