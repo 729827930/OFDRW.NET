@@ -1,0 +1,27 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstreamPath": "ofdrw-reader/src/main/java/org/ofdrw/reader/keyword/KeywordExtractor.java",
+  "upstreamFileSHA256": "6d10b9b90179e97117d590bac266c3d4a5f82b85e5f8c2ce52851d616d266865",
+  "license": "MIT; root LICENSE retained",
+  "exactMethods": [
+    {
+      "name": "checkPostfixMatch",
+      "sha256": "b50e2c5864f630fb5023297ab4138f4064dff03ddc19e98f538acbedb8c57d0e"
+    },
+    {
+      "name": "searchNextText",
+      "sha256": "c93177008371c89b79d8529ee2a560a876a35c6d888d0a9cd3798d0c4770e88d"
+    },
+    {
+      "name": "addPrefixBreakTextCodeList",
+      "sha256": "8e4325ec057ce56342da4eb5a5957563344ceff132114e0d32bbb447638db4bd"
+    },
+    {
+      "name": "addPostfixBreakTextCodeList",
+      "sha256": "c6864684299f615822d312e998e0a2de52d2c4775d5995afcc3395992ff882f2"
+    }
+  ],
+  "outerMatchingLoopSHA256": "e114b89535b70e36f8bbb0a7bfcdf0c03652add835ae6f9d98f2fc9acf174e80",
+  "adapterAndCollector": "Owned test-only projection; no AWT/box/API parity claim",
+  "noJavaProductRuntimeDependency": true
+}

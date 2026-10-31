@@ -39,7 +39,7 @@ public sealed partial class OfdReader
     /// adjacency inference. Every matched scalar baseline must be inside the half-open region,
     /// after matching priority is resolved. Source text can be hidden/clipped. Not font/glyph
     /// boxes, visible ink, reading-order reconstruction, OCR, redaction or Java AWT parity.
-    /// Invalid long suffixes safely do not match instead of reproducing Java's indexing error.
+    /// Longer suffixes cannot be keyword prefixes and return no match without indexing beyond it.
     /// Extraction and search quotas both charge failed calls.</summary>
     public IReadOnlyList<SourceSpanMatch> FindSourceTextAcrossCodes(int pageNumber, Box region, string keyword,
         int documentIndex = 0, bool includeTemplatesAndComposites = false,

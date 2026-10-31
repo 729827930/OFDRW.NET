@@ -33,8 +33,9 @@ internal static class SourceSearchCommands
             var output = JsonSerializer.SerializeToUtf8Bytes(new
             {
                 Page = page, Document = doc, Region = box, Keyword = args[7],
-                Scope = "Contained-first, otherwise prefix/last-suffix source TextCode joining within one page; fragments retain local Unicode offsets and baseline identities; no glyph boxes, OCR or redaction",
+                Scope = "Contained matches first, otherwise prefix/last-suffix source TextCode joining within one page; fragments retain local Unicode offsets and baseline identities; no glyph boxes, OCR or redaction",
                 IncludeTemplatesAndComposites = expanded, AnnotationsIncluded = false,
+                SignatureState = "NOT_VERIFIED",
                 Matches = spans, SearchUsage = reader.SourceSpanSearchUsage, RegionUsage = reader.TextRegionUsage
             }, new JsonSerializerOptions { WriteIndented = true });
             if (output.Length > 2 * 1024 * 1024) throw new InvalidDataException("Source span search JSON output exceeds2MiB.");
