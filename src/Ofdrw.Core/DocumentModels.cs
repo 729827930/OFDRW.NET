@@ -89,6 +89,8 @@ public sealed class OfdDocument
     public IReadOnlyList<string> DocumentResources { get; }
     public string? Annotations { get; }
     public string? Attachments { get; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? CustomTags { get; init; }
     public OfdNavigation Navigation { get; }
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public OfdPermissions? Permissions { get; init; }
@@ -140,7 +142,8 @@ public sealed class OfdDocument
         OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation)))),
         Navigation.ToElements(),
         Annotations is null ? null : OfdXml.Element("Annotations", Annotations),
-        Attachments is null ? null : OfdXml.Element("Attachments", Attachments)));
+        Attachments is null ? null : OfdXml.Element("Attachments", Attachments),
+        CustomTags is null ? null : OfdXml.Element("CustomTags", CustomTags)));
 
     public static OfdDocument Parse(XDocument xml)
     {
@@ -158,6 +161,11 @@ public sealed class OfdDocument
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
             common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
             (string?)root.Element(OfdXml.Namespace + "Annotations"),
-            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml)){Permissions=OfdPermissions.ParseDocument(root),ViewPreferences=OfdViewPreferences.ParseDocument(root)};
+            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml)){Permissions=OfdPermissions.ParseDocument(root),ViewPreferences=OfdViewPreferences.ParseDocument(root),CustomTags=CustomTagPointer(root)};
+    }
+    private static string? CustomTagPointer(XElement root)
+    {
+        var pointers=root.Elements().Where(e=>e.Name.LocalName=="CustomTags").ToArray();if(pointers.Length>1)throw new InvalidDataException("Duplicate document CustomTags pointer.");if(pointers.Length==0)return null;if(pointers[0].Name!=OfdXml.Namespace+"CustomTags")throw new NotSupportedException("Foreign CustomTags pointer namespace.");
+        var p=pointers[0];if(p.HasElements||p.Attributes().Any(a=>!a.IsNamespaceDeclaration))throw new NotSupportedException("Unsupported document CustomTags pointer.");var value=p.Value.Trim(' ','\t','\r','\n');if(value.Length is <1 or >1024)throw new InvalidDataException("CustomTags pointer length outside limits.");return value;
     }
 }

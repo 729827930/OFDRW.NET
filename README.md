@@ -330,3 +330,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 
 Increment81 adds bounded atomic exact TextCode maps for selected original-host pages, preserves unmatched XML spacing, refuses unsupported glyph/fallback/reflow semantics, and explicitly emits only the selected input document. [Chinese reproducible sample](samples/documents/text-maps/README.md), [scope and evidence](docs/INCREMENT-81.md). 14 modules0Complete/8Partial/6Pending;570main Java source mappings161Partial/409Pending/0Complete. These are not completion percentages; old visual failures and NOT_VERIFIED digest boundaries remain.
+
+
+Increment82 adds bounded detached custom XML catalogs and explicit PDF embedded-file preservation. No XSD execution/validation, automatic external access, opaque ID rebinding, PDF structure-tag or signature-validity claim. [Chinese reproducible sample](samples/documents/custom-tags/README.md), [scope/evidence](docs/INCREMENT-82.md).14modules0Complete/8Partial/6Pending;570main Java source mappings163Partial/407Pending/0Complete, not completion percentage.

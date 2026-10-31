@@ -4005,9 +4005,18 @@
           "name": "CustomTag"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/CustomTags.cs;src/Ofdrw.Reader/CustomTags.cs;src/Ofdrw.Tool/OfdCustomTagsEditor.cs;src/Ofdrw.Converter/PdfAttachments.cs",
+      "notes": "Increment82: bounded ordered detached XML catalogs with repeated TypeID labels, immutable metadata/raw XML, secure read/surgical unsigned edit and explicit PDF EmbeddedFile preservation. No XSD validation/external resolve/ID rebinding/PDF structure tagging or full mutable API parity.",
+      "target_symbols": [
+        "OfdCustomTag"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightySecondTests.cs",
+        "scripts/acceptance_custom_tags.py",
+        "docs/INCREMENT-82.md"
+      ],
+      "remaining_scope": "Complete mutable API, general business schema interpretation, external schemas, opaque ID rebinding through page transformations and full validation remain pending."
     },
     {
       "module": "ofdrw-core",
@@ -4022,9 +4031,18 @@
           "name": "CustomTags"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/CustomTags.cs;src/Ofdrw.Reader/CustomTags.cs;src/Ofdrw.Tool/OfdCustomTagsEditor.cs;src/Ofdrw.Converter/PdfAttachments.cs",
+      "notes": "Increment82: bounded ordered detached XML catalogs with repeated TypeID labels, immutable metadata/raw XML, secure read/surgical unsigned edit and explicit PDF EmbeddedFile preservation. No XSD validation/external resolve/ID rebinding/PDF structure tagging or full mutable API parity.",
+      "target_symbols": [
+        "OfdCustomTags"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightySecondTests.cs",
+        "scripts/acceptance_custom_tags.py",
+        "docs/INCREMENT-82.md"
+      ],
+      "remaining_scope": "Complete mutable API, general business schema interpretation, external schemas, opaque ID rebinding through page transformations and full validation remain pending."
     },
     {
       "module": "ofdrw-core",

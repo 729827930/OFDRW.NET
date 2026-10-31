@@ -7,13 +7,24 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
+public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAttachments=false,bool EmbedCustomTags=false);
+
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
 /// searchable text layer, paths/strokes and PNG/JPEG/BMP/GIF images.
 /// Unsupported visual/document features fail before an output stream/file is written. Not PDF/A or full OFD parity.</summary>
 public static class PdfExporter
 {
     private const double PointsPerMm=72d/25.4;
-    public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments).Build(documentIndex);
+    public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
+    public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags).Build(documentIndex);}
+    public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
+    {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
+    public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
+    {
+        var target=Path.GetFullPath(path);if(File.Exists(target))throw new IOException("PDF target already exists.");var bytes=BuildWithOptions(reader,options,documentIndex);var temporary=Path.Combine(Path.GetDirectoryName(target)!,".ofdrw-pdf-"+Guid.NewGuid().ToString("N")+".tmp");
+        try{using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))file.Write(bytes);File.Move(temporary,target,false);}finally{if(File.Exists(temporary))File.Delete(temporary);}
+    }
     public static void Write(OfdReader reader,Stream output,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false)
     {
         ArgumentNullException.ThrowIfNull(output);var bytes=Build(reader,documentIndex,flattenAnnotations,embedAttachments);output.Write(bytes);
@@ -48,6 +59,7 @@ public static class PdfExporter
         private readonly OfdReader reader;
         private readonly bool flattenAnnotations;
         private readonly bool embedAttachments;
+        private readonly bool embedCustomTags;
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly PdfAttachments attachments;
@@ -65,7 +77,7 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments){this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);links=new(file,reader,navigation);}
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags){this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);links=new(file,reader,navigation);}
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
         {
@@ -143,8 +155,10 @@ public static class PdfExporter
             if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
-            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
+            if(root.Element(OfdXml.Namespace+"CustomTags")!=null&&!embedCustomTags)throw new NotSupportedException("PDF custom XML requires explicit EmbedCustomTags consent; no business XML is silently discarded.");
+            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":"")+(embedCustomTags?" CustomTags":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
+            if(embedCustomTags)attachments.AddCustomTags(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
             var tree=root.Element(OfdXml.Namespace+"Pages")??throw new InvalidDataException("Missing Pages.");Check(tree,"","Page");foreach(var page in tree.Elements())Check(page,"ID BaseLoc","");

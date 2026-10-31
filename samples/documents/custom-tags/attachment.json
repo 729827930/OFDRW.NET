@@ -1,0 +1,11 @@
+{
+  "Operations": [
+    {
+      "Action": "add",
+      "Id": "owned-note",
+      "Name": "中文说明.bin",
+      "Payload": 0,
+      "Format": "application/octet-stream"
+    }
+  ]
+}

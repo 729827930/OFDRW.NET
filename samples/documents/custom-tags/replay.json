@@ -1,0 +1,172 @@
+{
+  "commands": [
+    {
+      "args": [
+        "edit-attachments",
+        "$sample/attachment.json",
+        "$work/with-attachment.ofd",
+        "$sample/source.ofd",
+        "$sample/note.bin"
+      ]
+    },
+    {
+      "args": [
+        "edit-custom-tags",
+        "$sample/create.json",
+        "$work/tagged.ofd",
+        "$work/with-attachment.ofd",
+        "$sample/data.xml",
+        "$sample/schema.xml"
+      ]
+    },
+    {
+      "args": [
+        "inspect-custom-tags",
+        "$work/tagged.ofd"
+      ],
+      "stdout": "tagged-info.json"
+    },
+    {
+      "args": [
+        "edit-custom-tags",
+        "$sample/update.json",
+        "$work/updated.ofd",
+        "$work/tagged.ofd",
+        "$sample/data.xml",
+        "$sample/schema.xml",
+        "$sample/extra.xml"
+      ]
+    },
+    {
+      "args": [
+        "extract-custom-tag",
+        "$work/updated.ofd",
+        "3",
+        "$work/extracted-extra.xml"
+      ]
+    },
+    {
+      "args": [
+        "extract-custom-tag",
+        "$work/tagged.ofd",
+        "1",
+        "$work/extracted-schema.xml",
+        "--schema"
+      ]
+    },
+    {
+      "args": [
+        "edit-custom-tags",
+        "$sample/clear.json",
+        "$work/cleared.ofd",
+        "$work/updated.ofd"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/pages.json",
+        "$work/edited.ofd",
+        "$work/cleared.ofd"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$sample/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/tagged.ofd",
+        "$work/tagged.pdf",
+        "--embed-attachments",
+        "--embed-custom-tags"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/updated.ofd",
+        "$work/updated.pdf",
+        "--embed-attachments",
+        "--embed-custom-tags"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf",
+        "--embed-attachments"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf",
+        "--embed-attachments"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/tagged.ofd",
+        "1",
+        "400",
+        "320",
+        "$work/tagged-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "5",
+        "400",
+        "320",
+        "$work/merged-preview.png"
+      ]
+    }
+  ],
+  "inputs": {
+    "source.ofd": "2f1d33ca5cd17021bfec1744520ec07cc9fca930cfddeee2ed12800dab2966be",
+    "data.xml": "58c8fe7a23dd2260c2ef3886d9e77b1198c4c6facedbca0097db3966aefa6c12",
+    "schema.xml": "ed97509e1985c972e23fe696b0514ac942288157b95b1215f6fa3bff95910c16",
+    "extra.xml": "86751cc6a50909c64fe654bb5aeba06304fe7ef15c50bfaead0f642316061b1f",
+    "note.bin": "88d3c2939ee75a533713ceeea60a1655ef808b256e1c4febc1820e048e15a620",
+    "attachment.json": "0032a5671e3e9ae88243933125d8939a8792da2a8b3ab4488087cef176a3cd79",
+    "create.json": "f30c5c0df9d56a334dd9534d91a3a9e1cb2523b23c703b1ec7b0cf4c9f8c9fa3",
+    "update.json": "9b626341dfd802b89fe5a8f844bc0327e5a93a6ffca51eb2b05e7c8275d8974b",
+    "clear.json": "364b37738032a28a72829f4d2192b70bd9353c9ee8dddfc5b70c2785f995d6ac",
+    "pages.json": "44d7998470f548546dbb5dbbebd52f110ea96040774ad6c67d88228d1b427497"
+  },
+  "outputs": {
+    "with-attachment.ofd": "c758af8c37d976fe8a014a79e11b34e6b5e033453e20f440d8a738e9c786c3f2",
+    "tagged.ofd": "719310bab54a094b81cb77c7637768e4e271f51b708d422391fc1a0a24d13554",
+    "tagged-info.json": "07d9e8e635c178239b16a95c594162b175d8959d5898cfcb65c796c41bf88aa0",
+    "updated.ofd": "0512dc1caa00f78a31611b31c29c4428838961996636c96e306e14007fd4e9b8",
+    "extracted-extra.xml": "86751cc6a50909c64fe654bb5aeba06304fe7ef15c50bfaead0f642316061b1f",
+    "extracted-schema.xml": "ed97509e1985c972e23fe696b0514ac942288157b95b1215f6fa3bff95910c16",
+    "cleared.ofd": "ce4761a41ccba8800b388559b2770d6445e74da55308943c74efe9a4187a4307",
+    "edited.ofd": "8938d655c976b9b9d90e6a9129d09d1cc3f552a87769a264449dd3be4b2ebb8b",
+    "merged.ofd": "4ac08e66afa687d2d291988d338729c20f61ff3fe6536632bb584f06ba2f08c5",
+    "tagged.pdf": "bbd74ea1a37f5e84c4bfd602ec69dbbed2bde3673aeb3c78e1842e6f86d61db9",
+    "updated.pdf": "bdabf30cff56a13b881569d81bb3d2c6c6f1b28b2f24c9a18fa928e02dc98db3",
+    "edited.pdf": "59b5c7516bd4dfac9f9270a6242e138e4b533860f3e9e21d601b235e8c5cf786",
+    "merged.pdf": "1ad65a268c0628850f600ebc0fe4b66c923240980845a5c9064293f546700038",
+    "tagged-preview.png": "e3495547d23e3ad5597a098ffe0ebf47e2761dcd88a40e047a892c90330ad0cd",
+    "merged-preview.png": "f35d5992eb0de0aa8ec5aff5ae01b4f4e721fd149f3274f2dc727f27e829a1b2"
+  },
+  "expectedPages": {
+    "tagged": 2,
+    "updated": 2,
+    "edited": 3,
+    "merged": 5
+  },
+  "scope": "raw detached XML and ordinary attachment preservation; no schema execution/validation or PDF ID/structure-tag binding"
+}
