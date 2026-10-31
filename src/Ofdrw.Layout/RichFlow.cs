@@ -9,6 +9,12 @@ namespace Ofdrw.Layout;
 /// this follows the selected upstream Span/TxtGlyph advance convention.</summary>
 public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0)
 {
+    /// <summary>Explicit non-rendering inline placeholder, finite0.001..5000mm. Text must be empty;
+    /// LetterSpacing/Underline are refused. Atomic width participates in wrapping and
+    /// alignment without adding source Unicode, output glyphs or text objects. The
+    /// existing resolved font/size line metrics still apply. Null preserves ordinary text.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public double? PlaceholderWidth {get;init;}
     /// <summary>Keep each explicit hard-line fragment together. A fragment that cannot fit
     /// is refused, never omitted. Separate spans remain separate wrapping units.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
@@ -23,7 +29,7 @@ public sealed record FlowUnderline(double Offset=1.2,double Width=0);
 
 public sealed partial class FlowDocument
 {
-    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline,bool Integrity);
+    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline,bool Integrity,double? PlaceholderWidth);
     private sealed record RichSpan(string Text,SpanStyle Style);
     private sealed record RichParagraph(RichSpan[] Spans,ParagraphStyle Style):Block;
     private sealed record RichRun(string Text,SpanStyle Style,double Offset,double Width,IReadOnlyList<double> Advances);
@@ -49,6 +55,7 @@ public sealed partial class FlowDocument
             var resolved=style with{Font=span.Font??style.Font,Size=span.Size??style.Size};Style(resolved);
             if(!double.IsFinite(span.LetterSpacing)||span.LetterSpacing is <0 or >100)throw new ArgumentOutOfRangeException(nameof(spans),"Flow letter spacing must be finite0..100mm.");
             if(span.Underline is{}u&&(!double.IsFinite(u.Offset)||!double.IsFinite(u.Width)||u.Offset is <-100 or >100||u.Width<0||u.Width>100||u.Width!=0&&u.Width<.001))throw new ArgumentOutOfRangeException(nameof(spans),"Flow underline offset must be finite-100..100mm; width must be0(auto) or0.001..100mm.");
+            if(span.PlaceholderWidth is{}hold&&(!double.IsFinite(hold)||hold<.001||hold>5000||span.Text.Length!=0||span.LetterSpacing!=0||span.Underline!=null))throw new ArgumentException("Flow placeholder requires finite width0.001..5000mm, empty Text, zero LetterSpacing and no Underline.",nameof(spans));
             if(span.Text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=span.Text.Length;
             // Normalize CRLF even across two styled spans. The CR's style owns the break.
             var text=new StringBuilder(span.Text.Length);
@@ -57,7 +64,7 @@ public sealed partial class FlowDocument
                 if(ch=='\n'&&previousCr){previousCr=false;continue;}
                 text.Append(ch=='\r'?'\n':ch);previousCr=ch=='\r';
             }
-            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline,span.Integrity));
+            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline,span.Integrity,span.PlaceholderWidth));
         }
         nextSpans+=copied.Length;return copied;
     }
@@ -80,6 +87,7 @@ public sealed partial class FlowDocument
         {
             foreach(var run in runs)
             {
+                if(run.Style.PlaceholderWidth!=null){Charge(1);continue;}
                 Charge(1);TextObjectBudget();current.AddText(run.Text,boundary,fontIds[run.Style.Font-1],run.Style.Size,
                     x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
                 if(run.Style.Underline is{}u&&run.Width>0)
@@ -103,6 +111,12 @@ public sealed partial class FlowDocument
             for(var i=0;i<paragraph.Spans.Length;i++)
             {
                 Charge(1);var span=paragraph.Spans[i];var style=paragraph.Style with{Font=span.Style.Font,Size=span.Style.Size};var offset=text.Length;
+                if(span.Style.PlaceholderWidth is{}hold)
+                {
+                    // One atomic layout token, not a Unicode scalar or a phantom space.
+                    // Zero source length retains exact normalized UTF16 source offsets.
+                    glyphs.Add((new(-1,offset,0,hold,0,0,0,0),i));continue;
+                }
                 // A span must contain complete Unicode scalars. Combining scripts remain Unsupported.
                 foreach(var g in Parse(span.Text,style))glyphs.Add((g with{Start=g.Start+offset,Advance=g.Cp==10?0:g.Advance+span.Style.Spacing},i));
                 text.Append(span.Text);
@@ -140,18 +154,19 @@ public sealed partial class FlowDocument
                     {var half=(u.Width==0?s.Size*.05:u.Width)/2;up=Math.Max(up,Math.BitIncrement(-u.Offset+half));down=Math.Max(down,Math.BitIncrement(u.Offset+half));}
                 }
                 if(at==end)Metrics(paragraph.Spans[glyphs[Math.Min(at,glyphs.Count-1)].Span].Style,false);
-                var runs=new List<RichRun>();var runAt=at;
+                var runs=new List<RichRun>();var runAt=at;var emittedGlyphs=0;
                 for(var i=at;i<end;)
                 {
                     Charge(1);var spanIndex=glyphs[i].Span;var s=paragraph.Spans[spanIndex].Style;var offset=advance;runAt=i;var deltas=new List<double>();
                     while(i<end&&glyphs[i].Span==spanIndex)
                     {
                         Charge(1);var g=glyphs[i].Glyph;min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);
+                        if(g.Cp>=0)emittedGlyphs++;
                         if(i>runAt)deltas.Add(glyphs[i-1].Glyph.Advance);i++;
                     }
                     Metrics(s,advance>offset);var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;runs.Add(new(source[runStart..(last.Start+last.Length)],s,offset,advance-offset,deltas.AsReadOnly()));
                 }
-                var h=Math.Max(minimum,up+down+gap);lines.Add(new(source[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at,runs.AsReadOnly()));
+                var h=Math.Max(minimum,up+down+gap);lines.Add(new(source[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,emittedGlyphs,runs.AsReadOnly()));
                 first=false;if(end==glyphs.Count)break;at=hard?end+1:end;
             }
             return lines;

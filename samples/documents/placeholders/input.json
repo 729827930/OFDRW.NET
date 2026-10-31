@@ -1,0 +1,448 @@
+{
+  "page": {
+    "width": 60,
+    "height": 70,
+    "left": 5,
+    "top": 12,
+    "right": 5,
+    "bottom": 12
+  },
+  "info": {
+    "docId": "owned-placeholder75",
+    "title": "中文表单",
+    "creator": "OFDRW.NET",
+    "creationDate": "2026-10-30"
+  },
+  "header": {
+    "text": "中文表单",
+    "font": 1,
+    "size": 3
+  },
+  "footer": {
+    "text": "页 {page}",
+    "font": 1,
+    "size": 3
+  },
+  "paragraphs": [
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文1"
+        }
+      ],
+      "pageBreakBefore": true,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文2"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文3"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文4"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文5"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文6"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文7"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文8"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文9"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文10"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": true
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文11"
+        }
+      ],
+      "pageBreakBefore": true,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文12"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文13"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文14"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文15"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文16"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文17"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文18"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文19"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 2
+      },
+      "spans": [
+        {
+          "text": "A"
+        },
+        {
+          "text": "",
+          "placeholderWidth": 6
+        },
+        {
+          "text": "中文20"
+        }
+      ],
+      "pageBreakBefore": false,
+      "pageBreakAfter": false
+    }
+  ]
+}

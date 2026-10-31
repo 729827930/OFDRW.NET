@@ -7607,9 +7607,40 @@
           "name": "PlaceholderSpan"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/RichFlow.cs",
+      "notes": "Increment75: bounded explicit0.001..5000mm non-rendering atomic placeholder with empty Text, zero LetterSpacing and no Underline. Uses existing resolved font/size line metrics, no source scalar, output glyph or TextObject; shares span/work/line/page budgets. Rich paragraph/cell/ordered Content/CLI support, independent FontTools geometry and Unicode mappings. FirstLineIndent stays additive and CRLF normalization across zero-text spans is retained; neither claims original Java parity. Count-derived setters, mutable Div/PlaceholderSpan API and full Java font-line metrics remain pending. Overwide always refuses rather than original mixed-content skip or placeholder-only NoSuchElementException.",
+      "target_symbols": [
+        "FlowSpan.PlaceholderWidth",
+        "FlowDocument.SnapshotSpans",
+        "Engine.WrapRich",
+        "Engine.DrawRuns"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/SeventyFifthTests.cs",
+          "test_functions": [
+            "Defaults",
+            "Width",
+            "Wrap",
+            "Cells",
+            "Reject",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_placeholders.py",
+          "test_functions": [
+            "independent hmtx geometry and exact native/PDF controls"
+          ]
+        },
+        {
+          "path": "docs/INCREMENT-75.md",
+          "test_functions": [
+            "bounded upstream API semantics and actual Java controls"
+          ]
+        }
+      ]
     },
     {
       "module": "ofdrw-layout",
