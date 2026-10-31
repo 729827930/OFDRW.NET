@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF6: one IFD, raw or row-separated PackBits8-bit unsigned Gray/RGB,
+/// <summary>Selected classic TIFF: one IFD, raw, row-separated PackBits or modern MSB/early-change LZW8-bit Gray/RGB,
 /// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
@@ -61,7 +61,8 @@ public static class TiffDecoder
             }
             if(One(254,0)!=0||One(255,1)!=1)throw new NotSupportedException("TIFF subfiles are unsupported.");
             var compression=One(259,1,true);var planar=One(284,1,true);
-            if(compression is not(1 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||One(317,1,true)!=1)throw new NotSupportedException("TIFF compression other than raw/PackBits, orientation, planar layout or prediction is unsupported.");
+            var predictor=One(317,1,true);
+            if(compression is not(1 or 5 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression!=5)throw new NotSupportedException("Selected TIFF raw/PackBits or modern LZW with predictor1/2, top-left orientation and chunky/component-plane layout required.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
             var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned Gray8/RGB8 is supported.");
@@ -83,6 +84,21 @@ public static class TiffDecoder
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
             Charge((long)x*y*(planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            if(compression==5)
+            {
+                // One bounded workspace per image. A strip resets its logical dictionary,
+                // never the predictor state of a different row or component plane.
+                var components=planar==2?1:(int)samples;var rowBytes=checked((int)x*components);
+                Charge(16*1024L+rowBytes);var table=new LzwTable();var row=new byte[rowBytes];
+                for(var i=0;i<offsets.Length;i++)
+                {
+                    var firstRow=(i%stripsPerPlane)*(long)rows;
+                    if(planar==2)output=checked((int)(firstRow*x*4)+(int)(i/stripsPerPlane));
+                    LzwStrip((int)offsets[i],(int)counts[i],(int)Math.Min((long)rows,y-firstRow),row,components,photo,pixels,ref output,table,planar==2,predictor==2);
+                }
+                if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
+                return new((int)x,(int)y,pixels,work);
+            }
             if(planar==2)
             {
                 var row=compression==32773?new byte[(int)x]:[];
@@ -115,6 +131,59 @@ public static class TiffDecoder
                 pixels[output++]=255;
             }
             return new((int)x,(int)y,pixels,work);
+        }
+        private void LzwStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,LzwTable table,bool plane,bool predicted)
+        {
+            if(count>=2&&bytes[start]==0&&(bytes[start+1]&1)!=0)throw new NotSupportedException("Old bit-reversed TIFF LZW is unsupported.");
+            var bits=new LzwBits(bytes.Slice(start,count));var width=9;var next=258;var previous=-1;var rowsDone=0;var column=0;
+            Charge(1);if(bits.Code(width)!=256)throw new InvalidDataException("TIFF LZW strip must start with ClearCode.");
+            while(true)
+            {
+                Charge(1);var code=bits.Code(width);
+                if(code==256){width=9;next=258;previous=-1;continue;}
+                if(code==257)
+                {
+                    if(rowsDone!=rowCount||column!=0)throw new InvalidDataException("TIFF LZW ended before the declared strip size.");
+                    bits.RequireEnd();return;
+                }
+                if(previous<0&&code>=256||code>next||next==4096)throw new InvalidDataException("Invalid TIFF LZW code or uncleared full dictionary.");
+                var special=code==next;var walk=special?previous:code;var length=0;
+                while(walk>=256)
+                {
+                    Charge(1);if(walk>=next||length>=4095||table.Prefix[walk]>=walk)throw new InvalidDataException("Invalid TIFF LZW dictionary chain.");
+                    table.Stack[length++]=table.Suffix[walk];walk=table.Prefix[walk];
+                }
+                var first=(byte)walk;table.Stack[length++]=first;
+                for(var k=length-1;k>=0;k--)LzwByte(table.Stack[k],row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column);
+                if(special)LzwByte(first,row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column);
+                if(previous>=0)
+                {
+                    table.Prefix[next]=(ushort)previous;table.Suffix[next]=first;next++;
+                    if(width<12&&next==(1<<width)-1)width++;
+                }
+                previous=code;
+            }
+        }
+        private void LzwByte(byte value,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool plane,bool predicted,int rowCount,ref int rowsDone,ref int column)
+        {
+            Charge(1);if(rowsDone>=rowCount)throw new InvalidDataException("TIFF LZW contains surplus decoded bytes.");row[column++]=value;
+            if(column!=row.Length)return;
+            if(predicted)
+            {
+                Charge(row.Length-samples);
+                for(var i=samples;i<row.Length;i++)row[i]=unchecked((byte)(row[i]+row[i-samples]));
+            }
+            WriteRow(row,samples,photo,pixels,ref output,plane);column=0;rowsDone++;
+        }
+        private static void WriteRow(byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool plane)
+        {
+            if(plane){foreach(var value in row){pixels[output]=value;output+=4;}return;}
+            for(var x=0;x<row.Length;x+=samples)
+            {
+                if(samples==3){pixels[output++]=row[x];pixels[output++]=row[x+1];pixels[output++]=row[x+2];}
+                else{var raw=photo==0?(byte)(255-row[x]):row[x];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
+                pixels[output++]=255;
+            }
         }
         private void PackBitsStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool componentPlane=false)
         {
@@ -158,5 +227,28 @@ public static class TiffDecoder
             // controls after the last complete row are never silently discarded.
             while(at<end){Charge(1);if(bytes[at++]!=128)throw new InvalidDataException("TIFF PackBits strip contains surplus decoded data.");}
         }
+    }
+    private sealed class LzwTable
+    {
+        internal readonly ushort[] Prefix=new ushort[4096];
+        internal readonly byte[] Suffix=new byte[4096];
+        internal readonly byte[] Stack=new byte[4096];
+    }
+    private ref struct LzwBits(ReadOnlySpan<byte> data)
+    {
+        private readonly ReadOnlySpan<byte> data=data;
+        private int position=0,remaining=0;
+        private uint buffer=0;
+        internal int Code(int width)
+        {
+            while(remaining<width)
+            {
+                if(position==data.Length)throw new InvalidDataException("TIFF LZW code/EOI is truncated.");
+                buffer=(buffer<<8)|data[position++];remaining+=8;
+            }
+            remaining-=width;var code=(int)(buffer>>remaining);buffer&=(1u<<remaining)-1;return code;
+        }
+        internal readonly void RequireEnd()
+        {if(position!=data.Length||buffer!=0)throw new InvalidDataException("TIFF LZW permits only zero bits to the final byte after EOI; trailing data is unsupported.");}
     }
 }
