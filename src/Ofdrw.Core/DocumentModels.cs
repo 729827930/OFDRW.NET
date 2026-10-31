@@ -92,6 +92,8 @@ public sealed class OfdDocument
     public OfdNavigation Navigation { get; }
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public OfdPermissions? Permissions { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public OfdViewPreferences? ViewPreferences { get; init; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
@@ -134,7 +136,7 @@ public sealed class OfdDocument
             PublicResources.Select(p => OfdXml.Element("PublicRes", p)), DocumentResources.Select(p => OfdXml.Element("DocumentRes", p)),
             Templates.Select(t => OfdXml.Element("TemplatePage", new XAttribute("ID", t.Id), new XAttribute("BaseLoc", t.BaseLocation),
                 new XAttribute("ZOrder", t.Order), t.Name is null ? null : new XAttribute("Name", t.Name)))),
-        Permissions?.ToXml(),
+        Permissions?.ToXml(), ViewPreferences?.ToXml(),
         OfdXml.Element("Pages", Pages.Select(p => OfdXml.Element("Page", new XAttribute("ID", p.Id), new XAttribute("BaseLoc", p.BaseLocation)))),
         Navigation.ToElements(),
         Annotations is null ? null : OfdXml.Element("Annotations", Annotations),
@@ -156,6 +158,6 @@ public sealed class OfdDocument
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
             common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
             (string?)root.Element(OfdXml.Namespace + "Annotations"),
-            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml)){Permissions=OfdPermissions.ParseDocument(root)};
+            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml)){Permissions=OfdPermissions.ParseDocument(root),ViewPreferences=OfdViewPreferences.ParseDocument(root)};
     }
 }

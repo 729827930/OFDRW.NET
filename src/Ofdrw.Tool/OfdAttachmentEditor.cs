@@ -30,7 +30,7 @@ public sealed class OfdAttachmentEditor
         if(root.Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("Attachment editing refuses declared signatures; no signature validity is preserved.");
         if(root.Elements().Any(e=>e.Name!=OfdXml.Namespace+"DocBody")||root.Elements().Single().Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("DocInfo"or"DocRoot")))throw new NotSupportedException("Unsupported OFD root semantics for attachment editing.");
         documentPath=reader.GetDocumentPath();var doc=Canonical(documentPath).Root!;
-        if(doc.Attributes().Any(a=>!a.IsNamespaceDeclaration)||doc.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"Pages"or"Annotations"or"Attachments")))throw new NotSupportedException("Attachment editing refuses unported document permissions/actions/structure.");
+        if(doc.Attributes().Any(a=>!a.IsNamespaceDeclaration)||doc.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"VPreferences"or"Pages"or"Annotations"or"Attachments")))throw new NotSupportedException("Attachment editing refuses unported document permissions/actions/structure.");
         reader.RequireUnrestrictedPermissions(0,"Attachment editing");reader.ValidateAllLinks();
         var list=reader.GetAttachments();
         if(list.Any(a=>a.PartPath==documentPath))throw new NotSupportedException("Attachment payload aliases the Document.xml part that this editor must rewrite; lossless editing is unsupported.");

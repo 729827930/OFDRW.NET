@@ -1,0 +1,95 @@
+{
+  "commands": [
+    {
+      "args": [
+        "edit-view",
+        "$sample/view.json",
+        "$work/source.ofd",
+        "$sample/../permissions/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "1",
+        "200",
+        "180",
+        "$work/source-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/edited.ofd",
+        "2",
+        "180",
+        "200",
+        "$work/edited-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "9",
+        "200",
+        "180",
+        "$work/merged-preview.png"
+      ]
+    }
+  ],
+  "outputs": {
+    "source.ofd": "c02af2e8483066d5b09de28f4cdece48549cf0bf8e324937fbc1f5c43033d380",
+    "source.pdf": "e638a2f7c25189ea7423baba9a51b0a7f008f3631ae70c524dc0c6c4c54c0519",
+    "source-preview.png": "4a51f1b31dfca864636877ac4e4e16e31733fe6300aa6c09eba39c58dd5ae734",
+    "edited.ofd": "32c2531e4eeda4071a6b9f59a50c97e49cf1904a49b6dc54330b48a3cfd9d32b",
+    "edited.pdf": "d4cbe55f95fa7e57e1d5e3e6538e087a867c21b604efdc8f53543ceecee9f857",
+    "edited-preview.png": "47e8f39244e59bc3cd6c55456298eade9f88d02e761ec0008215cf93c07771f5",
+    "merged.ofd": "6fb2d16971f3d4fdc4d57a0554e8499634d82a9a3aa35e3a5262ddd17d848d0b",
+    "merged.pdf": "b8cba4123b538d4975b38b9c914b57ca04add5ecb8084aff6b778a7188fe5ed5",
+    "merged-preview.png": "11428ff378be5948065293dc1568cf3e0e3a2ab5723b58a6a2d5cb2d58fed479"
+  },
+  "expectedPages": {
+    "source": 4,
+    "edited": 5,
+    "merged": 9
+  }
+}

@@ -24,7 +24,7 @@ public sealed class OfdPermissionsEditor
         if(packageRoot.Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("Permission declaration editing refuses all declared signature markers.");
         reader.RequireUnrestrictedPermissions(0,"Permission declaration editing");documentPath=reader.GetDocumentPath();
         var root=Canonical(documentPath).Root!;
-        if(root.Attributes().Any(a=>!a.IsNamespaceDeclaration)||root.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"Pages"or"Outlines"or"Bookmarks"or"Annotations"or"Attachments")))throw new NotSupportedException("Unsupported document semantics for permission declaration editing.");
+        if(root.Attributes().Any(a=>!a.IsNamespaceDeclaration)||root.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"VPreferences"or"Pages"or"Outlines"or"Bookmarks"or"Annotations"or"Attachments")))throw new NotSupportedException("Unsupported document semantics for permission declaration editing.");
         if(reader.GetAttachments().Any(a=>a.PartPath==documentPath))throw new NotSupportedException("Permission declaration editing refuses an attachment alias of Document.xml.");
         if(reader.Parts.Count>this.limits.MaxParts||reader.Parts.Sum(reader.GetPartLength)>Math.Min(this.limits.MaxInputBytes,this.limits.MaxOutputBytes))throw new InvalidDataException("Permission declaration source part/byte budget exceeded.");
     }

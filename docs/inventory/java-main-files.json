@@ -1855,9 +1855,9 @@
           "name": "CT_VPreferences"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1872,9 +1872,9 @@
           "name": "PageLayout"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1889,9 +1889,9 @@
           "name": "PageMode"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1906,9 +1906,9 @@
           "name": "TabDisplay"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1923,9 +1923,9 @@
           "name": "Zoom"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1944,9 +1944,9 @@
           "name": "Type"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",
@@ -1961,9 +1961,9 @@
           "name": "ZoomScale"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
     },
     {
       "module": "ofdrw-core",

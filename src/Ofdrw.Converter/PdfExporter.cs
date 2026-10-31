@@ -29,7 +29,7 @@ public static class PdfExporter
     {
         var attrs=attributes.Split(' ',StringSplitOptions.RemoveEmptyEntries);var names=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
         if(element.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!attrs.Contains(a.Name.LocalName))) || element.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!names.Contains(e.Name.LocalName)))throw new NotSupportedException($"PDF export does not support {element.Name.LocalName} property/child.");
-        foreach(var name in names.Intersect(new[]{"DocInfo","DocRoot","Permissions","CommonData","Pages","Content","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS","PhysicalBox","ApplicationBox","ContentBox","BleedBox"}))
+        foreach(var name in names.Intersect(new[]{"DocInfo","DocRoot","Permissions","VPreferences","CommonData","Pages","Content","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS","PhysicalBox","ApplicationBox","ContentBox","BleedBox"}))
             if(element.Elements(OfdXml.Namespace+name).Skip(1).Any())throw new InvalidDataException($"Duplicate PDF source {name}.");
     }
     private static bool Bool(XElement e,string attr,bool fallback)=>e.Attribute(attr)is{}a?XmlConvert.ToBoolean(a.Value):fallback;
@@ -61,7 +61,7 @@ public static class PdfExporter
         private readonly Dictionary<object,(string Name,int Id)> shadings=[];
         private readonly Dictionary<(ResolvedTilingPattern Pattern,AffineMatrix Matrix),(string Name,int Id)> patterns=[];
         private long patternCells;
-        private long permissionMetadataCharacters;
+        private long permissionMetadataCharacters,viewMetadataCharacters;
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
@@ -73,9 +73,18 @@ public static class PdfExporter
             if(reader.Root.DocType!="OFD")throw new NotSupportedException("PDF export expects an OFD document.");
             if(selected==null&&reader.Root.Documents.Count>128)throw new InvalidDataException("PDF OFD-document count limit exceeded.");
             var indices=selected is{}d?new[]{d}:Enumerable.Range(0,reader.Root.Documents.Count).ToArray();
+            OfdViewPreferences? selectedView=null;var viewObserved=false;
             var catalog=file.Reserve();var pageTree=file.Reserve();var metadata=new StringBuilder("/Producer "+PdfFile.Unicode("OFDRW.NET managed PDF exporter"));
             foreach(var docIndex in indices)
             {
+                var prefs=reader.GetViewPreferences(docIndex);
+                if(viewObserved&&(selectedView==null?prefs!=null:!selectedView.HasSameEffectiveValues(prefs)))throw new NotSupportedException("PDF has one initial-view catalog; differing OFD document VPreferences require explicit source alignment.");
+                if(!viewObserved){selectedView=prefs;viewObserved=true;}
+                if(prefs!=null)
+                {
+                    var raw=OfdXml.CompactText(prefs.ToXml());if(raw.Length>1024*1024-viewMetadataCharacters)throw new InvalidDataException("PDF repeated VPreferences metadata exceeds1MiB.");viewMetadataCharacters+=raw.Length;
+                    metadata.Append(' ').Append(PdfFile.Name("OfdVPreferences"+docIndex)).Append(' ').Append(PdfFile.Unicode(raw));
+                }
                 var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);Check(body,"","DocInfo DocRoot");
                 if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
                 var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(OfdXml.CompactText(info)));
@@ -123,8 +132,9 @@ public static class PdfExporter
             if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
             foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{linkAnnotations.GetValueOrDefault(page.Page,"")} >>");
+            var viewSyntax=selectedView==null?"":PdfViewPreferences.Catalog(selectedView,pages[0].Page,pages[0].Box,reader.Root.Documents[indices[0]].Info.Title!=null);
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
-            file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R{names}{nav.OutlineEntry} >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
+            file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R{names}{nav.OutlineEntry}{viewSyntax} >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
         }
         private void PreflightDocument(int doc)
         {
@@ -133,7 +143,7 @@ public static class PdfExporter
             if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
-            Check(root,"","CommonData Permissions Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
+            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
