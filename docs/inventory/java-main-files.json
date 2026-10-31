@@ -1804,9 +1804,9 @@
           "name": "CT_Permission"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
     },
     {
       "module": "ofdrw-core",
@@ -1821,9 +1821,9 @@
           "name": "Print"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
     },
     {
       "module": "ofdrw-core",
@@ -1838,9 +1838,9 @@
           "name": "ValidPeriod"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
     },
     {
       "module": "ofdrw-core",

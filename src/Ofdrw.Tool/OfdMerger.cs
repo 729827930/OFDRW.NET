@@ -106,7 +106,7 @@ public static class OfdMerger
         {
             var key=(reader,index);if(contexts.TryGetValue(key,out var result))return result;
             if(contexts.Count>=limits.MaxSources)throw new InvalidDataException("Merge distinct document limit exceeded.");
-            PreflightRoot(reader);result=new(reader,index);PreflightDocument(result,true,true,true);_=reader.GetNavigation(index);result.Annotations=reader.GetAnnotationAppearances(index).ToDictionary(p=>p.PageId);contexts.Add(key,result);return result;
+            PreflightRoot(reader);result=new(reader,index);reader.RequireUnrestrictedPermissions(index,"OFD merge/edit");PreflightDocument(result,true,true,true);_=reader.GetNavigation(index);result.Annotations=reader.GetAnnotationAppearances(index).ToDictionary(p=>p.PageId);contexts.Add(key,result);return result;
         }
         internal OfdPackageBuilder Build(IEnumerable<MergeSource> sources,DocumentInfo? info,IReadOnlyList<Box?>? crops=null,DocumentInfo? editedMetadata=null,IReadOnlyList<MergeSource>? attachmentDocuments=null,bool preserveNavigation=true,bool preserveLinks=true,bool internalCompositionMetadata=false)
         {
@@ -164,7 +164,7 @@ public static class OfdMerger
                 foreach(var pending in linkedPages){deferredParts--;deferredBytes-=pending.Reservation;AddXml(pending.Path,pending.Page);}
                 var nav=navigation.Build(preserveNavigation);
                 var navNodes=nav.ToElements().Sum(e=>e.DescendantsAndSelf().Count());if(navNodes>limits.MaxNodes-nodes)throw new InvalidDataException("Merge navigation XML node budget exceeded.");nodes+=navNodes;
-                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations,attachments:attachmentIndex,navigation:nav).ToXml());
+                AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,pages,publicResources:scopes.Values.Select(s=>s.Path),templates:templates,annotations:annotations,attachments:attachmentIndex,navigation:nav){Permissions=contexts.Values.Select(c=>c.Document.Permissions).FirstOrDefault(p=>p!=null)}.ToXml());
                 if(editedMetadata!=null)
                 {
                     // Domain-separated metadata contributes to the new content identity.
@@ -220,7 +220,8 @@ public static class OfdMerger
         }
         private void PreflightDocument(Context c,bool allowAnnotations=false,bool allowAttachments=false,bool allowNavigation=false)
         {
-            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"","CommonData Pages"+(allowAnnotations?" Annotations":"")+(allowAttachments?" Attachments":"")+(allowNavigation?" Outlines Bookmarks":""));Unique(root,"CommonData","Pages","Annotations","Attachments","Outlines","Bookmarks");
+            c.Reader.RequireUnrestrictedPermissions(c.Index,"OFD merge/edit/annotation");
+            var root=c.Reader.ReadXmlPart(c.Reader.GetDocumentPath(c.Index)).Root!;Check(root,"","CommonData Permissions Pages"+(allowAnnotations?" Annotations":"")+(allowAttachments?" Attachments":"")+(allowNavigation?" Outlines Bookmarks":""));Unique(root,"CommonData","Permissions","Pages","Annotations","Attachments","Outlines","Bookmarks");
             if(root.Element(OfdXml.Namespace+"Annotations")is{}annotation)Check(annotation,"","");
             if(root.Element(OfdXml.Namespace+"Attachments")is{}attachment)Check(attachment,"","");
             var common=root.RequireElement("CommonData");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");Unique(common,"MaxUnitID","PageArea","DefaultCS");

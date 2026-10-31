@@ -30,7 +30,7 @@ public sealed class OfdEditor
         ArgumentNullException.ThrowIfNull(source);this.limits=limits??new();merge=this.limits.Merge??new();
         if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||this.limits.MaxComponentInstances<=0||this.limits.MaxExpandedObjects<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
         if(this.limits.MaxTextCharacters is <1 or >16384||this.limits.MaxFonts is <1 or >128||this.limits.MaxFontBytes is <1 or >256*1024*1024||this.limits.MaxTextCodes is <1 or >1024)throw new ArgumentOutOfRangeException(nameof(limits));
-        Signed(source);var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
+        Signed(source);source.RequireUnrestrictedPermissions(documentIndex,"Page editing");var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
         modified=modificationDate??DateOnly.FromDateTime(DateTime.UtcNow);metadata=source.Root.Documents[documentIndex].Info with{ModificationDate=modified,OriginalModificationDate=null};ValidateMetadata(metadata);
         CheckAttachmentDocument(source,documentIndex);RegisterAttachmentDocument(source,documentIndex);
         for(var i=1;i<=count;i++)pages.Add(new(source,documentIndex,i));
@@ -84,7 +84,7 @@ public sealed class OfdEditor
     /// selection order/repeats are explicit and source IDs/resources are safely rebound at Build.</summary>
     public OfdEditor InsertPages(int before,OfdReader source,int documentIndex=0,IReadOnlyList<int>? numbers=null)
     {
-        var index=Before(before);ArgumentNullException.ThrowIfNull(source);Signed(source);CheckAttachmentDocument(source,documentIndex);var count=source.GetPageCount(documentIndex);
+        var index=Before(before);ArgumentNullException.ThrowIfNull(source);Signed(source);source.RequireUnrestrictedPermissions(documentIndex,"Page editing");CheckAttachmentDocument(source,documentIndex);var count=source.GetPageCount(documentIndex);
         if(numbers==null&&count>merge.MaxPages-pages.Count)throw new InvalidDataException("Editor inserted page count outside limits.");
         var selection=numbers??Enumerable.Range(1,count).ToArray();if(selection.Count<1||selection.Count>merge.MaxPages-pages.Count)throw new InvalidDataException("Editor inserted page count outside limits.");
         var next=new List<Page>(selection.Count);foreach(var n in selection){if(n<1||n>count)throw new ArgumentOutOfRangeException(nameof(numbers));next.Add(new(source,documentIndex,n));}Charge(pages.Count+selection.Count);pages.InsertRange(index,next);RegisterAttachmentDocument(source,documentIndex);return this;
@@ -109,7 +109,7 @@ public sealed class OfdEditor
     /// own objects. Original world coordinates plus dx/dy are used without fit/scale.</summary>
     public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false,bool annotationLayers=false)
     {
-        var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);CheckAttachmentDocument(source,documentIndex);
+        var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);source.RequireUnrestrictedPermissions(documentIndex,"Page editing");CheckAttachmentDocument(source,documentIndex);
         if(preserveNavigation&&(source.GetNavigation(documentIndex).HasContent||attachmentDocuments.Any(s=>s.Reader.GetNavigation(s.DocumentIndex).HasContent)))throw new NotSupportedException("Overlay with document navigation is unsupported; explicitly ClearNavigation before mixing scenes.");
         var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
         if((current.HasDeclaredAnnotations||addition.HasDeclaredAnnotations)&&!annotationLayers)throw new NotSupportedException("Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.");

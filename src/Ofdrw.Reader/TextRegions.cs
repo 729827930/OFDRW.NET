@@ -37,7 +37,7 @@ public sealed partial class OfdReader
     private IReadOnlyList<TextRegionHit> ReadPageSourceText(int pageNumber,Box? selectedRegion,int documentIndex,
         bool includeTemplatesAndComposites,TextRegionLimits? limits)
     {
-        EnsureOpen();if(selectedRegion is{} validated)ValidateTextRegion(validated);var l=limits??new();
+        EnsureOpen();RequireUnrestrictedPermissions(documentIndex,"Source text extraction");if(selectedRegion is{} validated)ValidateTextRegion(validated);var l=limits??new();
         if(l.MaxObjects is<1 or>10000||l.MaxCodes is<1 or>10000||l.MaxScalars is<1 or>100000||l.MaxSelectedScalars is<1 or>16384||l.MaxHits is<1 or>4096||l.MaxSnapshotCharacters is<1 or>4*1024*1024||l.MaxWork is<1 or>1000000||l.MaxOutputReservationBytes is<1 or>2*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(regionQueries>=256)throw new InvalidDataException("Reader region query budget exceeded.");regionQueries++;
         long objects=0,codes=0,scalars=0,selected=0,snapshots=0,work=0,reservation=0;var result=new List<TextRegionHit>();

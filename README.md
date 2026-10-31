@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第七十八批增加有界文档权限声明读写、检查及保守变换准入：无限制声明在原生/PDF/编辑合并中保留，受限声明和任意有效期明确拒绝，不是DRM或认证。[中文4/5/9页样例及九条命令](samples/documents/permissions/README.md)、[上游语义、严格日期差异和范围](docs/INCREMENT-78.md)。14模块仍0完整/7部分/7待做；570主Java源码映射144部分/426待做，不能当完成率。旧视觉失败与已测版本边界保留。
+
 第七十七批逐例复现并解释原PackBits的Java13项与Magick9项零差失败，原输入/输出/门槛不变且失败仍为false；随后补齐有界RGB8分平面TIFF(raw/PackBits)读取、原生显示、PDF及编辑合并。[新的中文4/5/9页样例及九条命令](samples/documents/planar-tiff/README.md)、[逐阶段归因、支持边界与原失败](docs/INCREMENT-77.md)。不把参考差异解释当互操作通过，不宣称完整TIFF/Java或整库等价；14模块/570源码映射统计不变。
 
 第七十六批增加有界 TIFF PackBits(32773) 解码，贯通原生显示、中文表格、PDF和编辑合并；逐行、strip、输入和工作预算严格拒绝损坏数据。[中文4/5/9页样例及九条复现命令](samples/documents/packbits-tiff/README.md)、[标准依据、边界和实际参考失败](docs/INCREMENT-76.md)。新原始语料的裸JDK13项与Magick灰度9项零差失败保留；不宣称完整TIFF或Java兼容。14模块、570源码映射统计不变，完整移植未完成。

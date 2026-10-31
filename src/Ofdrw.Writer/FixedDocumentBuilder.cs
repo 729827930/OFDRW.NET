@@ -22,6 +22,7 @@ public sealed class FixedDocumentBuilder
     private uint lastId;
     public DocumentInfo Info { get; }
     public Box DefaultPageBox { get; }
+    public OfdPermissions? Permissions {get;set;}
 
     public FixedDocumentBuilder(DocumentInfo? info = null, Box? defaultPageBox = null)
     {
@@ -189,7 +190,7 @@ public sealed class FixedDocumentBuilder
         if (pages.Count == 0) throw new InvalidOperationException("Add at least one page before generating an OFD.");
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition));
+            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition)){Permissions=Permissions};
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());

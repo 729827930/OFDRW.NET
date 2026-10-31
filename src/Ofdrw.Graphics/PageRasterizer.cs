@@ -58,6 +58,7 @@ public static class PageRasterizer
         internal PageState(OfdReader reader,int page,int doc,int maskWords)
         {
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
+            reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
             MaskWords=maskWords;
             Box=reader.GetPageBox(page,doc);ApplicationBox=reader.GetPageArea(page,doc).ApplicationBox;var host=reader.GetPage(page,doc);

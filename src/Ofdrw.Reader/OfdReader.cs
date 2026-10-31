@@ -253,13 +253,14 @@ public sealed partial class OfdReader : IDisposable
     }
 
     /// <summary>Literal text in supported template/body/vector drawing order; excludes sidecar annotations, not visual reading-order reconstruction.</summary>
-    public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0) => Array.AsReadOnly(
+    public IReadOnlyList<string> GetPageTextWithTemplates(int pageNumber, int documentIndex = 0)
+    {RequireUnrestrictedPermissions(documentIndex,"Source text extraction");return Array.AsReadOnly(
         GetRenderableSequence(pageNumber, documentIndex).Where(l=>!l.IsAnnotation).SelectMany(l => l.Layer.Objects).Select(o => o.ToXml())
-            .Where(e => e.Name == OfdXml.Namespace + "TextObject").SelectMany(e => e.Elements(OfdXml.Namespace + "TextCode")).Select(e => e.Value).ToArray());
+            .Where(e => e.Name == OfdXml.Namespace + "TextObject").SelectMany(e => e.Elements(OfdXml.Namespace + "TextCode")).Select(e => e.Value).ToArray());}
 
     /// <summary>Returns literal TextCode strings in XML order; does not reconstruct visual reading order or template text.</summary>
-    public IReadOnlyList<string> GetPageText(int pageNumber, int documentIndex = 0) =>
-        Array.AsReadOnly(GetPage(pageNumber, documentIndex).TextObjects.SelectMany(t => t.Codes).Select(c => c.Text).ToArray());
+    public IReadOnlyList<string> GetPageText(int pageNumber, int documentIndex = 0)
+    {RequireUnrestrictedPermissions(documentIndex,"Source text extraction");return Array.AsReadOnly(GetPage(pageNumber, documentIndex).TextObjects.SelectMany(t => t.Codes).Select(c => c.Text).ToArray());}
 
     public IReadOnlyList<string> ExtractText(int documentIndex = 0)
     {

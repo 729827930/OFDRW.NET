@@ -29,7 +29,7 @@ public static class PdfExporter
     {
         var attrs=attributes.Split(' ',StringSplitOptions.RemoveEmptyEntries);var names=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
         if(element.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!attrs.Contains(a.Name.LocalName))) || element.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!names.Contains(e.Name.LocalName)))throw new NotSupportedException($"PDF export does not support {element.Name.LocalName} property/child.");
-        foreach(var name in names.Intersect(new[]{"DocInfo","DocRoot","CommonData","Pages","Content","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS","PhysicalBox","ApplicationBox","ContentBox","BleedBox"}))
+        foreach(var name in names.Intersect(new[]{"DocInfo","DocRoot","Permissions","CommonData","Pages","Content","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS","PhysicalBox","ApplicationBox","ContentBox","BleedBox"}))
             if(element.Elements(OfdXml.Namespace+name).Skip(1).Any())throw new InvalidDataException($"Duplicate PDF source {name}.");
     }
     private static bool Bool(XElement e,string attr,bool fallback)=>e.Attribute(attr)is{}a?XmlConvert.ToBoolean(a.Value):fallback;
@@ -61,6 +61,7 @@ public static class PdfExporter
         private readonly Dictionary<object,(string Name,int Id)> shadings=[];
         private readonly Dictionary<(ResolvedTilingPattern Pattern,AffineMatrix Matrix),(string Name,int Id)> patterns=[];
         private long patternCells;
+        private long permissionMetadataCharacters;
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
@@ -78,6 +79,11 @@ public static class PdfExporter
                 var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);Check(body,"","DocInfo DocRoot");
                 if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
                 var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(OfdXml.CompactText(info)));
+                if(document.Permissions is{}permission)
+                {
+                    var text=OfdXml.CompactText(permission.ToXml());if(text.Length>1024*1024-permissionMetadataCharacters)throw new InvalidDataException("PDF repeated permission metadata exceeds1MiB.");permissionMetadataCharacters+=text.Length;
+                    metadata.Append(' ').Append(PdfFile.Name("OfdPermissions"+docIndex)).Append(' ').Append(PdfFile.Unicode(text));
+                }
                 if(docIndex==indices[0]){var model=reader.Root.Documents[docIndex].Info;if(model.Title!=null)metadata.Append(" /Title ").Append(PdfFile.Unicode(model.Title));if(model.Author!=null)metadata.Append(" /Author ").Append(PdfFile.Unicode(model.Author));if(model.Creator!=null)metadata.Append(" /Creator ").Append(PdfFile.Unicode(model.Creator));}
                 if(docIndex==indices[0])
                 {
@@ -123,10 +129,11 @@ public static class PdfExporter
         private void PreflightDocument(int doc)
         {
             var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;
+            reader.RequireUnrestrictedPermissions(doc,"PDF export");
             if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
-            Check(root,"","CommonData Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
+            Check(root,"","CommonData Permissions Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
             Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");if(common.Element(OfdXml.Namespace+"PageArea")is{}area)PageArea(area);
