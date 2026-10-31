@@ -1,0 +1,194 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using System.Xml;
+using System.Xml.Linq;
+using Ofdrw.Core;
+using Ofdrw.Font;
+using Ofdrw.Imaging;
+using Ofdrw.Reader;
+using Ofdrw.Writer;
+
+namespace Ofdrw.Converter;
+
+public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024);
+
+/// <summary>Bounded static single-page SVG1.1 appearance, with solid paths, embedded
+/// outline glyphs and self-contained PNG images. Text is outlined, with separate
+/// source Unicode metadata; no selectable SVG text, scripting, external resources
+/// or complete Batik/OFD parity. Unsupported content fails before caller output.</summary>
+public static class SvgPageExporter
+{
+    public static byte[] Build(OfdReader reader,int pageNumber,SvgPageOptions? options=null)
+    {ArgumentNullException.ThrowIfNull(reader);return new Export(reader,options??new()).Build(pageNumber);}
+    public static void Write(OfdReader reader,int pageNumber,Stream target,SvgPageOptions? options=null)
+    {ArgumentNullException.ThrowIfNull(target);var data=Build(reader,pageNumber,options);target.Write(data);}
+    public static void Write(OfdReader reader,int pageNumber,string path,SvgPageOptions? options=null)
+    {
+        var destination=Path.GetFullPath(path);if(File.Exists(destination)||Directory.Exists(destination))throw new IOException("SVG target already exists.");
+        var data=Build(reader,pageNumber,options);var temporary=Path.Combine(Path.GetDirectoryName(destination)!,".ofdrw-svg-"+Guid.NewGuid().ToString("N")+".tmp");
+        try{using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))file.Write(data);File.Move(temporary,destination,false);}finally{if(File.Exists(temporary))File.Delete(temporary);}
+    }
+    private sealed class Export
+    {
+        private static readonly XNamespace Ns="http://www.w3.org/2000/svg",Xlink="http://www.w3.org/1999/xlink";
+        private readonly OfdReader reader;private readonly SvgPageOptions options;
+        private readonly XElement defs=new(Ns+"defs");private readonly PdfFonts fonts;
+        private sealed record GlyphDefinition(string Id,double Left,double Top,double Right,double Bottom);
+        private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
+        private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
+        private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId;
+        internal Export(OfdReader reader,SvgPageOptions options){this.reader=reader;this.options=options;fonts=new(new PdfFile(),Charge);}
+        private void Charge(long n){if(n<0||n>64L*1024*1024-work)throw new InvalidDataException("SVG work budget exceeded.");work+=n;}
+        private XElement E(string name,params object[] content)
+        {if(++nodes>200000)throw new InvalidDataException("SVG element budget exceeded.");Charge(1);return new(Ns+name,content);}
+        private string Id()=>"ofd"+(++nextId).ToString(CultureInfo.InvariantCulture);
+        private static string N(double v)
+        {if(!double.IsFinite(v)||Math.Abs(v)>1e9)throw new NotSupportedException("SVG coordinate precision is bounded to finite +/-1e9.");return OfdXml.Number(v);}
+        private static string Matrix(AffineMatrix m)=>"matrix("+string.Join(' ',new[]{m.A,m.B,m.C,m.D,m.E,m.F}.Select(N))+")";
+        private static string Color(Rgba c)=>$"rgb({c.Red},{c.Green},{c.Blue})";
+        private static XAttribute A(string name,object value)=>new(name,value);
+        private static bool Bool(XElement e,string name,bool fallback)=>e.Attribute(name)is{}a?XmlConvert.ToBoolean(a.Value):fallback;
+        private static string Rule(XElement e)=>((string?)e.Attribute("Rule")??"NonZero")switch{"NonZero"=>"nonzero","Even-Odd"=>"evenodd",_=>throw new InvalidDataException("Unknown SVG source fill rule.")};
+        private static void Check(XElement e,string attrs,string children)
+        {
+            var aa=attrs.Split(' ',StringSplitOptions.RemoveEmptyEntries);var cc=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
+            if(e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!aa.Contains(a.Name.LocalName)))||e.Elements().Any(c=>c.Name.Namespace!=OfdXml.Namespace||!cc.Contains(c.Name.LocalName)))throw new NotSupportedException("SVG does not support "+e.Name.LocalName+" property/child.");
+            foreach(var n in cc.Intersect(new[]{"DocInfo","DocRoot","CommonData","Permissions","VPreferences","Pages","Area","Content","PhysicalBox","ApplicationBox","ContentBox","BleedBox","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS"}))if(e.Elements(OfdXml.Namespace+n).Skip(1).Any())throw new InvalidDataException("Duplicate SVG source "+n+".");
+        }
+        private string ClipBox(Box b)
+        {
+            b.Validate();var id=Id();defs.Add(E("clipPath",A("id",id),A("clipPathUnits","userSpaceOnUse"),E("rect",A("x",N(b.X)),A("y",N(b.Y)),A("width",N(b.Width)),A("height",N(b.Height)))));return id;
+        }
+        private XElement Clipped(XElement parent,string id){var g=E("g",A("clip-path","url(#"+id+")"));parent.Add(g);return g;}
+        internal byte[] Build(int number)
+        {
+            var o=options;if(o.DocumentIndex<0||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.001 or>1000||o.MaxOutputBytes is<1 or>16*1024*1024)throw new ArgumentException("Invalid bounded SVG page options.");
+            var document=reader.GetDocument(o.DocumentIndex);reader.RequireUnrestrictedPermissions(o.DocumentIndex,"SVG page export");
+            if(reader.Root.DocType!="OFD"||reader.Root.Documents[o.DocumentIndex].Signatures!=null)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
+            if(number<1||number>document.Pages.Count)throw new ArgumentOutOfRangeException(nameof(number));
+            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot");
+            var doc=reader.ReadXmlPart(reader.GetDocumentPath(o.DocumentIndex)).Root!;
+            // A static page is an explicit limited export, not an implicit loss of
+            // interactive navigation, embedded payloads or business document XML.
+            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":""));
+            if(document.CustomTags!=null||document.Attachments!=null)throw new NotSupportedException("SVG pages do not preserve business XML or attachments.");
+            _=reader.GetAnnotationAppearances(o.DocumentIndex);if(reader.GetPageLinks(number,o.DocumentIndex).Count!=0)throw new NotSupportedException("SVG interactive page links are unsupported.");
+            var common=doc.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");
+            var host=reader.GetPage(number,o.DocumentIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("SVG template count exceeded.");
+            foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,o.DocumentIndex)).Append(reader.GetPagePath(number,o.DocumentIndex)).Distinct())
+            {
+                var page=reader.ReadXmlPart(path).Root!;Check(page,"","Area Template PageRes Content");if(page.Element(OfdXml.Namespace+"Area")is{}area)Area(area);
+                if(page.Element(OfdXml.Namespace+"Content")is{}content){Check(content,"","Layer");foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");}
+            }
+            if(common.Element(OfdXml.Namespace+"PageArea")is{}da)Area(da);
+            pageBox=reader.GetPageBox(number,o.DocumentIndex);var areaModel=reader.GetPageArea(number,o.DocumentIndex);var width=Math.Floor(pageBox.Width*o.PixelsPerMillimeter+.5);var height=Math.Floor(pageBox.Height*o.PixelsPerMillimeter+.5);
+            if(width<1||height<1||width>32768||height>32768||width*height>16*1024*1024)throw new NotSupportedException("SVG rounded viewport requires1..32768px edges and at most16M pixels.");
+            var svg=E("svg",A("version","1.1"),new XAttribute(XNamespace.Xmlns+"xlink",Xlink),A("width",N(width)),A("height",N(height)),A("viewBox",$"0 0 {N(width)} {N(height)}"),A("overflow","hidden"),A("color-interpolation","sRGB"));
+            svg.Add(E("title",reader.Root.Documents[o.DocumentIndex].Info.Title??("OFD page "+number)));
+            svg.Add(E("desc","Static page appearance. Embedded outline glyphs; source Unicode metadata is not selectable SVG text. NOT_VERIFIED; no cryptographic validation."));
+            var metadata=JsonSerializer.Serialize(new{DocumentIndex=o.DocumentIndex,PageNumber=number,PhysicalBox=pageBox.ToString(),ApplicationBox=areaModel.ApplicationBox?.ToString(),ContentBox=areaModel.ContentBox?.ToString(),BleedBox=areaModel.BleedBox?.ToString(),DocInfoXML=OfdXml.CompactText(body.Element(OfdXml.Namespace+"DocInfo")!),PermissionsXML=document.Permissions is{}p?OfdXml.CompactText(p.ToXml()):null,ViewPreferencesXML=reader.GetViewPreferences(o.DocumentIndex)is{}v?OfdXml.CompactText(v.ToXml()):null});
+            if(metadata.Length>1024*1024)throw new InvalidDataException("SVG source metadata exceeds1MiB.");svg.Add(E("metadata",metadata));svg.Add(defs);svg.Add(E("rect",A("x","0"),A("y","0"),A("width",N(width)),A("height",N(height)),A("fill","white")));
+            var world=E("g",A("transform",Matrix(new(o.PixelsPerMillimeter,0,0,o.PixelsPerMillimeter,-pageBox.X*o.PixelsPerMillimeter,-pageBox.Y*o.PixelsPerMillimeter))));svg.Add(world);var canvas=Clipped(world,ClipBox(pageBox));if(areaModel.ApplicationBox is{}application)canvas=Clipped(canvas,ClipBox(application));
+            var sources=reader.GetRenderableSequence(number,o.DocumentIndex);if(sources.Count>4096||sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("SVG layer/object budget exceeded.");
+            foreach(var source in sources)foreach(var graphic in source.Layer.Objects)Draw(canvas,source,graphic);
+            var notices=new StringBuilder();foreach(var notice in fonts.Notices()){if(notice.Length>1024*1024-notices.Length)throw new InvalidDataException("SVG font notice budget exceeded.");notices.AppendLine(notice);}if(notices.Length!=0)svg.Add(E("metadata",A("id","ofd-font-notices"),notices.ToString()));
+            using var buffer=new LimitedBuffer(o.MaxOutputBytes);using(var writer=XmlWriter.Create(buffer,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),CloseOutput=false,OmitXmlDeclaration=false,CheckCharacters=true}))new XDocument(new XDeclaration("1.0","utf-8",null),svg).WriteTo(writer);return buffer.Bytes();
+        }
+        private static void Area(XElement area){Check(area,"","PhysicalBox ApplicationBox ContentBox BleedBox");foreach(var b in area.Elements())Check(b,"","");}
+        private string Path(PathData source,AffineMatrix? checkTransform=null)
+        {
+            var path=PathGeometry.ToCubics(source);if(path.Commands.Count>500000-commands)throw new InvalidDataException("SVG path/outline command budget exceeded.");commands+=path.Commands.Count;Charge(path.Commands.Count*8L);var b=new StringBuilder();
+            foreach(var c in path.Commands)
+            {
+                b.Append(c.Operator switch{"M"=>"M","L"=>"L","B"=>"C","C"=>"Z",_=>throw new InvalidDataException("Unexpected cubic SVG path operator.")});
+                for(var i=0;i<c.Operands.Count;i+=2){var x=c.Operands[i];var y=c.Operands[i+1];if(checkTransform is{}m){var v=m.Transform(new(x,y));_=N(v.X);_=N(v.Y);}b.Append(' ').Append(N(x)).Append(' ').Append(N(y));}
+                if(b.Length>4*1024*1024)throw new InvalidDataException("SVG single path byte reservation exceeded.");
+            }
+            Charge(b.Length);return b.ToString();
+        }
+        private void Stroke(XElement path,ResolvedGraphicStyle s,string color,double opacity)
+        {
+            if(s.LineWidth<=0)throw new NotSupportedException("SVG hairline strokes require an explicit policy and are unsupported.");
+            if(s.DashPattern.Count>256)throw new InvalidDataException("SVG dash budget exceeded.");var dash=s.DashPattern.ToArray();if(dash.Length%2!=0)dash=dash.Concat(dash).ToArray();var period=dash.Sum();var phase=period==0?0:s.DashOffset%period;if(phase<0)phase+=period;
+            var join=s.Join.ToLowerInvariant();var cap=s.Cap.ToLowerInvariant();if(join=="miter"&&s.MiterLimit<1)throw new NotSupportedException("SVG miter joins require limit>=1.");if(join is not("miter"or"round"or"bevel")||cap is not("butt"or"round"or"square"))throw new InvalidDataException("Unknown SVG pen join/cap.");
+            path.Add(A("stroke",color),A("stroke-opacity",N(opacity)),A("stroke-width",N(s.LineWidth)),A("stroke-linecap",cap),A("stroke-linejoin",join),A("stroke-miterlimit",N(Math.Max(1,s.MiterLimit))));if(dash.Length!=0)path.Add(A("stroke-dasharray",string.Join(' ',dash.Select(N))),A("stroke-dashoffset",N(phase)));Charge(dash.Length+1);
+        }
+        private void Draw(XElement canvas,SceneLayer source,GraphicObject graphic)
+        {
+            if(++objects>4096)throw new InvalidDataException("SVG object budget exceeded.");var x=graphic.ToXml();
+            switch(graphic.Kind)
+            {
+                case "PathObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
+                default:throw new NotSupportedException("SVG primitive unsupported: "+graphic.Kind);
+            }
+            if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
+            foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
+            var paint=source.ResolvePaintStyle(graphic);if(paint.AxialFill!=null||paint.RadialFill!=null||paint.PatternFill!=null)throw new NotSupportedException("SVG gradients and tiling paints are outside this initial solid subset.");var s=paint.Style;if(!s.Visible)return;
+            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
+            switch(graphic.Kind)
+            {
+                case "PathObject":
+                    if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var path=E("path",A("d",Path(graphic.Path!,matrix)),A("fill",Bool(x,"Fill",false)?Color(s.Fill):"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);break;
+                case "TextObject":
+                    if(Bool(x,"Stroke",false)||!Bool(x,"Fill",true))throw new NotSupportedException("SVG text supports filled unstroked outline glyphs only.");
+                    foreach(var code in x.Elements(OfdXml.Namespace+"TextCode"))if(code.Value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null)throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas in this subset.");
+                    var run=fonts.Layout(source.Resources,x);var text=string.Concat(run.Glyphs.Select(g=>g.Text));if(text.Length>1024*1024-unicodeUnits)throw new InvalidDataException("SVG source Unicode metadata budget exceeded.");unicodeUnits+=text.Length;placed.Add(A("data-ofd-source-text",text));
+                    foreach(var glyph in run.Glyphs)
+                    {
+                        Charge(1);if(!glyphPaths.TryGetValue((run.Font,glyph.Id),out var definition))
+                        {
+                            var outline=fonts.Outline(run.Font,glyph.Id);var id="";double left=0,top=0,right=0,bottom=0;
+                            if(outline.Commands.Count!=0)
+                            {
+                                foreach(var c in outline.Commands)for(var i=0;i<c.Values.Count;i+=2){left=Math.Min(left,c.Values[i]);right=Math.Max(right,c.Values[i]);top=Math.Min(top,c.Values[i+1]);bottom=Math.Max(bottom,c.Values[i+1]);}
+                                var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));id=Id();defs.Add(E("path",A("id",id),A("d",Path(data))));
+                            }
+                            definition=new(id,left,top,right,bottom);glyphPaths.Add((run.Font,glyph.Id),definition);
+                        }
+                        if(definition.Id.Length==0)continue;
+                        var gm=TextOrientation.GlyphMatrix(run.CharDirection,run.Size/run.Font.UnitsPerEm,run.HorizontalScale,new(glyph.X,glyph.Y));var world=gm.Then(matrix);
+                        foreach(var p in new[]{new Point(definition.Left,definition.Top),new Point(definition.Right,definition.Top),new Point(definition.Right,definition.Bottom),new Point(definition.Left,definition.Bottom)}){var v=world.Transform(p);_=N(v.X);_=N(v.Y);}
+                        placed.Add(E("use",new XAttribute(Xlink+"href","#"+definition.Id),A("transform",Matrix(gm)),A("fill",Color(s.Fill)),A("fill-opacity",N(fill))));
+                    }
+                    break;
+                case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
+            }
+        }
+        private XElement Clip(XElement parent,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform)
+        {
+            if(set==null)return parent;var root=set.ToXml();Check(root,"TransFlag","Clip");if(root.Elements().Count()>128)throw new InvalidDataException("SVG clip count exceeded.");
+            foreach(var clip in root.Elements())
+            {
+                if(++masks>1024)throw new InvalidDataException("SVG mask count exceeded.");Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length is<1 or>128)throw new InvalidDataException("SVG clip Area count requires1..128.");var id=Id();var mask=E("mask",A("id",id),A("maskUnits","userSpaceOnUse"),A("maskContentUnits","userSpaceOnUse"),A("x",N(pageBox.X)),A("y",N(pageBox.Y)),A("width",N(pageBox.Width)),A("height",N(pageBox.Height)));
+                foreach(var area in areas)
+                {
+                    Check(area,"CTM DrawParam","Path");var children=area.Elements().ToArray();if(children.Length!=1||children[0].Name!=OfdXml.Namespace+"Path")throw new NotSupportedException("SVG clipping supports one filled Path per Area; text/stroked clips are unsupported.");var path=children[0];Check(path,"CTM Stroke Fill Rule LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");if(Bool(path,"Stroke",true)||!Bool(path,"Fill",false))throw new NotSupportedException("SVG clipping requires filled unstroked Areas.");
+                    if(area.Attribute("DrawParam")is{}dp)resources.ValidateDrawingParameters(OfdId.Parse(dp.Value));if(path.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG clip needs one AbbreviatedData.");Check(path.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var matrix=path.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(transform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
+                    mask.Add(E("path",A("d",Path(PathData.Parse(path.RequiredText("AbbreviatedData")),matrix)),A("transform",Matrix(matrix)),A("fill","white"),A("fill-rule",Rule(path)),A("stroke","none")));
+                }
+                defs.Add(mask);var g=E("g",A("mask","url(#"+id+")"));parent.Add(g);parent=g;
+            }
+            return parent;
+        }
+        private string Image(ResourceCatalog resources,OfdId id)
+        {
+            var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("SVG resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("SVG image lacks data.");var format=EncodedImageFormat.Normalize(media.Format);
+            if(images.TryGetValue(path,out var cached)){EncodedImageFormat.Validate(format,cached.Format);return cached.Id;}
+            var data=resources.ReadImageData(id);if(data.Length>64*1024*1024-imageBytes)throw new InvalidDataException("SVG image byte budget exceeded.");imageBytes+=data.Length;Charge(data.Length*8L);var actual=EncodedImageFormat.Detect(data);EncodedImageFormat.Validate(format,actual);PngImage image;
+            if(actual=="JPEG"){var v=JpegDecoder.Decode(data,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="BMP"){var v=BmpDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="GIF"){var v=GifDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="TIFF"){var v=TiffDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else image=PngImage.Decode(data);imagePixels+=(long)image.Width*image.Height;if(imagePixels>8*1024*1024)throw new InvalidDataException("SVG image pixel budget exceeded.");Charge((long)image.Width*image.Height*4);var png=PngEncoder.EncodeRgba(image.Width,image.Height,image.Rgba);var encodedLength=4L*((png.Length+2)/3);if(encodedLength>options.MaxOutputBytes)throw new InvalidDataException("SVG embedded image exceeds output reservation.");var name=Id();defs.Add(E("image",A("id",name),A("x","0"),A("y","0"),A("width","1"),A("height","1"),A("preserveAspectRatio","none"),new XAttribute(Xlink+"href","data:image/png;base64,"+Convert.ToBase64String(png))));images.Add(path,(name,actual));return name;
+        }
+    }
+    private sealed class LimitedBuffer(int maximum):Stream
+    {
+        private readonly MemoryStream inner=new();public override bool CanRead=>false;public override bool CanSeek=>false;public override bool CanWrite=>true;public override long Length=>inner.Length;public override long Position{get=>inner.Position;set=>throw new NotSupportedException();}
+        public byte[] Bytes()=>inner.ToArray();public override void Flush()=>inner.Flush();public override void Write(byte[] b,int offset,int count)=>Write(b.AsSpan(offset,count));public override void Write(ReadOnlySpan<byte> b){if(b.Length>maximum-inner.Length)throw new InvalidDataException("SVG encoded UTF8 output budget exceeded.");inner.Write(b);}public override void WriteByte(byte b){if(inner.Length>=maximum)throw new InvalidDataException("SVG encoded UTF8 output budget exceeded.");inner.WriteByte(b);}
+        public override int Read(byte[] b,int o,int c)=>throw new NotSupportedException();public override long Seek(long o,SeekOrigin s)=>throw new NotSupportedException();public override void SetLength(long n)=>throw new NotSupportedException();protected override void Dispose(bool disposing){if(disposing)inner.Dispose();base.Dispose(disposing);}
+    }
+}

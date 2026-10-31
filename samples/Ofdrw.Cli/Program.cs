@@ -8,6 +8,7 @@ using Ofdrw.Packaging;
 
 try
 {
+    if(args.Length>0&&args[0]=="export-svg")return SvgExportCommands.Run(args);
     if(args.Length>0&&args[0]=="export-png")return PngExportCommands.Run(args);
     if(args.Length>0&&args[0]=="convert-images")return ImagePageCommands.Run(args);
     if(args.Length>0&&args[0] is "convert-text"or"export-text")return PlainTextCommands.Run(args);
