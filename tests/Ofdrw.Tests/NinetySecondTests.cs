@@ -49,7 +49,7 @@ internal static class NinetySecondTests
     private static void Rich()
     {
         FlowSpan[] spans=[new("中文",Color:new(180,0,0)){Integrity=true},new(""){PlaceholderWidth=3},new("测试",Size:3){Underline=new(1.2,.2)}];
-        var r=New().AddBoxedRichParagraph(spans,Style with{Alignment=FlowAlignment.Center},new(Width:40,Padding:new(2,3,2,3),BorderWidth:.5,Background:new(230,245,230))).Build();Eq("中文测试",string.Concat(r.Lines.Select(l=>l.Text)));using var reader=Open(r);Eq("中文测试",reader.ExtractText());Eq(true,reader.GetPage(1).Objects.Count>=5);Eq(true,r.Lines[0].X>r.Boxes![0].Content.X);
+        var r=New().AddBoxedRichParagraph(spans,Style with{Alignment=FlowAlignment.Center},new(Width:40,Padding:new(2,3,2,3),BorderWidth:.5,Background:new(230,245,230))).Build();Eq("中文测试",string.Concat(r.Lines.Select(l=>l.Text)));using var reader=Open(r);Eq("中文测试",string.Concat(reader.ExtractText()));Eq(true,reader.GetPage(1).Objects.Count>=5);Eq(true,r.Lines[0].X>r.Boxes![0].Content.X);
     }
     private static void Validation()
     {
