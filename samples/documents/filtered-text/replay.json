@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "../plain-text/source.ofd": "0aded4ac3ffc034c00ec54d7296d4cbb8f5a716bc9eec3b91f2a47e0c9eb0be1"
+  },
+  "commands": [
+    {
+      "args": [
+        "export-text",
+        "$sample/../plain-text/source.ofd",
+        "$work/all.txt"
+      ]
+    },
+    {
+      "args": [
+        "export-text",
+        "$sample/../plain-text/source.ofd",
+        "$work/selected.txt",
+        "--objects",
+        "4,11"
+      ]
+    },
+    {
+      "args": [
+        "export-text",
+        "$sample/../plain-text/source.ofd",
+        "$work/ordered.txt",
+        "2,1,2",
+        "--document",
+        "1",
+        "--objects",
+        "4,11"
+      ]
+    },
+    {
+      "args": [
+        "export-text",
+        "$sample/../plain-text/source.ofd",
+        "$work/empty.txt",
+        "--objects",
+        "999999"
+      ]
+    }
+  ],
+  "outputs": {
+    "all.txt": "2bd4730ad432da29e4da683d40ea25384b5c56089fceef45c0e91070fcddd6a1",
+    "selected.txt": "052c9b671df733737a5ed34fd0fa08a0e0950422d6c7c4bb2a972855904bfa37",
+    "empty.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ordered.txt": "d32fbc60b43676cd95b46eb22e267bb3c01d90d523813725a8b6ba7ecb2dd966"
+  },
+  "expectedPages": {}
+}

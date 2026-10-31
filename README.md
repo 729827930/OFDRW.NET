@@ -337,3 +337,5 @@ Increment82 adds bounded detached custom XML catalogs and explicit PDF embedded-
 Increment83 adds explicit-font bounded Unicode TXT→OFD/PDF and source TextCode UTF8/LF export. See [scope and verification](docs/INCREMENT-83.md) and [replayable Chinese samples](samples/documents/plain-text/README.md). Full migration, shaping/signatures and existing visual failures remain incomplete.
 
 第84轮：PNG/JPEG完整解码后分页导入、双轴等比缩小与默认15PPM、原编码载荷保留及PDF/旋转合并链；历史回放统计改为清单实算。[范围和未通过的零差观察](docs/INCREMENT-84.md)，[可重放图片样例](samples/documents/image-pages)。完整移植仍未完成。
+
+第85轮：[原图片差异分层定位及有界源文字过滤](docs/INCREMENT-85.md)，支持`export-text --objects`，原视觉失败保持false；[小型可重放筛选样例](samples/documents/filtered-text)。

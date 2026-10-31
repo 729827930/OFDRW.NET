@@ -1037,13 +1037,14 @@
     },
     "ofdrw-reader/src/main/java/org/ofdrw/reader/ContentExtractor.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/OfdReader.cs;src/Ofdrw.Reader/TextRegions.cs",
+      "target": "src/Ofdrw.Reader/OfdReader.cs;src/Ofdrw.Reader/TextRegions.cs;src/Ofdrw.Reader/FilteredText.cs",
       "target_symbols": [
         "OfdReader.GetPageText",
         "OfdReader.ExtractText",
-        "OfdReader.GetPageTextInRegion"
+        "OfdReader.GetPageTextInRegion",
+        "OfdReader.ExtractPageContent"
       ],
-      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Existing literal extraction retained; extensible filters, semantic reading order/image extraction pending. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
+      "notes": "Increment45: bounded source-baseline region extraction, direct page/PageBlock default and explicit supported template/vector instances. Explicit nonempty-code X/Y, CTM then Boundary, half-open Box, bounded g/repeat-last/absent-zero deltas, immutable Rune/scalar hits with UTF16 offsets/provenance and query/reader budgets. Java Float deltas vs .NET double, Java UTF16 char iteration vs Rune, omitted-anchor rejection, whitespace retention and optional instances are explicit adaptations; no visible-ink/OCR/full API parity. Existing literal extraction retained; extensible filters, semantic reading order/image extraction pending. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md. Increment85 adds bounded per-code typed immutable source callbacks with exact Java ASCII trim-empty omission and literal return, staged TextExporter filtering and explicit object IDs; old unfiltered extraction remains unchanged. Arbitrary trusted callback execution time is not bounded, templates/composites/annotations and full extractor lifecycle/receiver methods remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -1084,7 +1085,10 @@
         {
           "path": "docs/verification/increment-46-upstream-evidence.json",
           "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
-        }
+        },
+        "tests/Ofdrw.Tests/EightyFifthTests.cs",
+        "scripts/acceptance_filtered_text.py",
+        "docs/INCREMENT-85.md"
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
     },
@@ -7911,6 +7915,21 @@
         "docs/INCREMENT-84.md"
       ],
       "remaining_scope": "Complete mutable append/close conversion API, broader image formats/color management/metadata orientation, arbitrary size/cropping and complete original Java converter parity remain pending; independent zero pixel observations may still fail and are not reclassified as passes."
+    },
+    "ofdrw-reader/src/main/java/org/ofdrw/reader/extractor/ExtractorFilter.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Reader/FilteredText.cs;src/Ofdrw.Converter/TextExporter.cs;samples/Ofdrw.Cli/PlainTextCommands.cs",
+      "target_symbols": [
+        "ExtractorFilter",
+        "OfdReader.ExtractPageContent"
+      ],
+      "notes": "Increment85: trusted typed immutable host/PageBlock TextObject/TextCode callback, exact Java<=U+0020 trim-empty omission and verbatim remaining results, per-call/reader budgets and no reentry; staged TXT export and explicit object-ID CLI selection. Not visible ink/OCR/redaction, templates/composites/annotations, arbitrary callback CPU containment or full mutable extractor API parity.",
+      "evidence": [
+        "tests/Ofdrw.Tests/EightyFifthTests.cs",
+        "scripts/acceptance_filtered_text.py",
+        "docs/INCREMENT-85.md"
+      ],
+      "remaining_scope": "Complete extractor lifecycle/receiver/all-text-object APIs, resolved rendering context, unrestricted template/composite/annotation semantics and full Java public API parity remain pending. Caller callback execution is trusted application code, not sandboxed."
     }
   }
 }
