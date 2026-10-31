@@ -18,6 +18,7 @@ public sealed partial record DocumentInfo(string DocId, string? Title = null, st
             Abstract is null ? null : OfdXml.Element("Abstract", Abstract),
             CreationDate is null ? null : OfdXml.Element("CreationDate", CreationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
             ModificationDate is null ? null : OfdXml.Element("ModDate", ModificationDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)),
+            DocUsage is null ? null : OfdXml.Element("DocUsage",DocUsage),
             Keywords is null ? null : OfdXml.Element("Keywords", Keywords.Select(s => OfdXml.Element("Keyword", s))),
             Creator is null ? null : OfdXml.Element("Creator", Creator),
             CreatorVersion is null ? null : OfdXml.Element("CreatorVersion", CreatorVersion),

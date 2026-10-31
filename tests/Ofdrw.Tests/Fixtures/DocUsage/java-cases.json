@@ -1,0 +1,650 @@
+[
+  {
+    "value": null,
+    "expected": "Normal"
+  },
+  {
+    "value": "",
+    "expected": "Normal"
+  },
+  {
+    "value": " ",
+    "expected": "Normal"
+  },
+  {
+    "value": "future-category",
+    "expected": "Normal"
+  },
+  {
+    "value": "EMagazine",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u00a0EBook\u00a0",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u2003EBook",
+    "expected": "Normal"
+  },
+  {
+    "value": "EBook\u0085",
+    "expected": "Normal"
+  },
+  {
+    "value": "EBoo\u212a",
+    "expected": "EBook"
+  },
+  {
+    "value": "ENew\u017fPaper",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "EMagz\u0130ne",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "EMagz\u0131ne",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u672a\u6765\u5206\u7c7b \ud840\udc00",
+    "expected": "Normal"
+  },
+  {
+    "value": "EBook\ud83d\ude00",
+    "expected": "Normal"
+  },
+  {
+    "value": "Normal",
+    "expected": "Normal"
+  },
+  {
+    "value": "normal",
+    "expected": "Normal"
+  },
+  {
+    "value": "NORMAL",
+    "expected": "Normal"
+  },
+  {
+    "value": "\tNormal\r\n",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0000Normal\u0000",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0001Normal\u0001",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0002Normal\u0002",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0003Normal\u0003",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0004Normal\u0004",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0005Normal\u0005",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0006Normal\u0006",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0007Normal\u0007",
+    "expected": "Normal"
+  },
+  {
+    "value": "\bNormal\b",
+    "expected": "Normal"
+  },
+  {
+    "value": "\tNormal\t",
+    "expected": "Normal"
+  },
+  {
+    "value": "\nNormal\n",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u000bNormal\u000b",
+    "expected": "Normal"
+  },
+  {
+    "value": "\fNormal\f",
+    "expected": "Normal"
+  },
+  {
+    "value": "\rNormal\r",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u000eNormal\u000e",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u000fNormal\u000f",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0010Normal\u0010",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0011Normal\u0011",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0012Normal\u0012",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0013Normal\u0013",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0014Normal\u0014",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0015Normal\u0015",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0016Normal\u0016",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0017Normal\u0017",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0018Normal\u0018",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u0019Normal\u0019",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001aNormal\u001a",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001bNormal\u001b",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001cNormal\u001c",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001dNormal\u001d",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001eNormal\u001e",
+    "expected": "Normal"
+  },
+  {
+    "value": "\u001fNormal\u001f",
+    "expected": "Normal"
+  },
+  {
+    "value": " Normal ",
+    "expected": "Normal"
+  },
+  {
+    "value": "EBook",
+    "expected": "EBook"
+  },
+  {
+    "value": "ebook",
+    "expected": "EBook"
+  },
+  {
+    "value": "EBOOK",
+    "expected": "EBook"
+  },
+  {
+    "value": "\tEBook\r\n",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0000EBook\u0000",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0001EBook\u0001",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0002EBook\u0002",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0003EBook\u0003",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0004EBook\u0004",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0005EBook\u0005",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0006EBook\u0006",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0007EBook\u0007",
+    "expected": "EBook"
+  },
+  {
+    "value": "\bEBook\b",
+    "expected": "EBook"
+  },
+  {
+    "value": "\tEBook\t",
+    "expected": "EBook"
+  },
+  {
+    "value": "\nEBook\n",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u000bEBook\u000b",
+    "expected": "EBook"
+  },
+  {
+    "value": "\fEBook\f",
+    "expected": "EBook"
+  },
+  {
+    "value": "\rEBook\r",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u000eEBook\u000e",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u000fEBook\u000f",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0010EBook\u0010",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0011EBook\u0011",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0012EBook\u0012",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0013EBook\u0013",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0014EBook\u0014",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0015EBook\u0015",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0016EBook\u0016",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0017EBook\u0017",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0018EBook\u0018",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u0019EBook\u0019",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001aEBook\u001a",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001bEBook\u001b",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001cEBook\u001c",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001dEBook\u001d",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001eEBook\u001e",
+    "expected": "EBook"
+  },
+  {
+    "value": "\u001fEBook\u001f",
+    "expected": "EBook"
+  },
+  {
+    "value": " EBook ",
+    "expected": "EBook"
+  },
+  {
+    "value": "ENewsPaper",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "enewspaper",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "ENEWSPAPER",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\tENewsPaper\r\n",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0000ENewsPaper\u0000",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0001ENewsPaper\u0001",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0002ENewsPaper\u0002",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0003ENewsPaper\u0003",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0004ENewsPaper\u0004",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0005ENewsPaper\u0005",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0006ENewsPaper\u0006",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0007ENewsPaper\u0007",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\bENewsPaper\b",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\tENewsPaper\t",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\nENewsPaper\n",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u000bENewsPaper\u000b",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\fENewsPaper\f",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\rENewsPaper\r",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u000eENewsPaper\u000e",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u000fENewsPaper\u000f",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0010ENewsPaper\u0010",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0011ENewsPaper\u0011",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0012ENewsPaper\u0012",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0013ENewsPaper\u0013",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0014ENewsPaper\u0014",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0015ENewsPaper\u0015",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0016ENewsPaper\u0016",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0017ENewsPaper\u0017",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0018ENewsPaper\u0018",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u0019ENewsPaper\u0019",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001aENewsPaper\u001a",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001bENewsPaper\u001b",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001cENewsPaper\u001c",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001dENewsPaper\u001d",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001eENewsPaper\u001e",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "\u001fENewsPaper\u001f",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": " ENewsPaper ",
+    "expected": "ENewsPaper"
+  },
+  {
+    "value": "EMagzine",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "emagzine",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "EMAGZINE",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\tEMagzine\r\n",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0000EMagzine\u0000",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0001EMagzine\u0001",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0002EMagzine\u0002",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0003EMagzine\u0003",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0004EMagzine\u0004",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0005EMagzine\u0005",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0006EMagzine\u0006",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0007EMagzine\u0007",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\bEMagzine\b",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\tEMagzine\t",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\nEMagzine\n",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u000bEMagzine\u000b",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\fEMagzine\f",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\rEMagzine\r",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u000eEMagzine\u000e",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u000fEMagzine\u000f",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0010EMagzine\u0010",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0011EMagzine\u0011",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0012EMagzine\u0012",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0013EMagzine\u0013",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0014EMagzine\u0014",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0015EMagzine\u0015",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0016EMagzine\u0016",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0017EMagzine\u0017",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0018EMagzine\u0018",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u0019EMagzine\u0019",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001aEMagzine\u001a",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001bEMagzine\u001b",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001cEMagzine\u001c",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001dEMagzine\u001d",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001eEMagzine\u001e",
+    "expected": "EMagzine"
+  },
+  {
+    "value": "\u001fEMagzine\u001f",
+    "expected": "EMagzine"
+  },
+  {
+    "value": " EMagzine ",
+    "expected": "EMagzine"
+  }
+]

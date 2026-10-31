@@ -1,0 +1,1 @@
+Self-generated MIT test data from the pinned upstream DocUsage enum and test-only DocUsageOracle.java. Every BMP code unit is compared with every used ASCII letter by the tested Java equalsIgnoreCase. No private input or third-party font is added. Runtime-version scope and source hashes are in provenance.json; EMagzine preserves the upstream spelling.

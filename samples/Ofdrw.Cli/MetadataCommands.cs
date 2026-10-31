@@ -8,7 +8,7 @@ internal static class MetadataCommands
 {
     internal static DocumentInfo Apply(DocumentInfo basis,JsonElement patch)
     {
-        Fields(patch,"title author creator creatorVersion creationDate subject abstract keywords customData");var info=basis;
+        Fields(patch,"title author creator creatorVersion creationDate subject abstract keywords customData docUsage");var info=basis;
         foreach(var property in patch.EnumerateObject())
         {
             var value=property.Value;
@@ -19,10 +19,19 @@ internal static class MetadataCommands
                 "creationDate"=>info with{CreationDate=value.ValueKind==JsonValueKind.Null?null:DateOnly.ParseExact(Text()??throw new JsonException("Empty date."),"yyyy-MM-dd",CultureInfo.InvariantCulture),OriginalCreationDate=null},
                 "subject"=>info with{Subject=Text()},"abstract"=>info with{Abstract=Text()},
                 "keywords"=>info with{Keywords=Keywords(value)},"customData"=>info with{CustomData=Custom(value)},
+                "docUsage"=>info with{DocUsage=Usage(value)},
                 _=>throw new JsonException("Unknown metadata field.")
             };
         }
         DocumentMetadata.ValidateForEdit(info);return info;
+    }
+    private static string? Usage(JsonElement value)
+    {
+        if(value.ValueKind==JsonValueKind.Null)return null;
+        if(value.ValueKind!=JsonValueKind.String)throw new JsonException("docUsage requires a known name or null.");
+        var text=value.GetString();if(text is null||text.Length>256||!DocumentUsages.TryParse(text,out var usage))throw new JsonException("Unknown docUsage: expected Normal/EBook/ENewsPaper/EMagzine.");
+        try{System.Xml.XmlConvert.VerifyXmlChars(text);}catch(System.Xml.XmlException e){throw new JsonException("docUsage contains non-XML Unicode.",e);}
+        return usage.ToString();
     }
     private static IReadOnlyList<string>? Keywords(JsonElement e)
     {
@@ -54,13 +63,18 @@ internal static class MetadataCommands
         var rootBody=reader.ReadXmlPart("OFD.xml").Root!.Elements(OfdXml.Namespace+"DocBody").ElementAt(index);
         if(rootBody.Elements(OfdXml.Namespace+"DocInfo").Count()!=1)throw new InvalidDataException("Ambiguous DocInfo count.");
         var xml=rootBody.RequireElement("DocInfo");
-        var supported="DocID Title Author Creator CreatorVersion CreationDate ModDate Subject Abstract Keywords CustomDatas".Split(' ');
-        if(xml.Attributes().Any(a=>!a.IsNamespaceDeclaration)||xml.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!supported.Contains(e.Name.LocalName)))throw new NotSupportedException("inspect-metadata refuses unported DocInfo fields such as Cover/DocUsage.");
+        var supported="DocID Title Author Creator CreatorVersion CreationDate ModDate Subject Abstract Keywords CustomDatas DocUsage".Split(' ');
+        if(xml.Attributes().Any(a=>!a.IsNamespaceDeclaration)||xml.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!supported.Contains(e.Name.LocalName)))throw new NotSupportedException("inspect-metadata refuses unported DocInfo fields such as Cover.");
         if(xml.Elements().GroupBy(e=>e.Name).Any(g=>g.Count()>1))throw new InvalidDataException("Duplicate DocInfo scalar/container.");
         if(xml.Elements().Where(e=>e.Name.LocalName is not("Keywords"or"CustomDatas")).Any(e=>e.HasElements||e.Attributes().Any(a=>!a.IsNamespaceDeclaration)))throw new NotSupportedException("Unsupported scalar DocInfo markup.");
         long chars=DocumentMetadata.ExtendedCharacterCount(info);foreach(var s in new[]{info.DocId,info.Title,info.Author,info.Creator,info.CreatorVersion})chars+=s?.Length??0;
         if(chars>32768)throw new InvalidDataException("Metadata inspection exceeds32768UTF16units.");
-        var bytes=JsonSerializer.SerializeToUtf8Bytes(new{Document=index+1,Info=info,DeclaredSignatures=body.Signatures!=null,SignatureVerificationPerformed=false,Scope="supported plain DocInfo metadata only; exact ordered keywords/custom data, no font/page/binary signature processing"});
+        const string scope="supported plain DocInfo metadata only; exact ordered keywords/custom data, no font/page/binary signature processing";
+        // Keep the existing absent-field wire output stable. When a category is
+        // actually declared, expose both its exact text and the upstream fallback.
+        var bytes=info.DocUsage is null
+            ?JsonSerializer.SerializeToUtf8Bytes(new{Document=index+1,Info=info,DeclaredSignatures=body.Signatures!=null,SignatureVerificationPerformed=false,Scope=scope})
+            :JsonSerializer.SerializeToUtf8Bytes(new{Document=index+1,Info=info,DeclaredSignatures=body.Signatures!=null,SignatureVerificationPerformed=false,Scope=scope,DocUsageEffective=info.EffectiveDocUsage.ToString(),DocUsageIsKnown=DocumentUsages.TryParse(info.DocUsage,out _)});
         if(bytes.Length>256*1024)throw new InvalidDataException("Metadata inspection output exceeds256KiB.");Console.WriteLine(Encoding.UTF8.GetString(bytes));return 0;
     }
 }

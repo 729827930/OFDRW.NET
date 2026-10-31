@@ -203,14 +203,14 @@ public static class OfdMerger
             foreach(var body in root.Elements())
             {
                 Check(body,"","DocInfo DocRoot");Unique(body,"DocInfo","DocRoot");
-                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate ModDate Subject Abstract Keywords CustomDatas");
+                Check(body.RequireElement("DocInfo"),"","DocID Title Author Creator CreatorVersion CreationDate ModDate Subject Abstract Keywords CustomDatas DocUsage");
                 foreach(var entry in body.RequireElement("DocInfo").Elements())
                 {
                     if(entry.Name.LocalName=="Keywords"){Check(entry,"","Keyword");foreach(var keyword in entry.Elements())Check(keyword,"","");}
                     else if(entry.Name.LocalName=="CustomDatas"){Check(entry,"","CustomData");foreach(var custom in entry.Elements())Check(custom,"Name","");}
                     else Check(entry,"","");
                 }
-                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate","Subject","Abstract","Keywords","CustomDatas");Check(body.RequireElement("DocRoot"),"","");
+                Unique(body.RequireElement("DocInfo"),"DocID","Title","Author","Creator","CreatorVersion","CreationDate","ModDate","Subject","Abstract","Keywords","CustomDatas","DocUsage");Check(body.RequireElement("DocRoot"),"","");
             }
         }
         internal void ValidateAnnotationBase(OfdReader reader)

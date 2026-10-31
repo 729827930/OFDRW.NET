@@ -1,0 +1,13 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "sourcePath": "/workspace/ofdrw-upstream-reference/ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/DocUsage.java",
+  "sourceSHA256": "22f5d280d40eb53ab7b53ec7f8bc92ae1224f955cd50132a77c31daf627ca2f2",
+  "oracleSourceSHA256": "642988d2bcc7090a7db955762df9e82dc8b7a3d26e97c70d6c5203b7f11dd09c",
+  "independentComparedBMPCodeUnitsPerUsedASCIIClass": 65536,
+  "ASCIIClasses": 15,
+  "pairs": 983040,
+  "testedReference": "Debian JDK21.0.12.1",
+  "notAllJavaRuntimeVersions": true,
+  "actualUpstreamGetInstanceCases": 162,
+  "caseSHA256": "e708c8a41bb97f774d1dfa7bba6bdd860182a55488e0a027f356fafde98415d6"
+}

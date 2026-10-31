@@ -26,7 +26,7 @@ public sealed partial record DocumentInfo
 public static class DocumentMetadata
 {
     public const int MaxExtendedCharacters=32768,MaxKeywords=128,MaxCustomData=64;
-    public static bool HasExtended(DocumentInfo info)=>info.Subject!=null||info.Abstract!=null||info.Keywords!=null||info.CustomData!=null;
+    public static bool HasExtended(DocumentInfo info)=>info.Subject!=null||info.Abstract!=null||info.Keywords!=null||info.CustomData!=null||info.DocUsage!=null;
     private static void Text(string? text,int maximum,string label,bool required=false)
     {
         if(text is null){if(required)throw new ArgumentException(label+" cannot be null.");return;}
@@ -49,10 +49,10 @@ public static class DocumentMetadata
         return Array.AsReadOnly(copy);
     }
     public static long ExtendedCharacterCount(DocumentInfo info)
-    {ArgumentNullException.ThrowIfNull(info);return (long)(info.Subject?.Length??0)+(info.Abstract?.Length??0)+(info.Keywords?.Sum(s=>(long)s.Length)??0)+(info.CustomData?.Sum(d=>(long)d.Name.Length+d.Value.Length)??0);}
+    {ArgumentNullException.ThrowIfNull(info);return (long)(info.Subject?.Length??0)+(info.Abstract?.Length??0)+(info.DocUsage?.Length??0)+(info.Keywords?.Sum(s=>(long)s.Length)??0)+(info.CustomData?.Sum(d=>(long)d.Name.Length+d.Value.Length)??0);}
     public static void ValidateExtended(DocumentInfo info)
     {
-        ArgumentNullException.ThrowIfNull(info);Text(info.Subject,4096,"Subject");Text(info.Abstract,16384,"Abstract");
+        ArgumentNullException.ThrowIfNull(info);Text(info.Subject,4096,"Subject");Text(info.Abstract,16384,"Abstract");Text(info.DocUsage,256,"DocUsage");
         if(ExtendedCharacterCount(info)>MaxExtendedCharacters)throw new InvalidDataException("Document extended metadata exceeds32768characters.");
     }
     public static void ValidateForEdit(DocumentInfo info,int maximumCharacters=32768)
@@ -70,12 +70,13 @@ public static class DocumentMetadata
     internal static DocumentInfo ParseExtended(XElement root,DocumentInfo basis)
     {
         if(root.Nodes().OfType<XText>().Any(t=>t.Value.Any(c=>c is not(' 'or'\t'or'\r'or'\n'))))throw new InvalidDataException("Unexpected text directly in DocInfo container.");
+        if(root.Elements().Any(e=>e.Name.LocalName=="DocUsage"&&e.Name!=OfdXml.Namespace+"DocUsage"))throw new NotSupportedException("Foreign DocUsage namespace.");
         XElement? One(string name){var all=root.Elements(OfdXml.Namespace+name).Take(2).ToArray();if(all.Length>1)throw new InvalidDataException("Duplicate metadata "+name);return all.SingleOrDefault();}
         string? Scalar(string name){var e=One(name);if(e is null)return null;Shape(e,"","");return e.Value;}
         IReadOnlyList<string>? words=null;var kw=One("Keywords");
         if(kw!=null){Shape(kw,"","Keyword");var entries=kw.Elements().Take(MaxKeywords+1).ToArray();if(entries.Length>MaxKeywords)throw new InvalidDataException("Document keyword count exceeds128.");foreach(var e in entries)Shape(e,"","");words=entries.Select(e=>e.Value).ToArray();}
         IReadOnlyList<DocumentCustomData>? custom=null;var cd=One("CustomDatas");
         if(cd!=null){Shape(cd,"","CustomData");var entries=cd.Elements().Take(MaxCustomData+1).ToArray();if(entries.Length>MaxCustomData)throw new InvalidDataException("Document custom-data count exceeds64.");foreach(var e in entries)Shape(e,"Name","");custom=entries.Select(e=>new DocumentCustomData(e.RequireAttribute("Name"),e.Value)).ToArray();}
-        var result=basis with{Subject=Scalar("Subject"),Abstract=Scalar("Abstract"),Keywords=words,CustomData=custom};ValidateExtended(result);return result;
+        var result=basis with{Subject=Scalar("Subject"),Abstract=Scalar("Abstract"),DocUsage=Scalar("DocUsage"),Keywords=words,CustomData=custom};ValidateExtended(result);return result;
     }
 }

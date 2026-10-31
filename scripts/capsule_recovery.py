@@ -137,9 +137,14 @@ def validate_original(store,m,resolver):
     c.collect_bases(v['files'],legacy_physical)
  return index,objects,object_refs
 
-def close_all_original_manifests(resolver,expected):
+def close_supplementary_manifests(resolver,expected,selected):
  physical={n:virtual_index(resolver,r)[0]for n,r in expected.items()}
- for n,r in expected.items():
+ # Match the sealed point's original executable closure. Unselected legacy
+ # containers can include intermediate/negative-test manifest bytes which were
+ # never active manifests of that point. Preserve those bytes, do not execute
+ # their historical pointers. Selected sidecars always require full closure.
+ for r in selected:
+  n=r['path'];rc.require(expected.get(n)==r,'Conflicting active supplement')
   with resolver.original(r)as view,zipfile.ZipFile(view)as z:
    for name,e in physical[n].items():
     if not name.endswith('/reference-manifest.json'):continue
@@ -149,7 +154,7 @@ def close_all_original_manifests(resolver,expected):
     else:slices.validate(v)
     declared=set()
     for a in v['archives']:
-     rc.ref(a,512*M);rc.require(a['path']not in declared and expected.get(a['path'])==a,'Supplementary missing/conflicting/duplicate declared archive');declared.add(a['path'])
+     rc.ref(a,512*M);rc.require(a['path']not in declared and expected.get(a['path'])==a,'Supplementary missing/conflicting/duplicate declared archive: '+n+' :: '+name+' -> '+a['path']+'; duplicate='+str(a['path']in declared)+'; expected='+str(expected.get(a['path']))+'; actual='+str(a));declared.add(a['path'])
     c.collect_bases(v['files'],physical)
 
 class VirtualReader:
@@ -195,7 +200,7 @@ def validate_point(store,point,resolver):
  rc.require({n:e['file']for n,e in resolver.originals.items()}==expected and len(expected)<=128,'Exact frozen original closure')
  index,objects,object_refs=validate_original(store,m,resolver)
  object_paths={r['path']for r in m['objects']};legacy=[r for n,r in expected.items()if n not in object_paths];archive_precharge(resolver,legacy)
- close_all_original_manifests(resolver,expected)
+ close_supplementary_manifests(resolver,expected,point['extraOriginals'])
  rc.require(len(objects)+len(resolver.objects)<=rc.MAX_ENTRIES,'Combined logical unique object cap')
  unique_raw=m['uniqueBytes']+sum(e['bytes']for e in resolver.objects.values());rc.require(unique_raw<=rc.MAX_UNPACKED,'Combined logical unique raw domain')
  total=m['logicalBytes'];extra={}
@@ -217,17 +222,24 @@ def restore_point(store,point,output):
   with tempfile.TemporaryDirectory(prefix='.capsule-source-',dir=output.parent)as temp:
    project=Path(temp)/'project';rc.git(['clone','--no-local','--no-hardlinks','--no-recurse-submodules','--no-checkout',bundle,project]);rc.git(['checkout','--detach',source['commit']],project);rc.git(['fsck','--full'],project);count,source_bytes=c.old.source_check(project,source);checked(store,source['file'],64*M);rc.require(not output.exists()and not output.is_symlink()and c.parent_identity(output.parent)==parent_id,'Output/parent changed during validation');output.mkdir();project.rename(output/'project')
   evidence=output/'project/artifacts/samples';evidence.mkdir(parents=True)
+  # Aliases remain separate files/inodes. Reuse already verified output bytes,
+  # instead of repeatedly seeking/redecompressing one provider object; one
+  # bounded payload at a time, with no unbounded memory cache or hard links.
+  first_materialized={}
   with ObjectReader(resolver,object_refs,objects)as reader:
    for n,e in index.items():
-    if n in extra:
+    if e['sha256']in first_materialized:data=rc.file_path(evidence,first_materialized[e['sha256']]).read_bytes()
+    elif n in extra:
      with resolver.direct(e['sha256'])as f:data=b''.join(iter(lambda:f.read(M),b''))
     else:data=reader.read(e['sha256'])
     rc.require(len(data)==e['bytes']and hashlib.sha256(data).hexdigest()==e['sha256'],'Materialized capsule object mismatch');p=evidence/rc.relative(n);p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('xb')as f:f.write(data)
+    first_materialized.setdefault(e['sha256'],n)
     rc.require(p.stat().st_size==e['bytes']and rc.digest_file(p)==e['sha256'],'Actual evidence mismatch');rc.require(shutil.disk_usage(output).free>128*M,'Capsule reserve crossed')
   actual={p.relative_to(evidence).as_posix():dict(bytes=p.stat().st_size,sha256=rc.digest_file(p))for p in evidence.rglob('*')if p.is_file()};rc.require(actual==index,'Missing/extra capsule materialization')
+  with resolver.original(descriptor(store,m['base'])['evidenceArchives'][0])as original_base:baseline_entries=rc.preflight_zip(original_base)
   work=resolver.work
- report=dict(integrityVerified=True,commit=source['commit'],tree=source['tree'],trackedFiles=count,sourceBytes=source_bytes,evidenceEntries=len(index),evidenceBytes=sum(e['bytes']for e in index.values()),uniqueObjects=len(objects)+len(catalog['objects']),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),providerChunks=len(catalog['chunks']),frozenOriginalZIPBytes=catalog['originalBytes'],encodedViewReadWorkBytes=work,allOriginalLogicalBytesActuallyMaterialized=True,originalDiskArchiveFallback=False,runtimeRegressionExecuted=False,allHandlesClosed=True,persistentRecoveryPeakBudgetBytes=required,output=str(output),SDKInvoked=False)
+ report=dict(integrityVerified=True,commit=source['commit'],tree=source['tree'],trackedFiles=count,sourceBytes=source_bytes,evidenceEntries=len(index),evidenceBytes=sum(e['bytes']for e in index.values()),baselineEvidenceEntries=baseline_entries,uniqueObjects=len(objects)+len(catalog['objects']),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),providerChunks=len(catalog['chunks']),frozenOriginalZIPBytes=catalog['originalBytes'],encodedViewReadWorkBytes=work,allOriginalLogicalBytesActuallyMaterialized=True,originalDiskArchiveFallback=False,runtimeRegressionExecuted=False,allHandlesClosed=True,persistentRecoveryPeakBudgetBytes=required,output=str(output),SDKInvoked=False)
  (output/'restore-report.json').write_text(json.dumps(report,indent=2)+'\n');return report
 
 def restore_sidecar(store,catalog,proof,destination):
