@@ -1,0 +1,1 @@
+Original increment76 outputs, exact bytes recovered from its immutable draft sidecar. Java13 and Magick9 failures remain false at zero tolerance. No original file regenerated, corrected or replaced. See cases.json and docs/PACKBITS-REFERENCE-CASES.csv. Own MIT images/observations; external decoders are test-only and not redistributed.
