@@ -1,0 +1,81 @@
+{
+  "Scope": "UNAUTHENTICATED raw package reference digest comparison only; does not prove protected coverage, signature, certificate, seal, timestamp, trust or signer identity.",
+  "CryptographicSignatureStatus": "NOT_VERIFIED",
+  "AllListedDigestsMatch": true,
+  "ComparedReferences": 10,
+  "UniqueParts": 10,
+  "UniqueBytes": 150378,
+  "ReservedWorkBytes": 150378,
+  "Results": [
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Document.xml",
+      "ExpectedBase64": "ZrJ2rveMcbY\u002BH1/D63i\u002BrpVEFCrjrxRWt7bjZTsTO1U=",
+      "ActualBase64": "ZrJ2rveMcbY\u002BH1/D63i\u002BrpVEFCrjrxRWt7bjZTsTO1U=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/DocumentRes.xml",
+      "ExpectedBase64": "gNirfkPOc5DCNOa/eh3AjLOqSezke2IC6Ejx11Jrb24=",
+      "ActualBase64": "gNirfkPOc5DCNOa/eh3AjLOqSezke2IC6Ejx11Jrb24=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Pages/Page_0/Content.xml",
+      "ExpectedBase64": "mmGGVl3FEVRJTmy5CBtq\u002BiAFu5yjOzyMv9MBwQHlTVs=",
+      "ActualBase64": "mmGGVl3FEVRJTmy5CBtq\u002BiAFu5yjOzyMv9MBwQHlTVs=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Pages/Page_1/Content.xml",
+      "ExpectedBase64": "Z/iyoOwxPTF/IXhKTReT6sFZYHQ\u002B4PXcuRLzHKrg10o=",
+      "ActualBase64": "Z/iyoOwxPTF/IXhKTReT6sFZYHQ\u002B4PXcuRLzHKrg10o=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Pages/Page_2/Content.xml",
+      "ExpectedBase64": "ZBv5KrQKn9OdyS88\u002BK0gLmpuSWt/NSzf7tOddxvQiKU=",
+      "ActualBase64": "ZBv5KrQKn9OdyS88\u002BK0gLmpuSWt/NSzf7tOddxvQiKU=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Pages/Page_3/Content.xml",
+      "ExpectedBase64": "pW/tNDIcXIPiHg14O6qNE9OY4IZrlfmnCfjCh6DA8hA=",
+      "ActualBase64": "pW/tNDIcXIPiHg14O6qNE9OY4IZrlfmnCfjCh6DA8hA=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/PublicRes.xml",
+      "ExpectedBase64": "7PgaOYYcYFkZmvYuRgbJW1523FyD1qPhFkYoLJ72KkE=",
+      "ActualBase64": "7PgaOYYcYFkZmvYuRgbJW1523FyD1qPhFkYoLJ72KkE=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Res/font-1.otf",
+      "ExpectedBase64": "jCB6vttWhju6qcTiLv3m\u002BtXnttUVBWijBvGbHNKZ9wM=",
+      "ActualBase64": "jCB6vttWhju6qcTiLv3m\u002BtXnttUVBWijBvGbHNKZ9wM=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "Doc_0/Res/image-18.tif",
+      "ExpectedBase64": "Cmo8qWS4pXv1JFXiyEg6NxZ74gfM7jeriIcbWo0Nttc=",
+      "ActualBase64": "Cmo8qWS4pXv1JFXiyEg6NxZ74gfM7jeriIcbWo0Nttc=",
+      "Matches": true
+    },
+    {
+      "SignatureId": null,
+      "Part": "OFD.xml",
+      "ExpectedBase64": "1OjVTR0KSHm4H4LhV\u002BUNbPCWAaoFW7ULAnSpKqP3If0=",
+      "ActualBase64": "1OjVTR0KSHm4H4LhV\u002BUNbPCWAaoFW7ULAnSpKqP3If0=",
+      "Matches": true
+    }
+  ]
+}

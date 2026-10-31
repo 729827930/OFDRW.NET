@@ -1,0 +1,120 @@
+{
+  "commands": [
+    {
+      "args": [
+        "compare-reference-digests",
+        "$sample/source.ofd",
+        "$sample/source-references.xml"
+      ],
+      "stdout": "source-digests.json"
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$sample/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$sample/source.ofd",
+        "1",
+        "200",
+        "180",
+        "$work/source-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$sample/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "compare-reference-digests",
+        "$work/edited.ofd",
+        "$sample/edited-references.xml"
+      ],
+      "stdout": "edited-digests.json"
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/edited.ofd",
+        "2",
+        "180",
+        "200",
+        "$work/edited-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$sample/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "compare-reference-digests",
+        "$work/merged.ofd",
+        "$sample/merged-references.xml"
+      ],
+      "stdout": "merged-digests.json"
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "9",
+        "200",
+        "180",
+        "$work/merged-preview.png"
+      ]
+    }
+  ],
+  "outputs": {
+    "source-digests.json": "49af5f922b6efee8c505977098d0fd2e84fa273ab9d1837b288a678c7d5d860e",
+    "source.pdf": "e638a2f7c25189ea7423baba9a51b0a7f008f3631ae70c524dc0c6c4c54c0519",
+    "source-preview.png": "4a51f1b31dfca864636877ac4e4e16e31733fe6300aa6c09eba39c58dd5ae734",
+    "edited.ofd": "32c2531e4eeda4071a6b9f59a50c97e49cf1904a49b6dc54330b48a3cfd9d32b",
+    "edited-digests.json": "ee7571fa210db8e0edb45aa88fa7cd742d853eb64f0eeb72af288a0dbe62633e",
+    "edited.pdf": "d4cbe55f95fa7e57e1d5e3e6538e087a867c21b604efdc8f53543ceecee9f857",
+    "edited-preview.png": "47e8f39244e59bc3cd6c55456298eade9f88d02e761ec0008215cf93c07771f5",
+    "merged.ofd": "6fb2d16971f3d4fdc4d57a0554e8499634d82a9a3aa35e3a5262ddd17d848d0b",
+    "merged-digests.json": "6ce0679d896e4e54c1d5d48480d46236cde9217169dfee4e0c23217a0f3b18a3",
+    "merged.pdf": "b8cba4123b538d4975b38b9c914b57ca04add5ecb8084aff6b778a7188fe5ed5",
+    "merged-preview.png": "11428ff378be5948065293dc1568cf3e0e3a2ab5723b58a6a2d5cb2d58fed479"
+  },
+  "inputs": {
+    "source.ofd": "c2da3cfac96358e14d05012b449d87f387323e4486a226746401c826a0d95d24",
+    "source-references.xml": "bca432455b8d0982184124febc55b0c7ff439b3e90c75e4e1b441fd4310236ff",
+    "edited-references.xml": "9ccd0dd3a40f724d61d6b28804b606f5d853ee841a3ca1dedd93f532f0abab29",
+    "merged-references.xml": "d7e7659de45f2605e074c06334a5f3d872d9364f57a16ff5d30e789abcf9f67d",
+    "edit.json": "25793fa5b276ddfa743b59621a33400c272bd331c90be9f4929b03e2e8dc9321"
+  },
+  "expectedPages": {
+    "source": 4,
+    "edited": 5,
+    "merged": 9
+  }
+}

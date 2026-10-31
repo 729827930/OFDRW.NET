@@ -5750,9 +5750,9 @@
           "name": "SigType"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5767,9 +5767,9 @@
           "name": "Signature"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5784,9 +5784,9 @@
           "name": "Signatures"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5852,9 +5852,9 @@
           "name": "Reference"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5869,9 +5869,9 @@
           "name": "References"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5920,9 +5920,9 @@
           "name": "Provider"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5937,9 +5937,9 @@
           "name": "Signature"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -5954,9 +5954,9 @@
           "name": "SignedInfo"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-core",
@@ -11412,9 +11412,9 @@
           "name": "OFDValidator"
         }
       ],
-      "status": "Pending",
+      "status": "Partial",
       "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
     },
     {
       "module": "ofdrw-sign",

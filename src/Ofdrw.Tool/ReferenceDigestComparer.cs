@@ -1,0 +1,43 @@
+using System.Security.Cryptography;
+using Ofdrw.Core;
+using Ofdrw.Reader;
+using Ofdrw.Packaging;
+namespace Ofdrw.Tool;
+
+public sealed record ReferenceDigestLimits(int MaxReferences=8192,long MaxPartBytes=16*1024*1024,long MaxUniqueBytes=64*1024*1024,long MaxWorkBytes=128*1024*1024);
+public sealed record ReferenceDigestResult(string? SignatureId,string Part,string ExpectedBase64,string ActualBase64,bool Matches);
+public sealed record ReferenceDigestReport(string Scope,string CryptographicSignatureStatus,bool AllListedDigestsMatch,int ComparedReferences,int UniqueParts,long UniqueBytes,long ReservedWorkBytes,IReadOnlyList<ReferenceDigestResult> Results);
+
+/// <summary>Compare untrusted declared hashes with raw CRC-checked package bytes.
+/// This is NOT signature verification or authentication, even when every digest matches.</summary>
+public static class ReferenceDigestComparer
+{
+    public static ReferenceDigestReport CompareManifest(OfdReader reader,OfdSignatureReferences references,ReferenceDigestLimits? limits=null)
+    {ArgumentNullException.ThrowIfNull(references);ArgumentNullException.ThrowIfNull(reader);using(var input=new MemoryStream(reader.ReadPart("OFD.xml",2*1024*1024),false))if(OfdXml.Load(input).Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("External manifest comparison is limited to unsigned packages; declared signatures require the separate metadata-only comparison path.");return Compare(reader,[(null,references)],limits,new HashSet<string>(StringComparer.Ordinal));}
+    public static ReferenceDigestReport CompareDeclaredSignatureReferences(OfdReader reader,int documentIndex=0,ReferenceDigestLimits? limits=null,SignatureReadLimits? readLimits=null)
+    {
+        ArgumentNullException.ThrowIfNull(reader);if(reader.Root.Documents.Count!=1||documentIndex!=0)throw new NotSupportedException("Declared-reference comparison currently requires a single document body.");var metadata=reader.ReadSignatureMetadata(documentIndex,readLimits);if(metadata.Count==0)throw new NotSupportedException("No declared signature references; no successful integrity or signature verdict is available.");
+        if(metadata.Any(m=>m.Entry.Relative!=null))throw new NotSupportedException("Relative/base-signature chains are not checked by this digest-only subset.");
+        return Compare(reader,metadata.Select(m=>((string?)m.Entry.Id,m.Description.References)).ToArray(),limits,metadata.Select(m=>m.SignedValuePart).ToHashSet(StringComparer.Ordinal));
+    }
+    private static ReferenceDigestReport Compare(OfdReader reader,IReadOnlyList<(string? Id,OfdSignatureReferences References)> manifests,ReferenceDigestLimits? limits,IReadOnlySet<string> opaqueValues)
+    {
+        ArgumentNullException.ThrowIfNull(reader);limits??=new();if(limits.MaxReferences is <1 or >16384||limits.MaxPartBytes is <1 or >64*1024*1024||limits.MaxUniqueBytes is <1 or >128*1024*1024||limits.MaxWorkBytes is <1 or >256*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
+        var rows=new List<(string? Id,string Part,string Expected)>();var sizes=new Dictionary<string,long>(StringComparer.Ordinal);long work=0,unique=0;
+        foreach(var(id,manifest)in manifests)
+        {
+            if(manifest.CheckMethod is not("SHA256"or"SHA-256"))throw new NotSupportedException("Digest-only comparison supports explicitly declared SHA256 or SHA-256 only; absent/default, aliases and other methods are not assumed.");var seen=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var entry in manifest.References)
+            {
+                if(rows.Count>=limits.MaxReferences)throw new InvalidDataException("Digest comparison reference limit exceeded.");var path=PackagePath.Resolve("",entry.FileRef);if(entry.FileRef!="/"+path||!seen.Add(path))throw new InvalidDataException("Digest FileRef must be unique and canonical absolute package path.");
+                if(opaqueValues.Contains(path)||new[]{".pfx",".p12",".key",".pem",".cer",".crt",".der"}.Contains(Path.GetExtension(path).ToLowerInvariant()))throw new NotSupportedException("This metadata-only subset never reads a declared SignedValue or certificate/key data for digest comparison.");
+                if(Convert.FromBase64String(entry.CheckValueBase64).Length!=32)throw new InvalidDataException("SHA256 CheckValue must contain32bytes.");var n=reader.GetPartLength(path);if(n>limits.MaxPartBytes||n>limits.MaxWorkBytes-work)throw new InvalidDataException("Digest comparison part/work input budget exceeded.");work+=n;
+                if(sizes.TryAdd(path,n)){if(n>limits.MaxUniqueBytes-unique)throw new InvalidDataException("Digest comparison aggregate unique-byte budget exceeded.");unique+=n;}rows.Add((id,path,entry.CheckValueBase64));
+            }
+        }
+        if(rows.Count==0)throw new InvalidDataException("No references to compare.");var hashes=new Dictionary<string,byte[]>(StringComparer.Ordinal);
+        foreach(var p in sizes){var bytes=reader.ReadPart(p.Key,limits.MaxPartBytes);if(bytes.LongLength!=p.Value)throw new InvalidDataException("Package part length changed.");hashes.Add(p.Key,SHA256.HashData(bytes));}
+        var results=rows.Select(r=>new ReferenceDigestResult(r.Id,r.Part,r.Expected,Convert.ToBase64String(hashes[r.Part]),CryptographicOperations.FixedTimeEquals(Convert.FromBase64String(r.Expected),hashes[r.Part]))).ToArray();
+        return new("UNAUTHENTICATED raw package reference digest comparison only; does not prove protected coverage, signature, certificate, seal, timestamp, trust or signer identity.","NOT_VERIFIED",results.All(r=>r.Matches),results.Length,hashes.Count,unique,work,Array.AsReadOnly(results));
+    }
+}
