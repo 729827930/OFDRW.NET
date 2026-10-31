@@ -61,6 +61,8 @@ public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnl
     /// <summary>Optional separate margin text trace. Existing body Lines/constructor/deconstruction remain unchanged.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowPageTextLine>? PageTexts {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowBoxTrace>? Boxes {get;init;}
 }
 
 /// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
@@ -406,12 +408,13 @@ public sealed partial class FlowDocument
                     case Paragraph p:
                         DrawParagraph(p,index);break;
                     case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;
+                    case BoxedParagraph boxed:DrawBoxedParagraph(boxed,index);break;
                     case Image image:
                         var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);EmittedImage(image.PixelsX,image.PixelsY);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;
                 }
             }
-            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly()};
+            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly()};
         }
     }
 }

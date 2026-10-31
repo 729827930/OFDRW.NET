@@ -8,7 +8,7 @@ using Ofdrw.Layout;
 internal static class RichCommands
 {
     private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
-    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false);
+    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -40,7 +40,8 @@ internal static class RichCommands
         {
             if(paragraph==null)throw new JsonException("Null rich paragraph.");
             if(paragraph.PageBreakBefore)flow.AddPageBreak();
-            flow.AddRichParagraph(paragraph.Spans,paragraph.Style);
+            if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans,paragraph.Style,box);
+            else flow.AddRichParagraph(paragraph.Spans,paragraph.Style);
             if(paragraph.PageBreakAfter)flow.AddPageBreak();
         }
         var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
