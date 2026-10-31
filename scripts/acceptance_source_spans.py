@@ -38,7 +38,7 @@ try:
  import shutil
  shutil.copyfile(a.test_assets/'source-spans.ofd',w/'source.ofd')
  direct=query(w/'source.ofd',expanded=False);expanded=query(w/'source.ofd');old=query(w/'source.ofd',old=True)
- assert len(direct['Matches'])==4 and len(expanded['Matches'])==5 and len(old['Matches'])==2
+ assert len(direct['Matches'])==4 and len(expanded['Matches'])==5 and len(old['Matches'])==2 and expanded['SignatureState']=='NOT_VERIFIED'
  expected=[[[7,22],[11,22],[15,22],[19,22]],[[7,42],[11,42],[15,42],[19,42]],[[23,42],[27,42],[31,42],[35,42]],[[7,57],[11,57],[7,67],[11,67]],[[61,61],[65,61],[69,61],[73,61]]]
  assert baselines(expanded)==expected,baselines(expanded);assert[len(m['Fragments'])for m in expanded['Matches']]==[3,1,1,2,2]
  assert all(''.join(f['Keyword']for f in m['Fragments'])==m['Keyword']=='中文测试'for m in expanded['Matches'])

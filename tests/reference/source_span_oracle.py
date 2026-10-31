@@ -16,8 +16,12 @@ def source_spans(codes,keyword,pages=None):
             continue
         if keyword.startswith(text):start=0
         else:
-            start=text.rfind(keyword[0])
-            if start<0 or not keyword.startswith(text[start:]):continue
+            raw=text.encode('utf-16-le');first=keyword.encode('utf-16-le')[:2]
+            units=[raw[n:n+2]for n in range(0,len(raw),2)]
+            unit=next((n for n in range(len(units)-1,-1,-1)if units[n]==first),-1)
+            if unit<0:continue
+            start=len(raw[:2*unit].decode('utf-16-le'))
+            if not keyword.startswith(text[start:]):continue
         parts=[[i,u16(text[:start]),u16(text[start:])]];combined=text[start:]
         for j in range(i+1,len(codes)):
             tail=codes[j]
@@ -31,7 +35,7 @@ def source_spans(codes,keyword,pages=None):
     return result
 
 def cases():
-    rows=[('中文测试',['xx中','文','测试Z']),('AB',['ABABXAB','AB']),('BAB',['AB','ABAB']),('ABC',['AXAB','C']),('AB',['AXYZ','B']),('AB',['A','X','B']),('AB',['A',' \t\r\n','','B']),('AB',['A','\u00a0','B']),('A\u00a0B',['A','\u00a0','B']),('𠀀中𠀀',['x𠀀','中𠀀']),('AA',['AAA','A']),('ABC',['ABABC','ABC']),('ABAB',['xAB','ABAB']),('aba',['AB','aba']),('a a',['a',' ','a']),('中文',['中','文']),('中文',['中文中文','中文'])]
+    rows=[('中文测试',['xx中','文','测试Z']),('AB',['ABABXAB','AB']),('BAB',['AB','ABAB']),('ABC',['AXAB','C']),('AB',['AXYZ','B']),('AB',['A','X','B']),('AB',['A',' \t\r\n','','B']),('AB',['A','\u00a0','B']),('A\u00a0B',['A','\u00a0','B']),('𠀀中𠀀',['x𠀀','中𠀀']),('AA',['AAA','A']),('ABC',['ABABC','ABC']),('ABAB',['xAB','ABAB']),('aba',['AB','aba']),('a a',['a',' ','a']),('中文',['中','文']),('中文',['中文中文','中文']),('𠀀A𠀁B',['x𠀀A𠀁','B']),('𠀀A𠀁B',['𠀀A𠀁','B'])]
     # Exhaustive small source/keyword language with deterministic enumeration. Keep selected
     # rows bounded for actual CLI files; independent API consumer can cover the full language.
     import itertools

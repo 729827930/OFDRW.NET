@@ -60,6 +60,8 @@ internal static class NinetyFirstTests
         var m=r.FindSourceTextAcrossCodes(1,All,"𠀀中𠀀").Single();Eq(2,m.Fragments.Count);Eq(1,m.Fragments[0].Utf16Start);Eq(2,m.Fragments[0].Utf16Length);Eq(1,m.Fragments[0].Characters.Count);Eq(3,m.Fragments[1].Utf16Length);Eq(new Point(13,22),m.Fragments[0].Characters[0].Baseline);Eq(new Point(18,23),m.Fragments[1].Characters[1].Baseline);
         foreach(var bad in new[]{"","\ud800","\udc00","a\ud800b",new string('A',257)})Refuse(()=>r.FindSourceTextAcrossCodes(1,All,bad));
         Eq(1L,r.SourceSpanSearchUsage.Queries);
+        using var lastUnit=Open(Raw(new("x𠀀A𠀁",1,2,"1"),new("B",8,2)));Eq(0,lastUnit.FindSourceTextAcrossCodes(1,All,"𠀀A𠀁B").Count);
+        using var wholePrefix=Open(Raw(new("𠀀A𠀁",1,2,"1"),new("B",8,2)));Eq(1,wholePrefix.FindSourceTextAcrossCodes(1,All,"𠀀A𠀁B").Count);
     }
     private static void Regions()
     {

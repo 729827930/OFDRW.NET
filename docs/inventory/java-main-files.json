@@ -10951,8 +10951,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/SourceTextSearch.cs;src/Ofdrw.Reader/SourceKeywordBatch.cs",
-      "notes": "Increment58: bounded String[] contained-match adaptation:1..16 whole-Unicode inputs/1024 totalUTF16, preserved duplicates, source/code then input index then nonoverlap offsets; existing per-word source queries/shared budgets plus bounded batch coordination/output, pure pre-source CLI plan validation. No cross-Code/AWT boxes/mutable class/collector order or whole API parity. See docs/INCREMENT-58.md. Increment57: bounded contained-match branch only: single well-formed Unicode keyword, exact Ordinal/non-overlapping complete TextCode matching before half-open all-baseline region filtering, immutable source identity/UTF16/scalar-baseline results; explicit template/Composite scope, KMP and shared region/query/output budgets, Java trim cutoff preserved. No cross-Code/multiple keyword/AWT font rectangle/system lookup/OCR/redaction/full class parity. See docs/INCREMENT-57.md.",
+      "target": "src/Ofdrw.Reader/SourceTextSearch.cs;src/Ofdrw.Reader/SourceKeywordBatch.cs;src/Ofdrw.Reader/SourceSpanSearch.cs",
+      "notes": "Increment91: bounded cross-TextCode contained-priority/prefix/last-first-UTF16-unit suffix selection, Java-trim skips within a page; immutable per-fragment source identity/local UTF16 offsets/whole-scalar baselines, post-match half-open all-baseline region filter, shared extraction plus bounded match/fragment/work/output query and aggregate quotas. Single keyword only; no font/AWT boxes, visible ink, OCR/redaction or whole-class/API parity. See docs/INCREMENT-91.md. Earlier bounded APIs remain: Increment58: bounded String[] contained-match adaptation:1..16 whole-Unicode inputs/1024 totalUTF16, preserved duplicates, source/code then input index then nonoverlap offsets; existing per-word source queries/shared budgets plus bounded batch coordination/output, pure pre-source CLI plan validation. No cross-Code/AWT boxes/mutable class/collector order or whole API parity. See docs/INCREMENT-58.md. Increment57: bounded contained-match branch only: single well-formed Unicode keyword, exact Ordinal/non-overlapping complete TextCode matching before half-open all-baseline region filtering, immutable source identity/UTF16/scalar-baseline results; explicit template/Composite scope, KMP and shared region/query/output budgets, Java trim cutoff preserved. No cross-Code/multiple keyword/AWT font rectangle/system lookup/OCR/redaction/full class parity. See docs/INCREMENT-57.md.",
       "target_symbols": [
         "FindSourceTextInRegion",
         "SourceTextMatch",
@@ -10960,7 +10960,12 @@
         "SourceTextSearchUsage",
         "FindSourceKeywordsInRegion",
         "ValidateSourceKeywordBatchInput",
-        "IndexedSourceTextMatch"
+        "IndexedSourceTextMatch",
+        "FindSourceTextAcrossCodes",
+        "ValidateSourceSpanSearchInput",
+        "SourceSpanMatch",
+        "SourceSpanSearchLimits",
+        "SourceSpanSearchUsage"
       ],
       "evidence": [
         {
@@ -10993,9 +10998,30 @@
         },
         {
           "path": "scripts/acceptance_keyword_batches.py"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NinetyFirstTests.cs",
+          "test_functions": [
+            "Priority",
+            "Whitespace",
+            "Unicode",
+            "Regions",
+            "Budgets",
+            "Isolation",
+            "Workflow"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_source_spans.py"
+        },
+        {
+          "path": "tests/reference/SourceSpanOracle.java"
+        },
+        {
+          "path": "tests/reference/source_span_consumer/run.py"
         }
       ],
-      "evidence_scope": "Reviewed contained matching selection and exact source baseline adaptation; not upstream AWT rectangles, cross-code logic or whole-class/API parity."
+      "evidence_scope": "Bounded contained and cross-code matching selection with exact source-fragment baselines; no upstream AWT rectangle/font/system lookup or whole-class/API parity."
     },
     {
       "module": "ofdrw-reader",
