@@ -1,0 +1,18 @@
+{
+  "modificationDate": "2026-10-31",
+  "metadata": {
+    "docUsage": "EMagzine"
+  },
+  "operations": [
+    {
+      "action": "duplicate",
+      "page": 1,
+      "before": 2
+    },
+    {
+      "action": "rotate",
+      "page": 2,
+      "degrees": 90
+    }
+  ]
+}

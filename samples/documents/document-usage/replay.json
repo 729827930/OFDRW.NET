@@ -1,0 +1,88 @@
+{
+  "commands": [
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/set-usage.json",
+        "$work/source.ofd",
+        "$sample/../lzw-tiff/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "inspect-metadata",
+        "$work/source.ofd"
+      ],
+      "stdout": "source-info.json"
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "inspect-metadata",
+        "$work/edited.ofd"
+      ],
+      "stdout": "edited-info.json"
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/source.ofd",
+        "$work/edited.ofd",
+        "--metadata-source",
+        "2"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "inspect-metadata",
+        "$work/merged.ofd"
+      ],
+      "stdout": "merged-info.json"
+    }
+  ],
+  "outputs": {
+    "source.ofd": "8548d4e5470110e0161ad53611e782c0184176e47ed21f212d1d7af674067719",
+    "source.pdf": "70284ac9e43d5750584b1fcb01566c3bf2903d8d7d0e4504d4b270f1da81d34a",
+    "source-info.json": "1ac9f3b9e4cf346b89dbf4172699f4dc0fe747ed46e88a92c2e3ad338092b883",
+    "edited.ofd": "d8e508ceca911e1263113a222964c7a3d1e1bfbea11dce639b4eab70b3106221",
+    "edited.pdf": "7b08ca0d1117daedf9f18a4221ad4210f1208be689a116a3451a3ad4493a59cb",
+    "edited-info.json": "26bb228671bbd873bfa992ffc5ccd20f72d70cd92a018497a1482d6f724dd4df",
+    "merged.ofd": "f82ebe598cf9621710ccafe3f56abe9455e231446b05dbc0f9c73bf6796ab6ce",
+    "merged.pdf": "27acdaef8aeffbaf0800bad180c918f504c97e89ecb34f9d40ef5a9841026e43",
+    "merged-info.json": "1f8ec79dbad5f67ba2920a598e6a36777912b23f6fa7b3c24c54695e7673e5e8"
+  },
+  "expectedPages": {
+    "source": 4,
+    "edited": 5,
+    "merged": 9
+  }
+}

@@ -2120,8 +2120,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/DocumentModels.cs;src/Ofdrw.Core/DocumentMetadata.cs",
-      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; DocUsage/Cover/full mutable API and all metadata parity remain pending. Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
+      "target": "src/Ofdrw.Core/DocumentModels.cs;src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentUsage.cs",
+      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; Increment89 adds bounded DocUsage raw/typed classifications with Java factory and setter-null semantics, real metadata edit/selected merge/PDF preservation. Cover/full mutable API and all metadata parity remain pending. Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
       "target_symbols": [
         "DocumentInfo"
       ],
@@ -2145,6 +2145,15 @@
           "path": "tests/Ofdrw.Tests/SixtiethTests.cs",
           "test_functions": [
             "Roundtrip",
+            "Workflow",
+            "Identity"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/EightyNinthTests.cs",
+          "test_functions": [
+            "Roundtrip",
+            "Malformed",
             "Workflow",
             "Identity"
           ]
@@ -2238,9 +2247,28 @@
           "name": "DocUsage"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/DocumentUsage.cs",
+      "notes": "Increment89: exact four pinned names including EMagzine; Java trim <= U+0020 and tested BMP equalsIgnoreCase classes; unknown/null factory fallback Normal. Raw optional XML preserves absence, empty and unknown declarations. Typed record-copy setter null writes Normal, while raw null/CLI null means absence/clear. Reader/writer, metadata edit, explicit-policy merge and per-document PDF XML verified with real CJK pages. Bounded adaptation with XML/UTF16 budgets; not full mutable Java API or cross-JDK guarantee.",
+      "target_symbols": [
+        "DocumentUsage",
+        "DocumentUsages",
+        "DocumentInfo.WithDocUsage"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EightyNinthTests.cs",
+          "test_functions": [
+            "FoldClasses",
+            "Defaults",
+            "Roundtrip",
+            "Malformed",
+            "Workflow",
+            "Identity"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT source and tested JDK 21.0.12.1 oracle: 162 factory cases and exhaustive BMP equivalence for fifteen relevant ASCII letter classes; independent source/real-file review. Partial, not whole metadata/module completion."
     },
     {
       "module": "ofdrw-core",
