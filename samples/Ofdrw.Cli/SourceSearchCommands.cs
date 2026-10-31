@@ -8,8 +8,9 @@ internal static class SourceSearchCommands
 {
     internal static int Run(string[] args)
     {
+        var across = args[0] == "search-source-spans";
         if (args.Length is < 8 or > 10)
-            throw new ArgumentException("search-source input.ofd page x y width height keyword [document] [--include-templates]");
+            throw new ArgumentException(args[0] + " input.ofd page x y width height keyword [document] [--include-templates]");
         var page = int.Parse(args[2], CultureInfo.InvariantCulture);
         var box = new Box(OfdXml.ParseNumber(args[3]), OfdXml.ParseNumber(args[4]), OfdXml.ParseNumber(args[5]), OfdXml.ParseNumber(args[6]));
         var doc = 0; var expanded = false; var documentSeen = false;
@@ -24,7 +25,21 @@ internal static class SourceSearchCommands
                 doc = int.Parse(args[i], CultureInfo.InvariantCulture); documentSeen = true;
             }
         }
+        if (across) OfdReader.ValidateSourceSpanSearchInput(page, box, args[7], doc);
         using var reader = OfdReader.Open(args[1]);
+        if (across)
+        {
+            var spans = reader.FindSourceTextAcrossCodes(page, box, args[7], doc, expanded);
+            var output = JsonSerializer.SerializeToUtf8Bytes(new
+            {
+                Page = page, Document = doc, Region = box, Keyword = args[7],
+                Scope = "Contained-first, otherwise prefix/last-suffix source TextCode joining within one page; fragments retain local Unicode offsets and baseline identities; no glyph boxes, OCR or redaction",
+                IncludeTemplatesAndComposites = expanded, AnnotationsIncluded = false,
+                Matches = spans, SearchUsage = reader.SourceSpanSearchUsage, RegionUsage = reader.TextRegionUsage
+            }, new JsonSerializerOptions { WriteIndented = true });
+            if (output.Length > 2 * 1024 * 1024) throw new InvalidDataException("Source span search JSON output exceeds2MiB.");
+            Console.Write(Encoding.UTF8.GetString(output)); return 0;
+        }
         var matches = reader.FindSourceTextInRegion(page, box, args[7], doc, expanded);
         var bytes = JsonSerializer.SerializeToUtf8Bytes(new
         {
