@@ -1,8 +1,10 @@
 # OFDRW.NET
 
+第九十二批增加自动测量并整块分页的普通/富文本段落框，支持四边内距、不透明背景和等宽实线边框。[中文3/6/4/7页样例与十二条复现命令](samples/documents/paragraph-boxes/README.md)、[支持边界与分页修复](docs/INCREMENT-92.md)。这是有限段落布局，完整移植未完成；14模块0完整/8部分/6待做，570源码映射173部分/397待做，不是完成率。
+
 第九十一批补齐跨 TextCode 的源关键词片段检索，按固定上游的包含优先、前缀与最后后缀规则，保留每个片段的来源、局部UTF16偏移和基线坐标。[中文3/4/7页样例及十二条复现命令](samples/documents/source-spans/README.md)、[规则、预算和支持边界](docs/INCREMENT-91.md)。这不是可见字形/OCR/脱敏或验签；旧失败与原门槛保留，完整移植未完成，14模块及570源码映射口径不变。
 
-第九十批增加有界 TIFF Deflate（8/32946）纯托管解码，覆盖严格zlib校验、strip/行预测及既有中文OFD→PDF流程；[样例与复现](samples/documents/deflate-tiff/README.md)、[支持边界](docs/INCREMENT-90.md)。原失败门槛保留，完整移植未完成；14模块0完整/8部分/6待做，570源码映射171部分/399待做，不是完成率。
+第九十批增加有界 TIFF Deflate（8/32946）纯托管解码，覆盖严格zlib校验、strip/行预测及既有中文OFD→PDF流程；[样例与复现](samples/documents/deflate-tiff/README.md)、[支持边界](docs/INCREMENT-90.md)。原失败门槛保留，完整移植未完成；14模块0完整/8部分/6待做，570源码映射173部分/397待做，不是完成率。
 
 第八十八批补齐有界TIFF LZW解码和水平预测，贯通中文自动表格、原生显示、PDF及页面编辑合并；没有新增运行时第三方库。[4/5/9页样例与九条复现命令](samples/documents/lzw-tiff/README.md)、[现代码流、预算及JDK连续Clear限制](docs/INCREMENT-88.md)。原JDK一例参考NPE及全部旧视觉失败保留，完整移植仍未完成；14模块0完整/8部分/6待做，570主Java源码映射170部分/400待做，不是完成率。
 
@@ -350,4 +352,4 @@ Increment83 adds explicit-font bounded Unicode TXT→OFD/PDF and source TextCode
 
 第85轮：[原图片差异分层定位及有界源文字过滤](docs/INCREMENT-85.md)，支持`export-text --objects`，原视觉失败保持false；[小型可重放筛选样例](samples/documents/filtered-text)。
 
-Increment 89 adds bounded optional document classification (`DocUsage`) through read/write, metadata edit, selected merge and per-document PDF XML. It also consolidates exact frozen recovery containers into bounded providers without increasing historical identity limits. See [increment 89](docs/INCREMENT-89.md), [representative documents](samples/documents/document-usage/README.md) and [recovery format](docs/RECOVERY-PROVIDERS.md). Current source-file mapping counts are 0 Complete / 171 Partial / 399 Pending across 570 main Java files; the 14 modules remain unfinished.
+Increment 89 adds bounded optional document classification (`DocUsage`) through read/write, metadata edit, selected merge and per-document PDF XML. It also consolidates exact frozen recovery containers into bounded providers without increasing historical identity limits. See [increment 89](docs/INCREMENT-89.md), [representative documents](samples/documents/document-usage/README.md) and [recovery format](docs/RECOVERY-PROVIDERS.md). Current source-file mapping counts are 0 Complete / 173 Partial / 397 Pending across 570 main Java files; the 14 modules remain unfinished.

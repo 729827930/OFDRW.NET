@@ -7535,9 +7535,32 @@
           "name": "Div"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/ParagraphBoxes.cs",
+      "notes": "Increment92: bounded static left aligned automatically measured unsplit plain/rich paragraph box; explicit KeepTogether, optional content width, four-side padding, opaque RGB padding-box background, uniform solid border; Before/After outside. FontTools geometry, exact remaining-space pagination, native/PDF/editmerge/CLI failure budgets. Not arbitrary nested Div/floats/absolute/fixedheight/splitbox/group opacity or full Java API parity. docs/INCREMENT-92.md.",
+      "target_symbols": [
+        "FlowPadding",
+        "FlowParagraphBox",
+        "FlowBoxTrace",
+        "AddBoxedParagraph",
+        "AddBoxedRichParagraph"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySecondTests.cs",
+          "test_functions": [
+            "Geometry",
+            "Wrapping",
+            "Pagination",
+            "ExactRemaining",
+            "Rich",
+            "Validation",
+            "Budgets",
+            "Workflow"
+          ]
+        }
+      ],
+      "evidence_scope": "Reviewed bounded paragraph-only adaptation, no full class/API or interoperability parity."
     },
     {
       "module": "ofdrw-layout",
@@ -8999,9 +9022,32 @@
           "name": "DivRender"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/ParagraphBoxes.cs",
+      "notes": "Increment92: bounded static left aligned automatically measured unsplit plain/rich paragraph box; explicit KeepTogether, optional content width, four-side padding, opaque RGB padding-box background, uniform solid border; Before/After outside. FontTools geometry, exact remaining-space pagination, native/PDF/editmerge/CLI failure budgets. Not arbitrary nested Div/floats/absolute/fixedheight/splitbox/group opacity or full Java API parity. docs/INCREMENT-92.md.",
+      "target_symbols": [
+        "FlowPadding",
+        "FlowParagraphBox",
+        "FlowBoxTrace",
+        "AddBoxedParagraph",
+        "AddBoxedRichParagraph"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySecondTests.cs",
+          "test_functions": [
+            "Geometry",
+            "Wrapping",
+            "Pagination",
+            "ExactRemaining",
+            "Rich",
+            "Validation",
+            "Budgets",
+            "Workflow"
+          ]
+        }
+      ],
+      "evidence_scope": "Reviewed bounded paragraph-only adaptation, no full class/API or interoperability parity."
     },
     {
       "module": "ofdrw-layout",

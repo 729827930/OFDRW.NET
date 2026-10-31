@@ -1,0 +1,106 @@
+[
+  {
+    "args": [
+      "layout-rich",
+      "inputs/input.json",
+      "generated.ofd",
+      "@FONT@"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "generated.ofd",
+      "source.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "generated.ofd",
+      1,
+      200,
+      200,
+      "source.png"
+    ]
+  },
+  {
+    "args": [
+      "layout-rich",
+      "inputs/narrow-input.json",
+      "narrow.ofd",
+      "@FONT@"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "narrow.ofd",
+      "narrow.pdf"
+    ]
+  },
+  {
+    "args": [
+      "edit-ofd",
+      "inputs/edit.json",
+      "edited.ofd",
+      "generated.ofd"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "edited.ofd",
+      2,
+      200,
+      200,
+      "rotated.png"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "edited.ofd",
+      "edited.pdf"
+    ]
+  },
+  {
+    "args": [
+      "merge-ofd",
+      "merged.ofd",
+      "generated.ofd",
+      "edited.ofd"
+    ]
+  },
+  {
+    "args": [
+      "convert-pdf",
+      "merged.ofd",
+      "merged.pdf"
+    ]
+  },
+  {
+    "args": [
+      "render",
+      "merged.ofd",
+      1,
+      200,
+      200,
+      "merged.png"
+    ]
+  },
+  {
+    "args": [
+      "search-source-spans",
+      "generated.ofd",
+      1,
+      0,
+      0,
+      100,
+      100,
+      "中文测试",
+      "--include-templates"
+    ],
+    "stdout": "matches.json"
+  }
+]

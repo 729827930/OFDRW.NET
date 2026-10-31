@@ -1,0 +1,214 @@
+{
+  "page": {
+    "width": 100,
+    "height": 100,
+    "left": 8,
+    "top": 14,
+    "right": 8,
+    "bottom": 14
+  },
+  "info": {
+    "docId": "boxes92-cli",
+    "creationDate": "2026-10-31"
+  },
+  "paragraphs": [
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "before": 1,
+        "after": 2,
+        "keepTogether": true
+      },
+      "spans": [
+        {
+          "text": "中文测试中文测试\n中文测试中文测试\n中文测试中文测试"
+        }
+      ],
+      "box": {
+        "padding": {
+          "top": 2,
+          "right": 3,
+          "bottom": 2,
+          "left": 3
+        },
+        "borderWidth": 0.5,
+        "background": [
+          235,
+          245,
+          255
+        ],
+        "borderColor": [
+          0,
+          70,
+          130
+        ]
+      }
+    }
+  ]
+}
