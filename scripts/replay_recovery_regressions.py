@@ -352,6 +352,6 @@ report.update(pngExportCalls=32,pngExportExpectedRefusals=18,pngExportIndependen
 merge87=restore/'artifacts/recovery-page-merge87';run(['python3','-B',restore/'scripts/acceptance_page_merge_plan.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',merge87],cwd=restore);pm=read(merge87/'report.json');assert pm['functionalPassed']and pm['expectedRefusals']==18 and len(pm['checks'])==34
 sample87=restore/'artifacts/recovery-page-merge-sample87';run(['python3','-B',restore/'scripts/replay_page_merge_sample.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',sample87],cwd=restore);sp=read(sample87/'report.json');assert sp['passed']and sp['commands']==sp['outputs']==5
 run(['python3','-B',restore/'tests/recovery/test_compact_recovery.py'],cwd=restore)
-report.update(pageMergePlanCalls=34,pageMergePlanExpectedRefusals=18,pageMergeSampleCommandsAndRawHashes=5,compactRecoveryUnitCases=24)
+report.update(pageMergePlanCalls=34,pageMergePlanExpectedRefusals=18,pageMergeSampleCommandsAndRawHashes=5,compactRecoveryUnitCases=25)
 with a.report.open('x') as output:json.dump(report,output,indent=2);output.write('\n')
 print(json.dumps({'commit':head,'tests':int(t.attrib['tests']),'cleanPublishChecks':23,'packedPNGCalls':len(png64['checks']),'old50ExitCode':1,'fullVisualAcceptance':False,'actualModules':coverage['actualModules'],'javaMainSourceFileMappings':coverage['javaMainSourceFileMappings']}))

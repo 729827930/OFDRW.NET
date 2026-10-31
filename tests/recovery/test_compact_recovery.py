@@ -75,6 +75,8 @@ class CompactTests(unittest.TestCase):
   original=self.m['objects'][0];digest=hashlib.sha256(b'A'*8192).hexdigest();meta=dict(schema=1,roots=['Recovered'],files=[dict(root='Recovered',path='payload',bytes=8192,sha256=digest,mode=0o600,mtimeNS=1,archive=original['path'],entry='objects/'+digest)],archives=[original]);ref=self.extra([('next/reference-manifest.json',json.dumps(meta).encode())]);m=c.append(self.store,self.m,[ref],self.store/'sidecar');c.validate(self.store,m)
   import recovery_references as refs
   restored=refs.restore(self.store,meta,self.root/'sidecar-output');self.assertTrue(restored['passed']);self.assertEqual(b'A'*8192,(self.root/'sidecar-output/Recovered/payload').read_bytes())
+ def test_cli_resolves_explicit_relative_metadata(self):
+  cli=Path(c.__file__).resolve();v=subprocess.run([sys.executable,'-B',str(cli),'--store','store','validate','--manifest','store/compact/manifest.json'],cwd=self.root,capture_output=True,text=True);self.assertEqual(0,v.returncode,v.stderr);self.assertTrue(json.loads(v.stdout)['passed'])
  def test_existing_target(self):
   target=self.root/'exists';target.mkdir();(target/'sentinel').write_bytes(b'unchanged')
   with self.assertRaises(c.rc.RecoveryError):c.restore(self.store,self.m,target)

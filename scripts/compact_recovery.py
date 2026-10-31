@@ -160,11 +160,11 @@ def restore(store,m,output):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--store',required=True,type=Path);sub=p.add_subparsers(dest='action',required=True);b=sub.add_parser('build');b.add_argument('--base',required=True,type=Path);b.add_argument('--directory',required=True,type=Path);b.add_argument('--source',type=Path);v=sub.add_parser('validate');v.add_argument('--manifest',required=True,type=Path);v=sub.add_parser('restore');v.add_argument('--manifest',required=True,type=Path);v.add_argument('--output',required=True,type=Path);v=sub.add_parser('append');v.add_argument('--manifest',required=True,type=Path);v.add_argument('--archives',required=True,type=Path);v.add_argument('--directory',required=True,type=Path);v.add_argument('--source',type=Path);a=p.parse_args();store=a.store.resolve(strict=True)
- if a.action=='build':m=build(store,old.reference(store,a.base.resolve(strict=True)),a.directory,read_metadata(a.source,2*M)if a.source else None);print(json.dumps(dict(passed=True,logicalFiles=m['logicalFiles'],uniqueObjects=m['uniqueObjects'],logicalBytes=m['logicalBytes'],uniqueBytes=m['uniqueBytes'],archiveBytes=m['objects'][0]['bytes'])))
+ if a.action=='build':m=build(store,old.reference(store,a.base.resolve(strict=True)),a.directory,read_metadata(a.source.resolve(strict=True),2*M)if a.source else None);print(json.dumps(dict(passed=True,logicalFiles=m['logicalFiles'],uniqueObjects=m['uniqueObjects'],logicalBytes=m['logicalBytes'],uniqueBytes=m['uniqueBytes'],archiveBytes=m['objects'][0]['bytes'])))
  elif a.action=='append':
-  m=append(store,read_metadata(a.manifest,2*M),read_metadata(a.archives,2*M),a.directory,read_metadata(a.source,2*M)if a.source else None);print(json.dumps(dict(passed=True,logicalFiles=m['logicalFiles'],uniqueObjects=m['uniqueObjects'])))
+  m=append(store,read_metadata(a.manifest.resolve(strict=True),2*M),read_metadata(a.archives.resolve(strict=True),2*M),a.directory,read_metadata(a.source.resolve(strict=True),2*M)if a.source else None);print(json.dumps(dict(passed=True,logicalFiles=m['logicalFiles'],uniqueObjects=m['uniqueObjects'])))
  else:
-  m=read_metadata(a.manifest,2*M)
+  m=read_metadata(a.manifest.resolve(strict=True),2*M)
   if a.action=='restore':print(json.dumps(restore(store,m,a.output)))
   else:index,objects,_=validate(store,m);print(json.dumps(dict(passed=True,logicalFiles=len(index),uniqueObjects=len(objects),noOutputCreated=True)))
 if __name__=='__main__':
