@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "chinese.png": "48fe1f0d5d14f09d092c5d66e6297817b3938b7c4c7bf9af4bf5e5ffa8769c7d",
+    "photo.jpg": "234d4c6edc7ce2382b870f3edfd1b7b442bcbfe567def710882e630acb0845a4",
+    "tall.png": "58ea22bcbf47a0720445c73c70160dd1f1870e22702a4e806b87947f125f7330",
+    "wide.png": "8b808067cbd90b24003bd5cc7cb1ee7caa24281017a0497d6a4626be296c73c9",
+    "square.png": "d9764f55f4ead0af4421bc551af0ef0ed6bb3a972d2b1479f4c66e8c01687685",
+    "edit.json": "67dc15ef6688b7c34141d2c7ad5bfe1981671b438855e2881160f23323255c07"
+  },
+  "commands": [
+    {
+      "args": [
+        "convert-images",
+        "$work/source.ofd",
+        "$sample/chinese.png",
+        "$sample/photo.jpg",
+        "$sample/tall.png",
+        "$sample/wide.png",
+        "$sample/square.png",
+        "$sample/chinese.png",
+        "--page",
+        "80",
+        "60",
+        "--ppm",
+        "1"
+      ]
+    },
+    {
+      "args": [
+        "convert-images",
+        "$work/repeat.ofd",
+        "$sample/chinese.png",
+        "$sample/photo.jpg",
+        "$sample/tall.png",
+        "$sample/wide.png",
+        "$sample/square.png",
+        "$sample/chinese.png",
+        "--page",
+        "80",
+        "60",
+        "--ppm",
+        "1"
+      ]
+    },
+    {
+      "args": [
+        "convert-images",
+        "$work/natural.ofd",
+        "$sample/chinese.png"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "1",
+        "400",
+        "300",
+        "$work/preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-images",
+        "$work/other.ofd",
+        "$sample/chinese.png",
+        "--page",
+        "100",
+        "80",
+        "--ppm",
+        "10"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$work/other.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "1",
+        "300",
+        "400",
+        "$work/rotated.png"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/natural.ofd",
+        "$work/natural.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "2",
+        "400",
+        "300",
+        "$work/jpeg-native.png"
+      ]
+    }
+  ],
+  "outputs": {
+    "merged.pdf": "682ca7e4af47eb932659f4999cf9de36b0d5978c96e75f48527cdfedcc0d7e81",
+    "natural.pdf": "4e0c2f908f80c8788330fc580b44ac01409172e8947ec967dd758bb6c42c1014",
+    "natural.ofd": "4fa0b17dfa57de42eb54e2257043dd76b2e835e0be25b923c1e53c20f2a7a793",
+    "other.ofd": "966460389d4063861104ca993d84a1b74dc3c640e825aadda83374fa47e0dc2d",
+    "jpeg-native.png": "f2bf4db2e614369f3c75283e4cdf539dbd5d65f79c83b8a6bf8ea801883d0008",
+    "preview.png": "a18b0dc4472e4b7793116db9114ad3ff2c6fea0432e9c387cc155a6ce551360f",
+    "edited.ofd": "08443c5be3d89ad0411801301ae9b063de493c1ab1263647787395ea90f767e3",
+    "rotated.png": "5c552556e7b1056a9dba65090d0642df388fcf444011558fed90e7a53f20637b",
+    "repeat.ofd": "856d551d3c5292dadf718e7dc586483ad812f301932f197656ccae1eee502467",
+    "merged.ofd": "fba1aaa23978bd926c51407d74c39f834e803d1c4a7fb6154ccb0f02028206c1",
+    "source.pdf": "6f7527f03e9000e9eb260d22f9de5a7a5648fc2fd70c137fde0e5daaea22e429",
+    "source.ofd": "856d551d3c5292dadf718e7dc586483ad812f301932f197656ccae1eee502467"
+  },
+  "expectedPages": {
+    "source": 6,
+    "natural": 1,
+    "merged": 8
+  }
+}

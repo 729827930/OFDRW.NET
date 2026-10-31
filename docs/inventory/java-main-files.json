@@ -13834,9 +13834,18 @@
           "name": "ImageConverter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/ImageConverter.cs;samples/Ofdrw.Cli/ImagePageCommands.cs",
+      "notes": "Increment84: bounded fully decoded PNG/JPEG one-image pages, default15PPM, centered explicit extents and intentional min-both-axis downscale-only fit, original encoded assets/dedup and occurrence budgets. Original Java tall/both-axis overflow is retained as reference evidence, deliberately not reproduced; no OCR, metadata orientation/DPI or full mutable API parity.",
+      "target_symbols": [
+        "ImageConverter"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightyFourthTests.cs",
+        "scripts/acceptance_image_pages.py",
+        "docs/INCREMENT-84.md"
+      ],
+      "remaining_scope": "Complete mutable append/close conversion API, broader image formats/color management/metadata orientation, arbitrary size/cropping and complete original Java converter parity remain pending; independent zero pixel observations may still fail and are not reclassified as passes."
     },
     {
       "module": "ofdrw-converter",

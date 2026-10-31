@@ -1,0 +1,18 @@
+using System.Globalization;
+using System.Text.Json;
+using Ofdrw.Converter;
+
+internal static class ImagePageCommands
+{
+    internal static int Run(string[] args)
+    {
+        if(args.Length<3)throw new ArgumentException("convert-images new.ofd image.png-or-jpeg [more...] [--page W H] [--ppm N]");
+        var files=new List<string>();var i=2;while(i<args.Length&&!args[i].StartsWith("--",StringComparison.Ordinal)){if(files.Count>=64)throw new InvalidDataException("At most64 image pages.");files.Add(args[i++]);}if(files.Count==0)throw new ArgumentException("Explicit images required.");var width=210d;var height=297d;var ppm=15d;var seen=new HashSet<string>(StringComparer.Ordinal);
+        double Number(){if(i>=args.Length||!double.TryParse(args[i++],NumberStyles.Float,CultureInfo.InvariantCulture,out var v)||!double.IsFinite(v))throw new ArgumentException("Finite image geometry required.");return v;}
+        while(i<args.Length){var option=args[i++];if(!seen.Add(option))throw new ArgumentException("Duplicate image option.");if(option=="--page"){width=Number();height=Number();}else if(option=="--ppm")ppm=Number();else throw new ArgumentException("Unknown image page option.");}
+        if(width is<1 or>5000||height is<1 or>5000||ppm is<.01 or>1000)throw new ArgumentException("Invalid image page/PPM range.");
+        var inputs=new List<ImagePageInput>();var total=0;
+        foreach(var path in files){using var file=File.OpenRead(path);var raw=ImageConverter.ReadInput(file,Math.Min(16*1024*1024,32*1024*1024-total));total+=raw.Length;inputs.Add(new(raw));}
+        var result=ImageConverter.Build(inputs,new(width,height,ppm));result.Package.Write(args[1]);Console.WriteLine(JsonSerializer.Serialize(new{PageCount=result.Pages.Count,result.Pages,result.InputBytes,result.InputPixels,result.DecodeWork,Scope="PNG/JPEG raster coordinates, centered downscale-only fit; no OCR, EXIF rotation, signature authentication"}));return 0;
+    }
+}

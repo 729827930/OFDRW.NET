@@ -335,3 +335,5 @@ Increment81 adds bounded atomic exact TextCode maps for selected original-host p
 Increment82 adds bounded detached custom XML catalogs and explicit PDF embedded-file preservation. No XSD execution/validation, automatic external access, opaque ID rebinding, PDF structure-tag or signature-validity claim. [Chinese reproducible sample](samples/documents/custom-tags/README.md), [scope/evidence](docs/INCREMENT-82.md).14modules0Complete/8Partial/6Pending;570main Java source mappings163Partial/407Pending/0Complete, not completion percentage.
 
 Increment83 adds explicit-font bounded Unicode TXT→OFD/PDF and source TextCode UTF8/LF export. See [scope and verification](docs/INCREMENT-83.md) and [replayable Chinese samples](samples/documents/plain-text/README.md). Full migration, shaping/signatures and existing visual failures remain incomplete.
+
+第84轮：PNG/JPEG完整解码后分页导入、双轴等比缩小与默认15PPM、原编码载荷保留及PDF/旋转合并链；历史回放统计改为清单实算。[范围和未通过的零差观察](docs/INCREMENT-84.md)，[可重放图片样例](samples/documents/image-pages)。完整移植仍未完成。
