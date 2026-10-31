@@ -18,3 +18,6 @@ docs/verification/increment-18-original-java-awt/prerequisite-notices/** -text -
 
 # PDF streams and fixed-width xref records must retain exact bytes.
 *.pdf binary
+
+# Detached XML examples demonstrate original BOM/newline byte preservation.
+samples/documents/custom-tags/*.xml -text -whitespace
