@@ -33,7 +33,7 @@ internal static class NinetyThirdTests
         p.AddPath(Rect,new(b.X+5,b.Y+5,25,12),stroke:pen!=null,fill:true,fillColor:new(235,245,255),style:pen??new(Clips:clip));
         p.AddText(spaces?"A 中文 A":"中文测试",new(b.X+7,b.Y+20,50,10),f,4,y:5,style:new(FillColor:new([0,40,100])));
         if(image){var id=d.AddRgbaImage(2,2,Pixels);p.AddImage(id,new(b.X+60,b.Y+5,20,20));}
-        return d.Build();
+        return d.BuildPackage();
     }
     private static byte[] Bytes(OfdPackageBuilder b){using var s=new MemoryStream();b.Write(s);return s.ToArray();}
     private static OfdReader Open(OfdPackageBuilder b)=>OfdReader.Open(new MemoryStream(Bytes(b)));
@@ -54,7 +54,7 @@ internal static class NinetyThirdTests
     private static void Coordinates()
     {
         using var r=Open(Source(new(10,20,100,60)));var svg=Svg(r,new(PixelsPerMillimeter:2));Eq("0 0 200 120",(string?)svg.Attribute("viewBox"));Eq("matrix(2 0 0 2 -20 -40)",(string?)svg.Elements(N+"g").Single().Attribute("transform"));Yes(svg.Descendants(N+"rect").Any(e=>(string?)e.Attribute("x")=="10"&&(string?)e.Attribute("y")=="20"&&(string?)e.Attribute("width")=="100"));
-        var d=new FixedDocumentBuilder(new("round93"),new(0,0,3,2));d.AddPage();using var tiny=Open(d.Build());var rounded=Svg(tiny,new(PixelsPerMillimeter:.5));Eq("2",(string?)rounded.Attribute("width"));Eq("1",(string?)rounded.Attribute("height"));
+        var d=new FixedDocumentBuilder(new("round93"),new(0,0,3,2));d.AddPage();using var tiny=Open(d.BuildPackage());var rounded=Svg(tiny,new(PixelsPerMillimeter:.5));Eq("2",(string?)rounded.Attribute("width"));Eq("1",(string?)rounded.Attribute("height"));
     }
     private static void Spaces(){using var r=Open(Source(image:false,spaces:true));var a=Svg(r,new(PixelsPerMillimeter:2));var b=Svg(r,new(PixelsPerMillimeter:2));Eq(a.ToString(SaveOptions.DisableFormatting),b.ToString(SaveOptions.DisableFormatting));Eq("A 中文 A",a.Descendants(N+"g").Single(e=>e.Attribute("data-ofd-source-text")!=null).Attribute("data-ofd-source-text")!.Value);Eq(4,a.Descendants(N+"use").Count());}
     private static void Stroke()
