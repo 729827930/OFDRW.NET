@@ -10,7 +10,7 @@ public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=100
 /// <summary>Supported page editing into a new single-document package. Pages are1-based;
 /// readers remain caller-owned. Cropping is a viewport change, never redaction.
 /// Declared signatures and unported document semantics reject instead of being silently lost.</summary>
-public sealed class OfdEditor
+public sealed partial class OfdEditor
 {
     private sealed record Page(OfdReader Reader,int Document,int Number,Box? Crop=null,PageComposition? Composition=null);
     private readonly List<Page> pages=[];

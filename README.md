@@ -327,3 +327,6 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 [七页可复现 OFD/PDF](samples/documents/links/README.md)支持正文 Text/Path/Image 对象的单个 CLICK/Goto：默认外接矩形、直接 Fit/完整 XYZ 或命名书签。`edit-links` 增改移除、`inspect-links` 检查；页面重排、复制、直角旋转和合并重新绑定实际页 ID/目标点，重复目标绑定首个输出实例，PDF 输出真实 Link 注释。附件、原有注释和文档导航同时保留。链接不会执行任何动作或访问网络。
 
 删除仍被链接的目标页会拒绝；先显式移除链接再操作。部分裁剪点击区域、隐藏链接对象、斜切/任意角度变换、链接叠加、模板链接、显式 Region、页面打开/外部动作均未支持。GUI 点击、Windows/macOS、PDFUA 和完整标准/Java API 兼容没有验收；旧视觉失败仍保留。见 [本批证据与边界](docs/INCREMENT-27.md)。
+
+
+Increment81 adds bounded atomic exact TextCode maps for selected original-host pages, preserves unmatched XML spacing, refuses unsupported glyph/fallback/reflow semantics, and explicitly emits only the selected input document. [Chinese reproducible sample](samples/documents/text-maps/README.md), [scope and evidence](docs/INCREMENT-81.md). 14 modules0Complete/8Partial/6Pending;570main Java source mappings161Partial/409Pending/0Complete. These are not completion percentages; old visual failures and NOT_VERIFIED digest boundaries remain.

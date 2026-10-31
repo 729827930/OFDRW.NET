@@ -1805,8 +1805,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
+      "target": "src/Ofdrw.Core/Permissions.cs",
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run.",
+      "target_symbols": [
+        "OfdPermissions"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyEighthTests.cs",
+        "scripts/acceptance_permissions.py",
+        "docs/INCREMENT-78.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1822,8 +1830,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
+      "target": "src/Ofdrw.Core/Permissions.cs",
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run.",
+      "target_symbols": [
+        "OfdPrintPermission"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyEighthTests.cs",
+        "scripts/acceptance_permissions.py",
+        "docs/INCREMENT-78.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1839,8 +1855,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run."
+      "target": "src/Ofdrw.Core/Permissions.cs",
+      "notes": "Increment78: bounded immutable permission declarations, pinned Java effective booleans/BMP decimal Copies defaults, strict local-date subset, writer/reader/CLI and conservative unrestricted-only transform admission/preservation. Not DRM, no print/capture/clock enforcement or complete API parity. docs/INCREMENT-78.md; SeventyEighthTests; scripts/acceptance_permissions.py; original Java getters independently run.",
+      "target_symbols": [
+        "OfdValidityPeriod"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyEighthTests.cs",
+        "scripts/acceptance_permissions.py",
+        "docs/INCREMENT-78.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1856,8 +1880,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdViewPreferences"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1873,8 +1905,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdPageLayout"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1890,8 +1930,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdPageMode"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1907,8 +1955,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdTabDisplay"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1924,8 +1980,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdViewPreferences"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1945,8 +2009,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdZoomMode"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -1962,8 +2034,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py."
+      "target": "src/Ofdrw.Core/ViewPreferences.cs",
+      "notes": "Increment79: bounded immutable VPreferences model; original Java getter defaults/trim/case and Unicode-equivalence audited. Real selected PDF catalog PageMode/Layout/ViewerPreferences/first-page zoom mapping, strict XML/scale and conflicting-document refusal, passive original-size native preservation and surgical editor/CLI. GUI adoption and full original API parity pending. docs/INCREMENT-79.md; SeventyNinthTests; scripts/acceptance_view_preferences.py.",
+      "target_symbols": [
+        "OfdViewPreferences"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventyNinthTests.cs",
+        "scripts/acceptance_view_preferences.py",
+        "docs/INCREMENT-79.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -4068,7 +4148,6 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [],
           "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         },
         "tests/Ofdrw.Tests/FortySecondTests.cs",
@@ -4076,8 +4155,7 @@
         "docs/verification/increment-42-upstream-pattern-getter-checks.json",
         "docs/verification/increment-42-upstream-pattern-geometry.json",
         "docs/verification/increment-42-upstream-semantics.md"
-      ],
-      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity.\nIncrement42: Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -4704,7 +4782,6 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [],
           "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         },
         {
@@ -4756,8 +4833,7 @@
         "docs/verification/increment-41-upstream-source-evidence.json",
         "docs/verification/increment-41-upstream-affine-geometry.json",
         "docs/verification/increment-41-upstream-final-history-audit.json"
-      ],
-      "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity.\nIncrement41 named functions: FortyFirstTests.Model, FortyFirstTests.Order. Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5059,7 +5135,6 @@
         },
         {
           "path": "scripts/acceptance_appearance.py",
-          "test_functions": [],
           "scope": "Historical workflow description: published appearance XML/PDF/Java/analytic pixel workflow"
         },
         {
@@ -5097,8 +5172,7 @@
         "docs/verification/increment-42-upstream-pattern-getter-checks.json",
         "docs/verification/increment-42-upstream-pattern-geometry.json",
         "docs/verification/increment-42-upstream-semantics.md"
-      ],
-      "evidence_scope": "Increment35: Bounded semantic source-role adaptation backed by real typed/runtime implementation and named tests; class identity/count is not completion. No Complete or overall visual pass. Previous: Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity.\nIncrement40 named functions: FortiethTests.Model, FortiethTests.Atomic, FortiethTests.Spaces, FortiethTests.Compose. Source/namedtests inspected; parent reports500/500+23, not rerun here. Actual historical46PDF+9native/Java13controls are separate scoped evidence, not allnewvisual acceptance.\nIncrement42: Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5751,8 +5825,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureType"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5768,8 +5850,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureEntry"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5785,8 +5875,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureIndex"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5853,8 +5951,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdDigestReference"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5870,8 +5976,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureReferences"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5921,8 +6035,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureDescription"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5938,8 +6060,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureDescription"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -5955,8 +6085,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Core/SignatureReferences.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "OfdSignatureDescription"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -6029,7 +6167,6 @@
         },
         {
           "path": "scripts/acceptance_text_edit.py",
-          "test_functions": [],
           "scope": "Historical workflow description: published actual text replacement and independent oracles"
         },
         {
@@ -6044,7 +6181,6 @@
         },
         {
           "path": "scripts/acceptance_multicode.py",
-          "test_functions": [],
           "scope": "Historical workflow description: independent glyph origins and real multicode files"
         },
         {
@@ -6095,8 +6231,7 @@
           "path": "docs/verification/increment-46-upstream-evidence.json",
           "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
         }
-      ],
-      "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
+      ]
     },
     {
       "module": "ofdrw-core",
@@ -6622,9 +6757,20 @@
           "name": "ReplaceTextHandler"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/TextMapReplacement.cs;src/Ofdrw.Tool/TextReplacement.cs",
+      "notes": "Increment81: atomic ordinal complete-TextCode map over selected original host pages; noncascading, ASCII-blank skip, unmatched XML spacing preserved, explicit embedded metrics, scoped fonts, limits and required-key policy. No substring/reflow/shaping/callback or complete API parity. Prior text/mixed pages require Build/reopen. docs/INCREMENT-81.md.",
+      "target_symbols": [
+        "OfdEditor.ReplaceTextMap",
+        "TextMapLimits",
+        "TextMapResult"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightyFirstTests.cs",
+        "scripts/acceptance_text_maps.py",
+        "docs/INCREMENT-81.md"
+      ],
+      "remaining_scope": "Full mutable layout OFDDoc/callback API, automatic replacement fonts/CGTransforms, shaping, arbitrary filters, templates/annotation replacements and general layout semantics remain pending."
     },
     {
       "module": "ofdrw-layout",
@@ -7378,7 +7524,7 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Layout/FlowDocument.cs; src/Ofdrw.Imaging/PngImage.cs; src/Ofdrw.Imaging/GifDecoder.cs",
+      "target": "src/Ofdrw.Layout/FlowDocument.cs; src/Ofdrw.Imaging/PngImage.cs; src/Ofdrw.Imaging/GifDecoder.cs;src/Ofdrw.Imaging/EncodedImageFormat.cs",
       "notes": "Increment77: bounded RGB8 PlanarConfiguration2 raw1/PackBits32773 component-major strips, aggregate bounds, independent 8 inputs/real native-PDF-editmerge; original17 Java13/Magick9 now individually explained but still false at zero. No full ImageIO/format/API/module parity. See docs/INCREMENT-77.md. Increment72: bounded classic TIFF single-IFD raw8 Gray/RGB strips II/MM with actual native/PDF/flow/editmerge; linear Gray display fixed by full256 standard sRGB curve, original16Java failures retained then verified fixed. Compression/multipage/ICC unsupported; Magick14zero-threshold failures max1 remain. See docs/INCREMENT-72.md. Increment64: managed shared PNG1/2/4-bit gray/indexed plus existing8-bit, packed-byte filters before MSB samples, partial-byte padding ignored, short palette alpha/default255, tRNS unused-high-bit mask before source-sample match/scaling, palette/order/CRC/zlib/pixel bounds. Real decode-png and Chinese image-table/native/vectorPDF/PNG-annotation/edit/merge; preserved raw image bytes and per-paint geometry/alpha, not cross-encoding package/PDF byte identity.16-bit/Adam7/APNG/ICC/gamma/HDR/color-management remain Unsupported. Existing source/module remains Partial; see INCREMENT-64 and exact independent failure evidence.\nIncrement53: FlowTableCell.RowSpan1..16 (default1) is a bounded .NET rectangle adapter, not upstream Table/rowSpan parity. Origins use first free logical column; combined RowSpan/ColumnSpan rectangles require exact grid coverage without placeholders, with empty rows only when fully covered. Repeated header origins require RowSpan1. Single-row minima precede spanning deficits placed on the final covered row; row floor max(0.2mm,2*padding). Connected row groups are unsplit; header plus first group must fit fresh. Plain/rich/image/ordered Content align within whole rectangles; origin FlowLine.Row/Column and shared logical-slot/source/emission budgets remain. Original54 tall-rectangle controls support explicit Canvas/Cell geometry and top/center/bottom text/image alignment only, not raster/fontmetric/full API parity. Status remains Partial; prior visual failures retained. See docs/INCREMENT-53.md. Increment52: FlowTableCell.ColumnSpan is a nonpositional init-only1..16 horizontal .NET adapter (default1), not an upstream Table/colspan/merged-cell API. Each row must cover all logical columns exactly once; no holes/placeholders, rowspan or row splitting. Covered base-column widths are summed before one cell padding deduction; plain/rich/image/ordered Content use the resulting wider inner area. Row-specific vertical borders occur only at physical cell boundaries while horizontal boundaries stay continuous. FlowLine.Column records the starting logical column. MaxCells still reserves rows*logical-column-count; existing text/span/image/content and repeated-emission budgets remain shared. Default/explicit-unit spans preserve legacy bytes. Original48 wider-geometry assertions and four actual original-reader full-model/order/font/image equality support bounded behavior, not raster/fontmetric/full Java API parity. Counts unchanged; existing visual failures retained. See docs/verification/increment-52-upstream-report.md. Increment51: exclusive FlowTableCell.Content is a bounded .NET adapter of original StreamCollect default block sequencing, not DivContainer children or mixed CellContentDrawer parity. FlowCellBlock selects exactly one Text/Spans/Image; 1..64 blocks measure at padded inner width and stack in order. Complete text Style overrides cell style, null span fields inherit block; explicit PNG/JPEG image dimensions reject overflow without implicit fit. After0..100mm includes final spacing. Whole-stack vertical alignment/minimum height and unsplit repeated headers reuse existing table behavior. Staged snapshots and shared source/emission budgets include init-only MaxCellContentBlocks=20000. Nullable FlowLine.ContentIndex identifies new-mode block, with normalized UTF16 SourceStart local to each block; legacy JSON omits null. Existing image-priority Cell semantics and ambiguous legacy rejection remain unchanged. No nested/inline/float/rowspan/colspan/row-split/full stream API parity; original23 block controls and actual four-form original-reader model/order/font/image equality are evidence, not raster/fontmetric parity. Status stays Partial; old visual gates remain failed. See docs/verification/increment-51-upstream-report.md. Actual decoded PNG/JPEG dimensions, aspect-preserving block width/pagebody fit and cloned encoded bytes. No floats/cropping/inline pictures/general codecs. Increment68: bounded complete-canvas single-frame GIF87a/89a palette/transparency/interlace/LZW decoding, real image flow/native/PDF/editmerge, per-alias codec validation and exact failure budgets. Animations/partial canvases/extensions/GIF annotations/full ImageIO parity remain unsupported;20original JDK small-interlace differences retained. See docs/INCREMENT-68.md.",
       "target_symbols": [
         "FlowDocument.AddImage",
@@ -7453,8 +7599,7 @@
         "scripts/diagnose_packbits_references.py",
         "scripts/acceptance_planar_tiff.py",
         "tests/Ofdrw.Tests/SeventySeventhTests.cs"
-      ],
-      "evidence_scope": "Real automatic flow, not caller fixed coordinates. Licensed prose→multi-page OFD→Java reader and independent FontTools/PDFpositions/FreeType/Poppler; INCREMENT-08.md. Full layout/visual parity not established; increment09 resolves the retained native small-text diagnostic at unchanged gates; full native/Java rendering remains incomplete."
+      ]
     },
     {
       "module": "ofdrw-layout",
@@ -7490,15 +7635,11 @@
         },
         {
           "path": "scripts/acceptance_page_breaks.py",
-          "test_functions": [
-            "actual published CLI and independent single-page XML/native/PDF controls"
-          ]
+          "description": "actual published CLI and independent single-page XML/native/PDF controls"
         },
         {
           "path": "docs/INCREMENT-74.md",
-          "test_functions": [
-            "actual original Java analyzer controls and support limits"
-          ]
+          "description": "actual original Java analyzer controls and support limits"
         }
       ]
     },
@@ -7634,15 +7775,11 @@
         },
         {
           "path": "scripts/acceptance_placeholders.py",
-          "test_functions": [
-            "independent hmtx geometry and exact native/PDF controls"
-          ]
+          "description": "independent hmtx geometry and exact native/PDF controls"
         },
         {
           "path": "docs/INCREMENT-75.md",
-          "test_functions": [
-            "bounded upstream API semantics and actual Java controls"
-          ]
+          "description": "bounded upstream API semantics and actual Java controls"
         }
       ]
     },
@@ -8594,7 +8731,7 @@
         }
       ],
       "status": "Partial",
-      "target": "Ofdrw.Imaging.EncodedImageFormat; Ofdrw.Writer.FixedDocumentBuilder; Ofdrw.Layout.FlowImageAsset;src/Ofdrw.Imaging/TiffDecoder.cs",
+      "target": "src/Ofdrw.Imaging/EncodedImageFormat.cs;src/Ofdrw.Writer/FixedDocumentBuilder.cs;src/Ofdrw.Layout/FlowDocument.cs;src/Ofdrw.Imaging/TiffDecoder.cs",
       "notes": "Increment77: bounded RGB8 PlanarConfiguration2 raw1/PackBits32773 component-major strips, aggregate bounds, independent 8 inputs/real native-PDF-editmerge; original17 Java13/Magick9 now individually explained but still false at zero. No full ImageIO/format/API/module parity. See docs/INCREMENT-77.md. Increment76: pure.NET TIFF6 PackBits32773 row-bounded Gray8/RGB8 dependency adapter, literal/repeat/nop token/strip/metadata and work bounds, actual raw samples/corrupt CLI/native/PDF/editmerge. LZW/Deflate/bilevel/palette/tile/multipage/ICC unsupported. Existing raw1 RGBA+WorkUnits preserved againstc014. Bare testedJDK21PackBits13 originalNOOP controls remainFAIL;17additionalno-NOP controls andPillow/FFmpeg/spec agree, and9newMagick-gray depth8 rounding failures remain at0 separate from original14. No upstreamAPI/file/module completion or counter increase. Increment72: only ordinary image typed-resource registration/TIF→TIFF format normalization, end-to-end caller-byte TIFF use verified. No upstream filesystem-copy/path cache/shared mutable resource/DrawParam API parity. See docs/INCREMENT-72.md.",
       "evidence": [
         {
@@ -8611,15 +8748,11 @@
         },
         {
           "path": "scripts/acceptance_packbits_tiff.py",
-          "test_functions": [
-            "PackBits17 independent raw/display and actual OFD/PDF workflow"
-          ]
+          "description": "PackBits17 independent raw/display and actual OFD/PDF workflow"
         },
         {
           "path": "docs/INCREMENT-76.md",
-          "test_functions": [
-            "TIFF6 specification/codec dependency adaptation scope and failures"
-          ]
+          "description": "TIFF6 specification/codec dependency adaptation scope and failures"
         },
         "docs/INCREMENT-77.md",
         "scripts/diagnose_packbits_references.py",
@@ -8998,6 +9131,11 @@
         "FlowDocument.SetHeaderFooter",
         "FlowPageText",
         "FlowResult.PageTexts"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/SeventiethTests.cs",
+        "scripts/acceptance_page_text.py",
+        "docs/INCREMENT-70.md"
       ]
     },
     {
@@ -11413,8 +11551,16 @@
         }
       ],
       "status": "Partial",
-      "target": null,
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py."
+      "target": "src/Ofdrw.Tool/ReferenceDigestComparer.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target_symbols": [
+        "ReferenceDigestComparer.CompareDeclaredSignatureReferences"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightiethTests.cs",
+        "scripts/acceptance_reference_digests.py",
+        "docs/INCREMENT-80.md"
+      ]
     },
     {
       "module": "ofdrw-sign",
@@ -12871,22 +13017,17 @@
         },
         {
           "path": "scripts/acceptance_packbits_tiff.py",
-          "test_functions": [
-            "PackBits17 independent raw/display and actual OFD/PDF workflow"
-          ]
+          "description": "PackBits17 independent raw/display and actual OFD/PDF workflow"
         },
         {
           "path": "docs/INCREMENT-76.md",
-          "test_functions": [
-            "TIFF6 specification/codec dependency adaptation scope and failures"
-          ]
+          "description": "TIFF6 specification/codec dependency adaptation scope and failures"
         },
         "docs/INCREMENT-77.md",
         "scripts/diagnose_packbits_references.py",
         "scripts/acceptance_planar_tiff.py",
         "tests/Ofdrw.Tests/SeventySeventhTests.cs"
-      ],
-      "evidence_scope": "INCREMENT-09.md: eight byte-identical retained OFDs/old FT8x page references, new CFF/glyf fractional phases, analytic rotated ellipses and independent PDF/Java/apphost checks. Original thresholds unchanged; no complete rendering/API parity. Increment10 actual published CLI, original Java reader, independent Cairo/Poppler/FreeType and pagination brute-force reference; INCREMENT-10.md. Still Partial.\nIncrement42: Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update.\nIncrement43 named functions: FortyThirdTests.Original, FortyThirdTests.Joint, FortyThirdTests.Perturb, FortyThirdTests.Editing, FortyThirdTests.Budget. Actual source and named test functions inspected. Own frozen42 diagnosis/reproduction proves original mechanism and preserves all70 expected values; current-joint acceptance remains separate main-thread/final-publish evidence. No whole suite or current product test executed by this inventory update.\nIncrement44 named functions: FortyFourthTests.Model, FortyFourthTests.Editing, FortyFourthTests.Invalid, FortyFourthTests.Budget, FortyFourthTests.Fixture. Source and test definitions inspected; current runtime acceptance is recorded separately by main-thread/independent acceptance evidence, not inferred from Java getters or this inventory audit."
+      ]
     },
     {
       "module": "ofdrw-converter",

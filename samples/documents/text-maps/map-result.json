@@ -1,0 +1,11 @@
+{
+  "SourceDocumentNumber": 1,
+  "OutputScope": "one selected input document",
+  "Scope": "original host complete TextCode exact ordinal matching; no substring, reflow, template or annotation replacement",
+  "MatchedCodes": 4,
+  "MatchedObjects": 2,
+  "MatchedPages": 2,
+  "UnmatchedKeys": [
+    "ABC"
+  ]
+}

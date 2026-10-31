@@ -1,0 +1,15 @@
+{
+  "modificationDate": "2026-10-31",
+  "operations": [
+    {
+      "action": "rotate",
+      "page": 2,
+      "degrees": 90
+    },
+    {
+      "action": "duplicate",
+      "page": 2,
+      "before": 3
+    }
+  ]
+}

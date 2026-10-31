@@ -7,6 +7,8 @@
 ```sh
 # 本执行容器须先 source /tmp/ofdrw-env42.sh，保持已有 CLI Home。
 export DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+# 设置为实际 .NET 安装目录；本容器为以下路径。
+export DOTNET_ROOT=/workspace/.toolchains/dotnet
 dotnet publish samples/Ofdrw.Cli -c Release -o /tmp/ofdrw-published
 python3 scripts/replay_reference_sample.py --published /tmp/ofdrw-published --dotnet-root "$DOTNET_ROOT" --work-dir /tmp/ofdrw-reference-replay
 ```

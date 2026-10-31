@@ -8,7 +8,7 @@ using Ofdrw.Font;
 
 namespace Ofdrw.Tool;
 
-internal sealed record MeasuredTextCode(string Text,double? X,double? Y,string? DeltaX)
+internal sealed record MeasuredTextCode(string Text,double? X,double? Y,string? DeltaX,bool Replace=true)
 {
     internal XElement ToXml()=>OfdXml.Element("TextCode",X is{}x?new XAttribute("X",OfdXml.Number(x)):null,Y is{}y?new XAttribute("Y",OfdXml.Number(y)):null,DeltaX==null?null:new XAttribute("DeltaX",DeltaX),Text);
 }
@@ -27,7 +27,7 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
         if(codes.Length!=expectedCount)throw new ArgumentException("Replacement contents must match the original TextCode count exactly.");
         return OfdId.Parse(xml.RequireAttribute("Font"));
     }
-    internal static (TextReplacement Replacement,int Work) Measure(GraphicObject graphic,IReadOnlyList<string> texts,SfntFont font,int maxWork)
+    internal static (TextReplacement Replacement,int Work) Measure(GraphicObject graphic,IReadOnlyList<string> texts,SfntFont font,int maxWork,IReadOnlySet<int>? selectedCodes=null)
     {
         var xml=graphic.ToXml();var codes=xml.Elements(OfdXml.Namespace+"TextCode").ToArray();var measured=new List<MeasuredTextCode>(codes.Length);var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;
         if(size<=0||size>1000||horizontal<1e-6||horizontal>100||!font.CanEmbedOutlines)throw new NotSupportedException("Replacement requires bounded text size/HScale and an embeddable outline font.");
@@ -46,6 +46,7 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
         {
             var code=codes[codeIndex];double? x=code.Attribute("X")is{}cx?OfdXml.ParseNumber(cx.Value):null;double? y=code.Attribute("Y")is{}cy?OfdXml.ParseNumber(cy.Value):null;
             if(x is{}px)anchorX=px;if(y is{}py)anchorY=py;
+            if(selectedCodes!=null&&!selectedCodes.Contains(codeIndex)){measured.Add(new(code.Value,x,y,(string?)code.Attribute("DeltaX"),false));continue;}
             var text=texts[codeIndex];var cursor=anchorX;var advances=new List<double>();Point(anchorX,anchorY);var remaining=text.AsSpan();
             while(!remaining.IsEmpty)
             {
@@ -67,6 +68,6 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
     internal void Apply(XElement graphic)
     {
         var old=graphic.Elements(OfdXml.Namespace+"TextCode").ToArray();if(old.Length!=Codes.Count)throw new InvalidDataException("TextCode count changed during resource import.");
-        for(var i=0;i<old.Length;i++)old[i].ReplaceWith(Codes[i].ToXml());
+        for(var i=0;i<old.Length;i++)if(Codes[i].Replace)old[i].ReplaceWith(Codes[i].ToXml());
     }
 }
