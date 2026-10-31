@@ -62,7 +62,14 @@ internal static class NinetyThirdTests
         using var r=Open(Source(image:false,pen:new(LineWidth:.6,Alpha:128,FillColor:new([10,20,30],alpha:128),StrokeColor:new([50,60,70])){DashPattern=[3,1,2],DashOffset=-1}));var a=Svg(r,new(PixelsPerMillimeter:2));var p=a.Descendants(N+"path").Single(e=>e.Attribute("stroke-dasharray")!=null);Eq("3 1 2 3 1 2",(string?)p.Attribute("stroke-dasharray"));Eq("11",(string?)p.Attribute("stroke-dashoffset"));Eq(128d*128/65025,double.Parse(p.Attribute("fill-opacity")!.Value,System.Globalization.CultureInfo.InvariantCulture));
         using var hair=Open(Source(image:false,pen:new(LineWidth:0)));Refuse(()=>Svg(hair));
     }
-    private static ClipSet Clip(bool transform=true,bool stroke=false)=>new(OfdXml.Element("Clips",new XAttribute("TransFlag",transform),Enumerable.Range(0,2).Select(i=>OfdXml.Element("Clip",OfdXml.Element("Area",new XAttribute("CTM",$"1 0 0 1 {i} 0"),OfdXml.Element("Path",new XAttribute("Stroke",stroke),new XAttribute("Fill",true),OfdXml.Element("AbbreviatedData","M 0 0 L 10 0 L 10 10 L 0 10 C"))))));
+    private static ClipSet Clip(bool transform=true,bool stroke=false)
+    {
+        var clips=Enumerable.Range(0,2).Select(i=>OfdXml.Element("Clip",
+            OfdXml.Element("Area",new XAttribute("CTM",$"1 0 0 1 {i} 0"),
+                OfdXml.Element("Path",new XAttribute("Stroke",stroke),new XAttribute("Fill",true),
+                    OfdXml.Element("AbbreviatedData","M 0 0 L 10 0 L 10 10 L 0 10 C")))));
+        return new(OfdXml.Element("Clips",new XAttribute("TransFlag",transform),clips));
+    }
     private static void Clipping(){using var r=Open(Source(image:false,clip:Clip()));var svg=Svg(r,new(PixelsPerMillimeter:2));Eq(2,svg.Descendants(N+"mask").Count());Yes(svg.Descendants(N+"mask").All(e=>(string?)e.Attribute("maskContentUnits")=="userSpaceOnUse"));using var bad=Open(Source(image:false,clip:Clip(stroke:true)));Refuse(()=>Svg(bad));}
     private static void Unsupported()
     {
