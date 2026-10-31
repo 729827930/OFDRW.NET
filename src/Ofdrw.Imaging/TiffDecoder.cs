@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF: one IFD, raw, row-separated PackBits or modern MSB/early-change LZW8-bit Gray/RGB,
+/// <summary>Selected classic TIFF Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW or zlib Deflate,
 /// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
@@ -62,7 +62,7 @@ public static class TiffDecoder
             if(One(254,0)!=0||One(255,1)!=1)throw new NotSupportedException("TIFF subfiles are unsupported.");
             var compression=One(259,1,true);var planar=One(284,1,true);
             var predictor=One(317,1,true);
-            if(compression is not(1 or 5 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression!=5)throw new NotSupportedException("Selected TIFF raw/PackBits or modern LZW with predictor1/2, top-left orientation and chunky/component-plane layout required.");
+            if(compression is not(1 or 5 or 8 or 32946 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits or modern LZW/zlib Deflate with predictor1/2, top-left orientation and chunky/component-plane layout required.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
             var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned Gray8/RGB8 is supported.");
@@ -84,6 +84,28 @@ public static class TiffDecoder
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
             Charge((long)x*y*(planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            if(compression is 8 or 32946)
+            {
+                var components=planar==2?1:(int)samples;var rowBytes=checked((int)x*components);
+                var maximumRows=(int)Math.Min(rows,y);var maximumDecoded=checked(rowBytes*maximumRows);
+                Charge(ZlibInflater.Workspace.AllocationWork+maximumDecoded);
+                var workspace=new ZlibInflater.Workspace();var decoded=new byte[maximumDecoded];
+                for(var i=0;i<offsets.Length;i++)
+                {
+                    var firstRow=(i%stripsPerPlane)*(long)rows;var stripRows=(int)Math.Min((long)rows,y-firstRow);
+                    var raw=decoded.AsSpan(0,checked(rowBytes*stripRows));
+                    ZlibInflater.Inflate(bytes.Slice((int)offsets[i],(int)counts[i]),raw,workspace,ref work,limits.MaxWork);
+                    if(planar==2)output=checked((int)(firstRow*x*4)+(int)(i/stripsPerPlane));
+                    for(var r=0;r<stripRows;r++)
+                    {
+                        var row=raw.Slice(r*rowBytes,rowBytes);
+                        if(predictor==2){Charge(rowBytes-components);for(var c=components;c<rowBytes;c++)row[c]=unchecked((byte)(row[c]+row[c-components]));}
+                        WriteRow(row,components,photo,pixels,ref output,planar==2);
+                    }
+                }
+                if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
+                return new((int)x,(int)y,pixels,work);
+            }
             if(compression==5)
             {
                 // One bounded workspace per image. A strip resets its logical dictionary,
@@ -175,7 +197,7 @@ public static class TiffDecoder
             }
             WriteRow(row,samples,photo,pixels,ref output,plane);column=0;rowsDone++;
         }
-        private static void WriteRow(byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool plane)
+        private static void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane)
         {
             if(plane){foreach(var value in row){pixels[output]=value;output+=4;}return;}
             for(var x=0;x<row.Length;x+=samples)
