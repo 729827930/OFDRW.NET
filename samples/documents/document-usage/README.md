@@ -1,6 +1,6 @@
 # Document usage metadata sample
 
-Self-generated Chinese/English OFD/PDF documents: source 4 pages (`EBook`), edited 5 pages (`EMagzine`), selected-metadata merge 9 pages (`EMagzine`). Documents contain synthetic text and licensed embedded CJK glyphs. Input is the adjacent `lzw-tiff/source.ofd`; its image was self-generated. Font provenance and SIL OFL 1.1 are in `tests/Ofdrw.Tests/Fixtures/LayoutFont/README.md` and `OFL.txt`. Repository code and generated document structure use MIT; those font terms remain applicable to embedded font material.
+Self-generated Chinese/English OFD/PDF documents: source 4 pages (`EBook`), edited 5 pages (`EMagzine`), selected-metadata merge 9 pages (`EMagzine`). Documents contain synthetic text and licensed embedded CJK glyphs. Input is the adjacent `lzw-tiff/source.ofd`; its image was self-generated. Font provenance and SIL OFL 1.1 are in `tests/Ofdrw.Tests/Fixtures/LayoutFont/provenance.json` and `OFL.txt`. Repository code and generated document structure use MIT; those font terms remain applicable to embedded font material.
 
 From a Release CLI publish directory:
 
