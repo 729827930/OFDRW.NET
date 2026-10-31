@@ -62,7 +62,7 @@ public sealed partial class FlowDocument
             var style=paragraph.Style;var b=paragraph.Box;var p=b.Padding;
             var lines=paragraph.Spans is{}spans?WrapRich(new RichParagraph(spans,style),b.Width):Wrap(paragraph.Text,style,b.Width,true);
             decimal contentHeight=0;
-            foreach(var line in lines){Charge();contentHeight+=BoxNumber(line.Height);}
+            foreach(var line in lines){Charge(1);contentHeight+=BoxNumber(line.Height);}
             var border=BoxNumber(b.BorderWidth);var left=BoxNumber(p.Left);var right=BoxNumber(p.Right);var top=BoxNumber(p.Top);var bottomPad=BoxNumber(p.Bottom);
             var contentWidth=BoxNumber(b.Width);var outerWidth=contentWidth+left+right+2*border;var outerHeight=contentHeight+top+bottomPad+2*border;
             var before=BoxNumber(style.Before);var amount=outerHeight+before;
