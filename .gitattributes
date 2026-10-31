@@ -21,3 +21,6 @@ docs/verification/increment-18-original-java-awt/prerequisite-notices/** -text -
 
 # Detached XML examples demonstrate original BOM/newline byte preservation.
 samples/documents/custom-tags/*.xml -text -whitespace
+
+# Unicode text-conversion examples preserve original BOM and CR/LF bytes.
+samples/documents/plain-text/*.txt -text -whitespace

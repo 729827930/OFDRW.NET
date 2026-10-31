@@ -13757,9 +13757,18 @@
           "name": "TextExporter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/TextExporter.cs;samples/Ofdrw.Cli/PlainTextCommands.cs",
+      "notes": "Increment83: bounded Unicode logical-line to measured paragraph import and deterministic source TextCode UTF8/LF export, explicit licensed font, strict pages/encoding/budgets and staged output. Not OCR, original TXT bytes, signature authentication, fallback or full mutable Java API parity.",
+      "target_symbols": [
+        "TextExporter"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightyThirdTests.cs",
+        "scripts/acceptance_plain_text.py",
+        "docs/INCREMENT-83.md"
+      ],
+      "remaining_scope": "Complete mutable append/dispose/converter API, arbitrary encoding/platform defaults, unrestricted fonts/shaping/layout, filter/template/annotation/OCR and full conversion parity remain pending."
     },
     {
       "module": "ofdrw-converter",
@@ -13859,9 +13868,18 @@
           "name": "TextConverter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/TextConverter.cs;samples/Ofdrw.Cli/PlainTextCommands.cs",
+      "notes": "Increment83: bounded Unicode logical-line to measured paragraph import and deterministic source TextCode UTF8/LF export, explicit licensed font, strict pages/encoding/budgets and staged output. Not OCR, original TXT bytes, signature authentication, fallback or full mutable Java API parity.",
+      "target_symbols": [
+        "TextConverter"
+      ],
+      "evidence": [
+        "tests/Ofdrw.Tests/EightyThirdTests.cs",
+        "scripts/acceptance_plain_text.py",
+        "docs/INCREMENT-83.md"
+      ],
+      "remaining_scope": "Complete mutable append/dispose/converter API, arbitrary encoding/platform defaults, unrestricted fonts/shaping/layout, filter/template/annotation/OCR and full conversion parity remain pending."
     },
     {
       "module": "ofdrw-converter",
