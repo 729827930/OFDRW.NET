@@ -1,0 +1,97 @@
+{
+  "commands": [
+    {
+      "args": [
+        "layout-table",
+        "$sample/input.json",
+        "$work/source.ofd",
+        "$font",
+        "--image",
+        "$sample/image.tif"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/source.ofd",
+        "$work/source.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/source.ofd",
+        "1",
+        "200",
+        "180",
+        "$work/source-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "$sample/edit.json",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/edited.ofd",
+        "$work/edited.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/edited.ofd",
+        "2",
+        "180",
+        "200",
+        "$work/edited-preview.png"
+      ]
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "$work/merged.ofd",
+        "$work/edited.ofd",
+        "$work/source.ofd"
+      ]
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "$work/merged.ofd",
+        "$work/merged.pdf"
+      ]
+    },
+    {
+      "args": [
+        "render",
+        "$work/merged.ofd",
+        "9",
+        "200",
+        "180",
+        "$work/merged-preview.png"
+      ]
+    }
+  ],
+  "outputs": {
+    "source.ofd": "136ab0a43148a404db9e428b3e6dac53574ea241782d48a4b6ba1d5c19507e40",
+    "source.pdf": "3f8706e3d50459f56c155e62561cd980a7caa3d798dd5af5e002925d30af35c3",
+    "source-preview.png": "4a51f1b31dfca864636877ac4e4e16e31733fe6300aa6c09eba39c58dd5ae734",
+    "edited.ofd": "22953ab08b6c5f07b73cb373d43c8ab2139e404648bc89e64c4f6b2e827f2009",
+    "edited.pdf": "40dd480b047caa54c4b0de3157c4d8f8a148d61acbfb3fbaf39016cbc5436d17",
+    "edited-preview.png": "47e8f39244e59bc3cd6c55456298eade9f88d02e761ec0008215cf93c07771f5",
+    "merged.ofd": "2b346a879052c7605fe3effa6220c387e1989c510bb71519b93463782cb8326a",
+    "merged.pdf": "312b00c210099f9aaa8864d9117e0c065719a91417b5d0e6c1e0cb5f7cf61224",
+    "merged-preview.png": "11428ff378be5948065293dc1568cf3e0e3a2ab5723b58a6a2d5cb2d58fed479"
+  },
+  "expectedPages": {
+    "source": 4,
+    "edited": 5,
+    "merged": 9
+  }
+}

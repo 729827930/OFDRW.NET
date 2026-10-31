@@ -3,9 +3,9 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF6: one IFD, uncompressed8-bit unsigned Gray/RGB,
+/// <summary>Selected classic TIFF6: one IFD, raw or row-separated PackBits8-bit unsigned Gray/RGB,
 /// chunky top-left strips, either byte order. Unsupported interpretation tags refuse.
-/// Not complete Baseline TIFF, compressed/tiled/multipage/ICC/alpha support.</summary>
+/// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
 {
     // TIFF6 photo0/1 is linear. Display/PDF RGB uses8-bit sRGB, not raw linear samples.
@@ -59,7 +59,9 @@ public static class TiffDecoder
                 {if(f.Type!=5||f.Count!=1||U32(f.At+4)==0)throw new InvalidDataException("Invalid TIFF resolution rational.");continue;}
                 throw new NotSupportedException($"TIFF interpretation/extension tag {tag} is unsupported.");
             }
-            if(One(254,0)!=0||One(255,1)!=1||One(259,1,true)!=1||One(266,1,true)!=1||One(274,1,true)!=1||One(284,1,true)!=1||One(317,1,true)!=1)throw new NotSupportedException("TIFF subfiles, compression, orientation, planar layout or prediction is unsupported.");
+            if(One(254,0)!=0||One(255,1)!=1)throw new NotSupportedException("TIFF subfiles are unsupported.");
+            var compression=One(259,1,true);
+            if(compression is not(1 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||One(284,1,true)!=1||One(317,1,true)!=1)throw new NotSupportedException("TIFF compression other than raw/PackBits, orientation, planar layout or prediction is unsupported.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
             var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned Gray8/RGB8 is supported.");
@@ -71,11 +73,23 @@ public static class TiffDecoder
             var offsets=Numbers(273,null,limits.MaxStrips);var counts=Numbers(279,null,limits.MaxStrips);if(offsets.Length!=stripCount||counts.Length!=stripCount)throw new InvalidDataException("TIFF strip count disagrees with image geometry.");
             for(var i=0;i<offsets.Length;i++)
             {
-                Charge(8);var n=Math.Min((long)rows,(long)y-i*(long)rows)*x*samples;if(counts[i]!=n)throw new InvalidDataException("TIFF uncompressed strip byte count disagrees with geometry.");
-                var start=Range(offsets[i],n);ranges.Add((start,start+(int)n));
+                Charge(8);var n=Math.Min((long)rows,(long)y-i*(long)rows)*x*samples;
+                if(compression==1&&counts[i]!=n)throw new InvalidDataException("TIFF uncompressed strip byte count disagrees with geometry.");
+                if(counts[i]==0)throw new InvalidDataException("TIFF strip data cannot be empty.");
+                var start=Range(offsets[i],counts[i]);ranges.Add((start,checked(start+(int)counts[i])));
             }
             Charge(ranges.Count*16L);ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
             Charge((long)x*y*4);var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            if(compression==32773)
+            {
+                var row=new byte[checked((int)((long)x*samples))];
+                for(var i=0;i<offsets.Length;i++)
+                {
+                    var stripRows=(int)Math.Min((long)rows,(long)y-i*(long)rows);
+                    PackBitsStrip((int)offsets[i],(int)counts[i],stripRows,row,(int)samples,photo,pixels,ref output);
+                }
+                return new((int)x,(int)y,pixels,work);
+            }
             for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=(int)samples)
             {
                 if(samples==3){pixels[output++]=bytes[source];pixels[output++]=bytes[source+1];pixels[output++]=bytes[source+2];}
@@ -83,6 +97,43 @@ public static class TiffDecoder
                 pixels[output++]=255;
             }
             return new((int)x,(int)y,pixels,work);
+        }
+        private void PackBitsStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output)
+        {
+            var at=start;var end=start+count;
+            for(var y=0;y<rowCount;y++)
+            {
+                var written=0;
+                while(written<row.Length)
+                {
+                    if(at==end)throw new InvalidDataException("TIFF PackBits row is truncated.");
+                    Charge(1);var token=unchecked((sbyte)bytes[at++]);
+                    if(token==-128)continue;
+                    var length=token>=0?token+1:1-token;
+                    if(length>row.Length-written)throw new InvalidDataException("TIFF PackBits run crosses a row boundary.");
+                    Charge(length);
+                    if(token>=0)
+                    {
+                        if(length>end-at)throw new InvalidDataException("TIFF PackBits literal is truncated.");
+                        bytes.Slice(at,length).CopyTo(row.AsSpan(written));at+=length;
+                    }
+                    else
+                    {
+                        if(at==end)throw new InvalidDataException("TIFF PackBits repeat value is truncated.");
+                        row.AsSpan(written,length).Fill(bytes[at++]);
+                    }
+                    written+=length;
+                }
+                for(var x=0;x<row.Length;x+=samples)
+                {
+                    if(samples==3){pixels[output++]=row[x];pixels[output++]=row[x+1];pixels[output++]=row[x+2];}
+                    else{var raw=photo==0?(byte)(255-row[x]):row[x];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
+                    pixels[output++]=255;
+                }
+            }
+            // A no-op has no output and is legal anywhere. Extra data-bearing
+            // controls after the last complete row are never silently discarded.
+            while(at<end){Charge(1);if(bytes[at++]!=128)throw new InvalidDataException("TIFF PackBits strip contains surplus decoded data.");}
         }
     }
 }

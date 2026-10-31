@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第七十六批增加有界 TIFF PackBits(32773) 解码，贯通原生显示、中文表格、PDF和编辑合并；逐行、strip、输入和工作预算严格拒绝损坏数据。[中文4/5/9页样例及九条复现命令](samples/documents/packbits-tiff/README.md)、[标准依据、边界和实际参考失败](docs/INCREMENT-76.md)。新原始语料的裸JDK13项与Magick灰度9项零差失败保留；不宣称完整TIFF或Java兼容。14模块、570源码映射统计不变，完整移植未完成。
+
 第七十五批增加上游 `PlaceholderSpan` 的有界行内占位：预留指定毫米宽度，不插入假空格、隐藏字或文字对象；支持富文本、表格、对齐和分页组合。[中文6/6/7/13页样例及十二条复现命令](samples/documents/placeholders/README.md)、[尺寸、预算及Java差异](docs/INCREMENT-75.md)。14模块仍0完整/7部分/7待做；570个主Java源码文件映射141部分/429待做，不是完成率。旧视觉失败保留。
 
 第七十四批补齐按上游 `PageAreaFiller` 语义的手动分页：支持开头/连续空页、延迟尾部标记、与表格及页眉页脚组合，预算超限明确拒绝。[中文6/7/13页样例及九条复现命令](samples/documents/page-breaks/README.md)、[上游语义和限制](docs/INCREMENT-74.md)。14模块仍0完整/7部分/7待做；570个主Java源码文件映射140部分/430待做，不是完成率。原TIFF/GIF/旧视觉失败和阈值保持。
