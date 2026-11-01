@@ -36,3 +36,5 @@ unchanged four-page PDF/native pixels, and three-page ordered merge PDF text.
 No Java runtime, network, keys or certificate-store operation is used. GUI clicking,
 Windows/macOS, full archive interoperability and PDF/UA remain unverified; old
 visual failures elsewhere remain failures at their original thresholds.
+
+The stored8-rule report is historical output of commit1f621ad. Current releases add11-rule rows/accounting/Information; do not expect current default JSON to equal the frozen97 report. Input OFD/PDF bytes remain unchanged. See docs/INCREMENT-98.md.

@@ -1,0 +1,18 @@
+{
+  "resource-declared-ofd-a.ofd": {
+    "bytes": 152068,
+    "sha256": "b99acc2f42e9224f920ee6fdb58cd5e8419d7148367dc27037c05c80fba6edf7"
+  },
+  "resource-source.ofd": {
+    "bytes": 152333,
+    "sha256": "4d7f1bbce6dfe6e723bb5dea509d896d9fc382ab754dbe4eae813872da4905e6"
+  },
+  "resource-source.pdf": {
+    "bytes": 39257,
+    "sha256": "e638a2f7c25189ea7423baba9a51b0a7f008f3631ae70c524dc0c6c4c54c0519"
+  },
+  "partial-report.json": {
+    "bytes": 3582,
+    "sha256": "4d29f89a4f07666ef74f9ebfcdde8b9b37b0ebf939a94ca6d441e9569fbc13fd"
+  }
+}

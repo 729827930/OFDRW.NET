@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md."
+      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance."
     }
   },
   "files": {
@@ -8575,6 +8575,96 @@
         }
       ],
       "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ColorProfileRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ColorSpaceRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ImageFormatRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
     }
   }
 }

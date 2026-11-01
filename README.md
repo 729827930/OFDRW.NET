@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第九十八批增加[图像魔数与颜色资源检查](samples/documents/archive-resources/README.md)，归档预检扩至11/23默认规则；完整图像有效性、ICC与OFD-A符合性均未宣称。当前14模块0完整/9部分/5待做；570源码映射189部分/381待做，不是功能完成率。见[准确范围](docs/INCREMENT-98.md)。
+
 第九十七批新增[八条归档元数据预检与真实中文样例](samples/documents/archive-preflight/README.md)，提供只读CLI、共享预算及明确的规则失败/未检查状态；不是完整OFD-A符合性认证。当前14模块0完整/9部分/5待做，570上游源码映射186部分/384待做，均不是功能数或完成率。见[精确范围](docs/INCREMENT-97.md)。
 
 第九十六批补齐纯托管SM3原始引用摘要比较，支持同一资源的SHA256/SM3混合缓存、明确预算及失败行为；所有结果仍为`NOT_VERIFIED`，不是密码学验签。[四页中文OFD/PDF、摘要清单和复现命令](samples/documents/sm3-references/README.md)、[范围与恢复/回归策略](docs/INCREMENT-96.md)。14模块仍0完整/8部分/6待做；570源码映射175部分/395待做，不是功能数或完成率。

@@ -8,13 +8,16 @@ using Ofdrw.Reader;
 namespace Ofdrw.Tool;
 
 public enum ArchiveIssueSeverity { Error, Warn, Info }
-public enum ArchiveRuleStatus { Passed, Warning, Violated, Failed, Skipped }
+public enum ArchiveRuleStatus { Passed, Warning, Violated, Failed, Skipped, Information }
 public sealed record ArchiveIssue(string Rule, ArchiveIssueSeverity Severity, string Description, string? Location, string? Actual, string? Expected);
 public sealed record ArchiveRuleResult(string Rule, string Scope, ArchiveRuleStatus Status, IReadOnlyList<ArchiveIssue> Issues);
-public sealed record ArchiveCheckUsage(int XmlParts, long XmlBytes, int XmlNodes, int References, int Issues);
-public sealed record ArchiveCheckLimits(int MaxXmlParts=256,long MaxXmlPartBytes=2*1024*1024,long MaxXmlBytes=16*1024*1024,int MaxXmlNodes=100000,int MaxXmlDepth=64,int MaxReferences=4096,int MaxIssues=256);
+public sealed record ArchiveCheckUsage(int XmlParts, long XmlBytes, int XmlNodes, int References, int Issues)
+{public int ImageParts {get;init;}public long ImageBytesReserved {get;init;}public int HeaderBytesInspected {get;init;}}
+public sealed record ArchiveCheckLimits(int MaxXmlParts=256,long MaxXmlPartBytes=2*1024*1024,long MaxXmlBytes=16*1024*1024,int MaxXmlNodes=100000,int MaxXmlDepth=64,int MaxReferences=4096,int MaxIssues=256){public int MaxImageParts {get;init;}=128;public long MaxImagePartBytes {get;init;}=8*1024*1024;public long MaxImageBytes {get;init;}=32*1024*1024;}
+public sealed record ArchiveImageObservation(string Part,string? DetectedFormat,long UncompressedBytes,int HeaderBytesInspected);
 public sealed record ArchivePreflightReport(string Scope, bool FullConformanceChecked, bool EvaluationCompleted, bool SelectedRulesPassed,
-    string CryptographicSignatureStatus, IReadOnlyList<ArchiveRuleResult> Rules, IReadOnlyList<string> NotImplementedRules, ArchiveCheckUsage Usage);
+    string CryptographicSignatureStatus, IReadOnlyList<ArchiveRuleResult> Rules, IReadOnlyList<string> NotImplementedRules, ArchiveCheckUsage Usage)
+{public IReadOnlyList<ArchiveImageObservation> ImageObservations {get;init;}=Array.Empty<ArchiveImageObservation>();}
 
 /// <summary>Read-only, bounded subset of pinned OFDRW archive rules. Passing is NOT an
 /// OFD-A certificate, font/subsetting/content validation, repair, or signature verdict.</summary>
@@ -29,9 +32,12 @@ public static class OfdArchivePreflight
         ("NON_GOTO_ACTION", "Default Document Actions only; Page/outline/object actions not inspected"),
         ("AUDIO_VIDEO", "Default CommonData PublicRes/DocumentRes declarations only; payloads not opened"),
         ("FONT_SUBSET", "Default common resources FontFile presence/existence only; NO subsetting, font validity, CRC or rights verdict"),
-        ("ATTACHMENT", "Default attachment index Format TXT/XML only; payload, CRC and content not inspected")
+        ("ATTACHMENT", "Default attachment index Format TXT/XML only; payload, CRC and content not inspected"),
+        ("IMAGE_FORMAT", "Default common Image resources: bounded full ZIP decompression/CRC then first12byte magic only; NOT image decoding/validity; JPEG2000 may remain UNKNOWN"),
+        ("COLOR_SPACE", "Default common ColorSpace Type ASCII Gray/RGB/CMYK only; no component/palette/rendering validation"),
+        ("COLOR_PROFILE", "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","OUTLINE_ACTION","COLOR_SPACE","IMAGE_FORMAT","IMAGE_EXTENSION","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","COLOR_PROFILE","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","ANNOTATION","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","OUTLINE_ACTION","IMAGE_EXTENSION","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","ANNOTATION","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -44,7 +50,7 @@ public static class OfdArchivePreflight
     {
         var selected=requested is null?Implemented.Select(r=>r.Id).ToHashSet(StringComparer.Ordinal):new HashSet<string>(StringComparer.Ordinal);
         if(requested is not null)
-        {if(requested.Count is <1 or >8)throw new ArgumentOutOfRangeException(nameof(requested));foreach(var id in requested)if(id is null||!Implemented.Any(r=>r.Id==id)||!selected.Add(id))throw new ArgumentException("Unknown, duplicate or non-exact archive rule.",nameof(requested));}
+        {if(requested.Count<1||requested.Count>Implemented.Length)throw new ArgumentOutOfRangeException(nameof(requested));foreach(var id in requested)if(id is null||!Implemented.Any(r=>r.Id==id)||!selected.Add(id))throw new ArgumentException("Unknown, duplicate or non-exact archive rule.",nameof(requested));}
         var root=c.Xml("OFD.xml","OFD");var bodies=root.Elements(OfdXml.Namespace+"DocBody").ToArray();if(bodies.Length is <1 or >64)throw new InvalidDataException("Archive preflight requires1..64 declared document bodies.");
         if(bodies.Any(b=>b.Elements().Any(e=>e.Name.LocalName=="Signatures")))throw new NotSupportedException("This archive subset does not inspect signed input or its signature payloads.");
         var results=new List<ArchiveRuleResult>();
@@ -85,6 +91,22 @@ public static class OfdArchivePreflight
                             var path=c.Resolve(resource.Base,c.Location(file));if(!c.Parts.Contains(path))Issue(ArchiveIssueSeverity.Error,"Declared FontFile package part does not exist.",path,"missing","existing package part");
                         }
                         break;
+                    case "COLOR_SPACE":
+                        foreach(var resource in c.Resources())foreach(var color in c.Items(resource.Root,"ColorSpaces","ColorSpace"))
+                        {c.Reference();var colorType=JavaTrim((string?)color.Attribute("Type")??"");if(colorType.Any(ch=>ch>127)||!(colorType.Equals("Gray",StringComparison.OrdinalIgnoreCase)||colorType.Equals("RGB",StringComparison.OrdinalIgnoreCase)||colorType.Equals("CMYK",StringComparison.OrdinalIgnoreCase)))throw new NotSupportedException("Unknown/missing ColorSpace Type; expected ASCII Gray/RGB/CMYK.");}
+                        break;
+                    case "COLOR_PROFILE":
+                        foreach(var resource in c.Resources())foreach(var color in c.Items(resource.Root,"ColorSpaces","ColorSpace"))
+                        {c.Reference();if(JavaTrim((string?)color.Attribute("Profile")??"").Length==0)Issue(ArchiveIssueSeverity.Info,"A declared ICC Profile is recommended; no ICC target is opened or validated.",resource.Part,"absent/ASCII-blank","declared Profile");}
+                        break;
+                    case "IMAGE_FORMAT":
+                        foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
+                        {
+                            c.Reference();var imageType=(string?)media.Attribute("Type")??"Image";if(imageType.Equals("Audio",StringComparison.OrdinalIgnoreCase)||imageType.Equals("Video",StringComparison.OrdinalIgnoreCase))continue;if(!imageType.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Unknown multimedia Type.");
+                            var file=c.One(media,"MediaFile");if(file is null||JavaTrim(file.Value).Length==0)continue;var part=c.Resolve(resource.Base,c.Location(file));if(!c.Parts.Contains(part)){Issue(ArchiveIssueSeverity.Error,"Declared image package part is missing.",part,"missing","existing image part");continue;}
+                            var observed=c.Image(part);if(observed.DetectedFormat is null)Issue(ArchiveIssueSeverity.Warn,"Image magic is unrecognized by the pinned rule; no image-validity verdict.",part,"UNKNOWN","BMP/JPEG/PNG/JBIG2/JPEG2000/TIFF");
+                        }
+                        break;
                     case "ATTACHMENT":
                         var attachment=c.One(c.Document(),"Attachments");if(attachment is null)break;var indexPart=c.Resolve(PackagePath.Directory(c.DocumentPath()),c.Location(attachment));var index=c.Xml(indexPart,"Attachments");
                         foreach(var entry in index.Elements())
@@ -95,12 +117,13 @@ public static class OfdArchivePreflight
             catch(LimitException){throw;}
             catch(Exception e)when(e is InvalidDataException or IOException or XmlException or NotSupportedException or ArgumentException)
             {failed=true;Issue(ArchiveIssueSeverity.Error,"Rule evaluation failed: "+e.Message);}
-            var state=failed?ArchiveRuleStatus.Failed:issues.Any(i=>i.Severity==ArchiveIssueSeverity.Error)?ArchiveRuleStatus.Violated:issues.Count>0?ArchiveRuleStatus.Warning:ArchiveRuleStatus.Passed;
+            var state=failed?ArchiveRuleStatus.Failed:issues.Any(i=>i.Severity==ArchiveIssueSeverity.Error)?ArchiveRuleStatus.Violated:issues.Any(i=>i.Severity==ArchiveIssueSeverity.Warn)?ArchiveRuleStatus.Warning:issues.Count>0?ArchiveRuleStatus.Information:ArchiveRuleStatus.Passed;
             results.Add(new(rule.Id,rule.Scope,state,Array.AsReadOnly(issues.ToArray())));
         }
         var completed=results.All(r=>r.Status!=ArchiveRuleStatus.Failed);var passed=completed&&results.All(r=>r.Status is not(ArchiveRuleStatus.Violated or ArchiveRuleStatus.Failed));
-        return new("PARTIAL pinned OFDRW metadata-rule preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",false,completed,passed,"NOT_VERIFIED",Array.AsReadOnly(results.ToArray()),Array.AsReadOnly(Deferred.ToArray()),c.Usage);
+        return new("PARTIAL pinned OFDRW metadata and bounded image-magic preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",false,completed,passed,"NOT_VERIFIED",Array.AsReadOnly(results.ToArray()),Array.AsReadOnly(Deferred.ToArray()),c.Usage){ImageObservations=c.ImageObservations};
     }
+    private static string JavaTrim(string value){var first=0;var last=value.Length;while(first<last&&value[first]<=32)first++;while(last>first&&value[last-1]<=32)last--;return value[first..last];}
     private static string? Short(string? value,int length)=>value is null?null:value.Length<=length?value:value[..length];
 
     private sealed record Resource(string Part,XElement Root,string Base);
@@ -108,12 +131,14 @@ public static class OfdArchivePreflight
     {
         private readonly Func<string,long> length;private readonly Func<string,long,byte[]> read;private readonly ArchiveCheckLimits limits;
         private readonly Dictionary<string,XElement> xml=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> errors=new(StringComparer.Ordinal);
-        private long bytes;private int nodes,references,issues;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;
+        private readonly Dictionary<string,ArchiveImageObservation> imageHeaders=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> imageErrors=new(StringComparer.Ordinal);
+        private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;
         internal HashSet<string> Parts {get;}
-        internal ArchiveCheckUsage Usage=>new(xml.Count+errors.Count,bytes,nodes,references,issues);
+        internal ArchiveCheckUsage Usage=>new(xml.Count+errors.Count,bytes,nodes,references,issues){ImageParts=imageHeaders.Count+imageErrors.Count,ImageBytesReserved=imageBytes,HeaderBytesInspected=headerBytes};
+        internal IReadOnlyList<ArchiveImageObservation> ImageObservations=>Array.AsReadOnly(imageHeaders.Values.ToArray());
         internal Context(Func<string,long> length,Func<string,long,byte[]> read,IReadOnlyList<string> parts,ArchiveCheckLimits limits)
         {
-            if(limits.MaxXmlParts is <1 or >512||limits.MaxXmlPartBytes is <1 or >4*1024*1024||limits.MaxXmlBytes is <1 or >32*1024*1024||limits.MaxXmlNodes is <1 or >200000||limits.MaxXmlDepth is <1 or >128||limits.MaxReferences is <1 or >8192||limits.MaxIssues is <1 or >4096)throw new ArgumentOutOfRangeException(nameof(limits));this.length=length;this.read=read;this.limits=limits;Parts=new(parts,StringComparer.Ordinal);
+            if(limits.MaxXmlParts is <1 or >512||limits.MaxXmlPartBytes is <1 or >4*1024*1024||limits.MaxXmlBytes is <1 or >32*1024*1024||limits.MaxXmlNodes is <1 or >200000||limits.MaxXmlDepth is <1 or >128||limits.MaxReferences is <1 or >8192||limits.MaxIssues is <1 or >4096||limits.MaxImageParts is <1 or >256||limits.MaxImagePartBytes is <1 or >32*1024*1024||limits.MaxImageBytes is <1 or >64*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));this.length=length;this.read=read;this.limits=limits;Parts=new(parts,StringComparer.Ordinal);
         }
         internal XElement Xml(string part,string rootName)
         {
@@ -131,6 +156,20 @@ public static class OfdArchivePreflight
                 catch(Exception e)when(e is InvalidDataException or IOException or XmlException or NotSupportedException or ArgumentException){errors.Add(part,ExceptionDispatchInfo.Capture(e));throw;}
             }
             if(result.Name!=OfdXml.Namespace+rootName)throw new InvalidDataException("Unexpected metadata root for archive rule: "+rootName);return result;
+        }
+        internal ArchiveImageObservation Image(string part)
+        {
+            if(imageHeaders.TryGetValue(part,out var cached))return cached;if(imageErrors.TryGetValue(part,out var failed))failed.Throw();
+            if(imageHeaders.Count+imageErrors.Count>=limits.MaxImageParts)throw new LimitException("Archive image-part budget exceeded.");
+            try
+            {
+                if(new[]{".pfx",".p12",".pem",".key",".cer",".crt",".der"}.Contains(Path.GetExtension(part),StringComparer.OrdinalIgnoreCase))throw new NotSupportedException("Certificate/key-named parts are outside image inspection scope.");
+                var n=length(part);if(n>limits.MaxImagePartBytes||n>limits.MaxImageBytes-imageBytes)throw new LimitException("Archive image decompression-byte budget exceeded.");imageBytes+=n;var data=read(part,limits.MaxImagePartBytes);var count=Math.Min(12,data.Length);headerBytes+=count;string? format=null;
+                if(count>=4){ReadOnlySpan<byte> h=data.AsSpan(0,count);if(h.StartsWith(new byte[]{137,80,78,71}))format="PNG";else if(h.StartsWith(new byte[]{255,216,255}))format="JPEG";else if(h.StartsWith(new byte[]{66,77}))format="BMP";else if(h.StartsWith(new byte[]{151,74,66,50}))format="JBIG2";else if(h.StartsWith(new byte[]{73,73,42,0})||h.StartsWith(new byte[]{77,77,0,42}))format="TIFF";}
+                var result=new ArchiveImageObservation(part,format,n,count);imageHeaders.Add(part,result);return result;
+            }
+            catch(LimitException){throw;}
+            catch(Exception e)when(e is InvalidDataException or IOException or NotSupportedException or ArgumentException){imageErrors.Add(part,ExceptionDispatchInfo.Capture(e));throw;}
         }
         internal XElement? One(XElement parent,string name)
         {var found=parent.Elements(OfdXml.Namespace+name).Take(2).ToArray();if(found.Length>1)throw new InvalidDataException("Duplicate archive metadata field: "+name);return found.FirstOrDefault();}

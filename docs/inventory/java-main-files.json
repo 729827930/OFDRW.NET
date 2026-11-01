@@ -16500,9 +16500,34 @@
           "name": "ColorProfileRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -16517,9 +16542,34 @@
           "name": "ColorSpaceRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -16688,9 +16738,34 @@
           "name": "ImageFormatRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment98: bounded default-document common-resource image magic with full bounded ZIP CRC, ASCII Gray/RGB/CMYK type checks and Profile-attribute INFO. Explicit header-not-validity/ICC/self-containment/conformance/signature limits; JPEG2000 remains UNKNOWN like pinned detector. Full API/module parity pending. docs/INCREMENT-98.md.",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchiveImageObservation"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyEighthTests.cs",
+          "test_functions": [
+            "Magic",
+            "Budgets",
+            "Crc",
+            "Colors",
+            "Profiles",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_resource_probe.py",
+          "test_functions": [
+            "check",
+            "magic"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
     },
     {
       "module": "ofdrw-archive",
