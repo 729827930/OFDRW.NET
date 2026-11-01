@@ -226,17 +226,26 @@ public static class PdfExporter
                     }
                     else output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
                 case "TextObject":
-                    if(Bool(xml,"Stroke",false)||!Bool(xml,"Fill",true))throw new NotSupportedException("PDF text requires filled, unstroked glyphs in this Type3 subset.");
+                    var textStroke=Bool(xml,"Stroke",false);var textFill=Bool(xml,"Fill",true);
+                    if(!textStroke&&!textFill)throw new NotSupportedException("PDF text with neither fill nor stroke is outside the visible text subset.");
                     var run=fonts.Layout(source.Resources,xml);
+                    if(textStroke){if(style.LineWidth<=0)throw new NotSupportedException("Text outline strokes require a positive millimetre pen width.");Stroke(output,style);}
                     var prefix=output.ToString(prefixStart,output.Length-prefixStart);Charge(prefix.Length);textLayer.Append(prefix);
                     // Preserve visible z-order; queue the original invisible text objects in
                     // source order after all page graphics. Interleaved Form Do calls otherwise
                     // make some extractors insert spurious line breaks between inline styles.
                     foreach(var glyph in run.Glyphs)
                     {
-                        Charge(1);if(fonts.OutlineForm(run.Font,glyph)is not{}form)continue;
+                        Charge(1);
                         var scale=run.Size/run.Font.UnitsPerEm;var glyphMatrix=TextOrientation.GlyphMatrix(run.CharDirection,scale,run.HorizontalScale,new(glyph.X,glyph.Y));
-                        output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
+                        if(textStroke)
+                        {
+                            var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;
+                            var glyphData=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(glyphData.Commands.Count*(textFill?16L:8L));
+                            AppendPath(output,glyphData,glyphMatrix);output.AppendLine("S");
+                            if(textFill){AppendPath(output,glyphData,glyphMatrix);output.AppendLine("f");}
+                        }
+                        else if(fonts.OutlineForm(run.Font,glyph)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
                     }
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()

@@ -218,13 +218,14 @@ def export_one(store,catalog,name,output):
             for data in iter(lambda:source.read(M),b''):dest.write(data)
         rc.require(output.stat().st_size==e['bytes'] and rc.digest_file(output)==e['sha256'],'Actual exported ZIP differs');return dict(passed=True,bytes=e['bytes'],sha256=e['sha256'])
 
-def append_direct(store,previous,files,output):
+def append_direct(store,previous,files,output,source_reader=None):
     """Append flat ordinary payloads without minting a historical ZIP identity."""
     import copy
     store=Path(store).resolve(strict=True);output=Path(output).absolute();rc.require(output.is_relative_to(store)and output.parent.resolve(strict=True)==output.parent and not output.exists()and not output.is_symlink(),'Exclusive store-relative direct destination');rc.relative((output/'provider-128.zip').relative_to(store).as_posix());parent_id=directory_identity(output.parent)
     prior=copy.deepcopy(previous);providers,chunks,originals,objects=catalog_shape(prior);rc.require(type(files)is list and len(files)<=rc.MAX_ENTRIES,'Direct append input count');new={}
     for r in files:
-        rc.ref(r,128*M);checked(store,r)
+        rc.ref(r,128*M)
+        if source_reader is None:checked(store,r)
         if r['sha256']in objects:rc.require(objects[r['sha256']]['bytes']==r['bytes'],'Conflicting existing direct input');continue
         rc.require(r['sha256']not in new or new[r['sha256']]['bytes']==r['bytes'],'Conflicting new direct input');new.setdefault(r['sha256'],r)
     bound=sum(r['bytes']for r in new.values());rc.require(len(objects)+len(new)<=rc.MAX_ENTRIES and prior['originalBytes']+sum(e['bytes']for e in objects.values())+bound<=rc.MAX_UNPACKED,'Direct append count/recipe raw domain');rc.require(shutil.disk_usage(output.parent).free>bound+RESERVE+32*M,'Direct append peak/reserve precharge')
@@ -242,8 +243,15 @@ def append_direct(store,previous,files,output):
             rc.require(len(chunks)<rc.MAX_ENTRIES and unique_raw+len(data)<=rc.MAX_UNPACKED,'Direct append chunk/raw cap');rc.require(shutil.disk_usage(output.parent).free>RESERVE+len(data)+16*M,'Direct append reserve before write');i=zipfile.ZipInfo(entry,(2026,1,1,0,0,0));i.compress_type=zipfile.ZIP_STORED;z.writestr(i,data);chunks[h]=dict(provider=path.relative_to(store).as_posix(),entry=entry,bytes=len(data),sha256=h);unique_raw+=len(data);return h
         for h,r in new.items():
             pieces=[];actual=hashlib.sha256();got=0
-            with checked(store,r).open('rb')as f:
-                for data in iter(lambda:f.read(CHUNK),b''):got+=len(data);actual.update(data);pieces.append(put(data))
+            if source_reader is None:
+                with checked(store,r).open('rb')as f:
+                    for data in iter(lambda:f.read(CHUNK),b''):got+=len(data);actual.update(data);pieces.append(put(data))
+            else:
+                # The closed-snapshot caller supplies its scanned-identity,
+                # nofollow regular-file reader. Never path-open it again here.
+                raw=source_reader(r);rc.require(type(raw)is bytes and len(raw)==r['bytes']and hashlib.sha256(raw).hexdigest()==h,'Pinned direct input length/digest')
+                for offset in range(0,len(raw),CHUNK):
+                    data=raw[offset:offset+CHUNK];got+=len(data);actual.update(data);pieces.append(put(data))
             rc.require(got==r['bytes']and actual.hexdigest()==h,'Direct append source changed');objects[h]=dict(bytes=got,sha256=h,chunks=pieces)
         if z is not None:z.close();z=None;added.append(reference(store,path))
         result=dict(prior,providers=prior['providers']+added,chunks=list(chunks.values()),objects=list(objects.values()));catalog_shape(result);rc.require(result['originals']==previous['originals'],'Frozen historical identities changed')

@@ -131,7 +131,7 @@ public sealed class ResourceCatalog
         var isText=graphic.Kind=="TextObject";
         var style=new ResolvedGraphicStyle(width,join,cap,offset,dash,miter,
             Color(declared.FillColor??own?.FillColor??parent?.FillColor??fallback?.FillColor,isText?new(0,0,0):new(0,0,0,0),true),
-            Color(declared.StrokeColor??own?.StrokeColor??parent?.StrokeColor??fallback?.StrokeColor,isText?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
+            Color(declared.StrokeColor??own?.StrokeColor??parent?.StrokeColor??fallback?.StrokeColor,isText&&!((bool?)local.Attribute("Stroke")??false)?new(0,0,0,0):new(0,0,0)),declared.Visible??true,declared.Alpha??255);
         return new(style,axial){RadialFill=radial,PatternFill=pattern};
     }
     private static readonly ColorSpaceDefinition DefaultRgb=new();

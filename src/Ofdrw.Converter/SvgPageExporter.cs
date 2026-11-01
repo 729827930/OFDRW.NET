@@ -128,17 +128,28 @@ public static class SvgPageExporter
             if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
             var paint=source.ResolvePaintStyle(graphic);if(paint.AxialFill!=null||paint.RadialFill!=null||paint.PatternFill!=null)throw new NotSupportedException("SVG gradients and tiling paints are outside this initial solid subset.");var s=paint.Style;if(!s.Visible)return;
-            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
+            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
             switch(graphic.Kind)
             {
                 case "PathObject":
                     if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var path=E("path",A("d",Path(graphic.Path!,matrix)),A("fill",Bool(x,"Fill",false)?Color(s.Fill):"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);break;
                 case "TextObject":
-                    if(Bool(x,"Stroke",false)||!Bool(x,"Fill",true))throw new NotSupportedException("SVG text supports filled unstroked outline glyphs only.");
+                    var textStroke=Bool(x,"Stroke",false);var textFill=Bool(x,"Fill",true);
+                    if(!textStroke&&!textFill)throw new NotSupportedException("SVG text with neither fill nor stroke is outside the visible text subset.");
                     foreach(var code in x.Elements(OfdXml.Namespace+"TextCode"))if(code.Value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null)throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas in this subset.");
                     var run=fonts.Layout(source.Resources,x);var text=string.Concat(run.Glyphs.Select(g=>g.Text));if(text.Length>1024*1024-unicodeUnits)throw new InvalidDataException("SVG source Unicode metadata budget exceeded.");unicodeUnits+=text.Length;placed.Add(A("data-ofd-source-text",text));
                     foreach(var glyph in run.Glyphs)
                     {
+                        if(textStroke)
+                        {
+                            var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;
+                            var strokeMatrix=TextOrientation.GlyphMatrix(run.CharDirection,run.Size/run.Font.UnitsPerEm,run.HorizontalScale,new(glyph.X,glyph.Y));
+                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));
+                            var mapped=new PathData(data.Commands.Select(c=>new PathCommand(c.Operator,c.Operands.Chunk(2).SelectMany(v=>{var p=strokeMatrix.Transform(new(v[0],v[1]));return new[]{p.X,p.Y};}).ToArray())));
+                            var d=Path(mapped,matrix);var ink=E("path",A("d",d),A("fill","none"));Stroke(ink,s,Color(s.Stroke),stroke);placed.Add(ink);
+                            if(textFill)placed.Add(E("path",A("d",d),A("fill",Color(s.Fill)),A("fill-opacity",N(fill))));
+                            continue;
+                        }
                         Charge(1);if(!glyphPaths.TryGetValue((run.Font,glyph.Id),out var definition))
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);var id="";double left=0,top=0,right=0,bottom=0;
@@ -158,19 +169,24 @@ public static class SvgPageExporter
                 case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
             }
         }
-        private XElement Clip(XElement parent,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform)
+        private XElement Clip(XElement parent,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform,bool geometric=false)
         {
             if(set==null)return parent;var root=set.ToXml();Check(root,"TransFlag","Clip");if(root.Elements().Count()>128)throw new InvalidDataException("SVG clip count exceeded.");
             foreach(var clip in root.Elements())
             {
-                if(++masks>1024)throw new InvalidDataException("SVG mask count exceeded.");Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length is<1 or>128)throw new InvalidDataException("SVG clip Area count requires1..128.");var id=Id();var mask=E("mask",A("id",id),A("maskUnits","userSpaceOnUse"),A("maskContentUnits","userSpaceOnUse"),A("x",N(pageBox.X)),A("y",N(pageBox.Y)),A("width",N(pageBox.Width)),A("height",N(pageBox.Height)));
+                if(++masks>1024)throw new InvalidDataException("SVG mask count exceeded.");Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length is<1 or>128)throw new InvalidDataException("SVG clip Area count requires1..128.");var id=Id();
+                // The new stroked-text subset needs geometric opaque clipping,
+                // not an intermediate RGBA mask that quantizes overlapping ink.
+                // Each Area is a filled shape; one clipPath unions its Areas,
+                // nested groups intersect Clip elements. Legacy output is retained.
+                var mask=geometric?E("clipPath",A("id",id),A("clipPathUnits","userSpaceOnUse")):E("mask",A("id",id),A("maskUnits","userSpaceOnUse"),A("maskContentUnits","userSpaceOnUse"),A("x",N(pageBox.X)),A("y",N(pageBox.Y)),A("width",N(pageBox.Width)),A("height",N(pageBox.Height)));
                 foreach(var area in areas)
                 {
                     Check(area,"CTM DrawParam","Path");var children=area.Elements().ToArray();if(children.Length!=1||children[0].Name!=OfdXml.Namespace+"Path")throw new NotSupportedException("SVG clipping supports one filled Path per Area; text/stroked clips are unsupported.");var path=children[0];Check(path,"CTM Stroke Fill Rule LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");if(Bool(path,"Stroke",true)||!Bool(path,"Fill",false))throw new NotSupportedException("SVG clipping requires filled unstroked Areas.");
                     if(area.Attribute("DrawParam")is{}dp)resources.ValidateDrawingParameters(OfdId.Parse(dp.Value));if(path.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG clip needs one AbbreviatedData.");Check(path.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var matrix=path.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(transform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
-                    mask.Add(E("path",A("d",Path(PathData.Parse(path.RequiredText("AbbreviatedData")),matrix)),A("transform",Matrix(matrix)),A("fill","white"),A("fill-rule",Rule(path)),A("stroke","none")));
+                    var shape=E("path",A("d",Path(PathData.Parse(path.RequiredText("AbbreviatedData")),matrix)),A("transform",Matrix(matrix)),A("fill","white"),A("fill-rule",Rule(path)),A("stroke","none"));if(geometric)shape.Add(A("clip-rule",Rule(path)));mask.Add(shape);
                 }
-                defs.Add(mask);var g=E("g",A("mask","url(#"+id+")"));parent.Add(g);parent=g;
+                defs.Add(mask);var g=E("g",A(geometric?"clip-path":"mask","url(#"+id+")"));parent.Add(g);parent=g;
             }
             return parent;
         }

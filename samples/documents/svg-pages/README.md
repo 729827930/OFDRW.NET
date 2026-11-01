@@ -17,6 +17,8 @@ python3 scripts/replay_svg_sample.py --published /tmp/ofdrw-svg-published --dotn
 /tmp/ofdrw-svg-published/Ofdrw.Cli export-svg samples/documents/svg-pages/source.ofd 1 2 /tmp/ofdrw-page.svg
 ```
 
-页码和 CLI 文档号从1开始，API文档索引从0开始。输出不能覆盖已有文件。支持固色路径／描边、已支持的内嵌字形与图片、填充路径裁剪及现有场景分组。渐变／Pattern、描边文字、隐式多字定位、动作／导航／附件／业务标引／签名等明确拒绝；已支持注释只有显式 `--flatten-annotations` 静态展平。完整 SVG、复杂整形和全库移植尚未完成。
+页码和 CLI 文档号从1开始，API文档索引从0开始。输出不能覆盖已有文件。支持固色路径／描边、已支持的内嵌字形与图片、填充路径裁剪及现有场景分组。渐变／Pattern、隐式多字定位、动作／导航／附件／业务标引／签名等明确拒绝；已支持注释只有显式 `--flatten-annotations` 静态展平。完整 SVG、复杂整形和全库移植尚未完成。
 
 实际独立 FontTools 几何参考的原页和旋转页各24,000像素零差。但 librsvg“先渲染后旋转像素”与“旋转几何后渲染”的原零差门槛失败（382通道、最大16）；保留原失败，不等于所有视觉验收通过。Windows/macOS、GUI和PDFUA未验。签章状态始终 `NOT_VERIFIED`，不是验签。参见 [本轮范围与恢复整理](../../../docs/INCREMENT-93.md)。
+
+增量95另支持有界内嵌字形描边，参见[实际范围](../../../docs/INCREMENT-95.md)；本目录既有样例与哈希不变。

@@ -75,7 +75,7 @@ internal static class NinetyThirdTests
     {
         using var unknown=Rewrite((name,x)=>{if(name.EndsWith("Content.xml",StringComparison.Ordinal))x.Descendants(O+"PathObject").First().Add(OfdXml.Element("Shadow"));return x;});Refuse(()=>Svg(unknown));
         using var deltas=Rewrite((name,x)=>{if(name.EndsWith("Content.xml",StringComparison.Ordinal))foreach(var t in x.Descendants(O+"TextCode")){t.Attribute("DeltaX")?.Remove();t.Attribute("DeltaY")?.Remove();}return x;});Refuse(()=>Svg(deltas));
-        using var stroked=Rewrite((name,x)=>{if(name.EndsWith("Content.xml",StringComparison.Ordinal))foreach(var t in x.Descendants(O+"TextObject"))t.SetAttributeValue("Stroke",true);return x;});Refuse(()=>Svg(stroked));
+        using var stroked=Rewrite((name,x)=>{if(name.EndsWith("Content.xml",StringComparison.Ordinal))foreach(var t in x.Descendants(O+"TextObject")){t.SetAttributeValue("Stroke",true);t.SetAttributeValue("LineWidth",0);}return x;});Refuse(()=>Svg(stroked));
     }
     private static void Atomic()
     {

@@ -253,10 +253,17 @@ public sealed class FixedPageBuilder
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
         IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
-        =>AddOrientedText(text,boundary,font,size,0,x,y,advances,style,horizontalScale);
+        =>AddOrientedPaintedText(text,boundary,font,size,0,false,true,x,y,advances,style,horizontalScale);
+    public FixedPageBuilder AddPaintedText(string text,Box boundary,OfdId font,double size,bool stroke,bool fill,double x=0,double? y=null,
+        IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+        =>AddOrientedPaintedText(text,boundary,font,size,0,stroke,fill,x,y,advances,style,horizontalScale);
     /// <summary>Per-glyph clockwise quarter-turn; explicit baseline anchors and DeltaX are not rotated.</summary>
-    public FixedPageBuilder AddOrientedText(string text, Box boundary, OfdId font, double size, int charDirection, double x = 0, double? y = null,
-        IReadOnlyList<double>? advances = null, GraphicStyle? style = null, double horizontalScale = 1)
+    public FixedPageBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,
+        IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+        =>AddOrientedPaintedText(text,boundary,font,size,charDirection,false,true,x,y,advances,style,horizontalScale);
+    /// <summary>Paint transformed glyph outlines with a millimetre pen, then object CTM. Stroke precedes fill.</summary>
+    public FixedPageBuilder AddOrientedPaintedText(string text,Box boundary,OfdId font,double size,int charDirection,bool stroke,bool fill,double x=0,double? y=null,
+        IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {
         ArgumentNullException.ThrowIfNull(text);
         FixedDocumentBuilder.ValidateBox(boundary);
@@ -272,7 +279,7 @@ public sealed class FixedPageBuilder
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));
         var item = new TextObject(document.NextId(), boundary, font, size,
-            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale){CharDirection=charDirection};
+            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale){CharDirection=charDirection,Stroke=stroke,Fill=fill};
         document.ValidateStyle(style);
         objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;
@@ -405,6 +412,8 @@ public sealed class FixedBlockBuilder
     {page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);return this;}
     public FixedBlockBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);return this;}
+    public FixedBlockBuilder AddPaintedText(string text,Box boundary,OfdId font,double size,bool stroke,bool fill,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {page.AddPaintedText(text,boundary,font,size,stroke,fill,x,y,advances,style,horizontalScale);return this;}
     public FixedBlockBuilder AddPositionedText(string text,Box boundary,OfdId font,double size,Point origin,IReadOnlyList<double> deltaX,IReadOnlyList<double> deltaY,int readDirection=0,int charDirection=0,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddPositionedText(text,boundary,font,size,origin,deltaX,deltaY,readDirection,charDirection,style,horizontalScale);return this;}
     public FixedBlockBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
@@ -430,6 +439,8 @@ public sealed class FixedCompositeBuilder
     {Check();page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);count++;return this;}
     public FixedCompositeBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddText(text,boundary,font,size,x,y,advances,style,horizontalScale);count++;return this;}
+    public FixedCompositeBuilder AddPaintedText(string text,Box boundary,OfdId font,double size,bool stroke,bool fill,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+    {Check();page.AddPaintedText(text,boundary,font,size,stroke,fill,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddPositionedText(string text,Box boundary,OfdId font,double size,Point origin,IReadOnlyList<double> deltaX,IReadOnlyList<double> deltaY,int readDirection=0,int charDirection=0,GraphicStyle? style=null,double horizontalScale=1)
     {Check();page.AddPositionedText(text,boundary,font,size,origin,deltaX,deltaY,readDirection,charDirection,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)

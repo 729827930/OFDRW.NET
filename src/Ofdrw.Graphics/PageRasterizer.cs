@@ -67,6 +67,7 @@ public static class PageRasterizer
         internal readonly Dictionary<GraphicObject,List<List<Point>>> FillPaths=[];
         internal readonly Dictionary<GraphicObject,PathData> Paths=[];
         internal readonly Dictionary<GraphicObject,List<List<List<Point>>>> TextPaths=[];
+        internal readonly Dictionary<GraphicObject,List<List<List<Point>>>> TextStrokes=[];
         internal readonly Dictionary<GraphicObject,ClipPlan> Clips=[];
         internal readonly Dictionary<(SceneLayer,GraphicObject),ResolvedPaintStyle> Paints=[];
         internal readonly int MaskWords;
@@ -149,7 +150,7 @@ public static class PageRasterizer
                                 Fill(ToDevice(contours),boundary,clip,style.Stroke,OpacityMath.Product(style.Stroke.Alpha,style.Alpha),false);
                             }
                             break;
-                        case "TextObject":Text(source,graphic,xml,matrix,boundary,clip,color,opacity);break;
+                        case "TextObject":Text(source,graphic,xml,matrix,boundary,clip,style);break;
                         case "ImageObject":
                             Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");
                             Image(LoadImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("Image has no ResourceID.")),matrix,boundary,clip,style.Alpha);break;
@@ -267,13 +268,26 @@ public static class PageRasterizer
             if(!new[]{"Butt","Round","Square"}.Contains(cap,StringComparer.OrdinalIgnoreCase)||!new[]{"Miter","Round","Bevel"}.Contains(join,StringComparer.OrdinalIgnoreCase))throw new InvalidDataException("Unknown native clip pen cap/join.");
             return new(width,join,cap,offset,Array.AsReadOnly(dash),miter,new(255,255,255),new(255,255,255),true,255);
         }
-        private void Text(SceneLayer source,GraphicObject graphic,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,Rgba color,int opacity)
+        private void Text(SceneLayer source,GraphicObject graphic,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,ResolvedGraphicStyle style)
         {
             Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
-            if(Bool(xml,"Stroke",false))throw new NotSupportedException("Text stroke is unsupported.");if(!Bool(xml,"Fill",true))return;
+            var stroke=Bool(xml,"Stroke",false);var fill=Bool(xml,"Fill",true);if(!stroke&&!fill)return;
             if(!state.TextPaths.TryGetValue(graphic,out var paths))
-            {paths=[];GlyphOutlines(source.Resources,xml,(outline,map)=>paths.Add(Flatten(outline.Commands,p=>matrix.Transform(map(p)),Device)));state.TextPaths.Add(graphic,paths);}
-            foreach(var path in paths)Fill(ToDevice(path),boundary,clip,color,opacity,false);
+            {
+                paths=[];var strokes=new List<List<List<Point>>>();
+                GlyphOutlines(source.Resources,xml,(outline,map)=>{
+                    paths.Add(fill?Flatten(outline.Commands,p=>matrix.Transform(map(p)),Device):[]);
+                    if(stroke)strokes.Add(StrokeGeometry.Create(outline.Commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList());
+                });
+                state.TextPaths.Add(graphic,paths);if(stroke)state.TextStrokes.Add(graphic,strokes);
+            }
+            for(var i=0;i<paths.Count;i++)
+            {
+                // Pinned AWT renderChar paints each glyph's stroke before its fill.
+                // Glyph size/HScale precede the millimetre pen, then the object CTM.
+                if(stroke)Fill(ToDevice(state.TextStrokes[graphic][i]),boundary,clip,style.Stroke,OpacityMath.Product(style.Stroke.Alpha,style.Alpha),false);
+                if(fill)Fill(ToDevice(paths[i]),boundary,clip,style.Fill,OpacityMath.Product(style.Fill.Alpha,style.Alpha),false);
+            }
         }
         private void GlyphOutlines(ResourceCatalog resources,XElement xml,Action<GlyphOutline,Func<Point,Point>> paint)
         {

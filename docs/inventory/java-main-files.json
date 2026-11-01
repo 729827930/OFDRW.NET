@@ -6343,7 +6343,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/TextAnnotations.cs;src/Ofdrw.Core/TextOrientation.cs;src/Ofdrw.Converter/PdfText.cs",
-      "notes": "Increment66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
       "target_symbols": [
         "TextAnnotationDefinition",
         "TextAnnotation"
@@ -6375,6 +6375,15 @@
         },
         {
           "path": "docs/INCREMENT-62.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NinetyFifthTests.cs"
+        },
+        {
+          "path": "tests/reference/text_paint_probe.py"
+        },
+        {
+          "path": "docs/INCREMENT-95.md"
         }
       ],
       "evidence_scope": "Reviewed bounded semantic adaptation only; not full source-file API or interoperability parity."
@@ -13524,7 +13533,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/SvgPageExporter.cs",
-      "notes": "Increment93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
       "target_symbols": [
         "SvgPageOptions",
         "SvgPageExporter"
@@ -13552,6 +13561,15 @@
             "render_pair",
             "output_control"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NinetyFifthTests.cs"
+        },
+        {
+          "path": "tests/reference/text_paint_probe.py"
+        },
+        {
+          "path": "docs/INCREMENT-95.md"
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."
@@ -14958,7 +14976,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Reader/ResourceCatalog.cs; src/Ofdrw.Reader/Composites.cs; src/Ofdrw.Core/Colors.cs",
-      "notes": "Increment38: Whole-colour/closest-present-field merge across every ancestor wrapper, then Layer; no inherited opacity/switches. Depth8/docscope/Alpha255, per-occurrence preflight, original visual failures retained; API/module parity remains partial. Increment36: Bounded wrapper/child/Layer cascade with whole-colour replacement; object Alpha not inherited. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Intentionally differs from Java default materialization, colour-alpha loss, broad API and unsupported paint/scope behavior. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: Increment35: Finite style resolution for Path/Text/Image: inline fields then own Relative DP then document Layer then selected defaults; whole-color override, alpha separation, contextual spaces/palettes, transparent groups and independent annotation/document context; bounded host Layer style now applies to composites. No arbitrary StyleScope graph/container DP/group opacity/unsupported paints; Java default-field reset, ColorAlpha/DefaultCS/BPC bugs are not parity goals; miter default discrepancy and full GUI/render/API parity remain unresolved. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: No upstream class/API parity claimed.",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement38: Whole-colour/closest-present-field merge across every ancestor wrapper, then Layer; no inherited opacity/switches. Depth8/docscope/Alpha255, per-occurrence preflight, original visual failures retained; API/module parity remains partial. Increment36: Bounded wrapper/child/Layer cascade with whole-colour replacement; object Alpha not inherited. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Intentionally differs from Java default materialization, colour-alpha loss, broad API and unsupported paint/scope behavior. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: Increment35: Finite style resolution for Path/Text/Image: inline fields then own Relative DP then document Layer then selected defaults; whole-color override, alpha separation, contextual spaces/palettes, transparent groups and independent annotation/document context; bounded host Layer style now applies to composites. No arbitrary StyleScope graph/container DP/group opacity/unsupported paints; Java default-field reset, ColorAlpha/DefaultCS/BPC bugs are not parity goals; miter default discrepancy and full GUI/render/API parity remain unresolved. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: No upstream class/API parity claimed.",
       "target_symbols": [
         "ResourceCatalog.ResolveStyle",
         "SceneLayer.ResolveStyle",
@@ -14999,6 +15017,15 @@
         {
           "path": "scripts/acceptance_nested_composites.py",
           "scope": "Independent Fraction placement/clip/style controls, actual PDF Unicode/image positions, native/Cairo buffers; strict Splash gate remains failed."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/NinetyFifthTests.cs"
+        },
+        {
+          "path": "tests/reference/text_paint_probe.py"
+        },
+        {
+          "path": "docs/INCREMENT-95.md"
         }
       ],
       "evidence_scope": "Increment35: Bounded semantic source-role adaptation backed by real typed/runtime implementation and named tests; class identity/count is not completion. No Complete or overall visual pass. Previous: "

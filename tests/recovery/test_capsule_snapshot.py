@@ -1,6 +1,6 @@
 """Native closed snapshots reuse frozen bytes without new historical ZIP IDs."""
 from pathlib import Path
-import copy,hashlib,json,sys,unittest
+import copy,hashlib,json,os,sys,unittest
 from unittest import mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'))
 import capsule_snapshot as snap
@@ -13,6 +13,25 @@ class NativeSnapshots(unittest.TestCase):
   fixture.CapsuleRecovery.setUp(self);self.owned=self.root/'closed-owned-run';self.owned.mkdir();(self.owned/'frozen.txt').write_bytes(b'A'*8192);(self.owned/'new.txt').write_bytes(b'new run bytes');self.roots=[['Run',str(self.owned),[]]]
  def tearDown(self):fixture.CapsuleRecovery.tearDown(self)
  def capture(self):return snap.capture(self.store,self.point,self.roots,self.store/'native')
+ def test_closed_store_inputs_are_not_duplicated_in_staging_and_restore_without_sources(self):
+  resident=self.store/'closed-owned';self.owned.rename(resident);self.owned=resident;self.roots=[['Run',str(resident),[]]]
+  r=self.capture();self.assertEqual(r['stagedInputBytes'],0);self.assertEqual(r['storeResidentInputBytes'],len(b'new run bytes'));self.assertEqual(list((self.store/'native/staging').iterdir()),[])
+  for p in resident.iterdir():p.unlink()
+  resident.rmdir();point=json.loads((self.store/r['point']['path']).read_text());out=self.root/'resident-recovered';snap.restore(self.store,point,r['manifestSHA256'],out);self.assertEqual((out/'Run/new.txt').read_bytes(),b'new run bytes')
+ def test_store_input_mutation_during_provider_copy_never_seals_receipt(self):
+  resident=self.store/'closed-owned';self.owned.rename(resident);self.owned=resident;self.roots=[['Run',str(resident),[]]];real=cap.append_direct
+  def append(*args,**kwargs):
+   result=real(*args,**kwargs);(resident/'new.txt').write_bytes(b'new bytes after copy');return result
+  with mock.patch.object(cap,'append_direct',append):
+   with self.assertRaises(cap.rc.RecoveryError):self.capture()
+  self.assertFalse((self.store/'native/receipt.json').exists())
+ def test_store_input_replacement_at_provider_open_refuses_fifo_without_reading(self):
+  resident=self.store/'closed-owned';self.owned.rename(resident);self.owned=resident;self.roots=[['Run',str(resident),[]]];real=cap.append_direct
+  def append(*args,**kwargs):
+   p=resident/'new.txt';p.unlink();os.mkfifo(p);return real(*args,**kwargs)
+  with mock.patch.object(cap,'append_direct',append):
+   with self.assertRaises(cap.rc.RecoveryError):self.capture()
+  self.assertFalse((self.store/'native/receipt.json').exists())
  def test_real_native_restore_uses_frozen_and_direct_with_no_new_identity(self):
   receipt=self.capture();point=json.loads((self.store/receipt['point']['path']).read_text());self.assertEqual(receipt['frozenHistoricalZIPIdentities'],2);self.assertEqual(receipt['reusedFrozenFiles'],1)
   for r in self.base_refs:(self.store/r['path']).unlink()

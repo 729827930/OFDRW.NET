@@ -82,21 +82,34 @@ def capture(store,point,roots,directory):
         if name in existing:rc.require(existing[name]==value,'Conflicting direct logical alias')
         else:additions.append(value);existing[name]=value
     rc.require(original['logicalFiles']+len(additions)<=50000 and original['logicalBytes']+sum(e['bytes']for e in additions)<=rc.MAX_UNPACKED,'Native combined logical alias/raw precharge');validate_manifest(manifest,frozen,{**old_direct,**new_direct});rc.require(len(json.dumps(dict(roots=root_rows,sourceSnapshots=snapshots)).encode())<=cap.METADATA-65536,'Native receipt metadata precharge')
-    after_roots,after=scan_roots(roots);rc.require(after_roots==root_rows and{(n,r)for n,r,_,_ in after}=={(n,r)for n,r,_,_ in inputs},'Snapshot root identity/file set changed before staging');rc.require(shutil.disk_usage(directory.parent).free>128*M+32*M+2*new_raw,'Snapshot full staging/provider peak precharge');rc.require(cap.directory_identity(directory.parent)==parent_id,'Snapshot parent changed');directory.mkdir();directory_id=cap.directory_identity(directory);stage=directory/'staging';stage.mkdir();stage_id=cap.directory_identity(stage);source_refs={}
+    # Closed canonical files already inside the store can feed the new provider
+    # directly. This is only a transient input reference, never a catalog alias
+    # to a working tree. The before/after owned-file checks still pin identity,
+    # mode, size, timestamp and bytes. Outside-store inputs retain staging.
+    stage_raw=sum(e['bytes']for e in unknown.values()if not e['source'].is_relative_to(store))
+    after_roots,after=scan_roots(roots);rc.require(after_roots==root_rows and{(n,r)for n,r,_,_ in after}=={(n,r)for n,r,_,_ in inputs},'Snapshot root identity/file set changed before staging');rc.require(shutil.disk_usage(directory.parent).free>128*M+32*M+new_raw+stage_raw,'Snapshot bounded staging/provider peak precharge');rc.require(cap.directory_identity(directory.parent)==parent_id,'Snapshot parent changed');directory.mkdir();directory_id=cap.directory_identity(directory);stage=directory/'staging';stage.mkdir();stage_id=cap.directory_identity(stage);source_refs={}
     def outputs_live():rc.require(cap.directory_identity(directory.parent)==parent_id and cap.directory_identity(directory)==directory_id and cap.directory_identity(stage)==stage_id,'Snapshot generated directory/staging identity changed')
     for h,e in unknown.items():
-        data=owned_bytes(e['source'],e['stat']);rc.require(hashlib.sha256(data).hexdigest()==h,'Closed input changed before staging');target=stage/h;outputs_live()
-        with target.open('xb')as f:f.write(data)
-        source_refs[h]=cap.reference(store,target)
+        data=owned_bytes(e['source'],e['stat']);rc.require(hashlib.sha256(data).hexdigest()==h,'Closed input changed before staging');outputs_live()
+        if e['source'].is_relative_to(store):source_refs[h]=dict(path=e['source'].relative_to(store).as_posix(),bytes=e['bytes'],sha256=h)
+        else:
+            target=stage/h
+            with target.open('xb')as f:f.write(data)
+            source_refs[h]=cap.reference(store,target)
     outputs_live()
     with manifest_path.open('xb')as f:f.write(encoded)
     if manifest_ref['sha256']not in old_direct:source_refs.setdefault(manifest_ref['sha256'],manifest_ref)
-    outputs_live();appended=cap.append_direct(store,catalog,list(source_refs.values()),directory/'objects');outputs_live();_,_,_,direct=cap.catalog_shape(appended);validate_manifest(manifest,frozen,direct)
+    pinned={r['path']:(store/r['path'],(store/r['path']).lstat())for r in source_refs.values()}
+    for h,e in unknown.items():
+        if e['source'].is_relative_to(store):pinned[source_refs[h]['path']]=(e['source'],e['stat'])
+    def pinned_source(r):
+        outputs_live();p,s=pinned[r['path']];return owned_bytes(p,s)
+    outputs_live();appended=cap.append_direct(store,catalog,list(source_refs.values()),directory/'objects',source_reader=pinned_source);outputs_live();_,_,_,direct=cap.catalog_shape(appended);validate_manifest(manifest,frozen,direct)
     for row,(_,_,p,s)in zip(snapshots,inputs):rc.require(hashlib.sha256(owned_bytes(p,s)).hexdigest()==row['sha256'],'Closed input changed during capture')
     after_roots,after=scan_roots(roots);rc.require(after_roots==root_rows and{(n,r)for n,r,_,_ in after}=={(n,r)for n,r,_,_ in inputs},'Snapshot root identity/file set changed')
     outputs_live();new_point=dict(point,catalog=cap.reference(store,directory/'objects/catalog.json'),additionalEvidence=additions);point_path=directory/'point.json'
     with point_path.open('x')as f:json.dump(new_point,f,indent=2);f.write('\n')
-    receipt=dict(passed=True,kind='native closed snapshot; actual restoration is a separate required gate',point=cap.reference(store,point_path),manifest=manifest_ref,manifestSHA256=manifest_ref['sha256'],roots=root_rows,files=len(rows),rawFileBytes=sum(e['bytes']for e in rows),reusedFrozenFiles=sum(e['kind']=='frozen'for e in rows),newDirectObjects=len(new_direct),newDirectFileBytes=new_raw,physicalProviders=len(appended['providers']),frozenHistoricalZIPIdentities=len(appended['originals']),frozenOriginalIdentitiesUnchanged=appended['originals']==catalog['originals'],sourceSnapshots=snapshots,actuallyRehydrated=False,allInputReadHandlesClosed=True)
+    receipt=dict(passed=True,kind='native closed snapshot; actual restoration is a separate required gate',point=cap.reference(store,point_path),manifest=manifest_ref,manifestSHA256=manifest_ref['sha256'],roots=root_rows,files=len(rows),rawFileBytes=sum(e['bytes']for e in rows),reusedFrozenFiles=sum(e['kind']=='frozen'for e in rows),newDirectObjects=len(new_direct),newDirectFileBytes=new_raw,stagedInputBytes=stage_raw,storeResidentInputBytes=sum(e['bytes']for e in unknown.values())-stage_raw,physicalProviders=len(appended['providers']),frozenHistoricalZIPIdentities=len(appended['originals']),frozenOriginalIdentitiesUnchanged=appended['originals']==catalog['originals'],sourceSnapshots=snapshots,actuallyRehydrated=False,allInputReadHandlesClosed=True)
     outputs_live()
     with(directory/'receipt.json').open('x')as f:json.dump(receipt,f,indent=2);f.write('\n')
     return receipt

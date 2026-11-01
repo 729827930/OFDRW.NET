@@ -7,6 +7,8 @@ namespace Ofdrw.Core;
 public sealed record TextCode(string Text, double? X, double? Y, string? DeltaX = null, string? DeltaY = null);
 public sealed record TextObject(OfdId Id, Box Boundary, OfdId Font, double Size, IReadOnlyList<TextCode> Codes, GraphicStyle? Style = null, double HorizontalScale = 1)
 {
+    public bool Stroke {get;init;}
+    public bool Fill {get;init;}=true;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int CharDirection {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int ReadDirection {get;init;}
 }
@@ -53,7 +55,7 @@ public sealed class OfdPage
             Array.AsReadOnly(t.Elements(OfdXml.Namespace + "TextCode").Select(c => new TextCode(c.Value,
                 (string?)c.Attribute("X") is { } x ? OfdXml.ParseNumber(x) : null,
                 (string?)c.Attribute("Y") is { } y ? OfdXml.ParseNumber(y) : null,
-                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1){CharDirection=TextOrientation.Parse((string?)t.Attribute("CharDirection")),ReadDirection=TextOrientation.ParseReading((string?)t.Attribute("ReadDirection"))}).ToArray());
+                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1){Stroke=(bool?)t.Attribute("Stroke")??false,Fill=(bool?)t.Attribute("Fill")??true,CharDirection=TextOrientation.Parse((string?)t.Attribute("CharDirection")),ReadDirection=TextOrientation.ParseReading((string?)t.Attribute("ReadDirection"))}).ToArray());
     }
 
     public static OfdPage Parse(XDocument document, OfdParsingOptions? parsing = null) => new(document,parsing);
@@ -84,6 +86,8 @@ public sealed class OfdPage
                 text.HorizontalScale==1?null:new XAttribute("HScale",OfdXml.Number(text.HorizontalScale)),
                 text.CharDirection==0?null:new XAttribute("CharDirection",text.CharDirection),
                 text.ReadDirection==0?null:new XAttribute("ReadDirection",text.ReadDirection),
+                text.Stroke?new XAttribute("Stroke",true):null,
+                text.Fill?null:new XAttribute("Fill",false),
                 text.Codes.Select(c => OfdXml.Element("TextCode",
                     c.X is null ? null : new XAttribute("X", OfdXml.Number(c.X.Value)),
                     c.Y is null ? null : new XAttribute("Y", OfdXml.Number(c.Y.Value)),
