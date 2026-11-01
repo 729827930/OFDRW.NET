@@ -79,10 +79,18 @@ try:
   out=w/'refused.html';run(['export-html',source,out,*flags],1);assert not out.exists()and not list(w.glob('.ofdrw-html-*.tmp'))
  sentinel=w/'existing.html';sentinel.write_bytes(b'keep');run(['export-html',source,sentinel],1);assert sentinel.read_bytes()==b'keep'
  # The new route also consumes actual page editing/merge results with re-bound resources.
- plan=w/'edit.json';plan.write_text(json.dumps(dict(operations=[dict(action='reorder',pages=[3,1,2])])));edited=w/'edited.ofd';run(['edit-ofd',plan,edited,source]);run(['export-html',edited,w/'edited.html','--width','240']);ep=html.fromstring((w/'edited.html').read_bytes()).xpath('//main/figure/img/@src');assert [base64.b64decode(u.split(',',1)[1],validate=True)for u in ep]==[(w/f'page-{i}.svg').read_bytes()for i in range(3)]
+ plan=w/'edit.json';plan.write_text(json.dumps(dict(operations=[dict(action='reorder',pages=[3,1,2])])));edited=w/'edited.ofd';run(['edit-ofd',plan,edited,source]);run(['export-html',edited,w/'edited.html','--width','240']);ep=html.fromstring((w/'edited.html').read_bytes()).xpath('//main/figure/img/@src');assert len(ep)==3
+ for i,u in enumerate(ep):
+  actual=E.fromstring(base64.b64decode(u.split(',',1)[1],validate=True));control=E.fromstring((w/f'page-{i}.svg').read_bytes());ns='{http://www.w3.org/2000/svg}';am=json.loads(actual.find(ns+'metadata').text);cm=json.loads(control.find(ns+'metadata').text);assert am['PageNumber']==i+1 and cm['PageNumber']==[3,1,2][i]and am['PhysicalBox']==cm['PhysicalBox']
+  # PageNumber/DocInfo legitimately change after editing. Verify them above,
+  # then compare every painting node byte-for-byte, without changing pixels.
+  for root in [actual,control]:
+   for m in list(root.findall(ns+'metadata')):root.remove(m)
+  assert E.tostring(actual)==E.tostring(control)
+
  merged=w/'merged.ofd';run(['merge-ofd',merged,source,edited]);run(['export-html',merged,w/'merged.html','--width','240','--pages','4,1']);assert len(html.fromstring((w/'merged.html').read_bytes()).xpath('//main/figure/img'))==2
  run(['convert-pdf',merged,w/'merged.pdf']);from pypdf import PdfReader
- assert len(PdfReader(w/'merged.pdf').pages)==6
+ mp=PdfReader(w/'merged.pdf');assert len(mp.pages)==6;by_page={3:texts[0],1:texts[1],2:texts[2]};assert [''.join((p.extract_text()or'').split())for p in mp.pages]==[''.join(by_page[n].split())for n in [1,2,3,3,1,2]]
  nav=R/'samples/documents/page-selection/navigation.ofd';run(['export-html',nav,w/'navigation.html'],1);assert not(w/'navigation.html').exists()
  assert not list((w/'clean').iterdir());report.update(passed=True,sourceUnicodeAndOrderExact=True,isolatedSVGIds=True,explicitUnsupportedNavigation=True,allFailureTargetsAbsentAndExistingUntouched=True,originalVisualFailuresInherited=True,HTMLSelectableTextSupported=False)
 finally:report['elapsedSeconds']=time.monotonic()-begun;(w/'report.json').write_text(json.dumps(report,indent=2)+'\n')
