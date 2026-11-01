@@ -21,7 +21,7 @@ public sealed record PackageLimits
 }
 
 /// <summary>Bounded ZIP-backed package. Reads parts without extracting any files.</summary>
-public sealed class OfdPackage : IDisposable
+public sealed partial class OfdPackage : IDisposable
 {
     private readonly ZipArchive archive;
     private readonly Dictionary<string, ZipArchiveEntry> entries = new(StringComparer.Ordinal);
