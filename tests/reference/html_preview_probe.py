@@ -13,7 +13,7 @@ def run(args,expected=0):
 class Browser:
  def __init__(self):
   self.profile=w/'browser-profile';self.profile.mkdir();browserenv=dict(os.environ)
-  for key in ['XDG_CONFIG_HOME','XDG_CACHE_HOME','XDG_RUNTIME_DIR']:
+  for key in ['XDG_CONFIG_HOME','XDG_CACHE_HOME','XDG_RUNTIME_DIR','XDG_DATA_HOME']:
    folder=self.profile/key.lower();folder.mkdir(mode=0o700);browserenv[key]=str(folder)
   self.log=(w/'browser.stderr').open('xb');self.n=0;self.buf=b'';self.events=[]
   # Only our self-generated local HTML/SVG is loaded. Pipe CDP has no listening port.
@@ -37,7 +37,7 @@ class Browser:
  def page(self,path):
   target=self.call('Target.createTarget',dict(url='about:blank'))['targetId'];session=self.call('Target.attachToTarget',dict(targetId=target,flatten=True))['sessionId'];self.call('Network.enable',session=session);self.call('Network.setBlockedURLs',dict(urls=['http://*','https://*','ftp://*']),session);self.call('Page.enable',session=session);self.call('Emulation.setDeviceMetricsOverride',dict(width=400,height=300,deviceScaleFactor=1,mobile=False),session);self.call('Page.navigate',dict(url=path.as_uri()),session)
   for _ in range(300):
-   result=self.call('Runtime.evaluate',dict(expression="document.readyState==='complete' && Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)",returnByValue=True),session)
+   result=self.call('Runtime.evaluate',dict(expression="location.href==="+json.dumps(path.as_uri())+" && document.readyState==='complete' && Array.from(document.querySelectorAll('img')).every(i=>i.complete&&i.naturalWidth>0)",returnByValue=True),session)
    if result.get('result',{}).get('value'):break
    time.sleep(.02)
   else:raise AssertionError('HTML/SVG not actually loaded')
@@ -46,7 +46,8 @@ class Browser:
  def png(self,s,clip):return base64.b64decode(self.call('Page.captureScreenshot',dict(format='png',captureBeyondViewport=True,clip=dict(**clip,scale=1)),s)['data'])
  def close(self):
   try:
-   try:self.call('Browser.close');self.child.wait(timeout=30)
+   try:
+    if self.child.poll()is None:self.call('Browser.close');self.child.wait(timeout=30)
    finally:
     if self.child.poll()is None:
      self.child.terminate()
