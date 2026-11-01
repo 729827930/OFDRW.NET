@@ -1,0 +1,1 @@
+Self-generated deterministic byte patterns, no personal data. Digest expectations were computed with the test-only installed OpenSSL SM3 via Python hashlib; no OpenSSL runtime dependency. GB/T32905 official abc and abcd*16 vectors are separately encoded in NinetySixthTests. New data and test code: repository MIT.

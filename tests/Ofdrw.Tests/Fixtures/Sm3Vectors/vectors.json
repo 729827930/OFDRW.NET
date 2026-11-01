@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "formula": "byte[i]=(i*37+11)&255",
+  "oracle": "OpenSSL 3.5.8 25 Aug 2026",
+  "cases": [
+    {
+      "bytes": 0,
+      "hex": "1ab21d8355cfa17f8e61194831e81a8f22bec8c728fefb747ed035eb5082aa2b"
+    },
+    {
+      "bytes": 1,
+      "hex": "94e15974646a3e2d4b3325dbbed3a83eb4a563bdf49dffc08cc1bcf279518c6b"
+    },
+    {
+      "bytes": 55,
+      "hex": "7c3597ba1ba56c819e47c89cf4234d7af5d5a47a22047e6e365f53b53fdb532d"
+    },
+    {
+      "bytes": 56,
+      "hex": "f8689fcad16dafeefca9793a384229136b08fefdf8e348bf69dc373ceb0bd953"
+    },
+    {
+      "bytes": 63,
+      "hex": "a093b74bb0b1c68661ee6167263b405124efbaafe458545ddb6b794660e93f84"
+    },
+    {
+      "bytes": 64,
+      "hex": "2c1eb95e250c93d09a2a614a0fd73a274d95b6d4f22e354d15f46bf15fc1a6f8"
+    },
+    {
+      "bytes": 65,
+      "hex": "5623575446d354069551fd0c19820f87366fb1023124ce406d579faa2a2b4c21"
+    },
+    {
+      "bytes": 119,
+      "hex": "302bcc76a7f40e5792f6fb5a4d996d7376c3dc418afb063497fc25ffb1281abf"
+    },
+    {
+      "bytes": 120,
+      "hex": "459ab6855f381c37317d288e3b3912214dfd01ff636830b2cb28970e4a42e45e"
+    },
+    {
+      "bytes": 127,
+      "hex": "db048dd576d08e3dfde18030842f00ecfba5c5b8ccde0a3f488286fedc6880a6"
+    },
+    {
+      "bytes": 128,
+      "hex": "9a30fd9e76b6d1530f29f5b8161213d9ee835fa8874254da427e048d178a5df9"
+    },
+    {
+      "bytes": 129,
+      "hex": "9ded85846706fa0f8eb630f871e3e326e35c1f3ad42d5404ebed5925672f7b89"
+    },
+    {
+      "bytes": 4096,
+      "hex": "395ec41d4b8bcfe76e4a2a132b5b8a0989d8976a2072ee7ddcd1a79bc046aef2"
+    },
+    {
+      "bytes": 65537,
+      "hex": "4b58090d91ad234e848b6e0fad064847ab278ca0301835db9eb8f856c2836e45"
+    },
+    {
+      "bytes": 1048593,
+      "hex": "6f74bc041c6ed18779a83c9ed39176ade83ad2322e488538b6ad685f071e2442"
+    }
+  ]
+}

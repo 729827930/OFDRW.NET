@@ -12,6 +12,7 @@ public sealed record ReferenceDigestReport(string Scope,string CryptographicSign
 /// This is NOT signature verification or authentication, even when every digest matches.</summary>
 public static class ReferenceDigestComparer
 {
+    private enum DigestAlgorithm { Sha256, Sm3 }
     public static ReferenceDigestReport CompareManifest(OfdReader reader,OfdSignatureReferences references,ReferenceDigestLimits? limits=null)
     {ArgumentNullException.ThrowIfNull(references);ArgumentNullException.ThrowIfNull(reader);using(var input=new MemoryStream(reader.ReadPart("OFD.xml",2*1024*1024),false))if(OfdXml.Load(input).Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("External manifest comparison is limited to unsigned packages; declared signatures require the separate metadata-only comparison path.");return Compare(reader,[(null,references)],limits,new HashSet<string>(StringComparer.Ordinal));}
     public static ReferenceDigestReport CompareDeclaredSignatureReferences(OfdReader reader,int documentIndex=0,ReferenceDigestLimits? limits=null,SignatureReadLimits? readLimits=null)
@@ -23,21 +24,21 @@ public static class ReferenceDigestComparer
     private static ReferenceDigestReport Compare(OfdReader reader,IReadOnlyList<(string? Id,OfdSignatureReferences References)> manifests,ReferenceDigestLimits? limits,IReadOnlySet<string> opaqueValues)
     {
         ArgumentNullException.ThrowIfNull(reader);limits??=new();if(limits.MaxReferences is <1 or >16384||limits.MaxPartBytes is <1 or >64*1024*1024||limits.MaxUniqueBytes is <1 or >128*1024*1024||limits.MaxWorkBytes is <1 or >256*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
-        var rows=new List<(string? Id,string Part,string Expected)>();var sizes=new Dictionary<string,long>(StringComparer.Ordinal);long work=0,unique=0;
+        var rows=new List<(string? Id,string Part,string Expected,DigestAlgorithm Algorithm)>();var sizes=new Dictionary<string,long>(StringComparer.Ordinal);var algorithms=new Dictionary<string,HashSet<DigestAlgorithm>>(StringComparer.Ordinal);long work=0,unique=0;
         foreach(var(id,manifest)in manifests)
         {
-            if(manifest.CheckMethod is not("SHA256"or"SHA-256"))throw new NotSupportedException("Digest-only comparison supports explicitly declared SHA256 or SHA-256 only; absent/default, aliases and other methods are not assumed.");var seen=new HashSet<string>(StringComparer.Ordinal);
+            var algorithm=manifest.CheckMethod switch{"SHA256"or"SHA-256"=>DigestAlgorithm.Sha256,"SM3"=>DigestAlgorithm.Sm3,_=>throw new NotSupportedException("Digest-only comparison requires explicitly declared SHA256, SHA-256 or SM3; absent/default, aliases and other methods are not assumed.")};var seen=new HashSet<string>(StringComparer.Ordinal);
             foreach(var entry in manifest.References)
             {
                 if(rows.Count>=limits.MaxReferences)throw new InvalidDataException("Digest comparison reference limit exceeded.");var path=PackagePath.Resolve("",entry.FileRef);if(entry.FileRef!="/"+path||!seen.Add(path))throw new InvalidDataException("Digest FileRef must be unique and canonical absolute package path.");
                 if(opaqueValues.Contains(path)||new[]{".pfx",".p12",".key",".pem",".cer",".crt",".der"}.Contains(Path.GetExtension(path).ToLowerInvariant()))throw new NotSupportedException("This metadata-only subset never reads a declared SignedValue or certificate/key data for digest comparison.");
-                if(Convert.FromBase64String(entry.CheckValueBase64).Length!=32)throw new InvalidDataException("SHA256 CheckValue must contain32bytes.");var n=reader.GetPartLength(path);if(n>limits.MaxPartBytes||n>limits.MaxWorkBytes-work)throw new InvalidDataException("Digest comparison part/work input budget exceeded.");work+=n;
-                if(sizes.TryAdd(path,n)){if(n>limits.MaxUniqueBytes-unique)throw new InvalidDataException("Digest comparison aggregate unique-byte budget exceeded.");unique+=n;}rows.Add((id,path,entry.CheckValueBase64));
+                if(Convert.FromBase64String(entry.CheckValueBase64).Length!=32)throw new InvalidDataException(algorithm==DigestAlgorithm.Sha256?"SHA256 CheckValue must contain32bytes.":"SM3 CheckValue must contain32bytes.");var n=reader.GetPartLength(path);if(n>limits.MaxPartBytes||n>limits.MaxWorkBytes-work)throw new InvalidDataException("Digest comparison part/work input budget exceeded.");work+=n;
+                if(sizes.TryAdd(path,n)){if(n>limits.MaxUniqueBytes-unique)throw new InvalidDataException("Digest comparison aggregate unique-byte budget exceeded.");unique+=n;algorithms.Add(path,[]);}algorithms[path].Add(algorithm);rows.Add((id,path,entry.CheckValueBase64,algorithm));
             }
         }
-        if(rows.Count==0)throw new InvalidDataException("No references to compare.");var hashes=new Dictionary<string,byte[]>(StringComparer.Ordinal);
-        foreach(var p in sizes){var bytes=reader.ReadPart(p.Key,limits.MaxPartBytes);if(bytes.LongLength!=p.Value)throw new InvalidDataException("Package part length changed.");hashes.Add(p.Key,SHA256.HashData(bytes));}
-        var results=rows.Select(r=>new ReferenceDigestResult(r.Id,r.Part,r.Expected,Convert.ToBase64String(hashes[r.Part]),CryptographicOperations.FixedTimeEquals(Convert.FromBase64String(r.Expected),hashes[r.Part]))).ToArray();
-        return new("UNAUTHENTICATED raw package reference digest comparison only; does not prove protected coverage, signature, certificate, seal, timestamp, trust or signer identity.","NOT_VERIFIED",results.All(r=>r.Matches),results.Length,hashes.Count,unique,work,Array.AsReadOnly(results));
+        if(rows.Count==0)throw new InvalidDataException("No references to compare.");var hashes=new Dictionary<(string Part,DigestAlgorithm Algorithm),byte[]>();
+        foreach(var p in sizes){var bytes=reader.ReadPart(p.Key,limits.MaxPartBytes);if(bytes.LongLength!=p.Value)throw new InvalidDataException("Package part length changed.");foreach(var algorithm in algorithms[p.Key])hashes.Add((p.Key,algorithm),algorithm==DigestAlgorithm.Sha256?SHA256.HashData(bytes):Sm3ReferenceDigest.HashData(bytes));}
+        var results=rows.Select(r=>{var hash=hashes[(r.Part,r.Algorithm)];return new ReferenceDigestResult(r.Id,r.Part,r.Expected,Convert.ToBase64String(hash),CryptographicOperations.FixedTimeEquals(Convert.FromBase64String(r.Expected),hash));}).ToArray();
+        return new("UNAUTHENTICATED raw package reference digest comparison only; does not prove protected coverage, signature, certificate, seal, timestamp, trust or signer identity.","NOT_VERIFIED",results.All(r=>r.Matches),results.Length,sizes.Count,unique,work,Array.AsReadOnly(results));
     }
 }

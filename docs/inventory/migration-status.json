@@ -32,7 +32,7 @@
     },
     "ofdrw-sign": {
       "status": "Partial",
-      "notes": "Increment80: only unauthenticated raw package SHA256 reference comparison adapted from OFDValidator.checkFileIntegrity. Cryptographic validation, SignedValue, SES/CMS, SM2/SM3, certificate trust, chain/time/seals and signing pending. NOT a signature-validity API. Implementation in Ofdrw.Tool, no new runtime dependency or keys. docs/INCREMENT-80.md."
+      "notes": "Increment80: only unauthenticated raw package SHA256 reference comparison adapted from OFDValidator.checkFileIntegrity. Cryptographic validation, SignedValue, SES/CMS, SM2/SM3, certificate trust, chain/time/seals and signing pending. NOT a signature-validity API. Implementation in Ofdrw.Tool, no new runtime dependency or keys. docs/INCREMENT-80.md. Increment96 adds bounded rawSM3 reference comparison in existingTool only; not a completeGM/crypto/signature module. All verdictsNOT_VERIFIED."
     }
   },
   "files": {
@@ -7935,15 +7935,19 @@
     },
     "ofdrw-sign/src/main/java/org/ofdrw/sign/verify/OFDValidator.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/ReferenceDigestComparer.cs",
-      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py.",
+      "target": "src/Ofdrw.Tool/ReferenceDigestComparer.cs; src/Ofdrw.Tool/Sm3ReferenceDigest.cs",
+      "notes": "Increment80: bounded XML signature index/description/reference metadata reading and explicitly UNAUTHENTICATED raw package SHA256 comparison. OFDValidator only private checkFileIntegrity subset; no SignedValue/cryptographic signature/certificate/trust/chain/seal/time validation, no signing. SHA256/SHA-256 exact only; opaque appearance/parameters uninterpreted. docs/INCREMENT-80.md; EightiethTests; scripts/acceptance_reference_digests.py. Increment96: independently implemented puremanagedSM3 raw32-byte reference hashing, exact explicit SM3 only, algorithm+part caching and per-reference work with unchanged physical unique counts. FormerSM3unsupported input explicitly superseded by real mismatch2 plus independent correctSM3success. No SignedValue/signature/authentication/SM2/SES/CMS/trust parity; remainsPartial.",
       "target_symbols": [
-        "ReferenceDigestComparer.CompareDeclaredSignatureReferences"
+        "ReferenceDigestComparer.CompareDeclaredSignatureReferences",
+        "Sm3ReferenceDigest.HashData"
       ],
       "evidence": [
         "tests/Ofdrw.Tests/EightiethTests.cs",
         "scripts/acceptance_reference_digests.py",
-        "docs/INCREMENT-80.md"
+        "docs/INCREMENT-80.md",
+        "tests/Ofdrw.Tests/NinetySixthTests.cs",
+        "tests/reference/sm3_reference_probe.py",
+        "docs/INCREMENT-96.md"
       ]
     },
     "ofdrw-layout/src/main/java/org/ofdrw/layout/DocContentReplace.java": {

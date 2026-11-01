@@ -128,7 +128,7 @@
       "test_java_files": 23,
       "non_java_src_files": 17,
       "status": "Partial",
-      "notes": "Increment80: only unauthenticated raw package SHA256 reference comparison adapted from OFDValidator.checkFileIntegrity. Cryptographic validation, SignedValue, SES/CMS, SM2/SM3, certificate trust, chain/time/seals and signing pending. NOT a signature-validity API. Implementation in Ofdrw.Tool, no new runtime dependency or keys. docs/INCREMENT-80.md.",
+      "notes": "Increment80: only unauthenticated raw package SHA256 reference comparison adapted from OFDValidator.checkFileIntegrity. Cryptographic validation, SignedValue, SES/CMS, SM2/SM3, certificate trust, chain/time/seals and signing pending. NOT a signature-validity API. Implementation in Ofdrw.Tool, no new runtime dependency or keys. docs/INCREMENT-80.md. Increment96 adds bounded rawSM3 reference comparison in existingTool only; not a completeGM/crypto/signature module. All verdictsNOT_VERIFIED.",
       "file_status_counts": {
         "Pending": 35,
         "Partial": 1,

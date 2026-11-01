@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "inputs": {
+    "source.ofd": "2118cbfff4212c423df567db2b85c593febf07aec3ad8209c767e61aa9fd0fdb",
+    "references.xml": "de7ec80e6e484b76f760286ddbd10dd0a98254a9bb235f7fcae53eb4601289f0"
+  },
+  "outputs": {
+    "source.pdf": "e638a2f7c25189ea7423baba9a51b0a7f008f3631ae70c524dc0c6c4c54c0519",
+    "comparison.json": "16817c01b4bd052d3fd074995eafacd87c311fcf94c7ef6f336a630a04358bc0"
+  },
+  "expectedPDFPages": 4,
+  "expectedCryptographicSignatureStatus": "NOT_VERIFIED",
+  "comparisonIsNotAuthentication": true,
+  "SM3ImplementationRuntime": "pure managed .NET, no Java/native SM3 command or provider"
+}

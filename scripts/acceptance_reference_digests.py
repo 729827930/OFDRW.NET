@@ -24,17 +24,17 @@ def save(name,data,stored=False):
   for n,b in data.items():z.writestr(zipfile.ZipInfo(n,(2026,1,1,0,0,0)),b,compress_type=zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED)
  return path
 
-def refs(name,data,method='SHA-256'):
+def refs(name,data,method='SHA-256',algorithm='sha256'):
  import base64
  node=E.Element(q+'References',{}if method is None else dict(CheckMethod=method))
- for n,b in data.items():E.SubElement(E.SubElement(node,q+'Reference',FileRef='/'+n),q+'CheckValue').text=base64.b64encode(hashlib.sha256(b).digest()).decode()
+ for n,b in data.items():E.SubElement(E.SubElement(node,q+'Reference',FileRef='/'+n),q+'CheckValue').text=base64.b64encode(hashlib.new(algorithm,b).digest()).decode()
  path=w/(name+'.xml');path.write_bytes(E.tostring(node,encoding='utf-8',xml_declaration=True));return path
 
-def compare(path,manifest,expected=0,declared=False):
+def compare(path,manifest,expected=0,declared=False,algorithm='sha256'):
  value=json.loads(run(['compare-signature-reference-digests',path]if declared else['compare-reference-digests',path,manifest],expected).stdout);assert value['CryptographicSignatureStatus']=='NOT_VERIFIED'and value['AllListedDigestsMatch']==(expected==0)and 'UNAUTHENTICATED'in value['Scope'];assert value['ComparedReferences']==len(value['Results'])
  for r in value['Results']:
   import base64
-  raw=parts(path)[r['Part']];assert r['ActualBase64']==base64.b64encode(hashlib.sha256(raw).digest()).decode();assert r['Matches']==(r['ActualBase64']==r['ExpectedBase64'])
+  raw=parts(path)[r['Part']];assert r['ActualBase64']==base64.b64encode(hashlib.new(algorithm,raw).digest()).decode();assert r['Matches']==(r['ActualBase64']==r['ExpectedBase64'])
  return value
 try:
  data=parts(base);source=save('source',data);before=hashlib.sha256(source.read_bytes()).hexdigest();manifest=refs('references',data);value=compare(source,manifest);assert value['UniqueParts']==len(data)and value['UniqueBytes']==sum(map(len,data.values()));report['independentManifests'].append(dict(file=manifest.name,parts=len(data),allActualDigestsPythonSHA256Exact=True,cryptographicStatus='NOT_VERIFIED'))
@@ -44,6 +44,12 @@ try:
  for method in ['SHA256','SM3','MD5','SHA1',None,'sha256']:
   m=refs('algorithm-'+str(method),data,method)
   if method=='SHA256':compare(source,m)
+  elif method=='SM3':
+   # Preserve the original SHA256-valued input. SM3 now computes a different
+   # digest and returns mismatch2; the original unsupported1 observation is false.
+   compare(source,m,2,algorithm='sm3')
+   sm=refs('actual-SM3-references',data,'SM3',algorithm='sm3');ok=compare(source,sm,algorithm='sm3')
+   report['supersededSM3UnsupportedObservation']=dict(originalExpectedExitCode=1,actualExitCode=2,passed=False,supersededByBoundedCapability=True,correctSM3InputExitCode=0,independentOpenSSLSM3ActualBytesExact=True,positiveComparedParts=ok['ComparedReferences'])
   else:run(['compare-reference-digests',source,m],1)
  # Same XML infoset but distinct source bytes must not be canonicalized before hashing.
  xml=dict(data,**{'literal.xml':b'<x a="1">value</x>'});first=save('xml-literal',xml);xm=refs('xml-literal',xml);compare(first,xm);xml['literal.xml']=b"<x a='1'>value</x>";second=save('xml-single-quotes',xml);compare(second,xm,2)

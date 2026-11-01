@@ -78,7 +78,7 @@ internal static class EightiethTests
     }
     static void Refusals()
     {
-        using var r=Open(Base());foreach(var method in new string?[]{null,"SM3","MD5","SHA1","sha256"," SHA256 "})Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(method)));
+        using var r=Open(Base());foreach(var method in new string?[]{null,"1.2.156.10197.1.401","MD5","SHA1","sha256"," SHA256 "})Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(method)));
         Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(path:"/x/../payload.bin")));Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(path:"/missing")));Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(path:"/key.pem")));Refuse(()=>ReferenceDigestComparer.CompareManifest(r,Refs(expected:[1])));
         var dup=Refs().ToXml();dup.Add(new XElement(dup.Elements().Single()));Refuse(()=>ReferenceDigestComparer.CompareManifest(r,OfdSignatureReferences.Parse(dup)));using var signed=Open(Declared());Refuse(()=>ReferenceDigestComparer.CompareManifest(signed,Refs()));using var rel=Open(Declared(relative:"s0"));Refuse(()=>ReferenceDigestComparer.CompareDeclaredSignatureReferences(rel));using var opaque=Open(Declared(refPath:"/Doc_0/Signs/Sign_0/NOT-A-SIGNATURE.txt"));Refuse(()=>ReferenceDigestComparer.CompareDeclaredSignatureReferences(opaque));Refuse(()=>ReferenceDigestComparer.CompareDeclaredSignatureReferences(r));
     }
