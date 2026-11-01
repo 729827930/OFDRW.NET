@@ -18,8 +18,8 @@
     "build_plugin_declarations": 6,
     "profile_declarations": 0,
     "main_file_status_counts": {
-      "Pending": 395,
-      "Partial": 175,
+      "Pending": 384,
+      "Partial": 186,
       "Complete": 0
     },
     "external_direct_coordinates": [

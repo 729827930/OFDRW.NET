@@ -1,0 +1,425 @@
+{
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "passed": true,
+  "scope": "Concrete target/member-spelling/evidence references and bounded remaining-scope notes. Semicolon targets are split into real files; each qualified symbol member spelling must occur in at least one explicitly declared target and matching paths are recorded. This is not C# semantic binding or declaration/type validation; existence alone does not prove behavior or full API parity. Functional acceptance and independent review remain separate.",
+  "changedBindings": [
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/ArchiveRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/ArchiveViolation.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/OFDArchiveChecker.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/AttachmentRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/AudioVideoRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/DocTypeRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ExtensionRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/FontSubsetRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/NonGotoActionRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/PermissionRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    },
+    {
+      "path": "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/SingleDocRule.java",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "targets": [
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+      ],
+      "targetSHA256": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340",
+      "targetSHA256ByPath": {
+        "src/Ofdrw.Tool/OfdArchivePreflight.cs": "76522d0d7fb2ccc87101ae8513815c9330f19709bc49bfd04d23e46cb0981340"
+      },
+      "symbolMatches": {
+        "OfdArchivePreflight": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ],
+        "ArchivePreflightReport": [
+          "src/Ofdrw.Tool/OfdArchivePreflight.cs"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "remainingScope": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md."
+    }
+  ]
+}

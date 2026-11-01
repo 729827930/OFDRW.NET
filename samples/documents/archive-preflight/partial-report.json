@@ -1,0 +1,81 @@
+{
+  "Scope": "PARTIAL pinned OFDRW metadata-rule preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",
+  "FullConformanceChecked": false,
+  "EvaluationCompleted": true,
+  "SelectedRulesPassed": true,
+  "CryptographicSignatureStatus": "NOT_VERIFIED",
+  "Rules": [
+    {
+      "Rule": "ATTACHMENT",
+      "Scope": "Default attachment index Format TXT/XML only; payload, CRC and content not inspected",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "AUDIO_VIDEO",
+      "Scope": "Default CommonData PublicRes/DocumentRes declarations only; payloads not opened",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "DOC_TYPE",
+      "Scope": "OFD.xml DocType exactly OFD-A; not schema/version validation",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "EXTENSION",
+      "Scope": "Default Document Extensions presence only; WARN; target not opened",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "FONT_SUBSET",
+      "Scope": "Default common resources FontFile presence/existence only; NO subsetting, font validity, CRC or rights verdict",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "NON_GOTO_ACTION",
+      "Scope": "Default Document Actions only; Page/outline/object actions not inspected",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "PERMISSION",
+      "Scope": "Default Document Permissions presence only; WARN",
+      "Status": "Passed",
+      "Issues": []
+    },
+    {
+      "Rule": "SINGLE_DOC",
+      "Scope": "OFD.xml direct DocBody count; one default document",
+      "Status": "Passed",
+      "Issues": []
+    }
+  ],
+  "NotImplementedRules": [
+    "EXTERNAL_RESOURCE",
+    "OUTLINE_ACTION",
+    "COLOR_SPACE",
+    "IMAGE_FORMAT",
+    "IMAGE_EXTENSION",
+    "RESOURCE_PLACEMENT",
+    "IMAGE_RESOURCE_REG",
+    "COLOR_PROFILE",
+    "TEXT_HSCALE",
+    "PAGEBLOCK_DEPTH",
+    "CLIP_AREA",
+    "ANNOTATION",
+    "SIGNATURE",
+    "IMAGE_INTERPOLATE",
+    "TEXT_SIZE"
+  ],
+  "Usage": {
+    "XmlParts": 4,
+    "XmlBytes": 1818,
+    "XmlNodes": 55,
+    "References": 8,
+    "Issues": 0
+  }
+}

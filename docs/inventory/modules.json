@@ -249,11 +249,11 @@
       "main_java_files": 51,
       "test_java_files": 7,
       "non_java_src_files": 1,
-      "status": "Pending",
-      "notes": "Port and behavior validation pending.",
+      "status": "Partial",
+      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md.",
       "file_status_counts": {
-        "Pending": 51,
-        "Partial": 0,
+        "Pending": 40,
+        "Partial": 11,
         "Complete": 0
       },
       "direct_internal_dependencies": [

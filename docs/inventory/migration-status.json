@@ -33,6 +33,10 @@
     "ofdrw-sign": {
       "status": "Partial",
       "notes": "Increment80: only unauthenticated raw package SHA256 reference comparison adapted from OFDValidator.checkFileIntegrity. Cryptographic validation, SignedValue, SES/CMS, SM2/SM3, certificate trust, chain/time/seals and signing pending. NOT a signature-validity API. Implementation in Ofdrw.Tool, no new runtime dependency or keys. docs/INCREMENT-80.md. Increment96 adds bounded rawSM3 reference comparison in existingTool only; not a completeGM/crypto/signature module. All verdictsNOT_VERIFIED."
+    },
+    "ofdrw-archive": {
+      "status": "Partial",
+      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md."
     }
   },
   "files": {
@@ -8263,6 +8267,314 @@
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/ArchiveRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/ArchiveViolation.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/OFDArchiveChecker.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/AttachmentRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/AudioVideoRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/DocTypeRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ExtensionRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/FontSubsetRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/NonGotoActionRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/PermissionRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/SingleDocRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "ArchivePreflightReport"
+      ],
+      "notes": "Increment97: bounded read-only8of23 metadata-rule subset; exact per-rule default-document scope, WARN/Failed/Skipped, shared budgets, unsafe or signed input refusal. No full OFD-A conformance, conversion, repair, payload/font-subset validation, cryptography or Java API parity. See docs/INCREMENT-97.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetySeventhTests.cs",
+          "test_functions": [
+            "Clean",
+            "Resources",
+            "Budgets",
+            "Boundaries"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_preflight_probe.py",
+          "test_functions": [
+            "check",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned source behavior plus bounded safety differences; independent ZIP/XML and real CLI acceptance, not full module parity."
     }
   }
 }
