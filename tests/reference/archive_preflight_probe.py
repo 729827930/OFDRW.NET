@@ -40,7 +40,7 @@ try:
   E.SubElement(common,q+'PublicRes').text='Archive/Res.xml'
  resourceparts=change(archive,doc,resref);resourceparts[parent+'/Archive/Res.xml']=xml(resource);resourceparts[parent+'/Assets/opaque.bin']=b'OPAQUE_FONT97_NOT_A_FONT'
  check('resource-audio',resourceparts,('AUDIO_VIDEO',));missing=dict(resourceparts);del missing[parent+'/Assets/opaque.bin'];check('font-missing',missing,('AUDIO_VIDEO','FONT_SUBSET'))
- corrupt=dict(resourceparts);del corrupt[parent+'/Archive/Res.xml'];check('resource-index-missing',corrupt,failed=('AUDIO_VIDEO','FONT_SUBSET','IMAGE_FORMAT','COLOR_SPACE','COLOR_PROFILE'))
+ corrupt=dict(resourceparts);del corrupt[parent+'/Archive/Res.xml'];check('resource-index-missing',corrupt,failed=('AUDIO_VIDEO','FONT_SUBSET','IMAGE_FORMAT','COLOR_SPACE','COLOR_PROFILE','IMAGE_EXTENSION'))
  resource.find(q+'MultiMedias').clear();resourceparts[parent+'/Archive/Res.xml']=xml(resource);opaque,v=check('opaque-font',resourceparts);raw=opaque.read_bytes();marker=b'OPAQUE_FONT97_NOT_A_FONT';pos=raw.index(marker);raw=raw[:pos]+b'X'+raw[pos+1:];crc=w/'opaque-crc.ofd';crc.write_bytes(raw);assert run(['inspect-archive',crc],parse=True)['SelectedRulesPassed'];
  try:
   with zipfile.ZipFile(crc)as z:z.read(parent+'/Assets/opaque.bin')
