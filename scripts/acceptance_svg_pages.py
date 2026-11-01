@@ -116,7 +116,8 @@ try:
   if i==0:
    # Increment95 supplies this formerly unsupported capability. Retain the
    # original input and explicitly false historical refusal observation.
-   run(['export-svg',file,1,2,out]);painted=parsed(out);assert any(e.get('stroke-width')is not None for e in painted.iter(s+'path'))
+   run(['export-svg',file,1,2,out]);painted=parsed(out);text_groups=[e for e in painted.iter(s+'g')if e.get('data-ofd-source-text')==expected];assert len(text_groups)==1
+   ink=[e for e in text_groups[0].iter(s+'path')if e.get('stroke-width')is not None];assert len(ink)==len(expected)and all(float(e.get('stroke-width'))>0 and e.get('stroke')=='rgb(0,0,0)'for e in ink)
    r['originalStrokeUnsupportedObservation']=dict(passed=False,originalExpectedExitCode=1,actualExitCode=0,classification='superseded by bounded text stroke capability; not an old refusal pass')
    prior=out.read_bytes();run(['export-svg',file,1,2,out],1);assert out.read_bytes()==prior
   else:
