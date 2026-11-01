@@ -112,7 +112,15 @@ try:
   bad.append(rewrite(w/f'unsupported-{i}.ofd',change))
  bad.append(rewrite(w/'signature.ofd',lambda name,x:E.SubElement(x.find(q+'DocBody'),q+'Signatures').__setattr__('text','Signatures.xml')if name=='OFD.xml'else None))
  for i,file in enumerate(bad):
-  out=w/f'bad-{i}.svg';run(['export-svg',file,1,2,out],1);assert not out.exists();out.write_bytes(b'preserved');run(['export-svg',file,1,2,out],1);assert out.read_bytes()==b'preserved'
+  out=w/f'bad-{i}.svg'
+  if i==0:
+   # Increment95 supplies this formerly unsupported capability. Retain the
+   # original input and explicitly false historical refusal observation.
+   run(['export-svg',file,1,2,out]);painted=parsed(out);assert any(e.get('stroke-width')is not None for e in painted.iter(s+'path'))
+   r['originalStrokeUnsupportedObservation']=dict(passed=False,originalExpectedExitCode=1,actualExitCode=0,classification='superseded by bounded text stroke capability; not an old refusal pass')
+   prior=out.read_bytes();run(['export-svg',file,1,2,out],1);assert out.read_bytes()==prior
+  else:
+   run(['export-svg',file,1,2,out],1);assert not out.exists();out.write_bytes(b'preserved');run(['export-svg',file,1,2,out],1);assert out.read_bytes()==b'preserved'
  for i,args in enumerate([['0','2'],['1','NaN'],['1','0'],['1','2','--document','0'],['1','2','--unknown'],['1','2','--flatten-annotations','--flatten-annotations']]):
   out=w/f'bad-options-{i}.svg';run(['export-svg',w/'missing.ofd',*args[:2],out,*args[2:]],1);assert not out.exists()
  run(['export-svg',source,1,2,w/'source.svg'],1);run(['export-svg',source,2,2,w/'page-out-of-range.svg'],1);assert not(w/'page-out-of-range.svg').exists()
