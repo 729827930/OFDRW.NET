@@ -95,8 +95,12 @@ try:
   b=E.SubElement(layer,q+'PageBlock',dict(ID='100'));bb=E.SubElement(b,q+'PageBlock',dict(ID='101'));bb.extend(children)
  ns=rewrite(w/'nested.ofd',nested);run(['export-svg',ns,1,2,w/'nested.svg']);render(w/'nested.svg',w/'nested.png');assert rgba(w/'nested.png')==rgba(w/'fonttoolsIndependentWholeCanvasStrictZero-actual.png')
  # Real page composition and resource rebinding retain a quarter-turn source frame.
- plan=w/'edit.json';plan.write_text(json.dumps(dict(operations=[dict(type='duplicate',page=1,at=2),dict(type='rotate',page=2,degrees=90)])));run(['edit-pages',source,plan,w/'edited.ofd']);run(['merge',w/'merged.ofd',source,w/'edited.ofd']);run(['export-svg',w/'merged.ofd',3,2,w/'rotated.svg']);rv=parsed(w/'rotated.svg');assert[rv.attrib[k]for k in['width','height']]==['120','200'];render(w/'rotated.svg',w/'rotated.png')
- with Image.open(w/'fonttoolsIndependentWholeCanvasStrictZero-actual.png')as im,Image.open(w/'rotated.png')as turned:assert im.convert('RGBA').transpose(Image.Transpose.ROTATE_270).tobytes()==turned.convert('RGBA').tobytes()
+ plan=w/'edit.json';plan.write_text(json.dumps(dict(modificationDate='2026-10-31',operations=[dict(action='duplicate',page=1,before=2),dict(action='rotate',page=2,degrees=90)])));run(['edit-ofd',plan,w/'edited.ofd',source]);run(['merge-ofd',w/'merged.ofd',source,w/'edited.ofd']);run(['export-svg',w/'merged.ofd',3,2,w/'rotated.svg']);rv=parsed(w/'rotated.svg');assert[rv.attrib[k]for k in['width','height']]==['120','200'];render(w/'rotated.svg',w/'rotated.png')
+ with Image.open(w/'fonttoolsIndependentWholeCanvasStrictZero-actual.png')as im,Image.open(w/'rotated.png')as turned:
+  left=im.convert('RGBA').transpose(Image.Transpose.ROTATE_270).tobytes();right=turned.convert('RGBA').tobytes();diff=[abs(x-y)for x,y in zip(left,right)];r['originalRSVGQuarterTurnPixelGate']=dict(passed=left==right,tolerance=0,differentChannels=sum(x!=0 for x in diff),maxChannelError=max(diff),scope='Pixel rotation of independently rendered original versus new RSVG render; source/output retained')
+ # Separately rotated independent FontTools geometry isolates product transforms
+ # without rewriting the failed pixel-rotation reference or changing its gate.
+ old=E.parse(w/'fonttools-control.svg').getroot();control=E.Element(s+'svg',dict(width='120',height='200',viewBox='0 0 120 200'));cg=E.SubElement(control,s+'g',dict(transform='matrix(0 1 -1 0 120 0)'));cg.extend(list(old));(w/'rotated-fonttools-control.svg').write_bytes(E.tostring(control));render_pair(w/'rotated.svg',w/'rotated-fonttools-control.svg','rotatedFontToolsGeometryStrictZero')
  # Explicit conversion failures never create or replace target; options rejected before missing source open.
  bad=[]
  for i,(key,value)in enumerate([('Stroke','true'),('Shadow','element')]):
@@ -112,5 +116,7 @@ try:
  for i,args in enumerate([['0','2'],['1','NaN'],['1','0'],['1','2','--document','0'],['1','2','--unknown'],['1','2','--flatten-annotations','--flatten-annotations']]):
   out=w/f'bad-options-{i}.svg';run(['export-svg',w/'missing.ofd',*args[:2],out,*args[2:]],1);assert not out.exists()
  run(['export-svg',source,1,2,w/'source.svg'],1);run(['export-svg',source,2,2,w/'page-out-of-range.svg'],1);assert not(w/'page-out-of-range.svg').exists()
- r.update(functionalPassed=True,independentFontToolsOutlinesAndCmap=True,embeddedImageRGBAExact=True,sourceUnicodeMetadataOrderExact=True,pdfOrderedUnicodeExact=True,realAutomaticLayoutPages=3,filledClipUnionIntersectionExactCenters=True,nestedSourceOriginalCoordinatesExact=True,editedQuarterTurnActualRSVGPixelsExact=True,selfContainedStaticOnly=True,notAllRendererVisualAcceptance=True,expectedRefusals=sum(x['expectedExitCode']==1 for x in checks),hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest()for f in w.iterdir()if f.is_file()and f.suffix in['.svg','.ofd','.pdf','.png']})
+ r.update(functionalPassed=True,independentFontToolsOutlinesAndCmap=True,embeddedImageRGBAExact=True,sourceUnicodeMetadataOrderExact=True,pdfOrderedUnicodeExact=True,realAutomaticLayoutPages=3,filledClipUnionIntersectionExactCenters=True,nestedSourceOriginalCoordinatesExact=True,editedQuarterTurnIndependentGeometryExact=True,allNewVisualGatesPassed=r['originalRSVGQuarterTurnPixelGate']['passed'],selfContainedStaticOnly=True,notAllRendererVisualAcceptance=True,expectedRefusals=sum(x['expectedExitCode']==1 for x in checks),hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest()for f in w.iterdir()if f.is_file()and f.suffix in['.svg','.ofd','.pdf','.png']})
 finally:(w/'report.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+
+raise SystemExit(0 if r['allNewVisualGatesPassed'] else 1)
