@@ -2,7 +2,9 @@
 
 Self-generated inert vendor metadata and PNG added to the existing licensed
 four-page Chinese reference-digests source. Existing embedded font provenance
-remains under that sample and the repository's MIT/third-party notices. No new
+remains under that sample: [font OFL](../../../tests/Ofdrw.Tests/Fixtures/LayoutFont/OFL.txt)
+and [source/third-party NOTICE](../../../NOTICE), separately from the root MIT.
+No new
 third-party code or font asset is introduced. Namespace URLs/text are never
 accessed. Files contain no personal data, signing credentials or certificates.
 
