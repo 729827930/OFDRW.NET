@@ -24,6 +24,7 @@ public sealed record PackageLimits
 public sealed partial class OfdPackage : IDisposable
 {
     private readonly ZipArchive archive;
+    private readonly MemoryStream source;
     private readonly Dictionary<string, ZipArchiveEntry> entries = new(StringComparer.Ordinal);
     private readonly PackageLimits limits;
     private bool disposed;
@@ -31,6 +32,7 @@ public sealed partial class OfdPackage : IDisposable
     private OfdPackage(MemoryStream source, PackageLimits limits)
     {
         this.limits = limits;
+        this.source = source;
         ZipDirectoryGuard.Validate(source, limits.MaxEntries);
         archive = new ZipArchive(source, ZipArchiveMode.Read, leaveOpen: false);
         try
@@ -98,9 +100,9 @@ public sealed partial class OfdPackage : IDisposable
         var name = PackagePath.Resolve("", location);
         if (!entries.TryGetValue(name, out var entry)) throw new FileNotFoundException($"Missing package part: {name}.", name);
         var bound=Math.Min(maxBytes,limits.MaxEntryBytes);if(entry.Length>bound)throw new InvalidDataException("Part exceeds caller's remaining byte budget.");
-        using var input = entry.Open();
+        using var input = CheckedPayloadStream(entry);
         using var output = new MemoryStream();
-        CopyBounded(input, output, bound);
+        CopyBounded(input, output, entry.Length);
         if (output.Length != entry.Length) throw new InvalidDataException($"ZIP entry length mismatch: {name}.");
         var bytes=output.ToArray();
         if(Crc32(bytes)!=entry.Crc32)throw new InvalidDataException($"ZIP entry CRC-32 mismatch: {name}.");

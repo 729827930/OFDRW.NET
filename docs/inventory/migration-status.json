@@ -1112,7 +1112,7 @@
         "OfdPackage",
         "PackageLimits"
       ],
-      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending. Increment24: every actual part read validates uncompressed ZIP CRC-32 as well as length, repairing independently reproduced STORED/DEFLATED stale-checksum export; no signature/authentication claim. Increment107: optional eager streaming VerifyAllParts checks all central-directory payloads including unreferenced/directory data and reports CRC/SHA with aggregate precharge; not XML/OFD conformance, authentication or local-header parity.",
+      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending. Increment24: every actual part read validates uncompressed ZIP CRC-32 as well as length, repairing independently reproduced STORED/DEFLATED stale-checksum export; no signature/authentication claim. Increment107: optional eager streaming VerifyAllParts checks all central-directory payloads including unreferenced/directory data and reports CRC/SHA with aggregate precharge; not XML/OFD conformance, authentication or local-header parity. Increment107 confirmed/fixed DEFLATE forged shorter-length plus prefix-CRC acceptance in the tested BCL entry view. Both eager verification and lazy ReadPart now use bounded raw compressed extents/public DeflateStream without a trusted output length; cached central offsets avoid per-part quadratic scans. Payload reads explicitly support unencrypted STORED/DEFLATED only; ZIP64/other methods refuse.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -1141,7 +1141,8 @@
             "Budget",
             "Directories",
             "Scope",
-            "Lifetime"
+            "Lifetime",
+            "DeclaredLengths"
           ]
         },
         {

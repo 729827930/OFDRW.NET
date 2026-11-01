@@ -19,7 +19,7 @@ def run(args,expected=0,parse=False):
 def save(name,parts,method=zipfile.ZIP_STORED):
  path=w/name
  with zipfile.ZipFile(path,'x')as z:
-  for n,b in parts.items():i=zipfile.ZipInfo(n,(2026,1,1,0,0,0));i.compress_type=method;z.writestr(i,b)
+  for n,b in parts.items():i=zipfile.ZipInfo(n,(2026,1,1,0,0,0));i.compress_type=method;i.extra=b'\xfe\xca\x03\x00abc';z.writestr(i,b)
  return path
 def verify(path):
  before=path.read_bytes();r=run(['verify-package',path],parse=True)
@@ -40,9 +40,26 @@ def corrupt(source,target,name):
 try:
  source=R/'samples/documents/archive-reference-clips/source.ofd'
  with zipfile.ZipFile(source)as z:parts={n:z.read(n)for n in z.namelist()}
- parts.update({'unused.bin':bytes(range(256))*4,'empty.bin':b'','empty-directory/':b'','opaque-directory/':b'bytes are still verified','unused-中文.txt':'未引用载荷😀'.encode()})
+ parts.update({'unused.bin':bytes(range(256))*4,'empty.bin':b'','empty-directory/':b'','opaque-directory/':b'bytes are still verified','unused-中文.txt':'未引用载荷😀'.encode(),'资源😀/正文.bin':'带扩展字段的中文资源'.encode()})
  intact=save('intact.ofd',parts);r=verify(intact);verify(save('deflated.ofd',parts,zipfile.ZIP_DEFLATED));verify(save('empty.zip',{}));verify(save('opaque-xml.zip',{'OFD.xml':b'<!DOCTYPE no-parse SYSTEM "file:///NO-READ">'}))
  corrupt(intact,w/'corrupt-stored.ofd','unused.bin');corrupt(w/'deflated.ofd',w/'corrupt-deflated.ofd','unused.bin')
+ # Independent full raw extents expose output hidden by size-limited entry views.
+ for method,label in [(zipfile.ZIP_STORED,'stored'),(zipfile.ZIP_DEFLATED,'deflated')]:
+  for delta in [-1,1]:
+   value=bytes(range(250))*4;f=save('forged-'+label+str(delta)+'.zip',{'data':value},method);b=bytearray(f.read_bytes());cd=struct.unpack_from('<I',b,len(b)-22+16)[0];start=30+struct.unpack_from('<H',b,26)[0]+struct.unpack_from('<H',b,28)[0];compressed=struct.unpack_from('<I',b,cd+20)[0]
+   raw=zlib.decompress(b[start:start+compressed],-15)if method==zipfile.ZIP_DEFLATED else bytes(b[start:start+compressed]);assert raw==value
+   for at in[22,cd+24]:struct.pack_into('<I',b,at,len(value)+delta)
+   if delta<0:
+    for at in[14,cd+16]:struct.pack_into('<I',b,at,zlib.crc32(value[:-1])&0xffffffff)
+   f.write_bytes(b);run(['verify-package',f],1);checks.append(dict(file=f.name,independentRawBytes=len(raw),declaredBytes=len(value)+delta,forgedPrefixCRC=delta<0,refusedWithOriginalZeroTolerance=True))
+ # The ordinary reader must also refuse a valid XML prefix hiding extra output.
+ rootparts=dict(parts);prefix=rootparts['OFD.xml'];rootparts['OFD.xml']=prefix+b'UNDECLARED-TAIL';forged=save('forged-root.ofd',rootparts,zipfile.ZIP_DEFLATED);b=bytearray(forged.read_bytes())
+ with zipfile.ZipFile(forged)as z:info=z.getinfo('OFD.xml');local=info.header_offset
+ cd=struct.unpack_from('<I',b,len(b)-22+16)[0]
+ while bytes(b[cd+46:cd+46+struct.unpack_from('<H',b,cd+28)[0]])!=b'OFD.xml':cd+=46+sum(struct.unpack_from('<HHH',b,cd+28))
+ for at in[local+22,cd+24]:struct.pack_into('<I',b,at,len(prefix))
+ for at in[local+14,cd+16]:struct.pack_into('<I',b,at,zlib.crc32(prefix)&0xffffffff)
+ forged.write_bytes(b);run(['verify-package',forged],1);run(['inspect',forged],1);checks.append(dict(file=forged.name,ordinaryReaderAlsoRefusedUndeclaredDeflateOutput=True))
  for args in [[intact,'--max-total-bytes',r['UncompressedBytes']-1],[intact,'--max-total-bytes','-1'],[intact,'--max-total-bytes','0'],[intact,'--unknown'],[intact,'--max-total-bytes','1','--max-total-bytes','2']]:run(['verify-package',*args],1)
  run(['verify-package',intact,'--max-total-bytes',r['UncompressedBytes']],parse=True)
  verify(save('signed-declaration.zip',{'OFD.xml':b'<OFD><Signatures>DO-NOT-RESOLVE.pfx</Signatures></OFD>','opaque.bin':b'not an actual signature'}))
