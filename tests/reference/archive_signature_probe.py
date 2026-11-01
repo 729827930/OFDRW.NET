@@ -38,7 +38,7 @@ def oracle(parts):
  return out
 
 def inspect(name,parts,state='Violated'):
- f=save(name,parts);before=f.read_bytes();v=run(['inspect-archive',f,'--rules','SIGNATURE'],0 if state=='Passed'else 2,True);rule=next(r for r in v['Rules']if r['Rule']=='SIGNATURE');assert rule['Status']==state and len(v['Rules'])==17 and len(v['NotImplementedRules'])==6 and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and not v['FullConformanceChecked']and v['Usage']['ImageParts']==0 and v['Usage']['XmlParts']<=2 and v['SelectedRulesPassed']==(state=='Passed')and v['EvaluationCompleted']==(state!='Failed');assert f.read_bytes()==before
+ f=save(name,parts);before=f.read_bytes();v=run(['inspect-archive',f,'--rules','SIGNATURE'],0 if state=='Passed'else 2,True);rule=next(r for r in v['Rules']if r['Rule']=='SIGNATURE');assert rule['Status']==state and len(v['Rules'])==21 and len(v['NotImplementedRules'])==2 and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and not v['FullConformanceChecked']and v['Usage']['ImageParts']==0 and v['Usage']['XmlParts']<=2 and v['SelectedRulesPassed']==(state=='Passed')and v['EvaluationCompleted']==(state!='Failed');assert f.read_bytes()==before
  if state!='Failed':assert[i['Actual']for i in rule['Issues']]==oracle(parts)
  return f,v
 try:

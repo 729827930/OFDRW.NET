@@ -41,9 +41,13 @@ public static class OfdArchivePreflight
         ("IMAGE_EXTENSION", "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access"),
         ("RESOURCE_PLACEMENT", "Fixed PublicRes.xml beside default DocRoot: direct MultiMedias/CompositeGraphicUnits/DrawParams container presence WARN; no declared alternate PublicRes or PageRes placement check"),
         ("IMAGE_RESOURCE_REG", "Physical default page XML ImageObject ResourceID lexical references on at least two logical pages plus common Image metadata WARN; not actual placement/visibility/template/Composite/PageRes validation"),
-        ("SIGNATURE", "Default DocBody signature-index IDs/Sign/Seal declarations only; signed inputs admitted only for explicit SIGNATURE-only selection; no entry target, SignedValue, certificate, digest, verification, removal or repair")
+        ("SIGNATURE", "Default DocBody signature-index IDs/Sign/Seal declarations only; signed inputs admitted only for explicit SIGNATURE-only selection; no entry target, SignedValue, certificate, digest, verification, removal or repair"),
+        ("TEXT_SIZE", "Default physical pages: local TextObject Size missing/empty WARN only; bounded Content/Layer/PageBlock traversal plus pinned direct Page objects; no numeric/effective size, template/Composite/annotation expansion"),
+        ("TEXT_HSCALE", "Same physical-page traversal: finite six-number local CTM horizontal-scale predicate with pinned1e-6 epsilon and absent/empty HScale WARN; malformed/nonfinite CTM fails; no effective transform or repair"),
+        ("IMAGE_INTERPOLATE", "Same physical-page traversal: local ImageObject Interpolate case-insensitive true WARN only; no boolean/image decoding or effective rendering verdict"),
+        ("PAGEBLOCK_DEPTH", "Same physical-page traversal: PageBlock depth starts1 below Layer/direct Page, first depth4 per branch ERROR; no template/Composite/annotation expansion or flattening")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","CLIP_AREA"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -70,6 +74,27 @@ public static class OfdArchivePreflight
             {
                 switch(rule.Id)
                 {
+                    case "TEXT_SIZE":
+                    case "TEXT_HSCALE":
+                    case "IMAGE_INTERPOLATE":
+                    case "PAGEBLOCK_DEPTH":
+                        foreach(var page in c.GraphicsPages())foreach(var item in page.Items)
+                        {
+                            var element=item.Element;
+                            if(rule.Id=="PAGEBLOCK_DEPTH"&&element.Name.LocalName=="PageBlock"&&item.BlockDepth==4)
+                                Issue(ArchiveIssueSeverity.Error,"Physical PageBlock nesting exceeds3; no flattening is performed.",page.Part,"4","<=3");
+                            else if(rule.Id=="TEXT_SIZE"&&element.Name.LocalName=="TextObject"&&string.IsNullOrEmpty((string?)element.Attribute("Size")))
+                                Issue(ArchiveIssueSeverity.Warn,"TextObject local Size declaration is missing/empty; effective size is not evaluated.",page.Part,(string?)element.Attribute("ID"),"local Size present");
+                            else if(rule.Id=="IMAGE_INTERPOLATE"&&element.Name.LocalName=="ImageObject"&&string.Equals((string?)element.Attribute("Interpolate"),"true",StringComparison.OrdinalIgnoreCase))
+                                Issue(ArchiveIssueSeverity.Warn,"ImageObject locally declares Interpolate=true; no image or rendering validity verdict.",page.Part,"true","false");
+                            else if(rule.Id=="TEXT_HSCALE"&&element.Name.LocalName=="TextObject"&&!string.IsNullOrEmpty((string?)element.Attribute("CTM")))
+                            {
+                                var matrix=LocalCTM((string)element.Attribute("CTM")!);
+                                if(Math.Abs(matrix[1])<1e-6&&Math.Abs(matrix[2])<1e-6&&Math.Abs(matrix[3]-1)<1e-6&&Math.Abs(matrix[0]-1)>1e-6&&string.IsNullOrEmpty((string?)element.Attribute("HScale")))
+                                    Issue(ArchiveIssueSeverity.Warn,"TextObject local CTM is horizontally scaled; pinned rule recommends HScale. Parent transforms are not evaluated.",page.Part,(string?)element.Attribute("CTM"),"local HScale present");
+                            }
+                        }
+                        break;
                     case "SIGNATURE":
                         var pointer=c.One(bodies[0],"Signatures");if(pointer is null)break;
                         var signPart=c.Resolve("",c.Location(pointer));
@@ -191,19 +216,28 @@ public static class OfdArchivePreflight
             results.Add(new(rule.Id,rule.Scope,state,Array.AsReadOnly(issues.ToArray())));
         }
         var completed=results.All(r=>r.Status!=ArchiveRuleStatus.Failed);var passed=completed&&results.All(r=>r.Status is not(ArchiveRuleStatus.Violated or ArchiveRuleStatus.Failed));
-        return new("PARTIAL pinned OFDRW metadata and bounded image-magic preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",false,completed,passed,"NOT_VERIFIED",Array.AsReadOnly(results.ToArray()),Array.AsReadOnly(Deferred.ToArray()),c.Usage){ImageObservations=c.ImageObservations};
+        return new("PARTIAL pinned OFDRW metadata, bounded physical-page declarations and image-magic preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",false,completed,passed,"NOT_VERIFIED",Array.AsReadOnly(results.ToArray()),Array.AsReadOnly(Deferred.ToArray()),c.Usage){ImageObservations=c.ImageObservations};
     }
     private static string JavaTrim(string value){var first=0;var last=value.Length;while(first<last&&value[first]<=32)first++;while(last>first&&value[last-1]<=32)last--;return value[first..last];}
+    private static double[] LocalCTM(string raw)
+    {
+        if(raw.Length>1024||raw.Any(ch=>ch>127))throw new NotSupportedException("Archive CTM requires bounded ASCII finite numbers.");
+        var words=raw.Split([' ','\t','\r','\n','\f','\v'],StringSplitOptions.RemoveEmptyEntries);if(words.Length!=6)throw new InvalidDataException("Archive local CTM requires six numbers.");var result=new double[6];
+        for(var i=0;i<6;i++)if(!double.TryParse(words[i],System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out result[i])||!double.IsFinite(result[i]))throw new InvalidDataException("Archive CTM contains malformed/nonfinite number.");
+        return result;
+    }
     private static string? Short(string? value,int length)=>value is null?null:value.Length<=length?value:value[..length];
 
     private sealed record AnnotationPart(string Part,XElement Root);
+    private sealed record GraphicsItem(XElement Element,int BlockDepth);
+    private sealed record GraphicsPage(string Part,IReadOnlyList<GraphicsItem> Items);
     private sealed record Resource(string Part,XElement Root,string Base);
     private sealed class Context
     {
         private readonly Func<string,long> length;private readonly Func<string,long,byte[]> read;private readonly ArchiveCheckLimits limits;
         private readonly Dictionary<string,XElement> xml=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> errors=new(StringComparer.Ordinal);
         private readonly Dictionary<string,ArchiveImageObservation> imageHeaders=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> imageErrors=new(StringComparer.Ordinal);
-        private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;private IReadOnlyList<AnnotationPart>? annotationParts;
+        private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;private IReadOnlyList<AnnotationPart>? annotationParts;private IReadOnlyList<GraphicsPage>? graphicsPages;
         internal HashSet<string> Parts {get;}
         internal ArchiveCheckUsage Usage=>new(xml.Count+errors.Count,bytes,nodes,references,issues){ImageParts=imageHeaders.Count+imageErrors.Count,ImageBytesReserved=imageBytes,HeaderBytesInspected=headerBytes};
         internal IReadOnlyList<ArchiveImageObservation> ImageObservations=>Array.AsReadOnly(imageHeaders.Values.ToArray());
@@ -295,6 +329,43 @@ public static class OfdArchivePreflight
                 result.Add(projection);
             }
             return Array.AsReadOnly(result.ToArray());
+        }
+        internal IReadOnlyList<GraphicsPage> GraphicsPages()
+        {
+            if(graphicsPages is not null)return graphicsPages;var pages=One(Document(),"Pages");if(pages is null)return graphicsPages=Array.Empty<GraphicsPage>();
+            var result=new List<GraphicsPage>();var ids=new HashSet<OfdId>();var cache=new Dictionary<string,GraphicsPage>(StringComparer.Ordinal);
+            foreach(var page in pages.Elements())
+            {
+                Reference();if(page.Name!=OfdXml.Namespace+"Page"||!ids.Add(PositiveId((string?)page.Attribute("ID"))))throw new InvalidDataException("Invalid or duplicate declared page identity.");
+                var part=Resolve(PackagePath.Directory(DocumentPath()),(string?)page.Attribute("BaseLoc")??throw new InvalidDataException("Missing page BaseLoc."));
+                if(!cache.TryGetValue(part,out var projection))
+                {
+                    var root=Xml(part,"Page");var items=new List<GraphicsItem>();One(root,"Content");
+                    void Objects(IEnumerable<XElement> children,int depth)
+                    {
+                        // XML depth/node limits were checked before this bounded semantic walk.
+                        var stack=new Stack<(XElement Element,int Depth)>();foreach(var child in children.Reverse())stack.Push((child,depth));
+                        while(stack.TryPop(out var entry))
+                        {
+                            Reference();var node=entry.Element;var name=node.Name.LocalName;var d=entry.Depth;
+                            if(name=="PageBlock"){d++;items.Add(new(node,d));foreach(var child in node.Elements().Reverse())stack.Push((child,d));}
+                            else if(name is "TextObject" or "ImageObject" or "PathObject" or "CompositeObject")items.Add(new(node,d));
+                            else throw new NotSupportedException("Unknown physical graphics container/object; archive page traversal cannot silently skip it.");
+                        }
+                    }
+                    foreach(var child in root.Elements())
+                    {
+                        if(child.Name.LocalName=="Content")foreach(var layer in child.Elements())
+                        {Reference();if(layer.Name.LocalName!="Layer")throw new NotSupportedException("Archive Content requires explicit Layer containers.");Objects(layer.Elements(),0);}
+                        else if(child.Name.LocalName is "TextObject" or "ImageObject" or "PathObject" or "CompositeObject" or "PageBlock")
+                        Objects([child],0);
+                        else if(child.Name.LocalName is not("Area" or "Template" or "PageRes" or "Actions"))throw new NotSupportedException("Unknown Page child outside bounded archive traversal.");
+                    }
+                    projection=new(part,Array.AsReadOnly(items.ToArray()));cache.Add(part,projection);
+                }
+                result.Add(projection);
+            }
+            return graphicsPages=Array.AsReadOnly(result.ToArray());
         }
         internal IReadOnlyList<Resource> Resources()
         {

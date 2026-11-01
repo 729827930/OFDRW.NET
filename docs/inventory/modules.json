@@ -250,10 +250,10 @@
       "test_java_files": 7,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification.",
+      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification. Increment104:21/23 bounded rule IDs including physical-page Size/HScale/Interpolate/BlockDepth adaptation; not full OFD-A/API/schema parity.",
       "file_status_counts": {
-        "Pending": 31,
-        "Partial": 20,
+        "Pending": 27,
+        "Partial": 24,
         "Complete": 0
       },
       "direct_internal_dependencies": [

@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification."
+      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification. Increment104:21/23 bounded rules; standard Content/Layer traversal explicitly extends direct-Page source selection; full validity/API parity pending."
     }
   },
   "files": {
@@ -8837,6 +8837,138 @@
         }
       ],
       "evidence_scope": "Pinned MIT SignatureRule/Reader/SigType source plus independent synthetic index ZIP/XML oracle, actual clean CLI, opaque CRC and Chinese PDF/control/refusal evidence; not real signature verification, payload inspection or execution of Java rule."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/TextSizeRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/TextHScaleRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ImageInterpolateRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/PageBlockDepthRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
     }
   }
 }

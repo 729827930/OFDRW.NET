@@ -65,7 +65,7 @@ def painted_target_bounds(reader,page):
   assert not stack
  walk(page.get_contents(),page['/Resources'],(1,0,0,1,0,0));return output
 def inspect(name,parts,rule='IMAGE_RESOURCE_REG',failed=False):
- f=save(name,parts);raw=f.read_bytes();v=run(['inspect-archive',f,'--rules',rule],2 if failed else 0,True);r=next(r for r in v['Rules']if r['Rule']==rule);assert len(v['Rules'])==17 and len(v['NotImplementedRules'])==6 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and v['Usage']['ImageParts']==0 and f.read_bytes()==raw
+ f=save(name,parts);raw=f.read_bytes();v=run(['inspect-archive',f,'--rules',rule],2 if failed else 0,True);r=next(r for r in v['Rules']if r['Rule']==rule);assert len(v['Rules'])==21 and len(v['NotImplementedRules'])==2 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and v['Usage']['ImageParts']==0 and f.read_bytes()==raw
  if failed:assert r['Status']=='Failed'
  elif rule=='IMAGE_RESOURCE_REG':assert sorted(i['Actual']for i in r['Issues'])==sorted(id+':'+str(n)for id,n in shared_oracle(parts).items())
  return f,v

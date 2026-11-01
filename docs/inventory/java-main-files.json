@@ -16826,9 +16826,37 @@
           "name": "ImageInterpolateRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -16967,9 +16995,37 @@
           "name": "PageBlockDepthRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -17144,9 +17200,37 @@
           "name": "TextHScaleRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -17161,9 +17245,37 @@
           "name": "TextSizeRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment104: bounded default physical-page declaration diagnostics using pinned predicates plus explicitly adapted Content/Layer/PageBlock traversal and pinned direct Page objects. Templates/Composite/annotations are not expanded. Malformed/nonfinite CTM and unknown containers fail rather than silent skip; local attributes are not effective rendering/schema/OFD-A validity. docs/INCREMENT-104.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFourthTests.cs",
+          "test_functions": [
+            "Standard",
+            "HScale",
+            "Declarations",
+            "Depth",
+            "BadPages",
+            "Opaque",
+            "Aliases",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_page_probe.py",
+          "test_functions": [
+            "oracle",
+            "local_nodes",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
     },
     {
       "module": "ofdrw-archive",
