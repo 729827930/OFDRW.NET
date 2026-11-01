@@ -8,7 +8,7 @@ internal static class ArchiveCommands
     public static int Run(string[] args)
     {
         if(args.Length is not(2 or 4)||args.Length==4&&args[2]!="--rules")
-            throw new ArgumentException("inspect-archive input.ofd [--rules DOC_TYPE,SINGLE_DOC,...] (13-rule bounded subset only)");
+            throw new ArgumentException($"inspect-archive input.ofd [--rules DOC_TYPE,SINGLE_DOC,...] ({OfdArchivePreflight.SupportedRules.Count}-rule bounded subset only; signed input requires --rules SIGNATURE)");
         var rules=args.Length==4?args[3].Split(','):null;
         var report=OfdArchivePreflight.Check(args[1],rules);
         var text=JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true,MaxDepth=16,Converters={new JsonStringEnumConverter()}});

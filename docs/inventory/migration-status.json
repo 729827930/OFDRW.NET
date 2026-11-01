@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment101:16/23 pinned default rules in bounded read-only scopes; fixed PublicRes container warnings and lexical common-image references across logical physical pages added;7 deferred. Recommendation heuristic is not actual placement/visibility, full OFD-A, conversion or cryptographic verification."
+      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification."
     }
   },
   "files": {
@@ -8807,6 +8807,36 @@
         }
       ],
       "evidence_scope": "Pinned MIT source predicates and explicit stricter safety differences; independent ZIP/XML/Pillow/pypdf actual-paint geometry and Chinese PDF/native/merge acceptance, not execution of Java rule or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/SignatureRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight"
+      ],
+      "notes": "Increment102: bounded default-body signature index ID/Sign/Seal presence ERROR under explicit SIGNATURE-only selection. Existing strict128-entry NCName/shape/type parser and shared XML/reference/issue budgets; never follows entry BaseLoc, SignedInfo, SignedValue, certificate, seal, digest or key data. Default/mixed archive selection still rejects signed declarations; empty list is not an authenticity verdict. Stricter malformed/missing input behavior and full crypto/conversion/API parity pending. docs/INCREMENT-102.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredSecondTests.cs",
+          "test_functions": [
+            "Selection",
+            "Types",
+            "Opaque",
+            "BadParts",
+            "Identity",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_signature_probe.py",
+          "test_functions": [
+            "oracle",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT SignatureRule/Reader/SigType source plus independent synthetic index ZIP/XML oracle, actual clean CLI, opaque CRC and Chinese PDF/control/refusal evidence; not real signature verification, payload inspection or execution of Java rule."
     }
   }
 }

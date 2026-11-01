@@ -1,0 +1,22 @@
+{
+  "source.ofd": {
+    "bytes": 151615,
+    "sha256": "b49eb09cf77bcc3aa2ce95d6159becacbbbabfacdd8d0a13a182c0c66a19923a"
+  },
+  "source.pdf": {
+    "bytes": 39257,
+    "sha256": "e638a2f7c25189ea7423baba9a51b0a7f008f3631ae70c524dc0c6c4c54c0519"
+  },
+  "declarations-only.ofd": {
+    "bytes": 152055,
+    "sha256": "36c2961a3c554f302d096cb98d89644bf76bae372328aa3e4925a51e4fb93ae7"
+  },
+  "empty-index.ofd": {
+    "bytes": 151914,
+    "sha256": "c57b789bd94ee31f66b0e09006bcc4eb7560caed5e873839b6be6eb2e55344b3"
+  },
+  "selected-report.json": {
+    "bytes": 5416,
+    "sha256": "6bbe5caa38c12e5791ba00fcab04b9ed6593a0099ad6e2c79714a79d791c4b0e"
+  }
+}

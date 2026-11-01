@@ -17062,9 +17062,34 @@
           "name": "SignatureRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment102: bounded default-body signature index ID/Sign/Seal presence ERROR under explicit SIGNATURE-only selection. Existing strict128-entry NCName/shape/type parser and shared XML/reference/issue budgets; never follows entry BaseLoc, SignedInfo, SignedValue, certificate, seal, digest or key data. Default/mixed archive selection still rejects signed declarations; empty list is not an authenticity verdict. Stricter malformed/missing input behavior and full crypto/conversion/API parity pending. docs/INCREMENT-102.md.",
+      "target_symbols": [
+        "OfdArchivePreflight"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredSecondTests.cs",
+          "test_functions": [
+            "Selection",
+            "Types",
+            "Opaque",
+            "BadParts",
+            "Identity",
+            "Budgets"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_signature_probe.py",
+          "test_functions": [
+            "oracle",
+            "inspect",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT SignatureRule/Reader/SigType source plus independent synthetic index ZIP/XML oracle, actual clean CLI, opaque CRC and Chinese PDF/control/refusal evidence; not real signature verification, payload inspection or execution of Java rule."
     },
     {
       "module": "ofdrw-archive",

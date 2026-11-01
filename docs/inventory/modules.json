@@ -250,10 +250,10 @@
       "test_java_files": 7,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Increment101:16/23 pinned default rules in bounded read-only scopes; fixed PublicRes container warnings and lexical common-image references across logical physical pages added;7 deferred. Recommendation heuristic is not actual placement/visibility, full OFD-A, conversion or cryptographic verification.",
+      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification.",
       "file_status_counts": {
-        "Pending": 32,
-        "Partial": 19,
+        "Pending": 31,
+        "Partial": 20,
         "Complete": 0
       },
       "direct_internal_dependencies": [

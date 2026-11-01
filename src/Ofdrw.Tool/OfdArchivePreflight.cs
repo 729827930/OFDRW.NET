@@ -40,9 +40,10 @@ public static class OfdArchivePreflight
         ("ANNOTATION", "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening"),
         ("IMAGE_EXTENSION", "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access"),
         ("RESOURCE_PLACEMENT", "Fixed PublicRes.xml beside default DocRoot: direct MultiMedias/CompositeGraphicUnits/DrawParams container presence WARN; no declared alternate PublicRes or PageRes placement check"),
-        ("IMAGE_RESOURCE_REG", "Physical default page XML ImageObject ResourceID lexical references on at least two logical pages plus common Image metadata WARN; not actual placement/visibility/template/Composite/PageRes validation")
+        ("IMAGE_RESOURCE_REG", "Physical default page XML ImageObject ResourceID lexical references on at least two logical pages plus common Image metadata WARN; not actual placement/visibility/template/Composite/PageRes validation"),
+        ("SIGNATURE", "Default DocBody signature-index IDs/Sign/Seal declarations only; signed inputs admitted only for explicit SIGNATURE-only selection; no entry target, SignedValue, certificate, digest, verification, removal or repair")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","IMAGE_INTERPOLATE","TEXT_SIZE"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -57,7 +58,7 @@ public static class OfdArchivePreflight
         if(requested is not null)
         {if(requested.Count<1||requested.Count>Implemented.Length)throw new ArgumentOutOfRangeException(nameof(requested));foreach(var id in requested)if(id is null||!Implemented.Any(r=>r.Id==id)||!selected.Add(id))throw new ArgumentException("Unknown, duplicate or non-exact archive rule.",nameof(requested));}
         var root=c.Xml("OFD.xml","OFD");var bodies=root.Elements(OfdXml.Namespace+"DocBody").ToArray();if(bodies.Length is <1 or >64)throw new InvalidDataException("Archive preflight requires1..64 declared document bodies.");
-        if(bodies.Any(b=>b.Elements().Any(e=>e.Name.LocalName=="Signatures")))throw new NotSupportedException("This archive subset does not inspect signed input or its signature payloads.");
+        if(bodies.Any(b=>b.Elements().Any(e=>e.Name.LocalName=="Signatures"))&&!(requested is not null&&selected.SetEquals(["SIGNATURE"])))throw new NotSupportedException("Signed input is admitted only for explicit SIGNATURE-only index diagnostics; other archive scopes do not inspect signed input or payloads.");
         var results=new List<ArchiveRuleResult>();
         foreach(var rule in Implemented.OrderBy(r=>r.Id,StringComparer.Ordinal))
         {
@@ -69,6 +70,13 @@ public static class OfdArchivePreflight
             {
                 switch(rule.Id)
                 {
+                    case "SIGNATURE":
+                        var pointer=c.One(bodies[0],"Signatures");if(pointer is null)break;
+                        var signPart=c.Resolve("",c.Location(pointer));
+                        var signIndex=OfdSignatureIndex.Parse(c.Xml(signPart,"Signatures"),128);
+                        foreach(var signature in signIndex.Entries)
+                        {c.Reference();Issue(ArchiveIssueSeverity.Error,"Unverified "+signature.Type+" declaration (ID="+signature.Id+") is present; archival handling requires explicit separate processing. No signature/appearance is verified, removed or modified.",signPart,signature.Type.ToString(),"no signature/seal declarations; no authenticity verdict");}
+                        break;
                     case "DOC_TYPE":
                         var type=(string?)root.Attribute("DocType");if(type!="OFD-A")Issue(ArchiveIssueSeverity.Error,"Declared DocType must be exactly OFD-A.","OFD.xml",type,"OFD-A");break;
                     case "SINGLE_DOC":
