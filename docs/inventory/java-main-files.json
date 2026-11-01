@@ -16508,9 +16508,39 @@
           "name": "ClipAreaRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "notes": "Increment105: standard physical object/PageBlock Clips/Clip/Area rectangular filled Path, translation-only local CTMs; individual zero width/height WARN. No effective union/intersection/visibility/redundancy verdict, no direct synthetic ClipArea selector equivalence, repair, templates/Composite/annotation expansion or general clipping validity. See docs/INCREMENT-105.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFifthTests.cs",
+          "test_functions": [
+            "Local",
+            "External",
+            "Opaque",
+            "Missing",
+            "Budgets",
+            "Rectangles",
+            "Degenerate",
+            "Unsupported",
+            "ClipBudgets",
+            "Signed"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_reference_clip_probe.py",
+          "test_functions": [
+            "check",
+            "clipped",
+            "resource_parts",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java selectors plus Core resource/clip structure read; explicit safety/structural adaptation. Independent Python ZIP/XML/geometry and Chinese PDF/native/editmerge evidence required, not full OFD-A or complete Java API parity."
     },
     {
       "module": "ofdrw-archive",
@@ -16689,9 +16719,39 @@
           "name": "ExternalResourceRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "notes": "Increment105: explicitly adapted recognized default metadata ST_Loc references, lexical URI/drive/UNC/root-escape checks before normalization; local document/common/page resource XML only; no binary, attachment, template, Composite or annotation target expansion and no all-XML regex parity. See docs/INCREMENT-105.md.",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFifthTests.cs",
+          "test_functions": [
+            "Local",
+            "External",
+            "Opaque",
+            "Missing",
+            "Budgets",
+            "Rectangles",
+            "Degenerate",
+            "Unsupported",
+            "ClipBudgets",
+            "Signed"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_reference_clip_probe.py",
+          "test_functions": [
+            "check",
+            "clipped",
+            "resource_parts",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java selectors plus Core resource/clip structure read; explicit safety/structural adaptation. Independent Python ZIP/XML/geometry and Chinese PDF/native/editmerge evidence required, not full OFD-A or complete Java API parity."
     },
     {
       "module": "ofdrw-archive",
