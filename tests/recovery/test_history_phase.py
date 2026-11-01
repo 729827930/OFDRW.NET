@@ -54,6 +54,11 @@ class HistoryLifecycle(unittest.TestCase):
         ref=phase.run(self.S,self.plan);self.put(self.C/'delivery/history-retirement-review.json',dict(passed=True,inspection=ref,helperSHA256=phase.cap.rc.digest_file(Path(phase.__file__))));return ref
     def test_whole_small_retirement_requires_exact_approval(self):
         self.approve();r=phase.run(self.S,self.plan,retire=True);self.assertFalse(self.E.exists());self.assertTrue(self.P.exists());v=json.loads(phase.cap.checked(self.S,r).read_text());self.assertTrue(v['passed']);self.assertEqual(1,v['files'])
+    def test_final_phase_preserves_candidate_inputs(self):
+        for src,dest in [(self.C/'point-canonical.json',self.C/'point-delivery.json'),(self.L/'restore-report.json',self.L/'restore-report-final.json'),(self.L/'restore-lifecycle.json',self.L/'restore-lifecycle-final.json')]:dest.write_bytes(src.read_bytes())
+        ref=phase.run(self.S,self.plan,phase_name='final');self.put(self.C/'delivery/history-retirement-review-final.json',dict(passed=True,inspection=ref,helperSHA256=phase.cap.rc.digest_file(Path(phase.__file__))));phase.run(self.S,self.plan,retire=True,phase_name='final');self.assertTrue((self.L/'historical-retirement-final.json').exists());self.assertFalse((self.L/'historical-retirement.json').exists());self.assertTrue((self.C/'point-canonical.json').exists())
+    def test_unknown_phase_refuses_before_any_metadata(self):
+        with self.assertRaises(ValueError):phase.run(self.S,{},phase_name='../other')
     def test_missing_or_wrong_approval_keeps_original(self):
         phase.run(self.S,self.plan)
         with self.assertRaises(FileNotFoundError):phase.run(self.S,self.plan,retire=True)

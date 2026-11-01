@@ -51,7 +51,9 @@ def inventory(rootfd,index,links):
 
 def state_digest(state):return hashlib.sha256(json.dumps(state,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
-def run(store,plan,*,retire=False):
+def run(store,plan,*,retire=False,phase_name="candidate"):
+    if phase_name not in ["candidate","final"]:raise ValueError("Unknown explicit history phase")
+    suffix=""if phase_name=="candidate"else"-final"
     store=Path(store).resolve(strict=True);batch=plan['batch'];run_paths.validate(plan,store,batch);L=Path(plan['paths']['local']);C=Path(plan['paths']['checkpoint'])
     def metadata(parent,identity,name):
         fd=os.open(parent,fd_tree.FLAGS)
@@ -61,7 +63,7 @@ def run(store,plan,*,retire=False):
             if cap.directory_identity(parent)!=tuple(identity):raise ValueError('Metadata parent detached')
             return json.loads(raw,object_pairs_hook=cr.rc.no_duplicates),dict(path=(parent/name).relative_to(store).as_posix(),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
         finally:os.close(fd)
-    point,pointref=metadata(C,plan['identities']['checkpoint'],'point-canonical.json');life,_=metadata(L,plan['identities']['local'],'restore-lifecycle.json');report,_=metadata(L,plan['identities']['local'],'restore-report.json');source=point['source']
+    point,pointref=metadata(C,plan['identities']['checkpoint'],'point-canonical.json'if phase_name=='candidate'else'point-delivery.json');life,_=metadata(L,plan['identities']['local'],('restore-lifecycle'+suffix+'.json'));report,_=metadata(L,plan['identities']['local'],('restore-report'+suffix+'.json'));source=point['source']
     if life.get('phase')!='full-restore-closed-before-SDK'or life.get('allManagedConsumersClosed')is not True or life.get('SDKConsumersStarted')is not False:raise ValueError('Unclosed or already consumed restore phase')
     if not life['createdByClosedManagedRestore']or not life['allHandlesClosed']or life['source']!=source or not report['integrityVerified']or report['commit']!=source['commit']or report['trackedFiles']!=source['trackedFiles']or not report['allOriginalLogicalBytesActuallyMaterialized']or report['originalDiskArchiveFallback']:raise ValueError('Incomplete original fresh restore')
     H=Path(plan['paths']['functional']);P=H/'project';A=P/'artifacts';E=A/'samples'
@@ -104,12 +106,12 @@ def run(store,plan,*,retire=False):
                 json.dump(value,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno());named=os.stat(name,dir_fd=lfd,follow_symlinks=False)
                 if(named.st_dev,named.st_ino)!=(os.fstat(f.fileno()).st_dev,os.fstat(f.fileno()).st_ino):raise ValueError('History proof substituted')
             os.fsync(lfd);raw=(json.dumps(value,indent=2)+'\n').encode();return dict(path=(L/name).relative_to(store).as_posix(),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
-        evidence=dict(passed=True,point=pointref,source=source,root=str(E),rootIdentity=life['historicalRootIdentity'],parentIdentity=life['artifactsIdentity'],files=len(index),rawBytes=sum(v['bytes']for v in index.values()),directories=len(states[1]),fullOriginalBytesAndPathSetsActuallyChecked=True,sharedGroupsVerified=len(groups),stateDigest=digest,currentSourceActuallyChecked=actualsource,closedRestoreLifecycle=metadata(L,plan['identities']['local'],'restore-lifecycle.json')[1],allManagedConsumersClosed=life['allManagedConsumersClosed'],noSDKOrNativeCaptureStarted=not life['SDKConsumersStarted'],helperSHA256=cap.rc.digest_file(Path(__file__).resolve()))
-        if not retire:return write('historical-inspection.json',evidence)
-        prior,inspection=metadata(L,plan['identities']['local'],'historical-inspection.json');approval,approvalref=metadata(C,plan['identities']['checkpoint'],'delivery/history-retirement-review.json')
+        evidence=dict(passed=True,point=pointref,source=source,root=str(E),rootIdentity=life['historicalRootIdentity'],parentIdentity=life['artifactsIdentity'],files=len(index),rawBytes=sum(v['bytes']for v in index.values()),directories=len(states[1]),fullOriginalBytesAndPathSetsActuallyChecked=True,sharedGroupsVerified=len(groups),stateDigest=digest,currentSourceActuallyChecked=actualsource,closedRestoreLifecycle=metadata(L,plan['identities']['local'],('restore-lifecycle'+suffix+'.json'))[1],allManagedConsumersClosed=life['allManagedConsumersClosed'],noSDKOrNativeCaptureStarted=not life['SDKConsumersStarted'],helperSHA256=cap.rc.digest_file(Path(__file__).resolve()))
+        if not retire:return write(('historical-inspection'+suffix+'.json'),evidence)
+        prior,inspection=metadata(L,plan['identities']['local'],('historical-inspection'+suffix+'.json'));approval,approvalref=metadata(C,plan['identities']['checkpoint'],'delivery/history-retirement-review'+suffix+'.json')
         if prior!=evidence or not approval['passed']or approval['inspection']!=inspection or approval['helperSHA256']!=evidence['helperSHA256']:raise ValueError('Missing exact independent history approval')
-        guardref=write('historical-retirement-guard.json',dict(evidence,inspection=inspection,independentReview=approvalref))
-        stable();resultfd=os.open('historical-retirement.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=lfd);result=stack.enter_context(os.fdopen(resultfd,'w'));resultid=(os.fstat(resultfd).st_dev,os.fstat(resultfd).st_ino)
+        guardref=write(('historical-retirement-guard'+suffix+'.json'),dict(evidence,inspection=inspection,independentReview=approvalref))
+        stable();resultfd=os.open(('historical-retirement'+suffix+'.json'),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=lfd);result=stack.enter_context(os.fdopen(resultfd,'w'));resultid=(os.fstat(resultfd).st_dev,os.fstat(resultfd).st_ino)
         qname='retire-history-'+str(batch)+'-'+uuid.uuid4().hex
         json.dump(dict(passed=False,stage='before-quarantine',inspection=inspection,quarantine=qname,inspectBeforeRetry=True),result);result.write('\n');result.flush();os.fsync(resultfd);reserved=fd_tree.signature(os.fstat(resultfd))
         def survivors_live():
@@ -117,11 +119,11 @@ def run(store,plan,*,retire=False):
             if cap.directory_identity(L)!=lid or fd_tree.identity(lfd)!=lid:raise ValueError('History proof root changed')
             for parent in [H,P,A]:
                 if list(cap.directory_identity(parent))!=bindings[parent]or list(fd_tree.identity(fds[parent]))!=bindings[parent]:raise ValueError('History ancestor changed')
-            named=os.stat('historical-retirement.json',dir_fd=lfd,follow_symlinks=False)
+            named=os.stat(('historical-retirement'+suffix+'.json'),dir_fd=lfd,follow_symlinks=False)
             if not stat.S_ISREG(named.st_mode)or named.st_nlink!=1 or fd_tree.signature(named)!=reserved or fd_tree.signature(os.fstat(resultfd))!=reserved:raise ValueError('Reserved history result changed before deletion')
-            guard,ref=metadata(L,plan['identities']['local'],'historical-retirement-guard.json')
+            guard,ref=metadata(L,plan['identities']['local'],('historical-retirement-guard'+suffix+'.json'))
             if ref!=guardref or guard['inspection']!=inspection:raise ValueError('Durable history guard changed')
-            _,ref=metadata(L,plan['identities']['local'],'historical-inspection.json')
+            _,ref=metadata(L,plan['identities']['local'],('historical-inspection'+suffix+'.json'))
             if ref!=inspection:raise ValueError('Approved history inspection changed')
         if inventory(fds[E],index,links)!=states:raise ValueError('History changed after durable guard')
         stable();survivors_live();actual_again=source_checked()
@@ -143,8 +145,8 @@ def run(store,plan,*,retire=False):
             if list(cap.directory_identity(parent))!=bindings[parent]or list(fd_tree.identity(fds[parent]))!=bindings[parent]:raise ValueError('Surviving history parent changed')
         if cap.directory_identity(L)!=lid or fd_tree.identity(lfd)!=lid:raise ValueError('History result root changed')
         os.rmdir(qname,dir_fd=fds[A]);os.fsync(fds[A]);after=shutil.disk_usage(store).free
-        named=os.stat('historical-retirement.json',dir_fd=lfd,follow_symlinks=False)
+        named=os.stat(('historical-retirement'+suffix+'.json'),dir_fd=lfd,follow_symlinks=False)
         if not stat.S_ISREG(named.st_mode)or named.st_nlink!=1 or(named.st_dev,named.st_ino)!=resultid:raise ValueError('History result replaced')
         value=dict(passed=True,inspection=inspection,guard=guardref,source=source,root=str(E),rootIdentity=life['historicalRootIdentity'],all32893PathsActuallyReconstructedAndReleased=len(index)==32893,files=len(index),actualScopedPersistentFreeIncreaseBytes=after-before,freeBefore=before,freeAfter=after,allHandlesClosed=True,providersSourceTrackedSamplesAndFrozenPhysicalAssetsUntouched=True)
         result.seek(0);result.truncate();json.dump(value,result,indent=2);result.write('\n');result.flush();os.fsync(resultfd);os.fsync(lfd)
-        return dict(path=(L/'historical-retirement.json').relative_to(store).as_posix(),bytes=len((json.dumps(value,indent=2)+'\n').encode()),sha256=hashlib.sha256((json.dumps(value,indent=2)+'\n').encode()).hexdigest())
+        return dict(path=(L/('historical-retirement'+suffix+'.json')).relative_to(store).as_posix(),bytes=len((json.dumps(value,indent=2)+'\n').encode()),sha256=hashlib.sha256((json.dumps(value,indent=2)+'\n').encode()).hexdigest())
