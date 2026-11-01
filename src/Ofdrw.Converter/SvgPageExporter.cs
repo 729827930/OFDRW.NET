@@ -21,6 +21,8 @@ public static class SvgPageExporter
 {
     public static byte[] Build(OfdReader reader,int pageNumber,SvgPageOptions? options=null)
     {ArgumentNullException.ThrowIfNull(reader);return new Export(reader,options??new()).Build(pageNumber);}
+    internal static byte[] BuildWithinBudget(OfdReader reader,int pageNumber,SvgPageOptions options,Action<long> charge)
+    {ArgumentNullException.ThrowIfNull(reader);return new Export(reader,options,charge).Build(pageNumber);}
     public static void Write(OfdReader reader,int pageNumber,Stream target,SvgPageOptions? options=null)
     {ArgumentNullException.ThrowIfNull(target);var data=Build(reader,pageNumber,options);target.Write(data);}
     public static void Write(OfdReader reader,int pageNumber,string path,SvgPageOptions? options=null)
@@ -32,14 +34,14 @@ public static class SvgPageExporter
     private sealed class Export
     {
         private static readonly XNamespace Ns="http://www.w3.org/2000/svg",Xlink="http://www.w3.org/1999/xlink";
-        private readonly OfdReader reader;private readonly SvgPageOptions options;
+        private readonly OfdReader reader;private readonly SvgPageOptions options;private readonly Action<long>? aggregateCharge;
         private readonly XElement defs=new(Ns+"defs");private readonly PdfFonts fonts;
         private sealed record GlyphDefinition(string Id,double Left,double Top,double Right,double Bottom);
         private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
         private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId;
-        internal Export(OfdReader reader,SvgPageOptions options){this.reader=reader;this.options=options;fonts=new(new PdfFile(),Charge);}
-        private void Charge(long n){if(n<0||n>64L*1024*1024-work)throw new InvalidDataException("SVG work budget exceeded.");work+=n;}
+        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge);}
+        private void Charge(long n){if(n<0||n>64L*1024*1024-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
         private XElement E(string name,params object[] content)
         {if(++nodes>200000)throw new InvalidDataException("SVG element budget exceeded.");Charge(1);return new(Ns+name,content);}
         private string Id()=>"ofd"+(++nextId).ToString(CultureInfo.InvariantCulture);

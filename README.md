@@ -371,3 +371,5 @@ Increment 89 adds bounded optional document classification (`DocUsage`) through 
 Whole ZIP payload verification (including unused resources): `Ofdrw.Cli verify-package input.ofd`. See [the exact scope and commands](docs/package-integrity.md); CRC/SHA are not OFD conformance or cryptographic verification.
 
 PDF ordered page export: `Ofdrw.Cli convert-pdf input.ofd new.pdf --pages 4,2,1,4`; explicit `--document N` for multiple documents. See [scope and navigation policy](docs/INCREMENT-108.md) and [Chinese commands](samples/documents/pdf-page-selection/README.md).
+
+Offline static HTML preview is now available through `export-html`; see [scope, limits and verification](docs/INCREMENT-109.md) and [Chinese sample commands](samples/documents/offline-html/README.md). This bounded SVG-image preview has no HTML text selection or interactive navigation.

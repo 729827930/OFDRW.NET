@@ -13054,9 +13054,30 @@
           "name": "TextCodePoint"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/HtmlExporter.cs",
+      "notes": "Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "target_symbols": [
+        "HtmlExporter.Build",
+        "HtmlExporter.Write",
+        "HtmlExportOptions"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredNinthTests.cs",
+          "test_functions": [
+            "Order",
+            "Bounds",
+            "Content",
+            "Restrictions"
+          ]
+        },
+        {
+          "path": "tests/reference/html_preview_probe.py",
+          "test_functions": []
+        }
+      ],
+      "evidence_scope": "Bounded HTML integration adaptation; independent parser/browser checks distinguish integration from absolute SVG/native/PDF parity. All old failures and platform limits remain."
     },
     {
       "module": "ofdrw-converter",
@@ -13701,9 +13722,30 @@
           "name": "HTMLExporter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/HtmlExporter.cs",
+      "notes": "Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "target_symbols": [
+        "HtmlExporter.Build",
+        "HtmlExporter.Write",
+        "HtmlExportOptions"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredNinthTests.cs",
+          "test_functions": [
+            "Order",
+            "Bounds",
+            "Content",
+            "Restrictions"
+          ]
+        },
+        {
+          "path": "tests/reference/html_preview_probe.py",
+          "test_functions": []
+        }
+      ],
+      "evidence_scope": "Bounded HTML integration adaptation; independent parser/browser checks distinguish integration from absolute SVG/native/PDF parity. All old failures and platform limits remain."
     },
     {
       "module": "ofdrw-converter",
