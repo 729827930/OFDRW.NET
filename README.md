@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-第102批补齐[隔离的签名列表声明诊断与中文样例](samples/documents/archive-signature-declarations/README.md)：仅显式SIGNATURE单规则读索引，其他带签输入仍拒绝，始终NOT_VERIFIED。当前17/23有界规则，非完整OFD-A或验签。14模块0完整/9部分/5待做，570源码映射195部分/375待做，不是功能完成率。见[范围与验收边界](docs/INCREMENT-102.md)。
+第103批先解决[恢复峰值与原生快照路径安全](docs/INCREMENT-103.md)：实际保全并还原测试临时数据后退役，目录与文件FD绑定，正式发布验收不减。归档仍17/23有界规则，SIGNATURE-only只是索引声明诊断且始终NOT_VERIFIED。14模块0完整/9部分/5待做，570源码映射195部分/375待做，不是功能完成率。
 
 第九十九批增加[注释／顶层大纲归档检查和真实中文样例](samples/documents/archive-structure/README.md)，修复声明资源XML非.xml后缀的预检缺口；当前13/23默认规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射191部分/379待做，不是功能完成率。见[精确范围](docs/INCREMENT-99.md)。
 

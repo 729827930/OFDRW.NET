@@ -114,27 +114,45 @@ def capture(store,point,roots,directory):
     with(directory/'receipt.json').open('x')as f:json.dump(receipt,f,indent=2);f.write('\n')
     return receipt
 
-def restore(store,point,manifest_digest,output):
-    store=Path(store).resolve(strict=True);output=Path(output).absolute();rc.digest(manifest_digest);rc.require(not output.exists()and not output.is_symlink(),'Exclusive native snapshot output');parent_id=cap.directory_identity(output.parent);m,catalog=cr.load_point(store,point)
-    with cap.Store(store,catalog)as resolver:
-        _,_,objects,object_refs,_=cr.validate_point(store,point,resolver);rc.require(manifest_digest in resolver.objects and resolver.objects[manifest_digest]['bytes']<=cap.METADATA,'Absent/oversized native manifest')
-        with resolver.direct(manifest_digest)as f:raw=b''.join(iter(lambda:f.read(M),b''))
-        manifest=json.loads(raw,object_pairs_hook=rc.no_duplicates);total=validate_manifest(manifest,objects,resolver.objects);directories={'.'};allocation=0
-        for e in manifest['files']:
-            allocation+=(e['bytes']+4095)//4096*4096
-            for p in(Path(e['root'])/e['path']).parents:directories.add(str(p));rc.require(len(directories)<=65536,'Native snapshot directory budget')
-        allocation+=4096*len(directories);rc.require(shutil.disk_usage(output.parent).free>allocation+128*M,'Native snapshot allocation/reserve precharge');rc.require(not output.exists()and not output.is_symlink()and cap.directory_identity(output.parent)==parent_id,'Native snapshot output/parent changed');output.mkdir();first={}
-        with cr.ObjectReader(resolver,object_refs,objects)as reader:
+def restore(store,point,manifest_digest,output,*,expected_parent_identity=None):
+    from contextlib import ExitStack
+    import fd_tree
+    store=Path(store).resolve(strict=True);output=Path(output).absolute();rc.digest(manifest_digest);parent_id=cap.directory_identity(output.parent)
+    rc.require(expected_parent_identity is None or tuple(expected_parent_identity)==parent_id,'Native parent differs from caller binding')
+    with ExitStack()as scope:
+        pfd=os.open(output.parent,fd_tree.FLAGS);scope.callback(os.close,pfd);rc.require(fd_tree.identity(pfd)==parent_id,'Native opened parent changed');ofd=None;oid=None
+        def stable():
+            rc.require(cap.directory_identity(output.parent)==parent_id==fd_tree.identity(pfd),'Native parent binding changed')
+            if ofd is not None:
+                n=os.stat(output.name,dir_fd=pfd,follow_symlinks=False);rc.require(stat.S_ISDIR(n.st_mode)and(n.st_dev,n.st_ino)==oid==fd_tree.identity(ofd),'Native output binding changed')
+        stable();rc.require(not output.exists()and not output.is_symlink(),'Exclusive native snapshot output');m,catalog=cr.load_point(store,point)
+        with cap.Store(store,catalog)as resolver:
+            _,_,objects,object_refs,_=cr.validate_point(store,point,resolver);rc.require(manifest_digest in resolver.objects and resolver.objects[manifest_digest]['bytes']<=cap.METADATA,'Absent/oversized native manifest')
+            with resolver.direct(manifest_digest)as f:raw=b''.join(iter(lambda:f.read(M),b''))
+            manifest=json.loads(raw,object_pairs_hook=rc.no_duplicates);total=validate_manifest(manifest,objects,resolver.objects);directories={'.'};allocation=0
             for e in manifest['files']:
-                if e['sha256']in first:data=rc.file_path(output,first[e['sha256']]).read_bytes()
-                elif e['kind']=='frozen':data=reader.read(e['sha256'])
-                else:
-                    with resolver.direct(e['sha256'])as f:data=b''.join(iter(lambda:f.read(M),b''))
-                rc.require(len(data)==e['bytes']and hashlib.sha256(data).hexdigest()==e['sha256'],'Native payload bytes mismatch');rel=e['root']+'/'+e['path'];target=output/rc.relative(rel);target.parent.mkdir(parents=True,exist_ok=True)
-                with os.fdopen(os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL,e['mode']),'wb')as f:f.write(data)
-                os.utime(target,ns=(e['mtimeNS'],e['mtimeNS']));s=target.lstat();rc.require(stat.S_ISREG(s.st_mode)and s.st_nlink==1 and s.st_size==e['bytes']and rc.digest_file(target)==e['sha256']and s.st_mtime_ns==e['mtimeNS']and stat.S_IMODE(s.st_mode)&0o700==e['mode']&0o700,'Actual native snapshot bytes/owner-mode/time mismatch');first.setdefault(e['sha256'],rel);rc.require(shutil.disk_usage(output).free>128*M,'Native snapshot reserve crossed')
-        work=resolver.work
-    return dict(passed=True,filesActuallyRehydrated=len(manifest['files']),rawBytes=total,allOriginalBytesSizesSHA256CRCsVerified=True,allOriginalMtimeAndOwnerRWXVerified=True,physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),encodedViewReadWorkBytes=work,originalDiskArchiveFallback=False,outputAllocationPrechargeBytes=allocation,allHandlesClosed=True)
+                allocation+=(e['bytes']+4095)//4096*4096
+                for path in(Path(e['root'])/e['path']).parents:directories.add(str(path));rc.require(len(directories)<=65536,'Native snapshot directory budget')
+            allocation+=4096*len(directories);stable();rc.require(shutil.disk_usage(output.parent).free>allocation+128*M,'Native snapshot allocation/reserve precharge');rc.require(not output.exists()and not output.is_symlink(),'Native output changed');os.mkdir(output.name,0o700,dir_fd=pfd);ofd=os.open(output.name,fd_tree.FLAGS,dir_fd=pfd);scope.callback(os.close,ofd);oid=fd_tree.identity(ofd);stable();first={};known={}
+            with cr.ObjectReader(resolver,object_refs,objects)as reader:
+                for e in manifest['files']:
+                    stable()
+                    if e['sha256']in first:
+                        rel,saved=first[e['sha256']];data,_=fd_tree.read_owned(ofd,rel,expected=saved,known=known)
+                    elif e['kind']=='frozen':data=reader.read(e['sha256'])
+                    else:
+                        with resolver.direct(e['sha256'])as f:data=b''.join(iter(lambda:f.read(M),b''))
+                    rc.require(len(data)==e['bytes']and hashlib.sha256(data).hexdigest()==e['sha256'],'Native payload bytes mismatch');rel=e['root']+'/'+e['path']
+                    with fd_tree.parent(ofd,rel,create=True,known=known)as(targetfd,name):
+                        fd=os.open(name,os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,e['mode'],dir_fd=targetfd)
+                        try:
+                            with os.fdopen(fd,'r+b',closefd=False)as f:f.write(data);f.flush()
+                            os.fchmod(fd,e['mode']);os.utime(fd,ns=(e['mtimeNS'],e['mtimeNS']));saved=fd_tree.signature(os.fstat(fd));named=os.stat(name,dir_fd=targetfd,follow_symlinks=False);rc.require(stat.S_ISREG(named.st_mode)and fd_tree.signature(named)==saved and saved[2]==e['bytes']and saved[3]==e['mtimeNS']and saved[4]==e['mode']and saved[5]==1,'Native written file identity/metadata mismatch')
+                        finally:os.close(fd)
+                    actual,state=fd_tree.read_owned(ofd,rel,expected=saved,known=known);rc.require(hashlib.sha256(actual).hexdigest()==e['sha256'],'Actual native bytes mismatch');first.setdefault(e['sha256'],(rel,state));stable();rc.require(shutil.disk_usage(output).free>128*M,'Native snapshot reserve crossed')
+            work=resolver.work
+        stable()
+    return dict(passed=True,filesActuallyRehydrated=len(manifest['files']),rawBytes=total,allOriginalBytesSizesSHA256CRCsVerified=True,allOriginalMtimeAndOwnerRWXVerified=True,physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),encodedViewReadWorkBytes=work,originalDiskArchiveFallback=False,outputAllocationPrechargeBytes=allocation,allHandlesClosed=True,outputAndParentFDAnchored=True,outputIdentity=list(oid),parentIdentity=list(parent_id),directoryIdentities={k:list(v)for k,v in known.items()})
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Optimized snapshot verification forbidden')
