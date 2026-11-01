@@ -1,6 +1,6 @@
 # OFDRW.NET
 
-第100批补齐[图像资源自定义扩展的只读诊断与中文样例](samples/documents/archive-image-extensions/README.md)，并以真实完整恢复验证分阶段空间准入；当前14/23默认归档规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射192部分/378待做，不是功能完成率。见[范围与容量边界](docs/INCREMENT-100.md)。
+第101批补齐[公共资源位置与跨页共享图片的只读建议检查及中文样例](samples/documents/archive-shared-images/README.md)。当前16/23有界归档规则，仍非完整OFD-A；跨页图片规则即使已在DocumentRes也会按上游启发式警告。14模块0完整/9部分/5待做，570源码映射194部分/376待做，不是功能完成率。见[范围与验收边界](docs/INCREMENT-101.md)。
 
 第九十九批增加[注释／顶层大纲归档检查和真实中文样例](samples/documents/archive-structure/README.md)，修复声明资源XML非.xml后缀的预检缺口；当前13/23默认规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射191部分/379待做，不是功能完成率。见[精确范围](docs/INCREMENT-99.md)。
 

@@ -7,7 +7,7 @@ import argparse,json,os,hashlib,subprocess,time,zipfile,xml.etree.ElementTree as
 from pypdf import PdfReader
 from PIL import Image
 if not __debug__:raise RuntimeError('Assertions required')
-p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();assert not w.exists();w.mkdir();(w/'clean').mkdir();(w/'empty-path').mkdir();env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');exe=a.published.resolve()/'Ofdrw.Cli';q='{http://www.ofdspec.org/2016}';E.register_namespace('ofd',q[1:-1]);calls=[];start=time.monotonic();report=dict(passed=False,scope='Original8 metadata scenarios under current14rule default; no full OFD-A compliance, full payload validation or cryptographic verification',independentOracle='Python ZIP/ElementTree, pypdf and Pillow; pinned Java inspected, not executed',commands=calls)
+p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();assert not w.exists();w.mkdir();(w/'clean').mkdir();(w/'empty-path').mkdir();env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');exe=a.published.resolve()/'Ofdrw.Cli';q='{http://www.ofdspec.org/2016}';E.register_namespace('ofd',q[1:-1]);calls=[];start=time.monotonic();report=dict(passed=False,scope='Original8 metadata scenarios under explicit legacy14rule selection; no full OFD-A compliance, full payload validation or cryptographic verification',independentOracle='Python ZIP/ElementTree, pypdf and Pillow; pinned Java inspected, not executed',commands=calls)
 def save(name,parts):
  f=w/(name+'.ofd')
  with zipfile.ZipFile(f,'x',zipfile.ZIP_STORED)as z:
@@ -15,6 +15,8 @@ def save(name,parts):
  return f
 
 def run(args,expected=0,parse=False):
+ args=list(args)
+ if args[0]=='inspect-archive'and '--rules'not in args:args+=['--rules','DOC_TYPE,SINGLE_DOC,PERMISSION,EXTENSION,NON_GOTO_ACTION,AUDIO_VIDEO,FONT_SUBSET,ATTACHMENT,IMAGE_FORMAT,COLOR_SPACE,COLOR_PROFILE,OUTLINE_ACTION,ANNOTATION,IMAGE_EXTENSION']
  r=subprocess.run([str(exe),*map(str,args)],cwd=w/'clean',env=env,capture_output=True,timeout=120);i=len(calls);(w/f'call-{i:03}.stdout').write_bytes(r.stdout);(w/f'call-{i:03}.stderr').write_bytes(r.stderr);calls.append(dict(args=list(map(str,args)),exitCode=r.returncode,expected=expected,stdoutSHA256=hashlib.sha256(r.stdout).hexdigest(),stderrSHA256=hashlib.sha256(r.stderr).hexdigest()));assert r.returncode==expected and b'Unhandled exception'not in r.stderr,(args,r.returncode,r.stderr[:1000]);assert expected!=1 or not r.stdout;return json.loads(r.stdout)if parse else r.stdout
 
 def xml(x):return E.tostring(x,encoding='utf-8',xml_declaration=True)
@@ -22,7 +24,7 @@ def change(parts,path,fn):
  v=dict(parts);node=E.fromstring(v[path]);fn(node);v[path]=xml(node);return v
 
 def check(name,parts,violations=(),warnings=(),failed=(),rules=None):
- f=save(name,parts);before=hashlib.sha256(f.read_bytes()).hexdigest();v=run(['inspect-archive',f,*(['--rules',rules]if rules else[])],2 if violations or failed else 0,True);assert not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and len(v['Rules'])==14 and len(v['NotImplementedRules'])==9;states={r['Rule']:r['Status']for r in v['Rules']};assert {k for k,x in states.items()if x=='Violated'}==set(violations)and{k for k,x in states.items()if x=='Warning'}==set(warnings)and{k for k,x in states.items()if x=='Failed'}==set(failed),(name,states);assert v['SelectedRulesPassed']==(not violations and not failed)and v['EvaluationCompleted']==(not failed);assert hashlib.sha256(f.read_bytes()).hexdigest()==before;return f,v
+ f=save(name,parts);before=hashlib.sha256(f.read_bytes()).hexdigest();v=run(['inspect-archive',f,*(['--rules',rules]if rules else[])],2 if violations or failed else 0,True);assert not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and len(v['Rules'])==16 and len(v['NotImplementedRules'])==7;states={r['Rule']:r['Status']for r in v['Rules']};assert {k for k,x in states.items()if x=='Violated'}==set(violations)and{k for k,x in states.items()if x=='Warning'}==set(warnings)and{k for k,x in states.items()if x=='Failed'}==set(failed),(name,states);assert v['SelectedRulesPassed']==(not violations and not failed)and v['EvaluationCompleted']==(not failed);assert hashlib.sha256(f.read_bytes()).hexdigest()==before;return f,v
 try:
  with zipfile.ZipFile(R/'samples/documents/reference-digests/source.ofd')as z:base={n:z.read(n)for n in z.namelist()}
  doc=E.fromstring(base['OFD.xml']).find(q+'DocBody').find(q+'DocRoot').text;parent=str(Path(doc).parent);source=save('source',base);archive=change(base,'OFD.xml',lambda n:n.set('DocType','OFD-A'));archive=change(archive,doc,lambda n:[n.remove(e)for e in list(n)if e.tag==q+'Permissions']);f,v=check('declared-ofd-a',archive);assert v['Usage']['XmlParts']>=2

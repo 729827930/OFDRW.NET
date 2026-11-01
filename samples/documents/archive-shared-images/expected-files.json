@@ -1,0 +1,34 @@
+{
+  "source.ofd": {
+    "bytes": 152451,
+    "sha256": "46529bcc6b049fc47c9de9038e8cb9fe389c8b85065e237276bd70e423e5ead0"
+  },
+  "source.pdf": {
+    "bytes": 39550,
+    "sha256": "0c3edb3385e343a9c3b88c734186fa163ea2f1a058429471ede33bf0a9aa7bf8"
+  },
+  "source-preview.png": {
+    "bytes": 6179,
+    "sha256": "2a608a7dec6c2c7ec6915dcda280236a8ec5b7ae4801d6bcaa87978ad12dc9da"
+  },
+  "declared-ofd-a.ofd": {
+    "bytes": 152187,
+    "sha256": "b4eaa51a81ba523283665c810a7041027cdfd17b6eefd5e0d895522099c9d3db"
+  },
+  "merged.ofd": {
+    "bytes": 102095,
+    "sha256": "14dad7db40b88afeb519b3d270aac9d18209e7499803a99d34890b86afc962c6"
+  },
+  "merged.pdf": {
+    "bytes": 37867,
+    "sha256": "c547a59228dbba13557311d568bcd1b4616c27773f501f79bc9ad755314883e8"
+  },
+  "selected-report.json": {
+    "bytes": 5010,
+    "sha256": "fbee8c1b134545e9b22a633169694ba432f3c5194ed65f52b3f51aa0384c179e"
+  },
+  "partial-report.json": {
+    "bytes": 5303,
+    "sha256": "67ffe549bb2073634ce75c69c07992d0e4885b5c0e42759fb9fe90772fa846e4"
+  }
+}

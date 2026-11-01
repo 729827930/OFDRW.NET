@@ -250,10 +250,10 @@
       "test_java_files": 7,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Increment100:14/23 pinned default rules in bounded read-only metadata scopes, including opaque Image extension diagnosis;9 deferred, no full OFD-A certification/conversion/cryptographic verification.",
+      "notes": "Increment101:16/23 pinned default rules in bounded read-only scopes; fixed PublicRes container warnings and lexical common-image references across logical physical pages added;7 deferred. Recommendation heuristic is not actual placement/visibility, full OFD-A, conversion or cryptographic verification.",
       "file_status_counts": {
-        "Pending": 34,
-        "Partial": 17,
+        "Pending": 32,
+        "Partial": 19,
         "Complete": 0
       },
       "direct_internal_dependencies": [

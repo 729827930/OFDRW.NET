@@ -30,7 +30,7 @@ internal static class HundredthTests
     private static void Direct()
     {
         var resource=E("Res",E("MultiMedias",Media(new XElement(XName.Get("Data","urn:vendor:test"),"中文"),new XElement("NoNamespace"),E("Known"))));
-        var r=Check(Package(resource));Eq(ArchiveRuleStatus.Warning,Rule(r).Status);Eq(2,Rule(r).Issues.Count);Eq(true,r.SelectedRulesPassed);Eq(false,r.FullConformanceChecked);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(14,r.Rules.Count);Eq(9,r.NotImplementedRules.Count);
+        var r=Check(Package(resource));Eq(ArchiveRuleStatus.Warning,Rule(r).Status);Eq(2,Rule(r).Issues.Count);Eq(true,r.SelectedRulesPassed);Eq(false,r.FullConformanceChecked);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(16,r.Rules.Count);Eq(7,r.NotImplementedRules.Count);
         foreach(var type in new[]{"Image","image","IMAGE"}){var media=Media(new XElement("Custom"));media.SetAttributeValue("Type",type);Eq(ArchiveRuleStatus.Warning,Rule(Check(Package(E("Res",E("MultiMedias",media))))).Status);}
         Eq(ArchiveRuleStatus.Passed,Rule(Check(Package(E("Res",E("MultiMedias",Media(E("Known",E("AnotherKnown")))))))).Status);
     }

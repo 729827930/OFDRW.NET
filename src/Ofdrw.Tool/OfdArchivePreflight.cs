@@ -38,9 +38,11 @@ public static class OfdArchivePreflight
         ("COLOR_PROFILE", "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity"),
         ("OUTLINE_ACTION", "Default Document top-level OutlineElem Actions only; nested/page/object actions and Goto targets not checked or executed"),
         ("ANNOTATION", "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening"),
-        ("IMAGE_EXTENSION", "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access")
+        ("IMAGE_EXTENSION", "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access"),
+        ("RESOURCE_PLACEMENT", "Fixed PublicRes.xml beside default DocRoot: direct MultiMedias/CompositeGraphicUnits/DrawParams container presence WARN; no declared alternate PublicRes or PageRes placement check"),
+        ("IMAGE_RESOURCE_REG", "Physical default page XML ImageObject ResourceID lexical references on at least two logical pages plus common Image metadata WARN; not actual placement/visibility/template/Composite/PageRes validation")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -86,6 +88,32 @@ public static class OfdArchivePreflight
                     case "AUDIO_VIDEO":
                         foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
                         {c.Reference();var value=(string?)media.Attribute("Type")??"Image";if(value.Equals("Audio",StringComparison.OrdinalIgnoreCase)||value.Equals("Video",StringComparison.OrdinalIgnoreCase))Issue(ArchiveIssueSeverity.Error,"An audio/video resource is declared; its payload is not opened.",resource.Part,value,"no Audio/Video");else if(!value.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Unknown multimedia Type.");}
+                        break;
+                    case "RESOURCE_PLACEMENT":
+                        var fixedPublic=c.Resolve(PackagePath.Directory(c.DocumentPath()),"PublicRes.xml");
+                        if(c.Parts.Contains(fixedPublic))
+                        {
+                            var publicRoot=c.Xml(fixedPublic,"Res");
+                            foreach(var group in new[]{"MultiMedias","CompositeGraphicUnits","DrawParams"})
+                                if(publicRoot.Elements(OfdXml.Namespace+group).Any())Issue(ArchiveIssueSeverity.Warn,"Fixed PublicRes contains a resource collection recommended for DocumentRes/PageRes; page placement is not checked.",fixedPublic,group,"DocumentRes/PageRes");
+                        }
+                        break;
+                    case "IMAGE_RESOURCE_REG":
+                        var mediaById=new Dictionary<string,(Resource Resource,XElement Media)>(StringComparer.Ordinal);
+                        foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
+                        {c.Reference();mediaById[Context.PositiveId((string?)media.Attribute("ID")).ToString()]=(resource,media);}
+                        var counts=new Dictionary<string,int>(StringComparer.Ordinal);
+                        foreach(var page in c.PageImageReferences())foreach(var id in page)
+                        {c.Reference();counts[id]=counts.GetValueOrDefault(id)+1;}
+                        foreach(var entry in counts.OrderBy(x=>x.Key,StringComparer.Ordinal))
+                        {
+                            if(entry.Value<2||!mediaById.TryGetValue(entry.Key,out var found))continue;
+                            var typeName=(string?)found.Media.Attribute("Type")??"Image";
+                            if(typeName.Equals("Audio",StringComparison.OrdinalIgnoreCase)||typeName.Equals("Video",StringComparison.OrdinalIgnoreCase))continue;
+                            if(!typeName.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Unknown referenced multimedia Type.");
+                            var file=c.One(found.Media,"MediaFile");var location=file is null?null:c.Resolve(found.Resource.Base,c.Location(file));
+                            Issue(ArchiveIssueSeverity.Warn,"Common Image metadata is referenced from multiple logical pages; pinned rule recommends DocumentRes without checking actual placement.",location,entry.Key+":"+entry.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),"DocumentRes recommendation only");
+                        }
                         break;
                     case "IMAGE_EXTENSION":
                         foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
@@ -238,8 +266,28 @@ public static class OfdArchivePreflight
             {Reference();if(row.Name!=OfdXml.Namespace+"Page")throw new NotSupportedException("Unknown annotation index child.");var id=PageId((string?)row.Attribute("PageID"));if(!knownPages.Contains(id)||!usedPages.Add(id))throw new InvalidDataException("Annotation page ID is missing from document or duplicated.");var file=One(row,"FileLoc")??throw new InvalidDataException("Missing annotation FileLoc.");var part=Resolve(PackagePath.Directory(indexPart),Location(file));if(!parts.Add(part))throw new NotSupportedException("Shared annotation part across page references is outside this subset.");result.Add(new(part,Xml(part,"PageAnnot")));}
             return annotationParts=Array.AsReadOnly(result.ToArray());
         }
-        private static OfdId PageId(string? value)
-        {try{return OfdId.Parse(value??"");}catch(Exception e)when(e is FormatException or OverflowException or ArgumentException){throw new InvalidDataException("Annotation association requires a positive uint page ID.",e);}}
+        internal static OfdId PositiveId(string? value)
+        {try{return OfdId.Parse(value??"");}catch(Exception e)when(e is FormatException or OverflowException or ArgumentException){throw new InvalidDataException("Archive association requires a positive uint ID.",e);}}
+        private static OfdId PageId(string? value)=>PositiveId(value);
+        internal IReadOnlyList<IReadOnlyCollection<string>> PageImageReferences()
+        {
+            var pages=One(Document(),"Pages");if(pages is null)return Array.Empty<IReadOnlyCollection<string>>();
+            var result=new List<IReadOnlyCollection<string>>();var ids=new HashSet<OfdId>();var projections=new Dictionary<string,IReadOnlyCollection<string>>(StringComparer.Ordinal);
+            foreach(var page in pages.Elements())
+            {
+                Reference();if(page.Name!=OfdXml.Namespace+"Page"||!ids.Add(PositiveId((string?)page.Attribute("ID"))))throw new InvalidDataException("Invalid or duplicate declared page identity.");
+                var raw=(string?)page.Attribute("BaseLoc")??throw new InvalidDataException("Missing page BaseLoc.");var part=Resolve(PackagePath.Directory(DocumentPath()),raw);
+                if(!projections.TryGetValue(part,out var projection))
+                {
+                    var root=Xml(part,"Page");var found=new HashSet<string>(StringComparer.Ordinal);
+                    foreach(var element in root.Descendants())if(element.Name==OfdXml.Namespace+"ImageObject"&&element.Attribute("ResourceID")is{}reference)
+                    {if(reference.Value.Length>64)throw new NotSupportedException("Image ResourceID exceeds bounded64-character metadata scope.");found.Add(reference.Value);}
+                    projection=Array.AsReadOnly(found.OrderBy(x=>x,StringComparer.Ordinal).ToArray());projections.Add(part,projection);
+                }
+                result.Add(projection);
+            }
+            return Array.AsReadOnly(result.ToArray());
+        }
         internal IReadOnlyList<Resource> Resources()
         {
             if(resources is not null)return resources;var common=One(Document(),"CommonData");var result=new List<Resource>();if(common is null)return resources=Array.Empty<Resource>();var seen=new HashSet<string>(StringComparer.Ordinal);

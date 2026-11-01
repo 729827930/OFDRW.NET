@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment100:14/23 pinned default rules in bounded read-only metadata scopes, including opaque Image extension diagnosis;9 deferred, no full OFD-A certification/conversion/cryptographic verification."
+      "notes": "Increment101:16/23 pinned default rules in bounded read-only scopes; fixed PublicRes container warnings and lexical common-image references across logical physical pages added;7 deferred. Recommendation heuristic is not actual placement/visibility, full OFD-A, conversion or cryptographic verification."
     }
   },
   "files": {
@@ -8751,6 +8751,62 @@
         }
       ],
       "evidence_scope": "Pinned ImageExtensionRule source SHA verified; independent Python direct-child namespace oracle and real four-page Chinese PDF/native/explicit merge refusal evidence; not all upstream resource scopes."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ResourcePlacementRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "PageImageReferences"
+      ],
+      "notes": "Increment101: bounded fixed PublicRes container presence and common-image per-logical-page raw ResourceID heuristic. PageRes/template/Composite expansion, real placement/visibility checks and full ResourceManage/API parity pending. Declared resource IDs normalize; raw page references retain lexical form; document resources override public. Cached XML and logical reference budgets; docs/INCREMENT-101.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFirstTests.cs",
+          "test_functions": [
+            "Placement",
+            "PlacementScope"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_shared_images_probe.py",
+          "test_functions": [
+            "shared_oracle",
+            "painted_target_bounds"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT source predicates and explicit stricter safety differences; independent ZIP/XML/Pillow/pypdf actual-paint geometry and Chinese PDF/native/merge acceptance, not execution of Java rule or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ImageResourceRegRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "PageImageReferences"
+      ],
+      "notes": "Increment101: bounded fixed PublicRes container presence and common-image per-logical-page raw ResourceID heuristic. PageRes/template/Composite expansion, real placement/visibility checks and full ResourceManage/API parity pending. Declared resource IDs normalize; raw page references retain lexical form; document resources override public. Cached XML and logical reference budgets; docs/INCREMENT-101.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFirstTests.cs",
+          "test_functions": [
+            "Counts",
+            "Lexical",
+            "Override",
+            "Traversal",
+            "Budgets",
+            "BadInputs"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_shared_images_probe.py",
+          "test_functions": [
+            "shared_oracle",
+            "painted_target_bounds"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT source predicates and explicit stricter safety differences; independent ZIP/XML/Pillow/pypdf actual-paint geometry and Chinese PDF/native/merge acceptance, not execution of Java rule or full conformance."
     }
   }
 }
