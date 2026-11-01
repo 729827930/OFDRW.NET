@@ -211,7 +211,7 @@ def validate_point(store,point,resolver):
  index={**index,**extra};rc.path_closure(index)
  return m,index,objects,object_refs,extra
 
-def restore_point(store,point,output,*,share_immutable_audits=False):
+def restore_point(store,point,output,*,share_immutable_audits=False,source_first=False):
  store=Path(store).resolve(strict=True);output=Path(output).absolute();rc.require(not output.exists()and not output.is_symlink()and output.parent.resolve(strict=True)==output.parent,'Exclusive capsule restore destination');parent_id=c.parent_identity(output.parent);m,catalog=load_point(store,point)
  with cap.Store(store,catalog)as resolver:
   m,index,objects,object_refs,extra=validate_point(store,point,resolver);dirs=set()
@@ -222,10 +222,16 @@ def restore_point(store,point,output,*,share_immutable_audits=False):
   if share_immutable_audits:
    import immutable_audit_sharing as sharing
    allocation-=sum((len(g['paths'])-1)*((g['bytes']+4095)//4096*4096)for g in sharing.groups({n:e for n,e in index.items()if n not in extra}))
-  required=allocation+656*M;rc.require(shutil.disk_usage(output.parent).free>required,'Capsule restore peak/reserve precharge')
+  required=allocation+656*M
   source=point['source'];bundle=checked(store,source['file'],64*M)
-  with tempfile.TemporaryDirectory(prefix='.capsule-source-',dir=output.parent)as temp:
-   project=Path(temp)/'project';rc.git(['clone','--no-local','--no-hardlinks','--no-recurse-submodules','--no-checkout',bundle,project]);rc.git(['checkout','--detach',source['commit']],project);rc.git(['fsck','--full'],project);count,source_bytes=c.old.source_check(project,source);checked(store,source['file'],64*M);rc.require(not output.exists()and not output.is_symlink()and c.parent_identity(output.parent)==parent_id,'Output/parent changed during validation');output.mkdir();project.rename(output/'project')
+  stage_report=None
+  if source_first:
+   import staged_source_restore
+   count,source_bytes,stage_report=staged_source_restore.stage(store,source,bundle,output,allocation,parent_id)
+  else:
+   rc.require(shutil.disk_usage(output.parent).free>required,'Capsule restore peak/reserve precharge')
+   with tempfile.TemporaryDirectory(prefix='.capsule-source-',dir=output.parent)as temp:
+    project=Path(temp)/'project';rc.git(['clone','--no-local','--no-hardlinks','--no-recurse-submodules','--no-checkout',bundle,project]);rc.git(['checkout','--detach',source['commit']],project);rc.git(['fsck','--full'],project);count,source_bytes=c.old.source_check(project,source);checked(store,source['file'],64*M);rc.require(not output.exists()and not output.is_symlink()and c.parent_identity(output.parent)==parent_id,'Output/parent changed during validation');output.mkdir();project.rename(output/'project')
   evidence=output/'project/artifacts/samples';evidence.mkdir(parents=True)
   # Default aliases use separate inodes and one bounded payload at a time.
   # The explicit opt-in policy shares only original frozen audit JSON inside
@@ -250,6 +256,10 @@ def restore_point(store,point,output,*,share_immutable_audits=False):
   with resolver.original(descriptor(store,m['base'])['evidenceArchives'][0])as original_base:baseline_entries=rc.preflight_zip(original_base)
   work=resolver.work
  report=dict(integrityVerified=True,commit=source['commit'],tree=source['tree'],trackedFiles=count,sourceBytes=source_bytes,evidenceEntries=len(index),evidenceBytes=sum(e['bytes']for e in index.values()),baselineEvidenceEntries=baseline_entries,uniqueObjects=len(objects)+len(catalog['objects']),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),providerChunks=len(catalog['chunks']),frozenOriginalZIPBytes=catalog['originalBytes'],encodedViewReadWorkBytes=work,allOriginalLogicalBytesActuallyMaterialized=True,originalDiskArchiveFallback=False,runtimeRegressionExecuted=False,allHandlesClosed=True,persistentRecoveryPeakBudgetBytes=required,output=str(output),SDKInvoked=False)
+ if stage_report:
+  report['sourceFirstAdmission']=stage_report
+  report['persistentRecoveryPeakBudgetBytes']=None
+  report['legacySimultaneousPrechargeBytes']=required
  if sharing_report:
   (output/'immutable-audit-sharing.json').write_text(json.dumps(sharing_report,indent=2)+'\n')
   report['immutableAuditSharing']=sharing_report
@@ -290,13 +300,13 @@ if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);sub=p.add_subparsers(dest='action',required=True)
  for name in['validate','restore']:
   q=sub.add_parser(name);q.add_argument('--point',type=Path,required=True)
-  if name=='restore':q.add_argument('--output',type=Path,required=True);q.add_argument('--share-immutable-audits',action='store_true')
+  if name=='restore':q.add_argument('--output',type=Path,required=True);q.add_argument('--share-immutable-audits',action='store_true');q.add_argument('--source-first',action='store_true')
  q=sub.add_parser('sidecar');q.add_argument('--catalog',type=Path,required=True);q.add_argument('--proof',type=Path,required=True);q.add_argument('--output',type=Path,required=True)
  a=p.parse_args()
  try:
   store=a.store.resolve(strict=True)
   if a.action=='sidecar':result=restore_sidecar(store,cap.read_json(a.catalog.resolve(strict=True)),read_metadata(a.proof.resolve(strict=True)),a.output)
-  elif a.action=='restore':result=restore_point(store,read_metadata(a.point.resolve(strict=True)),a.output,share_immutable_audits=a.share_immutable_audits)
+  elif a.action=='restore':result=restore_point(store,read_metadata(a.point.resolve(strict=True)),a.output,share_immutable_audits=a.share_immutable_audits,source_first=a.source_first)
   else:
    point=read_metadata(a.point.resolve(strict=True));m,catalog=load_point(store,point)
    with cap.Store(store,catalog)as resolver:m,index,objects,_,_=validate_point(store,point,resolver);result=dict(passed=True,logicalFiles=len(index),originalUniqueObjects=len(objects),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),encodedViewReadWorkBytes=resolver.work,originalDiskArchiveFallback=False)

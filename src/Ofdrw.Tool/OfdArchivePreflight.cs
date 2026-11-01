@@ -37,9 +37,10 @@ public static class OfdArchivePreflight
         ("COLOR_SPACE", "Default common ColorSpace Type ASCII Gray/RGB/CMYK only; no component/palette/rendering validation"),
         ("COLOR_PROFILE", "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity"),
         ("OUTLINE_ACTION", "Default Document top-level OutlineElem Actions only; nested/page/object actions and Goto targets not checked or executed"),
-        ("ANNOTATION", "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening")
+        ("ANNOTATION", "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening"),
+        ("IMAGE_EXTENSION", "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","IMAGE_EXTENSION","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -85,6 +86,19 @@ public static class OfdArchivePreflight
                     case "AUDIO_VIDEO":
                         foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
                         {c.Reference();var value=(string?)media.Attribute("Type")??"Image";if(value.Equals("Audio",StringComparison.OrdinalIgnoreCase)||value.Equals("Video",StringComparison.OrdinalIgnoreCase))Issue(ArchiveIssueSeverity.Error,"An audio/video resource is declared; its payload is not opened.",resource.Part,value,"no Audio/Video");else if(!value.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Unknown multimedia Type.");}
+                        break;
+                    case "IMAGE_EXTENSION":
+                        foreach(var resource in c.Resources())foreach(var media in c.Items(resource.Root,"MultiMedias","MultiMedia"))
+                        {
+                            c.Reference();var mediaType=(string?)media.Attribute("Type")??"Image";
+                            if(mediaType.Equals("Audio",StringComparison.OrdinalIgnoreCase)||mediaType.Equals("Video",StringComparison.OrdinalIgnoreCase))continue;
+                            if(!mediaType.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Unknown multimedia Type.");
+                            foreach(var child in media.Elements())
+                            {
+                                c.Reference();if(child.Name.Namespace==OfdXml.Namespace)continue;
+                                Issue(ArchiveIssueSeverity.Warn,"Image resource has a direct child in a custom namespace; extension data is not interpreted.",resource.Part,child.Name.ToString(),"OFD2016 direct children only");
+                            }
+                        }
                         break;
                     case "FONT_SUBSET":
                         foreach(var resource in c.Resources())foreach(var font in c.Items(resource.Root,"Fonts","Font"))
@@ -171,12 +185,23 @@ public static class OfdArchivePreflight
                 try
                 {
                     if(new[]{".pfx",".p12",".pem",".key",".cer",".crt",".der"}.Contains(Path.GetExtension(part),StringComparer.OrdinalIgnoreCase))throw new NotSupportedException("Certificate/key-named parts are outside archive XML metadata scope.");var n=length(part);if(n>limits.MaxXmlPartBytes||n>limits.MaxXmlBytes-bytes)throw new LimitException("Archive XML byte budget exceeded.");bytes+=n;using var input=new MemoryStream(read(part,limits.MaxXmlPartBytes),false);var parsed=OfdXml.Load(input,limits.MaxXmlPartBytes,limits.MaxXmlDepth);result=parsed.Root??throw new InvalidDataException("Missing archive XML root.");
-                    if(result.DescendantsAndSelf().Any(e=>e.Name.Namespace!=OfdXml.Namespace))throw new NotSupportedException("Archive subset requires canonical2016 element namespaces without normalization.");if(nodes>=limits.MaxXmlNodes)throw new LimitException("Archive XML node budget exceeded.");CompositeXmlCost cost;try{cost=XmlSnapshot.Measure(result,limits.MaxXmlNodes-nodes,limits.MaxXmlPartBytes,limits.MaxXmlDepth);}catch(InvalidDataException e){throw new LimitException("Archive XML structural budget exceeded: "+e.Message);}nodes+=cost.Nodes;xml.Add(part,result);
+                    if(result.DescendantsAndSelf().Any(e=>e.Name.Namespace!=OfdXml.Namespace&&!ImageExtensionMetadata(e,result,rootName)))throw new NotSupportedException("Archive subset requires canonical2016 element namespaces outside direct Image resource extension subtrees.");if(nodes>=limits.MaxXmlNodes)throw new LimitException("Archive XML node budget exceeded.");CompositeXmlCost cost;try{cost=XmlSnapshot.Measure(result,limits.MaxXmlNodes-nodes,limits.MaxXmlPartBytes,limits.MaxXmlDepth);}catch(InvalidDataException e){throw new LimitException("Archive XML structural budget exceeded: "+e.Message);}nodes+=cost.Nodes;xml.Add(part,result);
                 }
                 catch(LimitException){throw;}
                 catch(Exception e)when(e is InvalidDataException or IOException or XmlException or NotSupportedException or ArgumentException){errors.Add(part,ExceptionDispatchInfo.Capture(e));throw;}
             }
             if(result.Name!=OfdXml.Namespace+rootName)throw new InvalidDataException("Unexpected metadata root for archive rule: "+rootName);return result;
+        }
+        private static bool ImageExtensionMetadata(XElement element,XElement root,string rootName)
+        {
+            if(rootName!="Res"||root.Name!=OfdXml.Namespace+"Res")return false;
+            for(var extension=element;extension.Parent is not null;extension=extension.Parent)
+            {
+                if(extension.Name.Namespace==OfdXml.Namespace)continue;var media=extension.Parent;
+                if(media.Name!=OfdXml.Namespace+"MultiMedia"||media.Parent?.Name!=OfdXml.Namespace+"MultiMedias"||media.Parent.Parent!=root)continue;
+                return ((string?)media.Attribute("Type")??"Image").Equals("Image",StringComparison.OrdinalIgnoreCase);
+            }
+            return false;
         }
         internal ArchiveImageObservation Image(string part)
         {

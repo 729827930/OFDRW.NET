@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance. Increment99 extends13of23: defaultannotation getterflags/directblocks andtop-leveloutline actionchecks; nofullappearance/navigation/conformance."
+      "notes": "Increment100:14/23 pinned default rules in bounded read-only metadata scopes, including opaque Image extension diagnosis;9 deferred, no full OFD-A certification/conversion/cryptographic verification."
     }
   },
   "files": {
@@ -8725,6 +8725,32 @@
         }
       ],
       "evidence_scope": "Pinned getter semantics and explicit stricter loading/identity safety with independent actualCJK PDF/Poppler/merge evidence, not fullmodule conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ImageExtensionRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment100: bounded common Image MultiMedia direct non-OFD child namespaces including empty namespace WARN; opaque subtree accepted only at that exact resource position for metadata inspection. No attributes/nested canonical wrapper/PageRes/extension interpretation/repair or full OFD-A parity. Canonical metadata elsewhere remains strict. docs/INCREMENT-100.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredthTests.cs",
+          "test_functions": [
+            "Direct",
+            "Opaque",
+            "Namespaces",
+            "Targets",
+            "Budgets",
+            "BadInputs"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_image_extension_probe.py",
+          "test_functions": [
+            "oracle",
+            "check"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned ImageExtensionRule source SHA verified; independent Python direct-child namespace oracle and real four-page Chinese PDF/native/explicit merge refusal evidence; not all upstream resource scopes."
     }
   }
 }

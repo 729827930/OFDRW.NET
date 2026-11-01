@@ -16746,9 +16746,30 @@
           "name": "ImageExtensionRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment100: bounded common Image MultiMedia direct non-OFD child namespaces including empty namespace WARN; opaque subtree accepted only at that exact resource position for metadata inspection. No attributes/nested canonical wrapper/PageRes/extension interpretation/repair or full OFD-A parity. Canonical metadata elsewhere remains strict. docs/INCREMENT-100.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredthTests.cs",
+          "test_functions": [
+            "Direct",
+            "Opaque",
+            "Namespaces",
+            "Targets",
+            "Budgets",
+            "BadInputs"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_image_extension_probe.py",
+          "test_functions": [
+            "oracle",
+            "check"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned ImageExtensionRule source SHA verified; independent Python direct-child namespace oracle and real four-page Chinese PDF/native/explicit merge refusal evidence; not all upstream resource scopes."
     },
     {
       "module": "ofdrw-archive",

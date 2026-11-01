@@ -1,0 +1,124 @@
+{
+  "Scope": "PARTIAL pinned OFDRW metadata and bounded image-magic preflight only; not full GB/T42133 compliance, self-containment, conversion, repair or authentication.",
+  "FullConformanceChecked": false,
+  "EvaluationCompleted": true,
+  "SelectedRulesPassed": true,
+  "CryptographicSignatureStatus": "NOT_VERIFIED",
+  "Rules": [
+    {
+      "Rule": "ANNOTATION",
+      "Scope": "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "ATTACHMENT",
+      "Scope": "Default attachment index Format TXT/XML only; payload, CRC and content not inspected",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "AUDIO_VIDEO",
+      "Scope": "Default CommonData PublicRes/DocumentRes declarations only; payloads not opened",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "COLOR_PROFILE",
+      "Scope": "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "COLOR_SPACE",
+      "Scope": "Default common ColorSpace Type ASCII Gray/RGB/CMYK only; no component/palette/rendering validation",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "DOC_TYPE",
+      "Scope": "OFD.xml DocType exactly OFD-A; not schema/version validation",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "EXTENSION",
+      "Scope": "Default Document Extensions presence only; WARN; target not opened",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "FONT_SUBSET",
+      "Scope": "Default common resources FontFile presence/existence only; NO subsetting, font validity, CRC or rights verdict",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "IMAGE_EXTENSION",
+      "Scope": "Default common Image MultiMedia direct non-OFD child namespaces WARN only; no attributes, nested OFD wrappers, page resources or extension interpretation/payload access",
+      "Status": "Warning",
+      "Issues": [
+        {
+          "Rule": "IMAGE_EXTENSION",
+          "Severity": "Warn",
+          "Description": "Image resource has a direct child in a custom namespace; extension data is not interpreted.",
+          "Location": "Doc_0/Archive100/Resource.data",
+          "Actual": "{urn:ofdrw-net:sample}Data",
+          "Expected": "OFD2016 direct children only"
+        }
+      ]
+    },
+    {
+      "Rule": "IMAGE_FORMAT",
+      "Scope": "Default common Image resources: bounded full ZIP decompression/CRC then first12byte magic only; NOT image decoding/validity; JPEG2000 may remain UNKNOWN",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "NON_GOTO_ACTION",
+      "Scope": "Default Document Actions only; Page/outline/object actions not inspected",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "OUTLINE_ACTION",
+      "Scope": "Default Document top-level OutlineElem Actions only; nested/page/object actions and Goto targets not checked or executed",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "PERMISSION",
+      "Scope": "Default Document Permissions presence only; WARN",
+      "Status": "Skipped",
+      "Issues": []
+    },
+    {
+      "Rule": "SINGLE_DOC",
+      "Scope": "OFD.xml direct DocBody count; one default document",
+      "Status": "Skipped",
+      "Issues": []
+    }
+  ],
+  "NotImplementedRules": [
+    "EXTERNAL_RESOURCE",
+    "RESOURCE_PLACEMENT",
+    "IMAGE_RESOURCE_REG",
+    "TEXT_HSCALE",
+    "PAGEBLOCK_DEPTH",
+    "CLIP_AREA",
+    "SIGNATURE",
+    "IMAGE_INTERPOLATE",
+    "TEXT_SIZE"
+  ],
+  "Usage": {
+    "XmlParts": 5,
+    "XmlBytes": 2565,
+    "XmlNodes": 80,
+    "References": 11,
+    "Issues": 1,
+    "ImageParts": 0,
+    "ImageBytesReserved": 0,
+    "HeaderBytesInspected": 0
+  },
+  "ImageObservations": []
+}

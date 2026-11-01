@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第100批补齐[图像资源自定义扩展的只读诊断与中文样例](samples/documents/archive-image-extensions/README.md)，并以真实完整恢复验证分阶段空间准入；当前14/23默认归档规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射192部分/378待做，不是功能完成率。见[范围与容量边界](docs/INCREMENT-100.md)。
+
 第九十九批增加[注释／顶层大纲归档检查和真实中文样例](samples/documents/archive-structure/README.md)，修复声明资源XML非.xml后缀的预检缺口；当前13/23默认规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射191部分/379待做，不是功能完成率。见[精确范围](docs/INCREMENT-99.md)。
 
 第九十八批增加[图像魔数与颜色资源检查](samples/documents/archive-resources/README.md)，归档预检扩至11/23默认规则；完整图像有效性、ICC与OFD-A符合性均未宣称。当前14模块0完整/9部分/5待做；570源码映射189部分/381待做，不是功能完成率。见[准确范围](docs/INCREMENT-98.md)。
