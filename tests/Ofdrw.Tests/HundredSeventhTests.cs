@@ -26,7 +26,7 @@ internal static class HundredSeventhTests
         m.Position=0;return m;
     }
     static void Reject(Action action)
-    {try{action();}catch(Exception e)when(e is IOException or ArgumentException or NotSupportedException or System.Xml.XmlException){return;}throw new Exception("Expected package verification refusal");}
+    {try{action();}catch(Exception e)when(e is IOException or InvalidDataException or ArgumentException or NotSupportedException or System.Xml.XmlException){return;}throw new Exception("Expected package verification refusal");}
     static MemoryStream Corrupt(CompressionLevel level)
     {
         using var good=Zip([("OFD.xml",Encoding.UTF8.GetBytes("<not-parsed/>")),("unreferenced.bin",Enumerable.Range(0,1000).Select(i=>(byte)i).ToArray())],level);
