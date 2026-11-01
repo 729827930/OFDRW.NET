@@ -26,7 +26,8 @@ metadata fail instead of upstream Reader silently dropping unreadable files.
 Canonical2016 namespaces, DTD prohibition, XML parts/bytes/nodes/depth, references
 and issues remain globally bounded/cache-accounted. An exhausted global budget
 aborts without partial JSON; ordinary rule loading/parsing errors can produce
-Failed JSON/exit2. No page content or appearance payload is opened by ANNOTATION.
+Failed JSON/exit2. No page-content part or referenced font/media payload is opened by ANNOTATION;
+bounded PageAnnot XML does include appearance metadata.
 
 A real existing CJK annotation file exposed the earlier `.xml` suffix restriction:
 valid copied resource XML has another suffix. The checker now parses only
