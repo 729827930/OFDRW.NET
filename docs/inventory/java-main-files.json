@@ -16386,9 +16386,34 @@
           "name": "AnnotationRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment99: bounded default annotation getter flags/direct Appearance PageBlock WARN and top-level OutlineElem nonGoto ERROR. Strict page/index/path/knownXMLrole safety; no recursive outline/appearance validation, repair, display, conformance/signature or fullJava API parity. docs/INCREMENT-99.md.",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "AnnotationParts"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyNinthTests.cs",
+          "test_functions": [
+            "Flags",
+            "Associations",
+            "Outlines",
+            "Budgets",
+            "Opaque",
+            "BadXml"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_structure_probe.py",
+          "test_functions": [
+            "annotation_warnings",
+            "inspect"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned getter semantics and explicit stricter loading/identity safety with independent actualCJK PDF/Poppler/merge evidence, not fullmodule conformance."
     },
     {
       "module": "ofdrw-archive",
@@ -16854,9 +16879,34 @@
           "name": "OutlineActionRule"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "notes": "Increment99: bounded default annotation getter flags/direct Appearance PageBlock WARN and top-level OutlineElem nonGoto ERROR. Strict page/index/path/knownXMLrole safety; no recursive outline/appearance validation, repair, display, conformance/signature or fullJava API parity. docs/INCREMENT-99.md.",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "AnnotationParts"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyNinthTests.cs",
+          "test_functions": [
+            "Flags",
+            "Associations",
+            "Outlines",
+            "Budgets",
+            "Opaque",
+            "BadXml"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_structure_probe.py",
+          "test_functions": [
+            "annotation_warnings",
+            "inspect"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned getter semantics and explicit stricter loading/identity safety with independent actualCJK PDF/Poppler/merge evidence, not fullmodule conformance."
     },
     {
       "module": "ofdrw-archive",

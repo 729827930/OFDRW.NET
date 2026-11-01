@@ -250,10 +250,10 @@
       "test_java_files": 7,
       "non_java_src_files": 1,
       "status": "Partial",
-      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance.",
+      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance. Increment99 extends13of23: defaultannotation getterflags/directblocks andtop-leveloutline actionchecks; nofullappearance/navigation/conformance.",
       "file_status_counts": {
-        "Pending": 37,
-        "Partial": 14,
+        "Pending": 35,
+        "Partial": 16,
         "Complete": 0
       },
       "direct_internal_dependencies": [

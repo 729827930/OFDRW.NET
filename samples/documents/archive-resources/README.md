@@ -40,3 +40,5 @@ partial stdout, unchanged Chinese PDF/native content and ordered page merge.
 existing env42/Home and DOTNET_GENERATE_ASPNET_CERTIFICATE=false. Runtime is pure
 .NET; independent tools are test references. Windows/macOS/GUI/PDF-UA/full visual
 and full archive interoperability remain unverified; old visual failures stay false.
+
+The stored11-rule JSON is historical98 output; current13-rule defaults add annotation/outline rows. Original sample OFD/PDF bytes remain frozen; use the matching commit for byte-identical old JSON.

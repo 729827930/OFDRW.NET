@@ -1,5 +1,7 @@
 # OFDRW.NET
 
+第九十九批增加[注释／顶层大纲归档检查和真实中文样例](samples/documents/archive-structure/README.md)，修复声明资源XML非.xml后缀的预检缺口；当前13/23默认规则，仍非完整OFD-A。14模块0完整/9部分/5待做，570源码映射191部分/379待做，不是功能完成率。见[精确范围](docs/INCREMENT-99.md)。
+
 第九十八批增加[图像魔数与颜色资源检查](samples/documents/archive-resources/README.md)，归档预检扩至11/23默认规则；完整图像有效性、ICC与OFD-A符合性均未宣称。当前14模块0完整/9部分/5待做；570源码映射189部分/381待做，不是功能完成率。见[准确范围](docs/INCREMENT-98.md)。
 
 第九十七批新增[八条归档元数据预检与真实中文样例](samples/documents/archive-preflight/README.md)，提供只读CLI、共享预算及明确的规则失败/未检查状态；不是完整OFD-A符合性认证。当前14模块0完整/9部分/5待做，570上游源码映射186部分/384待做，均不是功能数或完成率。见[精确范围](docs/INCREMENT-97.md)。

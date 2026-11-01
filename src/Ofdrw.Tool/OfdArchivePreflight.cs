@@ -35,9 +35,11 @@ public static class OfdArchivePreflight
         ("ATTACHMENT", "Default attachment index Format TXT/XML only; payload, CRC and content not inspected"),
         ("IMAGE_FORMAT", "Default common Image resources: bounded full ZIP decompression/CRC then first12byte magic only; NOT image decoding/validity; JPEG2000 may remain UNKNOWN"),
         ("COLOR_SPACE", "Default common ColorSpace Type ASCII Gray/RGB/CMYK only; no component/palette/rendering validation"),
-        ("COLOR_PROFILE", "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity")
+        ("COLOR_PROFILE", "Default common ColorSpace Profile attribute absence/ASCII-blank INFO only; no ICC target access or validity"),
+        ("OUTLINE_ACTION", "Default Document top-level OutlineElem Actions only; nested/page/object actions and Goto targets not checked or executed"),
+        ("ANNOTATION", "Default declared annotation pages: ReadOnly/NoZoom/NoRotate getter flags and direct Appearance/PageBlock WARN only; no appearance validity/rendering/flattening")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","OUTLINE_ACTION","IMAGE_EXTENSION","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","ANNOTATION","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
+    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","IMAGE_EXTENSION","RESOURCE_PLACEMENT","IMAGE_RESOURCE_REG","TEXT_HSCALE","PAGEBLOCK_DEPTH","CLIP_AREA","SIGNATURE","IMAGE_INTERPOLATE","TEXT_SIZE"];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -91,6 +93,24 @@ public static class OfdArchivePreflight
                             var path=c.Resolve(resource.Base,c.Location(file));if(!c.Parts.Contains(path))Issue(ArchiveIssueSeverity.Error,"Declared FontFile package part does not exist.",path,"missing","existing package part");
                         }
                         break;
+                    case "OUTLINE_ACTION":
+                        var outlines=c.One(c.Document(),"Outlines");if(outlines is null)break;
+                        foreach(var outline in outlines.Elements())
+                        {
+                            c.Reference();if(outline.Name!=OfdXml.Namespace+"OutlineElem")throw new NotSupportedException("Unknown top-level Outlines child.");var outlineActions=c.One(outline,"Actions");if(outlineActions is null)continue;
+                            foreach(var action in outlineActions.Elements())
+                            {c.Reference();if(action.Name!=OfdXml.Namespace+"Action")throw new NotSupportedException("Unknown outline Actions child.");var operations=action.Elements().ToArray();if(operations.Length!=1)throw new NotSupportedException("Archive outline action requires exactly one operation.");if(operations[0].Name!=OfdXml.Namespace+"Goto")Issue(ArchiveIssueSeverity.Error,"Top-level outline has a non-Goto operation; no action is executed.",c.DocumentPath(),operations[0].Name.LocalName,"Goto");}
+                        }
+                        break;
+                    case "ANNOTATION":
+                        foreach(var page in c.AnnotationParts())foreach(var annot in page.Root.Elements())
+                        {
+                            c.Reference();if(annot.Name!=OfdXml.Namespace+"Annot")throw new NotSupportedException("Unknown PageAnnot child.");
+                            foreach(var flag in new[]{"ReadOnly","NoZoom","NoRotate"})
+                            {var raw=(string?)annot.Attribute(flag);var value=raw is null||JavaTrim(raw).Length==0?flag=="ReadOnly":raw.Equals("true",StringComparison.OrdinalIgnoreCase);if(!value)Issue(ArchiveIssueSeverity.Warn,"Annotation "+flag+" getter value is false; declaration only, no repair/enforcement.",page.Part,raw??"missing","true");}
+                            var appearance=c.One(annot,"Appearance");if(appearance?.Elements(OfdXml.Namespace+"PageBlock").Any()==true)Issue(ArchiveIssueSeverity.Warn,"Annotation Appearance has direct PageBlock children; no recursive appearance validation or flattening.",page.Part,"direct PageBlock present","no direct PageBlock");
+                        }
+                        break;
                     case "COLOR_SPACE":
                         foreach(var resource in c.Resources())foreach(var color in c.Items(resource.Root,"ColorSpaces","ColorSpace"))
                         {c.Reference();var colorType=JavaTrim((string?)color.Attribute("Type")??"");if(colorType.Any(ch=>ch>127)||!(colorType.Equals("Gray",StringComparison.OrdinalIgnoreCase)||colorType.Equals("RGB",StringComparison.OrdinalIgnoreCase)||colorType.Equals("CMYK",StringComparison.OrdinalIgnoreCase)))throw new NotSupportedException("Unknown/missing ColorSpace Type; expected ASCII Gray/RGB/CMYK.");}
@@ -126,13 +146,14 @@ public static class OfdArchivePreflight
     private static string JavaTrim(string value){var first=0;var last=value.Length;while(first<last&&value[first]<=32)first++;while(last>first&&value[last-1]<=32)last--;return value[first..last];}
     private static string? Short(string? value,int length)=>value is null?null:value.Length<=length?value:value[..length];
 
+    private sealed record AnnotationPart(string Part,XElement Root);
     private sealed record Resource(string Part,XElement Root,string Base);
     private sealed class Context
     {
         private readonly Func<string,long> length;private readonly Func<string,long,byte[]> read;private readonly ArchiveCheckLimits limits;
         private readonly Dictionary<string,XElement> xml=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> errors=new(StringComparer.Ordinal);
         private readonly Dictionary<string,ArchiveImageObservation> imageHeaders=new(StringComparer.Ordinal);private readonly Dictionary<string,ExceptionDispatchInfo> imageErrors=new(StringComparer.Ordinal);
-        private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;
+        private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;private IReadOnlyList<AnnotationPart>? annotationParts;
         internal HashSet<string> Parts {get;}
         internal ArchiveCheckUsage Usage=>new(xml.Count+errors.Count,bytes,nodes,references,issues){ImageParts=imageHeaders.Count+imageErrors.Count,ImageBytesReserved=imageBytes,HeaderBytesInspected=headerBytes};
         internal IReadOnlyList<ArchiveImageObservation> ImageObservations=>Array.AsReadOnly(imageHeaders.Values.ToArray());
@@ -149,7 +170,7 @@ public static class OfdArchivePreflight
                 if(errors.TryGetValue(part,out var failure))failure.Throw();if(xml.Count+errors.Count>=limits.MaxXmlParts)throw new LimitException("Archive XML part budget exceeded.");
                 try
                 {
-                    if(!part.EndsWith(".xml",StringComparison.OrdinalIgnoreCase))throw new NotSupportedException("Archive metadata reads XML-named parts only.");var n=length(part);if(n>limits.MaxXmlPartBytes||n>limits.MaxXmlBytes-bytes)throw new LimitException("Archive XML byte budget exceeded.");bytes+=n;using var input=new MemoryStream(read(part,limits.MaxXmlPartBytes),false);var parsed=OfdXml.Load(input,limits.MaxXmlPartBytes,limits.MaxXmlDepth);result=parsed.Root??throw new InvalidDataException("Missing archive XML root.");
+                    if(new[]{".pfx",".p12",".pem",".key",".cer",".crt",".der"}.Contains(Path.GetExtension(part),StringComparer.OrdinalIgnoreCase))throw new NotSupportedException("Certificate/key-named parts are outside archive XML metadata scope.");var n=length(part);if(n>limits.MaxXmlPartBytes||n>limits.MaxXmlBytes-bytes)throw new LimitException("Archive XML byte budget exceeded.");bytes+=n;using var input=new MemoryStream(read(part,limits.MaxXmlPartBytes),false);var parsed=OfdXml.Load(input,limits.MaxXmlPartBytes,limits.MaxXmlDepth);result=parsed.Root??throw new InvalidDataException("Missing archive XML root.");
                     if(result.DescendantsAndSelf().Any(e=>e.Name.Namespace!=OfdXml.Namespace))throw new NotSupportedException("Archive subset requires canonical2016 element namespaces without normalization.");if(nodes>=limits.MaxXmlNodes)throw new LimitException("Archive XML node budget exceeded.");CompositeXmlCost cost;try{cost=XmlSnapshot.Measure(result,limits.MaxXmlNodes-nodes,limits.MaxXmlPartBytes,limits.MaxXmlDepth);}catch(InvalidDataException e){throw new LimitException("Archive XML structural budget exceeded: "+e.Message);}nodes+=cost.Nodes;xml.Add(part,result);
                 }
                 catch(LimitException){throw;}
@@ -183,6 +204,17 @@ public static class OfdArchivePreflight
         internal string DocumentPath()
         {if(documentPath is not null)return documentPath;var body=Xml("OFD.xml","OFD").Elements(OfdXml.Namespace+"DocBody").First();documentPath=Resolve("",Location(One(body,"DocRoot")??throw new InvalidDataException("Missing default DocRoot.")));return documentPath;}
         internal XElement Document()=>document??=Xml(DocumentPath(),"Document");
+        internal IReadOnlyList<AnnotationPart> AnnotationParts()
+        {
+            if(annotationParts is not null)return annotationParts;var pointer=One(Document(),"Annotations");if(pointer is null)return annotationParts=Array.Empty<AnnotationPart>();var indexPart=Resolve(PackagePath.Directory(DocumentPath()),Location(pointer));var index=Xml(indexPart,"Annotations");var result=new List<AnnotationPart>();var knownPages=new HashSet<OfdId>();var pageRows=One(Document(),"Pages");
+            if(pageRows is not null)foreach(var page in pageRows.Elements()){Reference();if(page.Name!=OfdXml.Namespace+"Page"||!knownPages.Add(PageId((string?)page.Attribute("ID"))))throw new InvalidDataException("Invalid/duplicate declared document page ID.");}
+            var usedPages=new HashSet<OfdId>();var parts=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var row in index.Elements())
+            {Reference();if(row.Name!=OfdXml.Namespace+"Page")throw new NotSupportedException("Unknown annotation index child.");var id=PageId((string?)row.Attribute("PageID"));if(!knownPages.Contains(id)||!usedPages.Add(id))throw new InvalidDataException("Annotation page ID is missing from document or duplicated.");var file=One(row,"FileLoc")??throw new InvalidDataException("Missing annotation FileLoc.");var part=Resolve(PackagePath.Directory(indexPart),Location(file));if(!parts.Add(part))throw new NotSupportedException("Shared annotation part across page references is outside this subset.");result.Add(new(part,Xml(part,"PageAnnot")));}
+            return annotationParts=Array.AsReadOnly(result.ToArray());
+        }
+        private static OfdId PageId(string? value)
+        {try{return OfdId.Parse(value??"");}catch(Exception e)when(e is FormatException or OverflowException or ArgumentException){throw new InvalidDataException("Annotation association requires a positive uint page ID.",e);}}
         internal IReadOnlyList<Resource> Resources()
         {
             if(resources is not null)return resources;var common=One(Document(),"CommonData");var result=new List<Resource>();if(common is null)return resources=Array.Empty<Resource>();var seen=new HashSet<string>(StringComparer.Ordinal);

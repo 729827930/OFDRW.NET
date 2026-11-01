@@ -1,0 +1,18 @@
+{
+  "structure-declared-ofd-a.ofd": {
+    "bytes": 128787,
+    "sha256": "5ebedba7998566773fbe5749a4acaedb1cdca84c051d774078e3d619dd57a2bc"
+  },
+  "partial-report.json": {
+    "bytes": 10943,
+    "sha256": "f92f6531aff71f013c7540c41d4f532439c5c55244966acefe443fe3d94a4a07"
+  },
+  "structure-source.pdf": {
+    "bytes": 33669,
+    "sha256": "c12856fda2a3dcb7015ed0a8e2f35c16e936eeb0933b5e02298ade73ea185922"
+  },
+  "structure-source.ofd": {
+    "bytes": 128784,
+    "sha256": "6af21b01b8f5add43fd80c7d65bcc69f2c1a937a211162c833eef5d6217b8e47"
+  }
+}

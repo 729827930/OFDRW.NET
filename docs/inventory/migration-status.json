@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance."
+      "notes": "Increment97 readonly8of23 default metadata rules in existingTool. No completeOFD-A/certificate/repair/self-containment/fontsubset/content/authentication;15rules and fullchecker/API pending. docs/INCREMENT-97.md. Increment98 extends to11of23 default rules: bounded image magic/CRC, type checks and ICC declaration INFO only; no fullimage validity/ICC/conformance. Increment99 extends13of23: defaultannotation getterflags/directblocks andtop-leveloutline actionchecks; nofullappearance/navigation/conformance."
     }
   },
   "files": {
@@ -8665,6 +8665,66 @@
         }
       ],
       "evidence_scope": "Pinned source behavior and documented stricter safety subset, independent real CLI/ZIP/Pillow evidence, not complete Java API or OFD-A conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/AnnotationRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "AnnotationParts"
+      ],
+      "notes": "Increment99: bounded default annotation getter flags/direct Appearance PageBlock WARN and top-level OutlineElem nonGoto ERROR. Strict page/index/path/knownXMLrole safety; no recursive outline/appearance validation, repair, display, conformance/signature or fullJava API parity. docs/INCREMENT-99.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyNinthTests.cs",
+          "test_functions": [
+            "Flags",
+            "Associations",
+            "Outlines",
+            "Budgets",
+            "Opaque",
+            "BadXml"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_structure_probe.py",
+          "test_functions": [
+            "annotation_warnings",
+            "inspect"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned getter semantics and explicit stricter loading/identity safety with independent actualCJK PDF/Poppler/merge evidence, not fullmodule conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/OutlineActionRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/OfdArchivePreflight.cs",
+      "target_symbols": [
+        "OfdArchivePreflight",
+        "AnnotationParts"
+      ],
+      "notes": "Increment99: bounded default annotation getter flags/direct Appearance PageBlock WARN and top-level OutlineElem nonGoto ERROR. Strict page/index/path/knownXMLrole safety; no recursive outline/appearance validation, repair, display, conformance/signature or fullJava API parity. docs/INCREMENT-99.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyNinthTests.cs",
+          "test_functions": [
+            "Flags",
+            "Associations",
+            "Outlines",
+            "Budgets",
+            "Opaque",
+            "BadXml"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_structure_probe.py",
+          "test_functions": [
+            "annotation_warnings",
+            "inspect"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned getter semantics and explicit stricter loading/identity safety with independent actualCJK PDF/Poppler/merge evidence, not fullmodule conformance."
     }
   }
 }
