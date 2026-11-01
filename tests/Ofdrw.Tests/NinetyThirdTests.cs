@@ -65,9 +65,9 @@ internal static class NinetyThirdTests
     private static ClipSet Clip(bool transform=true,bool stroke=false)
     {
         var clips=Enumerable.Range(0,2).Select(i=>OfdXml.Element("Clip",
-            OfdXml.Element("Area",new XAttribute("CTM",$"1 0 0 1 {i} 0"),
+            Enumerable.Range(0,2).Select(j=>OfdXml.Element("Area",new XAttribute("CTM",$"1 0 0 1 {i+j} 0"),
                 OfdXml.Element("Path",new XAttribute("Stroke",stroke),new XAttribute("Fill",true),
-                    OfdXml.Element("AbbreviatedData","M 0 0 L 10 0 L 10 10 L 0 10 C")))));
+                    OfdXml.Element("AbbreviatedData","M 0 0 L 10 0 L 10 10 L 0 10 C"))))));
         return new(OfdXml.Element("Clips",new XAttribute("TransFlag",transform),clips));
     }
     private static void Clipping(){using var r=Open(Source(image:false,clip:Clip()));var svg=Svg(r,new(PixelsPerMillimeter:2));Eq(2,svg.Descendants(N+"mask").Count());Yes(svg.Descendants(N+"mask").All(e=>(string?)e.Attribute("maskContentUnits")=="userSpaceOnUse"));using var bad=Open(Source(image:false,clip:Clip(stroke:true)));Refuse(()=>Svg(bad));}

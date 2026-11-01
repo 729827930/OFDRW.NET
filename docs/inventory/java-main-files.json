@@ -13522,9 +13522,39 @@
           "name": "SVGMaker"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/SvgPageExporter.cs",
+      "notes": "Increment93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
+      "target_symbols": [
+        "SvgPageOptions",
+        "SvgPageExporter"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyThirdTests.cs",
+          "test_functions": [
+            "Structure",
+            "Coordinates",
+            "Spaces",
+            "Stroke",
+            "Clipping",
+            "Unsupported",
+            "Atomic",
+            "DocumentControls",
+            "ImageAlias",
+            "Editing",
+            "Workflow"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_svg_pages.py",
+          "test_functions": [
+            "render_pair",
+            "output_control"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."
     },
     {
       "module": "ofdrw-converter",
@@ -13953,9 +13983,39 @@
           "name": "SVGExporter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/SvgPageExporter.cs",
+      "notes": "Increment93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
+      "target_symbols": [
+        "SvgPageOptions",
+        "SvgPageExporter"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/NinetyThirdTests.cs",
+          "test_functions": [
+            "Structure",
+            "Coordinates",
+            "Spaces",
+            "Stroke",
+            "Clipping",
+            "Unsupported",
+            "Atomic",
+            "DocumentControls",
+            "ImageAlias",
+            "Editing",
+            "Workflow"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_svg_pages.py",
+          "test_functions": [
+            "render_pair",
+            "output_control"
+          ]
+        }
+      ],
+      "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."
     },
     {
       "module": "ofdrw-converter",

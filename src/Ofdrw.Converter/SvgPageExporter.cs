@@ -54,7 +54,8 @@ public static class SvgPageExporter
         {
             var aa=attrs.Split(' ',StringSplitOptions.RemoveEmptyEntries);var cc=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
             if(e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!aa.Contains(a.Name.LocalName)))||e.Elements().Any(c=>c.Name.Namespace!=OfdXml.Namespace||!cc.Contains(c.Name.LocalName)))throw new NotSupportedException("SVG does not support "+e.Name.LocalName+" property/child.");
-            foreach(var n in cc.Intersect(new[]{"DocInfo","DocRoot","CommonData","Permissions","VPreferences","Pages","Area","Content","PhysicalBox","ApplicationBox","ContentBox","BleedBox","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS"}))if(e.Elements(OfdXml.Namespace+n).Skip(1).Any())throw new InvalidDataException("Duplicate SVG source "+n+".");
+            foreach(var n in cc.Intersect(new[]{"DocInfo","DocRoot","CommonData","Permissions","VPreferences","Pages","Content","PhysicalBox","ApplicationBox","ContentBox","BleedBox","AbbreviatedData","FillColor","StrokeColor","Clips","Glyphs","MaxUnitID","PageArea","DefaultCS"}))if(e.Elements(OfdXml.Namespace+n).Skip(1).Any())throw new InvalidDataException("Duplicate SVG source "+n+".");
+            if(e.Name==OfdXml.Namespace+"Page"&&e.Elements(OfdXml.Namespace+"Area").Skip(1).Any())throw new InvalidDataException("Duplicate SVG page Area.");
         }
         private string ClipBox(Box b)
         {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actual runtime replay after trusted recovery_chain restore; never mutates stored components."""
 from pathlib import Path
-import argparse,subprocess,os,json,hashlib,zipfile,xml.etree.ElementTree as E
+import argparse,subprocess,os,json,hashlib,zipfile,re,xml.etree.ElementTree as E
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from coverage_snapshot import load_coverage_snapshot
@@ -358,8 +358,9 @@ lzwSample88=restore/'artifacts/recovery-lzw-sample88';run(['python3','-B',restor
 report.update(lzwWorkflowCalls=len(lz['checks']),lzwOriginalJDKConsecutiveClearFailuresStillFalse=len(lz['originalJavaFailureObservations']),lzwSampleCommandsAndHashes=len(ls['outputs']))
 usage89=restore/'artifacts/recovery-document-usage89';run(['python3','-B',restore/'scripts/acceptance_document_usage.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',usage89],cwd=restore);du=read(usage89/'report.json');assert du['functionalPassed']and len(du['checks'])==71 and du['expectedRefusals']==20 and du['nativeAllFourPagesStrictZero']and du['PDFCairoAndSplashSameRendererControlsStrictZero']
 usageSample89=restore/'artifacts/recovery-document-usage-sample89';run(['python3','-B',restore/'scripts/replay_document_usage_sample.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',usageSample89],cwd=restore);ds=read(usageSample89/'report.json');assert ds['passed']and len(ds['commands'])==len(ds['outputs'])==9
-run(['python3','-B','-m','unittest','discover','-s','tests/recovery','-p','test_capsule*.py'],cwd=restore)
-report.update(documentUsageWorkflowCalls=71,documentUsageExpectedRefusals=20,documentUsageSourceEditedMergedPages=[4,5,9],documentUsageSampleCommandsAndHashes=9,providerAndNativeSnapshotUnitCases=46)
+capsule_cases=run(['python3','-B','-m','unittest','discover','-s','tests/recovery','-p','test_capsule*.py'],cwd=restore)
+capsule_case_count=int(re.search(r'Ran ([0-9]+) tests? in ',capsule_cases.stderr).group(1))
+report.update(documentUsageWorkflowCalls=71,documentUsageExpectedRefusals=20,documentUsageSourceEditedMergedPages=[4,5,9],documentUsageSampleCommandsAndHashes=9,providerAndNativeSnapshotUnitCases=capsule_case_count)
 deflate90=restore/'artifacts/recovery-deflate90';run(['python3','-B',restore/'scripts/acceptance_deflate_tiff.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',deflate90],cwd=restore);df=read(deflate90/'report.json');assert df['functionalPassed']and len(df['checks'])==214 and df['expectedRefusals']==100 and len(df['independentDecodedCases'])==48 and not df['originalJavaFailureObservations']and df['sourceEditedMergedPDFRootGraphsExactIndependentPNGControls']
 deflateSample90=restore/'artifacts/recovery-deflate-sample90';run(['python3','-B',restore/'scripts/replay_deflate_sample.py','--published',pub,'--dotnet-root',dotnet.parent,'--work-dir',deflateSample90],cwd=restore);ds=read(deflateSample90/'report.json');assert ds['passed']and len(ds['commands'])==len(ds['outputs'])==9
 report.update(deflateWorkflowCalls=214,deflateExpectedRefusals=100,deflateIndependentDecodedCases=48,deflateSampleCommandsAndHashes=9,deflateSourceEditedMergedPages=[4,5,9],oldVisualAndLZWJDKFalseObservationsUnchanged=True)
