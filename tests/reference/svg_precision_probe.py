@@ -110,7 +110,8 @@ def direct_image(rotated,filter_value):
   c.cairo_destroy(ctx);c.cairo_surface_destroy(s)
   if image:c.cairo_surface_destroy(image)
 
-report=dict(cairoVersion=c.cairo_version_string().decode(),sourceOFD_SHA256=hashlib.sha256(source.read_bytes()).hexdigest(),originalSourceSVG_SHA256=hashlib.sha256(source_svg.read_bytes()).hexdigest(),originalRotatedSVG_SHA256=hashlib.sha256(rotation_svg.read_bytes()).hexdigest(),toolSourceSHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),noProductCoordinatesChanged=True,originalZeroThresholdsUnchanged=True,WindowsTested=False,macOSTested=False)
+rsvg=C.CDLL(ctypes.util.find_library('rsvg-2'))
+report=dict(cairoVersion=c.cairo_version_string().decode(),librsvgVersion='.'.join(str(C.c_uint.in_dll(rsvg,'rsvg_'+n+'_version').value)for n in['major','minor','micro']),sourceOFD_SHA256=hashlib.sha256(source.read_bytes()).hexdigest(),originalSourceSVG_SHA256=hashlib.sha256(source_svg.read_bytes()).hexdigest(),originalRotatedSVG_SHA256=hashlib.sha256(rotation_svg.read_bytes()).hexdigest(),toolSourceSHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),noProductCoordinatesChanged=True,originalZeroThresholdsUnchanged=True,WindowsTested=False,macOSTested=False)
 for path,name in[(source_svg,'original-source.png'),(rotation_svg,'original-rotated.png')]:render(path,out/name)
 report['originalRotationGate']=pngdiff(out/'original-source.png',out/'original-rotated.png',True)
 report['componentRotationGates']={};component={}
@@ -123,7 +124,11 @@ report['directCairoImageControls']=[]
 for filter_value in[1,3,4]:
  first=direct_image(False,filter_value);second=direct_image(True,filter_value);report['directCairoImageControls'].append(dict(filter=filter_value,quarterTurn=pngdiff(first,second,True),sourceVsRSVG=pngdiff(first,component['image'][0]),rotatedVsRSVG=pngdiff(second,component['image'][1])))
 bg=[30,100,200];fg=[240,100,20];alpha=160
-report['color']=dict(backgroundRGB=bg,foregroundRGB=fg,alpha=alpha,exactRationalNumerators=[f*alpha+b*(255-alpha)for f,b in zip(fg,bg)],denominator=255,expectedRoundedRGB=[round((f*alpha+b*(255-alpha))/255)for f,b in zip(fg,bg)],directARGB32Over=color(0,bg,fg,alpha),directARGB32Transparent=color(0,None,fg,alpha),directRGB96FOver=color(6,bg,fg,alpha),originalExpectedRGB=[162,100,87],originalActualRGB=[162,99,87],originalGatePassed=False)
+color_svg=out/'color-independent.svg';color_svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="rgb(30,100,200)"/><rect width="4" height="4" fill="rgb(240,100,20)" fill-opacity="'+format(alpha/255,'.17g')+'"/></svg>');render(color_svg,out/'color-independent.png')
+with Image.open(out/'color-independent.png')as im:independent_svg_rgb=list(im.convert('RGB').getpixel((2,2)))
+report['color']=dict(backgroundRGB=bg,foregroundRGB=fg,alpha=alpha,exactRationalNumerators=[f*alpha+b*(255-alpha)for f,b in zip(fg,bg)],denominator=255,expectedRoundedRGB=[round((f*alpha+b*(255-alpha))/255)for f,b in zip(fg,bg)],directARGB32Over=color(0,bg,fg,alpha),directARGB32Transparent=color(0,None,fg,alpha),directRGB96FOver=color(6,bg,fg,alpha),independentHandAuthoredSvgRGB=independent_svg_rgb,originalExpectedRGB=[162,100,87],originalRecordedActualRGB=[162,99,87],originalRecordedGatePassed=False,originalAnnotationFilesReplayedByThisProgram=False)
 report['color']['overUsingActuallyObserved8bitPremultipliedSource']=[round(v+b*(255-alpha)/255)for v,b in zip(report['color']['directARGB32Transparent']['premultipliedRGBA'][:3],bg)]
 report.update(allNativeHandlesAndFilesClosed=True,productRuntimeUsesCairo=False,fullVisualAcceptancePassed=False)
+report['diagnosticAssertionsPassed']=(all(r[k]['passed']for r in[report['directFontToolsCairoControls'][0],report['directCairoImageControls'][0]]for k in['sourceVsRSVG','rotatedVsRSVG'])and report['originalRotationGate']['differentChannels']==382 and sum(r['differentChannels']for r in report['componentRotationGates'].values())==382 and report['color']['directARGB32Over']['premultipliedRGBA'][:3]==independent_svg_rgb==[162,99,87]and report['color']['directRGB96FOver']['roundedRGB']==[162,100,87])
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+raise SystemExit(0 if report['diagnosticAssertionsPassed']else 1)
