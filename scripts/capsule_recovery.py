@@ -7,6 +7,7 @@ original directory/CRC/reference/slice closures and separate raw domains.
 """
 from pathlib import Path
 import argparse,hashlib,json,os,shutil,tempfile,zipfile,sys
+from contextlib import ExitStack
 import capsule_store as cap
 import compact_recovery as c
 import recovery_references as refs
@@ -210,14 +211,18 @@ def validate_point(store,point,resolver):
  index={**index,**extra};rc.path_closure(index)
  return m,index,objects,object_refs,extra
 
-def restore_point(store,point,output):
+def restore_point(store,point,output,*,share_immutable_audits=False):
  store=Path(store).resolve(strict=True);output=Path(output).absolute();rc.require(not output.exists()and not output.is_symlink()and output.parent.resolve(strict=True)==output.parent,'Exclusive capsule restore destination');parent_id=c.parent_identity(output.parent);m,catalog=load_point(store,point)
  with cap.Store(store,catalog)as resolver:
   m,index,objects,object_refs,extra=validate_point(store,point,resolver);dirs=set()
   for n in index:
    for p in Path(n).parents:
     if str(p)!='.':dirs.add(str(p));rc.require(len(dirs)<=65536,'Evidence directory count')
-  allocation=sum((e['bytes']+4095)//4096*4096 for e in index.values())+4096*len(dirs);required=allocation+656*M;rc.require(shutil.disk_usage(output.parent).free>required,'Capsule restore peak/reserve precharge')
+  allocation=sum((e['bytes']+4095)//4096*4096 for e in index.values())+4096*len(dirs)
+  if share_immutable_audits:
+   import immutable_audit_sharing as sharing
+   allocation-=sum((len(g['paths'])-1)*((g['bytes']+4095)//4096*4096)for g in sharing.groups({n:e for n,e in index.items()if n not in extra}))
+  required=allocation+656*M;rc.require(shutil.disk_usage(output.parent).free>required,'Capsule restore peak/reserve precharge')
   source=point['source'];bundle=checked(store,source['file'],64*M)
   with tempfile.TemporaryDirectory(prefix='.capsule-source-',dir=output.parent)as temp:
    project=Path(temp)/'project';rc.git(['clone','--no-local','--no-hardlinks','--no-recurse-submodules','--no-checkout',bundle,project]);rc.git(['checkout','--detach',source['commit']],project);rc.git(['fsck','--full'],project);count,source_bytes=c.old.source_check(project,source);checked(store,source['file'],64*M);rc.require(not output.exists()and not output.is_symlink()and c.parent_identity(output.parent)==parent_id,'Output/parent changed during validation');output.mkdir();project.rename(output/'project')
@@ -226,20 +231,28 @@ def restore_point(store,point,output):
   # instead of repeatedly seeking/redecompressing one provider object; one
   # bounded payload at a time, with no unbounded memory cache or hard links.
   first_materialized={}
-  with ObjectReader(resolver,object_refs,objects)as reader:
+  with ObjectReader(resolver,object_refs,objects)as reader,ExitStack()as scope:
+   materializer=scope.enter_context(sharing.Materializer(evidence,{n:e for n,e in index.items()if n not in extra}))if share_immutable_audits else None
    for n,e in index.items():
     if e['sha256']in first_materialized:data=rc.file_path(evidence,first_materialized[e['sha256']]).read_bytes()
     elif n in extra:
      with resolver.direct(e['sha256'])as f:data=b''.join(iter(lambda:f.read(M),b''))
     else:data=reader.read(e['sha256'])
-    rc.require(len(data)==e['bytes']and hashlib.sha256(data).hexdigest()==e['sha256'],'Materialized capsule object mismatch');p=evidence/rc.relative(n);p.parent.mkdir(parents=True,exist_ok=True)
-    with p.open('xb')as f:f.write(data)
+    rc.require(len(data)==e['bytes']and hashlib.sha256(data).hexdigest()==e['sha256'],'Materialized capsule object mismatch');p=evidence/rc.relative(n)
+    if materializer:materializer.write(n,data)
+    else:
+     p.parent.mkdir(parents=True,exist_ok=True)
+     with p.open('xb')as f:f.write(data)
     first_materialized.setdefault(e['sha256'],n)
     rc.require(p.stat().st_size==e['bytes']and rc.digest_file(p)==e['sha256'],'Actual evidence mismatch');rc.require(shutil.disk_usage(output).free>128*M,'Capsule reserve crossed')
+   sharing_report=materializer.verify()if materializer else None
   actual={p.relative_to(evidence).as_posix():dict(bytes=p.stat().st_size,sha256=rc.digest_file(p))for p in evidence.rglob('*')if p.is_file()};rc.require(actual==index,'Missing/extra capsule materialization')
   with resolver.original(descriptor(store,m['base'])['evidenceArchives'][0])as original_base:baseline_entries=rc.preflight_zip(original_base)
   work=resolver.work
  report=dict(integrityVerified=True,commit=source['commit'],tree=source['tree'],trackedFiles=count,sourceBytes=source_bytes,evidenceEntries=len(index),evidenceBytes=sum(e['bytes']for e in index.values()),baselineEvidenceEntries=baseline_entries,uniqueObjects=len(objects)+len(catalog['objects']),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),providerChunks=len(catalog['chunks']),frozenOriginalZIPBytes=catalog['originalBytes'],encodedViewReadWorkBytes=work,allOriginalLogicalBytesActuallyMaterialized=True,originalDiskArchiveFallback=False,runtimeRegressionExecuted=False,allHandlesClosed=True,persistentRecoveryPeakBudgetBytes=required,output=str(output),SDKInvoked=False)
+ if sharing_report:
+  (output/'immutable-audit-sharing.json').write_text(json.dumps(sharing_report,indent=2)+'\n')
+  report['immutableAuditSharing']=sharing_report
  (output/'restore-report.json').write_text(json.dumps(report,indent=2)+'\n');return report
 
 def restore_sidecar(store,catalog,proof,destination):
@@ -277,13 +290,13 @@ if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);sub=p.add_subparsers(dest='action',required=True)
  for name in['validate','restore']:
   q=sub.add_parser(name);q.add_argument('--point',type=Path,required=True)
-  if name=='restore':q.add_argument('--output',type=Path,required=True)
+  if name=='restore':q.add_argument('--output',type=Path,required=True);q.add_argument('--share-immutable-audits',action='store_true')
  q=sub.add_parser('sidecar');q.add_argument('--catalog',type=Path,required=True);q.add_argument('--proof',type=Path,required=True);q.add_argument('--output',type=Path,required=True)
  a=p.parse_args()
  try:
   store=a.store.resolve(strict=True)
   if a.action=='sidecar':result=restore_sidecar(store,cap.read_json(a.catalog.resolve(strict=True)),read_metadata(a.proof.resolve(strict=True)),a.output)
-  elif a.action=='restore':result=restore_point(store,read_metadata(a.point.resolve(strict=True)),a.output)
+  elif a.action=='restore':result=restore_point(store,read_metadata(a.point.resolve(strict=True)),a.output,share_immutable_audits=a.share_immutable_audits)
   else:
    point=read_metadata(a.point.resolve(strict=True));m,catalog=load_point(store,point)
    with cap.Store(store,catalog)as resolver:m,index,objects,_,_=validate_point(store,point,resolver);result=dict(passed=True,logicalFiles=len(index),originalUniqueObjects=len(objects),physicalProviders=len(catalog['providers']),frozenHistoricalZIPIdentities=len(catalog['originals']),encodedViewReadWorkBytes=resolver.work,originalDiskArchiveFallback=False)
