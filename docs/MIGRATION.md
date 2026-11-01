@@ -1,3 +1,7 @@
+# Current increment105
+
+Archive now exposes23 bounded diagnostic IDs with explicit reference/rectangular-area scopes, not full OFD-A or Java API parity.14 modules remain0 Complete/9 Partial/5 Pending; source-file mappings201 Partial/369 Pending/0 Complete of570 are not feature counts. See [actual scope and new retained Cairo failure](INCREMENT-105.md).
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

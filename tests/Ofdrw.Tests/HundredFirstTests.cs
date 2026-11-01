@@ -38,7 +38,7 @@ internal static class HundredFirstTests
     private static ArchiveRuleResult Rule(ArchivePreflightReport r,string id="IMAGE_RESOURCE_REG")=>r.Rules.Single(x=>x.Rule==id);
     private static void Placement()
     {
-        var fixedRes=E("Res",E("MultiMedias"),E("CompositeGraphicUnits"),E("DrawParams"));var r=Check(Package(fixedRes,resourceName:"PublicRes.xml"),"RESOURCE_PLACEMENT");Eq(3,Rule(r,"RESOURCE_PLACEMENT").Issues.Count);Eq(ArchiveRuleStatus.Warning,Rule(r,"RESOURCE_PLACEMENT").Status);Eq(true,r.SelectedRulesPassed);Eq(false,r.FullConformanceChecked);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(21,r.Rules.Count);Eq(2,r.NotImplementedRules.Count);
+        var fixedRes=E("Res",E("MultiMedias"),E("CompositeGraphicUnits"),E("DrawParams"));var r=Check(Package(fixedRes,resourceName:"PublicRes.xml"),"RESOURCE_PLACEMENT");Eq(3,Rule(r,"RESOURCE_PLACEMENT").Issues.Count);Eq(ArchiveRuleStatus.Warning,Rule(r,"RESOURCE_PLACEMENT").Status);Eq(true,r.SelectedRulesPassed);Eq(false,r.FullConformanceChecked);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(23,r.Rules.Count);Eq(0,r.NotImplementedRules.Count);
         Eq(ArchiveRuleStatus.Passed,Rule(Check(Package(E("Res",E("Wrapper",E("DrawParams"))),resourceName:"PublicRes.xml"),"RESOURCE_PLACEMENT"),"RESOURCE_PLACEMENT").Status);
     }
     private static void PlacementScope()

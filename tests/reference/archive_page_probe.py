@@ -50,7 +50,7 @@ def oracle(parts):
      if abs(v[1])<1e-6 and abs(v[2])<1e-6 and abs(v[3]-1)<1e-6 and abs(v[0]-1)>1e-6 and not n.get('HScale'):counts['TEXT_HSCALE']+=1
  return counts
 def inspect(label,parts,selected=None,failed=False):
- f=save(label,parts);before=hashlib.sha256(f.read_bytes()).hexdigest();counts=oracle(parts)if not failed else None;expected=2 if failed or counts['PAGEBLOCK_DEPTH']and selected is None else 0;v=run(['inspect-archive',f,'--rules',','.join(selected or rules)],expected,True);assert len(v['Rules'])==21 and len(v['NotImplementedRules'])==2 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'
+ f=save(label,parts);before=hashlib.sha256(f.read_bytes()).hexdigest();counts=oracle(parts)if not failed else None;expected=2 if failed or counts['PAGEBLOCK_DEPTH']and selected is None else 0;v=run(['inspect-archive',f,'--rules',','.join(selected or rules)],expected,True);assert len(v['Rules'])==23 and len(v['NotImplementedRules'])==0 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'
  for id in selected or rules:
   result=next(x for x in v['Rules']if x['Rule']==id)
   if failed:assert result['Status']=='Failed'
@@ -102,6 +102,6 @@ try:
  for name in ['edited','merged']:
   v=run(['inspect-archive',w/(name+'.ofd'),'--rules',','.join(rules)],parse=True);assert v['SelectedRulesPassed']
  run(['convert-pdf',grouped,w/'grouped.pdf'],1)
- report=dict(passed=True,scope='21 bounded archive rules; physical pages only, not fullOFD-A, effective transforms or complete schema validation',upstreamDirectPageSelectorLimitationExplicit=True,commands=calls,cases=cases,realChinesePages=len(g.pages),independentPDFTextExact=True,actualDuplicateAndSelectionMergeTextOrderExact=True,original240x200NativeBytesExact=True,independentCairo240x200BeforeAfterBytesExact=True,oldVisualFalseGatesNotReplaced=True,signatureStatus='NOT_VERIFIED',elapsedSeconds=time.monotonic()-start);(w/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(passed=True,cases=len(cases),commands=len(calls),pages=len(g.pages))))
+ report=dict(passed=True,scope='23 bounded archive diagnostic IDs; physical pages only, not fullOFD-A, effective transforms or complete schema validation',upstreamDirectPageSelectorLimitationExplicit=True,commands=calls,cases=cases,realChinesePages=len(g.pages),independentPDFTextExact=True,actualDuplicateAndSelectionMergeTextOrderExact=True,original240x200NativeBytesExact=True,independentCairo240x200BeforeAfterBytesExact=True,oldVisualFalseGatesNotReplaced=True,signatureStatus='NOT_VERIFIED',elapsedSeconds=time.monotonic()-start);(w/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(passed=True,cases=len(cases),commands=len(calls),pages=len(g.pages))))
 except BaseException:
  (w/'failure.json').write_text(json.dumps(dict(passed=False,commands=calls,cases=cases,elapsedSeconds=time.monotonic()-start),indent=2)+'\n');raise

@@ -36,7 +36,7 @@
     },
     "ofdrw-archive": {
       "status": "Partial",
-      "notes": "Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification. Increment104:21/23 bounded rules; standard Content/Layer traversal explicitly extends direct-Page source selection; full validity/API parity pending."
+      "notes": "Increment105: 23 bounded diagnostic IDs, not full archival conformance or all original selector/API parity. Recognized local metadata reference checks and individual rectangular clip areas explicitly adapt upstream regex/direct synthetic selectors. Increment102:17/23 bounded read-only rule IDs; SIGNATURE admits signed declarations only for explicit isolated selection and reads default signature index metadata without any entry target/cryptographic payload. All other signed archive scopes still refuse.6 deferred; no full OFD-A/repair/verification. Increment104:21/23 bounded rules; standard Content/Layer traversal explicitly extends direct-Page source selection; full validity/API parity pending."
     }
   },
   "files": {
@@ -8969,6 +8969,76 @@
         }
       ],
       "evidence_scope": "Pinned MIT Java rule source examined; independent XML predicates, explicit traversal difference, actual Chinese CLI/native/PDF/edit/merge controls. Not Java runtime/API parity or full conformance."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ExternalResourceRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment105: explicitly adapted recognized default metadata ST_Loc references, lexical URI/drive/UNC/root-escape checks before normalization; local document/common/page resource XML only; no binary, attachment, template, Composite or annotation target expansion and no all-XML regex parity. See docs/INCREMENT-105.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFifthTests.cs",
+          "test_functions": [
+            "Local",
+            "External",
+            "Opaque",
+            "Missing",
+            "Budgets",
+            "Rectangles",
+            "Degenerate",
+            "Unsupported",
+            "ClipBudgets",
+            "Signed"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_reference_clip_probe.py",
+          "test_functions": [
+            "check",
+            "clipped",
+            "resource_parts",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java selectors plus Core resource/clip structure read; explicit safety/structural adaptation. Independent Python ZIP/XML/geometry and Chinese PDF/native/editmerge evidence required, not full OFD-A or complete Java API parity."
+    },
+    "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ClipAreaRule.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "target_symbols": [
+        "OfdArchivePreflight.Check"
+      ],
+      "notes": "Increment105: standard physical object/PageBlock Clips/Clip/Area rectangular filled Path, translation-only local CTMs; individual zero width/height WARN. No effective union/intersection/visibility/redundancy verdict, no direct synthetic ClipArea selector equivalence, repair, templates/Composite/annotation expansion or general clipping validity. See docs/INCREMENT-105.md.",
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredFifthTests.cs",
+          "test_functions": [
+            "Local",
+            "External",
+            "Opaque",
+            "Missing",
+            "Budgets",
+            "Rectangles",
+            "Degenerate",
+            "Unsupported",
+            "ClipBudgets",
+            "Signed"
+          ]
+        },
+        {
+          "path": "tests/reference/archive_reference_clip_probe.py",
+          "test_functions": [
+            "check",
+            "clipped",
+            "resource_parts",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT Java selectors plus Core resource/clip structure read; explicit safety/structural adaptation. Independent Python ZIP/XML/geometry and Chinese PDF/native/editmerge evidence required, not full OFD-A or complete Java API parity."
     }
   }
 }

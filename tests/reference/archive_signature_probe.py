@@ -38,7 +38,7 @@ def oracle(parts):
  return out
 
 def inspect(name,parts,state='Violated'):
- f=save(name,parts);before=f.read_bytes();v=run(['inspect-archive',f,'--rules','SIGNATURE'],0 if state=='Passed'else 2,True);rule=next(r for r in v['Rules']if r['Rule']=='SIGNATURE');assert rule['Status']==state and len(v['Rules'])==21 and len(v['NotImplementedRules'])==2 and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and not v['FullConformanceChecked']and v['Usage']['ImageParts']==0 and v['Usage']['XmlParts']<=2 and v['SelectedRulesPassed']==(state=='Passed')and v['EvaluationCompleted']==(state!='Failed');assert f.read_bytes()==before
+ f=save(name,parts);before=f.read_bytes();v=run(['inspect-archive',f,'--rules','SIGNATURE'],0 if state=='Passed'else 2,True);rule=next(r for r in v['Rules']if r['Rule']=='SIGNATURE');assert rule['Status']==state and len(v['Rules'])==23 and len(v['NotImplementedRules'])==0 and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and not v['FullConformanceChecked']and v['Usage']['ImageParts']==0 and v['Usage']['XmlParts']<=2 and v['SelectedRulesPassed']==(state=='Passed')and v['EvaluationCompleted']==(state!='Failed');assert f.read_bytes()==before
  if state!='Failed':assert[i['Actual']for i in rule['Issues']]==oracle(parts)
  return f,v
 try:
@@ -60,7 +60,7 @@ try:
   run(['convert-pdf',f,w/(name+'-denied.pdf')],1);run(['render',f,1,200,180,w/(name+'-denied.png')],1);assert not(w/(name+'-denied.pdf')).exists()and not(w/(name+'-denied.png')).exists()
  plan=w/'merge.json';plan.write_text(json.dumps(dict(selections=[dict(source=1,pages=[1])])))
  for name,f in[('declared',declared),('empty',empty)]:run(['merge-pages',plan,w/(name+'-denied-merge.ofd'),f],1);assert not(w/(name+'-denied-merge.ofd')).exists()
- error=run(['inspect-archive'],1);assert b'21-rule bounded subset'in error and b'--rules SIGNATURE'in error
+ error=run(['inspect-archive'],1);assert b'23-rule bounded subset'in error and b'--rules SIGNATURE'in error
  run(['convert-pdf',unsigned,w/'source.pdf']);pdf=PdfReader(w/'source.pdf');baseline=PdfReader(R/'samples/documents/reference-digests/source.pdf');norm=lambda p:(p.extract_text()or'').replace('\n','').replace(' ','');assert len(pdf.pages)==4 and[norm(p)for p in pdf.pages]==[norm(p)for p in baseline.pages]and any('中文'in(p.extract_text()or'')for p in pdf.pages);assert(w/'source.pdf').read_bytes()==(R/'samples/documents/reference-digests/source.pdf').read_bytes()
  assert all(ordinary[n]==b for n,b in base.items()if n!='OFD.xml');assert not list((w/'clean').iterdir());report.update(passed=True,syntheticDeclarationsOnlyNotRealSignatures=True,indexOracleMatchesDeclaredSignSealOrder=True,explicitSingleRuleAdmissionOnly=True,noEntryTargetsOrSignatureOrCertificatePayloadOpened=True,opaqueBadCRCRemainsUnopenedAndIndependentlyInvalid=True,unsignedChineseFourPagePDFUnchanged=True,signedAndEmptyDeclaredIndexPDFNativeAndMergeRefused=True,sourceInputBytesPreserved=True,currentCLIUsageCountDerived=True,elapsedSeconds=time.monotonic()-start)
 finally:(w/'report.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -6,7 +6,7 @@ from PIL import Image
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
 if not __debug__:raise RuntimeError('Assertions required')
-p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();assert not w.exists();w.mkdir();(w/'clean').mkdir();(w/'empty-path').mkdir();exe=a.published.resolve()/'Ofdrw.Cli';env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');q='{http://www.ofdspec.org/2016}';E.register_namespace('ofd',q[1:-1]);calls=[];start=time.monotonic();report=dict(passed=False,commands=calls,scope='21of23 bounded checks; shared common image heuristic is not actual placement/visibility/full OFD-A validation',oracle='Independent Python ZIP/XML logical-page reference sets and common ID map; Pillow and pypdf')
+p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();assert not w.exists();w.mkdir();(w/'clean').mkdir();(w/'empty-path').mkdir();exe=a.published.resolve()/'Ofdrw.Cli';env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');q='{http://www.ofdspec.org/2016}';E.register_namespace('ofd',q[1:-1]);calls=[];start=time.monotonic();report=dict(passed=False,commands=calls,scope='23 bounded bounded checks; shared common image heuristic is not actual placement/visibility/full OFD-A validation',oracle='Independent Python ZIP/XML logical-page reference sets and common ID map; Pillow and pypdf')
 with zipfile.ZipFile(R/'samples/documents/reference-digests/source.ofd')as z:base={n:z.read(n)for n in z.namelist()}
 doc=E.fromstring(base['OFD.xml']).find(q+'DocBody/'+q+'DocRoot').text;parent=posixpath.dirname(doc);part=parent+'/Archive101/Shared.xml';palette=[(13,77,211),(229,65,133),(24,201,91),(242,173,33)];im=Image.new('RGB',(2,2));im.putdata(palette);buf=io.BytesIO();im.save(buf,format='PNG');png=buf.getvalue();rgb=im.tobytes()
 def xml(n):return E.tostring(n,encoding='utf-8',xml_declaration=True)
@@ -65,7 +65,7 @@ def painted_target_bounds(reader,page):
   assert not stack
  walk(page.get_contents(),page['/Resources'],(1,0,0,1,0,0));return output
 def inspect(name,parts,rule='IMAGE_RESOURCE_REG',failed=False):
- f=save(name,parts);raw=f.read_bytes();v=run(['inspect-archive',f,'--rules',rule],2 if failed else 0,True);r=next(r for r in v['Rules']if r['Rule']==rule);assert len(v['Rules'])==21 and len(v['NotImplementedRules'])==2 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and v['Usage']['ImageParts']==0 and f.read_bytes()==raw
+ f=save(name,parts);raw=f.read_bytes();v=run(['inspect-archive',f,'--rules',rule],2 if failed else 0,True);r=next(r for r in v['Rules']if r['Rule']==rule);assert len(v['Rules'])==23 and len(v['NotImplementedRules'])==0 and not v['FullConformanceChecked']and v['CryptographicSignatureStatus']=='NOT_VERIFIED'and v['Usage']['ImageParts']==0 and f.read_bytes()==raw
  if failed:assert r['Status']=='Failed'
  elif rule=='IMAGE_RESOURCE_REG':assert sorted(i['Actual']for i in r['Issues'])==sorted(id+':'+str(n)for id,n in shared_oracle(parts).items())
  return f,v

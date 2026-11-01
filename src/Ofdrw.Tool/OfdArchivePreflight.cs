@@ -21,10 +21,12 @@ public sealed record ArchivePreflightReport(string Scope, bool FullConformanceCh
 
 /// <summary>Read-only, bounded subset of pinned OFDRW archive rules. Passing is NOT an
 /// OFD-A certificate, font/subsetting/content validation, repair, or signature verdict.</summary>
-public static class OfdArchivePreflight
+public static partial class OfdArchivePreflight
 {
     private static readonly (string Id,string Scope)[] Implemented =
     [
+        ("EXTERNAL_RESOURCE", "Default DocRoot, document metadata pointers, common/page Res and physical Page references; lexical package/URI safety only; no target payload or template/Composite/annotation expansion"),
+        ("CLIP_AREA", "Physical object/PageBlock direct Clips: individual explicit filled axis-aligned rectangular Path local areas only; translation CTMs; zero width/height WARN, not effective clipping/visibility or repair"),
         ("DOC_TYPE", "OFD.xml DocType exactly OFD-A; not schema/version validation"),
         ("SINGLE_DOC", "OFD.xml direct DocBody count; one default document"),
         ("PERMISSION", "Default Document Permissions presence only; WARN"),
@@ -47,7 +49,7 @@ public static class OfdArchivePreflight
         ("IMAGE_INTERPOLATE", "Same physical-page traversal: local ImageObject Interpolate case-insensitive true WARN only; no boolean/image decoding or effective rendering verdict"),
         ("PAGEBLOCK_DEPTH", "Same physical-page traversal: PageBlock depth starts1 below Layer/direct Page, first depth4 per branch ERROR; no template/Composite/annotation expansion or flattening")
     ];
-    private static readonly string[] Deferred = ["EXTERNAL_RESOURCE","CLIP_AREA"];
+    private static readonly string[] Deferred = [];
     public static IReadOnlyList<string> SupportedRules => Array.AsReadOnly(Implemented.Select(r=>r.Id).ToArray());
 
     public static ArchivePreflightReport Check(string path,IReadOnlyList<string>? rules=null,ArchiveCheckLimits? limits=null,PackageLimits? packageLimits=null)
@@ -74,6 +76,10 @@ public static class OfdArchivePreflight
             {
                 switch(rule.Id)
                 {
+                    case "EXTERNAL_RESOURCE":
+                        ExternalReferences(c,bodies[0],Issue);break;
+                    case "CLIP_AREA":
+                        ClipAreas(c,Issue);break;
                     case "TEXT_SIZE":
                     case "TEXT_HSCALE":
                     case "IMAGE_INTERPOLATE":
