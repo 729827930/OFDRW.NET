@@ -227,9 +227,9 @@ def restore_point(store,point,output,*,share_immutable_audits=False):
   with tempfile.TemporaryDirectory(prefix='.capsule-source-',dir=output.parent)as temp:
    project=Path(temp)/'project';rc.git(['clone','--no-local','--no-hardlinks','--no-recurse-submodules','--no-checkout',bundle,project]);rc.git(['checkout','--detach',source['commit']],project);rc.git(['fsck','--full'],project);count,source_bytes=c.old.source_check(project,source);checked(store,source['file'],64*M);rc.require(not output.exists()and not output.is_symlink()and c.parent_identity(output.parent)==parent_id,'Output/parent changed during validation');output.mkdir();project.rename(output/'project')
   evidence=output/'project/artifacts/samples';evidence.mkdir(parents=True)
-  # Aliases remain separate files/inodes. Reuse already verified output bytes,
-  # instead of repeatedly seeking/redecompressing one provider object; one
-  # bounded payload at a time, with no unbounded memory cache or hard links.
+  # Default aliases use separate inodes and one bounded payload at a time.
+  # The explicit opt-in policy shares only original frozen audit JSON inside
+  # this fresh restore; providers, source and native/direct aliases never link.
   first_materialized={}
   with ObjectReader(resolver,object_refs,objects)as reader,ExitStack()as scope:
    materializer=scope.enter_context(sharing.Materializer(evidence,{n:e for n,e in index.items()if n not in extra}))if share_immutable_audits else None
