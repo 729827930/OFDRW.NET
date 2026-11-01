@@ -369,3 +369,5 @@ Increment83 adds explicit-font bounded Unicode TXT→OFD/PDF and source TextCode
 Increment 89 adds bounded optional document classification (`DocUsage`) through read/write, metadata edit, selected merge and per-document PDF XML. It also consolidates exact frozen recovery containers into bounded providers without increasing historical identity limits. See [increment 89](docs/INCREMENT-89.md), [representative documents](samples/documents/document-usage/README.md) and [recovery format](docs/RECOVERY-PROVIDERS.md). Current source-file mapping counts are 0 Complete / 173 Partial / 397 Pending across 570 main Java files; the 14 modules remain unfinished.
 
 Whole ZIP payload verification (including unused resources): `Ofdrw.Cli verify-package input.ofd`. See [the exact scope and commands](docs/package-integrity.md); CRC/SHA are not OFD conformance or cryptographic verification.
+
+PDF ordered page export: `Ofdrw.Cli convert-pdf input.ofd new.pdf --pages 4,2,1,4`; explicit `--document N` for multiple documents. See [scope and navigation policy](docs/INCREMENT-108.md) and [Chinese commands](samples/documents/pdf-page-selection/README.md).

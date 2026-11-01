@@ -9,7 +9,7 @@ from PIL import Image
 if not __debug__:raise RuntimeError('Assertions required')
 p=argparse.ArgumentParser();p.add_argument('--published',required=True,type=Path);p.add_argument('--output',required=True,type=Path);a=p.parse_args()
 R=Path(__file__).resolve().parents[2];w=a.output.absolute();w.mkdir();(w/'clean').mkdir();(w/'empty-path').mkdir();exe=a.published.resolve()/'Ofdrw.Cli'
-env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');calls=[];checks=[];start=time.monotonic();H=lambda b:hashlib.sha256(b).hexdigest()
+env=dict(DOTNET_ROOT=os.environ['DOTNET_ROOT'],PATH=str(w/'empty-path'),LANG='C.UTF-8',DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');calls=[];checks=[];probe_started=time.monotonic();H=lambda b:hashlib.sha256(b).hexdigest()
 report=dict(passed=False,commands=calls,checks=checks,scope='Central-directory ZIP payload length/CRC/SHA only; not XML/OFD conformance, authenticity or cryptographic verification',windowsTested=False,macOSTested=False)
 def run(args,expected=0,parse=False):
  r=subprocess.run([str(exe),*map(str,args)],cwd=w/'clean',env=env,capture_output=True,timeout=120);i=len(calls)
@@ -72,5 +72,5 @@ try:
  plan=w/'merge.json';plan.write_text(json.dumps(dict(selections=[dict(source=1,document=1,pages=[2,1]),dict(source=2,document=1,pages=[3])])));run(['merge-pages',plan,w/'merged.ofd',intact,source]);verify(w/'merged.ofd');run(['convert-pdf',w/'merged.ofd',w/'merged.pdf']);assert[text(x)for x in PdfReader(w/'merged.pdf').pages]==[text(pdf.pages[i-1])for i in[2,1,3]]
  assert not list((w/'clean').iterdir())
  report.update(passed=True,actualChineseFourPagePDFTextAndMergeOrderExact=True,originalNative240x200PixelsExact=True,noFilesExtractedIntoCleanDirectory=True,fullVisualAcceptanceClaimed=False,oldVisualFailuresInheritedNotReclassified=True)
-finally:report['elapsedSeconds']=time.monotonic()-start;(w/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+finally:report['elapsedSeconds']=time.monotonic()-probe_started;(w/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(dict(passed=report['passed'],commands=len(calls),checks=len(checks))))

@@ -14,7 +14,11 @@ internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
         foreach(var b in nav.Bookmarks)if(bookmarks.Any(existing=>existing.Name==b.Name))throw new NotSupportedException("PDF bookmark Name collision across documents; explicitly rename before export.");
         bookmarks.AddRange(nav.Bookmarks);outlines.AddRange(nav.Outlines);_=new OfdNavigation(bookmarks,outlines);documents.Add(document,nav);
     }
-    internal void Page(int document,OfdId id,int pdfPage,Box box)=>pages.Add((document,id),(pdfPage,box));
+    internal void Page(int document,OfdId id,int pdfPage,Box box,bool repeatedOccurrence=false)
+    {
+        if(repeatedOccurrence){if(!pages.TryGetValue((document,id),out var first)||first.Box!=box)throw new InvalidDataException("PDF repeated occurrence lacks the same original page geometry.");return;}
+        pages.Add((document,id),(pdfPage,box));
+    }
     internal string Destination(int document,OfdDestination destination)
     {
         if(!pages.TryGetValue((document,destination.PageId),out var page))throw new InvalidDataException("PDF navigation target page is not exported.");

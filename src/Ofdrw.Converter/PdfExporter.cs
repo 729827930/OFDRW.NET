@@ -7,7 +7,13 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
-public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAttachments=false,bool EmbedCustomTags=false);
+/// <summary>PageIndexes is a zero-based ordered sequence within one selected document.
+/// Null/empty keeps the existing all-pages behavior. Repeats are retained; navigation
+/// targets the first exported occurrence and missing destinations refuse.</summary>
+public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAttachments=false,bool EmbedCustomTags=false)
+{
+    public IReadOnlyList<int>? PageIndexes {get;init;}
+}
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
 /// searchable text layer, paths/strokes and PNG/JPEG/BMP/GIF images.
@@ -17,7 +23,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -60,6 +66,7 @@ public static class PdfExporter
         private readonly bool flattenAnnotations;
         private readonly bool embedAttachments;
         private readonly bool embedCustomTags;
+        private readonly int[]? selectedPages;
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly PdfAttachments attachments;
@@ -77,12 +84,19 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags){this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);links=new(file,reader,navigation);}
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null)
+        {
+            ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
+            if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
+            if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;fonts=new(file,Charge);attachments=new(file,reader);navigation=new(file,reader);links=new(file,reader,navigation);
+        }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
         {
             var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");
             if(reader.Root.DocType!="OFD")throw new NotSupportedException("PDF export expects an OFD document.");
+            if(selectedPages!=null&&selected==null&&reader.Root.Documents.Count!=1)throw new ArgumentException("PDF page selection on multiple documents requires an explicit documentIndex.");
             if(selected==null&&reader.Root.Documents.Count>128)throw new InvalidDataException("PDF OFD-document count limit exceeded.");
             var indices=selected is{}d?new[]{d}:Enumerable.Range(0,reader.Root.Documents.Count).ToArray();
             OfdViewPreferences? selectedView=null;var viewObserved=false;
@@ -121,9 +135,13 @@ public static class PdfExporter
                     if(model.ModificationDate is{}modified)metadata.Append(" /ModDate (D:").Append(modified.ToString("yyyyMMdd",System.Globalization.CultureInfo.InvariantCulture)).Append(')');
                 }
                 PreflightDocument(docIndex);
-                if(document.Pages.Count>1000-pages.Count)throw new InvalidDataException("PDF page count limit exceeded.");
-                for(var number=1;number<=document.Pages.Count;number++)
+                var sequence=selectedPages??Enumerable.Range(0,document.Pages.Count).ToArray();
+                if(sequence.Length>1000-pages.Count)throw new InvalidDataException("PDF page count limit exceeded.");
+                if(sequence.Any(n=>n>=document.Pages.Count))throw new ArgumentOutOfRangeException(nameof(selectedPages),"PDF page index outside selected document.");
+                var exported=new HashSet<int>();
+                foreach(var pageIndex in sequence)
                 {
+                    var number=pageIndex+1;var repeated=!exported.Add(pageIndex);
                     var box=reader.GetPageBox(number,docIndex);var selectedArea=reader.GetPageArea(number,docIndex);ValidateHint(selectedArea.ContentBox,box);ValidateHint(selectedArea.BleedBox,box);
                     if(box.Width<0.01||box.Height<0.01||box.Width>5000||box.Height>5000)throw new NotSupportedException("PDF page dimensions must be0.01..5000mm.");
                     currentPageBox=box;var output=new StringBuilder();var textLayer=new StringBuilder();output.AppendLine($"q {N(PointsPerMm)} 0 0 {N(-PointsPerMm)} {N(-box.X*PointsPerMm)} {N((box.Y+box.Height)*PointsPerMm)} cm");
@@ -134,7 +152,7 @@ public static class PdfExporter
                     {
                         if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
                     }
-                    output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box);links.Page(pages[^1].Page,docIndex,number,box);
+                    output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box,repeated);links.Page(pages[^1].Page,docIndex,number,box);
                 }
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
