@@ -20,8 +20,9 @@ shape, unique NCName IDs≤64chars, optional Relative/MaxSignId metadata, depth8
 1024 structural nodes/128KiB text and at most128 entries. These stricter safety
 limits are not claims of full Java API equivalence. Shared archive XML parts/
 bytes/nodes/depth/reference/issue budgets apply; limit overflow refuses the whole
-operation. DTDs/entities, foreign namespaces, unsafe package paths and the seven
-protected certificate/key filename suffixes refuse before metadata access.
+operation. Unsafe package paths and the seven protected certificate/key filename
+suffixes refuse before opening the metadata target. DTDs/entities and foreign
+namespaces refuse during bounded XML parsing/validation.
 
 No pointer and an empty index both produce no presence issues, but they differ
 in XML usage and neither authenticates the document. A declared empty index still
