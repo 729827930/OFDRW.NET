@@ -12,7 +12,7 @@ public sealed partial class FixedDocumentBuilder
     private OfdPage[]? BuildNavigationSnapshot(OfdNavigation navigation,out Dictionary<OfdId,OfdPage>? builtTemplates)
     {
         builtTemplates=null;
-        if(!navigation.HasContent)return null; // Preserve the existing no-navigation path.
+        if(!navigation.HasContent&&!pages.Any(p=>p.HasObjectLinks))return null; // Preserve the existing no-action path.
         if(pages.Count>1000)throw new InvalidDataException("Writer navigation page lookup exceeds1000pages.");
         var models=pages.Select(p=>p.Build()).ToArray();
         var definitions=templates.ToDictionary(t=>t.Definition.Id);
@@ -43,6 +43,25 @@ public sealed partial class FixedDocumentBuilder
             if(!areas.TryGetValue(destination.PageId,out var area))
                 throw new InvalidDataException("Writer navigation target is not a body page of this document.");
             OfdNavigation.ValidateDestination(destination,area);
+        }
+        var bookmarks=navigation.Bookmarks.ToDictionary(b=>b.Name,b=>b.Destination,StringComparer.Ordinal);
+        var physicalLinks=0;var linkedPages=0;
+        for(var i=0;i<models.Length;i++)
+        {
+            var links=models[i].Links;
+            if(links.Count==0)continue;
+            if(++linkedPages>1000||links.Count>4096-physicalLinks)
+                throw new InvalidDataException("Writer aggregate object-link definition budget exceeds Reader bounds.");
+            physicalLinks+=links.Count;
+            foreach(var link in links)
+            {
+                OfdObjectLink.ValidateViewport(link.HitBox,areas[pages[i].Id]);
+                var destination=link.Target.Destination??(bookmarks.TryGetValue(link.Target.Bookmark!,out var named)?named:
+                    throw new InvalidDataException("Writer object link references an undeclared bookmark."));
+                if(!areas.TryGetValue(destination.PageId,out var targetArea))
+                    throw new InvalidDataException("Writer object-link target is not a body page of this document.");
+                OfdNavigation.ValidateDestination(destination,targetArea);
+            }
         }
         builtTemplates=cachedTemplates;return models;
     }

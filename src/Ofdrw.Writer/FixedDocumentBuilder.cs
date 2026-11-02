@@ -252,6 +252,27 @@ public sealed class FixedPageBuilder
     internal IEnumerable<XElement> ContentObjects=>objects;
     internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
+    /// <summary>Replace or remove one CLICK internal Goto on the last direct body Text/Path/Image.
+    /// Omitted Region uses its page-world Boundary. Hidden/clipped objects, templates, structural
+    /// groups and Composite are unsupported. Build rechecks targets and current page viewports.
+    /// Passing null removes the action; this does not redact any underlying content.</summary>
+    public FixedPageBuilder SetLastObjectLink(NavigationTarget? target)
+    {
+        if(isTemplate||blockDepth!=0)throw new NotSupportedException("Writer object links require a direct body-page graphic.");
+        if(objects.Count==0)throw new InvalidOperationException("Add a Text, Path or Image before assigning its link.");
+        var original=objects[^1];
+        if(original.Name.Namespace!=OfdXml.Namespace||original.Name.LocalName is not("TextObject"or"PathObject"or"ImageObject"))
+            throw new NotSupportedException("Writer links cannot attach to PageBlock or Composite objects.");
+        var candidate=new XElement(original);candidate.Elements(OfdXml.Namespace+"Actions").Remove();
+        if(target!=null)
+        {
+            candidate.Add(OfdObjectLink.Actions(target));
+            _=OfdObjectLink.ParseOwner(candidate); // Validate before mutating any builder state.
+        }
+        objects[^1]=candidate;return this;
+    }
+    internal bool HasObjectLinks=>objects.Any(o=>o.Element(OfdXml.Namespace+"Actions")!=null);
+
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
         IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
