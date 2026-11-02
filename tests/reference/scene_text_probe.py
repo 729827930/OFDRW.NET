@@ -67,7 +67,28 @@ try:
     assert E.tostring(x)==E.tostring(y)
    else:assert before.read(name)==after.read(name)
  assert oracle(second)==oracle(source)
- run(['merge-ofd',w/'merged.ofd',source,second]);_,scene=oracle(w/'merged.ofd');run(['export-text',w/'merged.ofd',w/'merged.txt','--include-templates-and-composites']);assert(w/'merged.txt').read_bytes()==encoded(scene,range(len(scene)))
+ # The attachment-only variant still has colliding declared bookmark names.
+ run(['merge-ofd',w/'bookmark-collision.ofd',source,second],1);assert not(w/'bookmark-collision.ofd').exists()
+ third=w/'second-unique-metadata.ofd';bookmarks=0
+ with zipfile.ZipFile(second)as before,zipfile.ZipFile(third,'w',compression=zipfile.ZIP_DEFLATED)as after:
+  for name in before.namelist():
+   data=before.read(name)
+   if name.endswith('.xml'):
+    x=E.fromstring(data);matches=list(x.iter(q+'Bookmark'))
+    for bookmark in matches:bookmark.set('Name',bookmark.attrib['Name']+'-second');bookmarks+=1
+    if matches:data=E.tostring(x,encoding='utf-8',xml_declaration=True)
+   after.writestr(name,data)
+ assert bookmarks==3 # one declaration, outline reference and template action reference
+ with zipfile.ZipFile(second)as before,zipfile.ZipFile(third)as after:
+  assert before.namelist()==after.namelist()
+  for name in before.namelist():
+   if name.endswith('.xml')and list(E.fromstring(before.read(name)).iter(q+'Bookmark')):
+    x=E.fromstring(before.read(name));y=E.fromstring(after.read(name))
+    for a,b in zip(x.iter(q+'Bookmark'),y.iter(q+'Bookmark'),strict=True):assert b.attrib['Name']==a.attrib['Name']+'-second';b.set('Name',a.attrib['Name'])
+    assert E.tostring(x)==E.tostring(y)
+   else:assert before.read(name)==after.read(name)
+ assert oracle(third)==oracle(source)
+ run(['merge-ofd',w/'merged.ofd',source,third]);_,scene=oracle(w/'merged.ofd');run(['export-text',w/'merged.ofd',w/'merged.txt','--include-templates-and-composites']);assert(w/'merged.txt').read_bytes()==encoded(scene,range(len(scene)))
  for flags in [['--include-templates-and-composites','--objects','1'],['--include-templates-and-composites','--include-templates-and-composites'],['--include-templates-and-composites','--document','99']]:
   target=w/'refused.txt';run(['export-text',source,target,*flags],1);assert not target.exists()and not list(w.glob('.ofdrw-text-*.tmp'))
  existing=w/'existing.txt';existing.write_bytes(b'keep');run(['export-text',source,existing,'--include-templates-and-composites'],1);assert existing.read_bytes()==b'keep'
