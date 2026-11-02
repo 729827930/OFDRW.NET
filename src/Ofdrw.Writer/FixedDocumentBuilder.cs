@@ -7,7 +7,7 @@ using Ofdrw.Font;
 namespace Ofdrw.Writer;
 
 /// <summary>Fixed-coordinate OFD generation with embedded metrics and opt-in simple shaping. No automatic layout.</summary>
-public sealed class FixedDocumentBuilder
+public sealed partial class FixedDocumentBuilder
 {
     private readonly List<FixedPageBuilder> pages = [];
     private readonly List<FontResource> fonts = [];
@@ -189,9 +189,11 @@ public sealed class FixedDocumentBuilder
     public OfdPackageBuilder BuildPackage()
     {
         if (pages.Count == 0) throw new InvalidOperationException("Add at least one page before generating an OFD.");
+        var navigation=Navigation??OfdNavigation.Empty;
+        var navigationPages=BuildNavigationSnapshot(navigation,out var navigationTemplates);
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition)){Permissions=Permissions,ViewPreferences=ViewPreferences};
+            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition),navigation:navigation){Permissions=Permissions,ViewPreferences=ViewPreferences};
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
@@ -205,8 +207,8 @@ public sealed class FixedDocumentBuilder
         }
         if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
         foreach (var (name, bytes) in binaries) package.AddPart(name, bytes);
-        foreach (var template in templates) package.AddXml("Doc_0/" + template.Definition.BaseLocation, template.Page.Build().ToXml());
-        for (var i = 0; i < pages.Count; i++) package.AddXml($"Doc_0/Pages/Page_{i}/Content.xml", pages[i].Build().ToXml());
+        foreach (var template in templates) package.AddXml("Doc_0/" + template.Definition.BaseLocation, (navigationTemplates?.GetValueOrDefault(template.Definition.Id)??template.Page.Build()).ToXml());
+        for (var i = 0; i < pages.Count; i++) package.AddXml($"Doc_0/Pages/Page_{i}/Content.xml", (navigationPages?[i]??pages[i].Build()).ToXml());
         return package;
     }
 

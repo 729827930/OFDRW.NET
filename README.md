@@ -395,3 +395,5 @@ Increment113: [existing package snapshots](docs/INCREMENT-113.md) import all dec
 图片分页导入可使用 `convert-images new.ofd scan.bmp scan.gif scan.tif --page 210 297 --ppm 15`。受支持的静态 BMP/GIF/单页 TIFF 解码为 PNG 资源；原 PNG/JPEG 仍保留编码字节。动画、多页 TIFF 等超范围输入明确拒绝，扫描文字不产生 OCR 或可搜索文字。见[格式子集、预算和兼容边界](docs/INCREMENT-114.md)。HTML 显示验收仍受管理员限制，本地提交链尚未推送。
 
 页面正文对象可通过 `edit-ofd` 的 `{"action":"remove-object","page":1,"object":12}` 按原输入 ID 移除；支持的嵌套 PageBlock 叶子保持顺序和空组，模板/注释不在选择范围。删除绘制内容不等于脱敏，旧资源和附件可能保留。见[范围及失败边界](docs/INCREMENT-115.md)。
+
+Bounded fixed-writer internal bookmarks/outlines: see [increment116](docs/INCREMENT-116.md). All generated targets are validated at Build against current body page areas. This is partial generation support, without external actions or GUI acceptance.
