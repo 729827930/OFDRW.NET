@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Ofdrw.Converter;
 using Ofdrw.Imaging;
+using Ofdrw.Graphics;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Tool;

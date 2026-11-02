@@ -5,6 +5,7 @@ from pathlib import Path
 import xml.etree.ElementTree as E
 from PIL import Image,ImageDraw,ImageFont
 from pypdf import PdfReader
+from pypdf.generic import ContentStream
 
 def run(published,output,legacy=None):
     output.mkdir(mode=0o700);clean=output/'clean';clean.mkdir();calls=[]
@@ -42,7 +43,13 @@ def run(published,output,legacy=None):
     with PdfReader(output/'pages.pdf')as pdf:
         assert len(pdf.pages)==3
         for i,page in enumerate(pdf.pages):
-            assert not(page.extract_text()or'').strip();objects=page['/Resources']['/XObject'].get_object();images=[v.get_object()for v in objects.values()if v.get_object().get('/Subtype')=='/Image'];assert len(images)==1
+            assert not(page.extract_text()or'').strip();objects=page['/Resources']['/XObject'].get_object();used=[args[0]for args,operator in page.get_contents().operations if operator==b'Do'];assert len(used)==1
+            images=[objects[name].get_object()for name in used]
+            if images[0].get('/Subtype')=='/Form':
+                form=images[0];assert list(form['/BBox'])==[0,0,1,1]and form['/Group']['/S']=='/Transparency'
+                used=[args[0]for args,operator in ContentStream(form,pdf).operations if operator==b'Do'];assert len(used)==1
+                images=[form['/Resources']['/XObject'][used[0]].get_object()]
+            assert images[0].get('/Subtype')=='/Image'
             img=images[0];assert(img['/Width'],img['/Height'])==(240,160);assert img.get_data()==expected[i].convert('RGB').tobytes()
             alpha=expected[i].getchannel('A').tobytes()
             if '/SMask'in img:assert img['/SMask'].get_object().get_data()==alpha
