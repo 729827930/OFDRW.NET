@@ -97,6 +97,8 @@ public sealed partial class OfdPackageBuilder
         foreach(var name in files.Select(f=>f.Name).Concat(dirs))
         {
             if(name.Length>4096||name.Length>1024*1024-characters)throw new InvalidDataException("Draft name budget exceeded.");characters+=name.Length;
+            for(var i=0;i<name.Length;i++)if(char.IsSurrogate(name[i]))
+            {if(!char.IsHighSurrogate(name[i])||i+1==name.Length||!char.IsLowSurrogate(name[++i]))throw new InvalidDataException("Draft names require valid UTF-16 scalar sequences.");}
             if(name.Count(c=>c=='/')>=32)throw new InvalidDataException("Draft path-component budget exceeded.");
             _=PackagePath.ValidateEntryName(name);
         }

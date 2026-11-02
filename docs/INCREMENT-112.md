@@ -29,6 +29,8 @@ work, 16MiB per part and 64MiB total decoded part bytes. XML additionally refuse
 DTD, depth above256, more than100000 nodes/attributes and above4MiB input characters;
 serialization has a hard16MiB output bound. Failed mutations leave the draft intact.
 Direct mutation names reject separators, dot segments, URI/drive and control syntax.
+Invalid UTF-16 surrogate sequences reject before commit instead of becoming different
+UTF-8 ZIP names; valid supplementary scalars and normalization forms remain distinct.
 Lookup references normalize and must remain inside the selected subtree.
 
 `Flush` writes the **entire builder**, including explicit empty directory records,

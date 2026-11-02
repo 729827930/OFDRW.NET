@@ -24,7 +24,7 @@ internal static class HundredTwelfthTests
         var b=new OfdPackageBuilder();var root=b.GetMutableDirectory();var d=root.CreateDirectory("Doc_0");var res=d.CreateDirectory("Res");byte[] data=[1,2];res.PutPart("image.bin",data);data[0]=99;var read=res.ReadPart("image.bin");read[1]=99;Eq(true,new byte[]{1,2}.SequenceEqual(res.ReadPart("image.bin")));
         var saved=res.Files;res.PutPart("second.bin",[]);Eq("image.bin",saved.Single());Eq(true,((IList<string>)saved).IsReadOnly);res.PutPart("image.bin",[9]);Eq((byte)9,res.ReadPart("image.bin")[0]);
         Eq("Doc_0/Res",d.GetDirectory("Res/./").Location);Eq("Doc_0",d.Name);Eq("/Doc_0/Res",res.AbsoluteLocation);
-        foreach(var p in new[]{"../Other","/Doc_00","/","../../escape","x:"})Reject(()=>d.GetDirectory(p));foreach(var p in new[]{"../x","a/b",".","..","/absolute","http:","a\\b"})Reject(()=>res.PutPart(p,[7]));
+        foreach(var p in new[]{"../Other","/Doc_00","/","../../escape","x:"})Reject(()=>d.GetDirectory(p));foreach(var p in new[]{"../x","a/b",".","..","/absolute","http:","a\\b","\uD800","\uDC00"})Reject(()=>res.PutPart(p,[7]));
         Eq(true,res.RemovePart("image.bin"));Eq(false,res.RemovePart("image.bin"));Eq("second.bin",res.Files.Single());
     }
     static void AtomicMutations()
