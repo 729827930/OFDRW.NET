@@ -6714,9 +6714,41 @@
           "name": "VirtualContainer"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs",
+      "notes": "Increment111: explicit bounded immutable ZIP-directory adapter of getContainer/name/AbsLoc/exist/getFile/read-object context. Explicit and inferred directories, Ordinal UTF16 direct-name snapshots, subtree-constrained normalized references, checked original-byte/secure detached-XML read and copy. No filesystem extraction, automatic creation, mutable object/file/parent caches, subtype callbacks, source writes/delete/flush, sys paths or case repair; stricter missing/escaping input and whole-index metadata budgets. Full class/API/Java identity/null behavior pending; metadata does not verify payloads/OFD/signatures. Existing ZIP remains privately memory buffered.",
+      "target_symbols": [
+        "OfdPackage",
+        "OfdPackage.GetDirectory",
+        "OfdPackage.DirectoryView",
+        "DirectoryView.ContainsFile",
+        "DirectoryView.ReadXml"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredEleventhTests.cs",
+          "test_functions": [
+            "Structure",
+            "Scope",
+            "ReadAndCopy",
+            "Lifetime",
+            "Invalid",
+            "Budgets",
+            "Lazy",
+            "Empty"
+          ]
+        },
+        {
+          "path": "tests/reference/package_directory_probe.py",
+          "test_functions": [
+            "model",
+            "inspect",
+            "write",
+            "run"
+          ]
+        }
+      ],
+      "evidence_scope": "Pinned MIT VirtualContainer methods read directly from retained original35a03 source. Independent Python ZIP/PurePosixPath/UTF16 tree oracle and actual published CLI, two readable Chinese document scopes; not original Java runtime/API parity or complete module."
     },
     {
       "module": "ofdrw-pkg",

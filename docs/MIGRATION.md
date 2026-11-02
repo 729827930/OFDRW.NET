@@ -133,3 +133,9 @@ Increment81: [atomic exact TextCode maps for selected original-host pages](INCRE
 
 
 Increment82: [bounded detached CustomTags XML read/edit and explicit PDF EmbeddedFile preservation](INCREMENT-82.md). Two core source mappings move toPartial, giving163Partial/407Pending/0Complete across570main files;14modules0Complete/8Partial/6Pending. Generic page edit/merge refuses opaque ID semantics; no XSD validation or PDF/UA/cryptographic claim.
+
+Increment111 adds a bounded immutable ZIP directory view of the pinned
+VirtualContainer read-only lookup context; that one source mapping becomes Partial.
+Counts are204Partial/366Pending/0Complete main-source mappings,14actual modules
+0Complete/9Partial/5Pending. This does not count completed features or establish
+mutable/cache/flush/Java API parity; see [INCREMENT-111.md](INCREMENT-111.md).

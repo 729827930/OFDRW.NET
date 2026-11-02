@@ -381,3 +381,9 @@ Selected original package bytes can be exported with
 The new `OfdPackage.CopyPartTo` stream/file API checks length/CRC before target
 writes and avoids a full decoded-part array; it does not verify XML/OFD semantics,
 unselected payloads or signatures. See [the exact scope](docs/INCREMENT-110.md).
+
+`OfdPackage.GetDirectory` now exposes a bounded borrowed read-only ZIP directory
+view, including inferred/explicit containers, immutable child names and existing
+checked part/XML/copy operations. `inspect-directory input.ofd /Doc_0/Res` inspects
+metadata without decompressing payloads. Opening the package still buffers the ZIP;
+this is not a mutable filesystem container. See [scope and budgets](docs/INCREMENT-111.md).
