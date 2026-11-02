@@ -43,7 +43,31 @@ try:
   for flags,expected,label in [([],encoded(host,range(len(host))),'host'),(['--include-templates-and-composites'],encoded(scene,range(len(scene))),'scene'),([selected,'--include-templates-and-composites'],encoded(scene,selection),'selected')]:
    out=w/f'{k}-{label}.txt';run(['export-text',source,out,*flags]);assert out.read_bytes()==expected
   if k<2:assert encoded(scene,range(len(scene)))!=encoded(host,range(len(host)))and any(ord(c)>127 for c in encoded(scene,range(len(scene))).decode('utf-8'))
- source=R/'samples/documents/composites/source.ofd';run(['merge-ofd',w/'merged.ofd',source,source]);_,scene=oracle(w/'merged.ofd');run(['export-text',w/'merged.ofd',w/'merged.txt','--include-templates-and-composites']);assert(w/'merged.txt').read_bytes()==encoded(scene,range(len(scene)))
+ source=R/'samples/documents/composites/source.ofd'
+ # Existing merge contract explicitly rejects attachment string-ID collisions.
+ # Keep that rejection, then prepare a second input with only attachment IDs renamed.
+ run(['merge-ofd',w/'collision.ofd',source,source],1);assert not(w/'collision.ofd').exists()
+ second=w/'second.ofd';renamed=0
+ with zipfile.ZipFile(source)as before,zipfile.ZipFile(second,'w',compression=zipfile.ZIP_DEFLATED)as after:
+  for name in before.namelist():
+   data=before.read(name)
+   if name.endswith('.xml'):
+    x=E.fromstring(data)
+    if x.tag==q+'Attachments':
+     for attachment in x.findall(q+'Attachment'):attachment.set('ID',attachment.attrib['ID']+'-second');renamed+=1
+     data=E.tostring(x,encoding='utf-8',xml_declaration=True)
+   after.writestr(name,data)
+ assert renamed==2
+ with zipfile.ZipFile(source)as before,zipfile.ZipFile(second)as after:
+  assert before.namelist()==after.namelist()
+  for name in before.namelist():
+   if name.endswith('.xml')and E.fromstring(before.read(name)).tag==q+'Attachments':
+    x=E.fromstring(before.read(name));y=E.fromstring(after.read(name))
+    for a,b in zip(x.findall(q+'Attachment'),y.findall(q+'Attachment'),strict=True):assert b.attrib['ID']==a.attrib['ID']+'-second';b.set('ID',a.attrib['ID'])
+    assert E.tostring(x)==E.tostring(y)
+   else:assert before.read(name)==after.read(name)
+ assert oracle(second)==oracle(source)
+ run(['merge-ofd',w/'merged.ofd',source,second]);_,scene=oracle(w/'merged.ofd');run(['export-text',w/'merged.ofd',w/'merged.txt','--include-templates-and-composites']);assert(w/'merged.txt').read_bytes()==encoded(scene,range(len(scene)))
  for flags in [['--include-templates-and-composites','--objects','1'],['--include-templates-and-composites','--include-templates-and-composites'],['--include-templates-and-composites','--document','99']]:
   target=w/'refused.txt';run(['export-text',source,target,*flags],1);assert not target.exists()and not list(w.glob('.ofdrw-text-*.tmp'))
  existing=w/'existing.txt';existing.write_bytes(b'keep');run(['export-text',source,existing,'--include-templates-and-composites'],1);assert existing.read_bytes()==b'keep'
