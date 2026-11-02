@@ -1,13 +1,15 @@
-"""Offline HTML/SVG structure and real Chromium151 rendering, no account or network.
+"""Independent HTML/SVG/CLI checks; optional real Chromium rendering.
+--static-only never launches a browser and leaves full/browser acceptance false.
 Independent HTML parser, SVG extraction and browser comparisons remain separate
 from pre-existing absolute SVG/native/PDF pixel parity (including known failures).
 """
 from pathlib import Path
 import argparse,subprocess,os,time,json,base64,hashlib,io,select,zipfile,xml.etree.ElementTree as E
 from lxml import html
-from PIL import Image,ImageChops
+from PIL import Image
+from html_preview_checks import validate_svg,document_info_from_ofd,assert_reordered_svg
 if not __debug__:raise RuntimeError('Assertions required')
-p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();w.mkdir();(w/'clean').mkdir();exe=a.published.resolve()/'Ofdrw.Cli';env=dict(os.environ,DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');calls=[];report=dict(passed=False,calls=calls,browser=False,fullVisualParityPassed=False);begun=time.monotonic()
+p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--static-only',action='store_true',help='Run independent static/CLI checks only; never starts a browser and never passes browser/full acceptance.');a=p.parse_args();R=Path(__file__).resolve().parents[2];w=a.output.absolute();w.mkdir();(w/'clean').mkdir();exe=a.published.resolve()/'Ofdrw.Cli';env=dict(os.environ,DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home');calls=[];report=dict(passed=False,calls=calls,browser=False,staticOnly=a.static_only,staticPassed=False,fullFeatureAcceptancePassed=False,fullVisualParityPassed=False,browserStatus='NOT_RUN_EXPLICIT_STATIC_MODE'if a.static_only else'PENDING');begun=time.monotonic()
 def run(args,expected=0):
  r=subprocess.run([str(exe),*map(str,args)],cwd=w/'clean',env=env,capture_output=True,timeout=120);i=len(calls);(w/f'{i:03d}.stdout').write_bytes(r.stdout);(w/f'{i:03d}.stderr').write_bytes(r.stderr);calls.append(dict(args=list(map(str,args)),exitCode=r.returncode,expected=expected));assert r.returncode==expected and b'Unhandled exception'not in r.stderr,(args,r.stderr[:1000]);return r
 class Browser:
@@ -35,7 +37,8 @@ class Browser:
     b=os.read(self.child.stdout.fileno(),1024*1024);assert b;self.buf+=b
   raise TimeoutError(method)
  def page(self,path):
-  target=self.call('Target.createTarget',dict(url='about:blank'))['targetId'];session=self.call('Target.attachToTarget',dict(targetId=target,flatten=True))['sessionId'];self.call('Network.enable',session=session);self.call('Network.setBlockedURLs',dict(urls=['http://*','https://*','ftp://*']),session);self.call('Page.enable',session=session);self.call('Emulation.setDeviceMetricsOverride',dict(width=400,height=300,deviceScaleFactor=1,mobile=False),session);self.call('Page.navigate',dict(url=path.as_uri()),session)
+  target=self.call('Target.createTarget',dict(url='about:blank'))['targetId'];session=self.call('Target.attachToTarget',dict(targetId=target,flatten=True))['sessionId'];self.call('Network.enable',session=session);self.call('Network.setBlockedURLs',dict(urls=['http://*','https://*','ftp://*']),session);self.call('Page.enable',session=session);self.call('Emulation.setDeviceMetricsOverride',dict(width=400,height=300,deviceScaleFactor=1,mobile=False),session);self.navigation=self.call('Page.navigate',dict(url=path.as_uri()),session)
+  if self.navigation.get('errorText'):raise PermissionError('Browser navigation refused: '+self.navigation['errorText']+' '+path.as_uri())
   for _ in range(300):
    result=self.call('Runtime.evaluate',dict(expression="location.href==="+json.dumps(path.as_uri())+" && document.readyState==='complete' && Array.from(document.querySelectorAll('img')).every(i=>i.complete&&i.naturalWidth>0)",returnByValue=True),session)
    if result.get('result',{}).get('value'):break
@@ -62,36 +65,34 @@ try:
  source=R/'samples/documents/paragraph-boxes/source.ofd';target=w/'preview.html';run(['export-html',source,target,'--width','240','--pages','3,1,2,3']);raw=target.read_bytes();tree=html.fromstring(raw);images=tree.xpath('//main/figure/img');assert len(images)==4 and tree.xpath('//figure/@data-page')==['3','1','2','3'];assert not tree.xpath('//script|//object|//iframe|//a|//link|//base');assert len(tree.xpath('//meta[@http-equiv="Content-Security-Policy"]'))==1
  texts=[]
  for i,n in enumerate([3,1,2,3]):
-  data=images[i].attrib['src'];assert data.startswith('data:image/svg+xml;base64,');svg=base64.b64decode(data.split(',',1)[1],validate=True);(w/f'page-{i}.svg').write_bytes(svg);root=E.fromstring(svg);assert root.attrib['width']=='240';texts.append(''.join(e.attrib.get('data-ofd-source-text','')for e in root.iter()));
+  data=images[i].attrib['src'];assert data.startswith('data:image/svg+xml;base64,');svg=base64.b64decode(data.split(',',1)[1],validate=True);(w/f'page-{i}.svg').write_bytes(svg);root=validate_svg(svg);assert root.attrib['width']=='240';texts.append(''.join(e.attrib.get('data-ofd-source-text','')for e in root.iter()));
   with zipfile.ZipFile(source)as z:pg=E.fromstring(z.read(f'Doc_0/Pages/Page_{n-1}/Content.xml'));expected=''.join(e.text or''for e in pg.iter('{http://www.ofdspec.org/2016}TextCode'))
   assert texts[-1]==expected and expected
  assert texts[0]==texts[3]and any(any(ord(c)>127 for c in t)for t in texts)
- browser=Browser()
- try:
-  report['browserVersion']=browser.call('Browser.getVersion')['product'];t,s=browser.page(target);geometry=browser.eval(s,"Array.from(document.images,i=>({width:i.naturalWidth,height:i.naturalHeight,rect:{x:i.getBoundingClientRect().x+scrollX,y:i.getBoundingClientRect().y+scrollY,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height}}))");assert len(geometry)==4
-  for i,g in enumerate(geometry):
-   assert g['width']==240 and g['height']==int(images[i].attrib['height']);actual=browser.png(s,g['rect']);(w/f'page-{i}-browser.png').write_bytes(actual);ct,cs=browser.page(w/f'page-{i}.svg');control=browser.png(cs,dict(x=0,y=0,width=g['width'],height=g['height']));(w/f'page-{i}-standalone.png').write_bytes(control)
-   assert Image.open(io.BytesIO(actual)).convert('RGB').tobytes()==Image.open(io.BytesIO(control)).convert('RGB').tobytes();browser.call('Target.closeTarget',dict(targetId=ct))
-  browser.call('Target.closeTarget',dict(targetId=t));assert not any(e.get('method')=='Network.requestWillBeSent'and e['params']['request']['url'].startswith(('http:','https:','ftp:'))for e in browser.events)
-  report.update(browser=True,allImagesLoadedAtExpectedNaturalDimensions=True,chromiumEmbeddedVsStandaloneSVGZeroDifference=True,monitoredPageExternalRequests=0,browserSandboxDisabledForLocalSelfGeneratedInputs=True,globalBrowserNetworkAuditClaimed=False,CDPPipeNoListeningPort=True)
- finally:browser.close()
+ if not a.static_only:
+  browser=Browser()
+  try:
+   report['browserVersion']=browser.call('Browser.getVersion')['product'];t,s=browser.page(target);geometry=browser.eval(s,"Array.from(document.images,i=>({width:i.naturalWidth,height:i.naturalHeight,rect:{x:i.getBoundingClientRect().x+scrollX,y:i.getBoundingClientRect().y+scrollY,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height}}))");assert len(geometry)==4
+   for i,g in enumerate(geometry):
+    assert g['width']==240 and g['height']==int(images[i].attrib['height']);actual=browser.png(s,g['rect']);(w/f'page-{i}-browser.png').write_bytes(actual);ct,cs=browser.page(w/f'page-{i}.svg');control=browser.png(cs,dict(x=0,y=0,width=g['width'],height=g['height']));(w/f'page-{i}-standalone.png').write_bytes(control)
+    assert Image.open(io.BytesIO(actual)).convert('RGB').tobytes()==Image.open(io.BytesIO(control)).convert('RGB').tobytes();browser.call('Target.closeTarget',dict(targetId=ct))
+   browser.call('Target.closeTarget',dict(targetId=t));assert not any(e.get('method')=='Network.requestWillBeSent'and e['params']['request']['url'].startswith(('http:','https:','ftp:'))for e in browser.events)
+   report.update(browser=True,browserStatus="PASSED_CONTROLLED_INTEGRATION",allImagesLoadedAtExpectedNaturalDimensions=True,chromiumEmbeddedVsStandaloneSVGZeroDifference=True,monitoredPageExternalRequests=0,browserSandboxDisabledForLocalSelfGeneratedInputs=True,globalBrowserNetworkAuditClaimed=False,CDPPipeNoListeningPort=True)
+  finally:
+   report['lastBrowserNavigation']=getattr(browser,'navigation',None);browser.close()
  for flags in [['--pages','0'],['--pages','1,,2'],['--pages','99'],['--pages','1','--pages','2'],['--document','99'],['--width','0'],['--width','4097']]:
   out=w/'refused.html';run(['export-html',source,out,*flags],1);assert not out.exists()and not list(w.glob('.ofdrw-html-*.tmp'))
  sentinel=w/'existing.html';sentinel.write_bytes(b'keep');run(['export-html',source,sentinel],1);assert sentinel.read_bytes()==b'keep'
  # The new route also consumes actual page editing/merge results with re-bound resources.
  plan=w/'edit.json';plan.write_text(json.dumps(dict(operations=[dict(action='reorder',pages=[3,1,2])])));edited=w/'edited.ofd';run(['edit-ofd',plan,edited,source]);run(['export-html',edited,w/'edited.html','--width','240']);ep=html.fromstring((w/'edited.html').read_bytes()).xpath('//main/figure/img/@src');assert len(ep)==3
- for i,u in enumerate(ep):
-  actual=E.fromstring(base64.b64decode(u.split(',',1)[1],validate=True));control=E.fromstring((w/f'page-{i}.svg').read_bytes());ns='{http://www.w3.org/2000/svg}';am=json.loads(actual.find(ns+'metadata').text);cm=json.loads(control.find(ns+'metadata').text);assert am['PageNumber']==i+1 and cm['PageNumber']==[3,1,2][i]and am['PhysicalBox']==cm['PhysicalBox']
-  # PageNumber/DocInfo legitimately change after editing. Verify them above,
-  # then compare every painting node byte-for-byte, without changing pixels.
-  for root in [actual,control]:
-   for m in list(root.findall(ns+'metadata')):root.remove(m)
-  assert E.tostring(actual)==E.tostring(control)
+ with zipfile.ZipFile(source)as z:before_info=document_info_from_ofd({'OFD.xml':z.read('OFD.xml')})
+ with zipfile.ZipFile(edited)as z:after_info=document_info_from_ofd({'OFD.xml':z.read('OFD.xml')})
+ for i,u in enumerate(ep):assert_reordered_svg(base64.b64decode(u.split(',',1)[1],validate=True),(w/f'page-{i}.svg').read_bytes(),i+1,[3,1,2][i],after_info,before_info)
 
  merged=w/'merged.ofd';run(['merge-ofd',merged,source,edited]);run(['export-html',merged,w/'merged.html','--width','240','--pages','4,1']);assert len(html.fromstring((w/'merged.html').read_bytes()).xpath('//main/figure/img'))==2
  run(['convert-pdf',merged,w/'merged.pdf']);from pypdf import PdfReader
  mp=PdfReader(w/'merged.pdf');assert len(mp.pages)==6;by_page={3:texts[0],1:texts[1],2:texts[2]};assert [''.join((p.extract_text()or'').split())for p in mp.pages]==[''.join(by_page[n].split())for n in [1,2,3,3,1,2]]
  nav=R/'samples/documents/page-selection/navigation.ofd';run(['export-html',nav,w/'navigation.html'],1);assert not(w/'navigation.html').exists()
- assert not list((w/'clean').iterdir());report.update(passed=True,sourceUnicodeAndOrderExact=True,isolatedSVGIds=True,explicitUnsupportedNavigation=True,allFailureTargetsAbsentAndExistingUntouched=True,originalVisualFailuresInherited=True,HTMLSelectableTextSupported=False)
+ assert not list((w/'clean').iterdir());report.update(passed=bool(report['browser']),staticPassed=True,fullFeatureAcceptancePassed=bool(report['browser']),sourceUnicodeAndOrderExact=True,isolatedSVGIds=True,explicitUnsupportedNavigation=True,allFailureTargetsAbsentAndExistingUntouched=True,originalVisualFailuresInherited=True,HTMLSelectableTextSupported=False)
 finally:report['elapsedSeconds']=time.monotonic()-begun;(w/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items()if k!='calls'}))

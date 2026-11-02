@@ -13056,7 +13056,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/HtmlExporter.cs",
-      "notes": "Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "notes": "Continuation109: complete HTML oracle now validates title/DocInfo/page semantics independently from OFD before excluding only that verified non-paint metadata. Font notices and all remaining structure/ID/ref stay checked, with negative regressions. Explicit static-only mode never starts Browser and leaves browser/full acceptance false; confirmed managed-browser denial is not retried or bypassed. Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
       "target_symbols": [
         "HtmlExporter.Build",
         "HtmlExporter.Write",
@@ -13724,7 +13724,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/HtmlExporter.cs",
-      "notes": "Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "notes": "Continuation109: complete HTML oracle now validates title/DocInfo/page semantics independently from OFD before excluding only that verified non-paint metadata. Font notices and all remaining structure/ID/ref stay checked, with negative regressions. Explicit static-only mode never starts Browser and leaves browser/full acceptance false; confirmed managed-browser denial is not retried or bypassed. Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
       "target_symbols": [
         "HtmlExporter.Build",
         "HtmlExporter.Write",
@@ -14124,14 +14124,28 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Converter/TextExporter.cs;samples/Ofdrw.Cli/PlainTextCommands.cs",
-      "notes": "Increment83: bounded Unicode logical-line to measured paragraph import and deterministic source TextCode UTF8/LF export, explicit licensed font, strict pages/encoding/budgets and staged output. Not OCR, original TXT bytes, signature authentication, fallback or full mutable Java API parity.",
+      "notes": "Continuation109: explicit IncludeTemplatesAndComposites opt-in follows existing supported reader drawing-source occurrences, with shared code/UTF8/LF quotas, repeated template/page occurrences and atomic unsupported/no-overwrite failures. Default pinned TextExporter/ContentExtractor host semantics and four-parameter constructor/Deconstruct remain. Filter conflict refuses before reader/callback. Scene processing may validate resources/annotation appearances while excluding annotation text. Not OCR, visible ink, authentication or full class/module parity. See docs/INCREMENT-109-CONTINUATION.md. Increment83: bounded Unicode logical-line to measured paragraph import and deterministic source TextCode UTF8/LF export, explicit licensed font, strict pages/encoding/budgets and staged output. Not OCR, original TXT bytes, signature authentication, fallback or full mutable Java API parity.",
       "target_symbols": [
         "TextExporter"
       ],
       "evidence": [
         "tests/Ofdrw.Tests/EightyThirdTests.cs",
         "scripts/acceptance_plain_text.py",
-        "docs/INCREMENT-83.md"
+        "docs/INCREMENT-83.md",
+        {
+          "path": "tests/Ofdrw.Tests/HundredNinthContinuationTests.cs",
+          "test_functions": [
+            "Order",
+            "Budgets",
+            "Invalid"
+          ]
+        },
+        {
+          "path": "tests/reference/scene_text_probe.py",
+          "test_functions": [
+            "oracle"
+          ]
+        }
       ],
       "remaining_scope": "Complete mutable append/dispose/converter API, arbitrary encoding/platform defaults, unrestricted fonts/shaping/layout, filter/template/annotation/OCR and full conversion parity remain pending."
     },
