@@ -8082,7 +8082,7 @@
       "target_symbols": [
         "ImageConverter"
       ],
-      "notes": "Increment84: bounded fully decoded PNG/JPEG one-image pages, default15PPM, centered explicit extents and intentional min-both-axis downscale-only fit, original encoded assets/dedup and occurrence budgets. Original Java tall/both-axis overflow is retained as reference evidence, deliberately not reproduced; no OCR, metadata orientation/DPI or full mutable API parity.",
+      "notes": "Increment84: bounded fully decoded PNG/JPEG one-image pages, default15PPM, centered explicit extents and intentional min-both-axis downscale-only fit, original encoded assets/dedup and occurrence budgets. Original Java tall/both-axis overflow is retained as reference evidence, deliberately not reproduced; no OCR, metadata orientation/DPI or full mutable API parity.\nIncrement114: bounded static BMP/GIF/TIFF to RGBA8 PNG normalization added to image-page Build/CLI, retaining original PNG/JPEG bytes and legacy positional API/JSON. Existing codec restrictions, separate normalized-byte/work quotas, no metadata/DPI/EXIF/ICC/animation/multipage or mutable Java API parity. See docs/INCREMENT-114.md. Runtime acceptance tracked separately; no module completion.",
       "evidence": [
         "tests/Ofdrw.Tests/EightyFourthTests.cs",
         "scripts/acceptance_image_pages.py",
