@@ -52,7 +52,7 @@ internal static class HundredFifteenthTests
     }
     static void Patches()
     {
-        using var r=Basis();var id=Id(r,"TextObject");var e=new OfdEditor(r,modificationDate:Date).ReplaceText(1,id,"B").TransformObject(1,id,new(1,0,0,1,1,0)).SetObjectAppearance(1,id,new(Alpha:128)).RemoveObject(1,id);var before=Bytes(e.Build());
+        using var r=Basis();var id=Id(r,"TextObject");var e=new OfdEditor(r,modificationDate:Date).ReplaceText(1,id,"A").TransformObject(1,id,new(1,0,0,1,1,0)).SetObjectAppearance(1,id,new(Alpha:128)).RemoveObject(1,id);var before=Bytes(e.Build());
         foreach(var action in new Action[]{()=>e.RemoveObject(1,id),()=>e.ReplaceText(1,id,"A"),()=>e.TransformObject(1,id,AffineMatrix.Identity),()=>e.SetObjectAppearance(1,id,new(Visible:false)),()=>e.RemoveObject(1,new(999999)),()=>e.RemoveObject(0,id)}){Reject(action);Same(before,Bytes(e.Build()));}
         using var result=Open(e.Build());Eq(0,result.GetPageText(1).Count);
     }
@@ -66,7 +66,8 @@ internal static class HundredFifteenthTests
         using var r=Basis();var id=Id(r,"PathObject");using var linked=Open(new OfdLinkEditor(r).Set(1,id,new(new(r.GetDocument().Pages[1].Id))).Build());using var gone=Open(new OfdEditor(linked,modificationDate:Date).RemoveObject(1,id).Build());Eq(0,gone.GetPageLinks(1).Count);Eq(3,gone.GetPage(1).Objects.Count);
         using var overlay=Open(new OfdEditor(linked,modificationDate:Date).RemoveObject(1,id).OverlayPage(1,r,2).Build());Eq(0,overlay.GetPageLinks(1).Count);
         using var templated=Basis(template:true);var t=templated.GetPage(1).Templates[0].Id;var tid=templated.GetTemplate(t).Objects[0].Id!.Value;using var templateLink=Open(new OfdLinkEditor(templated).SetTemplate(t,tid,new(new(templated.GetDocument().Pages[1].Id))).Build());var keepTemplate=new OfdEditor(templateLink,modificationDate:Date);foreach(var o in templateLink.GetPage(1).Objects)keepTemplate.RemoveObject(1,o.Id!.Value);Reject(()=>keepTemplate.OverlayPage(1,r,2));
-        var stranded=new OfdEditor(linked,modificationDate:Date).RemoveObject(1,id).RemovePages([2]);Reject(()=>stranded.Build());
+        using var ownerAndTarget=Open(new OfdEditor(linked,modificationDate:Date).RemoveObject(1,id).RemovePages([2]).Build());Eq(1,ownerAndTarget.GetPageCount());Eq(0,ownerAndTarget.GetPageLinks(1).Count);
+        using var badTarget=Mutate(linked,(p,x)=>{if(p==linked.GetPagePath(1))x.Descendants(OfdXml.Namespace+"Dest").Single().SetAttributeValue("PageID","999999");});Reject(()=>new OfdEditor(badTarget).RemoveObject(1,id));
     }
     static void LayerOrder()
     {
@@ -79,8 +80,8 @@ internal static class HundredFifteenthTests
     }
     static void DocumentData()
     {
-        using var r=Basis();var image=Id(r,"ImageObject");var bytes=r.GetPageResources(1).ReadImageData(r.GetPage(1).Objects.Single(o=>o.Kind=="ImageObject").ResourceId!.Value);var att=new OfdAttachmentEditor(r).Add(new("data","note.txt"),"A中 retained"u8);using var attached=Open(att.Build());var ann=new OfdAnnotationEditor(attached,Date);ann.AddRectangle(1,new(new(60,5,10,10),new(20,30,40),"author",Date));using var annotated=Open(ann.Build());
-        using var result=Open(new OfdEditor(annotated,modificationDate:Date).RemoveObject(1,image).Build());Eq(1,result.GetPageAnnotations(1).Count);Same("A中 retained"u8.ToArray(),result.ReadAttachment("data"));Eq(true,result.Parts.Any(p=>p.EndsWith(".png",StringComparison.Ordinal)&&result.ReadPart(p).SequenceEqual(bytes)));Eq(4,annotated.GetPage(1).Objects.Count);
+        using var r=Basis();var image=Id(r,"ImageObject");var bytes=r.GetPageResources(1).ReadImageData(r.GetPage(1).Objects.Single(o=>o.Kind=="ImageObject").ResourceId!.Value);var ann=new OfdAnnotationEditor(r,Date);ann.AddRectangle(1,new(new(60,5,10,10),new(20,30,40),"author",Date));using var annotated=Open(ann.Build());var att=new OfdAttachmentEditor(annotated).Add(new("data","note.txt"),"A中 retained"u8);using var attached=Open(att.Build());
+        using var result=Open(new OfdEditor(attached,modificationDate:Date).RemoveObject(1,image).Build());Eq(1,result.GetPageAnnotations(1).Count);Same("A中 retained"u8.ToArray(),result.ReadAttachment("data"));Eq(true,result.Parts.Any(p=>p.EndsWith(".png",StringComparison.Ordinal)&&result.ReadPart(p).SequenceEqual(bytes)));Eq(4,attached.GetPage(1).Objects.Count);
     }
     static OfdReader Mutate(OfdReader r,Action<string,XDocument> change)
     {var b=new OfdPackageBuilder();foreach(var p in r.Parts){if(p.EndsWith(".xml",StringComparison.Ordinal)){var x=r.ReadXmlPart(p);change(p,x);b.AddXml(p,x);}else b.AddPart(p,r.ReadPart(p));}return Open(b);}

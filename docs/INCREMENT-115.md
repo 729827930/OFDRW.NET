@@ -25,9 +25,10 @@ remaining template/page links and existing mixed-scene link restrictions remain.
 
 Source graph/resource/action validation and staging merge run before output. A
 missing source image/font, invalid target or other unsupported source cannot be
-repaired or concealed by deleting its owner. In particular, deleting a linked
-owner and its target page in one unmaterialized transaction may still refuse;
-materialize/reopen a valid intermediate result before deleting target pages.
+repaired or concealed by deleting its owner. Composition staging defers link
+reconstruction: removing a valid linked owner and its otherwise unreferenced target
+page together is supported. Malformed targets in the original input still reject;
+any surviving link must resolve in the final document.
 Object/node/operation/resource budgets remain conservative over the original
 input. Invalid selections and operation-budget failures do not mutate the editor;
 CLI preflight failures do not replace destinations.

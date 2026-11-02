@@ -6,7 +6,7 @@ import xml.etree.ElementTree as E
 from PIL import Image
 from pypdf import PdfReader
 
-def run(published,output):
+def run(published,output,publication_accepted=True):
     output.mkdir(mode=0o700);clean=output/'clean';clean.mkdir();calls=[]
     env=dict(os.environ,PATH='',DOTNET_ROOT='/workspace/.toolchains/dotnet',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home',DOTNET_GENERATE_ASPNET_CERTIFICATE='false');ns='{http://www.ofdspec.org/2016}'
     font=Path(__file__).resolve().parents[1]/'Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf'
@@ -71,7 +71,7 @@ def run(published,output):
         x=E.fromstring(data);E.SubElement(x.find(ns+'DocBody'),ns+'Signatures').text='must-not-follow.xml';return E.tostring(x,encoding='utf-8')
     zipedit(output/'source.ofd',output/'signed.ofd',signed);call('signed',['edit-ofd',output/'remove.json',output/'signed-out.ofd',output/'signed.ofd'],1);assert not(output/'signed-out.ofd').exists()
     assert hashlib.sha256((output/'source.ofd').read_bytes()).hexdigest()==sourcehash and not list(clean.iterdir())and not list(output.glob('.*.tmp'))
-    report=dict(passed=True,actualPublishedCLI=True,actualChinesePages=2,mergedPages=5,independentXMLRemovalControl=True,nativeFullFrameExact=True,independentPDFTextExact=True,partialImageAndPathPixelPositionsExact=True,retainedUnusedImageBytesProveNotRedaction=True,emptyPageBlockPreserved=True,sourceBytesUnchanged=True,repeatUnknownAfterDeleteSignedAndOverwriteRefused=True,HTMLProbeCalls=0,browserCalls=0,oldVisualGatesChanged=False,fullVisualAcceptancePassed=False,calls=calls)
+    report=dict(passed=True,actualPublishedCLI=publication_accepted,diagnosticBuildOutput=not publication_accepted,actualChinesePages=2,mergedPages=5,independentXMLRemovalControl=True,nativeFullFrameExact=True,independentPDFTextExact=True,partialImageAndPathPixelPositionsExact=True,retainedUnusedImageBytesProveNotRedaction=True,emptyPageBlockPreserved=True,sourceBytesUnchanged=True,repeatUnknownAfterDeleteSignedAndOverwriteRefused=True,HTMLProbeCalls=0,browserCalls=0,oldVisualGatesChanged=False,fullVisualAcceptancePassed=False,calls=calls)
     (output/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items()if k!='calls'}))
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();run(a.published.resolve(),a.output.resolve())
+    p=argparse.ArgumentParser();p.add_argument('--published',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--diagnostic-build-output',action='store_true');a=p.parse_args();run(a.published.resolve(),a.output.resolve(),not a.diagnostic_build_output)
