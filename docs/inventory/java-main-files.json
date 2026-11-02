@@ -6715,14 +6715,20 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs",
-      "notes": "Increment111: explicit bounded immutable ZIP-directory adapter of getContainer/name/AbsLoc/exist/getFile/read-object context. Explicit and inferred directories, Ordinal UTF16 direct-name snapshots, subtree-constrained normalized references, checked original-byte/secure detached-XML read and copy. No filesystem extraction, automatic creation, mutable object/file/parent caches, subtype callbacks, source writes/delete/flush, sys paths or case repair; stricter missing/escaping input and whole-index metadata budgets. Full class/API/Java identity/null behavior pending; metadata does not verify payloads/OFD/signatures. Existing ZIP remains privately memory buffered.",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs",
+      "notes": "Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call.",
       "target_symbols": [
         "OfdPackage",
         "OfdPackage.GetDirectory",
         "OfdPackage.DirectoryView",
         "DirectoryView.ContainsFile",
-        "DirectoryView.ReadXml"
+        "DirectoryView.ReadXml",
+        "OfdPackageBuilder.GetMutableDirectory",
+        "MutableDirectory.CreateDirectory",
+        "MutableDirectory.PutPart",
+        "MutableDirectory.PutXml",
+        "MutableDirectory.RemovePart",
+        "OfdPackageBuilder.Flush"
       ],
       "evidence": [
         {
@@ -6746,9 +6752,29 @@
             "write",
             "run"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/HundredTwelfthTests.cs",
+          "test_functions": [
+            "Scopes",
+            "AtomicMutations",
+            "DirectoryFlush",
+            "XmlSnapshots",
+            "Streams",
+            "Files",
+            "LegacyValidation",
+            "MetadataLimits"
+          ]
+        },
+        {
+          "path": "tests/reference/package_draft_probe.py",
+          "test_functions": [
+            "run",
+            "texts"
+          ]
         }
       ],
-      "evidence_scope": "Pinned MIT VirtualContainer methods read directly from retained original35a03 source. Independent Python ZIP/PurePosixPath/UTF16 tree oracle and actual published CLI, two readable Chinese document scopes; not original Java runtime/API parity or complete module."
+      "evidence_scope": "Pinned MIT VirtualContainer original35a03 methods; independent ZIP/XML/Pillow/PDF/native and publish CLI controls for a bounded adaptation, not original Java object-cache/API equivalence."
     },
     {
       "module": "ofdrw-pkg",

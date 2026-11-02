@@ -31,7 +31,7 @@
       "test_java_files": 15,
       "non_java_src_files": 6,
       "status": "Partial",
-      "notes": "Safe ZIP/package-path/building foundation plus bounded borrowed immutable virtual-directory views. Mutable filesystem-backed hierarchy, flush and full upstream VirtualContainer parity remain pending.",
+      "notes": "Safe ZIP/package foundations, immutable read views and bounded mutable builder scopes with whole-package Flush. Full filesystem/cache-backed VirtualContainer hierarchy and API parity remain pending.",
       "file_status_counts": {
         "Pending": 12,
         "Partial": 2,

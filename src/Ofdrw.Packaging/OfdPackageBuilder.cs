@@ -5,7 +5,7 @@ using Ofdrw.Core;
 namespace Ofdrw.Packaging;
 
 /// <summary>Creates ZIP packages from named XML/binary parts with deterministic entry timestamps.</summary>
-public sealed class OfdPackageBuilder
+public sealed partial class OfdPackageBuilder
 {
     private readonly SortedDictionary<string, byte[]> parts = new(StringComparer.Ordinal);
 
@@ -37,11 +37,13 @@ public sealed class OfdPackageBuilder
         var destination = Path.GetFullPath(path);
         var parent = Path.GetDirectoryName(destination)!;
         var temporary = Path.Combine(parent, $".{Path.GetFileName(destination)}.{Guid.NewGuid():N}.tmp");
+        var created = false;
         try
         {
-            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None)) Write(stream);
+            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            { created = true; Write(stream); }
             File.Move(temporary, destination, overwrite);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); }
+        finally { if (created && File.Exists(temporary)) File.Delete(temporary); }
     }
 }

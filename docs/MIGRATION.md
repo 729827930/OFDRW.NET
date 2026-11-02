@@ -139,3 +139,5 @@ VirtualContainer read-only lookup context; that one source mapping becomes Parti
 Counts are204Partial/366Pending/0Complete main-source mappings,14actual modules
 0Complete/9Partial/5Pending. This does not count completed features or establish
 mutable/cache/flush/Java API parity; see [INCREMENT-111.md](INCREMENT-111.md).
+
+Increment112 extends the existing bounded VirtualContainer Partial mapping with [mutable package drafts](INCREMENT-112.md): explicit directory creation, copied replacement/removal, detached XML snapshots and whole-package Flush. Mutable filesystem/cache identity, dirty-file flush and full API parity remain pending. No count promotion.

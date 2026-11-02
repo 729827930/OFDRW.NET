@@ -387,3 +387,5 @@ view, including inferred/explicit containers, immutable child names and existing
 checked part/XML/copy operations. `inspect-directory input.ofd /Doc_0/Res` inspects
 metadata without decompressing payloads. Opening the package still buffers the ZIP;
 this is not a mutable filesystem container. See [scope and budgets](docs/INCREMENT-111.md).
+
+Increment112: [bounded mutable package drafts](docs/INCREMENT-112.md), including direct file replacement/removal, detached XML snapshots and whole-package Flush with empty directories. Full upstream mutable filesystem/cache semantics remain pending; the administrator-blocked HTML chain stays local.
