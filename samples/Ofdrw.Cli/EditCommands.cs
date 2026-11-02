@@ -59,6 +59,7 @@ internal static class EditCommands
                     case"reorder":Fields(operation,"action pages");editor.Reorder(Pages(operation,"pages"));break;
                     case"duplicate":Fields(operation,"action page before");editor.DuplicatePage(Number(operation,"page"),Number(operation,"before"));break;
                     case"rotate":Fields(operation,"action page degrees");editor.RotatePage(Number(operation,"page"),Number(operation,"degrees"));break;
+                    case"remove-object":Fields(operation,"action page object");editor.RemoveObject(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()));break;
                     case"transform-object":
                         Fields(operation,"action page object matrix");var values=operation.GetProperty("matrix");if(values.ValueKind!=JsonValueKind.Array||values.GetArrayLength()!=6)throw new JsonException("Object matrix requires[a,b,c,d,e,f].");var m=values.EnumerateArray().Select(v=>v.GetDouble()).ToArray();
                         editor.TransformObject(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(m[0],m[1],m[2],m[3],m[4],m[5]));break;

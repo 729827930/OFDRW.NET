@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null,IReadOnlyList<AnnotationAppearance>? Annotations=null);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null,IReadOnlyList<AnnotationAppearance>? Annotations=null,IReadOnlySet<int>? RemovedObjects=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
@@ -69,6 +69,16 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed page pieces requires Build/reopen/inspect first.");
         var piece=Pieces[0];var edits=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value)??[];edits[ordinal]=replacement;return this with{Pieces=[piece with{TextReplacements=edits}]};
     }
+    internal PageComposition RemoveObject(int ordinal)
+    {
+        if(Pieces.Count!=1)throw new NotSupportedException("Object selection on mixed page pieces requires Build/reopen/inspect first.");
+        var piece=Pieces[0];var removed=piece.RemovedObjects?.ToHashSet()??[];
+        if(!removed.Add(ordinal))throw new ArgumentException("Object is already removed from the current page snapshot.");
+        var transforms=piece.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value);transforms?.Remove(ordinal);
+        var appearances=piece.ObjectAppearances?.ToDictionary(v=>v.Key,v=>v.Value);appearances?.Remove(ordinal);
+        var replacements=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value);replacements?.Remove(ordinal);
+        return this with{Pieces=[piece with{RemovedObjects=removed,ObjectTransforms=transforms,ObjectAppearances=appearances,TextReplacements=replacements}]};
+    }
     internal long TextValidationWork=>Pieces.Sum(p=>p.TextReplacements?.Values.Sum(v=>(long)v.SourceHull.Count)??0);
     internal long AnnotationValidationWork=>Pieces.Sum(p=>(long)(p.Annotations?.Count??0)*(p.Viewports.Count+6));
     private static (Box Boundary,Box? Viewport,bool AppearanceVisible) MapAnnotation(AnnotationAppearance annotation,PagePiece piece)
@@ -100,12 +110,14 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         foreach(var piece in Pieces)
         {
             var links=piece.Reader.GetPageLinks(piece.Number,piece.Document);if(links.Count==0)continue;
-            if(Pieces.Count!=1)throw new NotSupportedException("Overlay with object links is unsupported; remove links explicitly first.");
+            if(Pieces.Count!=1&&piece.RemovedObjects==null)throw new NotSupportedException("Overlay with object links is unsupported; remove links explicitly first.");
             var originals=piece.Reader.GetPage(piece.Number,piece.Document).Objects;
             foreach(var link in links)
             {
                 Box? explicitHit=null;
                 var ordinal=link.IsTemplate?-1:Enumerable.Range(0,originals.Count).Single(i=>originals[i].Id==link.ObjectId);
+                if(ordinal>=0&&piece.RemovedObjects?.Contains(ordinal)==true)continue;
+                if(Pieces.Count!=1)throw new NotSupportedException("Overlay with remaining object links is unsupported; remove links explicitly first.");
                 var world=ordinal<0?piece.Transform:piece.ObjectTransforms?.GetValueOrDefault(ordinal,piece.Transform)??piece.Transform;
                 if(link.HasExplicitRegion)
                 {
@@ -189,20 +201,21 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var originalHost=piece.Reader.GetPage(piece.Number,piece.Document);var stagedHost=reader.GetPage(number);
                 var templateObjectMaps=new Dictionary<int,IReadOnlyDictionary<OfdId,OfdId>>();
                 var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
-                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
+                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&piece.RemovedObjects==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var notes=reader.GetPageAnnotationAppearances(number);var visibleNotes=notes.Count(a=>a.Metadata.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+visibleNotes;if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
                 foreach(var source in sequence)
                 {
                     // Fixed common Type preserves whole-source scene order after Reader's Type sort.
                     var layer=OfdXml.Element("Layer",new XAttribute("ID",Next()),new XAttribute("Type","Body"),source.Layer.DrawParameter is{}dp?new XAttribute("DrawParam",dp):null);
                     var grouped=source.Layer.Entries?.Any(e=>e.Block!=null)==true;
-                    var transformed=grouped?new Queue<XElement>():null;
+                    var transformed=grouped?new Queue<XElement?>():null;
                     foreach(var graphic in source.Layer.Objects)
                     {
                         var xml=graphic.ToXml();expandedNodes+=xml.DescendantsAndSelf().LongCount()+piece.Viewports.Count*4L+1;if(expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition expanded XML node limit exceeded.");
                         var world=piece.Transform;ResolvedObjectLink? link=null;
                         if(!source.IsTemplate&&ordinals!=null&&ordinals.TryGetValue(graphic.Id!.Value,out var ordinal))
                         {
+                            if(piece.RemovedObjects?.Contains(ordinal)==true){transformed?.Enqueue(null);continue;}
                             link=originalLinks.FirstOrDefault(l=>!l.IsTemplate&&l.ObjectId==originalObjects[ordinal].Id);
                             if(piece.ObjectTransforms?.TryGetValue(ordinal,out var edited)==true)world=edited;
                             if(piece.ObjectAppearances?.TryGetValue(ordinal,out var appearance)==true)appearance.Apply(xml,rgb);
@@ -244,7 +257,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                                     if(++pageBlocks>PageBlockTree.MaxBlocks||++expandedNodes>limits.MaxNodes)throw new InvalidDataException("Composition PageBlock/XML budget exceeded before cloning.");
                                     anyPageBlocks=true;var group=OfdXml.Element("PageBlock",new XAttribute("ID",Next()));parent.Add(group);Emit(block.Entries,group);
                                 }
-                                else parent.Add(transformed.Dequeue());
+                                else if(transformed.Dequeue()is{}leaf)parent.Add(leaf);
                         }
                         Emit(source.Layer.Entries!,layer);
                         if(transformed.Count!=0)throw new InvalidDataException("Composition PageBlock/leaf order differs.");
