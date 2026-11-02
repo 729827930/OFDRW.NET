@@ -9144,7 +9144,7 @@
     },
     "ofdrw-pkg/src/main/java/org/ofdrw/pkg/container/VirtualContainer.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs;src/Ofdrw.Packaging/PackageDraftImport.cs;src/Ofdrw.Reader/PackageDraft.cs;samples/Ofdrw.Cli/PackageRepackCommands.cs",
       "target_symbols": [
         "OfdPackage",
         "OfdPackage.GetDirectory",
@@ -9156,9 +9156,11 @@
         "MutableDirectory.PutPart",
         "MutableDirectory.PutXml",
         "MutableDirectory.RemovePart",
-        "OfdPackageBuilder.Flush"
+        "OfdPackageBuilder.Flush",
+        "OfdPackageBuilder.FromPackage",
+        "OfdReader.CreatePackageDraft"
       ],
-      "notes": "Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call.",
+      "notes": "Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call. Increment113: whole existing ZIP to detached bounded builder with all-payload verification, preserved decoded bytes and explicit empty directories; raw import is not OFD validation/signature preservation. Reader/CLI checks all signature declarations and every document permission before import. Full filesystem/live cache semantics remain pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/HundredEleventhTests.cs",
@@ -9200,6 +9202,24 @@
           "test_functions": [
             "run",
             "texts"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/HundredThirteenthTests.cs",
+          "test_functions": [
+            "Detached",
+            "Corruption",
+            "Directories",
+            "Bounds",
+            "Signatures",
+            "Permissions",
+            "ReaderDraft"
+          ]
+        },
+        {
+          "path": "tests/reference/package_import_probe.py",
+          "test_functions": [
+            "run"
           ]
         }
       ],

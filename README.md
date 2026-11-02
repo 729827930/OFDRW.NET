@@ -389,3 +389,5 @@ metadata without decompressing payloads. Opening the package still buffers the Z
 this is not a mutable filesystem container. See [scope and budgets](docs/INCREMENT-111.md).
 
 Increment112: [bounded mutable package drafts](docs/INCREMENT-112.md), including direct file replacement/removal, detached XML snapshots and whole-package Flush with empty directories. Full upstream mutable filesystem/cache semantics remain pending; the administrator-blocked HTML chain stays local.
+
+Increment113: [existing package snapshots](docs/INCREMENT-113.md) import all decoded parts and explicit empty directories into detached drafts, with guarded unsigned/unrestricted OFD entry and `repack-ofd` CLI. Raw container copying is not full OFD validation or signature preservation; this unverified HTML chain remains local.
