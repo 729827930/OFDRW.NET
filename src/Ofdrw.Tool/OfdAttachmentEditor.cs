@@ -30,8 +30,14 @@ public sealed class OfdAttachmentEditor
         if(root.Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("Attachment editing refuses declared signatures; no signature validity is preserved.");
         if(root.Elements().Any(e=>e.Name!=OfdXml.Namespace+"DocBody")||root.Elements().Single().Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("DocInfo"or"DocRoot")))throw new NotSupportedException("Unsupported OFD root semantics for attachment editing.");
         documentPath=reader.GetDocumentPath();var doc=Canonical(documentPath).Root!;
-        if(doc.Attributes().Any(a=>!a.IsNamespaceDeclaration)||doc.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"VPreferences"or"Pages"or"Annotations"or"Attachments")))throw new NotSupportedException("Attachment editing refuses unported document permissions/actions/structure.");
-        reader.RequireUnrestrictedPermissions(0,"Attachment editing");reader.ValidateAllLinks();
+        if(doc.Attributes().Any(a=>!a.IsNamespaceDeclaration)||doc.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"VPreferences"or"Pages"or"Outlines"or"Bookmarks"or"Annotations"or"Attachments"or"CustomTags")))throw new NotSupportedException("Attachment editing refuses unported document permissions/actions/structure.");
+        foreach(var name in new[]{"CommonData","Permissions","VPreferences","Pages","Outlines","Bookmarks","Annotations","Attachments","CustomTags"})
+            if(doc.Elements(OfdXml.Namespace+name).Skip(1).Any())throw new InvalidDataException("Duplicate attachment-editor document child: "+name);
+        reader.RequireUnrestrictedPermissions(0,"Attachment editing");_=reader.GetNavigation();reader.ValidateAllLinks();
+        // These are passive index declarations. Payload/schema XML is never executed or
+        // compiled here, and unchanged parts are copied byte-for-byte at Build.
+        if(reader.GetCustomTags().Any(t=>t.PartPath==documentPath||t.SchemaPartPath==documentPath))
+            throw new NotSupportedException("Attachment editing refuses custom XML payload/schema aliases of the Document.xml part it rewrites.");
         var list=reader.GetAttachments();
         if(list.Any(a=>a.PartPath==documentPath))throw new NotSupportedException("Attachment payload aliases the Document.xml part that this editor must rewrite; lossless editing is unsupported.");
         if(reader.GetDocument().Attachments is{}pointer)Canonical(PackagePath.Resolve(PackagePath.Directory(documentPath),pointer.Trim()));
@@ -79,7 +85,11 @@ public sealed class OfdAttachmentEditor
     public OfdPackageBuilder Build()
     {
         Charge(originalBytes);Budget(items);var document=Canonical(documentPath);document.Root!.Elements(OfdXml.Namespace+"Attachments").Remove();
-        if(items.Count>0)document.Root.Add(OfdXml.Element("Attachments","/"+indexPath));
+        if(items.Count>0)
+        {
+            var node=OfdXml.Element("Attachments","/"+indexPath);var custom=document.Root.Element(OfdXml.Namespace+"CustomTags");
+            if(custom==null)document.Root.Add(node);else custom.AddBeforeSelf(node);
+        }
         var result=new OfdPackageBuilder();long bytes=0;
         foreach(var part in reader.Parts)
         {
@@ -88,6 +98,7 @@ public sealed class OfdAttachmentEditor
         void Add(string path,byte[] data){if(data.LongLength>limits.MaxOutputBytes-bytes)throw new InvalidDataException("Actual attachment output byte budget exceeded.");bytes+=data.LongLength;result.AddPart(path,data);}
         if(items.Count>0)Add(indexPath,OfdXml.Serialize(AttachmentList.ToXml(items.Select(i=>i.Metadata))));
         foreach(var item in items.Where(i=>i.Data!=null))Add(PackagePath.Resolve("",item.Metadata.FileLocation!),item.Data!);
-        using var stream=new MemoryStream();result.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);_=fresh.GetAttachments();return result;
+        using var stream=new MemoryStream();result.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);
+        _=fresh.GetAttachments();_=fresh.GetNavigation();fresh.ValidateAllLinks();_=fresh.GetCustomTags();return result;
     }
 }

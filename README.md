@@ -401,3 +401,5 @@ Bounded fixed-writer internal bookmarks/outlines: see [increment116](docs/INCREM
 Writer正文图元内部链接：`SetLastObjectLink` 可设置、替换或清除最后一个正文 Text/Path/Image 的单一内部 CLICK Goto，生成时重验当前目标与页面区域。范围和验证入口见 [第118批说明](docs/INCREMENT-118.md)；不执行外部动作，不包含GUI点击验收。
 
 Body PageBlock callbacks can now assign bounded internal links with `FixedBlockBuilder.SetLastObjectLink`; template/resource groups remain refused. See [scope and sample](docs/INCREMENT-119.md).
+
+Attachment lifecycle editing now preserves validated supported document navigation and passive business XML; active Document.xml aliases remain refused. See [scope](docs/INCREMENT-120.md).
