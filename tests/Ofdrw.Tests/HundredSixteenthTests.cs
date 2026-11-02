@@ -69,6 +69,7 @@ internal static class HundredSixteenthTests
     static void Composition()
     {
         var d=Basis(out var a,out var b);d.Navigation=new([new("chapter",new(b.Id,DestinationKind.XYZ,20,30))],[new("Go",new(Bookmark:"chapter"))]);using var source=Open(d.BuildPackage());var edit=new OfdEditor(source,modificationDate:new(2026,11,2)).Reorder([2,1]).RotatePage(1,90);using var result=Open(edit.Build());var target=result.GetNavigation().Bookmarks[0].Destination;Eq(result.GetDocument().Pages[0].Id,target.PageId);Eq(72d,target.Left);Eq(22d,target.Top);_=PdfExporter.Build(result);
-        Reject(()=>new OfdEditor(source).RemovePages([2]).Build());var other=new FixedDocumentBuilder(new("blank116"));other.AddPage();using var blank=Open(other.BuildPackage());using var merged=Open(OfdMerger.Build([new(source),new(blank)]));Eq(3,merged.GetPageCount());Eq(merged.GetDocument().Pages[1].Id,merged.GetNavigation().Bookmarks[0].Destination.PageId);Reject(()=>OfdMerger.Build([new(source),new(source)]));
+        Reject(()=>new OfdEditor(source).RemovePages([2]).Build());var other=new FixedDocumentBuilder(new("blank116"));other.AddPage();using var blank=Open(other.BuildPackage());using var merged=Open(OfdMerger.Build([new(source),new(blank)]));Eq(3,merged.GetPageCount());Eq(merged.GetDocument().Pages[1].Id,merged.GetNavigation().Bookmarks[0].Destination.PageId);using var repeated=Open(OfdMerger.Build([new(source),new(source)]));Eq(4,repeated.GetPageCount());Eq(1,repeated.GetNavigation().Bookmarks.Count);Eq(repeated.GetDocument().Pages[1].Id,repeated.GetNavigation().Bookmarks[0].Destination.PageId);
+        using var twin=Open(d.BuildPackage());Reject(()=>OfdMerger.Build([new(source),new(twin)]));
     }
 }
