@@ -36,6 +36,7 @@ public sealed class OfdLinkEditor
         }
         else if(Enumerable.Range(1,reader.GetPageCount()).Count(n=>reader.GetPagePath(n)==path)!=1||reader.GetDocument().Templates.Any(t=>reader.GetTemplatePath(t.Id)==path))throw new NotSupportedException("Editing an aliased active page or host/template part-role alias requires disambiguation first.");
         if(reader.GetAttachments().Any(a=>a.PartPath==path))throw new NotSupportedException("Link editing cannot rewrite a page/template part aliased as an attachment payload.");
+        if(reader.GetCustomTags().Any(t=>t.PartPath==path||t.SchemaPartPath==path))throw new NotSupportedException("Link editing cannot rewrite a page/template part aliased as custom XML data/schema.");
         if(!canonicalParts.Contains(path)){using var raw=new MemoryStream(reader.ReadPart(path),false);if(OfdXml.Load(raw).Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires original canonical2016 page/template XML.");canonicalParts.Add(path);}
         var xml=changes.TryGetValue(path,out var current)?new XDocument(current):(templateId is{}tid?reader.GetTemplate(tid):reader.GetPage(pageNumber!.Value)).ToXml();
         if(xml.Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires canonical2016 page XML.");
@@ -87,6 +88,6 @@ public sealed class OfdLinkEditor
             var data=changes.TryGetValue(path,out var changed)?OfdXml.Serialize(changed):reader.ReadPart(path,64*1024*1024-bytes);bytes+=data.LongLength;
             if(bytes>64*1024*1024)throw new InvalidDataException("Link output exceeds64MiB.");output.AddPart(path,data);
         }
-        using var stream=new MemoryStream();output.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);fresh.ValidateAllLinks();_=fresh.GetNavigation();_=fresh.GetAttachments();return output;
+        using var stream=new MemoryStream();output.Write(stream);stream.Position=0;using var fresh=OfdReader.Open(stream);fresh.ValidateAllLinks();_=fresh.GetNavigation();_=fresh.GetAttachments();_=fresh.GetCustomTags();return output;
     }
 }

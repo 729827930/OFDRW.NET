@@ -403,3 +403,5 @@ Writer正文图元内部链接：`SetLastObjectLink` 可设置、替换或清除
 Body PageBlock callbacks can now assign bounded internal links with `FixedBlockBuilder.SetLastObjectLink`; template/resource groups remain refused. See [scope and sample](docs/INCREMENT-119.md).
 
 Attachment lifecycle editing now preserves validated supported document navigation and passive business XML; active Document.xml aliases remain refused. See [scope](docs/INCREMENT-120.md).
+
+Navigation replacement/clear now preserves supported passive business XML and attachments; [scope and validation](docs/INCREMENT-123.md). Page rebinding of business XML remains unsupported.
