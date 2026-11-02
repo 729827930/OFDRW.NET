@@ -6,6 +6,8 @@ using Ofdrw.Graphics;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Tool;
+using Ofdrw.Writer;
+using PngImage = Ofdrw.Imaging.PngImage;
 
 internal static class HundredFourteenthTests
 {

@@ -391,3 +391,5 @@ this is not a mutable filesystem container. See [scope and budgets](docs/INCREME
 Increment112: [bounded mutable package drafts](docs/INCREMENT-112.md), including direct file replacement/removal, detached XML snapshots and whole-package Flush with empty directories. Full upstream mutable filesystem/cache semantics remain pending; the administrator-blocked HTML chain stays local.
 
 Increment113: [existing package snapshots](docs/INCREMENT-113.md) import all decoded parts and explicit empty directories into detached drafts, with guarded unsigned/unrestricted OFD entry and `repack-ofd` CLI. Raw container copying is not full OFD validation or signature preservation; this unverified HTML chain remains local.
+
+图片分页导入可使用 `convert-images new.ofd scan.bmp scan.gif scan.tif --page 210 297 --ppm 15`。受支持的静态 BMP/GIF/单页 TIFF 解码为 PNG 资源；原 PNG/JPEG 仍保留编码字节。动画、多页 TIFF 等超范围输入明确拒绝，扫描文字不产生 OCR 或可搜索文字。见[格式子集、预算和兼容边界](docs/INCREMENT-114.md)。HTML 显示验收仍受管理员限制，本地提交链尚未推送。
