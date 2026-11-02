@@ -31,10 +31,10 @@
       "test_java_files": 15,
       "non_java_src_files": 6,
       "status": "Partial",
-      "notes": "Initial safe ZIP/package-path/building foundation. Upstream virtual-container hierarchy remains pending.",
+      "notes": "Safe ZIP/package-path/building foundation plus bounded borrowed immutable virtual-directory views. Mutable filesystem-backed hierarchy, flush and full upstream VirtualContainer parity remain pending.",
       "file_status_counts": {
-        "Pending": 13,
-        "Partial": 1,
+        "Pending": 12,
+        "Partial": 2,
         "Complete": 0
       },
       "direct_internal_dependencies": [
