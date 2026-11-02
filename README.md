@@ -375,3 +375,9 @@ PDF ordered page export: `Ofdrw.Cli convert-pdf input.ofd new.pdf --pages 4,2,1,
 Offline static HTML preview is now available through `export-html`; see [scope, limits and verification](docs/INCREMENT-109.md) and [Chinese sample commands](samples/documents/offline-html/README.md). This bounded SVG-image preview has no HTML text selection or interactive navigation.
 
 Local109 continuation: HTML display acceptance is **blocked by managed browser policy** in this environment. The explicit static probe does not start a browser and cannot pass browser/full acceptance. [Exact independent scope and source-text export extension](docs/INCREMENT-109-CONTINUATION.md).
+
+Selected original package bytes can be exported with
+`export-part input.ofd /Doc_0/Res/font-1.otf new-font.otf --max-bytes 8388608`.
+The new `OfdPackage.CopyPartTo` stream/file API checks length/CRC before target
+writes and avoids a full decoded-part array; it does not verify XML/OFD semantics,
+unselected payloads or signatures. See [the exact scope](docs/INCREMENT-110.md).

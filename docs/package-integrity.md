@@ -56,3 +56,8 @@ an empty directory with an empty PATH. Chinese PDF text/order and native pixels
 use the existing licensed four-page sample. Old renderer failures retain their
 original thresholds; Windows/macOS, GUI, PDF/UA and broad interoperability remain
 unverified.
+
+For an explicitly selected original file part, `OfdPackage.CopyPartTo` and CLI
+`export-part` now offer bounded two-pass streaming export with CRC-first target
+admission. This does not verify unselected parts or parse payloads; see
+[INCREMENT-110.md](INCREMENT-110.md) for caller-stream/file failure semantics.

@@ -8,7 +8,7 @@
     },
     "ofdrw-pkg": {
       "status": "Partial",
-      "notes": "Initial safe ZIP/package-path/building foundation. Upstream virtual-container hierarchy remains pending."
+      "notes": "Initial safe ZIP/package-path/building foundation. Upstream virtual-container hierarchy remains pending. Increment110 adds explicit bounded selected-part streaming copy/export with CRC-first exact-byte preservation; mutable virtual-container hierarchy remains pending."
     },
     "ofdrw-reader": {
       "status": "Partial",
@@ -1107,12 +1107,13 @@
     },
     "ofdrw-reader/src/main/java/org/ofdrw/reader/ZipUtil.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Packaging/OfdPackage.cs",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackagePartCopy.cs;samples/Ofdrw.Cli/PackagePartCommands.cs",
       "target_symbols": [
         "OfdPackage",
-        "PackageLimits"
+        "PackageLimits",
+        "OfdPackage.CopyPartTo"
       ],
-      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending. Increment24: every actual part read validates uncompressed ZIP CRC-32 as well as length, repairing independently reproduced STORED/DEFLATED stale-checksum export; no signature/authentication claim. Increment107: optional eager streaming VerifyAllParts checks all central-directory payloads including unreferenced/directory data and reports CRC/SHA with aggregate precharge; not XML/OFD conformance, authentication or local-header parity. Increment107 confirmed/fixed DEFLATE forged shorter-length plus prefix-CRC acceptance in the tested BCL entry view. Both eager verification and lazy ReadPart now use bounded raw compressed extents/public DeflateStream without a trusted output length; cached central offsets avoid per-part quadratic scans. Payload reads explicitly support unencrypted STORED/DEFLATED only; ZIP64/other methods refuse.",
+      "notes": "Safe bounded classic ZIP reading without extraction, plus OfdPackageBuilder writing. ZIP64 and multi-disk explicitly unsupported; Java ZIP API parity pending. Increment24: every actual part read validates uncompressed ZIP CRC-32 as well as length, repairing independently reproduced STORED/DEFLATED stale-checksum export; no signature/authentication claim. Increment107: optional eager streaming VerifyAllParts checks all central-directory payloads including unreferenced/directory data and reports CRC/SHA with aggregate precharge; not XML/OFD conformance, authentication or local-header parity. Increment107 confirmed/fixed DEFLATE forged shorter-length plus prefix-CRC acceptance in the tested BCL entry view. Both eager verification and lazy ReadPart now use bounded raw compressed extents/public DeflateStream without a trusted output length; cached central offsets avoid per-part quadratic scans. Payload reads explicitly support unencrypted STORED/DEFLATED only; ZIP64/other methods refuse. Increment110: bounded selected-file CopyPartTo stream/path adapters verify actual length/CRC/SHA before target writes, use two fixed-buffer decompressions, preserve caller stream ownership and exact original bytes; explicit destination/no-overwrite atomic file export. Other payloads/XML/OFD/signatures are not verified or executed, archive remains privately buffered, stream I/O may leave partial output. No full extraction/virtual-container/API parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -1150,6 +1151,27 @@
           "test_functions": [
             "verify",
             "corrupt"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/HundredTenthTests.cs",
+          "test_functions": [
+            "Bytes",
+            "Streaming",
+            "Corruption",
+            "Limits",
+            "Atomic",
+            "OutputFailure",
+            "Scope",
+            "DescriptorsAndMethods"
+          ]
+        },
+        {
+          "path": "tests/reference/package_part_copy_probe.py",
+          "test_functions": [
+            "archive",
+            "export",
+            "run"
           ]
         }
       ],
@@ -9000,7 +9022,7 @@
     },
     "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ExternalResourceRule.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs;src/Ofdrw.Tool/OfdArchivePreflight.cs",
       "target_symbols": [
         "OfdArchivePreflight.Check"
       ],
@@ -9035,7 +9057,7 @@
     },
     "ofdrw-archive/src/main/java/org/ofdrw/archive/check/rule/ClipAreaRule.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs",
+      "target": "src/Ofdrw.Tool/ArchiveReferenceAndClipRules.cs;src/Ofdrw.Tool/OfdArchivePreflight.cs",
       "target_symbols": [
         "OfdArchivePreflight.Check"
       ],
@@ -9067,6 +9089,58 @@
         }
       ],
       "evidence_scope": "Pinned MIT Java selectors plus Core resource/clip structure read; explicit safety/structural adaptation. Independent Python ZIP/XML/geometry and Chinese PDF/native/editmerge evidence required, not full OFD-A or complete Java API parity."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/HtmlMaker.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/HtmlExporter.cs",
+      "notes": "Continuation109: complete HTML oracle now validates title/DocInfo/page semantics independently from OFD before excluding only that verified non-paint metadata. Font notices and all remaining structure/ID/ref stay checked, with negative regressions. Explicit static-only mode never starts Browser and leaves browser/full acceptance false; confirmed managed-browser denial is not retried or bypassed. Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "target_symbols": [
+        "HtmlExporter.Build",
+        "HtmlExporter.Write",
+        "HtmlExportOptions"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredNinthTests.cs",
+          "test_functions": [
+            "Order",
+            "Bounds",
+            "Content",
+            "Restrictions"
+          ]
+        },
+        {
+          "path": "tests/reference/html_preview_probe.py",
+          "test_functions": []
+        }
+      ],
+      "evidence_scope": "Bounded HTML integration adaptation; independent parser/browser checks distinguish integration from absolute SVG/native/PDF parity. All old failures and platform limits remain."
+    },
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/export/HTMLExporter.java": {
+      "status": "Partial",
+      "target": "src/Ofdrw.Converter/HtmlExporter.cs",
+      "notes": "Continuation109: complete HTML oracle now validates title/DocInfo/page semantics independently from OFD before excluding only that verified non-paint metadata. Font notices and all remaining structure/ID/ref stay checked, with negative regressions. Explicit static-only mode never starts Browser and leaves browser/full acceptance false; confirmed managed-browser denial is not retried or bypassed. Increment109: bounded offline static multipage HTML using isolated embedded SVG images, explicit page order/repeats, exact width, shared work/pixel/output budgets, no external content/script execution and atomic unsupported/failure handling. No upstream HTML selectable text layer, complete HtmlMaker API, streaming ownership behavior or general compatibility. See docs/INCREMENT-109.md.",
+      "target_symbols": [
+        "HtmlExporter.Build",
+        "HtmlExporter.Write",
+        "HtmlExportOptions"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/HundredNinthTests.cs",
+          "test_functions": [
+            "Order",
+            "Bounds",
+            "Content",
+            "Restrictions"
+          ]
+        },
+        {
+          "path": "tests/reference/html_preview_probe.py",
+          "test_functions": []
+        }
+      ],
+      "evidence_scope": "Bounded HTML integration adaptation; independent parser/browser checks distinguish integration from absolute SVG/native/PDF parity. All old failures and platform limits remain."
     }
   }
 }
