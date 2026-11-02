@@ -399,3 +399,5 @@ Increment113: [existing package snapshots](docs/INCREMENT-113.md) import all dec
 Bounded fixed-writer internal bookmarks/outlines: see [increment116](docs/INCREMENT-116.md). All generated targets are validated at Build against current body page areas. This is partial generation support, without external actions or GUI acceptance.
 
 Writer正文图元内部链接：`SetLastObjectLink` 可设置、替换或清除最后一个正文 Text/Path/Image 的单一内部 CLICK Goto，生成时重验当前目标与页面区域。范围和验证入口见 [第118批说明](docs/INCREMENT-118.md)；不执行外部动作，不包含GUI点击验收。
+
+Body PageBlock callbacks can now assign bounded internal links with `FixedBlockBuilder.SetLastObjectLink`; template/resource groups remain refused. See [scope and sample](docs/INCREMENT-119.md).

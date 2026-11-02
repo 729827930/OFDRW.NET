@@ -223,6 +223,7 @@ public sealed class FixedPageBuilder
     private readonly Box? physicalBox;
     private PageArea? area;
     private readonly bool isTemplate;
+    private readonly bool bodyLinksAllowed;
     private readonly int blockDepth;
     private readonly List<XElement> objects = [];
     private readonly List<TemplateReference> templates = [];
@@ -232,8 +233,9 @@ public sealed class FixedPageBuilder
     public FixedPageBuilder SetDrawingParameters(OfdId? value)
     {document.ValidateStyle(new(DrawParameter:value));layerDrawParameter=value;return this;}
 
-    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false, int blockDepth = 0) =>
-        (this.document, Id, this.layerId, this.physicalBox, this.isTemplate, this.blockDepth) = (document, id, layerId, physicalBox, isTemplate, blockDepth);
+    internal FixedPageBuilder(FixedDocumentBuilder document, OfdId id, OfdId layerId, Box? physicalBox, bool isTemplate = false, int blockDepth = 0, bool? bodyLinksAllowed = null) =>
+        (this.document, Id, this.layerId, this.physicalBox, this.isTemplate, this.blockDepth, this.bodyLinksAllowed) =
+        (document, id, layerId, physicalBox, isTemplate, blockDepth, bodyLinksAllowed ?? !isTemplate);
 
     /// <summary>Add an ordered structural group. Child positions stay in page coordinates;
     /// the group has no transform/style/opacity or separate resource scope.</summary>
@@ -245,7 +247,7 @@ public sealed class FixedPageBuilder
     {
         ArgumentNullException.ThrowIfNull(content);
         if(blockDepth>=PageBlockTree.MaxDepth)throw new InvalidDataException("Writer PageBlock depth exceeds8.");
-        var id=document.NextId();var detached=new FixedPageBuilder(document,id,id,null,true,blockDepth+1);
+        var id=document.NextId();var detached=new FixedPageBuilder(document,id,id,null,true,blockDepth+1,bodyLinksAllowed);
         content(new FixedBlockBuilder(detached,id));
         return PageBlock.Create(id,detached.objects);
     }
@@ -253,12 +255,13 @@ public sealed class FixedPageBuilder
     internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
     /// <summary>Replace or remove one CLICK internal Goto on the last direct body Text/Path/Image.
-    /// Omitted Region uses its page-world Boundary. Hidden/clipped objects, templates, structural
-    /// groups and Composite are unsupported. Build rechecks targets and current page viewports.
+    /// Omitted Region uses its page-world Boundary. Body PageBlock descendants can use the
+    /// FixedBlockBuilder counterpart. Hidden/clipped objects, templates and Composite are
+    /// unsupported. Build rechecks targets and current page viewports.
     /// Passing null removes the action; this does not redact any underlying content.</summary>
     public FixedPageBuilder SetLastObjectLink(NavigationTarget? target)
     {
-        if(isTemplate||blockDepth!=0)throw new NotSupportedException("Writer object links require a direct body-page graphic.");
+        if(!bodyLinksAllowed)throw new NotSupportedException("Writer object links require a body-page graphic; template and resource content are unsupported.");
         if(objects.Count==0)throw new InvalidOperationException("Add a Text, Path or Image before assigning its link.");
         var original=objects[^1];
         if(original.Name.Namespace!=OfdXml.Namespace||original.Name.LocalName is not("TextObject"or"PathObject"or"ImageObject"))
@@ -271,7 +274,7 @@ public sealed class FixedPageBuilder
         }
         objects[^1]=candidate;return this;
     }
-    internal bool HasObjectLinks=>objects.Any(o=>o.Element(OfdXml.Namespace+"Actions")!=null);
+    internal bool HasObjectLinks=>objects.Any(o=>o.DescendantsAndSelf().Any(e=>e.Name==OfdXml.Namespace+"Actions"));
 
     /// <summary>All positions, font sizes and caller-supplied advances are in millimetres.</summary>
     public FixedPageBuilder AddText(string text,Box boundary,OfdId font,double size,double x=0,double? y=null,
@@ -430,6 +433,11 @@ public sealed class FixedBlockBuilder
     private readonly FixedPageBuilder page;
     public OfdId Id { get; }
     internal FixedBlockBuilder(FixedPageBuilder page,OfdId id)=>(this.page,Id)=(page,id);
+    /// <summary>Set, replace or clear the last direct Text/Path/Image's internal CLICK Goto.
+    /// Only body-page groups are eligible. Nested groups add no coordinate/style scope;
+    /// the default hit rectangle remains the leaf's page-world Boundary. Build validates
+    /// targets and host viewports. This edits links, not underlying content or redaction.</summary>
+    public FixedBlockBuilder SetLastObjectLink(NavigationTarget? target){page.SetLastObjectLink(target);return this;}
     public FixedBlockBuilder AddBlock(Action<FixedBlockBuilder> content){page.AddBlock(content);return this;}
     public FixedBlockBuilder AddPath(PathData path,Box boundary,bool stroke=true,bool fill=false,RgbColor? strokeColor=null,RgbColor? fillColor=null,GraphicStyle? style=null,bool evenOdd=false)
     {page.AddPath(path,boundary,stroke,fill,strokeColor,fillColor,style,evenOdd);return this;}
