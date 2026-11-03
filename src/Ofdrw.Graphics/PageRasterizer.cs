@@ -57,13 +57,14 @@ public static class PageRasterizer
         internal readonly Box Box;
         internal readonly Box? ApplicationBox;
         internal readonly IReadOnlyList<SceneLayer> Sources;
-        internal long Work, Intersections, FontBytes, ImagePixels, PatternBytes;
+        internal long Work, Intersections, FontBytes, ImagePixels, ExactGeometryBytes;
+        internal bool StrokeScratchReserved;
         internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
         internal readonly HashSet<SfntFont> Fonts=[];
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
         internal readonly Dictionary<string,(PngImage Image,string Format)> Images=new(StringComparer.Ordinal);
-        internal readonly Dictionary<GraphicObject,List<List<Point>>> Strokes=[];
+        internal readonly Dictionary<GraphicObject,ExactStrokeScan> Strokes=[];
         internal readonly Dictionary<GraphicObject,List<List<Point>>> FillPaths=[];
         internal readonly Dictionary<GraphicObject,PathData> Paths=[];
         internal readonly Dictionary<GraphicObject,List<List<List<Point>>>> TextPaths=[];
@@ -145,9 +146,17 @@ public static class PageRasterizer
                             {
                                 if(!state.Strokes.TryGetValue(graphic,out var contours))
                                 {
-                                    contours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList();state.Strokes.Add(graphic,contours);
+                                    var sourceContours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint);
+                                    var available=4*1024*1024-state.ExactGeometryBytes+(state.StrokeScratchReserved?ExactStrokeScan.ScratchReserve:0);
+                                    contours=new ExactStrokeScan(sourceContours,graphic.Style.Transform??AffineMatrix.Identity,boundary,state.Box,fullWidth,fullHeight,density,Charge,available);
+                                    state.ExactGeometryBytes+=contours.StorageBytes+(state.StrokeScratchReserved?0:ExactStrokeScan.ScratchReserve);
+                                    state.StrokeScratchReserved=true;state.Strokes.Add(graphic,contours);
                                 }
-                                Fill(ToDevice(contours),boundary,clip,style.Stroke,OpacityMath.Product(style.Stroke.Alpha,style.Alpha),false);
+                                var strokeOpacity=OpacityMath.Product(style.Stroke.Alpha,style.Alpha);
+                                contours.Scan(left*Samples,top*Samples,w,h,(y,first,last)=>
+                                {
+                                    Covered(clip,y,first,last,(a,b)=>{Charge((long)(b-a)*(1+(clip==null?0:1)));for(var x=a;x<b;x++)if(Inside(x,y,boundary,null))Blend(x,y,style.Stroke,strokeOpacity);});
+                                },n=>{state.Intersections+=n;if(state.Intersections>2000000)throw new InvalidDataException("Page scan intersection limit exceeded.");});
                             }
                             break;
                         case "TextObject":Text(source,graphic,xml,matrix,boundary,clip,style);break;
@@ -379,8 +388,8 @@ public static class PageRasterizer
                 if(!state.Patterns.TryGetValue((owner!,pattern),out exact))
                 {
                     exact=new(pattern.Definition,owner!,state.Box,state.ApplicationBox,fullWidth,fullHeight,state.Charge,density);
-                    if(exact.StorageBytes>4*1024*1024-state.PatternBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");
-                    state.PatternBytes+=exact.StorageBytes;state.Patterns.Add((owner!,pattern),exact);
+                    if(exact.StorageBytes>4*1024*1024-state.ExactGeometryBytes)throw new InvalidDataException("Exact pattern retained geometry exceeds4MiB.");
+                    state.ExactGeometryBytes+=exact.StorageBytes;state.Patterns.Add((owner!,pattern),exact);
                 }
             }
             if(exact?.HasJointCoverage==true)

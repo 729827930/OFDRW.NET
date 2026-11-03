@@ -57,6 +57,7 @@ tests=tests.Concat(ImageMaskTests.Cases).ToArray();
 tests=tests.Concat(PositionedParagraphTests.Cases).ToArray();
 tests=tests.Concat(PositionedImageTests.Cases).ToArray();
 tests=tests.Concat(CanvasPenTests.Cases).ToArray();
+tests=tests.Concat(StrokePrecisionTests.Cases).ToArray();
 
 // Optional developer subset: the default invocation still executes every case.
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}

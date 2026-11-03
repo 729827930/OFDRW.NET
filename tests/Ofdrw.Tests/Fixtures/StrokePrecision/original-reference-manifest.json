@@ -1,0 +1,75 @@
+{
+  "scope": "Frozen original134/136 inputs and reference bytes. Never overwrite to fit a candidate renderer.",
+  "files": [
+    {
+      "path": "text8-native-1.png",
+      "bytes": 11676,
+      "sha256": "ee0f535b4d6f4653f2dea958cab404e468b5d0b895ea6deb607dcb93dc108f88"
+    },
+    {
+      "path": "text8-native-2.png",
+      "bytes": 8114,
+      "sha256": "650fbade565cd9dcd6d23a95386f7f97a9d18b16b5e668ea290ef3b115f4d844"
+    },
+    {
+      "path": "text8-Cairo-1.png",
+      "bytes": 14780,
+      "sha256": "38c62e825cd71643cfe8a44b8b8715703f6829929fbd1cd3b667249847c18853"
+    },
+    {
+      "path": "text8-Cairo-2.png",
+      "bytes": 9917,
+      "sha256": "9330078371700ff937494cf54097619cfd03519f752ef6aa9efad5bcaa0a7817"
+    },
+    {
+      "path": "text8-Splash-1.png",
+      "bytes": 12664,
+      "sha256": "1ccdec9fe3ceec978c94a13ad24c5fee3e3493301ba743f5558276d545a806ed"
+    },
+    {
+      "path": "text8-Splash-2.png",
+      "bytes": 8502,
+      "sha256": "c8096782364021671493d62e384d0d11733ff74fa3240711f31068a24b0b1bed"
+    },
+    {
+      "path": "text8-original.ofd",
+      "bytes": 50552,
+      "sha256": "11c1f5c1a4541270b888c6504f09f0c3c524e9666184b67260ac370b4a78de14"
+    },
+    {
+      "path": "pen-original.ofd",
+      "bytes": 50838,
+      "sha256": "7f93910bc1599da16fe2de7eedc3a25fd9d6cb6156eb53ad4a02293bcb987ae7"
+    },
+    {
+      "path": "pen-native-before.png",
+      "bytes": 10389,
+      "sha256": "b6bb1a1047b56d75505d9e75291cfa688dde2ec81792627511dfbba6c1cddc8d"
+    },
+    {
+      "path": "pen-rotated-before.png",
+      "bytes": 12514,
+      "sha256": "360db363ee8b36a1bef4d9637406d91e20f7cc64ebdcc5f41b25586a55fc6352"
+    },
+    {
+      "path": "minimal-original.ofd",
+      "bytes": 49687,
+      "sha256": "4e612d1c88604ff29bc7e3d004248d7ca093b52de3ebee2883e40fe66a653886"
+    },
+    {
+      "path": "minimal-rotated-original.ofd",
+      "bytes": 49730,
+      "sha256": "0b82d66aeea448580e9f0cab945ae4fbd8ac2b8a497cabfb5cace9b247c3c3f6"
+    },
+    {
+      "path": "minimal-native-before.png",
+      "bytes": 3876,
+      "sha256": "f79f08a4db823f13a7e7e6f0179489f6da8cd99f6a30eebe39b19ff294f4b24c"
+    },
+    {
+      "path": "minimal-rotated-before.png",
+      "bytes": 4260,
+      "sha256": "b88394882ffe30aa222d61fc7d90d21572e78bd3d9dcec18dfb9fd740ec1c86e"
+    }
+  ]
+}
