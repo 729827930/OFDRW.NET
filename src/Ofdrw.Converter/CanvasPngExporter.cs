@@ -36,42 +36,14 @@ public static class CanvasPngExporter
 {
     public static IReadOnlyList<ExportedPngPage> Build(OfdReader reader,CanvasPngOptions? options=null)
     {
-        ArgumentNullException.ThrowIfNull(reader);var o=options??new();var count=o.PageIndexes?.Count??0;
-        if(o.Background is not{}background||background.Alpha!=255)throw new NotSupportedException("PNG export currently supports only opaque RGB8 backgrounds; transparency is unsupported.");
-        if(count is<0 or>32||o.DocumentIndex<0||o.Rotation is not(0 or 90 or 180 or 270)||!Enum.IsDefined(o.IndexBase)||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.001 or>1000||o.MaxTotalPixels is<1 or>4*1024*1024||o.MaxOutputBytes is<1 or>32*1024*1024)throw new ArgumentException("Invalid bounded PNG export options.");
-        var selection=new int[count];for(var i=0;i<count;i++)selection[i]=o.PageIndexes![i];
-        reader.RequireUnrestrictedPermissions(o.DocumentIndex,"PNG page export");var pageCount=reader.GetPageCount(o.DocumentIndex);
-        if(reader.Root.Documents[o.DocumentIndex].Signatures!=null)throw new NotSupportedException("Signed OFD PNG export requires signature appearance handling.");
-        if(selection.Length==0){if(pageCount>32)throw new InvalidDataException("PNG export occurrence limit32 exceeded.");selection=Enumerable.Range(0,pageCount).ToArray();}
-        if(selection.Any(p=>p<0||p>=pageCount))throw new ArgumentOutOfRangeException(nameof(options),"PNG page index outside selected document.");
-        if(reader.GetDocument(o.DocumentIndex).CustomTags!=null)throw new NotSupportedException("PNG snapshots cannot preserve document business tags; export requires an untagged source.");
-        var density=(uint)Math.Round(o.PixelsPerMillimeter*1000,MidpointRounding.AwayFromZero);
-        var plan=new List<(int Page,int Width,int Height,string Name)>();var names=new HashSet<string>(StringComparer.Ordinal);long totalPixels=0;
-        for(var i=0;i<selection.Length;i++)
-        {
-            var size=PageRasterizer.SizeAtPixelsPerMillimeter(reader.GetPageBox(selection[i]+1,o.DocumentIndex),o.PixelsPerMillimeter);
-            totalPixels+=(long)size.Width*size.Height;if(totalPixels>o.MaxTotalPixels)throw new InvalidDataException("PNG aggregate pixel budget exceeded before rendering.");
-            var name="page-"+(o.IndexBase==ImageIndexBase.Page?selection[i]:i).ToString(System.Globalization.CultureInfo.InvariantCulture)+".png";
-            if(!names.Add(name))throw new ArgumentException("Duplicate PAGE filename; use Sequence naming to retain repeated pages.");plan.Add((selection[i],size.Width,size.Height,name));
-        }
+        var o=options??new();var plan=CanvasPageRaster.Plan(reader,o,"PNG",".png");
         var pages=new List<ExportedPngPage>();long encoded=0;
-        foreach(var p in plan)
+        foreach(var p in plan.Pages)
         {
-            var pixels=PageRasterizer.RenderAtPixelsPerMillimeterOnBackground(reader,p.Page+1,o.PixelsPerMillimeter,background,o.DocumentIndex);var width=p.Width;var height=p.Height;
-            if(o.Rotation!=0)
-            {
-                var rotated=new byte[pixels.Length];var outputWidth=o.Rotation is 90 or 270?height:width;
-                for(var y=0;y<height;y++)for(var x=0;x<width;x++)
-                {
-                    var(dx,dy)=o.Rotation switch{90=>(height-1-y,x),180=>(width-1-x,height-1-y),_=>(y,width-1-x)};
-                    pixels.AsSpan((y*width+x)*3,3).CopyTo(rotated.AsSpan((dy*outputWidth+dx)*3,3));
-                }
-                pixels=rotated;if(o.Rotation is 90 or 270)(width,height)=(height,width);
-            }
-            var bytes=PngEncoder.EncodeRgb(width,height,pixels,density);encoded+=bytes.Length;
-            // Reserve more than the bounded manifest and ZIP headers before accumulating pages.
+            var(pixels,width,height)=CanvasPageRaster.Render(reader,p,o,plan.Background);
+            var bytes=PngEncoder.EncodeRgb(width,height,pixels,plan.Density);encoded+=bytes.Length;
             if(encoded+65536>o.MaxOutputBytes)throw new InvalidDataException("PNG encoded output budget exceeded.");
-            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,density,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes))),bytes,background));
+            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,plan.Density,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes))),bytes,plan.Background));
         }
         return pages.AsReadOnly();
     }
