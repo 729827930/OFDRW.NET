@@ -333,6 +333,8 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 `VectorCanvas.Clip()` 支持捕获变换后的直线 NonZero 多边形及孔洞，并保存/恢复或替换区域；输出显式 OFD 1.2 TransFlag=false，后续绘制变换不移动旧区域。[三页中文裁剪/模板样例](samples/documents/canvas-clip/README.md)。曲线裁剪及原 Java 逆矩阵 wire 全等价未实现/未声称。
 
+`ImageMaskOperations` 提供有界 RGBA 蒙版和去白背景；CLI `image-mask`、`image-clear-white` 输出透明 PNG，可供现有 OFD writer 使用。[上游 B/R 灰度次序等精确范围](docs/IMAGE-MASKS.md)、[中文图像 OFD/PDF 样例](samples/documents/image-mask/README.md)。不是 OFD 脱敏或电子签章。
+
 第十五批新增 `SetObjectAppearance` / CLI `set-appearance`：按原始对象ID修改选定文字/路径的RGB颜色、路径线宽及对象透明度/可见性，保留继承参数和显式颜色空间；不切换绘制开关，隐藏不是脱敏。范围、实际文件验证与仍失败的门槛见 [第十五批说明](docs/INCREMENT-15.md)。第十六批另提供 [可运行的OFD/PDF样例](samples/documents/text-edit/README.md)；项目样例交付不代表Library附件已保存。
 
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。

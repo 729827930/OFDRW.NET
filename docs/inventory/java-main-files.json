@@ -11548,9 +11548,30 @@
           "name": "PixelFilter"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Imaging/ImageMaskOperations.cs",
+      "notes": "Increment133 bounded decodedRGBA pixel subset: exact public Gray integer19595/38469/7472, ClearWhite actual pinned Gray(B,G,R) extraction quirk and strict lower-than0..255threshold, mask integer RGBmean>244 ignoring maskAlpha, retainedRGBA/hiddenRGB preserved and removedRGBA0. Differentdimensions validatesboth then returns independent unchanged source copy (Java returns original object). Fresh output only, no input mutation/resampling/colour management/metadata/crypto/redaction/whole ImageUtils or OFD Mask resource parity; readJB2/createImage/toBytes and full API remain Pending. Eachinput<=4Mi pixels, exactbuffers, loweronlybounds. PNG-only CLI existing bounded codec, atomicnewfile/nooverwrite, originalwhole pinned Java ImageUtils compiled/executed with existing testonly JARs and independent Pillow/PDF/native workflows. No new runtime dependency. See docs/IMAGE-MASKS.md.",
+      "target_symbols": [
+        "ImageMaskOperations.Gray",
+        "ImageMaskOperations.ApplyMask",
+        "ImageMaskOperations.ClearWhiteBackground"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/ImageMaskTests.cs",
+          "test_functions": [
+            "Threshold",
+            "Mask",
+            "Mismatch",
+            "Bounds",
+            "Document"
+          ]
+        },
+        {
+          "path": "tests/reference/image_mask_probe.py",
+          "scope": "Actual CLI pixel comparisons against original whole Java class and independent Pillow; PDF RGB/alpha streams, native/Cairo/Splash interiors, template/edit/merge and failures"
+        }
+      ]
     },
     {
       "module": "ofdrw-reader",
