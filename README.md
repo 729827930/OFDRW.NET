@@ -325,6 +325,8 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 `inspect-object-order` / `edit-object-order` 可按完整 ID 列表重排同一正文 Layer/PageBlock 的直接子项，保留父子关系、坐标、资源及其他包部件；源文字和 PDF 文字层次序随绘制次序改变。[范围与命令](docs/OBJECT-ORDER-EDITING.md)、[两页中文 OFD/PDF](samples/documents/object-order/README.md)。这不是 OCR、几何阅读顺序或脱敏；模板/资源内容/注释不在选择范围，带签及有歧义输入拒绝。
 
+`inspect-font-bindings` / `embed-fonts` 可按精确资源部件、字体 ID 和原声明名称，为没有 FontFile 的字体补入调用者指定且获许可的静态 TTF/CFF1 OTF，保留原文字/坐标/ID 与其他包部件。[范围与拒绝条件](docs/FONT-EMBEDDING.md)、[真实中文 OFD/PDF 与运行计划](samples/documents/font-embedding/README.md)。不扫描系统字体、不证明所选字库是原字体、不替换已有字体或重新排版。旧 18 个非构建/运行必需的历史归档载荷已按用户具体决定删除，相关旧历史回放已退役；旧轮次中的“全部历史保留”是当时快照，当前源码及必要测试仍保留。
+
 第十五批新增 `SetObjectAppearance` / CLI `set-appearance`：按原始对象ID修改选定文字/路径的RGB颜色、路径线宽及对象透明度/可见性，保留继承参数和显式颜色空间；不切换绘制开关，隐藏不是脱敏。范围、实际文件验证与仍失败的门槛见 [第十五批说明](docs/INCREMENT-15.md)。第十六批另提供 [可运行的OFD/PDF样例](samples/documents/text-edit/README.md)；项目样例交付不代表Library附件已保存。
 
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。

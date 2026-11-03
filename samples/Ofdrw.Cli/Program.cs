@@ -9,6 +9,7 @@ using Ofdrw.Packaging;
 try
 {
     if(args.Length>0&&args[0]=="create-writer-links")return WriterLinkCommands.Run(args);
+    if(args.Length>0&&args[0] is "inspect-font-bindings" or "embed-fonts" or "create-unembedded-sample")return FontEmbeddingCommands.Run(args);
     if(args.Length>0&&args[0]=="create-navigation-sample")return WriterNavigationCommands.Run(args);
     if(args.Length>0&&args[0]=="verify-package")return PackageIntegrityCommands.Run(args);
     if(args.Length>0&&args[0]=="export-part")return PackagePartCommands.Run(args);

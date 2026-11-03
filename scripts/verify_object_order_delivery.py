@@ -3,8 +3,8 @@
 
 No network, browser, upload or certificate operation. Source, evidence and
 publications stay durable; only this invocation's closed, regenerable checkout
-and SDK temporary files are eligible for retirement. Historical recovery is an
-explicit retained dependency, not copied into another permanent full tree.
+and SDK temporary files are eligible for retirement. Current source recovery
+does not require deliberately retired historical replay carriers.
 """
 import argparse, hashlib, json, os, shutil, stat, subprocess, sys, time
 from pathlib import Path
@@ -12,9 +12,7 @@ import xml.etree.ElementTree as E
 import fd_tree as ft
 
 M=1024**2;ROOT=Path(__file__).resolve().parents[1]
-FROZEN=ROOT/'artifacts/checkpoints/volume-workflow-123-v2/delivery'
-sys.path.insert(0,str(FROZEN))
-from volume123 import run as managed_run
+from local_verification_process import run as managed_run, ManagedInterruption
 
 def digest(p):
     h=hashlib.sha256()
@@ -97,19 +95,26 @@ def main(a):
              GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_TERMINAL_PROMPT='0',
              MSBUILDDISABLENODEREUSE='1',DOTNET_CLI_USE_MSBUILD_SERVER='0',UseSharedCompilation='false',BuildInParallel='false')
     report=dict(passed=False,commit=a.commit,bundleSHA256=a.sha256,allSDKEnv42FalseExistingHome=True,
-                inheritedHistoricalClosure='artifacts/checkpoints/volume-workflow-123-v2/handoff-manifest.json',
+                historicalCarrierDependencyRequiredForSourceBuild=False,
                 outputIdentity=identities[str(a.output)],scratchIdentity=identities[str(a.scratch)],stages=[])
     began=time.monotonic()
     def admit():
         # Fixed conservative per-stage envelopes include both 128MiB reserves.
-        assert shutil.disk_usage(ROOT).free>512*M and shutil.disk_usage('/tmp').free>384*M
-        assert allocation(a.output)['allocatedBytes']<256*M
-        assert allocation(a.scratch)['allocatedBytes']<256*M
+        p=allocation(a.output)['allocatedBytes'];t=allocation(a.scratch)['allocatedBytes']
+        assert p<256*M and t<256*M
+        # Deduct only this invocation's actual, already allocated bytes from its
+        # original fixed envelope; no prior caches/reclaim/unknown work get credit.
+        assert shutil.disk_usage(ROOT).free>max(128*M,512*M-p)
+        assert shutil.disk_usage('/tmp').free>max(128*M,384*M-t)
     def call(name,command,cwd,extra=None):
-        admit();r=managed_run(list(map(str,command)),cwd=cwd,env=dict(env,**(extra or{})),timeout=1800)
+        admit();interruption=None
+        try:r=managed_run(list(map(str,command)),cwd=cwd,env=dict(env,**(extra or{})),timeout=1800)
+        except ManagedInterruption as e:r=e.result;interruption=e
         for stream in['stdout','stderr']:
             with(a.output/(name+'.'+stream)).open('xb')as f:f.write(r.pop(stream));f.flush();os.fsync(f.fileno())
-        save(a.output/(name+'-result.json'),r);report['stages'].append(dict(name=name,**r));assert r['returncode']==0,name
+        save(a.output/(name+'-result.json'),r);report['stages'].append(dict(name=name,**r))
+        if interruption is not None:raise interruption
+        assert r['returncode']==0,name
         admit();print(name+' passed',flush=True)
         return(a.output/(name+'.stdout')).read_bytes()
     def source_files(source,label):
@@ -145,8 +150,8 @@ def main(a):
             if label=='main':
                 call('acceptance',[sys.executable,'-B',source/'scripts/acceptance.py','--dotnet','/workspace/.toolchains/dotnet/dotnet','--work-dir',stage/'acceptance'],source,extra)
                 acc=json.loads((stage/'acceptance/acceptance.json').read_bytes());tests=E.parse(stage/'acceptance/tests.xml').getroot()
-                assert acc['passed']and len(acc['checks'])==23 and tests.attrib['tests']=='1048'and tests.attrib['failures']=='0'
-                pub=stage/'acceptance/published';report.update(standaloneTests=1048,standaloneFailures=0,publishChecks=23)
+                assert acc['passed']and len(acc['checks'])==23 and tests.attrib['tests']==str(a.expected_tests)and tests.attrib['failures']=='0'
+                pub=stage/'acceptance/published';report.update(standaloneTests=a.expected_tests,standaloneFailures=0,publishChecks=23)
             else:
                 call(label+'-publish',['/workspace/.toolchains/dotnet/dotnet','publish','samples/Ofdrw.Cli','-c','Release','--self-contained','false','--disable-build-servers','-p:UseSharedCompilation=false','-p:BuildInParallel=false','--nologo','-p:PublishDir='+str(pub)+'/'],source,extra)
             files={p.relative_to(pub).as_posix():dict(bytes=p.stat().st_size,sha256=digest(p))for p in pub.rglob('*')if p.is_file()}
@@ -154,11 +159,13 @@ def main(a):
             if pub_inventory is None:pub_inventory=files
             else:assert files==pub_inventory,'Raw publication bytes differ; no postprocessing allowed'
             save(stage/'publication-files.json',files)
-            args=[sys.executable,'-B',source/'tests/reference/object_order_probe.py','--published',pub,'--output',stage/'object-order']
-            if label=='main':args+=['--java-root',ROOT/'artifacts/local-increment-12/tools/java']
-            else:args+=['--smoke']
-            call(label+'-object-order',args,source,extra)
-            proof=json.loads((stage/'object-order/report.json').read_bytes());assert proof['passed']and proof['actualCleanPublishedCLI']
+            probes=['object-order']+(['font-embedding']if a.feature=='font-embedding'else[])
+            for feature in probes:
+                args=[sys.executable,'-B',source/('tests/reference/'+feature.replace('-','_')+'_probe.py'),'--published',pub,'--output',stage/feature]
+                if label=='main':args+=['--java-root',ROOT/'artifacts/local-increment-12/tools/java']
+                else:args+=['--smoke']
+                call(label+'-'+feature,args,source,extra)
+                proof=json.loads((stage/feature/'report.json').read_bytes());assert proof['passed']and proof['actualCleanPublishedCLI']
             if label!='main':
                 assert not call(label+'-status',['git','status','--porcelain'],source)
                 assert source_files(source,label+'-after')==original
@@ -203,4 +210,5 @@ def main(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--sha256',required=True)
     p.add_argument('--commit',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scratch',type=Path,required=True)
+    p.add_argument('--expected-tests',type=int,default=1048);p.add_argument('--feature',choices=['object-order','font-embedding'],default='object-order')
     a=p.parse_args();a.bundle=a.bundle.resolve();a.output=a.output.resolve();a.scratch=a.scratch.resolve();main(a)
