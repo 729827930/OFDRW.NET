@@ -331,6 +331,8 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 `VectorCanvas` 提供有界矢量路径、RGB 填充/描边、仿射变换及路径/状态保存恢复，可向固定页面或模板追加有序图元块。[API、固定视口裁切和 Java 语义差异](docs/VECTOR-CANVAS.md)、[中文 OFD/PDF 及生成命令](samples/documents/vector-canvas/README.md)。不是完整 HTML Canvas、Java Canvas/Div 或文字/图片画布 API；旧视觉失败仍保留。
 
+`VectorCanvas.Clip()` 支持捕获变换后的直线 NonZero 多边形及孔洞，并保存/恢复或替换区域；输出显式 OFD 1.2 TransFlag=false，后续绘制变换不移动旧区域。[三页中文裁剪/模板样例](samples/documents/canvas-clip/README.md)。曲线裁剪及原 Java 逆矩阵 wire 全等价未实现/未声称。
+
 第十五批新增 `SetObjectAppearance` / CLI `set-appearance`：按原始对象ID修改选定文字/路径的RGB颜色、路径线宽及对象透明度/可见性，保留继承参数和显式颜色空间；不切换绘制开关，隐藏不是脱敏。范围、实际文件验证与仍失败的门槛见 [第十五批说明](docs/INCREMENT-15.md)。第十六批另提供 [可运行的OFD/PDF样例](samples/documents/text-edit/README.md)；项目样例交付不代表Library附件已保存。
 
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。

@@ -11,7 +11,8 @@ public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool
 /// Save includes the current path. Paint applies the current CTM to the whole path;
 /// Fill/Stroke retain it. This is not HTML Canvas path semantics or the full Java API.
 /// Every paint has the fixed viewport Boundary; content/stroke outside it is clipped.
-/// No fonts, images, custom clips, gradients, patterns, hairlines or automatic resources.</summary>
+/// Clip captures a straight NonZero polygon in canvas coordinates and replaces the
+/// previous clip. No fonts, images, curved clips, gradients, patterns or hairlines.</summary>
 public sealed class VectorCanvas
 {
     private sealed class State
@@ -22,13 +23,17 @@ public sealed class VectorCanvas
         internal RgbColor Fill=new(0,0,0),Stroke=new(0,0,0);
         internal double Width=.353;
         internal byte Alpha=255;
-        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha};
+        internal PathData? ClipPath;
+        internal ClipSet? Clip;
+        // Both clip values are immutable; path under construction needs a copy.
+        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip};
     }
     private readonly Box viewport;
     private readonly VectorCanvasLimits limits;
     private State state=new();
     private readonly Stack<State> saved=[];
     private readonly List<CanvasPathPaint> paints=[];
+    private readonly List<PathData?> paintClips=[];
     private int operations,storedCommands;
     private long work;
     public VectorCanvasUsage Usage=>new(operations,work,saved.Count,state.Path?.Count??0,paints.Count,storedCommands);
@@ -88,19 +93,54 @@ public sealed class VectorCanvas
         Begin();var m=degrees switch{0=>AffineMatrix.Identity,90=>new(0,1,-1,0,0,0),180=>new(-1,0,0,-1,0,0),270=>new(0,-1,1,0,0,0),_=>throw new NotSupportedException("Canvas Rotate accepts only0/90/180/270 degrees.")};Compose(m);return this;
     }
     public VectorCanvas Save()
-    {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge(state.Path?.Count??0);saved.Push(state.Copy());return this;}
+    {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge((state.Path?.Count??0)+(state.ClipPath?.Commands.Count??0));saved.Push(state.Copy());return this;}
     public VectorCanvas Restore(){Begin();if(saved.Count!=0)state=saved.Pop();return this;}
+    /// <summary>Capture the current M/L/C polygon under the current transform.
+    /// NonZero fill; each contour needs three noncollinear vertices (implicit closure).
+    /// Replaces, rather than intersects, the previous clip, as in pinned DrawContext.
+    /// A null path does nothing; empty/curved/underspecified paths refuse atomically.</summary>
+    public VectorCanvas Clip()
+    {
+        Begin();if(state.Path==null)return this;
+        Charge(2L*state.Path.Count+1);var commands=new List<PathCommand>();var vertices=0;
+        Point? first=null,second=null;var noncollinear=false;
+        void EndContour()
+        {
+            if(vertices<3||!noncollinear)throw new NotSupportedException("Canvas clip contours need three distinct noncollinear vertices.");
+            vertices=0;first=null;second=null;noncollinear=false;
+        }
+        foreach(var command in state.Path)
+        {
+            Charge(1+command.Operands.Count);
+            if(command.Operator=="M") {if(vertices!=0)EndContour();}
+            else if(command.Operator=="C") {EndContour();commands.Add(new("C"));continue;}
+            else if(command.Operator!="L")throw new NotSupportedException("Canvas clip supports only straight M/L/C polygons, not curves.");
+            var p=state.Transform.Transform(new(command.Operands[0],command.Operands[1]));Coordinate(p.X);Coordinate(p.Y);
+            if(first is not{}a)first=p;
+            else if(second is not{}b){if(p!=a)second=p;}
+            else if((b.X-a.X)*(p.Y-a.Y)-(b.Y-a.Y)*(p.X-a.X)!=0)noncollinear=true;
+            commands.Add(new(command.Operator,p.X,p.Y));vertices++;
+        }
+        if(vertices!=0)EndContour();
+        if(commands.Count==0)throw new NotSupportedException("Canvas clip cannot be empty.");
+        var path=new PathData(commands);long characters=512;ReservePathSpelling(path,ref characters);Charge(8*characters);
+        // OFD1.2 explicitly keeps this captured path independent of later leaf CTM.
+        // The leaf's existing fixed viewport Boundary still clips the whole result.
+        var clip=ClipSet.Polygon(path,transformWithObject:false);
+        state.ClipPath=path;state.Clip=clip;return this;
+    }
     private void Paint(IReadOnlyList<PathCommand>? path,bool stroke,bool evenOdd=false)
     {
         if(path==null||path.Count==0)return;
-        if(path.Count>limits.MaxPathCommands||paints.Count>=limits.MaxPaints||path.Count>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas paint/path storage bound exceeded.");
-        Charge(2L*path.Count);
+        var count=path.Count+(state.ClipPath?.Commands.Count??0);
+        if(path.Count>limits.MaxPathCommands||paints.Count>=limits.MaxPaints||count>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas paint/path storage bound exceeded.");
+        Charge(2L*count);
         foreach(var c in path)
             for(var i=0;i+1<c.Operands.Count;i+=2)
             {Charge(1);var point=state.Transform.Transform(new(c.Operands[i],c.Operands[i+1]));Coordinate(point.X);Coordinate(point.Y);}
-        var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha)
+        var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha,Clips:state.Clip)
             {Cap="Butt",Join="Miter",DashPattern=Array.Empty<double>(),DashOffset=0,MiterLimit=3.528};
-        paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));storedCommands+=path.Count;
+        paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;
     }
     public VectorCanvas Fill(bool evenOdd=false){Begin();Paint(state.Path,false,evenOdd);return this;}
     public VectorCanvas Stroke(){Begin();Paint(state.Path,true);return this;}
@@ -108,20 +148,28 @@ public sealed class VectorCanvas
     public VectorCanvas StrokeRect(double x,double y,double width,double height){Begin();Paint(Rectangle(x,y,width,height),true);return this;}
     private IReadOnlyList<CanvasPathPaint> Snapshot(){Charge(paints.Count);return Array.AsReadOnly(paints.ToArray());}
     public IReadOnlyList<CanvasPathPaint> Build(){Begin();return Snapshot();}
+    private void ReserveNumberSpelling(double value,ref long characters)
+    {Charge(1);var length=OfdXml.Number(value).Length;Charge(length);characters+=length+1;}
+    private void ReservePathSpelling(PathData path,ref long characters)
+    {
+        Charge(path.Commands.Count);
+        foreach(var command in path.Commands)
+        {characters+=command.Operator.Length+1;foreach(var n in command.Operands)ReserveNumberSpelling(n,ref characters);}
+    }
     private void ReserveWriterAppend(IReadOnlyList<CanvasPathPaint> items)
     {
         // Fixed generated ASCII XML only: reserve labels/IDs/colours plus every
         // actual numeric spelling before AddPath creates a whole path string.
         // The factor covers writer leaf/block snapshots and copies; it is a
         // conservative admission bound, not a measurement of all future writer IO.
-        foreach(var p in items)
+        for(var i=0;i<items.Count;i++)
         {
+            var p=items[i];
             long characters=1024;Charge(1+p.Path.Commands.Count);
-            void Number(double value){Charge(1);var length=OfdXml.Number(value).Length;Charge(length);characters+=length+1;}
             var matrix=p.Style.Transform!.Value;
-            foreach(var n in new[]{p.Boundary.X,p.Boundary.Y,p.Boundary.Width,p.Boundary.Height,matrix.A,matrix.B,matrix.C,matrix.D,matrix.E,matrix.F,p.Style.LineWidth!.Value})Number(n);
-            foreach(var command in p.Path.Commands)
-            {characters+=command.Operator.Length+1;foreach(var n in command.Operands)Number(n);}
+            foreach(var n in new[]{p.Boundary.X,p.Boundary.Y,p.Boundary.Width,p.Boundary.Height,matrix.A,matrix.B,matrix.C,matrix.D,matrix.E,matrix.F,p.Style.LineWidth!.Value})ReserveNumberSpelling(n,ref characters);
+            ReservePathSpelling(p.Path,ref characters);
+            if(paintClips[i]is{}clip){characters+=512;ReservePathSpelling(clip,ref characters);}
             Charge(8*characters);
         }
     }

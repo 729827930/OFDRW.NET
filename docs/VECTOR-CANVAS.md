@@ -27,7 +27,7 @@ MoveTo 自动创建路径；无路径时 LineTo 不绘制；已 BeginPath 但尚
 独立绘制矩形，不改变当前路径。Fill/Stroke 不清空路径；空路径不产生图元。
 `Fill(true)` 显式使用 OFD Even-Odd，默认 NonZero；这不是完整上游重载 API。
 
-Save 快照包含**当前路径、变换、填充/描边颜色、线宽和透明度**，Restore 空栈不操作。
+Save 快照包含**当前路径、变换、填充/描边颜色、线宽、透明度和裁剪区域**，Restore 空栈不操作。
 这是上游 Java DrawContext/CanvasState 的语义，与 HTML Canvas 的路径状态不同。
 已生成的 paint 不受后续路径或状态修改影响；Build 返回不可变图元计划快照。
 DrawTo 每次追加整个已有计划，不隐式清空。所有 paint 验证后才附加完整块；沿用
@@ -42,10 +42,29 @@ miter limit3.528，避免继承目标 Layer 的其他笔样式。以后修改该
 Fill/FillRect 显式禁用 Stroke；这与 Java 路径未写 Stroke 时继承 true、Fill
 写 LineWidth0 的原始 XML 不完全相同。本适配器不生成隐含细线，Java 对照只证明
 已测路径、Boundary、CTM、Alpha 和状态顺序，不宣称全绘制参数或像素等价。
-不支持画布文字/图片、裁剪 API、渐变/底纹、自定义线端/虚线或完整 CSS/Div 布局。
+不支持画布文字/图片、曲线裁剪、渐变/底纹、自定义线端/虚线或完整 CSS/Div 布局。
+
+## 多边形裁剪
+
+`BeginPath().Rect(5, 5, 30, 20).Clip()` 用当前 M/L/C 路径设置 NonZero
+裁剪。Clip 捕获调用时的变换后坐标；此后改变 CTM 只影响绘制路径，不再次移动
+裁剪区。Clip 不清空路径，BeginPath 也不清空裁剪；再次 Clip **替换**旧区域，
+不取交集，这是固定 Java API 的状态语义。可用 Save/Restore 恢复此前裁剪或
+无裁剪状态。一个 Path 内可包含多轮廓，方向相反的内轮廓形成孔洞，不能拆成
+多个 Area。每轮廓至少三个不同且不完全共线的顶点；未 Close 的有效轮廓按填充
+语义隐式闭合。无路径 Clip 不操作，空/退化路径、曲线或越界坐标明确拒绝，
+旧裁剪保持。现有 paint 计划不受后续 Clip 或返回 XML 副本的修改影响。
+
+输出使用 OFD 1.2 明确的 `Clips TransFlag="false"`，坐标相对于固定视口，
+Boundary 原点仅加一次。叶图元的固定 Boundary 仍限制整个输出。不生成 clip
+Path 的额外 Boundary。上游 Clips.java 说明 1.2 默认不随对象 CTM 变换，但
+DrawContext 仍写入当前 CTM 的逆矩阵和 Path Boundary；本适配器不照抄这一旧
+wire 组合，不宣称 Java 原始裁剪 XML/渲染全等价或旧版本阅读器兼容。原 Java
+对照仅证明已测路径捕获、替换及保存恢复，实际有效坐标另用独立 OFD 几何、
+PDF 遮罩结构和原生/Cairo/Splash 内部点核实。GUI、广泛 OFD 阅读器未验。
 
 上下限只能降低：65536 操作、当前路径 4096 命令、1024 paint、32 层保存栈、
-65536 个累计 paint 命令、1 Mi 累计工作单位。工作包含操作、路径快照、坐标访问
+65536 个累计 paint 及其携带 clip 命令、1 Mi 累计工作单位。工作包含操作、路径/clip 快照、坐标访问
 及追加 writer 前的保守 XML/副本预留；不是全部 CPU/内存/后续 writer I/O 的测量。
 失败尝试也计费。坐标绝对值最多 1e6 mm，视口宽高最多 5000 mm；矩阵线性系数
 绝对值最多 10000、平移最多 1e6、行列式绝对值至少 1e-12。Paint 前检查变换后
@@ -55,7 +74,7 @@ Fill/FillRect 显式禁用 Stroke；这与 Java 路径未写 Stroke 时继承 tr
 固定上游 `cfff87a210109080fbdf2bdf4025da5c3a70d3a3` 的
 `ofdrw-layout/.../canvas/DrawContext.java`、`CanvasState.java` 和 `CanvasRender.java`
 是语义依据。这里只适配明确的矢量状态子集；Canvas/Drawer/Div 生命周期、字体、
-图片、clip 和全部上游 API 均未完成。MIT、实际 Apache 来源 NOTICE 和测试字体
+图片、曲线/完整裁剪和全部上游 API 均未完成。MIT、实际 Apache 来源 NOTICE 和测试字体
 OFL 各自保持，无新增运行时依赖。
 
 `VectorCanvasTests` 包含状态交错、深快照、矩阵、非零视口、父层笔样式改变、
@@ -66,3 +85,7 @@ Java 测试在私有目录用固定上游 layout/font 源码和既有已审工�
 Java，不下载库、不扫描系统字体。完整跨后端 Alpha、整页视觉、GUI 和未验平台
 不据此通过。旧视觉失败、原门槛及签名 NOT_VERIFIED 保持，HTML 限制未绕过，
 本地链不推送。
+
+`CanvasClipTests` 与 `canvas_clip_probe.py` 增加真实三页中文样例、非零视口、
+后续剪切矩阵独立性、非重叠区域替换、孔洞、模板复用、旋转复制合并及失败/预算
+检查。[样例和生成命令](../samples/documents/canvas-clip/README.md)。
