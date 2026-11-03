@@ -8358,9 +8358,30 @@
           "name": "CanvasState"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Layout/VectorCanvas.cs",
+      "notes": "Bounded drawing-state/path snapshot subset only: local CTM, RGB8 fill/stroke, positive pen, 8bit objectAlpha and independent path list. Original font/fontstyle/clipArea/general DrawParam mutable object/state and full clone/API parity remain pending. See docs/VECTOR-CANVAS.md; no Complete class/module claim.",
+      "target_symbols": [
+        "VectorCanvas.Save",
+        "VectorCanvas.Restore",
+        "VectorCanvas.Build"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/VectorCanvasTests.cs",
+          "test_functions": [
+            "State",
+            "Transforms",
+            "Grammar",
+            "Budgets",
+            "Output",
+            "Composition"
+          ]
+        },
+        "tests/reference/vector_canvas_probe.py",
+        "tests/reference/VectorCanvasOracle.java",
+        "docs/VECTOR-CANVAS.md"
+      ]
     },
     {
       "module": "ofdrw-layout",
@@ -8606,13 +8627,19 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/TextAnnotations.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Core/Composites.cs",
-      "notes": "Increment23 adapts only a bounded fillText behavior: one existing-font plain Latin/Han line, explicit local baseline, actual cmap/hmtx gaps, filled RGB8/alpha and millimetre quarterturn. No imperative DrawContext state/API, addFont, align/baseline modes, weight/italic/direction, arbitrary45degree transforms, multi-object callback or full drawing parity. Those remaining functions are Pending.\n\nIncrement41: Existing fixed-writer adaptation accepts the same general six-parameter matrix category for bounded Composite placement; this is not a port of the full DrawContext canvas API. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "target": "src/Ofdrw.Core/TextAnnotations.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Core/Composites.cs; src/Ofdrw.Layout/VectorCanvas.cs",
+      "notes": "VectorCanvas bounded imperative path/state adapter: M/L/Q/B/C, positive rectangles, RGB8, positive source-space pen, explicit solidButt/Miter3.528, floor255globalAlpha, paint-time whole-path affine and fixedviewport Boundary. Save deep-copies current path/styles/CTM, emptyRestore no-op, paint retains path, rectangle paints do not replace it. Matrix/frame/grammar/op/path/paint/stack/storage/cumulativeXMLcopy limits and detached ordered writer block append. Default Fill explicitly disables inherited Stroke, out-of-range input rejects rather than Java clamping, Rotate quarterturn only; no Canvas text/image/clip/gradient/pattern/CSS/full API parity. Actual Java path/matrix/alpha state plus independent PDF stroke endpoint/normal and Native/Cairo/Splash opaque points verified. See docs/VECTOR-CANVAS.md. Earlier history: Increment23 adapts only a bounded fillText behavior: one existing-font plain Latin/Han line, explicit local baseline, actual cmap/hmtx gaps, filled RGB8/alpha and millimetre quarterturn. No imperative DrawContext state/API, addFont, align/baseline modes, weight/italic/direction, arbitrary45degree transforms, multi-object callback or full drawing parity. Those remaining functions are Pending.\n\nIncrement41: Existing fixed-writer adaptation accepts the same general six-parameter matrix category for bounded Composite placement; this is not a port of the full DrawContext canvas API. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
       "target_symbols": [
         "TextAnnotationDefinition",
         "TextAnnotation",
         "FixedPageBuilder.AddComposite",
-        "CompositeObject"
+        "CompositeObject",
+        "VectorCanvas.Save",
+        "VectorCanvas.Restore",
+        "VectorCanvas.Transform",
+        "VectorCanvas.Fill",
+        "VectorCanvas.Stroke",
+        "VectorCanvas.DrawTo"
       ],
       "evidence": [
         {
@@ -8636,7 +8663,21 @@
         "tests/Ofdrw.Tests/FortyFirstTests.cs",
         "docs/verification/increment-41-upstream-source-evidence.json",
         "docs/verification/increment-41-upstream-affine-geometry.json",
-        "docs/verification/increment-41-upstream-final-history-audit.json"
+        "docs/verification/increment-41-upstream-final-history-audit.json",
+        {
+          "path": "tests/Ofdrw.Tests/VectorCanvasTests.cs",
+          "test_functions": [
+            "State",
+            "Transforms",
+            "Grammar",
+            "Budgets",
+            "Output",
+            "Composition"
+          ]
+        },
+        "tests/reference/vector_canvas_probe.py",
+        "tests/reference/VectorCanvasOracle.java",
+        "docs/VECTOR-CANVAS.md"
       ],
       "evidence_scope": "Reviewed bounded semantic adaptation only; not full source-file API or interoperability parity.\nIncrement41 named functions: FortyFirstTests.Model, FortyFirstTests.Order. Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance."
     },
