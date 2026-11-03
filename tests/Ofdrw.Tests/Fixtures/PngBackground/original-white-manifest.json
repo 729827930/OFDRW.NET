@@ -1,0 +1,31 @@
+{
+  "scope": "Frozen existing86 white input/archive and actual prechange138 white alpha compositor control. No reference generated from new renderer.",
+  "files": [
+    {
+      "path": "physical.ofd",
+      "originalPath": "samples/documents/png-export/physical.ofd",
+      "bytes": 917,
+      "sha256": "7dd464fb67955066f1d15d25603796ff14189f825828ccd103589e3d62589158"
+    },
+    {
+      "path": "physical.zip",
+      "originalPath": "samples/documents/png-export/physical.zip",
+      "bytes": 708,
+      "sha256": "bd169a4f327233b211423352b62875aa2a4d19aab76bb9be56d644494bd1e17e"
+    },
+    {
+      "path": "composite.ofd",
+      "bytes": 1475,
+      "sha256": "5ee788015070cb6638a79d4f9a21f83a209ca6a55aada8605d9551f314ab3f52",
+      "baselineCommit": "694962c3bba323682cf669a968f7e5e4b0b8aca8",
+      "source": "Actual previous138 published CLI on the owned composite input"
+    },
+    {
+      "path": "composite-white-138.png",
+      "bytes": 89,
+      "sha256": "60f2343a9edb858c2ba517418acfcbaa00485855257e59ec6f1bab4d0054a4b6",
+      "baselineCommit": "694962c3bba323682cf669a968f7e5e4b0b8aca8",
+      "source": "Actual previous138 published CLI on the owned composite input"
+    }
+  ]
+}

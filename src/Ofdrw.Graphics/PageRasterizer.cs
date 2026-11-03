@@ -16,26 +16,44 @@ public static class PageRasterizer
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)
-        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,StrokeBoundaryRule.DeviceSpace);
+        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,StrokeBoundaryRule.DeviceSpace,new(255,255,255));
 
     /// <summary>Explicit native path-stroke boundary convention. SourceSpace is
     /// a managed opt-in with representation-dependent boundary pixels, not a
     /// change to the default renderer or an OFD/Java compatibility promise.</summary>
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex,StrokeBoundaryRule strokeBoundaries)
-        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,strokeBoundaries);
+        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,strokeBoundaries,new(255,255,255));
+
+    /// <summary>Opaque RGB background is composed before any drawing. This does
+    /// not replace white ink or create transparency; old Render signatures and
+    /// white defaults are unchanged.</summary>
+    public static byte[] RenderOnBackground(OfdReader reader,int pageNumber,int width,int height,Rgba background,int documentIndex=0,StrokeBoundaryRule strokeBoundaries=StrokeBoundaryRule.DeviceSpace)
+    {
+        ArgumentNullException.ThrowIfNull(reader);
+        return RenderCore(reader,pageNumber,width,height,documentIndex,null,strokeBoundaries,background);
+    }
 
     /// <summary>Ceil-sized opaque preview at an exact physical scale; fractional edge samples
     /// outside PhysicalBox remain white. Existing native drawing limits still apply.</summary>
     public static byte[] RenderAtPixelsPerMillimeter(OfdReader reader,int pageNumber,double pixelsPerMillimeter,int documentIndex=0)
     {
         ArgumentNullException.ThrowIfNull(reader);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
-        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,StrokeBoundaryRule.DeviceSpace);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,StrokeBoundaryRule.DeviceSpace,new(255,255,255));
     }
     public static byte[] RenderAtPixelsPerMillimeter(OfdReader reader,int pageNumber,double pixelsPerMillimeter,int documentIndex,StrokeBoundaryRule strokeBoundaries)
     {
         ArgumentNullException.ThrowIfNull(reader);if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
         var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
-        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries,new(255,255,255));
+    }
+    /// <summary>Physical-scale opaque RGB preview. Fractional storage samples
+    /// outside PhysicalBox retain the selected background, never page ink.</summary>
+    public static byte[] RenderAtPixelsPerMillimeterOnBackground(OfdReader reader,int pageNumber,double pixelsPerMillimeter,Rgba background,int documentIndex=0,StrokeBoundaryRule strokeBoundaries=StrokeBoundaryRule.DeviceSpace)
+    {
+        ArgumentNullException.ThrowIfNull(reader);if(background.Alpha!=255)throw new NotSupportedException("Native RGB previews require an opaque background.");
+        if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
+        var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries,background);
     }
     public static (int Width,int Height) SizeAtPixelsPerMillimeter(Box box,double pixelsPerMillimeter)
     {
@@ -44,8 +62,9 @@ public static class PageRasterizer
         var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
         if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
     }
-    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries)
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background)
     {
+        if(background.Alpha!=255)throw new NotSupportedException("Native RGB previews require an opaque background.");
         if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
         if(width<=0||height<=0||(long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(width),"Page preview is limited to 1M pixels.");
         var tiles=new List<(int X,int Y,int Width,int Height)>();
@@ -56,7 +75,7 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
@@ -73,6 +92,7 @@ public static class PageRasterizer
         internal long Work, Intersections, FontBytes, ImagePixels, ExactGeometryBytes;
         internal bool StrokeScratchReserved;
         internal readonly StrokeBoundaryRule StrokeBoundaries;
+        internal readonly Rgba Background;
         internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
         internal readonly HashSet<SfntFont> Fonts=[];
@@ -88,9 +108,9 @@ public static class PageRasterizer
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background)
         {
-            StrokeBoundaries=strokeBoundaries;
+            StrokeBoundaries=strokeBoundaries;Background=background;
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
@@ -133,7 +153,14 @@ public static class PageRasterizer
         private Point World(int x,int y)=>density is{}ppm?new(state.Box.X+(x+left*Samples+0.5)/(ppm*Samples),state.Box.Y+(y+top*Samples+0.5)/(ppm*Samples)):new(state.Box.X+(x+left*Samples+0.5)*state.Box.Width/(fullWidth*Samples),state.Box.Y+(y+top*Samples+0.5)*state.Box.Height/(fullHeight*Samples));
         internal void Draw(byte[] result)
         {
-            Array.Fill(pixels,255d,0,w*h*3);
+            if(state.Background==new Rgba(255,255,255))Array.Fill(pixels,255d,0,w*h*3);
+            else
+            {
+                // A fixed64-sample initialization per bounded output pixel.
+                // Preserve the old white fast path and its work accounting.
+                Charge((long)width*height);
+                for(var i=0;i<w*h;i++){var at=i*3;pixels[at]=state.Background.Red;pixels[at+1]=state.Background.Green;pixels[at+2]=state.Background.Blue;}
+            }
             foreach(var source in state.Sources)
                 foreach(var graphic in source.Layer.Objects)
                 {
@@ -186,7 +213,7 @@ public static class PageRasterizer
             if(density is{}physicalPPM)
                 for(var y=0;y<h;y++)for(var x=0;x<w;x++)
                     if(x+left*Samples+0.5>=state.Box.Width*physicalPPM*Samples||y+top*Samples+0.5>=state.Box.Height*physicalPPM*Samples)
-                    {var at=(y*w+x)*3;pixels[at]=pixels[at+1]=pixels[at+2]=255d;}
+                    {var at=(y*w+x)*3;pixels[at]=state.Background.Red;pixels[at+1]=state.Background.Green;pixels[at+2]=state.Background.Blue;}
             for(var y=0;y<height;y++)for(var x=0;x<width;x++)for(var c=0;c<3;c++)
             {
                 double sum=0;for(var sy=0;sy<Samples;sy++)for(var sx=0;sx<Samples;sx++)sum+=pixels[((y*Samples+sy)*w+x*Samples+sx)*3+c];

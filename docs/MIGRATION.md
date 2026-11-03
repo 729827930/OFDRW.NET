@@ -1,6 +1,6 @@
-# Current increment105
+# Current migration status
 
-Current inventory after the bounded [explicit source-owned stroke boundary option](STROKE-BOUNDARIES.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are207 Partial/363 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Earlier increment counts below are historical snapshots.
+Current inventory after the bounded [opaque PNG background export](PNG-BACKGROUND.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are207 Partial/363 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Earlier increment counts below are historical snapshots.
 
 # Migration scope and roadmap
 
