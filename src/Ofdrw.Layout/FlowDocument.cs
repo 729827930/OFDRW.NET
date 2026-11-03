@@ -67,6 +67,8 @@ public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnl
     public IReadOnlyList<FlowPositionedTrace>? PositionedParagraphs {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowPositionedImageTrace>? PositionedImages {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowImageBlockTrace>? ImageBlocks {get;init;}
 }
 
 /// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
@@ -415,12 +417,13 @@ public sealed partial class FlowDocument
                     case BoxedParagraph boxed:DrawBoxedParagraph(boxed,index);break;
                     case PositionedParagraph placed:DrawPositionedParagraph(placed,index);break;
                     case PositionedImage placedImage:DrawPositionedImage(placedImage,index);break;
+                    case ImageBlock imageBlock:DrawImageBlock(imageBlock,index);break;
                     case Image image:
                         var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);EmittedImage(image.PixelsX,image.PixelsY);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;
                 }
             }
-            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly()};
+            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly()};
         }
     }
 }

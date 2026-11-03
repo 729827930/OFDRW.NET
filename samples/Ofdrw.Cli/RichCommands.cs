@@ -9,7 +9,8 @@ internal static class RichCommands
 {
     private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
     private sealed record Placement(double X,double Y,double Width,double Height);
-    private sealed record ImageInput(string File,Placement Position,byte Alpha=255);
+    private sealed record ImageFlow(double Width,double Height,FlowAlignment Alignment=FlowAlignment.Left,double After=2);
+    private sealed record ImageInput(string File,Placement? Position=null,byte Alpha=255,ImageFlow? Flow=null);
     private sealed record Paragraph(ParagraphStyle? Style=null,IReadOnlyList<FlowSpan>? Spans=null,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null,Placement? Position=null,ImageInput? Image=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
@@ -48,6 +49,8 @@ internal static class RichCommands
             if(paragraph.PageBreakBefore)flow.AddPageBreak();
             if(paragraph.Image is{}image)
             {
+                if((image.Position==null)==(image.Flow==null))throw new NotSupportedException("Image requires exactly one Position or Flow; placement semantics are not discarded.");
+                if(image.Flow!=null&&image.Alpha!=255)throw new NotSupportedException("Flow image block has encoded pixel alpha only; separate object Alpha is not supported.");
                 ArgumentException.ThrowIfNullOrWhiteSpace(image.File);var path=Path.GetFullPath(image.File);
                 if(!images.TryGetValue(path,out var asset))
                 {
@@ -57,7 +60,8 @@ internal static class RichCommands
                     var bytes=new byte[(int)source.Length];source.ReadExactly(bytes);if(source.ReadByte()!=-1)throw new InvalidDataException("Rich image grew during bounded read.");
                     asset=new FlowImageAsset(bytes);images.Add(path,asset);imageBytes+=bytes.Length;
                 }
-                var frame=image.Position;flow.AddPositionedImage(asset,new(frame.X,frame.Y,frame.Width,frame.Height),image.Alpha);
+                if(image.Flow is{}block)flow.AddImageBlock(asset,block.Width,block.Height,block.Alignment,block.After);
+                else {var frame=image.Position!;flow.AddPositionedImage(asset,new(frame.X,frame.Y,frame.Width,frame.Height),image.Alpha);}
             }
             else if(paragraph.Position is{}position)flow.AddPositionedRichParagraph(paragraph.Spans!,paragraph.Style!,new(position.X,position.Y,position.Width,position.Height));
             else if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans!,paragraph.Style!,box);
@@ -65,6 +69,6 @@ internal static class RichCommands
             if(paragraph.PageBreakAfter)flow.AddPageBreak();
         }
         var result=flow.Build();result.Package.Write(args[2]);
-        Console.WriteLine(result.PositionedImages!=null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs,result.PositionedImages}):result.PositionedParagraphs==null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs}));return 0;
+        Console.WriteLine(result.ImageBlocks!=null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs,result.PositionedImages,result.ImageBlocks}):result.PositionedImages!=null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs,result.PositionedImages}):result.PositionedParagraphs==null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs}));return 0;
     }
 }
