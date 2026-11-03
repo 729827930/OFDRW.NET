@@ -8,7 +8,7 @@
     },
     "ofdrw-pkg": {
       "status": "Partial",
-      "notes": "Safe ZIP/package foundations, immutable read views and bounded mutable builder scopes with whole-package Flush. Full filesystem/cache-backed VirtualContainer hierarchy and API parity remain pending."
+      "notes": "Increment141: caller-owned sequential PutPartFromStream stages exact raw bytes plus SHA256 receipt from current input position without seek/Length/close; bounded partial reads, cap+1 sentinel, existing16MiB part/64MiB aggregate replacement credit, metadata-first admission and reentrant mutation guard across new/legacy paths. Actual original pinned VirtualContainer addRaw/putFile short reads/empty/ownership match; original I/O failure leaves a prefix while managed draft refuses atomically, an intentional stricter adaptation. Explicit raw CLI uses guarded unsigned/unrestricted CreatePackageDraft; no XML/OFD/content-safety/authentication guarantee or constant-memory claim. Real Chinese/native/PDF/editmerge and source-bundle recovery evidence in docs/DRAFT-STREAM-IMPORT.md. Safe ZIP/package foundations, immutable read views and bounded mutable builder scopes with whole-package Flush. Full filesystem/cache-backed VirtualContainer hierarchy and API parity remain pending."
     },
     "ofdrw-reader": {
       "status": "Partial",
@@ -9582,7 +9582,7 @@
     },
     "ofdrw-pkg/src/main/java/org/ofdrw/pkg/container/VirtualContainer.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs;src/Ofdrw.Packaging/DraftStreamImport.cs;samples/Ofdrw.Cli/DraftStreamCommands.cs",
       "target_symbols": [
         "OfdPackage",
         "OfdPackage.GetDirectory",
@@ -9594,9 +9594,11 @@
         "MutableDirectory.PutPart",
         "MutableDirectory.PutXml",
         "MutableDirectory.RemovePart",
-        "OfdPackageBuilder.Flush"
+        "OfdPackageBuilder.Flush",
+        "MutableDirectory.PutPartFromStream",
+        "DraftPartImport"
       ],
-      "notes": "Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call.",
+      "notes": "Increment141: caller-owned sequential PutPartFromStream stages exact raw bytes plus SHA256 receipt from current input position without seek/Length/close; bounded partial reads, cap+1 sentinel, existing16MiB part/64MiB aggregate replacement credit, metadata-first admission and reentrant mutation guard across new/legacy paths. Actual original pinned VirtualContainer addRaw/putFile short reads/empty/ownership match; original I/O failure leaves a prefix while managed draft refuses atomically, an intentional stricter adaptation. Explicit raw CLI uses guarded unsigned/unrestricted CreatePackageDraft; no XML/OFD/content-safety/authentication guarantee or constant-memory claim. Real Chinese/native/PDF/editmerge and source-bundle recovery evidence in docs/DRAFT-STREAM-IMPORT.md. Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/HundredEleventhTests.cs",
@@ -9639,9 +9641,31 @@
             "run",
             "texts"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/DraftStreamImportTests.cs",
+          "test_functions": [
+            "Sequential",
+            "Cursor",
+            "Failures",
+            "Preflight",
+            "Caps",
+            "Aggregate",
+            "Reentry",
+            "Legacy"
+          ]
+        },
+        {
+          "path": "tests/reference/draft_stream_probe.py"
+        },
+        {
+          "path": "tests/reference/DraftStreamOracle.java"
+        },
+        {
+          "path": "docs/DRAFT-STREAM-IMPORT.md"
         }
       ],
-      "evidence_scope": "Pinned MIT VirtualContainer original35a03 methods; independent ZIP/XML/Pillow/PDF/native and publish CLI controls for a bounded adaptation, not original Java object-cache/API equivalence."
+      "evidence_scope": "Increment141 actually compiles the fixed pinned original VirtualContainer for raw stream behavior; bounded stronger failure semantics are explicit. Pinned MIT VirtualContainer original35a03 methods; independent ZIP/XML/Pillow/PDF/native and publish CLI controls for a bounded adaptation, not original Java object-cache/API equivalence."
     },
     "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/CanvasState.java": {
       "status": "Partial",

@@ -23,7 +23,7 @@ public sealed partial class OfdPackageBuilder
         if(!index.ContainsKey(path))throw new DirectoryNotFoundException("Draft directory not found: "+path);
         return new(this,path);
     }
-    public sealed class MutableDirectory
+    public sealed partial class MutableDirectory
     {
         private readonly OfdPackageBuilder owner;
         public string Location {get;}
@@ -38,14 +38,14 @@ public sealed partial class OfdPackageBuilder
         {_=Current();return owner.GetMutableDirectory(DraftLocation(Location,location));}
         /// <summary>Creates/marks one direct child as an explicit ZIP directory, including an empty child.</summary>
         public MutableDirectory CreateDirectory(string name)
-        {_=Current();var path=Child(name);_=owner.DraftIndex(newDirectory:path);owner.explicitDirectories.Add(path);return new(owner,path);}
+        {owner.EnsureDraftMutable();_=Current();var path=Child(name);_=owner.DraftIndex(newDirectory:path);owner.explicitDirectories.Add(path);return new(owner,path);}
         /// <summary>Copies and replaces one direct child file. Failed validation leaves the draft unchanged.</summary>
         public MutableDirectory PutPart(string name,ReadOnlySpan<byte> content)
-        {_=Current();var path=Child(name);_=owner.DraftIndex(path,content.Length);owner.parts[path]=content.ToArray();return this;}
+        {owner.EnsureDraftMutable();_=Current();var path=Child(name);_=owner.DraftIndex(path,content.Length);owner.parts[path]=content.ToArray();return this;}
         /// <summary>Commits a bounded XML snapshot immediately; caller mutations are not cached or auto-flushed.</summary>
         public MutableDirectory PutXml(string name,XDocument document)
         {
-            _=Current();var path=Child(name);ArgumentNullException.ThrowIfNull(document);
+            owner.EnsureDraftMutable();_=Current();var path=Child(name);ArgumentNullException.ThrowIfNull(document);
             var nodes=0;long characters=0;
             using(var reader=document.CreateReader())while(reader.Read())
             {
@@ -67,7 +67,7 @@ public sealed partial class OfdPackageBuilder
         {using var stream=new MemoryStream(ReadPart(name),false);return OfdXml.Load(stream,4*1024*1024,256);}
         /// <summary>Deletes a direct file only. Explicit directories persist; unneeded inferred ancestors disappear.</summary>
         public bool RemovePart(string name)
-        {_=Current();var path=Child(name);_=owner.DraftIndex(path,remove:true);return owner.parts.Remove(path);}
+        {owner.EnsureDraftMutable();_=Current();var path=Child(name);_=owner.DraftIndex(path,remove:true);return owner.parts.Remove(path);}
         private string Child(string name)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(name);

@@ -31,7 +31,7 @@
       "test_java_files": 15,
       "non_java_src_files": 6,
       "status": "Partial",
-      "notes": "Safe ZIP/package foundations, immutable read views and bounded mutable builder scopes with whole-package Flush. Full filesystem/cache-backed VirtualContainer hierarchy and API parity remain pending.",
+      "notes": "Increment141: caller-owned sequential PutPartFromStream stages exact raw bytes plus SHA256 receipt from current input position without seek/Length/close; bounded partial reads, cap+1 sentinel, existing16MiB part/64MiB aggregate replacement credit, metadata-first admission and reentrant mutation guard across new/legacy paths. Actual original pinned VirtualContainer addRaw/putFile short reads/empty/ownership match; original I/O failure leaves a prefix while managed draft refuses atomically, an intentional stricter adaptation. Explicit raw CLI uses guarded unsigned/unrestricted CreatePackageDraft; no XML/OFD/content-safety/authentication guarantee or constant-memory claim. Real Chinese/native/PDF/editmerge and source-bundle recovery evidence in docs/DRAFT-STREAM-IMPORT.md. Safe ZIP/package foundations, immutable read views and bounded mutable builder scopes with whole-package Flush. Full filesystem/cache-backed VirtualContainer hierarchy and API parity remain pending.",
       "file_status_counts": {
         "Pending": 12,
         "Partial": 2,

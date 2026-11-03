@@ -20,6 +20,7 @@ try
     if(args.Length>0&&args[0]=="export-part")return PackagePartCommands.Run(args);
     if(args.Length>0&&args[0]=="create-container-sample")return PackageDraftCommands.Run(args);
     if(args.Length>0&&args[0]=="repack-ofd")return PackageRepackCommands.Run(args);
+    if(args.Length>0&&args[0]=="import-part")return DraftStreamCommands.Run(args);
     if(args.Length>0&&args[0]=="inspect-directory")return PackageDirectoryCommands.Run(args);
     if(args.Length>0&&args[0]=="inspect-archive")return ArchiveCommands.Run(args);
     if(args.Length>0&&args[0]=="export-html")return HtmlExportCommands.Run(args);

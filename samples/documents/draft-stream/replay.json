@@ -1,0 +1,38 @@
+{
+  "baseCreatedBy": "create-container-sample",
+  "base": {
+    "path": "recreated-base.ofd",
+    "bytes": 51042,
+    "sha256": "41ba37b3906cba52e761f3b62830e9104fc008f1f6b748cb19133737293819b0"
+  },
+  "inputFont": {
+    "path": "tests/Ofdrw.Tests/Fixtures/LicensedFonts/OfdrwTestCJK-Regular.otf",
+    "bytes": 64216,
+    "sha256": "3ea63d50cde657ce78dd45ea0de964f05b54efa2ae04267d7c98c1afcef82a2a"
+  },
+  "targetDirectory": "Doc_0/Res",
+  "targetName": "image-2.png",
+  "outputs": [
+    {
+      "path": "imported.ofd",
+      "bytes": 51042,
+      "sha256": "8a4917c57cbe6f81ca878ec607d9b0ac3535c7011842430ae2dd57d25566f173"
+    },
+    {
+      "path": "imported.pdf",
+      "bytes": 26042,
+      "sha256": "8e572c4d5f2b560f6fe8d0bd9a2b7d87b7939ffa8d29b0dd13f4650c5de96ee2"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 3727,
+      "sha256": "eead23a1e90defd2c906cf1cdc559849216057a21cd503e9f047398d8e768606"
+    },
+    {
+      "path": "replacement.png",
+      "bytes": 72,
+      "sha256": "b6bb35175cd32cd76932aae190e8dcd799ce9ca9c44026c0e4104221cb6352dc"
+    }
+  ],
+  "scope": "Raw image part replacement in fresh unsigned two-page Chinese sample; caller owns rights"
+}

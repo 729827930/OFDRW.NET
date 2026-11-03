@@ -11,12 +11,14 @@ public sealed partial class OfdPackageBuilder
 
     public OfdPackageBuilder AddPart(string name, ReadOnlySpan<byte> content)
     {
+        EnsureDraftMutable();
         var canonical = PackagePath.ValidateEntryName(name);
         if (!parts.TryAdd(canonical, content.ToArray())) throw new InvalidOperationException($"Part already exists: {canonical}.");
         return this;
     }
 
-    public OfdPackageBuilder AddXml(string name, XDocument document) => AddPart(name, OfdXml.Serialize(document));
+    public OfdPackageBuilder AddXml(string name, XDocument document)
+    {EnsureDraftMutable();return AddPart(name, OfdXml.Serialize(document));}
 
     public void Write(Stream output, bool leaveOpen = true)
     {
