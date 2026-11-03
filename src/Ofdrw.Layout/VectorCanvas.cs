@@ -3,8 +3,16 @@ using Ofdrw.Writer;
 
 namespace Ofdrw.Layout;
 
-public sealed record VectorCanvasLimits(int MaxOperations=65536,int MaxPathCommands=4096,int MaxPaints=1024,int MaxSavedStates=32,int MaxStoredPaintCommands=65536,long MaxWork=1024*1024);
-public sealed record VectorCanvasUsage(int Operations,long Work,int SavedStates,int CurrentCommands,int PaintedPaths,int StoredPaintCommands);
+public sealed record VectorCanvasLimits(int MaxOperations=65536,int MaxPathCommands=4096,int MaxPaints=1024,int MaxSavedStates=32,int MaxStoredPaintCommands=65536,long MaxWork=1024*1024)
+{
+    public int MaxStoredDashValues {get;init;}=65536;
+}
+public sealed record VectorCanvasUsage(int Operations,long Work,int SavedStates,int CurrentCommands,int PaintedPaths,int StoredPaintCommands)
+{
+    public int StoredDashValues {get;init;}
+}
+public enum CanvasLineCap { Butt,Round,Square }
+public enum CanvasLineJoin { Miter,Round,Bevel }
 public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool Fill,RgbColor StrokeColor,RgbColor FillColor,GraphicStyle Style,bool EvenOdd);
 
 /// <summary>Bounded pinned-Java-style imperative vector context in local millimetres.
@@ -23,10 +31,15 @@ public sealed class VectorCanvas
         internal RgbColor Fill=new(0,0,0),Stroke=new(0,0,0);
         internal double Width=.353;
         internal byte Alpha=255;
+        internal CanvasLineCap Cap=CanvasLineCap.Butt;
+        internal CanvasLineJoin Join=CanvasLineJoin.Miter;
+        internal double MiterLimit=3.528,DashOffset;
+        internal IReadOnlyList<double> Dash=Array.Empty<double>();
         internal PathData? ClipPath;
         internal ClipSet? Clip;
         // Both clip values are immutable; path under construction needs a copy.
-        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip};
+        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip,
+            Cap=Cap,Join=Join,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
     }
     private readonly Box viewport;
     private readonly VectorCanvasLimits limits;
@@ -34,14 +47,14 @@ public sealed class VectorCanvas
     private readonly Stack<State> saved=[];
     private readonly List<CanvasPathPaint> paints=[];
     private readonly List<PathData?> paintClips=[];
-    private int operations,storedCommands;
+    private int operations,storedCommands,storedDashValues;
     private long work;
-    public VectorCanvasUsage Usage=>new(operations,work,saved.Count,state.Path?.Count??0,paints.Count,storedCommands);
+    public VectorCanvasUsage Usage=>new(operations,work,saved.Count,state.Path?.Count??0,paints.Count,storedCommands){StoredDashValues=storedDashValues};
     public VectorCanvas(Box viewport,VectorCanvasLimits? limits=null)
     {
         viewport.Validate();this.viewport=viewport;this.limits=limits??new();var l=this.limits;
         if(Math.Abs(viewport.X)>1e6||Math.Abs(viewport.Y)>1e6||viewport.Width>5000||viewport.Height>5000)throw new ArgumentOutOfRangeException(nameof(viewport));
-        if(l.MaxOperations is<1 or>65536||l.MaxPathCommands is<1 or>4096||l.MaxPaints is<1 or>1024||l.MaxSavedStates is<1 or>32||l.MaxStoredPaintCommands is<1 or>65536||l.MaxWork is<1 or>1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(l.MaxOperations is<1 or>65536||l.MaxPathCommands is<1 or>4096||l.MaxPaints is<1 or>1024||l.MaxSavedStates is<1 or>32||l.MaxStoredPaintCommands is<1 or>65536||l.MaxWork is<1 or>1024*1024||l.MaxStoredDashValues is<1 or>65536)throw new ArgumentOutOfRangeException(nameof(limits));
     }
     private void Begin(){if(operations>=limits.MaxOperations)throw new InvalidDataException("Canvas operation bound exceeded.");operations++;Charge(1);}
     private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("Canvas cumulative snapshot/input work bound exceeded.");work+=n;}
@@ -75,6 +88,25 @@ public sealed class VectorCanvas
     public VectorCanvas SetStrokeColor(RgbColor value){Begin();ArgumentNullException.ThrowIfNull(value);state.Stroke=value;return this;}
     public VectorCanvas SetLineWidth(double value)
     {Begin();if(!double.IsFinite(value)||value<=0||value>1000)throw new ArgumentOutOfRangeException(nameof(value),"Canvas strokes require positive finite width up to1000mm; no hairlines.");state.Width=value;return this;}
+    public VectorCanvas SetLineCap(CanvasLineCap value)
+    {Begin();if(!Enum.IsDefined(value))throw new ArgumentOutOfRangeException(nameof(value));state.Cap=value;return this;}
+    public VectorCanvas SetLineJoin(CanvasLineJoin value)
+    {Begin();if(!Enum.IsDefined(value))throw new ArgumentOutOfRangeException(nameof(value));state.Join=value;return this;}
+    public VectorCanvas SetMiterLimit(double value)
+    {Begin();if(!double.IsFinite(value)||value<1||value>1000)throw new ArgumentOutOfRangeException(nameof(value),"Canvas miter limit must be finite1..1000.");state.MiterLimit=value;return this;}
+    /// <summary>Source-space millimetres:2..256 finite entries .001..1e6.
+    /// Odd counts stay literal on wire; backends repeat them. Empty with offset0
+    /// explicitly resets a solid pen, without inheriting a target Layer dash.</summary>
+    public VectorCanvas SetLineDash(IReadOnlyList<double> pattern,double offset=0)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(pattern);
+        var count=pattern.Count;if(count<0||count>256)throw new InvalidDataException("Canvas dash array exceeds256 entries.");
+        if(!double.IsFinite(offset)||Math.Abs(offset)>1e6||count==1||count==0&&offset!=0)throw new ArgumentOutOfRangeException(nameof(offset),"Canvas dash needs2..256 entries or empty+offset0; finite offset within1e6mm.");
+        Charge(count);var copy=new double[count];
+        for(var i=0;i<copy.Length;i++)
+        {var n=pattern[i];if(!double.IsFinite(n)||n<.001||n>1e6)throw new ArgumentOutOfRangeException(nameof(pattern),"Canvas dash entries must be finite .001..1e6mm; zero-length dotted dashes refuse.");copy[i]=n;}
+        state.Dash=Array.AsReadOnly(copy);state.DashOffset=offset;return this;
+    }
     /// <summary>Finite0..1; pinned Java's floor(255*alpha) wire quantization. Out-of-range input refuses instead of clamping.</summary>
     public VectorCanvas SetGlobalAlpha(double value)
     {Begin();if(!double.IsFinite(value)||value<0||value>1)throw new ArgumentOutOfRangeException(nameof(value));state.Alpha=(byte)(255*value);return this;}
@@ -93,7 +125,7 @@ public sealed class VectorCanvas
         Begin();var m=degrees switch{0=>AffineMatrix.Identity,90=>new(0,1,-1,0,0,0),180=>new(-1,0,0,-1,0,0),270=>new(0,-1,1,0,0,0),_=>throw new NotSupportedException("Canvas Rotate accepts only0/90/180/270 degrees.")};Compose(m);return this;
     }
     public VectorCanvas Save()
-    {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge((state.Path?.Count??0)+(state.ClipPath?.Commands.Count??0));saved.Push(state.Copy());return this;}
+    {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge((state.Path?.Count??0)+(state.ClipPath?.Commands.Count??0)+state.Dash.Count);saved.Push(state.Copy());return this;}
     public VectorCanvas Restore(){Begin();if(saved.Count!=0)state=saved.Pop();return this;}
     /// <summary>Capture the current M/L/C polygon under the current transform.
     /// NonZero fill; each contour needs three noncollinear vertices (implicit closure).
@@ -133,14 +165,14 @@ public sealed class VectorCanvas
     {
         if(path==null||path.Count==0)return;
         var count=path.Count+(state.ClipPath?.Commands.Count??0);
-        if(path.Count>limits.MaxPathCommands||paints.Count>=limits.MaxPaints||count>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas paint/path storage bound exceeded.");
-        Charge(2L*count);
+        if(path.Count>limits.MaxPathCommands||paints.Count>=limits.MaxPaints||count>limits.MaxStoredPaintCommands-storedCommands||state.Dash.Count>limits.MaxStoredDashValues-storedDashValues)throw new InvalidDataException("Canvas paint/path/dash storage bound exceeded.");
+        Charge(2L*count+state.Dash.Count);
         foreach(var c in path)
             for(var i=0;i+1<c.Operands.Count;i+=2)
             {Charge(1);var point=state.Transform.Transform(new(c.Operands[i],c.Operands[i+1]));Coordinate(point.X);Coordinate(point.Y);}
         var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha,Clips:state.Clip)
-            {Cap="Butt",Join="Miter",DashPattern=Array.Empty<double>(),DashOffset=0,MiterLimit=3.528};
-        paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;
+            {Cap=state.Cap.ToString(),Join=state.Join.ToString(),DashPattern=state.Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(state.Dash.ToArray()),DashOffset=state.DashOffset,MiterLimit=state.MiterLimit};
+        paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;storedDashValues+=state.Dash.Count;
     }
     public VectorCanvas Fill(bool evenOdd=false){Begin();Paint(state.Path,false,evenOdd);return this;}
     public VectorCanvas Stroke(){Begin();Paint(state.Path,true);return this;}
@@ -168,6 +200,8 @@ public sealed class VectorCanvas
             long characters=1024;Charge(1+p.Path.Commands.Count);
             var matrix=p.Style.Transform!.Value;
             foreach(var n in new[]{p.Boundary.X,p.Boundary.Y,p.Boundary.Width,p.Boundary.Height,matrix.A,matrix.B,matrix.C,matrix.D,matrix.E,matrix.F,p.Style.LineWidth!.Value})ReserveNumberSpelling(n,ref characters);
+            ReserveNumberSpelling(p.Style.MiterLimit!.Value,ref characters);ReserveNumberSpelling(p.Style.DashOffset!.Value,ref characters);
+            foreach(var n in p.Style.DashPattern!)ReserveNumberSpelling(n,ref characters);
             ReservePathSpelling(p.Path,ref characters);
             if(paintClips[i]is{}clip){characters+=512;ReservePathSpelling(clip,ref characters);}
             Charge(8*characters);

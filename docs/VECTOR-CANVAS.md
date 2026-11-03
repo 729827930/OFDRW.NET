@@ -35,14 +35,14 @@ writer 在失败时可能消耗 ID 间隙的约定，不承诺全局 ID 分配�
 
 颜色仅 RGB8/8 位颜色 Alpha。GlobalAlpha 接收有限 0..1，按原 Java 的
 `floor(255*alpha)` 写入对象 Alpha，例如 .5 为 127；非法值拒绝，不仿照 Java
-钳制。描边必须正且不大于 1000 mm；显式写入 Butt/Miter、空虚线、offset0、
+钳制。描边必须正且不大于 1000 mm；默认显式写入 Butt/Miter、空虚线、offset0、
 miter limit3.528，避免继承目标 Layer 的其他笔样式。以后修改该 Layer 也不改变
 这些叶子默认。当前固定 writer 没有设置非 RGB DefaultCS 的公开入口。
 
 Fill/FillRect 显式禁用 Stroke；这与 Java 路径未写 Stroke 时继承 true、Fill
 写 LineWidth0 的原始 XML 不完全相同。本适配器不生成隐含细线，Java 对照只证明
 已测路径、Boundary、CTM、Alpha 和状态顺序，不宣称全绘制参数或像素等价。
-不支持画布文字/图片、曲线裁剪、渐变/底纹、自定义线端/虚线或完整 CSS/Div 布局。
+现可设置有界线端/连接/虚线与斜接限制，详见 [画笔状态](CANVAS-PENS.md)。不支持画布文字/图片、曲线裁剪、渐变/底纹或完整 CSS/Div 布局。
 
 ## 多边形裁剪
 
