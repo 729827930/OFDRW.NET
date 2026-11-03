@@ -407,6 +407,17 @@ public sealed class FixedPageBuilder
         return this;
     }
 
+    /// <summary>Register bytes in this page's own document, then append one image. Same codec
+    /// registration rules as document.AddEncodedImage; not full PNG/JPEG validation. No caller ID alias.
+    /// Predictable leaf/style/ID failures precede registration; catastrophic allocation failure is not transactional.</summary>
+    public FixedPageBuilder AddEncodedImage(ReadOnlySpan<byte> data,string format,Box boundary,GraphicStyle? style=null)
+    {
+        document.ValidateStyle(style);
+        var effective=(style??new GraphicStyle())with{Transform=style?.Transform??new AffineMatrix(boundary.Width,0,0,boundary.Height,0,0)};
+        _=new ImageObject(document.PreviewNextId(2),boundary,document.PreviewNextId(),effective).ToXml();
+        var image=document.AddEncodedImage(data,format);return AddImage(image,boundary,effective);
+    }
+
     public FixedPageBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null)
     {
         if(!document.HasComposite(resourceId))throw new ArgumentException("Composite resource must belong to this document.",nameof(resourceId));document.ValidateStyle(style);
@@ -450,6 +461,8 @@ public sealed class FixedBlockBuilder
     public FixedBlockBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);return this;}
     public FixedBlockBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null){page.AddImage(image,boundary,style);return this;}
+    public FixedBlockBuilder AddEncodedImage(ReadOnlySpan<byte> data,string format,Box boundary,GraphicStyle? style=null)
+    {page.AddEncodedImage(data,format,boundary,style);return this;}
     public FixedBlockBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null){page.AddComposite(resourceId,boundary,style);return this;}
 }
 

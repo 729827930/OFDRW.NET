@@ -8813,8 +8813,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/TextAnnotations.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Core/Composites.cs; src/Ofdrw.Layout/VectorCanvas.cs",
-      "notes": "Increment136 strict new visual failures retained: Splash Round-window2pixels/6channels/max4 at zero, independent rawPDF same-window control matches; native full90degree75pixels/225channels/max29 persists, default-solid raw-wire minimal17/51/max29 bypasses new API/editor. Evidence supports existing sampling/precision limitation, not unique rootcause or repair. Java savedpen parity also false. Increment136 extends bounded VectorCanvas with explicit Butt/Round/Square caps, Miter/Round/Bevel joins, miter1..1000,2..256 positive .001..1e6-mm dash values/offsetabs1e6, odd-wire preservation and explicitempty+0 solid reset. Setter/Save/paint independent immutable snapshots, storedpaint dash ceiling65536/init property preserves old constructors, and input/copy/actual numeric-spelling append work charged before mutation/attachment. Native/PDF algorithms unchanged. Original Java setter/wire tested separately; pinned CanvasState.clone assigns this.drawParam rather than that, so original saved-pen equivalence remains false, not copied as desired behavior. Actual cap/join/miter/dash gaps, affine source pen, default131 bytes and edit/merge tested; no fullAPI/module/renderer parity. docs/CANVAS-PENS.md. Earlier scope: Increment132 adds bounded straight NonZero polygon Clip capture under current CTM, replacement not intersection, saved/restored immutable clip, multiple contours including holes, explicit OFD1.2 TransFlagfalse independent of later paint CTM and single viewport translation. Nullpath no-op; empty/curved/short/collinear/overflow refuse atomically; clip commands/work/XML copies budgeted in capture/save/paint/DrawTo. Native/PDF/Java state evidence; Java original inverseCTM+PathBoundary wire and oldviewer parity not claimed. See docs/VECTOR-CANVAS.md. Earlier scope: VectorCanvas bounded imperative path/state adapter: M/L/Q/B/C, positive rectangles, RGB8, positive source-space pen, explicit solidButt/Miter3.528, floor255globalAlpha, paint-time whole-path affine and fixedviewport Boundary. Save deep-copies current path/styles/CTM, emptyRestore no-op, paint retains path, rectangle paints do not replace it. Matrix/frame/grammar/op/path/paint/stack/storage/cumulativeXMLcopy limits and detached ordered writer block append. Default Fill explicitly disables inherited Stroke, out-of-range input rejects rather than Java clamping, Rotate quarterturn only; no Canvas text/image/curvedclip/gradient/pattern/CSS/full API parity. Actual Java path/matrix/alpha state plus independent PDF stroke endpoint/normal and Native/Cairo/Splash opaque points verified. See docs/VECTOR-CANVAS.md. Earlier history: Increment23 adapts only a bounded fillText behavior: one existing-font plain Latin/Han line, explicit local baseline, actual cmap/hmtx gaps, filled RGB8/alpha and millimetre quarterturn. No imperative DrawContext state/API, addFont, align/baseline modes, weight/italic/direction, arbitrary45degree transforms, multi-object callback or full drawing parity. Those remaining functions are Pending.\n\nIncrement41: Existing fixed-writer adaptation accepts the same general six-parameter matrix category for bounded Composite placement; this is not a port of the full DrawContext canvas API. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
+      "target": "src/Ofdrw.Core/TextAnnotations.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Core/Composites.cs; src/Ofdrw.Layout/VectorCanvas.cs;src/Ofdrw.Layout/CanvasImages.cs;src/Ofdrw.Writer/FixedDocumentBuilder.cs;samples/Ofdrw.Cli/CanvasImageCommands.cs",
+      "notes": "Increment145: actual ordered PNG image paints and complete integer source-pixel cropping; source pixels explicit, destination millimetres maps unit image through current CTM, fixed canvas Boundary, captured NonZero polygon clip and Alpha/Save/Restore without replacing current path. Old path-only Build refuses rather than dropping image paints; new readonly BuildDrawing and detached ordered DrawTo, document-owned encoded registration with no external resource-ID alias. Shared paint/clip and separate admitted-decode/input/source/crop/storage/work budgets, failures retain accepted charges; no image cache credits or writer-wide resource transaction/constant-memory claim. Strict geometry DTO CLI avoids readonly structs zero-binding. Actual independent Pillow RGBA/native integer arithmetic/PDF raw RGB+SMask/geometry and Chinese 2/template/3edit/5merge; pinned DrawContext/CanvasState/ResManager compiled/executed at PPM1. Opaque crop/matrix/alpha state match; transparent rawRGBA strict9channels/max255 (hidden6, visible-premultiplied3) remains FALSE. Four new native/PDF cross-backend zero gates fail with unresolved full cause; same-backend Pillow payload controls pass, no tolerance/reference changes. Not all PNG metadata, source-unit/Java/full-visual parity. docs/CANVAS-IMAGES.md. Increment136 strict new visual failures retained: Splash Round-window2pixels/6channels/max4 at zero, independent rawPDF same-window control matches; native full90degree75pixels/225channels/max29 persists, default-solid raw-wire minimal17/51/max29 bypasses new API/editor. Evidence supports existing sampling/precision limitation, not unique rootcause or repair. Java savedpen parity also false. Increment136 extends bounded VectorCanvas with explicit Butt/Round/Square caps, Miter/Round/Bevel joins, miter1..1000,2..256 positive .001..1e6-mm dash values/offsetabs1e6, odd-wire preservation and explicitempty+0 solid reset. Setter/Save/paint independent immutable snapshots, storedpaint dash ceiling65536/init property preserves old constructors, and input/copy/actual numeric-spelling append work charged before mutation/attachment. Native/PDF algorithms unchanged. Original Java setter/wire tested separately; pinned CanvasState.clone assigns this.drawParam rather than that, so original saved-pen equivalence remains false, not copied as desired behavior. Actual cap/join/miter/dash gaps, affine source pen, default131 bytes and edit/merge tested; no fullAPI/module/renderer parity. docs/CANVAS-PENS.md. Earlier scope: Increment132 adds bounded straight NonZero polygon Clip capture under current CTM, replacement not intersection, saved/restored immutable clip, multiple contours including holes, explicit OFD1.2 TransFlagfalse independent of later paint CTM and single viewport translation. Nullpath no-op; empty/curved/short/collinear/overflow refuse atomically; clip commands/work/XML copies budgeted in capture/save/paint/DrawTo. Native/PDF/Java state evidence; Java original inverseCTM+PathBoundary wire and oldviewer parity not claimed. See docs/VECTOR-CANVAS.md. Earlier scope: VectorCanvas bounded imperative path/state adapter: M/L/Q/B/C, positive rectangles, RGB8, positive source-space pen, explicit solidButt/Miter3.528, floor255globalAlpha, paint-time whole-path affine and fixedviewport Boundary. Save deep-copies current path/styles/CTM, emptyRestore no-op, paint retains path, rectangle paints do not replace it. Matrix/frame/grammar/op/path/paint/stack/storage/cumulativeXMLcopy limits and detached ordered writer block append. Default Fill explicitly disables inherited Stroke, out-of-range input rejects rather than Java clamping, Rotate quarterturn only; no Canvas text/image/curvedclip/gradient/pattern/CSS/full API parity. Actual Java path/matrix/alpha state plus independent PDF stroke endpoint/normal and Native/Cairo/Splash opaque points verified. See docs/VECTOR-CANVAS.md. Earlier history: Increment23 adapts only a bounded fillText behavior: one existing-font plain Latin/Han line, explicit local baseline, actual cmap/hmtx gaps, filled RGB8/alpha and millimetre quarterturn. No imperative DrawContext state/API, addFont, align/baseline modes, weight/italic/direction, arbitrary45degree transforms, multi-object callback or full drawing parity. Those remaining functions are Pending.\n\nIncrement41: Existing fixed-writer adaptation accepts the same general six-parameter matrix category for bounded Composite placement; this is not a port of the full DrawContext canvas API. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.",
       "target_symbols": [
         "TextAnnotationDefinition",
         "TextAnnotation",
@@ -8832,7 +8832,15 @@
         "VectorCanvas.SetMiterLimit",
         "VectorCanvas.SetLineDash",
         "VectorCanvasLimits.MaxStoredDashValues",
-        "VectorCanvasUsage.StoredDashValues"
+        "VectorCanvasUsage.StoredDashValues",
+        "VectorCanvas.DrawImage",
+        "VectorCanvas.BuildDrawing",
+        "CanvasImageLimits",
+        "CanvasImageUsage",
+        "CanvasDrawingPaint",
+        "CanvasImagePaint",
+        "FixedPageBuilder.AddEncodedImage",
+        "FixedBlockBuilder.AddEncodedImage"
       ],
       "evidence": [
         {
@@ -8899,7 +8907,24 @@
         {
           "path": "tests/reference/canvas_pen_probe.py",
           "scope": "Published ChineseCLI/PDF pen-state geometry/analytic zero-pixel/default-byte controls and original Java setter versus savedpen false"
-        }
+        },
+        {
+          "path": "tests/Ofdrw.Tests/CanvasImageTests.cs",
+          "test_functions": [
+            "Crop",
+            "Order",
+            "State",
+            "Budgets",
+            "Refusals",
+            "Registration",
+            "Pixels",
+            "Pipeline"
+          ]
+        },
+        "tests/reference/canvas_images_probe.py",
+        "tests/reference/CanvasImageOracle.java",
+        "docs/CANVAS-IMAGES.md",
+        "samples/documents/canvas-images/replay.json"
       ],
       "evidence_scope": "Reviewed bounded configurable-pen state; original Java saved drawParam loss is not reproduced or marked equivalent."
     },
