@@ -1,0 +1,157 @@
+{
+  "page": {
+    "width": 120,
+    "height": 90,
+    "left": 10,
+    "top": 10,
+    "right": 10,
+    "bottom": 10
+  },
+  "info": {
+    "docId": "positioned-images135",
+    "title": "中文图片表单",
+    "creationDate": "2026-11-03"
+  },
+  "header": {
+    "text": "中文",
+    "font": 1,
+    "size": 3,
+    "alignment": 0
+  },
+  "footer": {
+    "text": "中文",
+    "font": 1,
+    "size": 3,
+    "alignment": 2
+  },
+  "paragraphs": [
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "中文"
+        }
+      ]
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/logo.png",
+        "position": {
+          "x": 60,
+          "y": 20,
+          "width": 40,
+          "height": 10
+        },
+        "alpha": 255
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "中文"
+        }
+      ]
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/logo.png",
+        "position": {
+          "x": 20,
+          "y": 40,
+          "width": 20,
+          "height": 20
+        },
+        "alpha": 127
+      }
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/blue.png",
+        "position": {
+          "x": 25,
+          "y": 45,
+          "width": 10,
+          "height": 10
+        },
+        "alpha": 255
+      }
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/photo.jpg",
+        "position": {
+          "x": 2,
+          "y": 77,
+          "width": 40,
+          "height": 10
+        },
+        "alpha": 255
+      }
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/blue.png",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 120,
+          "height": 90
+        },
+        "alpha": 0
+      },
+      "pageBreakBefore": true
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0,
+        "keepTogether": true
+      },
+      "position": {
+        "x": 3,
+        "y": 3,
+        "width": 40,
+        "height": 6
+      },
+      "spans": [
+        {
+          "text": "中文"
+        }
+      ]
+    },
+    {
+      "image": {
+        "file": "samples/documents/positioned-images/blue.png",
+        "position": {
+          "x": 70,
+          "y": 25,
+          "width": 30,
+          "height": 5
+        },
+        "alpha": 255
+      }
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "OFD"
+        }
+      ]
+    }
+  ]
+}

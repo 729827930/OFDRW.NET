@@ -9,7 +9,8 @@ internal static class RichCommands
 {
     private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
     private sealed record Placement(double X,double Y,double Width,double Height);
-    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null,Placement? Position=null);
+    private sealed record ImageInput(string File,Placement Position,byte Alpha=255);
+    private sealed record Paragraph(ParagraphStyle? Style=null,IReadOnlyList<FlowSpan>? Spans=null,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null,Placement? Position=null,ImageInput? Image=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -28,7 +29,7 @@ internal static class RichCommands
     }
     internal static int Layout(string[] args)
     {
-        if(args.Length>19)throw new ArgumentException("layout-rich accepts1..16 explicitly named font files.");
+        if(args.Length>19)throw new ArgumentException("layout-rich accepts0..16 explicitly named font files; text requires its referenced font.");
         using var input=File.OpenRead(args[1]);if(input.Length>1024*1024)throw new InvalidDataException("Rich JSON input exceeds1MiB.");var raw=new byte[(int)input.Length];input.ReadExactly(raw);if(input.ReadByte()!=-1)throw new InvalidDataException("Rich input grew during bounded read.");
         var text=new UTF8Encoding(false,true).GetString(raw);if(text.StartsWith('\uFEFF'))text=text[1..];
         var options=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,MaxDepth=32,AllowDuplicateProperties=false};options.Converters.Add(new ColorConverter());
@@ -37,17 +38,33 @@ internal static class RichCommands
         var flow=new FlowDocument(data.Page,data.Info);
         for(var i=3;i<args.Length;i++){using var font=File.OpenRead(args[i]);flow.AddFont("Caller licensed font "+(i-2),SfntFont.ReadBoundedBytes(font));}
         flow.SetHeaderFooter(data.Header,data.Footer);
+        var images=new Dictionary<string,FlowImageAsset>(StringComparer.Ordinal);long imageBytes=0;
         foreach(var paragraph in data.Paragraphs)
         {
             if(paragraph==null)throw new JsonException("Null rich paragraph.");
             if(paragraph.Box!=null&&paragraph.Position!=null)throw new NotSupportedException("Rich paragraph Box and Position are exclusive; no box semantics are discarded.");
+            if(paragraph.Image!=null&&(paragraph.Style!=null||paragraph.Spans!=null||paragraph.Box!=null||paragraph.Position!=null))throw new NotSupportedException("An image block excludes text Style/Spans/Box/Position; no content is discarded.");
+            if(paragraph.Image==null&&(paragraph.Style==null||paragraph.Spans==null))throw new JsonException("Text paragraphs require both Style and Spans.");
             if(paragraph.PageBreakBefore)flow.AddPageBreak();
-            if(paragraph.Position is{}position)flow.AddPositionedRichParagraph(paragraph.Spans,paragraph.Style,new(position.X,position.Y,position.Width,position.Height));
-            else if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans,paragraph.Style,box);
-            else flow.AddRichParagraph(paragraph.Spans,paragraph.Style);
+            if(paragraph.Image is{}image)
+            {
+                ArgumentException.ThrowIfNullOrWhiteSpace(image.File);var path=Path.GetFullPath(image.File);
+                if(!images.TryGetValue(path,out var asset))
+                {
+                    if(images.Count>=256)throw new InvalidDataException("Rich image asset count exceeded256.");
+                    using var source=System.IO.File.OpenRead(path);
+                    if(source.Length>32*1024*1024||source.Length>64*1024*1024-imageBytes)throw new InvalidDataException("Rich image byte budget exceeded.");
+                    var bytes=new byte[(int)source.Length];source.ReadExactly(bytes);if(source.ReadByte()!=-1)throw new InvalidDataException("Rich image grew during bounded read.");
+                    asset=new FlowImageAsset(bytes);images.Add(path,asset);imageBytes+=bytes.Length;
+                }
+                var frame=image.Position;flow.AddPositionedImage(asset,new(frame.X,frame.Y,frame.Width,frame.Height),image.Alpha);
+            }
+            else if(paragraph.Position is{}position)flow.AddPositionedRichParagraph(paragraph.Spans!,paragraph.Style!,new(position.X,position.Y,position.Width,position.Height));
+            else if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans!,paragraph.Style!,box);
+            else flow.AddRichParagraph(paragraph.Spans!,paragraph.Style!);
             if(paragraph.PageBreakAfter)flow.AddPageBreak();
         }
         var result=flow.Build();result.Package.Write(args[2]);
-        Console.WriteLine(result.PositionedParagraphs==null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs}));return 0;
+        Console.WriteLine(result.PositionedImages!=null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs,result.PositionedImages}):result.PositionedParagraphs==null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs}));return 0;
     }
 }
