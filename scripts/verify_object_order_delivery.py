@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Local source-bundle recovery and same-commit/Linux publication verification.
+
+No network, browser, upload or certificate operation. Source, evidence and
+publications stay durable; only this invocation's closed, regenerable checkout
+and SDK temporary files are eligible for retirement. Historical recovery is an
+explicit retained dependency, not copied into another permanent full tree.
+"""
+import argparse, hashlib, json, os, shutil, stat, subprocess, sys, time
+from pathlib import Path
+import xml.etree.ElementTree as E
+import fd_tree as ft
+
+M=1024**2;ROOT=Path(__file__).resolve().parents[1]
+FROZEN=ROOT/'artifacts/checkpoints/volume-workflow-123-v2/delivery'
+sys.path.insert(0,str(FROZEN))
+from volume123 import run as managed_run
+
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb')as f:
+        for b in iter(lambda:f.read(M),b''):h.update(b)
+    return h.hexdigest()
+
+def save(p,value):
+    raw=(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+    with p.open('xb')as f:f.write(raw);f.flush();os.fsync(f.fileno())
+
+def allocation(root):
+    count=0;total=0
+    for base,dirs,files in os.walk(root,followlinks=False):
+        for p in [Path(base),*(Path(base)/n for n in files)]:
+            s=p.lstat();assert stat.S_ISDIR(s.st_mode)or stat.S_ISREG(s.st_mode)
+            total+=s.st_blocks*512;count+=1
+        assert not any((Path(base)/n).is_symlink()for n in dirs)
+    return dict(allocatedBytes=total,entries=count)
+
+def closed_retire(root,expected,receipt,reason):
+    """Never select unknown roots; bind both directory and complete file state."""
+    assert root.parent.is_dir()and root.name and not root.is_symlink()
+    parent=os.open(root.parent,ft.FLAGS)
+    try:
+        fd=os.open(root.name,ft.FLAGS,dir_fd=parent)
+        try:
+            assert list(ft.identity(fd))==expected
+            states={};dirs={};hashes={}
+            def walk(current,prefix=''):
+                dirs[prefix]=ft.identity(current)
+                for n in os.listdir(current):
+                    rel=prefix+'/'+n if prefix else n;s=os.stat(n,dir_fd=current,follow_symlinks=False)
+                    if stat.S_ISDIR(s.st_mode):
+                        child=os.open(n,ft.FLAGS,dir_fd=current)
+                        try:assert ft.identity(child)==(s.st_dev,s.st_ino);walk(child,rel)
+                        finally:os.close(child)
+                    else:
+                        assert stat.S_ISREG(s.st_mode)and s.st_nlink==1
+                        assert Path(n).suffix.lower()not in{'.pfx','.p12','.pem','.key','.crt','.cer','.snk'}
+                        data,saved=ft.read_owned(fd,rel,max_bytes=64*M)
+                        states[rel]=saved;hashes[rel]=hashlib.sha256(data).hexdigest()
+            walk(fd)
+            before=shutil.disk_usage(root).free
+            # Proof is durable before deletion, and binds the exact own root.
+            state_bytes=json.dumps(dict(states=states,dirs=dirs,hashes=hashes),sort_keys=True).encode()
+            save(receipt.with_name(receipt.stem+'-plan.json'),dict(root=str(root),identity=expected,reason=reason,
+                 knownChildrenReaped=True,noHistoricalOrUnknownRootsSelected=True,files=len(states),
+                 completeStateSHA256=hashlib.sha256(state_bytes).hexdigest()))
+            for rel,saved in states.items():
+                with ft.parent(fd,rel,known=dirs)as(pfd,n):
+                    assert ft.signature(os.stat(n,dir_fd=pfd,follow_symlinks=False))==saved
+                    os.unlink(n,dir_fd=pfd)
+            for rel,ident in sorted(dirs.items(),key=lambda x:len(x[0].split('/')),reverse=True):
+                if not rel:continue
+                with ft.parent(fd,rel,known=dirs)as(pfd,n):
+                    s=os.stat(n,dir_fd=pfd,follow_symlinks=False);assert(s.st_dev,s.st_ino)==ident
+                    os.rmdir(n,dir_fd=pfd)
+            assert not os.listdir(fd)
+            s=os.stat(root.name,dir_fd=parent,follow_symlinks=False);assert(s.st_dev,s.st_ino)==tuple(expected)
+            os.rmdir(root.name,dir_fd=parent);os.fsync(parent)
+            save(receipt,dict(passed=True,root=str(root),filesRemoved=len(states),freeBefore=before,
+                 freeAfter=shutil.disk_usage(root.parent).free,volume='temporary'if str(root).startswith('/tmp/')else'persistent',
+                 grossNotLongTermNetGain=True,allSelectedDataRebuildableFromRetainedSourceAndToolchain=True))
+        finally:os.close(fd)
+    finally:os.close(parent)
+
+def main(a):
+    assert os.environ.get('DOTNET_GENERATE_ASPNET_CERTIFICATE')=='false'
+    assert os.environ.get('DOTNET_CLI_HOME')=='/tmp/ofdrw-dotnet-home'
+    assert digest(Path('/tmp/ofdrw-env42.sh'))=='8218f05eef2abb703ff9ff5b4e1a10126fa80e42dbfae311008e9cd8516e472c'
+    assert not a.output.exists()and not a.scratch.exists()
+    assert a.output.is_relative_to(ROOT/'artifacts')and a.scratch.parent==Path('/tmp')
+    assert a.bundle.is_relative_to(ROOT/'artifacts')and digest(a.bundle)==a.sha256
+    assert len(a.commit)==40 and all(c in'0123456789abcdef'for c in a.commit)
+    a.output.mkdir(mode=0o700);a.scratch.mkdir(mode=0o700)
+    identities={str(a.output):[a.output.stat().st_dev,a.output.stat().st_ino],str(a.scratch):[a.scratch.stat().st_dev,a.scratch.stat().st_ino]}
+    env=dict(os.environ,DOTNET_GENERATE_ASPNET_CERTIFICATE='false',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home',
+             GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_TERMINAL_PROMPT='0')
+    report=dict(passed=False,commit=a.commit,bundleSHA256=a.sha256,allSDKEnv42FalseExistingHome=True,
+                inheritedHistoricalClosure='artifacts/checkpoints/volume-workflow-123-v2/handoff-manifest.json',
+                outputIdentity=identities[str(a.output)],scratchIdentity=identities[str(a.scratch)],stages=[])
+    began=time.monotonic()
+    def admit():
+        # Fixed conservative per-stage envelopes include both 128MiB reserves.
+        assert shutil.disk_usage(ROOT).free>512*M and shutil.disk_usage('/tmp').free>384*M
+        assert allocation(a.output)['allocatedBytes']<256*M
+        assert allocation(a.scratch)['allocatedBytes']<256*M
+    def call(name,command,cwd,extra=None):
+        admit();r=managed_run(list(map(str,command)),cwd=cwd,env=dict(env,**(extra or{})),timeout=1800)
+        for stream in['stdout','stderr']:(a.output/(name+'.'+stream)).write_bytes(r.pop(stream))
+        save(a.output/(name+'-result.json'),r);report['stages'].append(dict(name=name,**r));assert r['returncode']==0,name
+        admit();print(name+' passed',flush=True)
+        return(a.output/(name+'.stdout')).read_bytes()
+    def source_files(source):
+        raw=call('files-'+source.name,['git','ls-files','-z'],source)
+        rows={}
+        for name in raw.decode().rstrip('\0').split('\0'):
+            ft.parts(name);p=source/name;assert p.is_file()and not p.is_symlink()
+            rows[name]=dict(bytes=p.stat().st_size,sha256=digest(p))
+        return rows
+    try:
+        call('bundle-verify',['git','bundle','verify',a.bundle],ROOT)
+        assert call('sdk-version',['/workspace/.toolchains/dotnet/dotnet','--version'],ROOT).decode().strip()=='10.0.403'
+        original=source_files(ROOT)
+        assert call('head',['git','rev-parse','HEAD'],ROOT).decode().strip()==a.commit
+        assert not call('status',['git','status','--porcelain'],ROOT)
+        save(a.output/'source-files.json',original)
+        pub_inventory=None
+        for label,epoch,tz in[('main',None,'UTC'),('short',978307200,'UTC'),('long',1893456000,'Asia/Shanghai')]:
+            stage=a.output/label;stage.mkdir(mode=0o700)
+            sdk=stage/'sdk-temp';sdk.mkdir(mode=0o700);sdkid=[sdk.stat().st_dev,sdk.stat().st_ino]
+            extra=dict(TMPDIR=str(sdk),TMP=str(sdk),TEMP=str(sdk),TZ=tz)
+            if epoch is not None:extra['SOURCE_DATE_EPOCH']=str(epoch)
+            source=ROOT
+            if label!='main':
+                source=a.scratch/('recovered-'+label+'-different-source-path');assert not source.exists()
+                call(label+'-clone',['git','clone','--no-hardlinks',a.bundle,source],a.scratch)
+                sourceid=[source.stat().st_dev,source.stat().st_ino]
+                assert call(label+'-head',['git','rev-parse','HEAD'],source).decode().strip()==a.commit
+                assert source_files(source)==original
+                call(label+'-fsck',['git','fsck','--full','--no-reflogs'],source)
+                for name in original:os.utime(source/name,(epoch,epoch),follow_symlinks=False)
+            pub=stage/'published'
+            if label=='main':
+                call('acceptance',[sys.executable,'-B',source/'scripts/acceptance.py','--dotnet','/workspace/.toolchains/dotnet/dotnet','--work-dir',stage/'acceptance'],source,extra)
+                acc=json.loads((stage/'acceptance/acceptance.json').read_bytes());tests=E.parse(stage/'acceptance/tests.xml').getroot()
+                assert acc['passed']and len(acc['checks'])==23 and tests.attrib['tests']=='1048'and tests.attrib['failures']=='0'
+                pub=stage/'acceptance/published';report.update(standaloneTests=1048,standaloneFailures=0,publishChecks=23)
+            else:
+                call(label+'-publish',['/workspace/.toolchains/dotnet/dotnet','publish','samples/Ofdrw.Cli','-c','Release','--self-contained','false','--disable-build-servers','-p:UseSharedCompilation=false','-p:BuildInParallel=false','--nologo','-p:PublishDir='+str(pub)+'/'],source,extra)
+            files={p.name:dict(bytes=p.stat().st_size,sha256=digest(p))for p in pub.iterdir()if p.is_file()}
+            assert len(files)==27 and sum(n.endswith('.dll')for n in files)==11 and sum(n.endswith('.pdb')for n in files)==11
+            if pub_inventory is None:pub_inventory=files
+            else:assert files==pub_inventory,'Raw publication bytes differ; no postprocessing allowed'
+            save(stage/'publication-files.json',files)
+            args=[sys.executable,'-B',source/'tests/reference/object_order_probe.py','--published',pub,'--output',stage/'object-order']
+            if label=='main':args+=['--java-root',ROOT/'artifacts/local-increment-12/tools/java']
+            else:args+=['--smoke']
+            call(label+'-object-order',args,source,extra)
+            proof=json.loads((stage/'object-order/report.json').read_bytes());assert proof['passed']and proof['actualCleanPublishedCLI']
+            if label!='main':
+                assert not call(label+'-status',['git','status','--porcelain'],source)
+                assert source_files(source)==original
+                closed_retire(source,sourceid,stage/'own-checkout-retired.json','Exact retained source bundle was actually cloned/built/exercised; remaining bin/obj/.git are reproducible intermediates, all CLI outputs/logs retained outside checkout.')
+            # All managed children have returned normally; interruption skips retirement.
+            closed_retire(sdk,sdkid,stage/'own-sdk-temp-retired.json','Only this stage used this fresh SDK temporary root; tests and CLI evidence reside in durable output. Rebuildable temporary SDK files only.')
+        report.update(passed=True,sourceFiles=len(original),actualFreshSourceBundleRecoveryPassed=True,
+                      rawPublicationFiles=27,sameCommitSDK10_0_403LinuxThreeBuildsRawEqual=True,
+                      cacheByteRestorationClaimed=False,fullVisualAcceptancePassed=False,GUIValidated=False,
+                      HTMLProbeCalls=0,browserCalls=0,pushAttempted=False,SDK='10.0.403',
+                      noPermanentFullCheckoutCopies=True,elapsedSeconds=time.monotonic()-began,
+                      persistentFree=shutil.disk_usage(ROOT).free,temporaryFree=shutil.disk_usage('/tmp').free)
+        assert not any(a.scratch.iterdir());os.rmdir(a.scratch)
+    except BaseException as e:
+        report.update(error=type(e).__name__+': '+str(e),elapsedSeconds=time.monotonic()-began,
+                      preserveUnclosedOrUnverifiedWorkspaces=True)
+        raise
+    finally:save(a.output/'result.json',report)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--sha256',required=True)
+    p.add_argument('--commit',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scratch',type=Path,required=True)
+    a=p.parse_args();a.bundle=a.bundle.resolve();a.output=a.output.resolve();a.scratch=a.scratch.resolve();main(a)

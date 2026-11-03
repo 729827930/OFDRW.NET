@@ -2664,13 +2664,16 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/PageModels.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Reader/Composites.cs; src/Ofdrw.Reader/ResourceCatalog.cs",
-      "notes": "Increment35: Document/public Layer DrawParam now reaches bounded composite leaves with field-wise closest precedence; templates retain their own Layer pen and plain groups add no style state. Composite wrapper own DP/inline colors or lines/Alpha<255, PageRes-only host pen and ambiguous resource shadows remain unsupported. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: Layer ID/type/drawing-param plus mixed object ordering through nested blocks. Full style cascade/rendering remains pending.",
+      "target": "src/Ofdrw.Core/PageModels.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Reader/Composites.cs; src/Ofdrw.Reader/ResourceCatalog.cs; src/Ofdrw.Tool/OfdObjectOrderEditor.cs",
+      "notes": "Object-order editing: bounded complete immediate-child permutations on original host Content/Layer/PageBlock paths; IDs/parentage/coordinates/unrelated parts preserved, source/PDF text paint order changes explicitly. Surgical adapter over ordered Java CT_PageBlock lists, not a same-named upstream editor or full mutable DOM API. Failed input work and operations charged before attempts; raw duplicate resource data fields and page-payload aliases refused. See docs/OBJECT-ORDER-EDITING.md; actual runtime evidence is separate.\nIncrement35: Document/public Layer DrawParam now reaches bounded composite leaves with field-wise closest precedence; templates retain their own Layer pen and plain groups add no style state. Composite wrapper own DP/inline colors or lines/Alpha<255, PageRes-only host pen and ambiguous resource shadows remain unsupported. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: Layer ID/type/drawing-param plus mixed object ordering through nested blocks. Full style cascade/rendering remains pending.",
       "target_symbols": [
         "OfdPage.Create",
         "FixedPageBuilder.SetDrawingParameters",
         "SceneLayer.ResolveStyle",
-        "OfdReader.ValidateCompositeLayerStyle"
+        "OfdReader.ValidateCompositeLayerStyle",
+        "OfdObjectOrderEditor.GetContainers",
+        "OfdObjectOrderEditor.Reorder",
+        "OfdObjectOrderEditor.Build"
       ],
       "evidence": [
         {
@@ -2692,6 +2695,26 @@
         {
           "path": "docs/verification/increment-35-upstream-style-color-observations.json",
           "scope": "Actual Java observations; known reference differences, no full visual parity."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ObjectOrderTests.cs",
+          "test_functions": [
+            "Painting",
+            "Nested",
+            "Failures",
+            "Malformed",
+            "Aliases",
+            "Boundaries",
+            "Composition",
+            "Budget",
+            "StructuralPaths",
+            "DuplicateResourceFields",
+            "FailedInputWork"
+          ]
+        },
+        {
+          "path": "tests/reference/object_order_probe.py",
+          "scope": "Actual clean-publication Chinese ZIP/XML/PDF/native/Cairo/Splash plus original Java typed traversal; limited interior pixel gate, old whole-visual failures preserved."
         }
       ],
       "evidence_scope": "Increment35: Bounded semantic source-role adaptation backed by real typed/runtime implementation and named tests; class identity/count is not completion. No Complete or overall visual pass. Previous: Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
@@ -2799,8 +2822,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/PageBlocks.cs",
-      "notes": "Increment38: Traverse transparent PageBlocks around nested Composite members without losing local order or group identities. Depth8/docscope/Alpha255, per-occurrence preflight, original visual failures retained; API/module parity remains partial. Increment34: Direct Content/Appearance structural roots admitted at depth0, descendant PageBlocks start1; ID-only group trees checked before snapshots with finite counts/depth and XML cost. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.",
+      "target": "src/Ofdrw.Core/PageBlocks.cs; src/Ofdrw.Tool/OfdObjectOrderEditor.cs",
+      "notes": "Object-order editing: bounded complete immediate-child permutations on original host Content/Layer/PageBlock paths; IDs/parentage/coordinates/unrelated parts preserved, source/PDF text paint order changes explicitly. Surgical adapter over ordered Java CT_PageBlock lists, not a same-named upstream editor or full mutable DOM API. Failed input work and operations charged before attempts; raw duplicate resource data fields and page-payload aliases refused. See docs/OBJECT-ORDER-EDITING.md; actual runtime evidence is separate.\nIncrement38: Traverse transparent PageBlocks around nested Composite members without losing local order or group identities. Depth8/docscope/Alpha255, per-occurrence preflight, original visual failures retained; API/module parity remains partial. Increment34: Direct Content/Appearance structural roots admitted at depth0, descendant PageBlocks start1; ID-only group trees checked before snapshots with finite counts/depth and XML cost. Evidence: tests/Ofdrw.Tests/ThirtyFourthTests.cs; docs/INCREMENT-34.md. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Increment33: immutable ordered ID-bearing structural tree and writer AddBlock/FixedBlockBuilder; stable pre-existing DFS leaf order retained. No group coordinates/style/resource scope. Raw anonymous compatibility is explicit; strict typed/writer IDs. Finite pre-clone all-XNode/depth/character budgets and canonical reader models/scenes/failure caches; hierarchy-preserving leaf/page composition and fresh group/leaf IDs, strict merge/output aggregation. Page/template content only; vector Content and annotation Appearance group support remains refused. Unknown raw leaves stay visible but rendering refuses. Mutable full Java API/Layer dispatch and schema/full visual parity not complete. Existing flatten/render/merge behavior predates this increment. See docs/INCREMENT-33.md.\nIncrement115: selective supported body-graphic removal applied through OfdEditor.RemoveObject and edit-ofd remove-object, preserving ordered/empty PageBlock structure, input-ID snapshots and conservative resource/graph budgets. Underlying proxy remove(Element)/zero-child semantics adapted; no same-named Java editor or full mutable DOM API parity, no redaction guarantee. See docs/INCREMENT-115.md; runtime evidence separate.\nIncrement119: body PageBlock callback descendants may assign/replace/clear bounded default-Boundary CLICK internal Goto on direct Text/Path/Image. Eligibility is inherited only from body pages; template/Composite resource groups remain refused. Descendant links trigger current host/target/bookmark validation. No Region/external action or complete mutable DOM parity. See docs/INCREMENT-119.md.",
       "target_symbols": [
         "PageBlock",
         "Parse",
@@ -2809,7 +2832,10 @@
         "Objects",
         "PageBlockTree.Measure",
         "PageBlockTree.Entries",
-        "PageBlockTree.Leaves"
+        "PageBlockTree.Leaves",
+        "OfdObjectOrderEditor.GetContainers",
+        "OfdObjectOrderEditor.Reorder",
+        "OfdObjectOrderEditor.Build"
       ],
       "evidence": [
         {
@@ -2858,6 +2884,26 @@
         {
           "path": "scripts/acceptance_nested_composites.py",
           "scope": "Independent Fraction placement/clip/style controls, actual PDF Unicode/image positions, native/Cairo buffers; strict Splash gate remains failed."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/ObjectOrderTests.cs",
+          "test_functions": [
+            "Painting",
+            "Nested",
+            "Failures",
+            "Malformed",
+            "Aliases",
+            "Boundaries",
+            "Composition",
+            "Budget",
+            "StructuralPaths",
+            "DuplicateResourceFields",
+            "FailedInputWork"
+          ]
+        },
+        {
+          "path": "tests/reference/object_order_probe.py",
+          "scope": "Actual clean-publication Chinese ZIP/XML/PDF/native/Cairo/Splash plus original Java typed traversal; limited interior pixel gate, old whole-visual failures preserved."
         }
       ],
       "evidence_scope": "Increment34: Direct Content/Appearance structural roots admitted at depth0, descendant PageBlocks start1; ID-only group trees checked before snapshots with finite counts/depth and XML cost. Full source class/API and unrestricted resources/style/geometry/annotation/GUI parity remain incomplete. Previous: Bounded real typed/writer/read/render/PDF/merge/edit behavior and independent Java/geometry/CLI evidence; not whole-class parity."

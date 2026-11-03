@@ -323,6 +323,8 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 `inspect-objects input.ofd page` 返回可编辑直接对象的ID；`edit-ofd` 的 `transform-object` 支持有界非奇异世界仿射矩阵，并保留变换后的原硬边界/裁剪与资源。模板/混合来源需先生成并重新检查，详见[第十四批](docs/INCREMENT-14.md)。TTF3像素差异已精确归因于采样边界规则，默认结果仍false；没有用坐标补偿或有反例的采样候选伪称修复。Library授权重试仍因初始连接失败，没有确认附件ID。
 
+`inspect-object-order` / `edit-object-order` 可按完整 ID 列表重排同一正文 Layer/PageBlock 的直接子项，保留父子关系、坐标、资源及其他包部件；源文字和 PDF 文字层次序随绘制次序改变。[范围与命令](docs/OBJECT-ORDER-EDITING.md)、[两页中文 OFD/PDF](samples/documents/object-order/README.md)。这不是 OCR、几何阅读顺序或脱敏；模板/资源内容/注释不在选择范围，带签及有歧义输入拒绝。
+
 第十五批新增 `SetObjectAppearance` / CLI `set-appearance`：按原始对象ID修改选定文字/路径的RGB颜色、路径线宽及对象透明度/可见性，保留继承参数和显式颜色空间；不切换绘制开关，隐藏不是脱敏。范围、实际文件验证与仍失败的门槛见 [第十五批说明](docs/INCREMENT-15.md)。第十六批另提供 [可运行的OFD/PDF样例](samples/documents/text-edit/README.md)；项目样例交付不代表Library附件已保存。
 
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。
