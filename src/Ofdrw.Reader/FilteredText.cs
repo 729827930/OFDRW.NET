@@ -20,8 +20,8 @@ public sealed partial class OfdReader
     /// Hidden/clipped values remain source text, not OCR, visible ink, redaction or authentication.</summary>
     public TextExtractionResult ExtractPageContent(int pageNumber,ExtractorFilter? filter=null,int documentIndex=0,TextExtractionLimits? limits=null)
     {
-        EnsureOpen();if(textExtractionActive)throw new InvalidOperationException("Filtered text extraction cannot be reentered on the same reader.");var l=limits??new();
-        if(l.MaxObjects is<0 or>10000||l.MaxCodes is<0 or>100000||l.MaxCodeUtf16 is<1 or>32768||l.MaxOutputBytes is<0 or>4*1024*1024||l.MaxWork is<1 or>4*1024*1024)throw new ArgumentException("Invalid source extraction budgets.");
+        EnsureOpen();if(textExtractionActive||textTraversalActive&&!textTraversalExtracting)throw new InvalidOperationException("Filtered text extraction cannot be reentered on the same reader.");var l=limits??new();
+        if(l.MaxObjects is<0 or>10000||l.MaxCodes is<0 or>100000||l.MaxCodeUtf16 is<1 or>32768||l.MaxOutputBytes is<0 or>4*1024*1024||l.MaxWork is<0 or>4*1024*1024||l.MaxWork==0&&!(textTraversalActive&&textTraversalExtracting))throw new ArgumentException("Invalid source extraction budgets.");
         RequireUnrestrictedPermissions(documentIndex,"Filtered source text extraction");if(extractionQueries>=128)throw new InvalidDataException("Reader source extraction query budget exceeded.");extractionQueries++;
         var result=new List<string>();var objects=0;var codes=0;var output=0;long work=0;var utf8=new UTF8Encoding(false,true);
         void Charge(long n){if(n>l.MaxWork-work||n>16*1024*1024-extractionWork)throw new InvalidDataException("Source extraction work budget exceeded.");work+=n;extractionWork+=n;}

@@ -45,6 +45,7 @@ try
     if(args.Length>0&&args[0] is "search-source" or "search-source-spans")return SourceSearchCommands.Run(args);
     if(args.Length>0&&args[0]=="search-source-many")return SourceKeywordBatchCommands.Run(args);
     if(args.Length>0&&args[0]=="search-source-pages")return SourcePageSearchCommands.Run(args);
+    if(args.Length>0&&args[0]=="traverse-text")return TextTraversalCommands.Run(args);
     if(args.Length>0&&args[0]=="layout-table")return TableCommands.Layout(args);
     if(args.Length>0&&args[0]=="create-pattern-sample")return PatternCommands.Run(args);
     if(args.Length>0&&args[0]=="create-affine-composite")return AffineCompositeCommands.Run(args);
