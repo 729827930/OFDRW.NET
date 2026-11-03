@@ -1,0 +1,15 @@
+{
+  "scope": "Additional immutable137 current-native baselines only. Original136/134 manifest and strict original gates remain separate and unchanged.",
+  "files": [
+    {
+      "path": "pen-native-137.png",
+      "bytes": 10372,
+      "sha256": "2349feaf369d6ba6dd07485db5c52ff8ed32bca792f936bd2ce04b30f4d4ca23"
+    },
+    {
+      "path": "pen-rotated-137.png",
+      "bytes": 12513,
+      "sha256": "1c1a9bb105a1e7e2041fc1b78f576f5214e99102dd28fcda8e6a103f9408071f"
+    }
+  ]
+}

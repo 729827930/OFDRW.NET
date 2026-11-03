@@ -16,14 +16,26 @@ public static class PageRasterizer
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)
-        =>RenderCore(reader,pageNumber,width,height,documentIndex,null);
+        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,StrokeBoundaryRule.DeviceSpace);
+
+    /// <summary>Explicit native path-stroke boundary convention. SourceSpace is
+    /// a managed opt-in with representation-dependent boundary pixels, not a
+    /// change to the default renderer or an OFD/Java compatibility promise.</summary>
+    public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex,StrokeBoundaryRule strokeBoundaries)
+        =>RenderCore(reader,pageNumber,width,height,documentIndex,null,strokeBoundaries);
 
     /// <summary>Ceil-sized opaque preview at an exact physical scale; fractional edge samples
     /// outside PhysicalBox remain white. Existing native drawing limits still apply.</summary>
     public static byte[] RenderAtPixelsPerMillimeter(OfdReader reader,int pageNumber,double pixelsPerMillimeter,int documentIndex=0)
     {
         ArgumentNullException.ThrowIfNull(reader);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
-        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,StrokeBoundaryRule.DeviceSpace);
+    }
+    public static byte[] RenderAtPixelsPerMillimeter(OfdReader reader,int pageNumber,double pixelsPerMillimeter,int documentIndex,StrokeBoundaryRule strokeBoundaries)
+    {
+        ArgumentNullException.ThrowIfNull(reader);if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
+        var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries);
     }
     public static (int Width,int Height) SizeAtPixelsPerMillimeter(Box box,double pixelsPerMillimeter)
     {
@@ -32,8 +44,9 @@ public static class PageRasterizer
         var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
         if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
     }
-    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density)
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries)
     {
+        if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
         if(width<=0||height<=0||(long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(width),"Page preview is limited to 1M pixels.");
         var tiles=new List<(int X,int Y,int Width,int Height)>();
         void Split(int x,int y,int tw,int th)
@@ -43,7 +56,7 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
@@ -59,6 +72,7 @@ public static class PageRasterizer
         internal readonly IReadOnlyList<SceneLayer> Sources;
         internal long Work, Intersections, FontBytes, ImagePixels, ExactGeometryBytes;
         internal bool StrokeScratchReserved;
+        internal readonly StrokeBoundaryRule StrokeBoundaries;
         internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
         internal readonly HashSet<SfntFont> Fonts=[];
@@ -74,8 +88,9 @@ public static class PageRasterizer
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc,int maskWords)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries)
         {
+            StrokeBoundaries=strokeBoundaries;
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
@@ -148,7 +163,7 @@ public static class PageRasterizer
                                 {
                                     var sourceContours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint);
                                     var available=4*1024*1024-state.ExactGeometryBytes+(state.StrokeScratchReserved?ExactStrokeScan.ScratchReserve:0);
-                                    contours=new ExactStrokeScan(sourceContours,graphic.Style.Transform??AffineMatrix.Identity,boundary,state.Box,fullWidth,fullHeight,density,Charge,available);
+                                    contours=new ExactStrokeScan(sourceContours,graphic.Style.Transform??AffineMatrix.Identity,boundary,state.Box,fullWidth,fullHeight,density,Charge,available,state.StrokeBoundaries==StrokeBoundaryRule.SourceSpace);
                                     state.ExactGeometryBytes+=contours.StorageBytes+(state.StrokeScratchReserved?0:ExactStrokeScan.ScratchReserve);
                                     state.StrokeScratchReserved=true;state.Strokes.Add(graphic,contours);
                                 }

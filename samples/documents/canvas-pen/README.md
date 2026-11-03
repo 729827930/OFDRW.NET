@@ -16,8 +16,10 @@ dotnet publish samples/Ofdrw.Cli -c Release --self-contained false -o /tmp/canva
 
 可编程入口和精确范围见 [CANVAS-PENS.md](../../../docs/CANVAS-PENS.md)。独立
 PDF笔状态/几何、函数/结构与实际文件流程通过，不代表所有视觉门槛通过：
-Round外白3×3窗口的Splash2像素/max4，以及原生完整90°旋转75像素/max29
-仍为零容差false；文档说明独立控制的有限归因。原Java丢失保存的笔状态也
+Round外白3×3窗口的Splash2像素/max4仍为零容差false。原136完整90°旋转
+75像素差异经137修复后，当前默认对冻结参考仍差40像素，自身旋转差36像素。
+138明确可选的源坐标模式自身旋转可为0，但冻结参考仍差4像素，且有表示依赖，
+见 [STROKE-BOUNDARIES.md](../../../docs/STROKE-BOUNDARIES.md)。原Java丢失保存的笔状态也
 保持不等价，不将本实现的完整保存冒称Java兼容。GUI和未验平台保持未验。
 
 代码、文档按根 [LICENSE](../../../LICENSE)，来源见 [NOTICE](../../../NOTICE)。

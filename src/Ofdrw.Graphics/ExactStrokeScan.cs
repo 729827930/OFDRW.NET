@@ -6,7 +6,9 @@ namespace Ofdrw.Graphics;
 
 /// <summary>Exact affine/device placement and scan intersections of the existing
 /// binary64 source pen contours. Does not change pen expansion, curve flattening,
-/// the8x sample lattice, winding union or half-open interval rule.</summary>
+/// the8x sample lattice or winding union. Exact boundary ownership follows the
+/// source-space half-open rule through the declared transform only when opted
+/// in; the default device-space policy and its work accounting are retained.</summary>
 internal sealed class ExactStrokeScan
 {
     private const int MaxBits=4096,MaxDerivedBits=8260;
@@ -16,6 +18,7 @@ internal sealed class ExactStrokeScan
     private readonly Hit[] hits;
     private readonly List<int> active;
     private readonly int fullWidth,fullHeight;
+    private readonly bool sourceOwned;
     internal long StorageBytes {get;}
     private readonly record struct R
     {
@@ -42,8 +45,8 @@ internal sealed class ExactStrokeScan
         public static R operator *(R a,R b)=>new(a.N*b.N,a.D*b.D);
         public static R operator /(R a,R b)=>new(a.N*b.D,a.D*b.N);
     }
-    private sealed record Edge(int First,int Last,int Winding,BigInteger Slope,BigInteger Intercept,BigInteger Denominator,int Words);
-    private readonly record struct Hit(BigInteger N,BigInteger D,int Winding,int NWords,int DWords);
+    private sealed record Edge(int First,int Last,int Winding,BigInteger Slope,BigInteger Intercept,BigInteger Denominator,int Words,bool After);
+    private readonly record struct Hit(BigInteger N,BigInteger D,int Winding,int NWords,int DWords,bool After);
     private static int Bits(BigInteger n)=>(int)BigInteger.Abs(n).GetBitLength();
     private static long Bytes(BigInteger n)=>32+((n.GetByteCount()+7L)/8)*8;
     private static int Words(int bits)=>Math.Max(1,(bits+63)/64);
@@ -53,12 +56,13 @@ internal sealed class ExactStrokeScan
         var s=OfdXml.Number(value);charge(s.Length+1);Arithmetic(s.Length*4+1);
         var dot=s.IndexOf('.');return dot<0?new(BigInteger.Parse(s,CultureInfo.InvariantCulture),1):new(BigInteger.Parse(s.Remove(dot,1),CultureInfo.InvariantCulture),BigInteger.Pow(10,s.Length-dot-1));
     }
-    private static int Ceil(BigInteger n,BigInteger d,int maximum)
-    {var q=BigInteger.DivRem(n,d,out var rem);if(rem.Sign>0)q++;return q<0?0:q>maximum?maximum:(int)q;}
+    private static int Ceil(BigInteger n,BigInteger d,int maximum,bool after=false)
+    {var q=BigInteger.DivRem(n,d,out var rem);if(rem.Sign>0||rem.IsZero&&after)q++;return q<0?0:q>maximum?maximum:(int)q;}
     private int Compare(Hit a,Hit b)
     {
         charge(4L*(a.NWords*b.DWords+b.NWords*a.DWords+a.NWords+a.DWords+b.NWords+b.DWords+1));
-        return(a.N*b.D).CompareTo(b.N*a.D);
+        var order=(a.N*b.D).CompareTo(b.N*a.D);
+        if(order!=0||!sourceOwned)return order;charge(1);return a.After.CompareTo(b.After);
     }
     private void Sort(int count)
     {
@@ -77,12 +81,12 @@ internal sealed class ExactStrokeScan
     private int Index(Hit value)
     {
         charge(4L*(value.NWords*value.DWords+value.NWords+value.DWords+1));
-        return Ceil(2*value.N-value.D,2*value.D,fullWidth);
+        return Ceil(2*value.N-value.D,2*value.D,fullWidth,value.After);
     }
 
-    internal ExactStrokeScan(List<List<Point>> contours,AffineMatrix transform,Box boundary,Box page,int width,int height,double? density,Action<long> charge,long availableBytes)
+    internal ExactStrokeScan(List<List<Point>> contours,AffineMatrix transform,Box boundary,Box page,int width,int height,double? density,Action<long> charge,long availableBytes,bool sourceOwned)
     {
-        this.charge=charge;fullWidth=checked(width*8);fullHeight=checked(height*8);
+        this.charge=charge;this.sourceOwned=sourceOwned;fullWidth=checked(width*8);fullHeight=checked(height*8);
         var count=contours.Sum(c=>(long)c.Count);var temporary=128+contours.Count*32L+count*64;
         void Room(long n){if(n>availableBytes-ScratchReserve)throw new InvalidDataException("Exact stroke retained/temporary geometry exceeds shared4MiB.");}
         Room(temporary);charge(count+contours.Count);
@@ -91,6 +95,28 @@ internal sealed class ExactStrokeScan
         Arithmetic(new[]{a.Bits,b.Bits,c.Bits,d.Bits,e.Bits,f.Bits,bx.Bits,by.Bits,px.Bits,py.Bits}.Max()*2+32,64);
         var sx=density is{}ppm?Declared(ppm)*8:(R)fullWidth/Declared(page.Width);var sy=density is{}ppmY?Declared(ppmY)*8:(R)fullHeight/Declared(page.Height);
         var ax=a*sx;var cx=c*sx;var ex=(e+bx-px)*sx;var ay=b*sy;var cy=d*sy;var ey=(f+by-py)*sy;
+        (BigInteger X,BigInteger Y) Direction(R x,R y)
+        {
+            Arithmetic(Math.Max(x.Bits,y.Bits)*2+2,32);
+            var xx=x.N*y.D;var yy=y.N*x.D;var g=BigInteger.GreatestCommonDivisor(xx,yy);
+            if(!g.IsZero){xx/=g;yy/=g;}
+            if(Math.Max(Bits(xx),Bits(yy))>MaxBits)throw new InvalidDataException("Exact stroke boundary direction precision bound exceeded.");
+            temporary+=128+Bytes(xx)+Bytes(yy);Room(temporary);return(xx,yy);
+        }
+        // These are exact directions, not numerical offsets to sample points.
+        // Source +X owns ties first, then +Y. Identity therefore retains the
+        // existing rule; transforming the object also transforms ownership.
+        var primary=sourceOwned?Direction(ax,ay):default;var secondary=sourceOwned?Direction(cx,cy):default;
+        var afterRow=primary.Y.Sign<0||primary.Y.IsZero&&secondary.Y.Sign<0;
+        bool After(BigInteger dx,BigInteger dy)
+        {
+            int Side((BigInteger X,BigInteger Y) direction)
+            {
+                Arithmetic(Math.Max(Bits(dx)+Bits(direction.Y),Bits(dy)+Bits(direction.X))+2,16);
+                return(dx*direction.Y-dy*direction.X).Sign;
+            }
+            var side=Side(primary);return(side==0?Side(secondary):side)>0;
+        }
         var coefficientBits=new[]{ax.Bits,cx.Bits,ex.Bits,ay.Bits,cy.Bits,ey.Bits}.Max();
         var rows=new List<(R X,R Y)[]>(contours.Count);var denominator=BigInteger.One;
         foreach(var contour in contours)
@@ -122,7 +148,7 @@ internal sealed class ExactStrokeScan
                 var p=row[i];var q=row[(i+1)%row.Length];var x1=Scaled(p.X);var y1=Scaled(p.Y);var x2=Scaled(q.X);var y2=Scaled(q.Y);if(y1==y2)continue;
                 var winding=y2>y1?1:-1;if(winding<0){(x1,x2)=(x2,x1);(y1,y2)=(y2,y1);}
                 var bits=new[]{x1,y1,x2,y2,denominator}.Max(Bits);Arithmetic(bits*2+8,64);
-                var first=Ceil(2*y1-denominator,2*denominator,fullHeight);var last=Ceil(2*y2-denominator,2*denominator,fullHeight);if(last<=first)continue;
+                var first=Ceil(2*y1-denominator,2*denominator,fullHeight,afterRow);var last=Ceil(2*y2-denominator,2*denominator,fullHeight,afterRow);if(last<=first)continue;
                 var dx=x2-x1;var dy=y2-y1;var slope=2*denominator*dx;var intercept=2*x1*dy+(denominator-2*y1)*dx;var den=2*denominator*dy;
                 var gcd=BigInteger.GreatestCommonDivisor(BigInteger.GreatestCommonDivisor(slope,intercept),den);slope/=gcd;intercept/=gcd;den/=gcd;
                 var edgeBits=new[]{slope,intercept,den}.Max(Bits);if(edgeBits>MaxBits)throw new InvalidDataException("Exact stroke edge precision bound exceeded.");
@@ -130,7 +156,7 @@ internal sealed class ExactStrokeScan
                 // Account for retained edges, the source rational construction,
                 // the reusable row-hit buffer and active-edge indexes together.
                 Room(temporary+retained+(list.Count+1L)*(160+2*((largestBits+63L)/64)*8));
-                list.Add(new(first,last,winding,slope,intercept,den,Words(edgeBits+32)));
+                list.Add(new(first,last,winding,slope,intercept,den,Words(edgeBits+32),sourceOwned&&After(dx,dy)));
             }
         charge(list.Count*(1L+(int)Math.Log2(list.Count+1)));list.Sort((x,y)=>x.First.CompareTo(y.First));edges=list.ToArray();
         StorageBytes=retained+edges.Length*(160L+2*((largestBits+63L)/64)*8);Room(StorageBytes);charge(StorageBytes);
@@ -151,7 +177,7 @@ internal sealed class ExactStrokeScan
             {
                 var edge=edges[index];charge(4L*(Words(Bits(edge.Slope))+Words(Bits(edge.Intercept))+1));var numerator=edge.Slope*y+edge.Intercept;
                 if(Bits(numerator)>MaxBits+32)throw new InvalidDataException("Exact stroke row precision bound exceeded.");
-                hits[n++]=new(numerator,edge.Denominator,edge.Winding,Words(Bits(numerator)),Words(Bits(edge.Denominator)));
+                hits[n++]=new(numerator,edge.Denominator,edge.Winding,Words(Bits(numerator)),Words(Bits(edge.Denominator)),edge.After);
             }
             // In-place heapsort bills each actual cross comparison before doing
             // it, rather than reserving a worst-case general multiplication for
