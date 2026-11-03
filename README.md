@@ -335,6 +335,8 @@ dotnet run --project samples/Ofdrw.Cli -c Release -- convert-pdf artifacts/layou
 
 `ImageMaskOperations` 提供有界 RGBA 蒙版和去白背景；CLI `image-mask`、`image-clear-white` 输出透明 PNG，可供现有 OFD writer 使用。[上游 B/R 灰度次序等精确范围](docs/IMAGE-MASKS.md)、[中文图像 OFD/PDF 样例](samples/documents/image-mask/README.md)。不是 OFD 脱敏或电子签章。
 
+`FlowDocument.AddPositionedParagraph/AddPositionedRichParagraph` 在指定页面毫米矩形内测量多行文字，不推进正文；溢出拒绝，`layout-rich` 支持互斥的 `position` 框。[API 与上游绝对段落差异](docs/POSITIONED-PARAGRAPHS.md)、[中文两页表单与命令](samples/documents/positioned-paragraph/README.md)。定位下划线、复杂整形及完整 Java 布局未完成。
+
 第十五批新增 `SetObjectAppearance` / CLI `set-appearance`：按原始对象ID修改选定文字/路径的RGB颜色、路径线宽及对象透明度/可见性，保留继承参数和显式颜色空间；不切换绘制开关，隐藏不是脱敏。范围、实际文件验证与仍失败的门槛见 [第十五批说明](docs/INCREMENT-15.md)。第十六批另提供 [可运行的OFD/PDF样例](samples/documents/text-edit/README.md)；项目样例交付不代表Library附件已保存。
 
 文字替换 API 与CLI边界、字体/Unicode/布局验证及两个仍失败的历史门槛见 [第十六批说明](docs/INCREMENT-16.md)。样例目录含 [两页OFD](samples/documents/text-edit/edited.ofd)、[可搜索PDF](samples/documents/text-edit/edited.pdf) 和可复现命令；不含个人数据。

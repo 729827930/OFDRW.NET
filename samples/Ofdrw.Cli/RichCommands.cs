@@ -8,7 +8,8 @@ using Ofdrw.Layout;
 internal static class RichCommands
 {
     private sealed record Input(IReadOnlyList<Paragraph> Paragraphs,FlowPage? Page=null,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
-    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null);
+    private sealed record Placement(double X,double Y,double Width,double Height);
+    private sealed record Paragraph(ParagraphStyle Style,IReadOnlyList<FlowSpan> Spans,bool PageBreakBefore=false,bool PageBreakAfter=false,FlowParagraphBox? Box=null,Placement? Position=null);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -39,11 +40,14 @@ internal static class RichCommands
         foreach(var paragraph in data.Paragraphs)
         {
             if(paragraph==null)throw new JsonException("Null rich paragraph.");
+            if(paragraph.Box!=null&&paragraph.Position!=null)throw new NotSupportedException("Rich paragraph Box and Position are exclusive; no box semantics are discarded.");
             if(paragraph.PageBreakBefore)flow.AddPageBreak();
-            if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans,paragraph.Style,box);
+            if(paragraph.Position is{}position)flow.AddPositionedRichParagraph(paragraph.Spans,paragraph.Style,new(position.X,position.Y,position.Width,position.Height));
+            else if(paragraph.Box is{}box)flow.AddBoxedRichParagraph(paragraph.Spans,paragraph.Style,box);
             else flow.AddRichParagraph(paragraph.Spans,paragraph.Style);
             if(paragraph.PageBreakAfter)flow.AddPageBreak();
         }
-        var result=flow.Build();result.Package.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
+        var result=flow.Build();result.Package.Write(args[2]);
+        Console.WriteLine(result.PositionedParagraphs==null?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,result.PositionedParagraphs}));return 0;
     }
 }
