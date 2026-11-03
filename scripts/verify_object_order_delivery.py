@@ -159,7 +159,7 @@ def main(a):
             if pub_inventory is None:pub_inventory=files
             else:assert files==pub_inventory,'Raw publication bytes differ; no postprocessing allowed'
             save(stage/'publication-files.json',files)
-            probes=['object-order']+(['font-embedding']if a.feature=='font-embedding'else[])
+            probes=['object-order']+(['font-embedding']if a.feature in['font-embedding','document-info']else[])+(['document-info']if a.feature=='document-info'else[])
             for feature in probes:
                 args=[sys.executable,'-B',source/('tests/reference/'+feature.replace('-','_')+'_probe.py'),'--published',pub,'--output',stage/feature]
                 if label=='main':args+=['--java-root',ROOT/'artifacts/local-increment-12/tools/java']
@@ -210,5 +210,5 @@ def main(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--bundle',type=Path,required=True);p.add_argument('--sha256',required=True)
     p.add_argument('--commit',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--scratch',type=Path,required=True)
-    p.add_argument('--expected-tests',type=int,default=1048);p.add_argument('--feature',choices=['object-order','font-embedding'],default='object-order')
+    p.add_argument('--expected-tests',type=int,default=1048);p.add_argument('--feature',choices=['object-order','font-embedding','document-info'],default='object-order')
     a=p.parse_args();a.bundle=a.bundle.resolve();a.output=a.output.resolve();a.scratch=a.scratch.resolve();main(a)

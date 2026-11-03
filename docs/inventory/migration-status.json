@@ -176,11 +176,15 @@
     },
     "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/ofd/docInfo/CT_DocInfo.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Core/DocumentModels.cs;src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentUsage.cs",
+      "target": "src/Ofdrw.Core/DocumentModels.cs;src/Ofdrw.Core/DocumentMetadata.cs;src/Ofdrw.Core/DocumentUsage.cs; src/Ofdrw.Tool/OfdDocumentInfoEditor.cs",
       "target_symbols": [
-        "DocumentInfo"
+        "DocumentInfo",
+        "OfdDocumentInfoEditor.Patch",
+        "OfdDocumentInfoEditor.SetText",
+        "OfdDocumentInfoEditor.SetKeywords",
+        "OfdDocumentInfoEditor.Build"
       ],
-      "notes": "Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; Increment89 adds bounded DocUsage raw/typed classifications with Java factory and setter-null semantics, real metadata edit/selected merge/PDF preservation. Cover/full mutable API and all metadata parity remain pending. Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
+      "notes": "Raw DocInfo patch adapter: single canonical unsigned unrestricted input; caller explicitly sets/removes Title/Author/Subject/Abstract/Creator/CreatorVersion and ordered Keywords, with atomic final-aggregate validation independent of JSON/dictionary order. Null/empty/omitted are distinct. Only OFD.xml is reserialized; DocID/date text/CustomDatas/unselected XML and every other part remain. No font decoding or page reconstruction; missing font data remains missing. Strict duplicates/unknown/path-field/alias (including hidden binary, annotation, custom schema) refusal and bounded cumulative failure/serialization/output work. New .NET preserving adapter of pinned CT_DocInfo.setTile/setAuthor/setSubject/setAbstract/setCreator/setCreatorVersion/setKeywords wire semantics; not fluent Java/API or complete metadata/module parity. See docs/DOCUMENT-INFO-EDITING.md. Earlier history: Increment60: bounded plain Subject/Abstract, ordered exact Keyword children and CustomDatas Name/value snapshots; duplicate names preserved with first exact lookup, null versus empty XML containers, metadata/UTF16 bounds and semanticCR entity preservation. Reader/writer/editor/explicit-policy merge and per-document XML in realPDF plus first-selected standard Subject/Keywords verified. Original Keywords getter plural-child bug is retained as a documented difference, not copied; Increment89 adds bounded DocUsage raw/typed classifications with Java factory and setter-null semantics, real metadata edit/selected merge/PDF preservation. Cover/full mutable API and all metadata parity remain pending. Selected metadata including CreationDate and ModDate with explicit compatible calendar parsing/strict option, raw noncanonical lexical values retained and canonical serialization. Other optional metadata/full Java getter API pending.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/Program.cs",
@@ -213,7 +217,23 @@
             "Workflow",
             "Identity"
           ]
-        }
+        },
+        {
+          "path": "tests/Ofdrw.Tests/DocumentInfoEditorTests.cs",
+          "test_functions": [
+            "Preservation",
+            "Values",
+            "Rendering",
+            "Aliases",
+            "Malformed",
+            "Failures",
+            "Composition",
+            "AtomicPatch"
+          ]
+        },
+        "tests/reference/document_info_probe.py",
+        "tests/reference/DocumentInfoOracle.java",
+        "docs/DOCUMENT-INFO-EDITING.md"
       ],
       "evidence_scope": "Implementation and named test functions reviewed. This is bounded behavioral adaptation, not Java API or complete interoperability parity."
     },
