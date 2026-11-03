@@ -211,7 +211,7 @@ public sealed partial class VectorCanvas
     /// Existing writer allocator may consume ID gaps on failure; no partial block is attached.</summary>
     public VectorCanvas DrawTo(FixedPageBuilder page)
     {
-        Begin();ArgumentNullException.ThrowIfNull(page);if(imagePaints.Count!=0)return DrawMixedTo(page);var items=Snapshot();
+        Begin();ArgumentNullException.ThrowIfNull(page);if(imagePaints.Count!=0)return DrawMixedTo(content=>page.AddBlock(content));var items=Snapshot();
         ReserveWriterAppend(items);
         if(items.Count>0)page.AddBlock(block=>{foreach(var p in items)block.AddPath(p.Path,p.Boundary,p.Stroke,p.Fill,p.StrokeColor,p.FillColor,p.Style,p.EvenOdd);});return this;
     }

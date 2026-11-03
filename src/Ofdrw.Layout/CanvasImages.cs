@@ -85,7 +85,24 @@ public sealed partial class VectorCanvas
         foreach(var entry in drawingOrder)items.Add(entry.Image?new CanvasDrawingPaint(imagePaints[entry.Index]):new CanvasDrawingPaint(paints[entry.Index]));
         return items.AsReadOnly();
     }
-    private VectorCanvas DrawMixedTo(FixedPageBuilder page)
+    /// <summary>Append one detached ordered group inside an existing structural block.
+    /// Coordinates remain page-local; the target block adds no transform/style scope.
+    /// Resource registrations and ID gaps are not a whole-writer transaction.</summary>
+    public VectorCanvas DrawToBlock(FixedBlockBuilder block)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(block);
+        return DrawMixedTo(content=>block.AddBlock(content));
+    }
+    /// <summary>Record one detached ordered group in a reusable vector resource.
+    /// Canvas Boundary and CTMs stay literal in resource-local coordinates; nominal
+    /// resource clipping and existing Composite depth/leaf limits still apply.
+    /// Does not add group opacity, auto-fit, caller resource IDs or a cross-document cache.</summary>
+    public VectorCanvas DrawToComposite(FixedCompositeBuilder composite)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(composite);
+        return DrawMixedTo(content=>composite.AddBlock(content));
+    }
+    private VectorCanvas DrawMixedTo(Action<Action<FixedBlockBuilder>> append)
     {
         Charge(drawingOrder.Count);ReserveWriterAppend(paints);
         foreach(var image in imagePaints)
@@ -97,7 +114,8 @@ public sealed partial class VectorCanvas
         }
         // The writer's detached block commits ordered leaves together. Resource IDs and
         // unlinked binary registrations may remain after exceptional writer failure.
-        page.AddBlock(block=>
+        if(drawingOrder.Count==0)return this;
+        append(block=>
         {
             foreach(var entry in drawingOrder)
                 if(entry.Image){var p=imagePaints[entry.Index];block.AddEncodedImage(p.Bytes,"PNG",p.Boundary,p.Style);}
