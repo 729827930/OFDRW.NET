@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    {
+      "path": "samples/documents/source-search/source.ofd",
+      "bytes": 147148,
+      "sha256": "0cf2ad97d1aa1ec94d667ede4727a5742685847d32b874d4faf9eb7999a53194"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "expanded-plan.json",
+      "bytes": 67,
+      "sha256": "6d8daab8287a5b5dd7820a4b424c88a0ecee28dfcd4b709679dc4b25f3dd9c44"
+    },
+    {
+      "path": "expanded.json",
+      "bytes": 13260,
+      "sha256": "6ec9926fad3c519f0d217e79a3762cbaf076d419fa8aa8c8a307d4f1d0bb7c74"
+    },
+    {
+      "path": "selected-plan.json",
+      "bytes": 64,
+      "sha256": "2a8d81bcd09174b9c5e9664a797bf06a8b182164c6ca4409f9f8579bfd712d58"
+    },
+    {
+      "path": "selected.json",
+      "bytes": 4075,
+      "sha256": "f0af93f691d9367497c4a7a55e3783e15e88f00b75261771f9be427b8cd25e5b"
+    }
+  ],
+  "sourceLicenseDirectory": "samples/documents/source-search",
+  "scope": "source baselines; no new fonts or duplicate OFD/PDF"
+}

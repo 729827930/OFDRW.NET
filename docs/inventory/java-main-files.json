@@ -11563,8 +11563,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/SourceTextSearch.cs;src/Ofdrw.Reader/SourceKeywordBatch.cs;src/Ofdrw.Reader/SourceSpanSearch.cs",
-      "notes": "Increment91: bounded cross-TextCode contained-priority/prefix/last-first-UTF16-unit suffix selection, Java-trim skips within a page; immutable per-fragment source identity/local UTF16 offsets/whole-scalar baselines, post-match half-open all-baseline region filter, shared extraction plus bounded match/fragment/work/output query and aggregate quotas. Single keyword only; no font/AWT boxes, visible ink, OCR/redaction or whole-class/API parity. See docs/INCREMENT-91.md. Earlier bounded APIs remain: Increment58: bounded String[] contained-match adaptation:1..16 whole-Unicode inputs/1024 totalUTF16, preserved duplicates, source/code then input index then nonoverlap offsets; existing per-word source queries/shared budgets plus bounded batch coordination/output, pure pre-source CLI plan validation. No cross-Code/AWT boxes/mutable class/collector order or whole API parity. See docs/INCREMENT-58.md. Increment57: bounded contained-match branch only: single well-formed Unicode keyword, exact Ordinal/non-overlapping complete TextCode matching before half-open all-baseline region filtering, immutable source identity/UTF16/scalar-baseline results; explicit template/Composite scope, KMP and shared region/query/output budgets, Java trim cutoff preserved. No cross-Code/multiple keyword/AWT font rectangle/system lookup/OCR/redaction/full class parity. See docs/INCREMENT-57.md.",
+      "target": "src/Ofdrw.Reader/SourceTextSearch.cs;src/Ofdrw.Reader/SourceKeywordBatch.cs;src/Ofdrw.Reader/SourceSpanSearch.cs;src/Ofdrw.Reader/SourcePageSearch.cs;samples/Ofdrw.Cli/SourcePageSearchCommands.cs",
+      "notes": "Increment142: bounded FindSourceTextOnPages uses pinned ascending distinct page-membership semantics (null/empty all); same-TextCode ordinal nonoverlap only, genuine null region retains hidden/offpage source baselines, originalUTF16/scalar/instance identity. Staged whole query with aggregate match/output admission before allocation,32pages128selectorentries and shared underlying reader search/region/expansion budgets; failed visits/output charges retained. Actual original KeywordExtractor contained-keyword page counts/order match, but AWT boxes and cross-code joining not claimed. Existing region JSON originalSHA retained; real Chinese three/four/seven-page source/edit/merge, template/composite, document alias, failures, local source recovery. docs/SOURCE-PAGE-SEARCH.md. Increment91: bounded cross-TextCode contained-priority/prefix/last-first-UTF16-unit suffix selection, Java-trim skips within a page; immutable per-fragment source identity/local UTF16 offsets/whole-scalar baselines, post-match half-open all-baseline region filter, shared extraction plus bounded match/fragment/work/output query and aggregate quotas. Single keyword only; no font/AWT boxes, visible ink, OCR/redaction or whole-class/API parity. See docs/INCREMENT-91.md. Earlier bounded APIs remain: Increment58: bounded String[] contained-match adaptation:1..16 whole-Unicode inputs/1024 totalUTF16, preserved duplicates, source/code then input index then nonoverlap offsets; existing per-word source queries/shared budgets plus bounded batch coordination/output, pure pre-source CLI plan validation. No cross-Code/AWT boxes/mutable class/collector order or whole API parity. See docs/INCREMENT-58.md. Increment57: bounded contained-match branch only: single well-formed Unicode keyword, exact Ordinal/non-overlapping complete TextCode matching before half-open all-baseline region filtering, immutable source identity/UTF16/scalar-baseline results; explicit template/Composite scope, KMP and shared region/query/output budgets, Java trim cutoff preserved. No cross-Code/multiple keyword/AWT font rectangle/system lookup/OCR/redaction/full class parity. See docs/INCREMENT-57.md.",
       "target_symbols": [
         "FindSourceTextInRegion",
         "SourceTextMatch",
@@ -11577,7 +11577,12 @@
         "ValidateSourceSpanSearchInput",
         "SourceSpanMatch",
         "SourceSpanSearchLimits",
-        "SourceSpanSearchUsage"
+        "SourceSpanSearchUsage",
+        "FindSourceTextOnPages",
+        "ValidateSourcePageSearchInput",
+        "SourcePageSearchLimits",
+        "SourcePageSearchResult",
+        "SourcePageSearchUsage"
       ],
       "evidence": [
         {
@@ -11631,6 +11636,28 @@
         },
         {
           "path": "tests/reference/source_span_consumer/run.py"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SourcePageSearchTests.cs",
+          "test_functions": [
+            "Selection",
+            "Sources",
+            "Boundaries",
+            "Expanded",
+            "Admission",
+            "Aggregate",
+            "Budgets",
+            "Documents"
+          ]
+        },
+        {
+          "path": "tests/reference/page_search_probe.py"
+        },
+        {
+          "path": "tests/reference/SourcePageSearchOracle.java"
+        },
+        {
+          "path": "docs/SOURCE-PAGE-SEARCH.md"
         }
       ],
       "evidence_scope": "Bounded contained and cross-code matching selection with exact source-fragment baselines; no upstream AWT rectangle/font/system lookup or whole-class/API parity."

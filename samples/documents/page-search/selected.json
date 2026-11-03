@@ -1,0 +1,184 @@
+{
+  "Document": 0,
+  "Keyword": "\u6D4B\u8BD5",
+  "Pages": [
+    1,
+    3
+  ],
+  "Matches": [
+    {
+      "PageNumber": 1,
+      "DocumentIndex": 0,
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 0,
+      "ObjectId": {
+        "Value": 11
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Keyword": "\u6D4B\u8BD5",
+      "Utf16Start": 2,
+      "Utf16Length": 2,
+      "Characters": [
+        {
+          "UnicodeScalar": 27979,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 15,
+            "Y": 22
+          }
+        },
+        {
+          "UnicodeScalar": 35797,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 19,
+            "Y": 22
+          }
+        }
+      ]
+    },
+    {
+      "PageNumber": 1,
+      "DocumentIndex": 0,
+      "SourcePath": "Doc_0/Pages/Page_0/Content.xml",
+      "SourceInstance": 0,
+      "ObjectId": {
+        "Value": 11
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Keyword": "\u6D4B\u8BD5",
+      "Utf16Start": 7,
+      "Utf16Length": 2,
+      "Characters": [
+        {
+          "UnicodeScalar": 27979,
+          "Utf16Start": 7,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 35,
+            "Y": 22
+          }
+        },
+        {
+          "UnicodeScalar": 35797,
+          "Utf16Start": 8,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 39,
+            "Y": 22
+          }
+        }
+      ]
+    },
+    {
+      "PageNumber": 3,
+      "DocumentIndex": 0,
+      "SourcePath": "Doc_0/Pages/Page_2/Content.xml",
+      "SourceInstance": 0,
+      "ObjectId": {
+        "Value": 21
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Keyword": "\u6D4B\u8BD5",
+      "Utf16Start": 2,
+      "Utf16Length": 2,
+      "Characters": [
+        {
+          "UnicodeScalar": 27979,
+          "Utf16Start": 2,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 15,
+            "Y": 22
+          }
+        },
+        {
+          "UnicodeScalar": 35797,
+          "Utf16Start": 3,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 19,
+            "Y": 22
+          }
+        }
+      ]
+    },
+    {
+      "PageNumber": 3,
+      "DocumentIndex": 0,
+      "SourcePath": "Doc_0/Pages/Page_2/Content.xml",
+      "SourceInstance": 0,
+      "ObjectId": {
+        "Value": 21
+      },
+      "CodeIndex": 0,
+      "IsTemplate": false,
+      "TemplateInstance": -1,
+      "CompositeOwnerId": null,
+      "CompositeResourceId": null,
+      "Keyword": "\u6D4B\u8BD5",
+      "Utf16Start": 7,
+      "Utf16Length": 2,
+      "Characters": [
+        {
+          "UnicodeScalar": 27979,
+          "Utf16Start": 7,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 35,
+            "Y": 22
+          }
+        },
+        {
+          "UnicodeScalar": 35797,
+          "Utf16Start": 8,
+          "Utf16Length": 1,
+          "Baseline": {
+            "X": 39,
+            "Y": 22
+          }
+        }
+      ]
+    }
+  ],
+  "Scope": "Ascending distinct page membership; same-TextCode source baselines including hidden/off-page values, not glyph boxes/OCR/redaction or cross-code/page joining",
+  "IncludeTemplatesAndComposites": false,
+  "AnnotationsIncluded": false,
+  "SignatureState": "NOT_VERIFIED",
+  "PageSearchUsage": {
+    "Queries": 1,
+    "PageVisits": 2,
+    "Matches": 4,
+    "Work": 20,
+    "ReservedOutputBytes": 3840
+  },
+  "SearchUsage": {
+    "Queries": 2,
+    "Work": 114,
+    "Matches": 4,
+    "ReservedOutputBytes": 3840
+  },
+  "RegionUsage": {
+    "Queries": 2,
+    "Objects": 6,
+    "Codes": 4,
+    "Scalars": 22,
+    "SelectedScalars": 22,
+    "SnapshotCharacters": 822,
+    "Work": 274
+  }
+}

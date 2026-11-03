@@ -27,8 +27,13 @@ public sealed partial class OfdReader
     public IReadOnlyList<SourceTextMatch> FindSourceTextInRegion(int pageNumber, Box region, string keyword,
         int documentIndex = 0, bool includeTemplatesAndComposites = false,
         SourceTextSearchLimits? limits = null, TextRegionLimits? regionLimits = null)
+        =>FindSourceTextCore(pageNumber,region,keyword,documentIndex,includeTemplatesAndComposites,limits,regionLimits,null);
+
+    private IReadOnlyList<SourceTextMatch> FindSourceTextCore(int pageNumber,Box? region,string keyword,
+        int documentIndex,bool includeTemplatesAndComposites,SourceTextSearchLimits? limits,
+        TextRegionLimits? regionLimits,Action<long,int>? admitMatch)
     {
-        EnsureOpen(); ArgumentNullException.ThrowIfNull(keyword); ValidateTextRegion(region);
+        EnsureOpen(); ArgumentNullException.ThrowIfNull(keyword); if(region is{}frame)ValidateTextRegion(frame);
         var l = limits ?? new();
         if (l.MaxMatches is < 1 or > 1024 || l.MaxWork is < 1 or > 1000000 ||
             l.MaxOutputReservationBytes is < 1 or > 2 * 1024 * 1024)
@@ -91,11 +96,11 @@ public sealed partial class OfdReader
                     var count = ci - first + 1;
                     Charge(count);
                     var inside = true;
-                    for (var j = first; j <= ci; j++)
+                    for (var j = first; region is{}selection&&j <= ci; j++)
                     {
                         var p = hit.Characters[j].Baseline;
-                        if (p.X >= region.X && p.X - region.X < region.Width &&
-                            p.Y >= region.Y && p.Y - region.Y < region.Height) continue;
+                        if (p.X >= selection.X && p.X - selection.X < selection.Width &&
+                            p.Y >= selection.Y && p.Y - selection.Y < selection.Height) continue;
                         inside = false; break;
                     }
                     q = 0; // Upstream advances by the full keyword before any region filter.
@@ -104,6 +109,7 @@ public sealed partial class OfdReader
                     if (matches.Count >= l.MaxMatches || searchMatches >= 200000 ||
                         reservation > l.MaxOutputReservationBytes - output || reservation > 32 * 1024 * 1024 - searchOutput)
                         throw new InvalidDataException("Source search match/output budget exceeded before allocation.");
+                    admitMatch?.Invoke(reservation,count);
                     output += reservation; searchOutput += reservation; searchMatches++;
                     var characters = new TextRegionCharacter[count];
                     for (var j = 0; j < count; j++) characters[j] = hit.Characters[first + j];
