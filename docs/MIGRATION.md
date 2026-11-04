@@ -4,6 +4,8 @@ Current inventory after bounded [explicit glyph batches](GLYPH-BATCHES.md):14 mo
 
 New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends existing Partial OFDDoc/Attachment behavior mappings without promoting another file or module. Actual bounded capabilities, errors and managed differences are documented; these counts are unchanged.
 
+[Annotation edits retaining document context](ANNOTATION-CONTEXT.md) preserve supported existing bookmarks/outlines and passive attachment parts while changing supported notes. Mutable-part attachment aliases refuse; object links, opaque custom tags and signed/restricted bases remain outside this editor. This extends an existing Partial behavior mapping without changing the counts.
+
 [Final page-count margin text](TOTAL-PAGE-TEXT.md) now supports `{pages}` after one body pagination pass using bounded Background templates. This extends the already Partial VPageHandler/OFDDoc adaptations without claiming complete callback/layout parity; inventory counts stay unchanged.
 
 [Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. The subsequent [output-ordinal cluster-position fix](GLYPH-CLUSTER-POSITIONS.md) repairs a confirmed legacy count-changing-cluster display defect. General many-to-many shaping remains unfinished; all unrelated old visual gates remain unchanged. No mapping or module promotion for the position fix.

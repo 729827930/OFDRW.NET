@@ -218,7 +218,7 @@ public static class OfdMerger
         {
             try
             {
-                PreflightRoot(reader);var c=new Context(reader,0);PreflightDocument(c,true);
+                PreflightRoot(reader);var c=new Context(reader,0);PreflightDocument(c,true,true,true);
                 if(c.Document.Pages.Count>limits.MaxPages||c.Document.Templates.Count>limits.MaxTemplates)throw new InvalidDataException("Annotation base page/template limit exceeded.");
                 foreach(var t in c.Document.Templates){if(reader.GetTemplate(t.Id).Links.Count>0)throw new NotSupportedException("Leaf annotation editing of template links is not enabled.");Template(c,t.Id);}
                 for(var i=1;i<=c.Document.Pages.Count;i++){if(reader.GetPage(i).Links.Count>0)throw new NotSupportedException("Leaf annotation editing of object links is not enabled; use the link/page editors.");_=CopyPage(c,reader.GetPage(i),reader.GetPagePath(i),reader.GetPageResources(i),reader.GetPageArea(i),false);}

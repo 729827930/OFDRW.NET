@@ -8,6 +8,7 @@ using Ofdrw.Reader;
 namespace Ofdrw.Tool;
 
 /// <summary>Dedicated unsigned single-document rectangle/PNG/JPEG/plain text Watermark annotation editor. Body, font and image bytes/IDs remain intact.
+/// Existing document navigation and independent attachment parts are preserved; payload aliases of rewritten/deleted parts refuse.
 /// Removing annotations is not redaction; unreferenced original resources may remain in the package.</summary>
 public sealed class OfdAnnotationEditor
 {
@@ -36,11 +37,14 @@ public sealed class OfdAnnotationEditor
         if(this.limits.MaxParts is <=0 or >10000||this.limits.MaxTotalBytes is <=0 or >128*1024*1024||this.limits.MaxPartBytes is <=0 or >64*1024*1024||this.limits.MaxPages<=0||this.limits.MaxTemplates<=0||this.limits.MaxNodes<=0||this.limits.MaxResources<=0||this.limits.MaxBinaryBytes<=0||this.limits.MaxAnnotations is <1 or >4096||this.limits.MaxAnnotationsPerPage is <1 or >256||this.limits.MaxAnnotationCharacters is <1 or >1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(reader.Root.Documents.Count!=1)throw new NotSupportedException("Annotation editing currently requires exactly one document body.");
         OfdMerger.ValidateAnnotationBase(reader,this.limits);
+        _=reader.GetNavigation();var attachments=reader.GetAttachments();var document=reader.GetDocument();
         definitionParts=reader.GetDefinitionParts().ToHashSet(StringComparer.Ordinal);
+        // An unchanged attachment index is XML, not opaque binary: retain its canonical namespace and charge its nodes.
+        if(document.Attachments is{}attachmentPointer)definitionParts.Add(PackagePath.Resolve(PackagePath.Directory(reader.GetDocumentPath()),attachmentPointer.Trim()));
         void Canonical(string path){using var bytes=new MemoryStream(reader.ReadPart(path),false);if(OfdXml.Load(bytes).Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Annotation editing currently requires canonical 2016 XML parts; legacy namespace rewriting is not supported.");}
         foreach(var path in definitionParts.Append("OFD.xml"))Canonical(path);
         inputResources=definitionParts.SelectMany(p=>reader.ReadXmlPart(p).Root!.DescendantsAndSelf()).Count(e=>e.Attribute("ID")!=null&&e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "Font" or "MultiMedia" or "DrawParam" or "ColorSpace" or "CompositeGraphicUnit");
-        var document=reader.GetDocument();maximum=document.MaxUnitId;foreach(var id in reader.GetDefinitionIds())maximum=Math.Max(maximum,id.Value);
+        maximum=document.MaxUnitId;foreach(var id in reader.GetDefinitionIds())maximum=Math.Max(maximum,id.Value);
         reserved=reader.Parts.ToHashSet(StringComparer.Ordinal);var directory=PackagePath.Directory(reader.GetDocumentPath());var prefix=directory.Length==0?"":directory+"/";
         indexPath=document.Annotations is{}pointer?PackagePath.Resolve(directory,pointer.Trim()):Reserve(prefix+"Annots/OfdrwNet-Annotations.xml");
         if(document.Annotations!=null)originalAnnotationParts.Add(indexPath);
@@ -52,6 +56,8 @@ public sealed class OfdAnnotationEditor
             foreach(var annotation in page.Annotations)foreach(var id in annotation.DefinitionIds)maximum=Math.Max(maximum,id.Value);
         }
         if(document.Annotations!=null)Canonical(indexPath);
+        if(attachments.Any(a=>a.PartPath is{}path&&(path=="OFD.xml"||path==reader.GetDocumentPath()||originalAnnotationParts.Contains(path))))
+            throw new NotSupportedException("Annotation editing cannot preserve an attachment payload aliased to a rewritten or removed document/annotation part.");
         if(pages.Values.Sum(p=>p.Count)>this.limits.MaxAnnotations||pages.Values.Any(p=>p.Count>this.limits.MaxAnnotationsPerPage)||pages.Values.SelectMany(p=>p).Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0))>this.limits.MaxAnnotationCharacters)throw new InvalidDataException("Input annotation count/metadata budget exceeded.");
         inputDefinitionNodes=definitionParts.Append("OFD.xml").Sum(p=>
         {var xml=reader.ReadXmlPart(p);if(p==reader.GetDocumentPath())xml.Root!.Elements(OfdXml.Namespace+"Annotations").Remove();return (long)XmlSnapshot.Measure(xml,1000000,16*1024*1024).Nodes;});
