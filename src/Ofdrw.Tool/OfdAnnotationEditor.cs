@@ -7,7 +7,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-/// <summary>Dedicated unsigned single-document rectangle/PNG/JPEG/plain text Watermark annotation editor. Body, font and image bytes/IDs remain intact.
+/// <summary>Dedicated unsigned single-document rectangle/selected raster/plain text Watermark annotation editor. Body, font and image bytes/IDs remain intact.
 /// Existing document navigation and independent attachment parts are preserved; payload aliases of rewritten/deleted parts refuse.
 /// Removing annotations is not redaction; unreferenced original resources may remain in the package.</summary>
 public sealed class OfdAnnotationEditor
@@ -29,7 +29,7 @@ public sealed class OfdAnnotationEditor
     private readonly Dictionary<string,ImageAsset> imageAssets=new(StringComparer.Ordinal);
     private string? imageResourcePath;
     private readonly long inputBytes,inputBinaryBytes,inputImagePixels,inputDefinitionNodes;
-    private long imageInputWork,imageJpegWork;
+    private long imageInputWork,imageDecodeWork;
     private long work;
     public OfdAnnotationEditor(OfdReader reader,DateOnly modificationDate,MergeLimits? limits=null)
     {
@@ -122,7 +122,7 @@ public sealed class OfdAnnotationEditor
         if(id==null){if(!pages.TryGetValue(page,out var list)){list=[];pages.Add(page,list);indexOrder.Add(page);pagePaths.Add(page,Reserve(PackagePath.Directory(indexPath)+"/OfdrwNet-Page-"+page+".xml"));}list.Add(annotation);}
         else found.List[found.Index]=PreserveGroups(found.Item,annotation);maximum=next;rgbId=cs;return annotation;
     }
-    /// <summary>Add one validated PNG or bounded JPEG Watermark appearance. Encoded bytes are snapshotted; duplicates within this editor share one new resource. The legacy parameter name png is retained for source compatibility.</summary>
+    /// <summary>Add one validated selected PNG/JPEG/BMP/static GIF/TIFF Watermark appearance. Encoded bytes are snapshotted; duplicates within this editor share one new resource. The legacy parameter name png is retained for source compatibility.</summary>
     public OfdId AddImage(int pageNumber,ImageAnnotationDefinition image,ReadOnlySpan<byte> png)
         =>EditImage(pageNumber,null,image,png).Id;
     /// <summary>Replace the complete image definition; empty png retains its existing resource. ReadOnly and kind checks apply.</summary>
@@ -143,19 +143,28 @@ public sealed class OfdAnnotationEditor
                 var encoded=imageAssets.Values.Sum(a=>(long)a.Data.Length);var pixels=inputImagePixels+imageAssets.Values.Sum(a=>(long)a.Width*a.Height);
                 if(encoded+snapshot.Length>32*1024*1024||inputBinaryBytes+encoded+snapshot.Length>limits.MaxBinaryBytes||inputBytes+encoded+snapshot.Length>limits.MaxTotalBytes||pixels>=8*1024*1024)throw new InvalidDataException("Annotation image aggregate byte/pixel budget exceeded.");
                 var format=Ofdrw.Imaging.EncodedImageFormat.Detect(snapshot);var maxPixels=(int)Math.Min(4*1024*1024,8*1024*1024-pixels);int width,height;
-                if(format=="JPEG")
+                if(format=="PNG"){var decoded=Ofdrw.Imaging.PngImage.Decode(snapshot,maxPixels);width=decoded.Width;height=decoded.Height;}
+                else
                 {
-                    var allowance=128*1024*1024-imageJpegWork;if(allowance<=0)throw new InvalidDataException("Annotation JPEG decode work budget exhausted.");
-                    // Failed attempts retain their full reservation; successful duplicates never decode again.
-                    imageJpegWork+=allowance;var decoded=Ofdrw.Imaging.JpegDecoder.Decode(snapshot,new(MaxBytes:16*1024*1024,MaxPixels:maxPixels,MaxCoefficientBytes:32*1024*1024,MaxWork:allowance));imageJpegWork-=allowance-decoded.WorkUnits;width=decoded.Width;height=decoded.Height;
+                    var allowance=128L*1024*1024-imageDecodeWork;if(allowance<=0)throw new InvalidDataException("Annotation raster decode work budget exhausted.");
+                    // One non-PNG pool across codecs. Failures keep their whole reservation;
+                    // successful duplicates reuse the validated immutable asset without decoding.
+                    imageDecodeWork+=allowance;long used;
+                    switch(format)
+                    {
+                        case"JPEG":{var d=Ofdrw.Imaging.JpegDecoder.Decode(snapshot,new(MaxBytes:16*1024*1024,MaxPixels:maxPixels,MaxCoefficientBytes:32*1024*1024,MaxWork:allowance));width=d.Width;height=d.Height;used=d.WorkUnits;break;}
+                        case"BMP":{var d=Ofdrw.Imaging.BmpDecoder.Decode(snapshot,new(MaxBytes:16*1024*1024,MaxPixels:maxPixels,MaxWork:allowance));width=d.Width;height=d.Height;used=d.WorkUnits;break;}
+                        case"GIF":{var d=Ofdrw.Imaging.GifDecoder.Decode(snapshot,new(MaxBytes:16*1024*1024,MaxPixels:maxPixels,MaxWork:allowance));width=d.Width;height=d.Height;used=d.WorkUnits;break;}
+                        case"TIFF":{var d=Ofdrw.Imaging.TiffDecoder.Decode(snapshot,new(MaxBytes:16*1024*1024,MaxPixels:maxPixels,MaxWork:allowance));width=d.Width;height=d.Height;used=d.WorkUnits;break;}
+                        default:throw new NotSupportedException("Image annotation codec is unsupported.");
+                    }
+                    imageDecodeWork-=allowance-used;
                 }
-                else if(format=="PNG"){var decoded=Ofdrw.Imaging.PngImage.Decode(snapshot,maxPixels);width=decoded.Width;height=decoded.Height;}
-                else throw new NotSupportedException("Image annotations support PNG and bounded JPEG only.");
-                var media=new OfdId(checked(++next));asset=new(media,Available(PackagePath.Directory(indexPath)+"/OfdrwNet-Image-"+media+(format=="JPEG"?".jpg":".png")),snapshot,width,height,format);unique=true;
+                var media=new OfdId(checked(++next));asset=new(media,Available(PackagePath.Directory(indexPath)+"/OfdrwNet-Image-"+media+(format switch{"JPEG"=>".jpg","BMP"=>".bmp","GIF"=>".gif","TIFF"=>".tif",_=>".png"})),snapshot,width,height,format);unique=true;
             }
             resource=asset.Id;
         }
-        if(resource==null)throw new ArgumentException("Adding an image annotation requires PNG or JPEG data.");
+        if(resource==null)throw new ArgumentException("Adding an image annotation requires supported encoded raster data.");
         var annotationId=id??new OfdId(checked(++next));var graphic=id!=null?found.Item!.GraphicId:new OfdId(checked(++next));var annotation=ImageAnnotation.Create(annotationId,graphic,resource.Value,image);
         Budget(page,annotation.Metadata,found.Item,adds:id==null,needsRgb:false,newImages:unique?1:0);
         var active=pages.Values.Count(v=>v.Count>0)+(id==null&&(!pages.TryGetValue(page,out var current)||current.Count==0)?1:0);var assets=imageAssets.Count+(unique?1:0);

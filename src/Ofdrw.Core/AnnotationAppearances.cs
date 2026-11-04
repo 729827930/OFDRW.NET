@@ -32,7 +32,7 @@ public abstract class AnnotationAppearance
         =>ReframePage(id,graphicId,boundary,viewport,appearanceVisible,pageTransform);
 }
 
-/// <summary>One PNG or bounded JPEG image filling a Watermark appearance. Rotation is clockwise0/90/180/270; no signature validity is implied.</summary>
+/// <summary>One selected PNG/JPEG/BMP/static GIF/TIFF image filling a Watermark appearance. Rotation is clockwise0/90/180/270; no signature validity is implied.</summary>
 public sealed record ImageAnnotationDefinition(Box Boundary,byte Alpha,string Creator,DateOnly LastModificationDate,
     string? Remark=null,bool Visible=true,bool ReadOnly=true,Box? Viewport=null,bool AppearanceVisible=true,int Rotation=0)
 {

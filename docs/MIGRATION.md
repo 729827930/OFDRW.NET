@@ -191,3 +191,5 @@ Increment173: [reusable bounded radial Path fill parameters](RADIAL-PARAMETERS.m
 Increment174: [SVG filled boundaryless Text clip Areas](SVG-TEXT-CLIPS.md) share positioned glyph definitions/budgets and use geometric whole Text ClipSets, including Composite viewports. Source/Area/conditional-owner transforms and union/intersection are independently checked. Pure Path sets/visible text keep prior bytes. Final1349/0+23published checks; raw-OFD/FontTools SVG two-page0, but Native2070/2152max63 and Cairo721/734max63 strict failures remain, probeexit1. Upstream AWT skips Text clips; no Java/fullvisual/API parity or mapping promotion.
 
 Increment190 adds selected classic opaque RGB555/RGB565 and standard RGB888 BMP masks across existing raster consumers; see [scope and precision](BMP-BITFIELDS.md). No completion promotion or change to JPEG/other strict visual failures.
+
+Increment191 brings existing bounded BMP/static GIF/TIFF codecs into Watermark image annotation reading/editing and display/export with shared failure-accounted work; see [scope](RASTER-ANNOTATIONS.md). Original strict failures remain; no module promotion.

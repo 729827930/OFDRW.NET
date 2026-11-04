@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace Ofdrw.Core;
 
 /// <summary>Transparent ID-bearing PageBlocks around exactly one previously supported
-/// rectangle/PNG/plain-text appearance. This is not a mixed or general appearance renderer.</summary>
+/// rectangle/selected-raster/plain-text appearance. This is not a mixed or general appearance renderer.</summary>
 public sealed class GroupedAnnotation : AnnotationAppearance
 {
     private readonly XElement xml;

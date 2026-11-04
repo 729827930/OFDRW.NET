@@ -1,0 +1,181 @@
+{
+  "ModificationDate": "2026-11-04",
+  "Operations": [
+    {
+      "Action": "add-image",
+      "Page": 1,
+      "Image": 1,
+      "Boundary": [
+        12,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 165,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 0,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 2,
+      "Image": 1,
+      "Boundary": [
+        12,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 255,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 90,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 1,
+      "Image": 2,
+      "Boundary": [
+        32,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 165,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 90,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 2,
+      "Image": 2,
+      "Boundary": [
+        32,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 255,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 180,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 1,
+      "Image": 3,
+      "Boundary": [
+        52,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 165,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 180,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 2,
+      "Image": 3,
+      "Boundary": [
+        52,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 255,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 270,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 1,
+      "Image": 4,
+      "Boundary": [
+        72,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 165,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 270,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    },
+    {
+      "Action": "add-image",
+      "Page": 2,
+      "Image": 4,
+      "Boundary": [
+        72,
+        24,
+        18,
+        24
+      ],
+      "Alpha": 255,
+      "Creator": "owned",
+      "LastModDate": "2026-11-04",
+      "ReadOnly": false,
+      "Rotation": 0,
+      "Viewport": [
+        15,
+        25,
+        75,
+        25
+      ]
+    }
+  ]
+}
