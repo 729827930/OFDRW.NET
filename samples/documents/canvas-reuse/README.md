@@ -26,3 +26,5 @@ API及限制见[画布复用](../../../docs/CANVAS-REUSE.md)。画布Boundary、
 [COPYRIGHT](../../../tests/Ofdrw.Tests/Fixtures/LicensedFonts/COPYRIGHT.txt)和
 [provenance](../../../tests/Ofdrw.Tests/Fixtures/LicensedFonts/provenance.json)。
 replay.json保存输入、字体和OFD/PDF/PNG实际SHA，不复制额外字体。
+
+第149批仅完全不透明可见字形的PDF表示兼容修复后，当前转换原字节参照为canvas-149.pdf；原canvas.pdf及OFD/PNG保持原字节，原失败记录未改。replay.json分别记录两版。非不透明文字、描边和搜索层不改；不是全视觉通过。

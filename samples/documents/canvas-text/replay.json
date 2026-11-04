@@ -19,6 +19,11 @@
       "path": "preview.png",
       "bytes": 8194,
       "sha256": "396bec03d419d5f7cb7b66b2025d0e527493b0e412b43db985f25723aeab9a60"
+    },
+    {
+      "path": "canvas-149.pdf",
+      "bytes": 75889,
+      "sha256": "133c846f9f5a03524fe962428f218e75a480d27f0069a0db60f48b97ebe0b7e3"
     }
   ],
   "font": {
@@ -29,5 +34,8 @@
   "fixedDate": "2026-11-03",
   "CairoZeroTolerancePassed": false,
   "CairoDifferenceChannels": 2234,
-  "CairoMax": 148
+  "CairoMax": 148,
+  "currentPdf": "canvas-149.pdf",
+  "originalPDFFrozenAndRetained": "canvas.pdf",
+  "currentCairoBodyVersusCompositeZeroTolerancePassed": true
 }

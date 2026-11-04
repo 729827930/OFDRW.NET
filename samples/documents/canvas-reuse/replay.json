@@ -20,6 +20,11 @@
       "path": "preview.png",
       "bytes": 3289,
       "sha256": "f91d5b228bcbc640e14f9b54f7714d429ad06ea21d6ca4bfca9e57a82adf2b74"
+    },
+    {
+      "path": "canvas-149.pdf",
+      "bytes": 51843,
+      "sha256": "85257f438ac4301840601bb513f0ee41b8c64cb0cb01a7351e52d58c3d9a2cd9"
     }
   ],
   "font": {
@@ -31,5 +36,7 @@
   "fontCopyright": "tests/Ofdrw.Tests/Fixtures/LicensedFonts/COPYRIGHT.txt",
   "fontProvenance": "tests/Ofdrw.Tests/Fixtures/LicensedFonts/provenance.json",
   "contentSource": "Self-generated2x2 RGBA and original canvas plan; embedded reduced test font under its own OFL/copyright; repository MIT and actual Apache-source NOTICE remain separate.",
-  "fullVisualAcceptancePassed": false
+  "fullVisualAcceptancePassed": false,
+  "currentPdf": "canvas-149.pdf",
+  "originalPDFFrozenAndRetained": "canvas.pdf"
 }

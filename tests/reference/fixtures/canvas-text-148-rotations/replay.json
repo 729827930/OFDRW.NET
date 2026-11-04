@@ -1,0 +1,47 @@
+{
+  "oldExporterSourceCommit": "6338ec6307f7494aac97d6364a7d96ec4187241d",
+  "oldPublicationInventorySHA256": "48c74c0c281f4d4af06be6037eb83c80184d5d7f72f0fedf2234d1e5fa0de010",
+  "sourceBundleSHA256": "db7b2e81b8fe4d0daa598df1bc0d77d0981ce4daebb5978346c0f2d8fc544ae6",
+  "modificationDate": "2026-11-04",
+  "rows": [
+    {
+      "angle": 90,
+      "ofd": {
+        "path": "rotate-90.ofd",
+        "bytes": 51952,
+        "sha256": "59213395a3351fb657d250dca2e37d8c6443a28a9879ad2070dfa95924f9a4d6"
+      },
+      "oldPDF": {
+        "path": "original-90.pdf",
+        "bytes": 42235,
+        "sha256": "3c89cee4f1a0d08b89f4cad936ad765b3213ec496a04ea6d186ebef649c9d2da"
+      }
+    },
+    {
+      "angle": 180,
+      "ofd": {
+        "path": "rotate-180.ofd",
+        "bytes": 51953,
+        "sha256": "2661b8a20e6b732d53a7dc72c42cd33fb1f209ca963a10a515bb4503b9fd956d"
+      },
+      "oldPDF": {
+        "path": "original-180.pdf",
+        "bytes": 42249,
+        "sha256": "963c854b6dd7282679e2e97341ca31cde9941d3524b527b60ca16a6cb3401fec"
+      }
+    },
+    {
+      "angle": 270,
+      "ofd": {
+        "path": "rotate-270.ofd",
+        "bytes": 51953,
+        "sha256": "7269b3691caa347db04a7bc9031f167625fe0e7296981c65452e29679a3ac8dd"
+      },
+      "oldPDF": {
+        "path": "original-270.pdf",
+        "bytes": 42229,
+        "sha256": "8c4e29ba2067e852f47e84356cb138743d8579c4dd3a27cc5cb0634b8b5bba4c"
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
     private readonly Dictionary<(SfntFont,ushort),GlyphOutline> outlines=[];
     private sealed record GlyphProgram(int Id,double Width,double XMin,double YMin,double XMax,double YMax);
     private readonly Dictionary<(SfntFont,ushort),GlyphProgram> programs=[];
-    private readonly Dictionary<(SfntFont,ushort),(string Name,int Id)> outlineForms=[];
+    private readonly Dictionary<(SfntFont,ushort,bool),(string Name,int Id)> outlineForms=[];
     private readonly Dictionary<(SfntFont,ushort,string),(FontGroup Group,int Code)> codes=[];
     private readonly List<FontGroup> groups=[];
     private readonly Dictionary<(SfntFont Font,ushort Glyph,string Text,int Direction,double Scale),(FontGroup Group,int Code)> orientedCodes=[];
@@ -206,15 +206,23 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
         group.Chars.Add((program.Id,glyph.Text,program.Width));group.XMin=Math.Min(group.XMin,program.XMin);group.XMax=Math.Max(group.XMax,program.XMax);group.YMin=Math.Min(group.YMin,program.YMin);group.YMax=Math.Max(group.YMax,program.YMax);
         var code=group.Chars.Count;readingCodes.Add(key,(group,code));return(group.Name,code);
     }
-    internal string? OutlineForm(SfntFont font,PdfPlacedGlyph glyph)
+    internal string? OutlineForm(SfntFont font,PdfPlacedGlyph glyph,bool opaque)
     {
         // Register first: shared metrics/Unicode font and conservative per-glyph bounds.
         _=Register(font,glyph);var outline=Outline(font,glyph.Id);if(outline.Commands.Count==0)return null;
-        if(outlineForms.TryGetValue((font,glyph.Id),out var old))return old.Name;
+        if(outlineForms.TryGetValue((font,glyph.Id,opaque),out var old))return old.Name;
+        if(outlineForms.Count>=4096)throw new InvalidDataException("PDF visible glyph form-variant limit4096 exceeded.");
         var p=programs[(font,glyph.Id)];var body=new StringBuilder();
         PdfExporter.AppendPath(body,new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray()))));body.AppendLine("f");charge(outline.Commands.Count*8L+body.Length);
-        var name="Glyph"+(outlineForms.Count+1);var id=file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [{PdfFile.Number(p.XMin)} {PdfFile.Number(p.YMin)} {PdfFile.Number(p.XMax)} {PdfFile.Number(p.YMax)}] /Resources << >>",body.ToString());
-        outlineForms.Add((font,glyph.Id),(name,id));return name;
+        // Keep one compound fill per glyph and all original clips/coordinates. An
+        // isolated opaque glyph avoids mask-dependent Form edge sampling in Cairo.
+        // Nonopaque paints retain their old path: an extra group changes backend
+        // RGB quantization. This is not run/group opacity or a whole-text surface.
+        var group=opaque?" /Group << /S /Transparency /CS /DeviceRGB /I true /K false >>":"";
+        var dictionary=$"/Type /XObject /Subtype /Form /FormType 1 /BBox [{PdfFile.Number(p.XMin)} {PdfFile.Number(p.YMin)} {PdfFile.Number(p.XMax)} {PdfFile.Number(p.YMax)}] /Resources << >>{group}";
+        charge(dictionary.Length);
+        var name="Glyph"+(outlineForms.Count+1);var id=file.Stream(dictionary,body.ToString());
+        outlineForms.Add((font,glyph.Id,opaque),(name,id));return name;
     }
     internal void Finish()
     {

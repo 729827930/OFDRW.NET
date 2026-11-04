@@ -22,3 +22,5 @@ PDF后端严格零差仍有失败，预览不能代替所有阅读器验收。�
 [COPYRIGHT](../../../tests/Ofdrw.Tests/Fixtures/LicensedFonts/COPYRIGHT.txt)及
 [provenance](../../../tests/Ofdrw.Tests/Fixtures/LicensedFonts/provenance.json)保留。
 replay.json绑定实际输入、字体及输出SHA，不复制额外字体文件。
+
+第149批仅完全不透明可见字形的PDF表示兼容修复后，当前转换原字节参照为canvas-149.pdf；原canvas.pdf及OFD/PNG保持原字节，原失败记录未改。replay.json分别记录两版。非不透明文字、描边和搜索层不改；不是全视觉通过。

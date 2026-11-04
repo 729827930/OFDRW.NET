@@ -72,7 +72,7 @@ def run(pub,out,smoke,java_root):
         b=(sample/row['path']).read_bytes();assert len(b)==row['bytes']and hashlib.sha256(b).hexdigest()==row['sha256']
     row=replay['font'];b=(root/row['path']).read_bytes();assert len(b)==row['bytes']and hashlib.sha256(b).hexdigest()==row['sha256']
     call('sample',['create-image-canvas',out/'sample.ofd',sample/'source.png',sample/'plan.json',font]);assert(out/'sample.ofd').read_bytes()==(sample/'canvas.ofd').read_bytes()
-    call('sample-pdf',['convert-pdf',out/'sample.ofd',out/'sample.pdf']);assert(out/'sample.pdf').read_bytes()==(sample/'canvas.pdf').read_bytes()
+    call('sample-pdf',['convert-pdf',out/'sample.ofd',out/'sample.pdf']);assert(out/'sample.pdf').read_bytes()==(sample/replay.get('currentPdf','canvas.pdf')).read_bytes()
     call('sample-preview',['render',out/'sample.ofd',1,400,360,out/'sample.png']);assert(out/'sample.png').read_bytes()==(sample/'preview.png').read_bytes()
     java=None
     if not smoke:

@@ -263,7 +263,7 @@ public static class PdfExporter
                             AppendPath(output,glyphData,glyphMatrix);output.AppendLine("S");
                             if(textFill){AppendPath(output,glyphData,glyphMatrix);output.AppendLine("f");}
                         }
-                        else if(fonts.OutlineForm(run.Font,glyph)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
+                        else if(fonts.OutlineForm(run.Font,glyph,fillAlpha==OpacityMath.ProductScale)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
                     }
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()

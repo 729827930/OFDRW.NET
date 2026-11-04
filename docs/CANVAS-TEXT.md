@@ -56,12 +56,14 @@ pypdf核Unicode与真实PDF结构。CLI `create-text-canvas new.ofd licensed-cjk
 生成[真实中英文两页样例](../samples/documents/canvas-text/README.md)，再实际2→3→5
 页旋转、复制、合并；已有输出、错误字体/图片/参数拒绝。
 
-原生与Splash的正文/模板表示零差。新增Cairo同后端仍失败2234通道/max148，
-零门槛未改。保留原OFD/PDF及严格探针，`--strict-visual`保存完整报告后退出1；
-普通探针的passed只指有界功能/结构，smoke只实跑原生并继承未过Cairo结论。
-精确保留非内容PDF对象的控制中，内联可见Glyph Form后差异降为244/62但仍未零；
-清空搜索CharProc不改变相应像素。首个pypdf重写控制发生数值舍入，已排除因果
-证据；未据此改运行时或宣称后端缺陷，根因未定。
+第148版原PDF的Cairo正文/模板比较为2234通道/max148，原文件及失败记录保留。
+第149版PDF导出对完全不透明的可见填充字形逐字形隔离，当前同一OFD两页的
+Native/Cairo/Splash表示均零差，严格表示探针退出0；这不是全视觉验收通过。
+非不透明字形、描边与搜索层不改。限制与原始/独立PDF控制见
+[不透明字形兼容修复](PDF-GLYPH-ISOLATION.md)。
+
+旧内联控制只能降至244/62且未零，清空搜索CharProc不改变像素；未据此修改
+路径、BBox、坐标或裁剪。修复仅针对已测PDF表示，未证明Cairo内部唯一原因。
 
 原透明裁剪Java9/max255、四个跨后端全页失败及全部旧视觉门槛继续保留。
 签名NOT_VERIFIED不是验签；复杂整形/密码学签章未完，Windows/macOS、GUI/HTML、
