@@ -20,7 +20,8 @@ public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool
 /// Fill/Stroke retain it. This is not HTML Canvas path semantics or the full Java API.
 /// Every paint has the fixed viewport Boundary; content/stroke outside it is clipped.
 /// Clip captures a straight NonZero polygon in canvas coordinates and replaces the
-/// previous clip. PNG images have a separate bounded source-pixel crop API; no fonts, curved clips, gradients, patterns or hairlines.</summary>
+/// previous clip. PNG images and explicit-font horizontal text have separate bounded APIs;
+/// no automatic font fallback, complex shaping, curved clips, gradients, patterns or hairlines.</summary>
 public sealed partial class VectorCanvas
 {
     private sealed class State
@@ -165,21 +166,21 @@ public sealed partial class VectorCanvas
     {
         if(path==null||path.Count==0)return;
         var count=path.Count+(state.ClipPath?.Commands.Count??0);
-        if(path.Count>limits.MaxPathCommands||paints.Count+imagePaints.Count>=limits.MaxPaints||count>limits.MaxStoredPaintCommands-storedCommands||state.Dash.Count>limits.MaxStoredDashValues-storedDashValues)throw new InvalidDataException("Canvas paint/path/dash storage bound exceeded.");
+        if(path.Count>limits.MaxPathCommands||drawingOrder.Count>=limits.MaxPaints||count>limits.MaxStoredPaintCommands-storedCommands||state.Dash.Count>limits.MaxStoredDashValues-storedDashValues)throw new InvalidDataException("Canvas paint/path/dash storage bound exceeded.");
         Charge(2L*count+state.Dash.Count);
         foreach(var c in path)
             for(var i=0;i+1<c.Operands.Count;i+=2)
             {Charge(1);var point=state.Transform.Transform(new(c.Operands[i],c.Operands[i+1]));Coordinate(point.X);Coordinate(point.Y);}
         var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha,Clips:state.Clip)
             {Cap=state.Cap.ToString(),Join=state.Join.ToString(),DashPattern=state.Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(state.Dash.ToArray()),DashOffset=state.DashOffset,MiterLimit=state.MiterLimit};
-        drawingOrder.Add((false,paints.Count));paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;storedDashValues+=state.Dash.Count;
+        drawingOrder.Add((PaintKind.Path,paints.Count));paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;storedDashValues+=state.Dash.Count;
     }
     public VectorCanvas Fill(bool evenOdd=false){Begin();Paint(state.Path,false,evenOdd);return this;}
     public VectorCanvas Stroke(){Begin();Paint(state.Path,true);return this;}
     public VectorCanvas FillRect(double x,double y,double width,double height){Begin();Paint(Rectangle(x,y,width,height),false);return this;}
     public VectorCanvas StrokeRect(double x,double y,double width,double height){Begin();Paint(Rectangle(x,y,width,height),true);return this;}
     private IReadOnlyList<CanvasPathPaint> Snapshot(){Charge(paints.Count);return Array.AsReadOnly(paints.ToArray());}
-    public IReadOnlyList<CanvasPathPaint> Build(){Begin();if(imagePaints.Count!=0)throw new NotSupportedException("Path-only Build cannot represent image paints; use BuildDrawing or DrawTo.");return Snapshot();}
+    public IReadOnlyList<CanvasPathPaint> Build(){Begin();if(imagePaints.Count!=0||textPaints.Count!=0)throw new NotSupportedException("Path-only Build cannot represent image/text paints; use BuildDrawing or DrawTo.");return Snapshot();}
     private void ReserveNumberSpelling(double value,ref long characters)
     {Charge(1);var length=OfdXml.Number(value).Length;Charge(length);characters+=length+1;}
     private void ReservePathSpelling(PathData path,ref long characters)
@@ -211,7 +212,7 @@ public sealed partial class VectorCanvas
     /// Existing writer allocator may consume ID gaps on failure; no partial block is attached.</summary>
     public VectorCanvas DrawTo(FixedPageBuilder page)
     {
-        Begin();ArgumentNullException.ThrowIfNull(page);if(imagePaints.Count!=0)return DrawMixedTo(content=>page.AddBlock(content));var items=Snapshot();
+        Begin();ArgumentNullException.ThrowIfNull(page);if(imagePaints.Count!=0||textPaints.Count!=0)return DrawMixedTo(content=>page.AddBlock(content));var items=Snapshot();
         ReserveWriterAppend(items);
         if(items.Count>0)page.AddBlock(block=>{foreach(var p in items)block.AddPath(p.Path,p.Boundary,p.Stroke,p.Fill,p.StrokeColor,p.FillColor,p.Style,p.EvenOdd);});return this;
     }

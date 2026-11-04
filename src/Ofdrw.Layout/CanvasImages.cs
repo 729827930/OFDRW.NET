@@ -22,20 +22,23 @@ public sealed class CanvasImagePaint
         =>(Boundary,Destination,SourcePixels,Style,Bytes,ClipPath)=(boundary,destination,source,style,bytes,clip);
     public byte[] GetPngBytes()=>(byte[])Bytes.Clone();
 }
-/// <summary>Exactly one immutable path/image snapshot, in actual paint order.</summary>
+/// <summary>Exactly one immutable path/image/text snapshot, in actual paint order.</summary>
 public sealed class CanvasDrawingPaint
 {
     public CanvasPathPaint? Path {get;}
     public CanvasImagePaint? Image {get;}
+    public CanvasTextPaint? Text {get;}
     internal CanvasDrawingPaint(CanvasPathPaint path)=>Path=path;
     internal CanvasDrawingPaint(CanvasImagePaint image)=>Image=image;
+    internal CanvasDrawingPaint(CanvasTextPaint text)=>Text=text;
 }
 
 public sealed partial class VectorCanvas
 {
     private readonly CanvasImageLimits imageLimits=new();
     private readonly List<CanvasImagePaint> imagePaints=[];
-    private readonly List<(bool Image,int Index)> drawingOrder=[];
+    private enum PaintKind { Path,Image,Text }
+    private readonly List<(PaintKind Kind,int Index)> drawingOrder=[];
     private int imageAttempts;
     private long imageInputs,imageSources,imageCrops,imageStored,imageWork;
     public CanvasImageUsage ImageUsage=>new(imageAttempts,imagePaints.Count,imageInputs,imageSources,imageCrops,imageStored,imageWork);
@@ -66,7 +69,7 @@ public sealed partial class VectorCanvas
         var matrix=new AffineMatrix(destination.Width,0,0,destination.Height,destination.X,destination.Y).Then(state.Transform);CheckMatrix(matrix);
         foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var t=matrix.Transform(p);Coordinate(t.X);Coordinate(t.Y);}
         var clips=state.ClipPath?.Commands.Count??0;
-        if(paints.Count+imagePaints.Count>=limits.MaxPaints||clips>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas mixed paint/clip storage bound exceeded.");
+        if(drawingOrder.Count>=limits.MaxPaints||clips>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas mixed paint/clip storage bound exceeded.");
         var sourcePixels=(long)image.PixelWidth*image.PixelHeight;var cropPixels=(long)source.Width*source.Height;
         if(imageAttempts>=imageLimits.MaxDecodeAttempts||image.Bytes.Length>imageLimits.MaxInputBytes-imageInputs||sourcePixels>imageLimits.MaxSourcePixels-imageSources||cropPixels>imageLimits.MaxCropPixels-imageCrops)throw new InvalidDataException("Canvas image attempt/input/pixel budget exceeded before decode.");
         Charge(2L*clips+1);ImageCharge(image.Bytes.Length+sourcePixels*4+cropPixels*8);
@@ -77,12 +80,12 @@ public sealed partial class VectorCanvas
         if(encoded.Length>imageLimits.MaxStoredBytes-imageStored)throw new InvalidDataException("Canvas stored image byte budget exceeded.");
         var style=new GraphicStyle(Transform:matrix,Alpha:state.Alpha,Clips:state.Clip);
         var paint=new CanvasImagePaint(viewport,destination,source,style,encoded,state.ClipPath);
-        drawingOrder.Add((true,imagePaints.Count));imagePaints.Add(paint);imageStored+=encoded.Length;storedCommands+=clips;return this;
+        drawingOrder.Add((PaintKind.Image,imagePaints.Count));imagePaints.Add(paint);imageStored+=encoded.Length;storedCommands+=clips;return this;
     }
     public IReadOnlyList<CanvasDrawingPaint> BuildDrawing()
     {
         Begin();Charge(drawingOrder.Count);var items=new List<CanvasDrawingPaint>(drawingOrder.Count);
-        foreach(var entry in drawingOrder)items.Add(entry.Image?new CanvasDrawingPaint(imagePaints[entry.Index]):new CanvasDrawingPaint(paints[entry.Index]));
+        foreach(var entry in drawingOrder)items.Add(entry.Kind switch{PaintKind.Image=>new CanvasDrawingPaint(imagePaints[entry.Index]),PaintKind.Text=>new CanvasDrawingPaint(textPaints[entry.Index]),_=>new CanvasDrawingPaint(paints[entry.Index])});
         return items.AsReadOnly();
     }
     /// <summary>Append one detached ordered group inside an existing structural block.
@@ -112,13 +115,21 @@ public sealed partial class VectorCanvas
             if(image.ClipPath is{}clip){characters+=512;ReservePathSpelling(clip,ref characters);}
             Charge(8*characters);ImageCharge(image.Bytes.Length);
         }
+        ReserveTextWriterAppend();
         // The writer's detached block commits ordered leaves together. Resource IDs and
         // unlinked binary registrations may remain after exceptional writer failure.
         if(drawingOrder.Count==0)return this;
         append(block=>
         {
+            var fontIds=new Dictionary<CanvasFontAsset,OfdId>();
             foreach(var entry in drawingOrder)
-                if(entry.Image){var p=imagePaints[entry.Index];block.AddEncodedImage(p.Bytes,"PNG",p.Boundary,p.Style);}
+                if(entry.Kind==PaintKind.Image){var p=imagePaints[entry.Index];block.AddEncodedImage(p.Bytes,"PNG",p.Boundary,p.Style);}
+                else if(entry.Kind==PaintKind.Text)
+                {
+                    var p=textPaints[entry.Index];
+                    if(!fontIds.TryGetValue(p.Font,out var id)){id=block.RegisterEmbeddedFont(p.Font.Name,p.Font.Bytes);fontIds.Add(p.Font,id);}
+                    block.AddPositionedText(p.Value,p.Boundary,id,p.Size,p.Origin,p.DeltaX,p.DeltaY,style:p.Style);
+                }
                 else{var p=paints[entry.Index];block.AddPath(p.Path,p.Boundary,p.Stroke,p.Fill,p.StrokeColor,p.FillColor,p.Style,p.EvenOdd);}
         });return this;
     }

@@ -1,0 +1,128 @@
+using System.Buffers;
+using System.Globalization;
+using System.Text;
+using System.Xml;
+using Ofdrw.Core;
+using Ofdrw.Font;
+
+namespace Ofdrw.Layout;
+
+/// <summary>Immutable caller-selected standalone SFNT. No paths, collection selection,
+/// font discovery or fallback. Metrics/cmap and embedding flags are checked, not every
+/// outline or caller license. Construction costs precede any canvas usage counters.</summary>
+public sealed class CanvasFontAsset
+{
+    public string Name {get;}
+    public int ByteLength=>Bytes.Length;
+    internal readonly byte[] Bytes;
+    internal readonly SfntFont Metrics;
+    public CanvasFontAsset(string name,ReadOnlySpan<byte> encoded)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if(name.Length>128)throw new ArgumentException("Canvas font name exceeds128UTF16 units.",nameof(name));
+        XmlConvert.VerifyXmlChars(name);
+        if(encoded.Length>16*1024*1024)throw new InvalidDataException("Canvas font asset exceeds16MiB.");
+        Bytes=encoded.ToArray();Metrics=SfntFont.Load(Bytes,new(MaxBytes:16*1024*1024));
+        if(!Metrics.CanEmbedOutlines)throw new NotSupportedException("Canvas font needs permitted embedding flags and caller asset rights.");
+        Name=name;
+    }
+    public byte[] GetFontBytes()=>(byte[])Bytes.Clone();
+}
+public sealed record CanvasTextLimits(int MaxAttempts=128,int MaxScalars=4096,int MaxInputUtf16=8192,
+    int MaxFonts=8,int MaxStoredFontBytes=16*1024*1024,long MaxWork=32*1024*1024);
+public sealed record CanvasTextUsage(int Attempts,int PaintedTexts,int InputUtf16,int Scalars,int Fonts,long StoredFontBytes,long Work);
+public sealed class CanvasTextPaint
+{
+    public string Value {get;}
+    public CanvasFontAsset Font {get;}
+    public double Size {get;}
+    public Point Origin {get;}
+    /// <summary>Sum of horizontal font advances, including the final glyph; not visible ink bounds.</summary>
+    public double Advance {get;}
+    public Box Boundary {get;}
+    public GraphicStyle Style {get;}
+    public IReadOnlyList<double> DeltaX {get;}
+    public IReadOnlyList<double> DeltaY {get;}
+    internal readonly PathData? ClipPath;
+    internal CanvasTextPaint(string value,CanvasFontAsset font,double size,Point origin,double advance,
+        Box boundary,GraphicStyle style,double[] dx,PathData? clip)
+    {
+        Value=value;Font=font;Size=size;Origin=origin;Advance=advance;Boundary=boundary;Style=style;
+        DeltaX=Array.AsReadOnly(dx);DeltaY=Array.AsReadOnly(new double[dx.Length]);ClipPath=clip;
+    }
+}
+
+public sealed partial class VectorCanvas
+{
+    private readonly CanvasTextLimits textLimits=new();
+    private readonly List<CanvasTextPaint> textPaints=[];
+    private readonly HashSet<CanvasFontAsset> textFonts=[];
+    private int textAttempts,textInput,textScalars;
+    private long textFontBytes,textWork;
+    public CanvasTextUsage TextUsage=>new(textAttempts,textPaints.Count,textInput,textScalars,textFonts.Count,textFontBytes,textWork);
+    /// <summary>Explicit fourth argument preserves the old three-argument image-limit constructor,
+    /// including its null-call source compatibility.</summary>
+    public VectorCanvas(Box viewport,VectorCanvasLimits? limits,CanvasImageLimits imageLimits,CanvasTextLimits textLimits):this(viewport,limits,imageLimits)
+    {
+        ArgumentNullException.ThrowIfNull(textLimits);
+        if(textLimits.MaxAttempts is<1 or>128||textLimits.MaxScalars is<1 or>4096||textLimits.MaxInputUtf16 is<1 or>8192||
+            textLimits.MaxFonts is<1 or>8||textLimits.MaxStoredFontBytes is<1 or>16*1024*1024||textLimits.MaxWork is<1 or>32*1024*1024)throw new ArgumentOutOfRangeException(nameof(textLimits));
+        this.textLimits=textLimits;
+    }
+    private void TextCharge(long count)
+    {if(count<0||count>textLimits.MaxWork-textWork)throw new InvalidDataException("Canvas text work budget exceeded.");textWork+=count;}
+    /// <summary>Horizontal, left-aligned unshaped printable Latin/Han at an explicit baseline.
+    /// Font advances are measured, with no kerning, ligatures, wrapping, maximum-width scaling,
+    /// vertical directions or synthesized face. Capture current Fill/Alpha/CTM/Clip; leave path
+    /// construction unchanged. All Java-trim-empty text is a charged no-op.</summary>
+    public VectorCanvas FillText(string text,CanvasFontAsset font,double size,double x,double y)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(text);ArgumentNullException.ThrowIfNull(font);
+        Coordinate(x);Coordinate(y);if(!double.IsFinite(size)||size is<.1 or>100)throw new ArgumentOutOfRangeException(nameof(size));
+        if(text.Length>4096)throw new InvalidDataException("One canvas text exceeds4096UTF16 units.");
+        if(textAttempts>=textLimits.MaxAttempts)throw new InvalidDataException("Canvas text attempt budget exceeded.");textAttempts++;
+        if(text.Length>textLimits.MaxInputUtf16-textInput)throw new InvalidDataException("Canvas text input budget exceeded.");
+        TextCharge(text.Length);textInput+=text.Length;
+        if(text.All(c=>c<=0x20))return this;
+        var clips=state.ClipPath?.Commands.Count??0;
+        if(drawingOrder.Count>=limits.MaxPaints||clips>limits.MaxStoredPaintCommands-storedCommands)throw new InvalidDataException("Canvas mixed paint/clip storage bound exceeded.");
+        var newFont=!textFonts.Contains(font);
+        if(newFont&&(textFonts.Count>=textLimits.MaxFonts||font.ByteLength>textLimits.MaxStoredFontBytes-textFontBytes))throw new InvalidDataException("Canvas distinct font storage budget exceeded.");
+        var remaining=text.AsSpan();var advances=new List<double>();var width=0d;var pen=x;
+        while(!remaining.IsEmpty)
+        {
+            TextCharge(8);
+            if(Rune.DecodeFromUtf16(remaining,out var rune,out var consumed)!=OperationStatus.Done)throw new ArgumentException("Canvas text contains invalid UTF16.",nameof(text));
+            remaining=remaining[consumed..];var cp=rune.Value;var category=Rune.GetUnicodeCategory(rune);
+            if(!(cp is>=0x20 and<=0x24f or>=0x3000 and<=0x303f or>=0x3400 and<=0x9fff or>=0xff01 and<=0xff60 or>=0xffe0 and<=0xffe6 or>=0x20000 and<=0x323af)||
+                category is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format or UnicodeCategory.Control)
+                throw new NotSupportedException("Canvas text supports plain printable Latin/Han; shaping, marks and BiDi are unsupported.");
+            if(textScalars>=textLimits.MaxScalars)throw new InvalidDataException("Canvas text scalar budget exceeded.");textScalars++;
+            var glyph=font.Metrics.GetGlyphId(cp);if(glyph==0)throw new NotSupportedException($"Canvas font has no glyph for U+{cp:X}.");
+            var advance=font.Metrics.GetGlyphMetrics(glyph).AdvanceWidth/(double)font.Metrics.UnitsPerEm*size;
+            Coordinate(pen);var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);
+            width+=advance;pen+=advance;Coordinate(width);Coordinate(pen);advances.Add(advance);
+        }
+        Charge(2L*clips+1);TextCharge(advances.Count);
+        var style=new GraphicStyle(Transform:state.Transform,LineWidth:0,Alpha:state.Alpha,Clips:state.Clip,
+            FillColor:new OfdColor([state.Fill.Red,state.Fill.Green,state.Fill.Blue],alpha:state.Fill.Alpha));
+        var paint=new CanvasTextPaint(text,font,size,new(x,y),width,viewport,style,advances.Take(advances.Count-1).ToArray(),state.ClipPath);
+        drawingOrder.Add((PaintKind.Text,textPaints.Count));textPaints.Add(paint);storedCommands+=clips;
+        if(newFont){textFonts.Add(font);textFontBytes+=font.ByteLength;}return this;
+    }
+    private void ReserveTextWriterAppend()
+    {
+        var fonts=new HashSet<CanvasFontAsset>();
+        foreach(var text in textPaints)
+        {
+            long characters=1536+text.Value.Length*6L;var m=text.Style.Transform!.Value;
+            foreach(var n in new[]{viewport.X,viewport.Y,viewport.Width,viewport.Height,m.A,m.B,m.C,m.D,m.E,m.F,text.Size,text.Origin.X,text.Origin.Y})ReserveNumberSpelling(n,ref characters);
+            foreach(var n in text.DeltaX)ReserveNumberSpelling(n,ref characters);
+            characters+=2L*text.DeltaY.Count;
+            if(text.ClipPath is{}clip){characters+=512;ReservePathSpelling(clip,ref characters);}
+            Charge(8*characters);TextCharge(text.Value.Length+text.DeltaX.Count);
+            // Writer parses one owned copy and stores a second binary copy.
+            if(fonts.Add(text.Font))TextCharge(2L*text.Font.ByteLength+text.Font.Name.Length*6L);
+        }
+    }
+}

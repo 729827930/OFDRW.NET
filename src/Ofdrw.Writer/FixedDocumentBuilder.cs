@@ -252,6 +252,7 @@ public sealed class FixedPageBuilder
         return PageBlock.Create(id,detached.objects);
     }
     internal IEnumerable<XElement> ContentObjects=>objects;
+    internal OfdId RegisterEmbeddedFont(string name,ReadOnlySpan<byte> bytes,string? familyName)=>document.AddEmbeddedFont(name,bytes,familyName);
     internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
     /// <summary>Replace or remove one CLICK internal Goto on the last direct body Text/Path/Image.
@@ -443,6 +444,9 @@ public sealed class FixedBlockBuilder
 {
     private readonly FixedPageBuilder page;
     public OfdId Id { get; }
+    /// <summary>Register caller-selected bytes in this block's owning document, using the
+    /// existing AddEmbeddedFont checks. No discovery, cross-document ID reuse or whole-writer transaction.</summary>
+    public OfdId RegisterEmbeddedFont(string name,ReadOnlySpan<byte> bytes,string? familyName=null)=>page.RegisterEmbeddedFont(name,bytes,familyName);
     internal FixedBlockBuilder(FixedPageBuilder page,OfdId id)=>(this.page,Id)=(page,id);
     /// <summary>Set, replace or clear the last direct Text/Path/Image's internal CLICK Goto.
     /// Only body-page groups are eligible. Nested groups add no coordinate/style scope;

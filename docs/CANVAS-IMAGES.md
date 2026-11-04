@@ -9,12 +9,12 @@
 
 固定上游`ofdrw-layout/.../canvas/DrawContext.java`九参数drawImage创建裁剪PNG后
 调用普通drawImage；后者采用unit→目标框→当前CTM，使用固定canvas Boundary，
-应用当前alpha/clip并加入有序容器。本实现同样保留Path/Image顺序、固定视口、
+应用当前alpha/clip并加入有序容器。本实现同样保留Path/Image/Text顺序、固定视口、
 CTM和已捕获的直线NonZero多边形clip；Save/Restore包含路径和绘图状态，图像
 不替换当前路径或画笔。新API源坐标**明确是像素**，目的框是毫米。
 原Java注释与pixel(PPM)混用；只在显式PPM=1控制中核对裁剪，不宣称全部单位等价。
 
-`BuildDrawing`返回只读有序Path/Image快照，图片字节需GetPngBytes取得副本。
+`BuildDrawing`返回只读有序Path/Image/Text快照，图片字节需GetPngBytes取得副本。
 旧路径专用`Build`、构造/Usage仍保留；出现图像时Build明确拒绝，避免静默遗漏。
 `DrawTo`通过目标page/block的AddEncodedImage在其自身document注册资源，再提交
 一个detached有序块。不接受外部资源ID别名，不跨document缓存ID。每次DrawTo
@@ -70,3 +70,5 @@ Cairo差异隔离到标题，并以有理数和手写PDF收窄图片边界的采
 不能把同后端或局部控制通过冒充全视觉通过。原8ppm/画笔旋转、Cairo170、
 尺寸、GIF/TIFF、Java前缀等旧失败和原门槛保留。签名NOT_VERIFIED不是验签；
 Windows/macOS、GUI/HTML、PDF/UA、完整整形及广泛互操作未验/未完。不推送部署。
+
+显式字体FillText及新增Cairo未过边界见[Canvas文字](CANVAS-TEXT.md)。

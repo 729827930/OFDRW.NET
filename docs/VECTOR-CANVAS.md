@@ -89,3 +89,5 @@ Java，不下载库、不扫描系统字体。完整跨后端 Alpha、整页视�
 `CanvasClipTests` 与 `canvas_clip_probe.py` 增加真实三页中文样例、非零视口、
 后续剪切矩阵独立性、非重叠区域替换、孔洞、模板复用、旋转复制合并及失败/预算
 检查。[样例和生成命令](../samples/documents/canvas-clip/README.md)。
+
+显式字体水平文字与Path/PNG混合顺序现见[Canvas文字](CANVAS-TEXT.md)。完整Java字体状态和复杂整形仍未等价。

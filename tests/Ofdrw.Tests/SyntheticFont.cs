@@ -4,8 +4,9 @@ using System.Text;
 /// <summary>Original MIT test asset: five simple rectangle glyphs. No external font/glyph data.</summary>
 internal static class SyntheticFont
 {
-    public static byte[] Create(bool format12 = true, bool format4 = true, bool trailingMetrics = false, ushort embeddingFlags = 0)
+    public static byte[] Create(bool format12 = true, bool format4 = true, bool trailingMetrics = false, ushort embeddingFlags = 0, int supplementary = 0x1f600)
     {
+        if(supplementary is<0x10000 or>0x10ffff)throw new ArgumentOutOfRangeException(nameof(supplementary));
         var tables = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
         var head = new byte[54]; Put32(head, 0, 0x00010000); Put32(head, 12, 0x5f0f3cf5); Put16(head, 18, 1000); Put16(head, 40, 500); Put16(head, 42, 700); Put16(head, 50, 1);
         tables["head"] = head;
@@ -48,7 +49,7 @@ internal static class SyntheticFont
         if (format12)
         {
             var twelve = new byte[52]; Put16(twelve, 0, 12); Put32(twelve, 4, 52); Put32(twelve, 12, 3);
-            foreach (var (at, start, end, glyph) in new[] { (16, 65, 66, 1), (28, 0x4e2d, 0x4e2d, 3), (40, 0x1f600, 0x1f600, 4) })
+            foreach (var (at, start, end, glyph) in new[] { (16, 65, 66, 1), (28, 0x4e2d, 0x4e2d, 3), (40, supplementary, supplementary, 4) })
             { Put32(twelve, at, (uint)start); Put32(twelve, at + 4, (uint)end); Put32(twelve, at + 8, (uint)glyph); }
             subtables.Add((10, twelve));
         }

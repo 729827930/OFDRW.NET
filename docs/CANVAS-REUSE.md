@@ -1,7 +1,7 @@
 # 画布录制写入分组和可复用矢量资源
 
 `VectorCanvas.DrawToBlock(FixedBlockBuilder)` 和
-`DrawToComposite(FixedCompositeBuilder)` 将现有Path/PNG录制结果作为一个独立、
+`DrawToComposite(FixedCompositeBuilder)` 将现有Path/PNG/显式字体文字录制结果作为一个独立、
 有序的PageBlock追加到目标。适用于一次绘制后在页组、模板或多个Composite实例
 复用图形，不必由调用方拆开图像、重新分配资源ID和重建顺序。
 
@@ -22,7 +22,7 @@ page.AddComposite(vector, new Box(10, 12, 40, 45));
 ## 坐标、顺序和资源
 
 正文PageBlock是透明结构容器，不增加变换、样式或透明度作用域。Canvas Boundary、
-每个Path/Image的CTM、Alpha和捕获的clip按原值保留；画布开始前后原目标对象的
+每个Path/Image/Text的CTM、Alpha和捕获的clip按原值保留；画布开始前后原目标对象的
 顺序保持。Composite内的同一数值属于资源局部坐标；实例沿现有Composite语义
 定位和变换，Width/Height做名义范围裁剪，**不按Boundary宽高自动缩放或拟合**。
 
@@ -30,7 +30,7 @@ PNG通过目标block所属document注册，避免把另一个document的数值ID
 同一资源定义的多个实例共享该定义的图像；再次调用DrawTo或写到另一document
 会按其自身资源分配规则注册，不建立跨document缓存或全局按哈希去重承诺。
 图像原RGBA复制、当前PNG限定、路径、剪切及矩阵范围沿已有canvas能力，不增加
-新渲染算法、文本canvas、通用Pattern/渐变或未知注释支持。
+新渲染算法、通用Pattern/渐变或未知注释支持。文字范围另见[Canvas文字](CANVAS-TEXT.md)。
 
 Canvas总paint/路径/clip/操作预算和独立image工作预算不提高。每次写入先预收
 全部已知XML拼写及图像复制工作，再调用目标AddBlock。既有writer仍限制结构

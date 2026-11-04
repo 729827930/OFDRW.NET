@@ -10,6 +10,7 @@ try
 {
     if(args.Length>0&&args[0]=="create-image-canvas")return CanvasImageCommands.Run(args);
     if(args.Length>0&&args[0]=="create-reusable-canvas")return CanvasReuseCommands.Run(args);
+    if(args.Length>0&&args[0]=="create-text-canvas")return CanvasTextCommands.Run(args);
     if(args.Length>0&&args[0]=="create-stroked-canvas")return CanvasPenCommands.Run(args);
     if(args.Length>0&&args[0]=="create-vector-canvas")return VectorCanvasCommands.Run(args);
     if(args.Length>0&&args[0]=="create-clipped-canvas")return CanvasClipCommands.Run(args);
