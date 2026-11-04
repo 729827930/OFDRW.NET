@@ -1,5 +1,9 @@
 # Concentric radial SVG fills
 
+Current scope also includes [bounded outer extents](SVG-RADIAL-EXTENTS.md).
+The166 padded-Extend3 implementation and evidence below remain a historical
+snapshot; positive-inner-radius holes are still explicitly unsupported.
+
 `SvgPageExporter` and the existing `export-svg` command now export the shared
 inline-Path Direct concentric circular radial subset: Extend=3,2..16 opaque direct
 unprofiled RGB8 knots, zero eccentricity and zero angle. Zero and nonzero inner

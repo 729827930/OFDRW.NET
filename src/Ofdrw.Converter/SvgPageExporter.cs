@@ -167,7 +167,7 @@ public static class SvgPageExporter
         }
         private string Radial(ResolvedRadialShading paint,AffineMatrix matrix)
         {
-            if(paint.Extend!=3)throw new NotSupportedException("SVG radial fills require Direct Extend=3; inner/outer paint is not extended implicitly.");
+            if((paint.Extend&1)==0&&paint.StartRadius>0)throw new NotSupportedException("SVG radial fills with an unextended positive inner radius require annular clipping and are unsupported.");
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
             if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG radial paint requires a stable invertible object CTM.");
             foreach(var x in new[]{paint.Center.X-paint.EndRadius,paint.Center.X+paint.EndRadius})foreach(var y in new[]{paint.Center.Y-paint.EndRadius,paint.Center.Y+paint.EndRadius}){var p=matrix.Transform(new(x,y));_=N(p.X);_=N(p.Y);}
@@ -183,6 +183,13 @@ public static class SvgPageExporter
                 previous=offset;gradient.Add(E("stop",A("offset",N(offset)),A("stop-color",Color(stop.Color)),A("stop-opacity","1")));
             }
             defs.Add(gradient);return "url(#"+id+")";
+        }
+        private string RadialExtentClip(ResolvedRadialShading paint)
+        {
+            // The selected subset has no inner hole. A local circle bounds only
+            // the fill; the enclosing object CTM maps both gradient and extent.
+            var id=Id();defs.Add(E("clipPath",A("id",id),A("clipPathUnits","userSpaceOnUse"),
+                E("circle",A("cx",N(paint.Center.X)),A("cy",N(paint.Center.Y)),A("r",N(paint.EndRadius)))));return id;
         }
         private GlyphDefinition Glyph(SfntFont font,ushort glyph)
         {
@@ -256,9 +263,15 @@ public static class SvgPageExporter
                 case "PathObject":
                 {
                     if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var data=PathGeometry.ToCubics(graphic.Path!);var d=CubicPath(data,matrix);var path=E("path",A("d",d),A("fill",Bool(x,"Fill",false)?fillPaint:"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));
-                    if(Bool(x,"Fill",false)&&paint.AxialFill is{}limited&&limited.Extend!=3)
+                    string? extentClip=null;
+                    if(Bool(x,"Fill",false))
                     {
-                        path.Add(A("clip-path","url(#"+AxialExtentClip(limited,data,matrix)+")"));placed.Add(path);
+                        if(paint.AxialFill is{}limited&&limited.Extend!=3)extentClip=AxialExtentClip(limited,data,matrix);
+                        else if(paint.RadialFill is{}circular&&(circular.Extend&2)==0)extentClip=RadialExtentClip(circular);
+                    }
+                    if(extentClip!=null)
+                    {
+                        path.Add(A("clip-path","url(#"+extentClip+")"));placed.Add(path);
                         if(Bool(x,"Stroke",true)){var outline=E("path",A("d",d),A("fill","none"));Stroke(outline,s,Color(s.Stroke),stroke);placed.Add(outline);}
                     }
                     else{if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);}break;

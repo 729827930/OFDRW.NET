@@ -7,8 +7,8 @@ DrawParam/Relative、图层或Composite父级取得填充字段时，只验证�
 
 范围沿用现有Direct、同心圆、零Eccentricity/Angle、稳定半径和2..16个
 不透明直接RGB8色标。外层/色标ColorSpace逐个在当前资源作用域验证，不
-缓存成跨PageRes共享颜色。未使用的Extend0..3均可验证；这不扩大SVG实际
-绘制径向Path的Extend3限制。未使用的返回字段仍是透明Fill占位，AxialFill、
+缓存成跨PageRes共享颜色。未使用的Extend0..3均可验证；实际SVG径向Path
+支持范围另见[外圆范围](SVG-RADIAL-EXTENTS.md)。未使用的返回字段仍是透明Fill占位，AxialFill、
 RadialFill、PatternFill均为空；消费者使用Style.Alpha。旧solid-only
 ResolveStyle查询仍拒绝复杂填充，未将它伪装成基础颜色。
 

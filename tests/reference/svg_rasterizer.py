@@ -11,7 +11,7 @@ NS='http://www.w3.org/2000/svg';XL='http://www.w3.org/1999/xlink'
 
 def validate(raw):
  assert len(raw)<=16*1024**2 and b'<!'not in raw and b'<?xml-stylesheet'not in raw
- root=E.fromstring(raw);assert root.tag=='{'+NS+'}svg';allowed={'svg','defs','g','path','rect','use','image','title','desc','metadata','clipPath','mask','linearGradient','radialGradient','stop'};ids={};references=[]
+ root=E.fromstring(raw);assert root.tag=='{'+NS+'}svg';allowed={'svg','defs','g','path','rect','circle','use','image','title','desc','metadata','clipPath','mask','linearGradient','radialGradient','stop'};ids={};references=[]
  attributes=set('width height viewBox version overflow color-interpolation id data-ofd-source-text x y x1 y1 x2 y2 cx cy fx fy r d transform fill fill-opacity fill-rule clip-rule stroke stroke-opacity stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset clip-path clipPathUnits mask maskUnits maskContentUnits preserveAspectRatio opacity gradientUnits spreadMethod offset stop-color stop-opacity'.split())
  for node in root.iter():
   assert node.tag.startswith('{'+NS+'}')and node.tag.split('}')[-1]in allowed

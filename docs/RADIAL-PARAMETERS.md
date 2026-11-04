@@ -8,7 +8,8 @@ arithmetic, coordinates or raster threshold has changed.
 
 The source paint is Direct, concentric and circular, with zero Eccentricity and
 Angle, stable radii and2..16 opaque direct RGB8 knots. Native/PDF support the
-existing Extend0..3; SVG still requires Extend3 and its existing normalized
+existing Extend0..3; SVG supports Extend3 and the later
+[bounded outer-circle subset](SVG-RADIAL-EXTENTS.md), retaining its normalized
 interval/precision limits. A consuming object's affine CTM may map the local
 circle into an ellipse: this is supported and differs from an unsupported
 source paint with nonzero Eccentricity or different start/end centers.
