@@ -97,6 +97,7 @@ tests=tests.Concat(SvgStrokeClipTests.Cases).ToArray();
 tests=tests.Concat(XyzDefaultAxesTests.Cases).ToArray();
 tests=tests.Concat(CollectionMonoMetadataTests.Cases).ToArray();
 tests=tests.Concat(BmpIndexedTests.Cases).ToArray();
+tests=tests.Concat(BmpBitfieldTests.Cases).ToArray();
 tests=tests.Concat(ImageInheritedRadialTests.Cases).ToArray();
 tests=tests.Concat(SvgRadialExtentTests.Cases).ToArray();
 tests=tests.Concat(PaintMetadataCacheTests.Cases).ToArray();

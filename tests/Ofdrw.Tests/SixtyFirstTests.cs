@@ -48,7 +48,9 @@ internal static class SixtyFirstTests
         var shortData=Bmp()[..^1];Put(shortData,2,shortData.Length);Throws(()=>BmpDecoder.Decode(shortData));var trailing=Bmp().Concat(new byte[]{0}).ToArray();Put(trailing,2,trailing.Length);Throws(()=>BmpDecoder.Decode(trailing));
     }
     private static void Unsupported()
-    {foreach(var f in new(int,int)[]{(14,12),(14,108),(14,124),(10,58),(46,1),(50,1),(30,1),(30,3),(30,6),(28,8),(28,16)}){var b=Bmp();Put(b,f.Item1,f.Item2);Throws<NotSupportedException>(()=>BmpDecoder.Decode(b));}}
+    {foreach(var f in new(int,int)[]{(14,12),(14,108),(14,124),(10,58),(46,1),(50,1),(30,1),(30,3),(30,6),(28,8)}){var b=Bmp();Put(b,f.Item1,f.Item2);Throws<NotSupportedException>(()=>BmpDecoder.Decode(b));}
+        // Same original24-bit payload with only the depth header changed: still malformed.
+        var malformed16=Bmp();Put(malformed16,28,16);Throws<InvalidDataException>(()=>BmpDecoder.Decode(malformed16));}
     private static void Budgets()
     {
         var b=Bmp();var original=b.ToArray();Throws(()=>BmpDecoder.Decode(b,new(MaxBytes:b.Length-1)));Throws(()=>BmpDecoder.Decode(b,new(MaxPixels:5)));var work=b.Length+24;Throws(()=>BmpDecoder.Decode(b,new(MaxWork:work-1)));Eq(work,(int)BmpDecoder.Decode(b,new(MaxPixels:6,MaxWork:work)).WorkUnits);Eq(true,b.SequenceEqual(original));

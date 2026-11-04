@@ -6,9 +6,10 @@ public sealed record BmpDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1
 public sealed record BmpDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
 
 /// <summary>Managed Windows BMP: 40-byte BITMAPINFOHEADER, BI_RGB, 24-bit BGR or
-/// 32-bit BGRX, or 1/4/8-bit indexed RGBQUAD, positive width, either row order,
-/// DWORD row padding. BGRX and palette colours are opaque.
-/// No masks, profiles, gaps, trailing bytes, RLE, CORE/V4/V5 or alpha extension.</summary>
+/// 32-bit BGRX, 16-bit RGB555, or 1/4/8-bit indexed RGBQUAD. Also selected
+/// BI_BITFIELDS RGB555/RGB565 (16-bit) and RGB888 (32-bit) masks. Positive width,
+/// either row order, DWORD row padding. Reserved bits are ignored; all output is opaque.
+/// No arbitrary masks, profiles, gaps, trailing bytes, RLE, CORE/V4/V5 or alpha extension.</summary>
 public static class BmpDecoder
 {
     private static uint U(ReadOnlySpan<byte> bytes,int at)=>BinaryPrimitives.ReadUInt32LittleEndian(bytes.Slice(at,4));
@@ -24,7 +25,15 @@ public static class BmpDecoder
         var width=BinaryPrimitives.ReadInt32LittleEndian(bytes.Slice(18,4));var signedHeight=BinaryPrimitives.ReadInt32LittleEndian(bytes.Slice(22,4));
         if(width<=0||signedHeight==0||signedHeight==int.MinValue||BinaryPrimitives.ReadUInt16LittleEndian(bytes.Slice(26,2))!=1)throw new InvalidDataException("Invalid BMP dimensions or planes.");
         var bits=BinaryPrimitives.ReadUInt16LittleEndian(bytes.Slice(28,2));
-        if(bits is not(1 or 4 or 8 or 24 or 32)||U(bytes,30)!=0)throw new NotSupportedException("Only uncompressed 1/4/8-bit indexed, 24-bit BGR and opaque 32-bit BGRX BMP are implemented.");
+        var compression=U(bytes,30);var masks=compression==3;var rgb565=false;
+        if(!(compression==0&&bits is 1 or 4 or 8 or 16 or 24 or 32||masks&&bits is 16 or 32))throw new NotSupportedException("Only selected classic uncompressed indexed/direct RGB or RGB555/RGB565/RGB888 bitfield BMP are implemented.");
+        if(masks)
+        {
+            if(bytes.Length<66)throw new InvalidDataException("Truncated BMP RGB masks.");
+            var red=U(bytes,54);var green=U(bytes,58);var blue=U(bytes,62);
+            rgb565=bits==16&&red==0xf800&&green==0x7e0&&blue==0x1f;
+            if(!(rgb565||bits==16&&red==0x7c00&&green==0x3e0&&blue==0x1f||bits==32&&red==0xff0000&&green==0xff00&&blue==0xff))throw new NotSupportedException("Only standard RGB555/RGB565/RGB888 BMP masks are supported; arbitrary or alpha masks refuse.");
+        }
         var indexed=bits<=8;var colours=0;
         if(indexed)
         {
@@ -34,13 +43,15 @@ public static class BmpDecoder
             if(U(bytes,50)>(uint)colours)throw new InvalidDataException("BMP important colour count exceeds palette.");
         }
         else if(U(bytes,46)!=0||U(bytes,50)!=0)throw new NotSupportedException("Direct-colour BMP optimization palettes are unsupported.");
-        var pixelOffset=54+colours*4;
+        var pixelOffset=54+(masks?12:colours*4);
         if(U(bytes,10)!=(uint)pixelOffset)throw new NotSupportedException("BMP palette must immediately follow the DIB; gaps or alternate pixel offsets are unsupported.");
         var height=Math.Abs(signedHeight);var pixels=(long)width*height;
         if(pixels>limits.MaxPixels)throw new InvalidDataException("BMP decoded pixel budget exceeded.");
         var stride=(((long)width*bits+31)/32)*4;var size=stride*height;
         if(size+pixelOffset!=bytes.Length||U(bytes,34)!=0&&U(bytes,34)!=size)throw new InvalidDataException("BMP palette/pixel extent or image size does not match payload.");
-        var work=bytes.Length+pixels*4;
+        // Additional component extraction/scaling is reserved before allocation.
+        // This is a bounded processing counter, not exact CPU or process RSS.
+        var work=bytes.Length+pixels*(bits==16?12:4);
         if(work>limits.MaxWork)throw new InvalidDataException("BMP decode work budget exceeded.");
         for(var i=0;i<colours;i++)if(bytes[54+i*4+3]!=0)throw new NotSupportedException("BMP RGBQUAD reserved bytes must be zero; palette alpha extensions are unsupported.");
         var rgba=new byte[checked((int)pixels*4)];var step=bits/8;
@@ -56,7 +67,14 @@ public static class BmpDecoder
                     if(index>=colours)throw new InvalidDataException("BMP pixel index exceeds the declared palette.");
                     src=54+index*4;
                 }
-                rgba[dst]=bytes[src+2];rgba[dst+1]=bytes[src+1];rgba[dst+2]=bytes[src];rgba[dst+3]=255;
+                if(bits==16)
+                {
+                    var word=BinaryPrimitives.ReadUInt16LittleEndian(bytes.Slice(src,2));
+                    rgba[dst]=(byte)(((word>>(rgb565?11:10))&31)*255/31);
+                    rgba[dst+1]=(byte)(((word>>5)&(rgb565?63:31))*255/(rgb565?63:31));
+                    rgba[dst+2]=(byte)((word&31)*255/31);rgba[dst+3]=255;
+                }
+                else{rgba[dst]=bytes[src+2];rgba[dst+1]=bytes[src+1];rgba[dst+2]=bytes[src];rgba[dst+3]=255;}
             }
         }
         return new(width,height,rgba,work);

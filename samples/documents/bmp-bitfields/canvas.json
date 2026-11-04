@@ -1,0 +1,1 @@
+{"source": {"x": 2, "y": 1, "width": 31, "height": 2}, "destination": {"x": 4, "y": 5, "width": 24, "height": 18}, "transform": {"a": 1, "b": 0.25, "c": 0.5, "d": 1, "e": 4, "f": 3}, "alpha": 0.5, "clip": {"x": 2, "y": 2, "width": 40, "height": 30}}
