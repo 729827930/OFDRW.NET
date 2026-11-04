@@ -7117,15 +7117,19 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Layout/PageText.cs",
-      "notes": "Increment70: bounded onPage/VPageHandler common use adapted as FlowDocument.SetHeaderFooter/FlowPageText and optional layout-table header/footer: actual measured one-line top/bottom margin text, current1basedpage token, unchanged body geometry/pagination and old ABI/JSON, shared repeated-content budgets, explicit overflow/missingglyph/script/format refusal; source/edit/merge literal text, no arbitrary callback/ZOrder/totalpages/auto-renumber parity. See docs/INCREMENT-70.md;692suite/independent45API and176realCLI+9sample evidence. Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.\n\nIncrement41: Document allocator role gains an independently tested failed-composite-add atomicity contract: actual upcoming ID is validated/snapshotted before increment, then reused unchanged. No Java failure-atomicity parity is asserted. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.\n\nIncrement42: The fixed-writer document allocator snapshots actual upcoming owner and inner-cell identities and validates the placed Pattern before consuming either ID. Reusing a caller Pattern model does not reuse document definition IDs. This is an independent bounded failure-atomicity contract, not Java failure-atomicity parity; acceptance pending. Remaining: No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
+      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Layout/PageText.cs; src/Ofdrw.Writer/Attachments.cs",
+      "notes": "Increment156: new-document FixedDocumentBuilder.AddAttachment registers bounded opaque byte snapshots with generated global IDs/internal paths, exact KiB, caller-controlled optional dates, first exact same-name removal then append (matching actual pinned cleanOldAttachment break), explicit duplicate append, empty payloads and active/cumulative/operation/serialized-metadata limits. Failed normal attempts retain IDs/catalog/payloads but charge admission. Existing reader/PDF explicit embedding/edit/merge chain exercised; original timestamp overwrite, basename directory semantics, null/file API and complete OFDDoc/Attachment API parity remain unported/different. Original Attachment.getModDateTime creation-date bug and STBase informational Size truncation retained as reference differences. docs/WRITER-ATTACHMENTS.md. Increment70: bounded onPage/VPageHandler common use adapted as FlowDocument.SetHeaderFooter/FlowPageText and optional layout-table header/footer: actual measured one-line top/bottom margin text, current1basedpage token, unchanged body geometry/pagination and old ABI/JSON, shared repeated-content budgets, explicit overflow/missingglyph/script/format refusal; source/edit/merge literal text, no arbitrary callback/ZOrder/totalpages/auto-renumber parity. See docs/INCREMENT-70.md;692suite/independent45API and176realCLI+9sample evidence. Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.\n\nIncrement41: Document allocator role gains an independently tested failed-composite-add atomicity contract: actual upcoming ID is validated/snapshotted before increment, then reused unchanged. No Java failure-atomicity parity is asserted. Remaining: Wrapper Alpha<255/group opacity, general actions/Region transformation, substitution/thumbnail, ambiguous resource shadowing, unrestricted depth/work and complete original API/render parity remain unsupported/unverified. Existing strict external visual failures are unchanged.\n\nIncrement42: The fixed-writer document allocator snapshots actual upcoming owner and inner-cell identities and validates the placed Pattern before consuming either ID. Reusing a caller Pattern model does not reuse document definition IDs. This is an independent bounded failure-atomicity contract, not Java failure-atomicity parity; acceptance pending. Remaining: No Page anchoring, reflection modes, nonidentity Pattern CTM, thumbnail, root CellContent ID/state, multiple/nested cell objects, curves or self-intersecting cell polygons, cell stroke/alpha/clip/DP, non-RGB8/ICC/palette paint, DP/text/stroke Pattern, Composite group opacity or complete API/render parity.",
       "target_symbols": [
         "Add",
         "Replace",
         "FixedDocumentBuilder.PreviewNextId",
         "FixedPageBuilder.AddComposite",
         "FixedPageBuilder.AddPath",
-        "FlowDocument.SetHeaderFooter"
+        "FlowDocument.SetHeaderFooter",
+        "FixedDocumentBuilder.AddAttachment",
+        "WriterAttachmentInfo",
+        "AttachmentWriteLimits",
+        "FixedDocumentBuilder.AttachmentUsage"
       ],
       "evidence": [
         {
@@ -7176,7 +7180,30 @@
         "docs/verification/increment-42-upstream-source-evidence.json",
         "docs/verification/increment-42-upstream-pattern-getter-checks.json",
         "docs/verification/increment-42-upstream-pattern-geometry.json",
-        "docs/verification/increment-42-upstream-semantics.md"
+        "docs/verification/increment-42-upstream-semantics.md",
+        {
+          "path": "tests/Ofdrw.Tests/WriterAttachmentTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Names",
+            "Snapshots",
+            "Atomic",
+            "Budgets",
+            "Full",
+            "Empty",
+            "Pipeline",
+            "IdOverflow"
+          ]
+        },
+        {
+          "path": "tests/reference/WriterAttachmentOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_writer_attachments.py"
+        },
+        {
+          "path": "docs/WRITER-ATTACHMENTS.md"
+        }
       ],
       "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity.\nIncrement41 named functions: FortyFirstTests.Atomic. Source and named tests inspected; parent reports507/507+23 checks, not rerun here. Actual final frozen historical50PDF/9native replay is independent bounded preservation evidence, not full visual acceptance.\nIncrement42: Actual implementation inspected. Original getter/model controls16/16 pass; runtime suite, published workflow and independent visual acceptance pending main-thread verification. No test or renderer executed by this inventory update."
     },
@@ -7622,10 +7649,14 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs",
-      "notes": "Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
+      "target": "src/Ofdrw.Tool/OfdAttachmentEditor.cs; src/Ofdrw.Writer/Attachments.cs",
+      "notes": "Increment156: new-document FixedDocumentBuilder.AddAttachment registers bounded opaque byte snapshots with generated global IDs/internal paths, exact KiB, caller-controlled optional dates, first exact same-name removal then append (matching actual pinned cleanOldAttachment break), explicit duplicate append, empty payloads and active/cumulative/operation/serialized-metadata limits. Failed normal attempts retain IDs/catalog/payloads but charge admission. Existing reader/PDF explicit embedding/edit/merge chain exercised; original timestamp overwrite, basename directory semantics, null/file API and complete OFDDoc/Attachment API parity remain unported/different. Original Attachment.getModDateTime creation-date bug and STBase informational Size truncation retained as reference differences. docs/WRITER-ATTACHMENTS.md. Increment25 current attachments: whole ordered lists survive document merge and basic/composed page editing once per reader/document. Editor base/successful insert/overlay registry persists after last page deletion. Cross-document duplicate opaque IDs explicitly refuse; duplicate Names/payloads survive, bytes/metadata except rebased FileLoc remain. Explicit PDF embedAttachments emits safe unique F/UF/name-tree keys, shared real payload streams, actual Size and versioned custom original metadata; hidden included, metadata-only refused. Empty Flate member defect fixed centrally. Existing128/16MiB/32MiB/256KiB and new128MiB merge input-work/CRC/fresh-output closure enforced. No full mutable/API/UI/PDF-A/UA/cryptographic parity. See docs/INCREMENT-25.md. Earlier scope/history: Increment24: strict bounded attachment index/metadata and opaque ID behavior, exact byte payloads with safe relative paths, read/add/replace/metadata/remove/export. ID-based explicit updates intentionally differ from upstream default first-name replacement. Original shared payloads/indexes retained (not redaction). No payload execution/automatic extraction; signatures/permissions/multi-body editing and PDF embedding/merge attachment preservation remain Unsupported. Dates are a bounded local date/time subset; timezone/fractional seconds and full mutable Java API parity pending. See docs/INCREMENT-24.md.",
       "target_symbols": [
-        "OfdAttachmentEditor"
+        "OfdAttachmentEditor",
+        "FixedDocumentBuilder.AddAttachment",
+        "WriterAttachmentInfo",
+        "AttachmentWriteLimits",
+        "FixedDocumentBuilder.AttachmentUsage"
       ],
       "evidence": [
         {
@@ -7667,6 +7698,29 @@
         {
           "path": "scripts/acceptance_attachment_pipeline.py",
           "scope": "Actual48command (44portable+4historicalCRC) published merge/page/composition/explicitPDF pipeline; independent pypdf+strictzlib+Poppler extract22records inclzero from5PDFs, comparemetadata/payloadhashes, same-bodyrender/text and actual CRC failures."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/WriterAttachmentTests.cs",
+          "test_functions": [
+            "Metadata",
+            "Names",
+            "Snapshots",
+            "Atomic",
+            "Budgets",
+            "Full",
+            "Empty",
+            "Pipeline",
+            "IdOverflow"
+          ]
+        },
+        {
+          "path": "tests/reference/WriterAttachmentOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_writer_attachments.py"
+        },
+        {
+          "path": "docs/WRITER-ATTACHMENTS.md"
         }
       ],
       "evidence_scope": "Only attachment behavior adapted, not OFDDoc general API, whole-class/module/API or complete conversion parity."

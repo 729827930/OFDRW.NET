@@ -1,0 +1,53 @@
+{
+  "Attachments": [
+    {
+      "Metadata": {
+        "Name": "same"
+      },
+      "Payload": 0,
+      "AllowDuplicateName": false
+    },
+    {
+      "Metadata": {
+        "Name": "same"
+      },
+      "Payload": 1,
+      "AllowDuplicateName": true
+    },
+    {
+      "Metadata": {
+        "Name": "same",
+        "Format": "bin",
+        "Visible": false,
+        "Usage": "invoice",
+        "ModificationDate": "2026-11-03T04:05:06"
+      },
+      "Payload": 2,
+      "AllowDuplicateName": false
+    },
+    {
+      "Metadata": {
+        "Name": "空文件.txt"
+      },
+      "Payload": 3,
+      "AllowDuplicateName": false
+    },
+    {
+      "Metadata": {
+        "Name": "../中文明细.csv",
+        "Format": "text/csv",
+        "CreationDate": "2026-11-04T01:02:03",
+        "ModificationDate": "2026-11-03T04:05:06"
+      },
+      "Payload": 4,
+      "AllowDuplicateName": false
+    },
+    {
+      "Metadata": {
+        "Name": "同载荷.csv"
+      },
+      "Payload": 4,
+      "AllowDuplicateName": false
+    }
+  ]
+}

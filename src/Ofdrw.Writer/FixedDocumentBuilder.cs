@@ -193,7 +193,7 @@ public sealed partial class FixedDocumentBuilder
         var navigationPages=BuildNavigationSnapshot(navigation,out var navigationTemplates);
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
-            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition),navigation:navigation){Permissions=Permissions,ViewPreferences=ViewPreferences};
+            fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition),attachments:attachments.Count==0?null:"Attachments.xml",navigation:navigation){Permissions=Permissions,ViewPreferences=ViewPreferences};
         var package = new OfdPackageBuilder()
             .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
@@ -207,6 +207,7 @@ public sealed partial class FixedDocumentBuilder
         }
         if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
         foreach (var (name, bytes) in binaries) package.AddPart(name, bytes);
+        AddAttachmentParts(package);
         foreach (var template in templates) package.AddXml("Doc_0/" + template.Definition.BaseLocation, (navigationTemplates?.GetValueOrDefault(template.Definition.Id)??template.Page.Build()).ToXml());
         for (var i = 0; i < pages.Count; i++) package.AddXml($"Doc_0/Pages/Page_{i}/Content.xml", (navigationPages?[i]??pages[i].Build()).ToXml());
         return package;
