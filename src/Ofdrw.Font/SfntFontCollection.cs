@@ -111,11 +111,20 @@ public sealed class SfntFontCollection
         var l=limits??new();Validate(l);return Load(SfntFont.ReadBoundedBytes(input,new(MaxBytes:l.MaxBytes)),l);
     }
     /// <summary>Returns an owned standalone copy with canonical offsets, zero padding and new SFNT
-    /// checksums. Only head.checksumAdjustment changes inside source table payloads. No signature is retained.</summary>
+    /// checksums. Only head.checksumAdjustment changes inside source table payloads. No signature is retained.
+    /// Paired bounded COLR0/CPAL0 metadata is validated before copying; this does not validate every glyph
+    /// or enable color rendering. Actual color-base outlines remain unsupported.</summary>
     public byte[] ExtractFace(int index)
     {
         if(index<0||index>=faces.Length)throw new ArgumentOutOfRangeException(nameof(index));var face=faces[index];
-        if(face.Tables.Any(t=>new[]{"fvar","CFF2","COLR","CPAL","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Contains(t.Tag)))throw new NotSupportedException("Variable/CFF2/color/SVG/bitmap collection faces are outside plain-outline extraction support.");
+        if(face.Tables.Any(t=>new[]{"fvar","CFF2","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Contains(t.Tag)))throw new NotSupportedException("Variable/CFF2/SVG/bitmap collection faces are outside plain-outline extraction support.");
+        var colr=face.Tables.FirstOrDefault(t=>t.Tag=="COLR");var cpal=face.Tables.FirstOrDefault(t=>t.Tag=="CPAL");
+        if(colr!=null||cpal!=null)
+        {
+            Charge(face.Tables.Length+6L);var maxp=face.Tables.FirstOrDefault(t=>t.Tag=="maxp");
+            if(maxp==null||maxp.Length<6)throw new InvalidDataException("Collection color metadata requires maxp glyph count.");
+            _=SfntFont.ValidateColourMetadata(bytes,colr==null?null:(colr.Offset,colr.Length),cpal==null?null:(cpal.Offset,cpal.Length),U16(maxp.Offset+4),false,Charge);
+        }
         Charge(4L*face.Size);Reserve(face.Size);var output=new byte[face.Size];var span=output.AsSpan();
         void Word(int at,ushort value)=>BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(at,2),value);
         void Long(int at,uint value)=>BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(at,4),value);

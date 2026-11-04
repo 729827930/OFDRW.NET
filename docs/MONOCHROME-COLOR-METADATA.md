@@ -39,9 +39,8 @@ outline-only `DecodingWork`, nor a promise of total CPU/RSS accounting.
 
 Load/metrics stay deferred: malformed/unsupported color metadata is detected on
 outline use. Missing pairs, empty metadata, COLR1/CPAL1, variable/CFF2/SVG/bitmap
-appearances and actual color-base glyphs remain unsupported. Collection face
-extraction/automatic selection, `embed-fonts` tool admission and all existing
-font/shaping limits are unchanged. This feature does not enable emoji shaping,
+appearances and actual color-base glyphs remain unsupported. Increment177 adds the separate [collection extraction/selection subset](COLLECTION-MONO-METADATA.md).
+`embed-fonts` tool admission and all existing font/shaping limits remain unchanged. This feature does not enable emoji shaping,
 color rendering, general composites, group opacity or full font APIs.
 
 ## Actual verification

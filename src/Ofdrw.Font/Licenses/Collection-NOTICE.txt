@@ -18,3 +18,7 @@ This component is licensed under Apache-2.0; see Collection-APACHE-LICENSE.txt.
 The complete previously audited FontBox reference NOTICE is retained in the
 source inventory. Unicode Script Property data mentioned there is not used
 by this collection adapter. Repository MIT and caller/font licenses remain separate.
+
+Increment177: extraction also validates paired bounded COLR0/CPAL0 metadata using
+the original managed metadata validator before copying unchanged table payloads.
+This admits ordinary outlines, not color rendering or complete FontBox parity.

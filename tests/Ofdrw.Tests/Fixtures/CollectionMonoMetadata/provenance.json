@@ -1,0 +1,27 @@
+{
+  "source": "tests/Ofdrw.Tests/Fixtures/MonoColourMetadata/OfdrwMonoMetadata-Regular.otf",
+  "sourceLicense": "../MonoColourMetadata/OFL.txt",
+  "families": [
+    "OfdrwCollectionMono0",
+    "OfdrwCollectionMono1"
+  ],
+  "localizedFamilies": [
+    "集合普通0",
+    "集合普通1"
+  ],
+  "colorBase": "中",
+  "ordinaryLayerCharacters": [
+    "文",
+    "A"
+  ],
+  "secondFaceAAdvanceIncrease": 40,
+  "sourceLicenseUnchanged": true,
+  "creatorTool": "fonttools4.61.1",
+  "purpose": "Paired COLR0/CPAL0 metadata face selection with ordinary outline preservation; real color glyph requests must refuse.",
+  "hashes": {
+    "tests/Ofdrw.Tests/Fixtures/MonoColourMetadata/OfdrwMonoMetadata-Regular.otf": "8ed51cf6ea06b305dc475f818e3532d091bc9bfe58fd06c11108bd2e880a5805",
+    "tests/Ofdrw.Tests/Fixtures/CollectionMonoMetadata/OfdrwCollectionMono.otc": "7f1dc7c9067e9fb3975ce8d783a569db5a1cd7b21620f7ad62bd71f8ec32be54",
+    "tests/Ofdrw.Tests/Fixtures/CollectionMonoMetadata/OfdrwCollectionMono0-Control.otf": "126529ce6762756bedabd54cafc2e0a1f901edf755e07b3e1ed1a09c75adf614",
+    "tests/Ofdrw.Tests/Fixtures/CollectionMonoMetadata/OfdrwCollectionMono1-Control.otf": "22bb2385848648ed109d99da3bea739fcd3b9592bfd3d1833e41df14b80f578a"
+  }
+}
