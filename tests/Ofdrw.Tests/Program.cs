@@ -71,6 +71,7 @@ tests=tests.Concat(CanvasTextTests.Cases).ToArray();
 tests=tests.Concat(PdfGlyphIsolationTests.Cases).ToArray();
 tests=tests.Concat(PdfRedundantClipTests.Cases).ToArray();
 tests=tests.Concat(CanvasTextAlignmentTests.Cases).ToArray();
+tests=tests.Concat(PngAdam7Tests.Cases).ToArray();
 
 // Optional developer subset: the default invocation still executes every case.
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}

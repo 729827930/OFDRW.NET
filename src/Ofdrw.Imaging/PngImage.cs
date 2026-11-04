@@ -3,14 +3,14 @@ using System.IO.Compression;
 
 namespace Ofdrw.Imaging;
 
-/// <summary>Bounded non-interlaced PNG: 1/2/4/8-bit gray/indexed and 8-bit RGB/RGBA/gray-alpha; no color management.</summary>
-public sealed record PngImage(int Width, int Height, byte[] Rgba)
+/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed and 8-bit RGB/RGBA/gray-alpha; no color management.</summary>
+public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
 {
     public static PngImage Decode(ReadOnlySpan<byte> bytes,int maxPixels=4*1024*1024)
     {
         if(maxPixels is <1 or >4*1024*1024)throw new ArgumentOutOfRangeException(nameof(maxPixels));
         if(bytes.Length>32*1024*1024 || bytes.Length<8 || !bytes[..8].SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))throw new NotSupportedException("Only bounded PNG images are supported.");
-        var at=8;var width=0;var height=0;var channels=0;var depth=0;var type=-1;var done=false;var dataStarted=false;var dataEnded=false;byte[]? palette=null;byte[]? transparency=null;
+        var at=8;var width=0;var height=0;var channels=0;var depth=0;var type=-1;var interlace=0;var done=false;var dataStarted=false;var dataEnded=false;byte[]? palette=null;byte[]? transparency=null;
         using var compressed=new MemoryStream();
         while(at<bytes.Length)
         {
@@ -23,7 +23,7 @@ public sealed record PngImage(int Width, int Height, byte[] Rgba)
                 case "IHDR":
                     if(width!=0 || length!=13)throw new InvalidDataException("Invalid/duplicate PNG IHDR.");
                     var w=BinaryPrimitives.ReadUInt32BigEndian(data);var h=BinaryPrimitives.ReadUInt32BigEndian(data[4..]);if(w==0||h==0||w>4*1024*1024||h>4*1024*1024||(long)w*h>maxPixels)throw new InvalidDataException("PNG pixel limit exceeded.");width=(int)w;height=(int)h;type=data[9];
-                    depth=data[8];if(data[10]!=0||data[11]!=0||data[12]!=0)throw new NotSupportedException("PNG requires standard compression/filter and no interlace.");
+                    depth=data[8];interlace=data[12];if(data[10]!=0||data[11]!=0||interlace>1)throw new NotSupportedException("PNG requires standard compression/filter and interlace0 or Adam7.");
                     channels=type switch{0=>1,2=>3,3=>1,4=>2,6=>4,_=>throw new NotSupportedException("Unsupported PNG color type.")};
                     if(type is 0 or 3 ? depth is not(1 or 2 or 4 or 8) : depth!=8)throw new NotSupportedException("PNG sample depth is unsupported for this color type.");break;
                 case "PLTE":if(palette!=null||transparency!=null||dataStarted||type is 0 or 4||length==0||length%3!=0||length>768||type==3&&length/3>1<<depth)throw new InvalidDataException("Invalid PNG palette.");palette=data.ToArray();break;
@@ -42,6 +42,7 @@ public sealed record PngImage(int Width, int Height, byte[] Rgba)
         if(!done)throw new InvalidDataException("PNG lacks IEND.");
         if(type==3 && (palette==null||transparency?.Length>palette.Length/3))throw new InvalidDataException("Invalid PNG indexed palette/transparency.");
         if(transparency!=null && (type==0?transparency.Length!=2:type==2?transparency.Length!=6:type!=3))throw new InvalidDataException("Invalid PNG tRNS.");
+        if(interlace==1)return DecodeAdam7(compressed,width,height,channels,depth,type,palette,transparency);
         var stride=checked((int)(((long)width*channels*depth+7)/8));var filterBytes=Math.Max(1,(channels*depth+7)/8);var raw=new byte[checked((stride+1)*height)];compressed.Position=0;
         using(var z=new ZLibStream(compressed,CompressionMode.Decompress,true)){z.ReadExactly(raw);if(z.ReadByte()!=-1)throw new InvalidDataException("PNG decompressed byte limit exceeded.");}
         var decoded=new byte[stride*height];
