@@ -152,12 +152,12 @@ public sealed partial class FixedDocumentBuilder
     }
 
     public OfdId AddRgbImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgb(width,height,pixels),"PNG");
-    /// <summary>Document-owned typed solid colors, including explicit GRAY/RGB palette resources.</summary>
+    /// <summary>Document-owned typed solid colors and bounded Direct axial fill; no gradient stroke.</summary>
     public OfdId AddDrawingParameter(DrawingParameterDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);definition.Validate();
         if(definition.Relative is{}parent&&!drawingParameters.ContainsKey(parent))throw new ArgumentException("Relative DrawParam must already exist in this document.",nameof(definition));
-        ValidateStyle(new(FillColor:definition.FillColor,StrokeColor:definition.StrokeColor));var id=NextId();drawingParameters.Add(id,definition.ToXml(id));return id;
+        ValidateStyle(new(FillColor:definition.FillColor,StrokeColor:definition.StrokeColor),allowAxialFill:true);var id=NextId();drawingParameters.Add(id,definition.ToXml(id));return id;
     }
     public OfdId AddRgbaImage(int width, int height, ReadOnlySpan<byte> pixels) => AddEncodedImage(PngEncoder.EncodeRgba(width,height,pixels),"PNG");
 

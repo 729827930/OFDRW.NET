@@ -122,7 +122,7 @@ public sealed class ResourceCatalog
             if(color==null)return missing;var cs=color.ColorSpace??defaultColorSpace;
             if(!color.IsBasic&&fill&&allowAxial)
             {
-                if(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor))throw new NotSupportedException("Axial paint is limited to inline Path fill.");
+                if(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor)&&!color.HasAxialShading)throw new NotSupportedException("Non-solid paint requires supported Path fill; inherited paints support Direct axial only.");
                 if(color.ColorSpace is{}outer)Rgb8(GetColorSpace(outer));
                 Rgba Endpoint(OfdColor stop){var stopCs=stop.ColorSpace??defaultColorSpace;var space=stopCs is{}sid?GetColorSpace(sid):DefaultRgb;Rgb8(space);return stop.Resolve(space);}
                 if(color.HasTilingPattern){var m=declared.Transform??AffineMatrix.Identity;var det=m.A*m.D-m.B*m.C;if(!double.IsFinite(det)||Math.Abs(det)<1e-12)throw new NotSupportedException("Pattern requires a stable invertible object CTM even when hidden.");var definition=color.ReadPattern();pattern=new(definition,Endpoint(definition.Ink));}

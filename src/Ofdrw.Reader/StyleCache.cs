@@ -29,6 +29,8 @@ internal sealed class StyleCache
     private static bool Expected(Exception e)=>e is InvalidDataException or NotSupportedException or FormatException or OverflowException or ArgumentException or KeyNotFoundException or System.Xml.XmlException;
     private void Retain(CompositeXmlCost cost)
     {if(cost.Nodes>limits.MaxXmlNodes-nodes||cost.Characters>limits.MaxCharacters-characters)throw new InvalidDataException("Aggregate style XML snapshot budget exceeded before cloning.");nodes+=cost.Nodes;characters+=cost.Characters;}
+    private static CompositeXmlCost ComplexFieldCost(XElement? fill)
+        =>fill?.HasElements==true?CompositeGraphicUnit.Measure(fill):default;
     private object Model(ResourceDescriptor descriptor)
     {
         if(models.TryGetValue(descriptor,out var model))return model;if(modelFailures.TryGetValue(descriptor,out var failure))failure.Throw();
@@ -38,6 +40,9 @@ internal sealed class StyleCache
             var cost=descriptor.SnapshotCost;
             if(descriptor.Kind==ResourceKind.DrawParam&&(cost.Nodes>4096||cost.Characters>256*1024))throw new InvalidDataException("Drawing parameter definition exceeds4096nodes/256KiCharacters.");
             Retain(cost);var xml=descriptor.ToXml();
+            // Complex Fields own an independent color XML snapshot in addition
+            // to ParameterModel.Xml. Reserve it before Parse makes that clone.
+            if(descriptor.Kind==ResourceKind.DrawParam)Retain(ComplexFieldCost(xml.Element(OfdXml.Namespace+"FillColor")));
             model=descriptor.Kind==ResourceKind.DrawParam?new ParameterModel(xml,DrawingParameterDefinition.Parse(xml),cost):ColorSpaceDefinition.Parse(xml);
             models.Add(descriptor,model);return model;
         }
@@ -68,6 +73,7 @@ internal sealed class StyleCache
             }
             foreach(var a in attributes.Values)cost=cost with{Characters=checked(cost.Characters+a.Name.LocalName.Length+a.Value.Length+6)};
             if(cost.Nodes>4096||cost.Characters>256*1024)throw new InvalidDataException("Resolved DrawParam exceeds4096nodes/256KiCharacters.");Retain(cost);
+            Retain(ComplexFieldCost(own.Xml.Element(OfdXml.Namespace+"FillColor")??colors.GetValueOrDefault("FillColor")));
             var xml=new XElement(own.Xml);xml.Attribute("Relative")?.Remove();foreach(var a in attributes.Values)xml.Add(new XAttribute(a));foreach(var c in colors.Values)xml.Add(new XElement(c));
             result=new(xml,DrawingParameterDefinition.Parse(xml),cost);effective.Add(key,result);return result;
         }

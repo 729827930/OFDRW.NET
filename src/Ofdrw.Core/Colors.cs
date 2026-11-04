@@ -79,6 +79,8 @@ public sealed class OfdColor
         Alpha = element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255;
         ColorSpace = element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null;
     }
+    /// <summary>Presence of a declared axial node; ReadAxial validates its bounded structure.</summary>
+    public bool HasAxialShading=>complex?.Element(OfdXml.Namespace+"AxialShd")!=null;
     public static OfdColor FromAxial(AxialShading shading,byte alpha=255)
     {ArgumentNullException.ThrowIfNull(shading);return new OfdColor(OfdXml.Element("FillColor",new XAttribute("Alpha",alpha),shading.ToXml()));}
     /// <summary>Presence of a declared radial node, not validation of its structure.</summary>

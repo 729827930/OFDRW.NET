@@ -4,6 +4,8 @@
 
 SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md)，保持填充裁剪和完整描边；严格对照的1/1/2通道差异仍未通过。
 
+轴向渐变另支持[可复用DrawParam填充继承](docs/AXIAL-PARAMETERS.md)，保持整字段覆盖、作用域和精确Alpha，不扩展为所有渐变或全视觉通过。
+
 读取与转换另支持[页面/模板资源中的嵌套矢量](docs/PAGE-VECTOR-RESOURCES.md)，含中文字体、图片和编辑合并；这是有界作用域能力，非Java页面资源加载等价。
 
 原生预览另支持[实线圆端帽零长线点标记](docs/POINT-MARKERS.md)，保留理想圆96通道/max8的严格像素失败；不把内部区域检查当作完整视觉通过。

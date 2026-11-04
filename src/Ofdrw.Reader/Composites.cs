@@ -117,7 +117,7 @@ public sealed partial class OfdReader
                     activeParameters.Add(target);
                     if(xml.Attribute("Relative")is{}relative)Reference(OfdId.Parse(relative.Value),ResourceKind.DrawParam,depth+1);
                 }
-                foreach(var color in xml.DescendantsAndSelf().Where(e=>e.Name==OfdXml.Namespace+"FillColor"||e.Name==OfdXml.Namespace+"StrokeColor"))if(color.Attribute("ColorSpace")is{}cs)Reference(OfdId.Parse(cs.Value),ResourceKind.ColorSpace,depth+1);
+                foreach(var color in xml.DescendantsAndSelf().Where(e=>e.Name==OfdXml.Namespace+"FillColor"||e.Name==OfdXml.Namespace+"StrokeColor"||e.Name==OfdXml.Namespace+"Color"&&e.Parent?.Name==OfdXml.Namespace+"Segment"))if(color.Attribute("ColorSpace")is{}cs)Reference(OfdId.Parse(cs.Value),ResourceKind.ColorSpace,depth+1);
                 if(kind==ResourceKind.DrawParam)activeParameters.Remove(target);
             }
             foreach(var graphic in vector.Objects)
@@ -172,7 +172,11 @@ public sealed partial class OfdReader
             {
                 if(!seen.Add(current)||seen.Count>128)throw new InvalidDataException("Composite host-style Relative cycle/depth limit.");
                 Require(current,ResourceKind.DrawParam);var fields=scope.DrawingParameterFields(current);
-                foreach(var color in new[]{fields.FillColor,fields.StrokeColor}.OfType<OfdColor>())if(color.ColorSpace is{}cs){Require(cs,ResourceKind.ColorSpace);_=scope.GetColorSpace(cs);}
+                foreach(var color in new[]{fields.FillColor,fields.StrokeColor}.OfType<OfdColor>())
+                {
+                    if(color.ColorSpace is{}cs){Require(cs,ResourceKind.ColorSpace);_=scope.GetColorSpace(cs);}
+                    if(color.HasAxialShading)foreach(var stop in color.ReadAxial().Stops)if(stop.Color.ColorSpace is{}stopCs){Require(stopCs,ResourceKind.ColorSpace);_=scope.GetColorSpace(stopCs);}
+                }
                 if(fields.Relative is not{}parent)break;current=parent;
             }
             scope.ValidateDrawingParameters(id);compositeLayerStyles.Add(key,null);
