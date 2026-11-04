@@ -21,7 +21,7 @@ internal static class ThirtyFifthTests
         ("style raw model effective and palette caches reuse immutable snapshots across aliases",Caches),
         ("style Relative cycles missing wrong kind foreign and hidden fields refuse with cached failure",Failures),
         ("style definition traversal depth retention and public return limits precede cloning",Budgets),
-        ("Composite host layer style closure refuses page-only and shadowed references",Scope),
+        ("Composite host layer styles admit page-only closure and still refuse shadowed references",Scope),
         ("style-backed templates merged and rotated pages preserve resources ordered Unicode and annotations",Edited),
         ("solid-style real CJK grouped vector annotation attachment navigation fixture",Fixtures)
     ];
@@ -118,7 +118,7 @@ internal static class ThirtyFifthTests
         using var r=Source();var body=Body(r);var pen=body.Layer.DrawParameter!.Value;var resource=r.GetResources().Get(pen);var pack=new Ofdrw.Packaging.OfdPackageBuilder();
         foreach(var path in r.Parts){if(path==r.GetPagePath(1)){var x=r.ReadXmlPart(path);x.Root!.Add(OfdXml.Element("PageRes","../../PageStyle.xml"));pack.AddXml(path,x);}else pack.AddPart(path,r.ReadPart(path));}
         pack.AddXml("Doc_0/PageStyle.xml",OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("DrawParams",resource.Descriptor.ToXml()))));using var shadow=Open(pack);ThrowsAny(()=>shadow.GetRenderableSequence(1));
-        using var pageOnly=Open(Copy(shadow,(_,x)=>{if(x.Root!.Name==OfdXml.Namespace+"Res"&&x.Root.Descendants(OfdXml.Namespace+"CompositeGraphicUnit").Any())x.Descendants(OfdXml.Namespace+"DrawParam").Where(e=>e.Attribute("ID")?.Value==pen.ToString()).Remove();}));ThrowsAny(()=>pageOnly.GetRenderableSequence(1));
+        using var pageOnly=Open(Copy(shadow,(_,x)=>{if(x.Root!.Name==OfdXml.Namespace+"Res"&&x.Root.Descendants(OfdXml.Namespace+"CompositeGraphicUnit").Any())x.Descendants(OfdXml.Namespace+"DrawParam").Where(e=>e.Attribute("ID")?.Value==pen.ToString()).Remove();}));var inherited=Body(pageOnly);for(var n=0;n<body.Layer.Objects.Count;n++){var expected=body.ResolveStyle(body.Layer.Objects[n]);var actual=inherited.ResolveStyle(inherited.Layer.Objects[n]);Equal(true,expected.DashPattern.SequenceEqual(actual.DashPattern));Equal(expected with{DashPattern=actual.DashPattern},actual);}
     }
     private static void Edited()
     {

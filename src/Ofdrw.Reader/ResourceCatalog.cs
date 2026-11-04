@@ -50,6 +50,15 @@ public sealed class ResourceCatalog
         }
     }
 
+    // Catalog construction is reader-owned: page/template overlays have one
+    // document root. Keep declaration visibility distinct from instance lookup.
+    internal ResourceCatalog DocumentScope => basis?.DocumentScope ?? this;
+    internal ResourceCatalog DeclarationScope(OfdId id)
+    {
+        id.Validate();if(resources.ContainsKey(id))return this;
+        return basis?.DeclarationScope(id) ?? throw new KeyNotFoundException($"Resource {id} was not found in this scope.");
+    }
+
     public ResolvedResource Get(OfdId id)
     {
         id.Validate();

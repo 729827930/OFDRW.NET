@@ -333,7 +333,7 @@ public static class OfdMerger
                 var xml=resolved.Descriptor.ToXml();Resource(xml);xml.SetAttributeValue("ID",map[resolved.Descriptor.Id]);
                 if(resolved.Descriptor.Kind==ResourceKind.CompositeGraphicUnit)
                 {
-                    _=c.Reader.GetComposite(resolved.Descriptor.Id,c.Index);
+                    _=c.Reader.GetScopedComposite(resolved.Descriptor.Id,catalog,c.Index);
                     foreach(var own in xml.Descendants().Attributes("ID"))own.Value=Next().ToString();
                 }
                 if(resolved.Descriptor.Kind==ResourceKind.DrawParam)_=catalog.ResolveDrawingParameters(resolved.Descriptor.Id);

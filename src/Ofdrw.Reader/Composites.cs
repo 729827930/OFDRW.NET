@@ -87,8 +87,8 @@ public sealed partial class OfdReader
     private CompositeGraphicUnit BoundVector(ResourceCatalog scope,OfdId id,int document,HashSet<ResourceDescriptor> active,int depth)
     {
         if(depth>MaxCompositeDepth)throw new InvalidDataException("Composite reference depth exceeds8.");
-        AuditCompositeIds(document);var basis=GetResources(document);ResolvedResource declared;
-        try{declared=basis.Get(id);}catch(KeyNotFoundException){throw new NotSupportedException("Composite vector and closure resources must be declared at document scope; PageRes-only vectors are unsupported.");}
+        AuditCompositeIds(document);ResourceCatalog declaration;ResolvedResource declared;
+        try{declaration=scope.DeclarationScope(id);declared=declaration.Get(id);}catch(KeyNotFoundException){throw new NotSupportedException("Composite resource is not declared in this document/page/template scope.");}
         var resolved=scope.Get(id);if(!ReferenceEquals(declared.Descriptor,resolved.Descriptor)||declared.DescriptorPath!=resolved.DescriptorPath)throw new NotSupportedException("Composite resource shadowing across declaration/instance scopes is unsupported.");
         var vector=Vector(declared.Descriptor);var key=(scope,declared.Descriptor);
         if(active.Contains(declared.Descriptor))throw new InvalidDataException("Cyclic CompositeGraphicUnit reference.");
@@ -103,7 +103,7 @@ public sealed partial class OfdReader
             void Reference(OfdId target,ResourceKind kind,int depth=0)
             {
                 ChargeCompositeDependency();if(depth>=128)throw new InvalidDataException("Composite dependency depth exceeds128.");
-                ResolvedResource raw;try{raw=basis.Get(target);}catch(KeyNotFoundException){throw new NotSupportedException("Composite child dependencies must be declared at document scope.");}
+                ResolvedResource raw;try{raw=declaration.Get(target);}catch(KeyNotFoundException){throw new NotSupportedException("Composite child dependency is not visible in the vector declaration scope.");}
                 var effective=scope.Get(target);if(raw.Descriptor.Kind!=kind||effective.Descriptor.Kind!=kind)throw new InvalidDataException("Composite dependency has the wrong resource kind.");
                 if(!ReferenceEquals(raw.Descriptor,effective.Descriptor)||raw.DescriptorPath!=effective.DescriptorPath||raw.DataPath!=effective.DataPath)throw new NotSupportedException("Composite dependency shadowing is unsupported.");
                 if(kind==ResourceKind.MultiMedia&&!string.Equals(raw.Descriptor.Media?.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Composite image references nonimage multimedia.");
@@ -128,7 +128,12 @@ public sealed partial class OfdReader
                     var kind=attribute.Name.LocalName switch{"Font"=>ResourceKind.Font,"ResourceID"=>e.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"DrawParam"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>ResourceKind.Unknown};
                     if(kind==ResourceKind.CompositeGraphicUnit)
                     {
-                        ChargeCompositeDependency();var child=BoundVector(scope,OfdId.Parse(attribute.Value),document,active,depth+1);var descriptor=scope.Get(child.Id).Descriptor;height=Math.Max(height,1+compositeHeights[(scope,descriptor)]);
+                        ChargeCompositeDependency();var target=OfdId.Parse(attribute.Value);ResolvedResource declaredChild;
+                        try{declaredChild=declaration.Get(target);}catch(KeyNotFoundException){throw new NotSupportedException("Nested Composite is not visible in the parent vector declaration scope.");}
+                        var effectiveChild=scope.Get(target);
+                        if(declaredChild.Descriptor.Kind!=ResourceKind.CompositeGraphicUnit||effectiveChild.Descriptor.Kind!=ResourceKind.CompositeGraphicUnit)throw new InvalidDataException("Nested Composite dependency has the wrong resource kind.");
+                        if(!ReferenceEquals(declaredChild.Descriptor,effectiveChild.Descriptor)||declaredChild.DescriptorPath!=effectiveChild.DescriptorPath)throw new NotSupportedException("Nested Composite dependency shadowing is unsupported.");
+                        var child=BoundVector(scope,target,document,active,depth+1);height=Math.Max(height,1+compositeHeights[(scope,effectiveChild.Descriptor)]);
                     }
                     else if(kind!=ResourceKind.Unknown)Reference(OfdId.Parse(attribute.Value),kind);
                 }
@@ -141,19 +146,25 @@ public sealed partial class OfdReader
     }
     /// <summary>Document-scoped acyclic vector resource closure, at most8definitions per reference path. No graphics/action execution.</summary>
     public CompositeGraphicUnit GetComposite(OfdId resourceId,int documentIndex=0)=>BoundVector(GetResources(documentIndex),resourceId,documentIndex);
+    /// <summary>Validate a vector in this document's reader-owned page/template resource view.
+    /// Declaration-local dependencies must remain visible without ID shadowing; no cross-page fallback.</summary>
+    public CompositeGraphicUnit GetScopedComposite(OfdId resourceId,ResourceCatalog resourceScope,int documentIndex=0)
+    {
+        ArgumentNullException.ThrowIfNull(resourceScope);
+        if(!ReferenceEquals(resourceScope.DocumentScope,GetResources(documentIndex)))throw new ArgumentException("Composite resource scope belongs to another reader/document.",nameof(resourceScope));
+        return BoundVector(resourceScope,resourceId,documentIndex);
+    }
     private void ValidateCompositeLayerStyle(ResourceCatalog scope,OfdId id,int document)
     {
         var key=(scope,id);if(compositeLayerStyles.TryGetValue(key,out var previous)){previous?.Throw();return;}
         if(compositeLayerStyles.Count>=compositeLimits.MaxInstances)throw new InvalidDataException("Composite host-style scope admission budget exceeded.");
         try
         {
-            var basis=GetResources(document);var seen=new HashSet<OfdId>();
+            var seen=new HashSet<OfdId>();
             void Require(OfdId target,ResourceKind kind)
             {
-                ChargeCompositeDependency();ResolvedResource declared;
-                try{declared=basis.Get(target);}catch(KeyNotFoundException){throw new NotSupportedException("Composite host drawing parameters/colors must be document resources.");}
-                var effective=scope.Get(target);if(declared.Descriptor.Kind!=kind||effective.Descriptor.Kind!=kind)throw new InvalidDataException("Composite host-style reference has wrong resource kind.");
-                if(!ReferenceEquals(declared.Descriptor,effective.Descriptor)||declared.DescriptorPath!=effective.DescriptorPath)throw new NotSupportedException("Composite host-style resource shadowing is unsupported.");
+                ChargeCompositeDependency();var declared=scope.Get(target);
+                if(declared.Descriptor.Kind!=kind)throw new InvalidDataException("Composite host-style reference has wrong resource kind.");
                 ChargeCompositeDependency(declared.Descriptor.BoundedXmlCost);
             }
             var current=id;
@@ -244,8 +255,11 @@ public sealed partial class OfdReader
     }
     public void ValidateAllComposites(int documentIndex=0)
     {
-        if(GetPageCount(documentIndex)>1000)throw new InvalidDataException("Composite document validation exceeds1000pages.");
-        var catalog=GetResources(documentIndex);foreach(var resource in catalog.Resources.Where(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))_=BoundVector(catalog,resource.Descriptor.Id,documentIndex);
-        for(var p=1;p<=GetPageCount(documentIndex);p++)_=GetRenderableSequence(p,documentIndex);
+        if(GetPageCount(documentIndex)>1000||GetDocument(documentIndex).Templates.Count>1000)throw new InvalidDataException("Composite document validation exceeds1000pages/templates.");
+        void Validate(ResourceCatalog catalog)
+        {foreach(var resource in catalog.Resources.Where(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))_=BoundVector(catalog,resource.Descriptor.Id,documentIndex);}
+        Validate(GetResources(documentIndex));
+        for(var p=1;p<=GetPageCount(documentIndex);p++){Validate(GetPageResources(p,documentIndex));_=GetRenderableSequence(p,documentIndex);}
+        foreach(var template in GetDocument(documentIndex).Templates)Validate(GetTemplateResources(template.Id,documentIndex));
     }
 }

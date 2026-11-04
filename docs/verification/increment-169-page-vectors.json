@@ -1,0 +1,162 @@
+{
+  "feature": "Page/template-scoped Composite resources, declaration closure and merged rebinding",
+  "sourceBase": "b634f784c750a26dddc24aba0c6c0c466404ec78",
+  "targeted": {
+    "scopeTests": 6,
+    "scopeFailures": 0,
+    "styleTests": 10,
+    "styleFailures": 0
+  },
+  "fullLogicalSuite": {
+    "tests": 1315,
+    "failures": 0,
+    "seconds": 49.633766
+  },
+  "ordinaryPublishedChecks": 23,
+  "functionalPassed": true,
+  "scopeEquivalencePassed": true,
+  "probeCliCalls": {
+    "total": 13,
+    "success": 12,
+    "expectedRefusal": 1
+  },
+  "independentScope": [
+    {
+      "sha256": "3d8b915a2da2fc87a35a65dad39c595cc19563a56bce716cbf2c92c06191dcca",
+      "physicalDefinitionParts": 6,
+      "uniqueIds": 19,
+      "scopes": [
+        {
+          "path": "Doc_0/Pages/Page_0/Content.xml",
+          "localResources": 5,
+          "visibleResources": 6
+        },
+        {
+          "path": "Doc_0/Pages/Page_1/Content.xml",
+          "localResources": 5,
+          "visibleResources": 6
+        },
+        {
+          "path": "Doc_0/Templates/Template_13/Content.xml",
+          "localResources": 5,
+          "visibleResources": 6
+        }
+      ],
+      "dependencyVisits": 18,
+      "embeddedFontAndImageChecked": true
+    },
+    {
+      "sha256": "4b47647e567eb99388848bcfb39536e53501b1f2c56de45eb2eafd177572a2c2",
+      "physicalDefinitionParts": 6,
+      "uniqueIds": 19,
+      "scopes": [
+        {
+          "path": "Doc_0/Pages/Page_0/Content.xml",
+          "localResources": 0,
+          "visibleResources": 6
+        },
+        {
+          "path": "Doc_0/Pages/Page_1/Content.xml",
+          "localResources": 0,
+          "visibleResources": 6
+        },
+        {
+          "path": "Doc_0/Templates/Template_13/Content.xml",
+          "localResources": 0,
+          "visibleResources": 6
+        }
+      ],
+      "dependencyVisits": 18,
+      "embeddedFontAndImageChecked": true
+    }
+  ],
+  "pixelScopePairs": [
+    {
+      "label": "native-source-control",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "label": "Cairo-source-control",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    }
+  ],
+  "twoSourceSvgPagesByteEqual": [
+    true,
+    true
+  ],
+  "actualPdfSourceControlByteEqual": true,
+  "scopeOfVisualCheck": "First page native and Cairo only; two source SVG bytepairs and5mergedPDF text pages. Not all-page/renderer or whole-library visual parity.",
+  "pdfRendererCalls": 2,
+  "historyBytePairs": 16,
+  "fullLibraryVisualPassed": false,
+  "inheritedStrictProbesNotRerun": [
+    "168SVG1/1/2channelsmax1",
+    "167idealcircle96/max8",
+    "default8ppm",
+    "Splash/PDF radial/oldSVGrotation",
+    "version-scoped Java/image failures"
+  ],
+  "reviewFixes": [
+    "Parent vector declaration visibility for nested references even with warm cached PageRes child",
+    "Distinct GetScopedComposite method retains GetComposite(id,default) source compatibility"
+  ],
+  "drafts": "Firsttarget5/6 harness assumed no document resources but writer keeps image inDocumentRes. Three draftfull1314/1315 results retained: superseded hoststyle refusal; record collectionidentity mismatch; warm-cache fixture relocatedfont BaseLoc. Finalstyle compares every field and dash values. Product algorithms/tolerances unchanged.",
+  "upstream": "Pinned core Page models PageRes; ResourceManage explicitly ignoresPageRes. Managed scoped capability, not Java load parity; noJava executed.",
+  "SDKEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "sdk": "10.0.403",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "CairoTool": "pdftocairo25.03.0",
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "GUIOrBrowserTested": false,
+  "PDFUATested": false,
+  "wideInteroperabilityTested": false,
+  "push": false,
+  "deployment": false,
+  "bindings": {
+    "README.md": "f1d788a6411e998373fffadcfabd731263c50db35e645c9d4cdf15ea37b7b261",
+    "docs/MIGRATION.md": "3e7e98b971360728482ac2eb26bf42070b17626919e99ecf442505809917d34b",
+    "docs/PAGE-VECTOR-RESOURCES.md": "9d6b981ebd5554884eabba45cc6860a72c465d61afec22175ec4f8631e47d42c",
+    "docs/inventory/migration-status.json": "a6511409de4026b1bb3e90981a22b715bf0a5eb93127b483e23068e4f9f744f3",
+    "samples/documents/page-vectors/README.md": "8fc12cec04b07ae132611f7def70fc9a4de3ed1632ce8420822e1834348b0cdd",
+    "samples/documents/page-vectors/control.ofd": "4b47647e567eb99388848bcfb39536e53501b1f2c56de45eb2eafd177572a2c2",
+    "samples/documents/page-vectors/native-1.png": "5ec91564dbb76407388148e345eebba722683dd724a66c1745fa1a172da7fb81",
+    "samples/documents/page-vectors/page-1.svg": "b80fccb52b1ecda768adddafcc29199429a0fbd2b28b84ae78889f5fc2938e51",
+    "samples/documents/page-vectors/source.ofd": "3d8b915a2da2fc87a35a65dad39c595cc19563a56bce716cbf2c92c06191dcca",
+    "samples/documents/page-vectors/source.pdf": "90b2514ff2bc16ebd15bf30bd8bcdedb9f5d13e55d13ba7b8013eb78e55a7444",
+    "scripts/acceptance_page_vectors.py": "f6ed5b8925083ec54dee386b801b54b2dead410d739bb482db3b7b3123159b8b",
+    "src/Ofdrw.Reader/Composites.cs": "5b2e58b88da49bee67083cf8de84b968d9fd421707750410c8024f8a646dce51",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "2e1aa6bf69aaad30f9d7b7160f2122f661f3f24ed8af10bc27d1313dcf213072",
+    "src/Ofdrw.Tool/OfdMerger.cs": "c5db327c0025d5231ad0481649d481fe67b07bdf7fe7eb8a7d0950beb3ed6e59",
+    "tests/Ofdrw.Tests/PageCompositeScopeTests.cs": "0c6ebdeae2087749e001a5bc1845a031c0ca89bf6f0e38b3b3f2cfc6c5c85695",
+    "tests/Ofdrw.Tests/Program.cs": "6ce5e502af7350e3ab4df3f53e92434075ede51288a8f8c4b342ffb76f199b50",
+    "tests/Ofdrw.Tests/ThirtyFifthTests.cs": "7cc207efa748d966721ff838a0dfa922229a8ff5bdf60259784a0bcc05e47167",
+    "tests/Ofdrw.Tests/ThirtyFirstTests.cs": "5c3ed3caf3f9ee79e98702df12972f9684ce2c0e1a03cd0fa7ae4e776e312984"
+  }
+}

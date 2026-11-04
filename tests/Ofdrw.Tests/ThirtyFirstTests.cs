@@ -18,7 +18,7 @@ internal static class ThirtyFirstTests
         ("composite per-instance path image and CJK coordinates share one parent transform",Geometry),
         ("composite child opacity is retained but wrapper group opacity inheritance refuses",Opacity),
         ("composite nested cycles actions foreign XML and duplicate children refuse",Malformed),
-        ("composite missing wrong-kind page-only shadow and numeric ID collisions refuse",Resources),
+        ("composite missing wrong-kind and numeric ID collisions refuse while page-local vectors resolve",Resources),
         ("composite direct paints and singular or unstable matrices refuse",Wrappers),
         ("composite definition expansion ID audit and scene budgets precede cloning",Budgets),
         ("composite direct closure failures and overlimit physical definitions are cached before repeated work",ClosureFailures),
@@ -91,7 +91,7 @@ internal static class ThirtyFirstTests
     {
         using var r=Basis();foreach(var value in new[]{"999999",r.GetResources().Resources.Single(v=>v.Descriptor.Kind==ResourceKind.MultiMedia).Descriptor.Id.ToString()}){using var bad=Mutate(r,(p,x)=>{if(p==r.GetPagePath(3))Wrapper(x).SetAttributeValue("ResourceID",value);});Throws(()=>bad.GetRenderableSequence(3));}
         using var duplicate=Mutate(r,(p,x)=>{if(p=="Doc_0/PublicRes.xml")Unit(x).RequireElement("Content").Elements().First().SetAttributeValue("ID",r.GetPage(1).Objects.Single().Id);});Throws(()=>duplicate.GetRenderableSequence(1));
-        var pack=new OfdPackageBuilder();foreach(var p in r.Parts){if(p=="Doc_0/PublicRes.xml"){var x=r.ReadXmlPart(p);var u=Unit(x);u.Parent!.Remove();pack.AddXml(p,x);pack.AddXml("Doc_0/PageVector.xml",OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("CompositeGraphicUnits",u))));}else if(p==r.GetPagePath(3)){var x=r.ReadXmlPart(p);x.Root!.Add(OfdXml.Element("PageRes","../../PageVector.xml"));pack.AddXml(p,x);}else pack.AddPart(p,r.ReadPart(p));}using var pageOnly=Open(pack);Throws(()=>pageOnly.GetRenderableSequence(3));
+        var pack=new OfdPackageBuilder();foreach(var p in r.Parts){if(p=="Doc_0/PublicRes.xml"){var x=r.ReadXmlPart(p);var u=Unit(x);u.Parent!.Remove();pack.AddXml(p,x);pack.AddXml("Doc_0/PageVector.xml",OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("CompositeGraphicUnits",u))));}else if(p==r.GetPagePath(3)){var x=r.ReadXmlPart(p);x.Root!.Add(OfdXml.Element("PageRes","../../PageVector.xml"));pack.AddXml(p,x);}else pack.AddPart(p,r.ReadPart(p));}using var pageOnly=Open(pack);Equal(2,pageOnly.GetRenderableSequence(3).Sum(s=>s.Layer.Objects.Count));Throws(()=>pageOnly.GetRenderableSequence(1));
     }
     private static void Wrappers()
     {

@@ -26,6 +26,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Non-padded axial SVG fills](SVG-AXIAL-EXTENTS.md) add Direct local horizontal/vertical Extend=0/1/2, including omitted0, reversed axes, fill-only endpoint clipping and independent full stroke, across existing affine/template/vector/edit/merge frames. Local diagonal nonpad axes refuse. Logical/published workflows pass; three new strict buffers remain1/1/2channels/max1 false. Equivalent-enclosure controls only narrow the sample's representation dependence, not full visual parity. No module/file promotion.
 
+[Page/template vector resources](PAGE-VECTOR-RESOURCES.md) add declaration-scoped Composite closure, local host styles, reader-owned scope identity and merged resource rebinding. Document vectors cannot capture page-only dependencies; cycles, shadowing and existing budgets remain strict. The pinned Java loader ignores PageRes, so this is not Java loading parity. Scoped Chinese native/PDF/SVG and editing flows are tested; old visual failures remain. No mapping/module promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
