@@ -10,6 +10,7 @@ public sealed partial class OfdReader
     public OfdPackageBuilder CreatePackageDraft()
     {
         EnsureOpen();
+        RequireNoEntryManifestForEditing();
         if(Root.Documents.Count>128)throw new InvalidDataException("OFD draft import document budget exceeded128.");
         if(package.GetPartLength("OFD.xml")>2*1024*1024)throw new InvalidDataException("OFD draft root XML exceeds2MiB.");
         // Inspect all raw declarations, including empty/duplicate/foreign-namespace markers.
@@ -30,5 +31,13 @@ public sealed partial class OfdReader
         }
         for(var i=0;i<Root.Documents.Count;i++)RequireUnrestrictedPermissions(i,"OFD draft import");
         return OfdPackageBuilder.FromPackage(package);
+    }
+    /// <summary>Refuse rewriting a package with a root OFDEntries.xml declaration, even if
+    /// malformed. This is metadata-only admission, never a signature-validity verdict.</summary>
+    public void RequireNoEntryManifestForEditing()
+    {
+        EnsureOpen();
+        if(package.Contains(Ofdrw.Core.OfdEntryManifest.PartName))
+            throw new NotSupportedException("Editing refuses OFDEntries.xml protection declarations; no signature validity or protected file set is preserved.");
     }
 }

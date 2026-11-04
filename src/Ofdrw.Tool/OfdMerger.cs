@@ -197,6 +197,7 @@ public static class OfdMerger
         }
         private void PreflightRoot(OfdReader reader)
         {
+            reader.RequireNoEntryManifestForEditing();
             if(!roots.Add(reader))return;var root=reader.ReadXmlPart("OFD.xml").Root!;
             if(root.Elements(OfdXml.Namespace+"DocBody").Any(b=>b.Element(OfdXml.Namespace+"Signatures")!=null))throw new NotSupportedException("Merging edits signed bytes; signed OFD inputs are refused, not retained as valid signatures.");
             Check(root,"Version DocType","DocBody");if(reader.Root.DocType!="OFD"||reader.Root.Version is not("1.0"or"1.1"or"1.2"))throw new NotSupportedException("Unsupported OFD version/type for merge.");

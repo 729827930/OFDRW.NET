@@ -24,6 +24,7 @@ public sealed class OfdAttachmentEditor
     public OfdAttachmentEditor(OfdReader reader,AttachmentEditLimits? limits=null)
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;this.limits=limits??new();
+        reader.RequireNoEntryManifestForEditing();
         if(this.limits.MaxOperations is <1 or >10000||this.limits.MaxParts is <1 or >10000||this.limits.MaxOutputBytes is <1 or >64*1024*1024||this.limits.MaxInputWork is <1 or >128*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(reader.Root.Documents.Count!=1||reader.Root.Version is not("1.0"or"1.1"or"1.2")||reader.Root.DocType!="OFD")throw new NotSupportedException("Attachment editing requires one supported OFD document body.");
         var root=Canonical("OFD.xml").Root!;

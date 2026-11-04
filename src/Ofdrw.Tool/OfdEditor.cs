@@ -36,7 +36,7 @@ public sealed partial class OfdEditor
         for(var i=1;i<=count;i++)pages.Add(new(source,documentIndex,i));
     }
     private static void Signed(OfdReader source)
-    {if(source.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Page editing refuses declared signed OFD; no signature validity is preserved.");}
+    {source.RequireNoEntryManifestForEditing();if(source.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Page editing refuses declared signed OFD; no signature validity is preserved.");}
     private bool HasAttachmentDocument(OfdReader reader,int document)=>attachmentDocuments.Any(s=>ReferenceEquals(s.Reader,reader)&&s.DocumentIndex==document);
     private static bool HasDocumentData(OfdReader reader,int document)=>reader.GetDocument(document).Attachments!=null||reader.GetNavigation(document).HasContent;
     private void CheckAttachmentDocument(OfdReader reader,int document)

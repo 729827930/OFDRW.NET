@@ -15,6 +15,7 @@ public sealed class OfdCustomTagsEditor
     public OfdCustomTagsEditor(OfdReader reader)
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;
+        reader.RequireNoEntryManifestForEditing();
         if(reader.Root.Documents.Count!=1||reader.Root.Version is not("1.0"or"1.1"or"1.2")||reader.Root.DocType!="OFD"||reader.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Custom XML editing requires one supported unsigned document.");
         reader.RequireUnrestrictedPermissions(0,"Custom XML editing");documentPath=reader.GetDocumentPath();var xml=Canonical(documentPath);var root=xml.Root!;
         if(root.Attributes().Any(a=>!a.IsNamespaceDeclaration)||root.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("CommonData"or"Permissions"or"VPreferences"or"Pages"or"Outlines"or"Bookmarks"or"Annotations"or"Attachments"or"CustomTags")))throw new NotSupportedException("Unsupported document semantics for custom XML editing.");

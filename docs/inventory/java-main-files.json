@@ -4808,9 +4808,39 @@
           "name": "File"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/EntryManifest.cs",
+      "notes": "Increment155: bounded detached ordered DocEntries declaration models, strict namespace/structure, ID/creator/version and lexical CreationDate retained. Original DATE writer vs DATETIME getter discrepancy preserved as a reference failure; no fabricated date parity. Duplicate IDs/locations retained for diagnostics. Fixed OFDEntries.xml ZIP name-set comparison is unauthenticated metadata only (NOT_VERIFIED), never cryptographic verification, protection generation or full model API parity.",
+      "target_symbols": [
+        "OfdEntryFile"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EntryManifestTests.cs",
+          "test_functions": [
+            "Models",
+            "Matches",
+            "Differences",
+            "Duplicates",
+            "Locations",
+            "Budgets",
+            "PayloadCanaries",
+            "Malformed",
+            "SerializedBudget",
+            "Editing"
+          ]
+        },
+        {
+          "path": "tests/reference/EntryManifestOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_entry_manifest.py"
+        },
+        {
+          "path": "docs/ENTRY-MANIFEST.md"
+        }
+      ],
+      "evidence_scope": "Original Java model writer/getters and independent Python ZIP/XML sets; missing and duplicate diagnostics are managed extensions to original extra-file-only helper. No crypto module promotion."
     },
     {
       "module": "ofdrw-core",
@@ -4825,9 +4855,39 @@
           "name": "FileList"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/EntryManifest.cs",
+      "notes": "Increment155: bounded detached ordered DocEntries declaration models, strict namespace/structure, ID/creator/version and lexical CreationDate retained. Original DATE writer vs DATETIME getter discrepancy preserved as a reference failure; no fabricated date parity. Duplicate IDs/locations retained for diagnostics. Fixed OFDEntries.xml ZIP name-set comparison is unauthenticated metadata only (NOT_VERIFIED), never cryptographic verification, protection generation or full model API parity.",
+      "target_symbols": [
+        "OfdEntryManifest.Files"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EntryManifestTests.cs",
+          "test_functions": [
+            "Models",
+            "Matches",
+            "Differences",
+            "Duplicates",
+            "Locations",
+            "Budgets",
+            "PayloadCanaries",
+            "Malformed",
+            "SerializedBudget",
+            "Editing"
+          ]
+        },
+        {
+          "path": "tests/reference/EntryManifestOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_entry_manifest.py"
+        },
+        {
+          "path": "docs/ENTRY-MANIFEST.md"
+        }
+      ],
+      "evidence_scope": "Original Java model writer/getters and independent Python ZIP/XML sets; missing and duplicate diagnostics are managed extensions to original extra-file-only helper. No crypto module promotion."
     },
     {
       "module": "ofdrw-core",
@@ -4842,9 +4902,39 @@
           "name": "OFDEntries"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/EntryManifest.cs",
+      "notes": "Increment155: bounded detached ordered DocEntries declaration models, strict namespace/structure, ID/creator/version and lexical CreationDate retained. Original DATE writer vs DATETIME getter discrepancy preserved as a reference failure; no fabricated date parity. Duplicate IDs/locations retained for diagnostics. Fixed OFDEntries.xml ZIP name-set comparison is unauthenticated metadata only (NOT_VERIFIED), never cryptographic verification, protection generation or full model API parity.",
+      "target_symbols": [
+        "OfdEntryManifest"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/EntryManifestTests.cs",
+          "test_functions": [
+            "Models",
+            "Matches",
+            "Differences",
+            "Duplicates",
+            "Locations",
+            "Budgets",
+            "PayloadCanaries",
+            "Malformed",
+            "SerializedBudget",
+            "Editing"
+          ]
+        },
+        {
+          "path": "tests/reference/EntryManifestOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_entry_manifest.py"
+        },
+        {
+          "path": "docs/ENTRY-MANIFEST.md"
+        }
+      ],
+      "evidence_scope": "Original Java model writer/getters and independent Python ZIP/XML sets; missing and duplicate diagnostics are managed extensions to original extra-file-only helper. No crypto module promotion."
     },
     {
       "module": "ofdrw-core",

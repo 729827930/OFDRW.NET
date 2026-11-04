@@ -14,6 +14,7 @@ public sealed class OfdNavigationEditor
     public OfdNavigationEditor(OfdReader reader)
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;
+        reader.RequireNoEntryManifestForEditing();
         if(reader.Root.Documents.Count!=1||reader.Root.DocType!="OFD"||reader.Root.Version is not("1.0"or"1.1"or"1.2"))throw new NotSupportedException("Navigation editing requires one supported document body.");
         var root=Canonical("OFD.xml").Root!;if(root.Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("Navigation editing refuses declared signatures.");
         if(root.Elements().Any(e=>e.Name!=OfdXml.Namespace+"DocBody")||root.Elements().Single().Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||e.Name.LocalName is not("DocInfo"or"DocRoot")))throw new NotSupportedException("Unsupported OFD root structure for navigation editing.");

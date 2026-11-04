@@ -18,6 +18,7 @@ public sealed class OfdPermissionsEditor
     public OfdPermissionsEditor(OfdReader reader,PermissionEditLimits? limits=null)
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;this.limits=limits??new();
+        reader.RequireNoEntryManifestForEditing();
         if(this.limits.MaxParts is <1 or >10000||this.limits.MaxOutputBytes is <1 or >64*1024*1024||this.limits.MaxInputBytes is <1 or >64*1024*1024)throw new ArgumentOutOfRangeException(nameof(limits));
         if(reader.Root.Documents.Count!=1||reader.Root.Version is not("1.0"or"1.1"or"1.2")||reader.Root.DocType!="OFD"||reader.Root.Documents.Any(d=>d.Signatures!=null))throw new NotSupportedException("Permission declaration editing requires one supported unsigned document; signed or multi-document input refuses.");
         var packageRoot=Canonical("OFD.xml").Root!;
