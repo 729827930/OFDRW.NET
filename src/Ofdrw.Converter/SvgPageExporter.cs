@@ -11,7 +11,8 @@ using Ofdrw.Writer;
 
 namespace Ofdrw.Converter;
 
-public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024);
+public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
+{public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;}
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid paths, embedded
 /// outline glyphs and self-contained PNG images. Text is outlined, with separate
@@ -40,7 +41,7 @@ public static class SvgPageExporter
         private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
         private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId;
-        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge);}
+        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(!Enum.IsDefined(options.TextAdvances))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
         private void Charge(long n){if(n<0||n>64L*1024*1024-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
         private XElement E(string name,params object[] content)
         {if(++nodes>200000)throw new InvalidDataException("SVG element budget exceeded.");Charge(1);return new(Ns+name,content);}
@@ -138,7 +139,7 @@ public static class SvgPageExporter
                 case "TextObject":
                     var textStroke=Bool(x,"Stroke",false);var textFill=Bool(x,"Fill",true);
                     if(!textStroke&&!textFill)throw new NotSupportedException("SVG text with neither fill nor stroke is outside the visible text subset.");
-                    foreach(var code in x.Elements(OfdXml.Namespace+"TextCode"))if(code.Value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null)throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas in this subset.");
+                    if(options.TextAdvances==TextAdvanceMode.DeclaredOffsets)foreach(var code in x.Elements(OfdXml.Namespace+"TextCode"))if(code.Value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null)throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas or explicit FontMetrics compatibility mode.");
                     var run=fonts.Layout(source.Resources,x);var text=string.Concat(run.Glyphs.Select(g=>g.Text));if(text.Length>1024*1024-unicodeUnits)throw new InvalidDataException("SVG source Unicode metadata budget exceeded.");unicodeUnits+=text.Length;placed.Add(A("data-ofd-source-text",text));
                     foreach(var glyph in run.Glyphs)
                     {

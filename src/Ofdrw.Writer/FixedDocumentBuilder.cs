@@ -299,8 +299,9 @@ public sealed partial class FixedPageBuilder
         if (!double.IsFinite(size) || size <= 0) throw new ArgumentOutOfRangeException(nameof(size));
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
         var scalarCount = text.EnumerateRunes().Count();
-        // Missing DeltaX means zero movement in OFD. Explicit uniform one-em
-        // advances are the default here; this is not font measurement.
+        // Emit explicit advances under the writer's existing policy. Reading an
+        // external missing-DeltaX TextCode uses declared zero movement unless
+        // a renderer explicitly selects the embedded-hmtx compatibility mode.
         ValidateHScale(horizontalScale);TextOrientation.Validate(charDirection);
         advances ??= document.DefaultAdvances(font, text, size).Select(v=>v*horizontalScale).ToArray();
         if (advances is not null && advances.Count != Math.Max(0, scalarCount - 1))

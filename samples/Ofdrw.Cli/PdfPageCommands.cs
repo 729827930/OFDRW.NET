@@ -20,6 +20,7 @@ internal static class PdfPageCommands
                 case "--flatten-annotations":options=options with{FlattenAnnotations=true};break;
                 case "--embed-attachments":options=options with{EmbedAttachments=true};break;
                 case "--embed-custom-tags":options=options with{EmbedCustomTags=true};break;
+                case "--missing-deltax":options=options with{TextAdvances=TextAdvanceArguments.Parse(Value())};break;
                 case "--legacy-namespace":parsing=parsing with{AllowLegacyNamespace=true};break;
                 case "--strict-dates":parsing=parsing with{AllowNonPaddedDates=false};break;
                 default:throw new ArgumentException("Unknown convert-pdf option: "+flag);

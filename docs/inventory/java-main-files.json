@@ -6419,8 +6419,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/PageModels.cs",
-      "notes": "Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
+      "target": "src/Ofdrw.Core/PageModels.cs; src/Ofdrw.Core/TextAdvanceMode.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfText.cs",
+      "notes": "Increment162: Explicit TextAdvanceMode.FontMetrics compatibility for supported embedded SFNT in native/PDF/SVG, following pinned AWT previous-output-glyph hmtx/one-em estimation. Published model-zero Native/PDF defaults, SVG default missing-delta refusal, explicit DX/DY and raw source extraction remain unchanged. Not unique normative interpretation, arbitrary font matrices, complex shaping or binary64 Java parity; width700/1000*10 differs by1ulp in isolated original method. Existing Partial mapping only, no promotion. Evidence: tests/Ofdrw.Tests/MissingAdvanceTests.cs; scripts/acceptance_natural_advances.py; docs/TEXT-ADVANCE-MODES.md. Previous: Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
       "target_symbols": [
         "TextCode"
       ],
@@ -6508,6 +6508,21 @@
         {
           "path": "docs/verification/increment-46-upstream-evidence.json",
           "scope": "Fresh pinned Java model/filter plus AWT recording coordinate controls; original filter zero-default discrepancy retained; no ink claim."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/MissingAdvanceTests.cs",
+          "test_functions": [
+            "Natural",
+            "Explicit",
+            "Clusters",
+            "Codes",
+            "Directions",
+            "EmptyGlyph",
+            "Scenes",
+            "ClipsAndNumeric",
+            "Svg",
+            "Defaults"
+          ]
         }
       ]
     },

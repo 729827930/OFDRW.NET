@@ -8,6 +8,12 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Graphics;
 
+public sealed record PageRasterOptions(int DocumentIndex=0,StrokeBoundaryRule StrokeBoundaries=StrokeBoundaryRule.DeviceSpace)
+{
+    public Rgba Background {get;init;}=new(255,255,255);
+    public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
+}
+
 /// <summary>Managed 8x supersampled RGB preview: filled paths, embedded unhinted glyf/CFF
 /// text and supported PNG/JPEG/BMP/GIF/TIFF images. Bounded tiles share page budgets and resource caches.
 /// Positive-width path strokes are expanded in source coordinates; unsupported semantics fail explicitly.</summary>
@@ -15,6 +21,10 @@ public static class PageRasterizer
 {
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
+    public static byte[] RenderWithOptions(OfdReader reader,int pageNumber,int width,int height,PageRasterOptions options)
+    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);return RenderCore(reader,pageNumber,width,height,options.DocumentIndex,null,options.StrokeBoundaries,options.Background,options.TextAdvances);}
+    public static byte[] RenderAtPixelsPerMillimeterWithOptions(OfdReader reader,int pageNumber,double pixelsPerMillimeter,PageRasterOptions options)
+    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,options.DocumentIndex),pixelsPerMillimeter);return RenderCore(reader,pageNumber,size.Width,size.Height,options.DocumentIndex,pixelsPerMillimeter,options.StrokeBoundaries,options.Background,options.TextAdvances);}
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)
         =>RenderCore(reader,pageNumber,width,height,documentIndex,null,StrokeBoundaryRule.DeviceSpace,new(255,255,255));
 
@@ -62,8 +72,9 @@ public static class PageRasterizer
         var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
         if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
     }
-    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background)
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets)
     {
+        if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
         if(background.Alpha!=255)throw new NotSupportedException("Native RGB previews require an opaque background.");
         if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
         if(width<=0||height<=0||(long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(width),"Page preview is limited to 1M pixels.");
@@ -75,7 +86,7 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background,textAdvances);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
@@ -93,6 +104,7 @@ public static class PageRasterizer
         internal bool StrokeScratchReserved;
         internal readonly StrokeBoundaryRule StrokeBoundaries;
         internal readonly Rgba Background;
+        internal readonly TextAdvanceMode TextAdvances;
         internal readonly Dictionary<(GraphicObject,ResolvedTilingPattern),ExactPatternSampler> Patterns=[];
         internal int Segments, OutlineCommands;
         internal readonly HashSet<SfntFont> Fonts=[];
@@ -108,9 +120,9 @@ public static class PageRasterizer
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances)
         {
-            StrokeBoundaries=strokeBoundaries;Background=background;
+            StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
@@ -347,18 +359,18 @@ public static class PageRasterizer
             var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
             var id=OfdId.Parse(xml.RequireAttribute("Font"));var font=resources.ResolveEmbeddedFont(id).Font;
             if(!state.Fonts.Contains(font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");if(font.DataLength>64*1024*1024-state.FontBytes)throw new InvalidDataException("Page font byte limit exceeded.");state.FontBytes+=font.DataLength;state.Fonts.Add(font);}
-            var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y,int CodeStart)>();int offset=0;double originX=0,originY=0;
+            var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y,int CodeStart,bool AutomaticX)>();int offset=0;double originX=0,originY=0;
             foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
             {
                 Charge();Check(code,"X Y DeltaX DeltaY","");if(code.Value.Length>32768)throw new InvalidDataException("TextCode UTF16 limit exceeded.");if(code.HasElements)throw new NotSupportedException("Nested TextCode content is unsupported.");
                 if(code.Attribute("X")is{}cx)originX=OfdXml.ParseNumber(cx.Value);if(code.Attribute("Y")is{}cy)originY=OfdXml.ParseNumber(cy.Value);
                 var runes=code.Value.EnumerateRunes().ToArray();if(glyphs.Count+runes.Length>16384)throw new InvalidDataException("Text glyph limit exceeded.");
                 var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
-                var codeStart=glyphs.Count;
-                for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y,codeStart));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
+                var codeStart=glyphs.Count;var automaticX=state.TextAdvances==TextAdvanceMode.FontMetrics&&string.IsNullOrWhiteSpace((string?)code.Attribute("DeltaX"));
+                for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y,codeStart,automaticX));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
             }
             var maps=TextGlyphMappings.Read(xml,font.GlyphCount,Charge);
-            var used=new HashSet<int>();var previousCode=-1;var outputOrdinal=0;
+            var used=new HashSet<int>();var previousCode=-1;var outputOrdinal=0;var automaticPosition=0d;ushort previousGlyph=0;
             for(var i=0;i<glyphs.Count;i++)
             {
                 var g=glyphs[i];var gid=font.GetGlyphId(g.Rune.Value);
@@ -369,9 +381,17 @@ public static class PageRasterizer
                     if(glyphs[i].Start+glyphs[i].Length!=end)throw new InvalidDataException("CGTransform splits a Unicode scalar.");
                 }
                 else if(gid==0)throw new NotSupportedException($"Embedded font has no glyph for U+{g.Rune.Value:X}.");
-                if(g.CodeStart!=previousCode){previousCode=g.CodeStart;outputOrdinal=0;}
+                if(g.CodeStart!=previousCode){previousCode=g.CodeStart;outputOrdinal=0;automaticPosition=g.X;}
+                if(g.AutomaticX&&outputOrdinal>0)
+                {
+                    // Pinned AWTMaker estimates missing X gaps from the preceding
+                    // output glyph's hmtx width; HScale affects ink, not this step.
+                    Charge();var advance=font.GetGlyphMetrics(previousGlyph).AdvanceWidth;var step=advance==0?size:advance/(double)font.UnitsPerEm*size;var next=automaticPosition+step;
+                    if(!double.IsFinite(next)||Math.Abs(next)>1e9||step<=0||next<=automaticPosition)throw new InvalidDataException("Automatic text X advance did not remain bounded and distinct.");automaticPosition=next;
+                }
                 // Empty outlines still consume an output position.
                 var position=glyphs[g.CodeStart+outputOrdinal++];
+                var placedX=g.AutomaticX?automaticPosition:position.X;previousGlyph=gid;
                 Charge();
                 if(!state.Outlines.TryGetValue((font,gid),out var outline))
                 {
@@ -381,8 +401,8 @@ public static class PageRasterizer
                 }
                 if(outline.Commands.Count==0)continue;
                 var scale=size/font.UnitsPerEm;
-                if(direction==0)paint(outline,p=>new(position.X+p.X*scale*horizontal,position.Y-p.Y*scale));
-                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(position.X,position.Y));paint(outline,glyphMatrix.Transform);}
+                if(direction==0)paint(outline,p=>new(placedX+p.X*scale*horizontal,position.Y-p.Y*scale));
+                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(placedX,position.Y));paint(outline,glyphMatrix.Transform);}
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }

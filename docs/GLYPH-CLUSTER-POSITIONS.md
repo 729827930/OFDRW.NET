@@ -35,9 +35,11 @@ Its units are charged to the existing local1MiB and caller work budgets. The
 The [batch restrictions](GLYPH-BATCHES.md) remain: equal-count BMP batches within
 one explicitly positioned TextCode; a batch TextObject still refuses CR/LF and
 count-changing-map mixtures. This change adds neither general many-to-many shaping
-nor a new automatic advance-width policy. Missing deltas retain the existing
-managed zero-step behavior; Java's missing-DeltaX font-width estimation is still
-different. Explicit origin inheritance, repeated-delta expansion, HScale and
+nor a new automatic advance-width policy in159. Defaults still retain the
+managed zero-step behavior;162 separately adds an explicit
+[font-width compatibility option](TEXT-ADVANCE-MODES.md), preserving the original
+default and the conflict between upstream model and AWT behavior.
+Explicit origin inheritance, repeated-delta expansion, HScale and
 glyph direction rules are unchanged. Complex scripts, arbitrary font replacement,
 general line-break shaping and complete Java API/format parity remain unfinished.
 
