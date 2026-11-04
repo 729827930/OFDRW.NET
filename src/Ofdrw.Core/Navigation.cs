@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Ofdrw.Core;
 
 public enum DestinationKind { Fit, XYZ, FitH, FitV, FitR }
-/// <summary>Direct page target in world mm. XYZ requires both axes. FitH Top and FitV Left default to0 per OFD, not PDF retained position.</summary>
+/// <summary>Direct page target in world mm. XYZ Left/Top, FitH Top and FitV Left default to0 per OFD, not PDF retained position. Nullable fields preserve omitted declarations.</summary>
 public sealed record OfdDestination(OfdId PageId,DestinationKind Kind=DestinationKind.Fit,double? Left=null,double? Top=null,double? Zoom=null)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public double? Right { get; init; }
@@ -27,20 +27,19 @@ public sealed record OfdDestination(OfdId PageId,DestinationKind Kind=Destinatio
             var axis=Kind==DestinationKind.FitH?Top??0:Left??0;
             if(!double.IsFinite(axis)||Math.Abs(axis)>1e9)throw new InvalidDataException("Navigation axis must be finite and bounded.");return;
         }
-        if(Left==null||Top==null)throw new NotSupportedException("XYZ requires explicit Left and Top; partial axis retention is unsupported.");
-        foreach(var value in new[]{Left,Top})if(!double.IsFinite(value!.Value)||Math.Abs(value.Value)>1e9)throw new InvalidDataException("Navigation coordinates must be finite and bounded.");
+        foreach(var value in new[]{Left??0,Top??0})if(!double.IsFinite(value)||Math.Abs(value)>1e9)throw new InvalidDataException("Navigation coordinates must be finite and bounded.");
         if(Zoom is{}z&&(!double.IsFinite(z)||z!=0&&(z<.1||z>64)))throw new InvalidDataException("Navigation Zoom must be0or0.1..64.");
     }
     public XElement ToXml(){Validate();return OfdXml.Element("Dest",new XAttribute("Type",Kind),new XAttribute("PageID",PageId),Left==null?null:OfdXml.Element("Left",OfdXml.Number(Left.Value)),Right==null?null:OfdXml.Element("Right",OfdXml.Number(Right.Value)),Top==null?null:OfdXml.Element("Top",OfdXml.Number(Top.Value)),Bottom==null?null:OfdXml.Element("Bottom",OfdXml.Number(Bottom.Value)),Zoom==null?null:OfdXml.Element("Zoom",OfdXml.Number(Zoom.Value)));}
     internal static OfdDestination Parse(XElement e)
     {
         OfdNavigation.Check(e,"Dest","Type PageID","Left Right Top Bottom Zoom");foreach(var name in new[]{"Left","Right","Top","Bottom","Zoom"})OfdNavigation.Unique(e,name);
-        var type=e.RequireAttribute("Type").Trim();var kind=type.Equals("Fit",StringComparison.OrdinalIgnoreCase)?DestinationKind.Fit:type.Equals("XYZ",StringComparison.OrdinalIgnoreCase)?DestinationKind.XYZ:type.Equals("FitH",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitH:type.Equals("FitV",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitV:type.Equals("FitR",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitR:throw new NotSupportedException("Only Fit, complete XYZ and bounded FitH/FitV/FitR internal destinations are supported.");
+        var type=e.RequireAttribute("Type").Trim();var kind=type.Equals("Fit",StringComparison.OrdinalIgnoreCase)?DestinationKind.Fit:type.Equals("XYZ",StringComparison.OrdinalIgnoreCase)?DestinationKind.XYZ:type.Equals("FitH",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitH:type.Equals("FitV",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitV:type.Equals("FitR",StringComparison.OrdinalIgnoreCase)?DestinationKind.FitR:throw new NotSupportedException("Only Fit, XYZ and bounded FitH/FitV/FitR internal destinations are supported.");
         if(kind==DestinationKind.FitR&&e.RequireAttribute("Type").Any(c=>c>0x20&&char.IsWhiteSpace(c)))throw new FormatException("Non-ASCII whitespace in FitR type.");
         double? Value(string name)
         {
             var item=e.Element(OfdXml.Namespace+name);if(item==null)return null;OfdNavigation.Check(item,name,"","",true);
-            if(kind==DestinationKind.FitH&&name=="Top"||kind==DestinationKind.FitV&&name=="Left"||kind==DestinationKind.FitR&&name!="Zoom")
+            if(kind==DestinationKind.XYZ&&(name is "Left"or"Top")||kind==DestinationKind.FitH&&name=="Top"||kind==DestinationKind.FitV&&name=="Left"||kind==DestinationKind.FitR&&name!="Zoom")
             {
                 var text=item.Value;var start=0;var end=text.Length;
                 while(start<end&&text[start]<=0x20)start++;while(end>start&&text[end-1]<=0x20)end--;
@@ -119,7 +118,7 @@ public sealed class OfdNavigation
             bool AxisContains(Box b)=>horizontal?coordinate>=b.Y&&coordinate<=b.Y+b.Height:coordinate>=b.X&&coordinate<=b.X+b.Width;
             if(!AxisContains(box)||area.ApplicationBox is{}axisApplication&&!AxisContains(axisApplication))throw new NotSupportedException("FitH/FitV axis lies outside the supported page physical/application viewport; no clamping is performed.");return;
         }
-        bool Contains(Box b)=>destination.Left>=b.X&&destination.Left<=b.X+b.Width&&destination.Top>=b.Y&&destination.Top<=b.Y+b.Height;
+        bool Contains(Box b)=>(destination.Left??0)>=b.X&&(destination.Left??0)<=b.X+b.Width&&(destination.Top??0)>=b.Y&&(destination.Top??0)<=b.Y+b.Height;
         if(!Contains(box)||area.ApplicationBox is{}application&&!Contains(application))throw new NotSupportedException("XYZ destination lies outside the supported page physical/application viewport; no clamping is performed.");
     }
     internal static void Text(string value,int max){if(string.IsNullOrWhiteSpace(value)||value.Length>max||value.Any(char.IsControl))throw new InvalidDataException("Navigation text is empty/excessive or contains controls.");XmlConvert.VerifyXmlChars(value);}

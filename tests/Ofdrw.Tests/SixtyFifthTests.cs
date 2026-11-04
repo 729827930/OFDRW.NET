@@ -52,7 +52,7 @@ internal static class SixtyFifthTests
         var xml=r.GetDocument().ToXml();var dest=xml.Root!.Element(OfdXml.Namespace+"Bookmarks")!.Elements().ElementAt(2).RequireElement("Dest");Eq(false,dest.Elements().Any());
         dest.Add(OfdXml.Element("Top"," \t\r\n"));Eq(0d,OfdNavigation.ParseDocument(xml).Bookmarks[2].Destination.Top);dest.Element(OfdXml.Namespace+"Top")!.Value="\u00a0";Refuse(()=>OfdNavigation.ParseDocument(xml));dest.Element(OfdXml.Namespace+"Top")!.Value="\u00a00\u00a0";Refuse(()=>OfdNavigation.ParseDocument(xml));
         foreach(var d in new[]{new OfdDestination(new(1),DestinationKind.FitH,Left:1),new(new(1),DestinationKind.FitV,Top:1),new(new(1),DestinationKind.FitH,Zoom:0),new(new(1),DestinationKind.FitV,Left:double.NaN),new(new(1),DestinationKind.FitH,Top:1e10)})Refuse(d.Validate);
-        Refuse(()=>new OfdDestination(new(1),DestinationKind.XYZ,Left:1).Validate());
+        new OfdDestination(new(1),DestinationKind.XYZ,Left:1).Validate();Eq(null,new OfdDestination(new(1),DestinationKind.XYZ,Left:1).Top);
     }
     private static void Viewport()
     {

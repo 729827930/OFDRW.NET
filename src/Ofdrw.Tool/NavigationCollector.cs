@@ -39,7 +39,7 @@ internal sealed class NavigationCollector
             var axisTarget=new OfdDestination(target.Id,kind,kind==DestinationKind.FitV?axis:null,kind==DestinationKind.FitH?axis:null);
             OfdNavigation.ValidateDestination(axisTarget,target.Area);return axisTarget;
         }
-        var point=d.Kind==DestinationKind.XYZ?target.Matrix.Transform(new(d.Left!.Value,d.Top!.Value)):default;
+        var point=d.Kind==DestinationKind.XYZ?target.Matrix.Transform(new(d.Left??0,d.Top??0)):default;
         var result=d with{PageId=target.Id,Left=d.Kind==DestinationKind.XYZ?point.X:null,Top=d.Kind==DestinationKind.XYZ?point.Y:null};OfdNavigation.ValidateDestination(result,target.Area);return result;
     }
     internal OfdNavigation Build(bool preserve=true)

@@ -33,7 +33,7 @@ internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
         }
         if(destination.Kind==DestinationKind.FitH)return $"[{page.Page} 0 R /FitH {PdfFile.Number((page.Box.Y+page.Box.Height-(destination.Top??0))*k)}]";
         if(destination.Kind==DestinationKind.FitV)return $"[{page.Page} 0 R /FitV {PdfFile.Number(((destination.Left??0)-page.Box.X)*k)}]";
-        var x=(destination.Left!.Value-page.Box.X)*k;var y=(page.Box.Y+page.Box.Height-destination.Top!.Value)*k;
+        var x=((destination.Left??0)-page.Box.X)*k;var y=(page.Box.Y+page.Box.Height-(destination.Top??0))*k;
         return $"[{page.Page} 0 R /XYZ {PdfFile.Number(x)} {PdfFile.Number(y)} {(destination.Zoom is{}zoom&&zoom!=0?PdfFile.Number(zoom):"null")}]";
     }
     internal (string NameEntries,string OutlineEntry) Finish()
