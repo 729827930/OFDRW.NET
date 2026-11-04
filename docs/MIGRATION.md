@@ -22,6 +22,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Concentric radial SVG fills](SVG-RADIAL.md) add the existing Direct RGB8 Extend=3 circular Path subset, including a constant nonzero inner disk, to static SVG. Normalized thin/lossy knot intervals explicitly refuse; full object CTM, precise independent alpha/stroke and geometric clips are retained. Two source pages and a rotated merged page pass independent Fraction/raw-OFD/FontTools controls at tolerance0. Native/PDF algorithms and all inherited strict failures remain unchanged; no mapping/module promotion.
 
+[Native point markers](POINT-MARKERS.md) now admit positive-width solid Round explicit open zero-L subpaths, including overlapping union opacity, affine frames and stroked Path clips. Body/clip arc-preconversion admission was independently reviewed and fixed; other degenerate forms refuse. Real native/PDF/SVG/Chinese editing flows work, while the ideal8x whole-buffer gate remains false at96 channels/max8. The tested55-edge-circle representation fully reproduces that sample; no default tolerance change or module/file promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

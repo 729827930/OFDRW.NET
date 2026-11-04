@@ -1,0 +1,173 @@
+{
+  "feature": "Native bounded explicit open solid Round zero-L markers",
+  "sourceBase": "706fd8d7381d607ece3e46b95e0f2cec5e474078",
+  "targeted": {
+    "tests": 6,
+    "failures": 0,
+    "path": "artifacts/local-increment-167/target-tests2.xml"
+  },
+  "fullLogicalSuite": {
+    "tests": 1303,
+    "failures": 0,
+    "seconds": 47.081999
+  },
+  "ordinaryPublishedChecks": 23,
+  "probe": "artifacts/point-markers-167-probe/report.json",
+  "functionalPassed": true,
+  "probeProcessExit": 1,
+  "actualCalls": {
+    "total": 26,
+    "CLI": 20,
+    "cliSuccesses": 18,
+    "cliExpectedRefusals": 2,
+    "java": 3,
+    "pdfCairo": 3,
+    "staticSvgRendersViaLibrary": 5
+  },
+  "conservativeCoreChecks": [
+    {
+      "kind": "plain",
+      "route": "native",
+      "pixels": 18996,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "plain",
+      "route": "pdf",
+      "pixels": 18996,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "plain",
+      "route": "svg",
+      "pixels": 18996,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "affine",
+      "route": "native",
+      "pixels": 18824,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "affine",
+      "route": "pdf",
+      "pixels": 18824,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "affine",
+      "route": "svg",
+      "pixels": 18824,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "overlap",
+      "route": "native",
+      "pixels": 18964,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "overlap",
+      "route": "pdf",
+      "pixels": 18964,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    },
+    {
+      "kind": "overlap",
+      "route": "svg",
+      "pixels": 18964,
+      "differentChannels": 0,
+      "scope": "conservative interior/exterior only; edge band excluded"
+    }
+  ],
+  "javaShapeQueries": 56784,
+  "fullNativeIdealCircle": {
+    "dimensions": [
+      160,
+      120
+    ],
+    "differentChannels": 96,
+    "maxChannelError": 8,
+    "tolerance": 0,
+    "passed": false,
+    "reference": "exact integer circle at all64 native sample positions; final half-away RGB quantization"
+  },
+  "polygonDiagnostic": {
+    "circleSegments": 55,
+    "sourceRadiusMm": 2,
+    "pixelsPerMm": 4,
+    "nativeSamplesPerPixel": 8,
+    "flatteningErrorNativeSampleUnits": 0.15,
+    "nominalSagittaMm": 0.0032617921477287037,
+    "boundarySampleCount": 0,
+    "arithmetic": "exact integers from binary64 vertices and rational native sample positions",
+    "differentChannels": 0,
+    "maxChannelError": 0,
+    "passed": true,
+    "scope": "Only this tested plain native case; original ideal-circle96/max8 gate remains false"
+  },
+  "incorrectDraftDiagnostic": {
+    "path": "artifacts/local-increment-167/regular-polygon-reference.json",
+    "differentChannels": 180,
+    "maxChannelError": 24,
+    "reason": "Diagnostic omitted8x native sampling factor; retained false result and draft script. Ideal-circle reference was never changed."
+  },
+  "reviewFix": "Original A provenance retained in body and Path clip; any-A paths conservatively refuse zero markers after ToCubics; added body/clip regressions.",
+  "preReviewSuite": "draft-tests.xml had1303/0 before added arc regressions; not final acceptance.",
+  "historyBytePairs": 13,
+  "inheritedStrictProbesNotRerun": [
+    "default8ppm",
+    "dotted Splash",
+    "PDF radial9/48",
+    "SVG rotation382/max16"
+  ],
+  "fullLibraryVisualPassed": false,
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "browserTested": false,
+  "SDKEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "sdk": "10.0.403",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "push": false,
+  "deployment": false,
+  "bindings": {
+    "README.md": "58c38fb33c88499ffac980f1c020512b24bee2c639e53cd8fdd8a572b8b81586",
+    "docs/MIGRATION.md": "989031260b79b343e0e8440e8a91e6e5e9862608b3a0e6f52c6dc9b5506ca80c",
+    "docs/POINT-MARKERS.md": "0c691b0589c4c5cb98c10dc432657de36fac2ab0bde4510a337ed3edc96e9bea",
+    "docs/ROUND-DOTS.md": "1da0c230c52af80660dbff1ee70a42dbca6b3854a31308d48363d717218462d3",
+    "docs/inventory/migration-status.json": "7d66373b37f224767ba27f4154cc85b64319562b475ba879011e9fa02804de90",
+    "samples/documents/point-markers/README.md": "42db6ba0fb0fb59c6f94f211aaeace8f0a3d666a7b2156a3c5113b8cdbd6e468",
+    "samples/documents/point-markers/native-1.png": "de16602645844b5e3d267dd5c31dbfcddbf6f77e69e60d4e3bbe66cb39377cc1",
+    "samples/documents/point-markers/page-1.svg": "faa392a164951c9431480fa1ae1304adb84a0505e5e38b79f0ba15b2babecefb",
+    "samples/documents/point-markers/source.ofd": "32211f62b0865c986e91eeca93663f4556fa13b52ffa5dbe19280da4c9844188",
+    "samples/documents/point-markers/source.pdf": "3c11f2caf3c4e11e505ac6c8ec3ac28b8b94dce12c6d0c0b14246f268a4afbbe",
+    "scripts/acceptance_point_markers.py": "727fdff65c7f348c574a71e89b7fd44e669b475403c71e99cdab9d3f7b3d0b63",
+    "src/Ofdrw.Graphics/PageRasterizer.cs": "3c6cc23d2699c972a15a805e8ff8a0639dba24368abae2ae4f2dc8999c8fa275",
+    "src/Ofdrw.Graphics/StrokeGeometry.cs": "329427065b9b07f6aea2be573ca3d611acdc70a07ef1cc2855430af4b8991011",
+    "tests/Ofdrw.Tests/Program.cs": "c5a41a9312f2f18324f576ea18624af1ad962fb7aefcb3e6ad93b7b5d2349657",
+    "tests/Ofdrw.Tests/ZeroSegmentTests.cs": "c6a7f7d623dc55ae75c9aa9f85b18ede893a21c548b361202c19436977f90848",
+    "tests/reference/ZeroSegmentOracle.java": "568a35d6c1695e714390e5cadbeb001930b443ac298f150c1c3800fbaacbcca5",
+    "tests/reference/zero_marker_polygon_reference.py": "7f78b3fa2bddc12995c69ac9fffb0ddc53a56e7e8f1734edcd24b48cddd96c6c"
+  }
+}

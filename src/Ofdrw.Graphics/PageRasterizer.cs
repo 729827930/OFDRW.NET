@@ -200,7 +200,8 @@ public static class PageRasterizer
                             {
                                 if(!state.Strokes.TryGetValue(graphic,out var contours))
                                 {
-                                    var sourceContours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint);
+                                    var sourceContours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,
+                                        allowZeroLineMarkers:!graphic.Path!.Commands.Any(c=>c.Operator=="A"));
                                     var available=4*1024*1024-state.ExactGeometryBytes+(state.StrokeScratchReserved?ExactStrokeScan.ScratchReserve:0);
                                     contours=new ExactStrokeScan(sourceContours,graphic.Style.Transform??AffineMatrix.Identity,boundary,state.Box,fullWidth,fullHeight,density,Charge,available,state.StrokeBoundaries==StrokeBoundaryRule.SourceSpace);
                                     state.ExactGeometryBytes+=contours.StorageBytes+(state.StrokeScratchReserved?0:ExactStrokeScan.ScratchReserve);
@@ -259,19 +260,19 @@ public static class PageRasterizer
                         if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(objectTransform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
                         XElement? parameters=null;if(area.Attribute("DrawParam")is{}dp){var id=OfdId.Parse(dp.Value);ValidateParameters(resources,id);parameters=resources.ResolveDrawingParameters(id);}
                         var style=ClipStyle(item,parameters);
-                        void Paint(IEnumerable<OutlineCommand> commands,Func<Point,Point> map,bool fill,bool stroke,bool evenOdd)
+                        void Paint(IEnumerable<OutlineCommand> commands,Func<Point,Point> map,bool fill,bool stroke,bool evenOdd,bool allowZeroLineMarkers=true)
                         {
                             if(fill)shapes.Add(new(Flatten(commands,p=>matrix.Transform(map(p)),Device),evenOdd));
-                            if(stroke)shapes.Add(new(StrokeGeometry.Create(commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList(),false));
+                            if(stroke)shapes.Add(new(StrokeGeometry.Create(commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,allowZeroLineMarkers).Select(c=>c.Select(matrix.Transform).ToList()).ToList(),false));
                         }
                         if(item.Name==OfdXml.Namespace+"Path")
                         {
                             Check(item,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");
                             if(item.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("Clip Path needs one AbbreviatedData.");
                             Check(item.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
-                            var data=PathData.Parse(item.RequiredText("AbbreviatedData"));if(data.Commands.Any(c=>c.Operator=="A")){Charge(data.Commands.Count);data=PathGeometry.ToCubics(data);}
+                            var data=PathData.Parse(item.RequiredText("AbbreviatedData"));var containsArcs=data.Commands.Any(c=>c.Operator=="A");if(containsArcs){Charge(data.Commands.Count);data=PathGeometry.ToCubics(data);}
                             var rule=(string?)item.Attribute("Rule")??"NonZero";if(rule is not("NonZero" or "Even-Odd"))throw new InvalidDataException("Unknown clip fill rule.");
-                            Paint(data.Commands.Select(c=>new OutlineCommand(c.Operator=="S"?'M':c.Operator[0],c.Operands)),p=>p,Bool(item,"Fill",false),Bool(item,"Stroke",true),rule=="Even-Odd");
+                            Paint(data.Commands.Select(c=>new OutlineCommand(c.Operator=="S"?'M':c.Operator[0],c.Operands)),p=>p,Bool(item,"Fill",false),Bool(item,"Stroke",true),rule=="Even-Odd",allowZeroLineMarkers:!containsArcs);
                         }
                         else
                         {

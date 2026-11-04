@@ -8,9 +8,9 @@ namespace Ofdrw.Graphics;
 /// Curves/circular pieces are flattened against the complete device transform.</summary>
 internal static class StrokeGeometry
 {
-    private sealed record Line(List<Point> Points,bool Closed);
+    private sealed record Line(List<Point> Points,bool Closed,bool ExplicitZeroLines=false);
     internal static List<List<Point>> Create(IEnumerable<OutlineCommand> commands,Func<Point,Point> coordinates,
-        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint)
+        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint,bool allowZeroLineMarkers=true)
     {
         if(style.LineWidth==0)throw new NotSupportedException("Native zero-width hairline strokes are unsupported.");
         if(style.LineWidth<0||style.LineWidth>1e9)throw new InvalidDataException("Native stroke width limit exceeded.");
@@ -59,7 +59,19 @@ internal static class StrokeGeometry
         var dottedCandidates=0;
         foreach(var source in Flatten())
         {
-            if(source.Points.Count<2)throw new NotSupportedException("Native zero-length stroke subpaths are unsupported.");
+            if(source.Points.Count<2)
+            {
+                // Only explicit, open L segments whose original command-space
+                // points all coincide. Do not turn bare moves, collapsed curves
+                // or dashed fragments into invented point markers.
+                if(allowZeroLineMarkers&&source.Points.Count==1&&source.ExplicitZeroLines&&!source.Closed&&cap=="round"&&pattern.Length==0)
+                {
+                    var p=source.Points[0];
+                    if(radius==0||p.X+radius==p.X||p.X-radius==p.X||p.Y+radius==p.Y||p.Y-radius==p.Y)throw new InvalidDataException("Zero-line marker radius cannot be represented distinctly.");
+                    Circle(p);continue;
+                }
+                throw new NotSupportedException("Native zero-length strokes require explicit open solid Round line segments.");
+            }
             if(roundDots){Dots(source);continue;}
             foreach(var line in Dash(source))
             {
@@ -126,8 +138,8 @@ internal static class StrokeGeometry
         }
         List<Line> Flatten()
         {
-            var lines=new List<Line>();List<Point>? points=null;Point position=default,start=default;var closed=false;
-            void Save(){if(points!=null){lines.Add(new(points,closed));points=null;}}
+            var lines=new List<Line>();List<Point>? points=null;Point position=default,start=default,rawStart=default;var closed=false;var hasLine=false;var onlyZeroLines=true;
+            void Save(){if(points!=null){lines.Add(new(points,closed,hasLine&&onlyZeroLines));points=null;}}
             void Append(Point p){Validate(p);_=device(p);countPoint();if(points!.Count==0||points[^1]!=p)points.Add(p);}
             void Quad(Point a,Point b,Point c,int depth)
             {
@@ -142,14 +154,14 @@ internal static class StrokeGeometry
             foreach(var command in commands)
             {
                 charge(1);var values=command.Values;Point P(int i)=>coordinates(new(values[i],values[i+1]));
-                if(command.Operator=='M'){Save();points=[];closed=false;position=start=P(0);Append(position);continue;}
+                if(command.Operator=='M'){Save();points=[];closed=false;hasLine=false;onlyZeroLines=true;rawStart=new(values[0],values[1]);position=start=P(0);Append(position);continue;}
                 if(points==null)throw new InvalidDataException("Stroke lacks a moveto.");
                 if(closed)throw new NotSupportedException("Native drawing after close requires a new moveto.");
                 switch(command.Operator)
                 {
-                    case 'L':position=P(0);Append(position);break;
-                    case 'Q':var q=P(2);Quad(position,P(0),q,0);position=q;break;
-                    case 'B':var b=P(4);Cubic(position,P(0),P(2),b,0);position=b;break;
+                    case 'L':hasLine=true;if(new Point(values[0],values[1])!=rawStart)onlyZeroLines=false;position=P(0);Append(position);break;
+                    case 'Q':onlyZeroLines=false;var q=P(2);Quad(position,P(0),q,0);position=q;break;
+                    case 'B':onlyZeroLines=false;var b=P(4);Cubic(position,P(0),P(2),b,0);position=b;break;
                     case 'C':Append(start);position=start;closed=true;break;
                     default:throw new NotSupportedException("Unknown native stroke command.");
                 }

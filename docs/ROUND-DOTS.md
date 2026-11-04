@@ -123,3 +123,7 @@ interoperability remain unverified. Inventory remains14 modules:0 Complete,
 These counts do not measure feature completion. No full recovery copy, source
 bundle, push or deployment is added for this change. Source is retained in
 local Git with changed-blob readback and the existing154 recovery baseline.
+
+Explicit **solid** Round zero-L point markers are a later, separate native subset;
+see[POINT-MARKERS](POINT-MARKERS.md). The dotted zero-length-source refusal and
+this document's historical results remain unchanged.
