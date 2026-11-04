@@ -1,0 +1,17 @@
+{
+  "source": "../LayoutFont/OfdrwLayoutCJK-Regular.otf",
+  "sourceLicense": "../LayoutFont/OFL.txt",
+  "sourceCopyright": "../LayoutFont/COPYRIGHT.txt",
+  "renamedFamily": "OfdrwMonoMetadata",
+  "colorBaseCharacter": "中",
+  "layerCharacters": [
+    "文",
+    "A"
+  ],
+  "purpose": "Ordinary glyph preservation with color-base rejection, not color rendering.",
+  "hashes": {
+    "tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703",
+    "tests/Ofdrw.Tests/Fixtures/MonoColourMetadata/OfdrwMonoMetadata-Regular.otf": "8ed51cf6ea06b305dc475f818e3532d091bc9bfe58fd06c11108bd2e880a5805",
+    "tests/Ofdrw.Tests/Fixtures/MonoColourMetadata/OfdrwMonoMetadata-Control.otf": "d346f2785a5e9d9fcdd0120ded3b0d897238c4050630df97bb8b53d61ac524f8"
+  }
+}

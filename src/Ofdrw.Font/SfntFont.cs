@@ -36,6 +36,7 @@ public sealed partial class SfntFont
         if (source.Length > limits.MaxBytes) throw new InvalidDataException("Font byte limit exceeded.");
         if (source.Length < 12) throw new InvalidDataException("Truncated SFNT header.");
         bytes = source.ToArray();
+        colourBaseGlyphs = new(ReadColourBaseGlyphs);
         var signature = U32(0);
         if (signature is not (0x00010000 or 0x4f54544f)) throw new NotSupportedException("Only standalone TrueType/OpenType SFNT metrics are supported; TTC/WOFF/Type1 are not.");
         IsCff = signature == 0x4f54544f;

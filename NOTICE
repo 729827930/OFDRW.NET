@@ -32,6 +32,9 @@ Copyright (c) 2006-2007, www.fontbox.org
 The full provenance NOTICE also includes a Unicode Script Property notice;
 this bounded collection adapter does not incorporate that data file.
 Licensed CJK collection test derivatives retain their OFL and copyright files.
+The OfdrwMonoMetadata test derivatives also retain their own OFL, copyright
+and source/hash provenance in tests/Ofdrw.Tests/Fixtures/MonoColourMetadata/;
+those font assets are not licensed under the code's MIT license.
 
 Increment68 implements a bounded GIF decoder from the public GIF89a format
 description, not third-party decoder source. The Graphics Interchange Format

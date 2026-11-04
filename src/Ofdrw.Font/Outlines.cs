@@ -9,7 +9,8 @@ public sealed partial class SfntFont
     public GlyphOutline GetOutline(ushort glyph)
     {
         if (glyph >= GlyphCount) throw new ArgumentOutOfRangeException(nameof(glyph));
-        if (new[]{"fvar","CFF2","COLR","CPAL","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Any(tables.ContainsKey)) throw new NotSupportedException("Variable/CFF2/color/SVG/bitmap font appearances are unsupported by plain outline decoding.");
+        if (new[]{"fvar","CFF2","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Any(tables.ContainsKey)) throw new NotSupportedException("Variable/CFF2/color/SVG/bitmap font appearances are unsupported by plain outline decoding.");
+        RequireMonochromeGlyph(glyph);
         var output = new OutlineBuilder();
         if (IsCff) ReadCffOutline(glyph, output);
         else
@@ -44,6 +45,7 @@ public sealed partial class SfntFont
     private sealed record TtPoint(double X, double Y, bool On);
     private List<TtPoint> ReadGlyf(ushort glyph, OutlineBuilder output, HashSet<ushort> active, int depth)
     {
+        RequireMonochromeGlyph(glyph); // Conservative for referenced glyf components too.
         if (depth >= 32 || !active.Add(glyph) || ++output.Components > 256) throw new InvalidDataException("Composite glyph cycle/depth/component limit exceeded.");
         try
         {

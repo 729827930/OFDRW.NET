@@ -177,3 +177,5 @@ Increment153: [PNG grayscale tRNS causal diagnosis and explicit RGBA8 import](PN
 
 
 Increment154: [explicit-frame positioned rich underlines](POSITIONED-UNDERLINES.md), exact separate wire translation/stroke enclosure and existing budgets; ordinary flow/default output retained. Unrepresentable multiline control remains Unsupported. No mapping promotion or full visual/API parity;14modules0Complete/9Partial/5Pending and570source mappings0Complete/208Partial/362Pending.
+
+Increment172: [ordinary monochrome glyphs under validated COLR0/CPAL0 metadata](MONOCHROME-COLOR-METADATA.md). Per-GID base-record admission, cached bounded validation, actual color/component refusal; no color drawing, replacement, collection/tool-admission expansion or full font parity. Targeted7/0, full1335/0,23 published checks; two-page native/Cairo source/control zero at original tolerance0, not overall visual acceptance. Existing14modules0Complete/9Partial/5Pending and570main-source mappings0Complete/212Partial/358Pending remain; no mapping promotion.
