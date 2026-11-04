@@ -14,6 +14,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Round-cap dotted strokes](ROUND-DOTS.md) repair native rejection of the bounded `Round + [0, positive gap]` pen, including shared stroked text/clip geometry, phase carry, CTM and overlap opacity. Final full suite1262/0 and23 ordinary published checks pass; the separate strict PDF visual probe still fails (Cairo first row180/max255, Splash four rows111/93/102/141 channels). PDF/SVG bytes remain unchanged. Other zero-dash modes and complete antialiasing-edge parity remain outside the native subset; no mapping/module promotion or full visual claim.
 
+[Optional PDF source circles](PDF-SOURCE-DOTS.md) expand bounded unfilled polyline Round zero dashes, preserving source half-open placements and union opacity. On the unchanged161 selected-page case Cairo's180/max255 difference becomes0 in this explicit mode; Splash remains false (93/99/81/150 channels). Default literal-dash PDF bytes remain unchanged. Whole original sample still refuses source mode because page2 uses unsupported zero-dashed text; no all-document or full visual claim, mapping promotion or threshold change.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

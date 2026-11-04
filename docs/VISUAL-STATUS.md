@@ -84,6 +84,10 @@ binary. In particular:
   (including an extra terminal dot), Splash four rows111/93/102/141 channels,
   max4/4/3/2. It is a new retained PDF compatibility boundary; no tolerance or
   sample predicate was loosened and Splash causes are not all located.
+  The later [explicit SourceCircles PDF option](PDF-SOURCE-DOTS.md) makes those
+  four Cairo rows zero on the original selected page, while keeping default
+  literal dashes unchanged. Its Splash rows remain93/99/81/150 channels false;
+  this is a bounded optional representation, not a completed visual fix.
 
 - [8ppm/cap-boundary precision](VISUAL-PRECISION.md) and the default device-space
   half-open policy remain limited. [Source-space boundaries](STROKE-BOUNDARIES.md)

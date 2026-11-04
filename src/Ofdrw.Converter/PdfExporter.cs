@@ -7,6 +7,10 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
+/// <summary>SourceCircles explicitly expands the bounded unfilled polyline
+/// Round [0,gap] subset. PdfDashes retains the existing PDF stroke operators.</summary>
+public enum PdfRoundDotMode { PdfDashes=0, SourceCircles=1 }
+
 /// <summary>PageIndexes is a zero-based ordered sequence within one selected document.
 /// Null/empty keeps the existing all-pages behavior. Repeats are retained; navigation
 /// targets the first exported occurrence and missing destinations refuse.</summary>
@@ -14,6 +18,7 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
 {
     public IReadOnlyList<int>? PageIndexes {get;init;}
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
+    public PdfRoundDotMode RoundDots {get;init;}=PdfRoundDotMode.PdfDashes;
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -24,7 +29,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -68,6 +73,7 @@ public static class PdfExporter
         private readonly bool embedAttachments;
         private readonly bool embedCustomTags;
         private readonly int[]? selectedPages;
+        private readonly PdfRoundDotMode roundDots;
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly PdfAttachments attachments;
@@ -85,8 +91,9 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes)
         {
+            if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
             if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
@@ -236,7 +243,13 @@ public static class PdfExporter
                 case "PathObject":
                     if(xml.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF Path requires one AbbreviatedData.");
                     Check(xml.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
-                    var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);if(fill&&paint.PatternFill is{}pattern)output.AppendLine($"/Pattern cs /{Pattern(pattern,matrix,box)} scn");if(stroke)Stroke(output,style);var data=graphic.Path!;Charge(data.Commands.Count*8L);AppendPath(output,data);
+                    var fill=Bool(xml,"Fill",false);var stroke=Bool(xml,"Stroke",true);var evenOdd=Rule(xml);var data=graphic.Path!;
+                    if(stroke&&roundDots==PdfRoundDotMode.SourceCircles&&style.DashPattern.Any(v=>v==0))
+                    {
+                        if(fill||!style.Cap.Equals("Round",StringComparison.OrdinalIgnoreCase)||style.DashPattern.Count!=2||style.DashPattern[0]!=0||style.DashPattern[1]<=0)throw new NotSupportedException("Source circle dots require an unfilled Round Path with exactly[0,positive gap].");
+                        SourceDotStroke(output,data,style,strokeAlpha);break;
+                    }
+                    if(fill&&paint.PatternFill is{}pattern)output.AppendLine($"/Pattern cs /{Pattern(pattern,matrix,box)} scn");if(stroke)Stroke(output,style);Charge(data.Commands.Count*8L);AppendPath(output,data);
                     if(paint.AxialFill!=null||paint.RadialFill!=null)
                     {
                         var determinant=matrix.A*matrix.D-matrix.B*matrix.C;if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("Axial paint requires a stable invertible object CTM.");
@@ -360,8 +373,9 @@ public static class PdfExporter
             Charge(1);resources.ValidateDrawingParameters(id);
         }
         private static bool Rule(XElement xml)=>((string?)xml.Attribute("Rule")??"NonZero")switch{"NonZero"=>false,"Even-Odd"=>true,_=>throw new InvalidDataException("Unknown PDF source fill rule.")};
-        private void Stroke(StringBuilder output,ResolvedGraphicStyle style)
+        private void Stroke(StringBuilder output,ResolvedGraphicStyle style,bool sourceCircles=false)
         {
+            if(roundDots==PdfRoundDotMode.SourceCircles&&!sourceCircles&&style.DashPattern.Any(v=>v==0))throw new NotSupportedException("Source circle dots support body/template/Composite unfilled polyline Paths, not zero-dashed text or clip pens.");
             if(style.DashPattern.Count>256)throw new InvalidDataException("PDF dash count limit exceeded.");
             Charge(style.DashPattern.Count+1);
             // Spell out an odd array's full alternating cycle. This is equivalent PDF
@@ -378,6 +392,63 @@ public static class PdfExporter
             if(style.Join.Equals("Miter",StringComparison.OrdinalIgnoreCase)&&style.MiterLimit<1)throw new NotSupportedException("PDF miter joins require MiterLimit >= 1.");
             var cap=style.Cap.ToLowerInvariant()switch{"butt"=>0,"round"=>1,"square"=>2,_=>throw new InvalidDataException("Unknown cap.")};var join=style.Join.ToLowerInvariant()switch{"miter"=>0,"round"=>1,"bevel"=>2,_=>throw new InvalidDataException("Unknown join.")};
             output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',pattern.Select(N))}] {N(phase)} d");
+        }
+        private void SourceDotStroke(StringBuilder output,PathData path,ResolvedGraphicStyle style,int opacity)
+        {
+            Stroke(output,style,true);Charge(path.Commands.Count*8L);
+            if(!double.IsFinite(style.LineWidth)||style.LineWidth<=0||style.LineWidth>1e9)throw new NotSupportedException("Source circle dots require a positive bounded pen width.");
+            var gap=style.DashPattern[1];var phase=style.DashOffset%gap;if(phase<0)phase+=gap;if(phase==gap)phase=0;var first=phase==0?0:gap-phase;
+            if(phase!=0&&(first<=0||first>=gap)||phase==0&&style.DashOffset!=0&&Math.Abs(style.DashOffset)<gap)throw new InvalidDataException("Source dot phase cannot be represented distinctly.");
+            var radius=style.LineWidth/2;if(radius==0)throw new InvalidDataException("Source circle radius underflow.");
+            var centers=new List<Point>();List<Point>? points=null;var closed=false;var pointCount=0;
+            void Add(Point p)
+            {
+                Charge(1);if(++pointCount>32768)throw new InvalidDataException("Source dot polyline point limit32768 exceeded.");
+                if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Source dot coordinate limit exceeded.");
+                if(points!.Count==0||points[^1]!=p)points.Add(p);
+            }
+            void Finish()
+            {
+                if(points==null)return;if(points.Count<2)throw new NotSupportedException("Source dot zero-length subpaths are unsupported.");var remaining=first;
+                for(var i=0;i<points.Count-1;i++)
+                {
+                    Charge(1);var a=points[i];var b=points[i+1];var dx=b.X-a.X;var dy=b.Y-a.Y;var length=Math.Sqrt(dx*dx+dy*dy);var at=0d;Point? previous=null;
+                    if(!double.IsFinite(length)||length<=0)throw new InvalidDataException("Source dot segment did not advance.");
+                    while(remaining<length-at)
+                    {
+                        Charge(1);if(centers.Count>=16384)throw new InvalidDataException("Source dot candidate limit16384 exceeded.");var next=at+remaining;
+                        if(next>=length||remaining>0&&next<=at)throw new InvalidDataException("Source dot subdivision did not advance distinctly.");var p=next==0?a:new Point(a.X+dx*(next/length),a.Y+dy*(next/length));
+                        if(previous==p)throw new InvalidDataException("Source dot centers did not advance distinctly.");centers.Add(p);previous=p;at=next;remaining=gap;
+                    }
+                    var tail=length-at;var reduced=remaining-tail;if(tail>0&&reduced>=remaining)throw new InvalidDataException("Source dot cross-segment distance did not decrease distinctly.");remaining=reduced;
+                }
+            }
+            foreach(var command in path.Commands)
+            {
+                Charge(1);var v=command.Operands;
+                switch(command.Operator)
+                {
+                    case "M":case "S":Finish();points=[];closed=false;Add(new(v[0],v[1]));break;
+                    case "L":if(points==null||closed)throw new NotSupportedException("Source dot polylines require a moveto after close.");Add(new(v[0],v[1]));break;
+                    case "C":if(points==null||closed)throw new NotSupportedException("Source dot close requires one open subpath.");Add(points[0]);closed=true;break;
+                    default:throw new NotSupportedException("Source circle dots support only moveto line and close commands; curves require PDF dash mode.");
+                }
+            }
+            Finish();
+            if(!alphas.TryGetValue((opacity,opacity),out var alpha)){Charge(1);alpha=("GS"+(alphas.Count+1),file.Add($"<< /Type /ExtGState /ca {N(OpacityMath.Normalize(opacity))} /CA {N(OpacityMath.Normalize(opacity))} >>"));alphas.Add((opacity,opacity),alpha);}
+            output.AppendLine($"/{alpha.Name} gs {Color(style.Stroke)} rg");var k=4*(Math.Sqrt(2)-1)/3*radius;
+            foreach(var p in centers)
+            {
+                Charge(32);var x=p.X;var y=p.Y;
+                output.AppendLine($"{N(x+radius)} {N(y)} m");
+                output.AppendLine($"{N(x+radius)} {N(y+k)} {N(x+k)} {N(y+radius)} {N(x)} {N(y+radius)} c");
+                output.AppendLine($"{N(x-k)} {N(y+radius)} {N(x-radius)} {N(y+k)} {N(x-radius)} {N(y)} c");
+                output.AppendLine($"{N(x-radius)} {N(y-k)} {N(x-k)} {N(y-radius)} {N(x)} {N(y-radius)} c");
+                output.AppendLine($"{N(x+k)} {N(y-radius)} {N(x+radius)} {N(y-k)} {N(x+radius)} {N(y)} c h");
+                if(output.Length>16*1024*1024)throw new InvalidDataException("PDF content length limit exceeded.");
+            }
+            // One nonzero compound fill unions all circles before applying alpha.
+            output.AppendLine("f");
         }
         // Only an exact, nondegenerate, single-contour rectangle is a proof witness.
         // No epsilon, curve/stroke bounds or union-of-Area bounding-box inference.
