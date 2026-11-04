@@ -9,19 +9,28 @@ from pathlib import Path
 import base64,ctypes as C,ctypes.util,json,os,re,sys,xml.etree.ElementTree as E
 NS='http://www.w3.org/2000/svg';XL='http://www.w3.org/1999/xlink'
 
-def render(source,target,width=None,height=None):
- source=Path(source);target=Path(target);raw=source.read_bytes();assert len(raw)<=16*1024**2 and b'<!'not in raw and b'<?xml-stylesheet'not in raw
- root=E.fromstring(raw);assert root.tag=='{'+NS+'}svg';allowed={'svg','defs','g','path','rect','use','image','title','desc','metadata','clipPath','mask'};ids={};references=[]
+def validate(raw):
+ assert len(raw)<=16*1024**2 and b'<!'not in raw and b'<?xml-stylesheet'not in raw
+ root=E.fromstring(raw);assert root.tag=='{'+NS+'}svg';allowed={'svg','defs','g','path','rect','use','image','title','desc','metadata','clipPath','mask','linearGradient','stop'};ids={};references=[]
+ attributes=set('width height viewBox version overflow color-interpolation id data-ofd-source-text x y x1 y1 x2 y2 d transform fill fill-opacity fill-rule clip-rule stroke stroke-opacity stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset clip-path clipPathUnits mask maskUnits maskContentUnits preserveAspectRatio opacity gradientUnits spreadMethod offset stop-color stop-opacity'.split())
  for node in root.iter():
   assert node.tag.startswith('{'+NS+'}')and node.tag.split('}')[-1]in allowed
   if'id'in node.attrib:assert node.attrib['id']not in ids;ids[node.attrib['id']]=node
   for name,value in node.attrib.items():
-   local=name.split('}')[-1];assert not local.lower().startswith('on')and local not in['style','class']
+   assert name in attributes or name=='{'+XL+'}href',name
+   local=name.split('}')[-1];assert '\\'not in value and not local.lower().startswith('on')and local not in['style','class']
+   if local in {'fill','stroke','stop-color'}:assert re.fullmatch(r'(?:[a-zA-Z]+|#[0-9a-fA-F]{3,8}|rgb\([0-9.,% +\t-]+\)|url\(#[a-zA-Z0-9_-]+\))',value)
    if local=='href':
+    assert node.tag in {'{'+NS+'}use','{'+NS+'}image'}
     if value.startswith('#'):references.append(value[1:])
-    else:assert value.startswith('data:image/png;base64,');assert len(base64.b64decode(value.split(',',1)[1],validate=True))<=16*1024**2
-   elif 'url('in value:assert re.fullmatch(r'url\(#[a-zA-Z0-9_-]+\)',value);references.append(value[5:-1])
+    else:
+     assert node.tag=='{'+NS+'}image' and value.startswith('data:image/png;base64,');data=base64.b64decode(value.split(',',1)[1],validate=True);assert len(data)<=16*1024**2 and data.startswith(b'\x89PNG\r\n\x1a\n')
+   elif re.search(r'url\s*\(',value,re.IGNORECASE):assert re.fullmatch(r'url\(#[a-zA-Z0-9_-]+\)',value);references.append(value[5:-1])
  assert all(r in ids for r in references)
+ return root
+
+def render(source,target,width=None,height=None):
+ source=Path(source);target=Path(target);raw=source.read_bytes();root=validate(raw)
  width=int(root.attrib['width'])if width is None else width;height=int(root.attrib['height'])if height is None else height;assert 0<width<=4096 and 0<height<=4096 and width*height<=1024**2;assert not target.exists()and not target.is_symlink()and target.parent.resolve(strict=True)==target.parent.absolute()
  rsvg=C.CDLL(ctypes.util.find_library('rsvg-2'));cairo=C.CDLL(ctypes.util.find_library('cairo'));gobject=C.CDLL(ctypes.util.find_library('gobject-2.0'));glib=C.CDLL(ctypes.util.find_library('glib-2.0'))
  class Rect(C.Structure):_fields_=[('x',C.c_double),('y',C.c_double),('width',C.c_double),('height',C.c_double)]

@@ -1,0 +1,90 @@
+{
+  "feature": "Bounded padded Direct axial SVG Path fills",
+  "sourceBase": "a813ae1f7548adc596578f9629f0cfdf14385790",
+  "supported": {
+    "extend": 3,
+    "mapType": "Direct",
+    "color": "unprofiled direct RGB8",
+    "stopCount": [
+      2,
+      16
+    ],
+    "geometry": "local object CTM plus existing scene expansion",
+    "alpha": "opaque stops with independent precise path/stroke opacity"
+  },
+  "targeted": {
+    "tests": 6,
+    "failures": 0,
+    "path": "artifacts/local-increment-165/target-tests3.xml"
+  },
+  "full": {
+    "tests": 1291,
+    "failures": 0,
+    "seconds": 47.652355,
+    "path": "artifacts/local-increment-165/final-tests.xml"
+  },
+  "publishedOrdinaryChecks": 23,
+  "independentProbe": "artifacts/svg-axial-165-complete-probe/report.json",
+  "finalPublishedInputBytes": "artifacts/local-increment-165/final-published-replay.json",
+  "finalIndependentControlBytes": "artifacts/local-increment-165/final-controls-replay.json",
+  "legacySvg": {
+    "path": "artifacts/local-increment-165/legacy-svg-report.json",
+    "functional": true,
+    "strictVisual": false,
+    "rotationDifferentChannels": 382,
+    "maxChannelError": 16,
+    "tolerance": 0
+  },
+  "draftMaskFailure": {
+    "path": "artifacts/svg-axial-165-final-probe/report.json",
+    "page1DifferentChannels": 1009,
+    "maxChannelError": 57,
+    "page2DifferentChannels": 0,
+    "tolerance": 0
+  },
+  "guard": {
+    "pureParsingCases": 2,
+    "negativeSubcases": 12,
+    "renderCalls": 0,
+    "networkCalls": 0,
+    "path": "artifacts/local-increment-165/svg-guard-final2.log"
+  },
+  "fullLibraryVisualAcceptance": false,
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "browserTested": false,
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "sdk": {
+    "version": "10.0.403",
+    "environment": "/tmp/ofdrw-env42.sh",
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home"
+  },
+  "push": false,
+  "deployment": false,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "evidenceBindings": {
+    "docs/MIGRATION.md": "fe181b671552724732f366a064191725e78f49a6203c8fcc3f10485b8dcf1507",
+    "docs/SVG-AXIAL.md": "30057dba10e9cbb23acbc9d9b4b4de39d6634ceb73eb3016b5597156d1c33188",
+    "docs/inventory/migration-status.json": "054b39ebc1e792c5c231ec91fe3bf63c3ca72dce52ce48eb87c5a3d0113a2b23",
+    "samples/documents/svg-axial/README.md": "be1f646dbdfa23f6daaf49c8bc4370ae1bfd57887bb8e90c9711af2567dc461f",
+    "samples/documents/svg-axial/page-1.png": "f520d32471d62498622fcd3a096c4395ef2a6290c01ac9132b8625e826d2cb86",
+    "samples/documents/svg-axial/page-1.svg": "66a2e4dd11f39db8f6aa69f033e8692a25ea64a909ff680df3c996ce7f6122b1",
+    "samples/documents/svg-axial/source.ofd": "ce13184a06ae234f0d7df8d28475b1b0d3dd9e712b0a48b7d03cadb47e01de5e",
+    "samples/documents/svg-axial/source.pdf": "83365578252a0aacfbfd4ca50183afa63463192b5b9a852340ff8f1a935e97df",
+    "scripts/acceptance_svg_axial.py": "f713d624f51e717759ee739beefe141d850bd7879dc7e18c0ed693c056f0fc55",
+    "src/Ofdrw.Converter/SvgPageExporter.cs": "52ffccbb7f14ccb8f7511627a222cb161effcfe4b8ae6a6fdd2490aa8baf7012",
+    "tests/Ofdrw.Tests/Program.cs": "bcc8f0f4d289a6f82e94f575d9e5e9575e30ecf022148105f69c151f4780e81d",
+    "tests/Ofdrw.Tests/SvgAxialTests.cs": "af47ef5e475403d75d4b1021abbd1491efdbf015ba81a44d6bf5f8b7a762ab7d",
+    "tests/reference/svg_rasterizer.py": "f7fff6a49724c400757b2c5d2a9d71b9ff72bf9f928575e1e2e48d8097a2fda5",
+    "tests/reference/test_svg_rasterizer_guard.py": "face25b15a4e0d174a083bfc72f3be55547ce70e8836a17b4ab25d16f107b855"
+  },
+  "note": "Local bounded SVG capability; historical failures and defaults retained. No new full restore or binary reproduction run this round."
+}

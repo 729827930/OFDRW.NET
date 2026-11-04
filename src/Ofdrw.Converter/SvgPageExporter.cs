@@ -14,7 +14,7 @@ namespace Ofdrw.Converter;
 public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
 {public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;}
 
-/// <summary>Bounded static single-page SVG1.1 appearance, with solid paths, embedded
+/// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded axial paths, embedded
 /// outline glyphs and self-contained PNG images. Text is outlined, with separate
 /// source Unicode metadata; no selectable SVG text, scripting, external resources
 /// or complete Batik/OFD parity. Unsupported content fails before caller output.</summary>
@@ -118,6 +118,20 @@ public static class SvgPageExporter
             var join=s.Join.ToLowerInvariant();var cap=s.Cap.ToLowerInvariant();if(join=="miter"&&s.MiterLimit<1)throw new NotSupportedException("SVG miter joins require limit>=1.");if(join is not("miter"or"round"or"bevel")||cap is not("butt"or"round"or"square"))throw new InvalidDataException("Unknown SVG pen join/cap.");
             path.Add(A("stroke",color),A("stroke-opacity",N(opacity)),A("stroke-width",N(s.LineWidth)),A("stroke-linecap",cap),A("stroke-linejoin",join),A("stroke-miterlimit",N(Math.Max(1,s.MiterLimit))));if(dash.Length!=0)path.Add(A("stroke-dasharray",string.Join(' ',dash.Select(N))),A("stroke-dashoffset",N(phase)));Charge(dash.Length+1);
         }
+        private string Axial(ResolvedAxialShading paint,AffineMatrix matrix)
+        {
+            // userSpaceOnUse is the referencing path's local coordinate system:
+            // its enclosing object CTM transforms both the axis and the ink once.
+            if(paint.Extend!=3)throw new NotSupportedException("SVG axial fills require Direct Extend=3; nonextended/one-sided paints are not padded implicitly.");
+            var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
+            if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG axial paint requires a stable invertible object CTM.");
+            foreach(var point in new[]{paint.Start,paint.End}){var transformed=matrix.Transform(point);_=N(transformed.X);_=N(transformed.Y);}
+            var id=Id();var gradient=E("linearGradient",A("id",id),A("gradientUnits","userSpaceOnUse"),A("spreadMethod","pad"),A("color-interpolation","sRGB"),
+                A("x1",N(paint.Start.X)),A("y1",N(paint.Start.Y)),A("x2",N(paint.End.X)),A("y2",N(paint.End.Y)));
+            var stops=paint.Ramp?.Stops??new[]{new ResolvedGradientStop(0,paint.First),new ResolvedGradientStop(1,paint.Last)};
+            foreach(var stop in stops)gradient.Add(E("stop",A("offset",N(stop.Position)),A("stop-color",Color(stop.Color)),A("stop-opacity","1")));
+            defs.Add(gradient);return "url(#"+id+")";
+        }
         private void Draw(XElement canvas,SceneLayer source,GraphicObject graphic)
         {
             if(++objects>4096)throw new InvalidDataException("SVG object budget exceeded.");var x=graphic.ToXml();
@@ -130,12 +144,13 @@ public static class SvgPageExporter
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
-            var paint=source.ResolvePaintStyle(graphic);if(paint.AxialFill!=null||paint.RadialFill!=null||paint.PatternFill!=null)throw new NotSupportedException("SVG gradients and tiling paints are outside this initial solid subset.");var s=paint.Style;if(!s.Visible)return;
-            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
+            var paint=source.ResolvePaintStyle(graphic);if(paint.RadialFill!=null||paint.PatternFill!=null)throw new NotSupportedException("SVG radial gradients and tiling paints are unsupported.");var s=paint.Style;if(!s.Visible&&paint.AxialFill==null)return;
+            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):Color(s.Fill);if(!s.Visible)return;
+            var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,paint.AxialFill!=null||graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
             switch(graphic.Kind)
             {
                 case "PathObject":
-                    if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var path=E("path",A("d",Path(graphic.Path!,matrix)),A("fill",Bool(x,"Fill",false)?Color(s.Fill):"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);break;
+                    if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var path=E("path",A("d",Path(graphic.Path!,matrix)),A("fill",Bool(x,"Fill",false)?fillPaint:"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);break;
                 case "TextObject":
                     var textStroke=Bool(x,"Stroke",false);var textFill=Bool(x,"Fill",true);
                     if(!textStroke&&!textFill)throw new NotSupportedException("SVG text with neither fill nor stroke is outside the visible text subset.");
@@ -178,7 +193,7 @@ public static class SvgPageExporter
             foreach(var clip in root.Elements())
             {
                 if(++masks>1024)throw new InvalidDataException("SVG mask count exceeded.");Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length is<1 or>128)throw new InvalidDataException("SVG clip Area count requires1..128.");var id=Id();
-                // The new stroked-text subset needs geometric opaque clipping,
+                // Stroked text and axial paint need geometric opaque clipping,
                 // not an intermediate RGBA mask that quantizes overlapping ink.
                 // Each Area is a filled shape; one clipPath unions its Areas,
                 // nested groups intersect Clip elements. Legacy output is retained.

@@ -83,6 +83,7 @@ tests=tests.Concat(RoundDotTests.Cases).ToArray();
 tests=tests.Concat(MissingAdvanceTests.Cases).ToArray();
 tests=tests.Concat(PdfRoundDotTests.Cases).ToArray();
 tests=tests.Concat(PdfCurveDotTests.Cases).ToArray();
+tests=tests.Concat(SvgAxialTests.Cases).ToArray();
 
 // Optional developer subset: the default invocation still executes every case.
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}

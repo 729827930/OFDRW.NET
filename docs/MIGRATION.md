@@ -18,6 +18,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Glyph dots with explicit curve flatness](PDF-CURVE-DOTS.md) convert the complete unchanged two-page sample when the caller additionally selects bounded local-mm Q/B flattening. Glyph size/HScale/direction precede the millimetre pen; q/Q preserves independent stroke/fill color and alpha. Strict mode still refuses implicit curves and default bytes remain unchanged. Actual FontTools nominal-path pairs pass at tolerance0; old Splash gates remain false. No exact-arc-length, global-error, all-visual or module-completion claim.
 
+[Padded axial SVG fills](SVG-AXIAL.md) now map the existing Direct RGB8 Extend=3 Path subset to local userSpaceOnUse gradients, preserving explicit knots, independent alpha/stroke, geometric clipping and scoped page composition. Unsupported extension/paint modes still refuse. Two source pages and a rotated merged page match independent raw-OFD/FontTools SVG controls at tolerance0; old mask-based draft failures and all unrelated visual failures remain recorded. No mapping or module promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
