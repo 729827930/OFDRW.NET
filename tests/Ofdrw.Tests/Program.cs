@@ -107,6 +107,7 @@ tests=tests.Concat(OverlayNavigationTests.Cases).ToArray();
 tests=tests.Concat(JpegAnnotationTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
+tests=tests.Concat(SvgContextTests.Cases).ToArray();
 
 // Optional developer subset: the default invocation still executes every case.
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}

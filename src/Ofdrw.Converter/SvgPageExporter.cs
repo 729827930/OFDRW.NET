@@ -2,19 +2,27 @@ using System.Globalization;
 using System.Numerics;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Xml;
 using System.Xml.Linq;
 using Ofdrw.Core;
 using Ofdrw.Font;
 using StrokeGeometry = Ofdrw.Graphics.StrokeGeometry;
 using Ofdrw.Imaging;
+using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Writer;
 
 namespace Ofdrw.Converter;
 
 public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
-{public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;}
+{
+    public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
+    /// <summary>Explicitly discard validated document bookmarks/outlines from this static page; no interactive navigation is exported.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitNavigation {get;init;}
+    /// <summary>Explicitly discard the bounded passive attachment index/payload references. Payloads are not embedded or validated as content.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitAttachments {get;init;}
+}
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
 /// outline glyphs and self-contained PNG images. Text is outlined, with separate
@@ -77,8 +85,23 @@ public static class SvgPageExporter
             var doc=reader.ReadXmlPart(reader.GetDocumentPath(o.DocumentIndex)).Root!;
             // A static page is an explicit limited export, not an implicit loss of
             // interactive navigation, embedded payloads or business document XML.
-            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":""));
-            if(document.CustomTags!=null||document.Attachments!=null)throw new NotSupportedException("SVG pages do not preserve business XML or attachments.");
+            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":"")+(o.OmitNavigation?" Bookmarks Outlines":"")+(o.OmitAttachments?" Attachments":""));
+            if(document.CustomTags!=null||document.Attachments!=null&&!o.OmitAttachments)throw new NotSupportedException("SVG pages do not preserve business XML or attachments without explicit omission.");
+            var navigationOmitted=o.OmitNavigation&&doc.Elements().Any(e=>e.Name==OfdXml.Namespace+"Bookmarks"||e.Name==OfdXml.Namespace+"Outlines");
+            var attachmentsOmitted=o.OmitAttachments&&document.Attachments!=null;var bookmarkCount=0;var outlineNodes=0;var attachmentEntries=0;var payloadReferences=0;
+            if(navigationOmitted)
+            {
+                var navigation=reader.GetNavigation(o.DocumentIndex);bookmarkCount=navigation.Bookmarks.Count;Charge(navigation.Bookmarks.Sum(b=>32L+b.Name.Length));
+                var pending=new Stack<OfdOutline>(navigation.Outlines);
+                while(pending.TryPop(out var outline)){if(++outlineNodes>512)throw new InvalidDataException("SVG omitted outline occurrence budget exceeded.");Charge(32L+outline.Title.Length);foreach(var child in outline.Children)pending.Push(child);}
+            }
+            if(attachmentsOmitted)
+            {
+                var index=PackagePath.Resolve(PackagePath.Directory(reader.GetDocumentPath(o.DocumentIndex)),document.Attachments!.Trim());
+                Charge(reader.GetPartLength(index));var entries=reader.GetAttachments(o.DocumentIndex);attachmentEntries=entries.Count;payloadReferences=entries.Count(e=>e.PartPath!=null);Charge(32L*attachmentEntries);
+                // Only the passive bounded index/locations are validated here. No attachment
+                // content is decompressed solely for omission; body aliases still render normally.
+            }
             _=reader.GetAnnotationAppearances(o.DocumentIndex);if(reader.GetPageLinks(number,o.DocumentIndex).Count!=0)throw new NotSupportedException("SVG interactive page links are unsupported.");
             var common=doc.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");
             var host=reader.GetPage(number,o.DocumentIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("SVG template count exceeded.");
@@ -93,7 +116,9 @@ public static class SvgPageExporter
             var svg=E("svg",A("version","1.1"),new XAttribute(XNamespace.Xmlns+"xlink",Xlink),A("width",N(width)),A("height",N(height)),A("viewBox",$"0 0 {N(width)} {N(height)}"),A("overflow","hidden"),A("color-interpolation","sRGB"));
             svg.Add(E("title",reader.Root.Documents[o.DocumentIndex].Info.Title??("OFD page "+number)));
             svg.Add(E("desc","Static page appearance. Embedded outline glyphs; source Unicode metadata is not selectable SVG text. NOT_VERIFIED; no cryptographic validation."));
-            var metadata=JsonSerializer.Serialize(new{DocumentIndex=o.DocumentIndex,PageNumber=number,PhysicalBox=pageBox.ToString(),ApplicationBox=areaModel.ApplicationBox?.ToString(),ContentBox=areaModel.ContentBox?.ToString(),BleedBox=areaModel.BleedBox?.ToString(),DocInfoXML=OfdXml.CompactText(body.Element(OfdXml.Namespace+"DocInfo")!),PermissionsXML=document.Permissions is{}p?OfdXml.CompactText(p.ToXml()):null,ViewPreferencesXML=reader.GetViewPreferences(o.DocumentIndex)is{}v?OfdXml.CompactText(v.ToXml()):null});
+            var metadataFields=new Dictionary<string,object?>{{"DocumentIndex",o.DocumentIndex},{"PageNumber",number},{"PhysicalBox",pageBox.ToString()},{"ApplicationBox",areaModel.ApplicationBox?.ToString()},{"ContentBox",areaModel.ContentBox?.ToString()},{"BleedBox",areaModel.BleedBox?.ToString()},{"DocInfoXML",OfdXml.CompactText(body.Element(OfdXml.Namespace+"DocInfo")!)},{"PermissionsXML",document.Permissions is{}p?OfdXml.CompactText(p.ToXml()):null},{"ViewPreferencesXML",reader.GetViewPreferences(o.DocumentIndex)is{}v?OfdXml.CompactText(v.ToXml()):null}};
+            if(navigationOmitted||attachmentsOmitted)metadataFields.Add("OmittedDocumentContext",new{NavigationOmitted=navigationOmitted,BookmarkCount=bookmarkCount,OutlineNodeCount=outlineNodes,AttachmentsOmitted=attachmentsOmitted,AttachmentEntries=attachmentEntries,PayloadReferences=payloadReferences});
+            var metadata=JsonSerializer.Serialize(metadataFields);
             if(metadata.Length>1024*1024)throw new InvalidDataException("SVG source metadata exceeds1MiB.");svg.Add(E("metadata",metadata));svg.Add(defs);svg.Add(E("rect",A("x","0"),A("y","0"),A("width",N(width)),A("height",N(height)),A("fill","white")));
             var world=E("g",A("transform",Matrix(new(o.PixelsPerMillimeter,0,0,o.PixelsPerMillimeter,-pageBox.X*o.PixelsPerMillimeter,-pageBox.Y*o.PixelsPerMillimeter))));svg.Add(world);var canvas=Clipped(world,ClipBox(pageBox));if(areaModel.ApplicationBox is{}application)canvas=Clipped(canvas,ClipBox(application));
             var sources=reader.GetRenderableSequence(number,o.DocumentIndex);if(sources.Count>4096||sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("SVG layer/object budget exceeded.");

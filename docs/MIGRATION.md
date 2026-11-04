@@ -8,6 +8,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Existing raster codecs in Canvas](CANVAS-RASTERS.md) close the PNG-only consumer gap for already-supported JPEG/BMP/static GIF/TIFF assets, using bounded decoding and exact PNG crop snapshots. Source encoding/metadata and complete codec/Java parity are not implied; existing mapping/module counts remain unchanged.
 
+[Explicit SVG context omission](SVG-CONTEXT-OMISSION.md) allows page-appearance export of supported navigable/attached forms only with separate loss-consent options and omission-count metadata. Default refusal, signature/permission/link/custom-tag limits and current mapping/module counts stay unchanged; this does not complete document-context conversion or HTML display acceptance.
+
 [Final page-count margin text](TOTAL-PAGE-TEXT.md) now supports `{pages}` after one body pagination pass using bounded Background templates. This extends the already Partial VPageHandler/OFDDoc adaptations without claiming complete callback/layout parity; inventory counts stay unchanged.
 
 [Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. The subsequent [output-ordinal cluster-position fix](GLYPH-CLUSTER-POSITIONS.md) repairs a confirmed legacy count-changing-cluster display defect. General many-to-many shaping remains unfinished; all unrelated old visual gates remain unchanged. No mapping or module promotion for the position fix.
