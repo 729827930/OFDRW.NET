@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?><svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="160" viewBox="0 0 200 160" overflow="hidden" color-interpolation="sRGB" xmlns="http://www.w3.org/2000/svg"><title>文字裁剪 Text clipping</title><desc>Static page appearance. Embedded outline glyphs; source Unicode metadata is not selectable SVG text. NOT_VERIFIED; no cryptographic validation.</desc><metadata>{"DocumentIndex":0,"PageNumber":1,"PhysicalBox":"10 20 100 80","ApplicationBox":null,"ContentBox":null,"BleedBox":null,"DocInfoXML":"\u003Cofd:DocInfo xmlns:ofd=\u0022http://www.ofdspec.org/2016\u0022\u003E\u003Cofd:DocID\u003Ed20417f1bfcc48b5a3479bdc0e962258\u003C/ofd:DocID\u003E\u003Cofd:Title\u003E\u6587\u5B57\u88C1\u526A Text clipping\u003C/ofd:Title\u003E\u003Cofd:CreationDate\u003E2026-11-04\u003C/ofd:CreationDate\u003E\u003C/ofd:DocInfo\u003E","PermissionsXML":null,"ViewPreferencesXML":null}</metadata><defs><clipPath id="ofd1" clipPathUnits="userSpaceOnUse"><rect x="10" y="20" width="100" height="80" /></clipPath><clipPath id="ofd2" clipPathUnits="userSpaceOnUse"><rect x="80" y="25" width="24" height="14" /></clipPath><path id="ofd4" d="M 458 840L 458 661L 96 661L 96 186L 171 186L 171 248L 458 248L 458 -79L 537 -79L 537 248L 825 248L 825 191L 902 191L 902 661L 537 661L 537 840ZM 171 322L 171 588L 458 588L 458 322ZM 825 322L 537 322L 537 588L 825 588Z" /><path id="ofd5" d="M 423 823C 453 774 485 707 497 666L 580 693C 566 734 531 799 501 847ZM 50 664L 50 590L 206 590C 265 438 344 307 447 200C 337 108 202 40 36 -7C 51 -25 75 -60 83 -78C 250 -24 389 48 502 146C 615 46 751 -28 915 -73C 928 -52 950 -20 967 -4C 807 36 671 107 560 201C 661 304 738 432 796 590L 954 590L 954 664ZM 504 253C 410 348 336 462 284 590L 711 590C 661 455 592 344 504 253Z" /><clipPath id="ofd3" clipPathUnits="userSpaceOnUse"><use xlink:href="#ofd4" transform="matrix(0.0064 0 -0.001 -0.008 83 37.25)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /><use xlink:href="#ofd5" transform="matrix(0.0064 0 -0.001 -0.008 91 37.25)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /></clipPath><clipPath id="ofd6" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 28 0L 28 17L 0 17Z" transform="matrix(1 0 0 1 80 25)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd7" clipPathUnits="userSpaceOnUse"><rect x="15" y="40" width="30" height="18" /></clipPath><clipPath id="ofd8" clipPathUnits="userSpaceOnUse"><use xlink:href="#ofd4" transform="matrix(0.0072 0.0018 -0.00225 -0.00928125 19.53125 53)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /><use xlink:href="#ofd5" transform="matrix(0.0072 0.0018 -0.00225 -0.00928125 28.53125 55.25)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /></clipPath><clipPath id="ofd9" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 28 0L 28 17L 0 17Z" transform="matrix(1 0.25 0.125 1 15 40)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd10" clipPathUnits="userSpaceOnUse"><rect x="65" y="45" width="30" height="18" /></clipPath><clipPath id="ofd11" clipPathUnits="userSpaceOnUse"><use xlink:href="#ofd4" transform="matrix(0.0072 0.0009 -0.001125 -0.009140625 68 57.625)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /><use xlink:href="#ofd5" transform="matrix(0.0072 0.0009 -0.001125 -0.009140625 77 58.75)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /></clipPath><clipPath id="ofd12" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 28 0L 28 17L 0 17Z" transform="matrix(1 0.125 0 1 65 45)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd13" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 30 0L 30 18L 0 18Z" transform="matrix(1 0.125 0 1 65 45)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd14" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 30 0L 30 18L 0 18Z" transform="matrix(1 0.125 0 1 65 45)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd15" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 30 0L 30 18L 0 18Z" transform="matrix(1 0.125 0 1 65 45)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><clipPath id="ofd16" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 30 0L 30 18L 0 18Z" transform="matrix(1 0.125 0 1 65 45)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><image id="ofd17" x="0" y="0" width="1" height="1" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGO4o2HzX6Pp0loAEtsEaRhx2yYAAAAASUVORK5CYII=" /><clipPath id="ofd18" clipPathUnits="userSpaceOnUse"><rect x="15" y="65" width="30" height="14" /></clipPath><clipPath id="ofd19" clipPathUnits="userSpaceOnUse"><use xlink:href="#ofd4" transform="matrix(0.009600000000000001 0 -0.0015 -0.012 18 77.25)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /><use xlink:href="#ofd5" transform="matrix(0.009600000000000001 0 -0.0015 -0.012 30 77.25)" fill="white" fill-rule="nonzero" clip-rule="nonzero" stroke="none" /></clipPath><clipPath id="ofd20" clipPathUnits="userSpaceOnUse"><path d="M 0 0L 28 0L 28 17L 0 17Z" transform="matrix(1 0 0 1 15 65)" fill="white" fill-rule="nonzero" stroke="none" clip-rule="nonzero" /></clipPath><path id="ofd21" d="M 4 0L 97 0L 168 224L 436 224L 506 0L 604 0L 355 733L 252 733ZM 191 297L 227 410C 253 493 277 572 300 658L 304 658C 328 573 351 493 378 410L 413 297Z" /><path id="ofd22" d="M 101 0L 334 0C 498 0 612 71 612 215C 612 315 550 373 463 390L 463 395C 532 417 570 481 570 554C 570 683 466 733 318 733L 101 733ZM 193 422L 193 660L 306 660C 421 660 479 628 479 542C 479 467 428 422 302 422ZM 193 74L 193 350L 321 350C 450 350 521 309 521 218C 521 119 447 74 321 74Z" /><clipPath id="ofd23" clipPathUnits="userSpaceOnUse"><rect x="15" y="85" width="85" height="10" /></clipPath><path id="ofd24" d="M 486 92C 537 42 596 -28 624 -73L 673 -39C 644 4 584 72 533 121ZM 312 782L 312 154L 371 154L 371 724L 588 724L 588 157L 649 157L 649 782ZM 867 827L 867 7C 867 -8 861 -13 847 -13C 833 -14 786 -14 733 -13C 742 -31 752 -60 755 -76C 825 -77 868 -75 894 -64C 919 -53 929 -34 929 7L 929 827ZM 730 750L 730 151L 790 151L 790 750ZM 446 653L 446 299C 446 178 426 53 259 -32C 270 -41 289 -66 296 -78C 476 13 504 164 504 298L 504 653ZM 81 776C 137 745 209 697 243 665L 289 726C 253 756 180 800 126 829ZM 38 506C 93 475 166 430 202 400L 247 460C 209 489 135 532 81 560ZM 58 -27L 126 -67C 168 25 218 148 254 253L 194 292C 154 180 98 50 58 -27Z" /><path id="ofd25" d="M 120 775C 171 731 235 667 265 626L 317 678C 287 718 222 778 170 821ZM 777 796C 819 752 865 691 885 651L 940 688C 918 727 871 785 829 828ZM 50 526L 50 454L 189 454L 189 94C 189 51 159 22 141 11C 154 -4 172 -36 179 -54C 194 -36 221 -18 392 97C 385 112 376 141 371 161L 260 89L 260 526ZM 671 835L 677 632L 346 632L 346 560L 680 560C 698 183 745 -74 869 -77C 907 -77 947 -35 967 134C 953 140 921 160 907 175C 901 77 889 21 871 21C 809 24 770 251 754 560L 959 560L 959 632L 751 632C 749 697 747 765 747 835ZM 360 61L 381 -10C 465 15 574 47 679 78L 669 145L 552 112L 552 344L 646 344L 646 414L 378 414L 378 344L 483 344L 483 93Z" /><path id="ofd26" d="M 377 -13C 472 -13 544 25 602 92L 551 151C 504 99 451 68 381 68C 241 68 153 184 153 369C 153 552 246 665 384 665C 447 665 495 637 534 596L 584 656C 542 703 472 746 383 746C 197 746 58 603 58 366C 58 128 194 -13 377 -13Z" /><path id="ofd27" d="M 188 -13C 213 -13 228 -9 241 -5L 228 65C 218 63 214 63 209 63C 195 63 184 74 184 102L 184 796L 92 796L 92 108C 92 31 120 -13 188 -13Z" /><path id="ofd28" d="M 92 0L 184 0L 184 543L 92 543ZM 138 655C 174 655 199 679 199 716C 199 751 174 775 138 775C 102 775 78 751 78 716C 78 679 102 655 138 655Z" /><path id="ofd29" d="M 92 -229L 184 -229L 184 -45L 181 50C 230 9 282 -13 331 -13C 455 -13 567 94 567 280C 567 448 491 557 351 557C 288 557 227 521 178 480L 176 480L 167 543L 92 543ZM 316 64C 280 64 232 78 184 120L 184 406C 236 454 283 480 328 480C 432 480 472 400 472 279C 472 145 406 64 316 64Z" /></defs><rect x="0" y="0" width="200" height="160" fill="white" /><g transform="matrix(2 0 0 2 -20 -40)"><g clip-path="url(#ofd1)"><g clip-path="url(#ofd2)"><g clip-path="url(#ofd3)"><g clip-path="url(#ofd6)"><g transform="matrix(1 0 0 1 80 25)"><path d="M 0 0L 24 0L 24 14L 0 14Z" fill="rgb(80,160,50)" fill-opacity="1" fill-rule="nonzero" stroke="none" /></g></g></g></g><g clip-path="url(#ofd7)"><g clip-path="url(#ofd8)"><g clip-path="url(#ofd9)"><g transform="matrix(1 0.25 0.125 1 15 40)"><path d="M 0 0L 30 0L 30 18L 0 18Z" fill="rgb(40,110,190)" fill-opacity="0.6784313725490196" fill-rule="nonzero" stroke="none" /></g></g></g></g><g clip-path="url(#ofd10)"><g clip-path="url(#ofd11)"><g clip-path="url(#ofd12)"><g clip-path="url(#ofd13)"><g clip-path="url(#ofd14)"><g clip-path="url(#ofd15)"><g clip-path="url(#ofd16)"><g transform="matrix(30 3.75 0 18 65 45)"><use xlink:href="#ofd17" opacity="0.788235294117647" /></g></g></g></g></g></g></g></g><g clip-path="url(#ofd18)"><g clip-path="url(#ofd19)"><g clip-path="url(#ofd20)"><g transform="matrix(1 0 0 1 15 65)" data-ofd-source-text="AB"><use xlink:href="#ofd21" transform="matrix(0.012 0 0 -0.012 2 11)" fill="rgb(160,40,100)" fill-opacity="1" /><use xlink:href="#ofd22" transform="matrix(0.012 0 0 -0.012 9.296 11)" fill="rgb(160,40,100)" fill-opacity="1" /></g></g></g></g><g clip-path="url(#ofd23)"><g transform="matrix(1 0 0 1 15 85)" data-ofd-source-text="中文测试 Clip"><use xlink:href="#ofd4" transform="matrix(0.003 0 0 -0.003 1 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd5" transform="matrix(0.003 0 0 -0.003 4 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd24" transform="matrix(0.003 0 0 -0.003 7 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd25" transform="matrix(0.003 0 0 -0.003 10 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd26" transform="matrix(0.003 0 0 -0.003 13.672 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd27" transform="matrix(0.003 0 0 -0.003 15.586 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd28" transform="matrix(0.003 0 0 -0.003 16.438 6)" fill="rgb(0,0,0)" fill-opacity="1" /><use xlink:href="#ofd29" transform="matrix(0.003 0 0 -0.003 17.262999999999998 6)" fill="rgb(0,0,0)" fill-opacity="1" /></g></g></g></g><metadata id="ofd-font-notices">name0: © 2014-2021 Adobe (http://www.adobe.com/).
+name1: Ofdrw Layout CJK
+name6: OfdrwLayoutCJK-Regular
+name13: This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+name14: http://scripts.sil.org/OFL
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+</metadata></svg>

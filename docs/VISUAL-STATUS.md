@@ -105,3 +105,14 @@ interoperability remain unverified.14 modules remain0 Complete/9 Partial/5 Pendi
 570 main-source mappings remain212 Partial/358 Pending/0 Complete. These are not
 function completion percentages. No push, deployment, certificate operation,
 network access or new dependency was involved.
+
+Increment174 adds [SVG filled text clips](SVG-TEXT-CLIPS.md). Actual SVG versus
+independent raw-OFD/FontTools SVG is zero on both200x160 pages. Native comparisons
+are2070/2152 channels,max63; PDF Cairo721/734,max63, all original tolerance0 false.
+The strict probe exits1 although functional CLI and structural checks complete.
+At the common maximum image-transition pixel, a nearest-pixel alpha computation
+matches Native/PDF; this is limited evidence, not a complete attribution of all
+differences. No Native/PDF implementation or threshold was changed. Sources,
+controls and receipts remain in `artifacts/svg-text-clip-174-probe/`; numeric and
+location evidence is in `artifacts/local-increment-174/`. The public SVG1.1
+format source was read; no browser, runtime network or new dependency was used.
