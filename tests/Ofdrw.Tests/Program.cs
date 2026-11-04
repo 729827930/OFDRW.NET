@@ -107,6 +107,7 @@ tests=tests.Concat(SupersampleReductionTests.Cases).ToArray();
 tests=tests.Concat(OverlayNavigationTests.Cases).ToArray();
 tests=tests.Concat(JpegAnnotationTests.Cases).ToArray();
 tests=tests.Concat(RasterAnnotationTests.Cases).ToArray();
+tests=tests.Concat(PathAppearanceTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
 tests=tests.Concat(SvgContextTests.Cases).ToArray();

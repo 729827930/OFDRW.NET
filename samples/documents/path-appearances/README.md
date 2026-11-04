@@ -1,0 +1,9 @@
+# Authored ordinary Path annotation appearances
+
+annotations.ofd is a two-page Chinese template form with a solid quadratic polygon, cubic/quadratic pen path and filled/stroked diamond. body-control.ofd independently authors the same path/paint values as ordinary body objects. Both actual PDFs are retained. The owned CJK font subset's actual OFL/COPYRIGHT notices are here. No business data or digital seals.
+
+rotated.ofd and its body control exercise90degrees plus duplication; cropped.ofd exercises rectangular viewport clipping; merged.ofd/PDF have five pages. moved.ofd wraps and moves the first ordinary path annotation. fractional.ofd can be read/converted, while its180degree flip in refused-flip.json deliberately refuses an unrepresentable34-minus-binary64(0.1) coordinate. Some decimal edits remain unsupported; no rounded substitute or hard clipping fallback is used.
+
+Strict visual acceptance is NOT passed: of nine same-backend zero-tolerance pairs, seven pass, rotated Cairo differs in4channels/max1 and rotated headless SVG differs in200channels/max1. Both actual/reference images and cairo-difference.json remain unchanged. Exact source path mapping does not establish all PDF/SVG serialization/rounding or backend equivalence; these causes are not fully isolated and are not declared backend-only. Original, cropped and rotated Native controls are zero-difference in this tested set. Raw XML/PDF bytes and all-renderer parity are not claimed.
+
+Source CTM, dash, arcs, complex paints and other annotation types remain outside scope. Old rectangle-only APIs are unchanged; UpdateRectangle refuses general path geometry. See docs/PATH-APPEARANCES.md for command, convex-hull/stroke-margin, exact-admission and reframing limits. NOT_VERIFIED, older JPEG/other visual failures, HTML restriction and untested platforms remain. No browser check, push or deployment.

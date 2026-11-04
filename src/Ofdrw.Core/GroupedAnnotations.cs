@@ -30,7 +30,7 @@ public sealed class GroupedAnnotation : AnnotationAppearance
         _=CompositeGraphicUnit.Measure(source);PathAnnotation.Check(source,"ID Type Creator LastModDate Visible Print NoZoom NoRotate ReadOnly","Remark Appearance");
         var appearance=source.RequireElement("Appearance");var statistics=Validate(appearance);
         var flat=new XElement(source);var target=flat.RequireElement("Appearance");target.RemoveNodes();target.Add(new XElement(FindLeaf(appearance)));
-        AnnotationAppearance primitive=flat.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase)?PathAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):
+        AnnotationAppearance primitive=flat.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase)?PathAnnotation.ParseAppearance(flat,colorSpace,defaultColorSpace,options):
             FindLeaf(appearance).Name==OfdXml.Namespace+"TextObject"?TextAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):ImageAnnotation.Parse(flat,options);
         return new(new XElement(source),primitive,statistics);
     }

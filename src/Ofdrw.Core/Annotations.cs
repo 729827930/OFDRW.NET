@@ -84,6 +84,20 @@ public sealed class PathAnnotation : AnnotationAppearance
         if(c[1].Operands[1]!=y||c[2].Operands[0]!=right||c[3].Operands[0]!=x||c[3].Operands[1]!=bottom||right<=x||bottom<=y)throw new NotSupportedException("Only positive axis-aligned annotation rectangle viewports are supported.");
         return new(boundary.X+x,boundary.Y+y,right-x,bottom-y);
     }
+    /// <summary>Read the unchanged canonical rectangle subset first, then the explicitly bounded solid path appearance subset.</summary>
+    public static AnnotationAppearance ParseAppearance(XElement xml,Func<OfdId,ColorSpaceDefinition> colorSpace,OfdId? defaultColorSpace=null,OfdParsingOptions? options=null)
+    {
+        var shape=xml.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"PathObject");var data=shape?.Element(OfdXml.Namespace+"AbbreviatedData");
+        if(shape==null||data==null||data.HasElements)return Parse(xml,colorSpace,defaultColorSpace,options);
+        var legacyAttributes=new[]{"ID","Boundary","Stroke","Fill","Rule","Alpha","Visible"};var legacyChildren=new[]{"FillColor","AbbreviatedData","Clips"};
+        var legacy=data.Nodes().OfType<XText>().Sum(t=>(long)t.Value.Length)<=1024&&!shape.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!legacyAttributes.Contains(a.Name.LocalName)))&&!shape.Elements().Any(e=>e.Name.Namespace!=OfdXml.Namespace||!legacyChildren.Contains(e.Name.LocalName))&&!Bool(shape,"Stroke",true)&&Bool(shape,"Fill",false)&&(string?)shape.Attribute("Rule")is null or "NonZero";
+        if(legacy)
+        {
+            var boundary=xml.RequireElement("Appearance").RequireAttribute("Boundary");if(boundary.Length>4096)throw new InvalidDataException("Annotation boundary lexical limit exceeded before classification.");var b=Box.Parse(boundary);var commands=PathData.Parse(data.Value).Commands;var expected=new PathCommand[]{new("M",0,0),new("L",b.Width,0),new("L",b.Width,b.Height),new("L",0,b.Height),new("C")};
+            legacy=commands.Count==expected.Length&&!commands.Where((c,i)=>(c.Operator=="S"?"M":c.Operator)!=expected[i].Operator||!c.Operands.SequenceEqual(expected[i].Operands)).Any();
+        }
+        return legacy?Parse(xml,colorSpace,defaultColorSpace,options):PathAppearanceAnnotation.Parse(xml,colorSpace,defaultColorSpace,options);
+    }
     public static PathAnnotation Parse(XElement xml,Func<OfdId,ColorSpaceDefinition> colorSpace,OfdId? defaultColorSpace=null,OfdParsingOptions? options=null)
     {
         options??=new();

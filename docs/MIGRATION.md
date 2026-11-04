@@ -193,3 +193,7 @@ Increment174: [SVG filled boundaryless Text clip Areas](SVG-TEXT-CLIPS.md) share
 Increment190 adds selected classic opaque RGB555/RGB565 and standard RGB888 BMP masks across existing raster consumers; see [scope and precision](BMP-BITFIELDS.md). No completion promotion or change to JPEG/other strict visual failures.
 
 Increment191 brings existing bounded BMP/static GIF/TIFF codecs into Watermark image annotation reading/editing and display/export with shared failure-accounted work; see [scope](RASTER-ANNOTATIONS.md). Original strict failures remain; no module promotion.
+
+Increment192 adds bounded ordinary solid polygon/polyline/Bezier Path annotation appearances while retaining the legacy rectangle API; [scope and exact-edit refusal boundaries](PATH-APPEARANCES.md). No completion promotion or visual-gate relaxation.
+
+Increment192 strict rotated controls remain false: Cairo4/max1 and headlessSVG200/max1, tolerance0 unchanged; functional tests do not establish full visual acceptance. Environment resume preserved records, outer probe exit remains unknown and uncertain working roots are retained.
