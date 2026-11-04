@@ -102,7 +102,9 @@ this limitation; users needing exact native/PDF endpoint equality must account
 for it. No PDF endpoint workaround was added in161. The later explicit
 [SourceCircles option](PDF-SOURCE-DOTS.md) avoids the tested Cairo endpoint
 difference for bounded unfilled polyline paths; it preserves default output
-and does not resolve the remaining Splash gates or zero-dashed glyph/clip pens.
+and does not resolve the remaining Splash gates.163 did not cover zero-dashed
+glyph/clip pens;164 separately adds [glyph strokes and explicit Q/B flattening](PDF-CURVE-DOTS.md),
+while zero-dashed clip pens remain unsupported.
 
 Replay: `scripts/acceptance_round_dots.py`; the directly compiled reference
 harness is `tests/reference/RoundDotOracle.java`. Evidence is under

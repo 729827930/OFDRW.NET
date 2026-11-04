@@ -19,6 +19,9 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     public IReadOnlyList<int>? PageIndexes {get;init;}
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
     public PdfRoundDotMode RoundDots {get;init;}=PdfRoundDotMode.PdfDashes;
+    /// <summary>Explicit local-mm curve flattening for SourceCircles only.
+    /// Null keeps strict polyline admission; this is not exact arc length.</summary>
+    public double? RoundDotFlatnessMm {get;init;}
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -29,7 +32,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -74,6 +77,7 @@ public static class PdfExporter
         private readonly bool embedCustomTags;
         private readonly int[]? selectedPages;
         private readonly PdfRoundDotMode roundDots;
+        private readonly double? roundDotFlatness;
         private readonly PdfFile file=new();
         private readonly PdfFonts fonts;
         private readonly PdfAttachments attachments;
@@ -91,9 +95,10 @@ public static class PdfExporter
         private Box currentPageBox;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null)
         {
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
+            if(roundDotFlatness is{}flatness&&(roundDots!=PdfRoundDotMode.SourceCircles||!double.IsFinite(flatness)||flatness is<.00001 or>.1))throw new ArgumentOutOfRangeException(nameof(roundDotFlatness),"Source circle curve flatness requires explicit SourceCircles and0.00001..0.1 local mm.");this.roundDotFlatness=roundDotFlatness;
             if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
@@ -266,7 +271,9 @@ public static class PdfExporter
                     var textStroke=Bool(xml,"Stroke",false);var textFill=Bool(xml,"Fill",true);
                     if(!textStroke&&!textFill)throw new NotSupportedException("PDF text with neither fill nor stroke is outside the visible text subset.");
                     var run=fonts.Layout(source.Resources,xml);
-                    if(textStroke){if(style.LineWidth<=0)throw new NotSupportedException("Text outline strokes require a positive millimetre pen width.");Stroke(output,style);}
+                    var sourceGlyphDots=textStroke&&roundDots==PdfRoundDotMode.SourceCircles&&style.DashPattern.Any(v=>v==0);
+                    if(sourceGlyphDots)RequireSourceDotPen(style);
+                    if(textStroke){if(style.LineWidth<=0)throw new NotSupportedException("Text outline strokes require a positive millimetre pen width.");Stroke(output,style,sourceGlyphDots);}
                     var prefix=output.ToString(prefixStart,output.Length-prefixStart);Charge(prefix.Length);textLayer.Append(prefix);
                     // Preserve visible z-order; queue the original invisible text objects in
                     // source order after all page graphics. Interleaved Form Do calls otherwise
@@ -279,7 +286,14 @@ public static class PdfExporter
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;
                             var glyphData=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(glyphData.Commands.Count*(textFill?16L:8L));
-                            AppendPath(output,glyphData,glyphMatrix);output.AppendLine("S");
+                            if(sourceGlyphDots)
+                            {
+                                var placed=new PathData(glyphData.Commands.Select(c=>new PathCommand(c.Operator,c.Operands.Chunk(2).SelectMany(v=>{var p=glyphMatrix.Transform(new(v[0],v[1]));return new[]{p.X,p.Y};}).ToArray())));
+                                // Isolate dot Stroke color/ca; a subsequent glyph fill
+                                // retains its own original fill color and opacity.
+                                output.AppendLine("q");SourceDotStroke(output,placed,style,strokeAlpha);output.AppendLine("Q");
+                            }
+                            else{AppendPath(output,glyphData,glyphMatrix);output.AppendLine("S");}
                             if(textFill){AppendPath(output,glyphData,glyphMatrix);output.AppendLine("f");}
                         }
                         else if(fonts.OutlineForm(run.Font,glyph,fillAlpha==OpacityMath.ProductScale)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
@@ -375,7 +389,7 @@ public static class PdfExporter
         private static bool Rule(XElement xml)=>((string?)xml.Attribute("Rule")??"NonZero")switch{"NonZero"=>false,"Even-Odd"=>true,_=>throw new InvalidDataException("Unknown PDF source fill rule.")};
         private void Stroke(StringBuilder output,ResolvedGraphicStyle style,bool sourceCircles=false)
         {
-            if(roundDots==PdfRoundDotMode.SourceCircles&&!sourceCircles&&style.DashPattern.Any(v=>v==0))throw new NotSupportedException("Source circle dots support body/template/Composite unfilled polyline Paths, not zero-dashed text or clip pens.");
+            if(roundDots==PdfRoundDotMode.SourceCircles&&!sourceCircles&&style.DashPattern.Any(v=>v==0))throw new NotSupportedException("Source circle dots do not support zero-dashed clip pens.");
             if(style.DashPattern.Count>256)throw new InvalidDataException("PDF dash count limit exceeded.");
             Charge(style.DashPattern.Count+1);
             // Spell out an odd array's full alternating cycle. This is equivalent PDF
@@ -393,19 +407,38 @@ public static class PdfExporter
             var cap=style.Cap.ToLowerInvariant()switch{"butt"=>0,"round"=>1,"square"=>2,_=>throw new InvalidDataException("Unknown cap.")};var join=style.Join.ToLowerInvariant()switch{"miter"=>0,"round"=>1,"bevel"=>2,_=>throw new InvalidDataException("Unknown join.")};
             output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',pattern.Select(N))}] {N(phase)} d");
         }
+        private static void RequireSourceDotPen(ResolvedGraphicStyle style)
+        {
+            if(!style.Cap.Equals("Round",StringComparison.OrdinalIgnoreCase)||style.DashPattern.Count!=2||style.DashPattern[0]!=0||style.DashPattern[1]<=0)throw new NotSupportedException("Source circle dots require Round cap and exactly[0,positive gap].");
+        }
         private void SourceDotStroke(StringBuilder output,PathData path,ResolvedGraphicStyle style,int opacity)
         {
+            RequireSourceDotPen(style);
             Stroke(output,style,true);Charge(path.Commands.Count*8L);
             if(!double.IsFinite(style.LineWidth)||style.LineWidth<=0||style.LineWidth>1e9)throw new NotSupportedException("Source circle dots require a positive bounded pen width.");
             var gap=style.DashPattern[1];var phase=style.DashOffset%gap;if(phase<0)phase+=gap;if(phase==gap)phase=0;var first=phase==0?0:gap-phase;
             if(phase!=0&&(first<=0||first>=gap)||phase==0&&style.DashOffset!=0&&Math.Abs(style.DashOffset)<gap)throw new InvalidDataException("Source dot phase cannot be represented distinctly.");
             var radius=style.LineWidth/2;if(radius==0)throw new InvalidDataException("Source circle radius underflow.");
             var centers=new List<Point>();List<Point>? points=null;var closed=false;var pointCount=0;
+            void Validate(Point p)
+            {if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Source dot coordinate limit exceeded.");}
             void Add(Point p)
             {
                 Charge(1);if(++pointCount>32768)throw new InvalidDataException("Source dot polyline point limit32768 exceeded.");
-                if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Source dot coordinate limit exceeded.");
+                Validate(p);
                 if(points!.Count==0||points[^1]!=p)points.Add(p);
+            }
+            static Point Mid(Point a,Point b)=>new((a.X+b.X)/2,(a.Y+b.Y)/2);
+            static double Distance(Point p,Point a,Point b)
+            {
+                var dx=b.X-a.X;var dy=b.Y-a.Y;var length=dx*dx+dy*dy;if(length==0)return Math.Sqrt(Math.Pow(p.X-a.X,2)+Math.Pow(p.Y-a.Y,2));
+                var t=Math.Clamp(((p.X-a.X)*dx+(p.Y-a.Y)*dy)/length,0,1);return Math.Sqrt(Math.Pow(p.X-(a.X+t*dx),2)+Math.Pow(p.Y-(a.Y+t*dy),2));
+            }
+            void Curve(Point a,Point b,Point c,Point d,int depth)
+            {
+                Charge(1);if(depth>16)throw new InvalidDataException("Source dot curve depth16 exceeded.");
+                if(Math.Max(Distance(b,a,d),Distance(c,a,d))<=roundDotFlatness!.Value){Add(d);return;}
+                var ab=Mid(a,b);var bc=Mid(b,c);var cd=Mid(c,d);var x=Mid(ab,bc);var y=Mid(bc,cd);var m=Mid(x,y);Curve(a,ab,x,m,depth+1);Curve(m,y,cd,d,depth+1);
             }
             void Finish()
             {
@@ -430,8 +463,14 @@ public static class PdfExporter
                 {
                     case "M":case "S":Finish();points=[];closed=false;Add(new(v[0],v[1]));break;
                     case "L":if(points==null||closed)throw new NotSupportedException("Source dot polylines require a moveto after close.");Add(new(v[0],v[1]));break;
+                    case "Q":case "B":
+                        if(roundDotFlatness==null)throw new NotSupportedException("Source dot curves require explicit RoundDotFlatnessMm; strict mode remains polyline only.");
+                        if(points==null||closed)throw new NotSupportedException("Source dot curve requires an open subpath.");
+                        var controls=v.Chunk(2).Select(p=>new Point(p[0],p[1])).ToArray();foreach(var p in controls)Validate(p);var a=points[^1];
+                        if(command.Operator=="B")Curve(a,controls[0],controls[1],controls[2],0);
+                        else{var b=new Point(a.X+(controls[0].X-a.X)*2/3,a.Y+(controls[0].Y-a.Y)*2/3);var c=new Point(controls[1].X+(controls[0].X-controls[1].X)*2/3,controls[1].Y+(controls[0].Y-controls[1].Y)*2/3);Curve(a,b,c,controls[1],0);}break;
                     case "C":if(points==null||closed)throw new NotSupportedException("Source dot close requires one open subpath.");Add(points[0]);closed=true;break;
-                    default:throw new NotSupportedException("Source circle dots support only moveto line and close commands; curves require PDF dash mode.");
+                    default:throw new NotSupportedException("Source circle dots support moveto line close and explicit flattened Q/B curves; elliptical arcs remain unsupported.");
                 }
             }
             Finish();

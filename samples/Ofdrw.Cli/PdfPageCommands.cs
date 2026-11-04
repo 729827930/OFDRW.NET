@@ -22,6 +22,7 @@ internal static class PdfPageCommands
                 case "--embed-custom-tags":options=options with{EmbedCustomTags=true};break;
                 case "--missing-deltax":options=options with{TextAdvances=TextAdvanceArguments.Parse(Value())};break;
                 case "--round-dots":options=options with{RoundDots=Value()switch{"pdf"=>PdfRoundDotMode.PdfDashes,"source"=>PdfRoundDotMode.SourceCircles,_=>throw new ArgumentException("Round dots mode must be pdf or source.")}};break;
+                case "--round-dot-flatness":options=options with{RoundDotFlatnessMm=double.TryParse(Value(),NumberStyles.Float,CultureInfo.InvariantCulture,out var flatness)?flatness:throw new ArgumentException("Round dot flatness must be a finite local-mm number.")};break;
                 case "--legacy-namespace":parsing=parsing with{AllowLegacyNamespace=true};break;
                 case "--strict-dates":parsing=parsing with{AllowNonPaddedDates=false};break;
                 default:throw new ArgumentException("Unknown convert-pdf option: "+flag);

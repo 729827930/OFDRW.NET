@@ -16,7 +16,7 @@ internal static class PdfRoundDotTests
         ("PDF source dots carry distance across vertices reset moveto and close once",Subpaths),
         ("PDF source dots retain CTM clips stroke color and union opacity once",Paint),
         ("PDF source dots survive templates composites page rotation and merge",Scopes),
-        ("PDF source dot mode rejects unsupported curves filled paths text and clip pens",Refusals),
+        ("PDF source dot mode rejects implicit curves filled paths curved glyphs and clip pens",Refusals),
         ("PDF source dot budgets numerical stalls and enum errors are atomic",Budgets)
     ];
     static readonly PdfExportOptions Mode=new(){RoundDots=PdfRoundDotMode.SourceCircles};
@@ -64,7 +64,7 @@ internal static class PdfRoundDotTests
     static void Refusals()
     {
         foreach(var p in new[]{Source("M 0 0 Q 2 4 8 0"),Source(fill:true),Source(style:Pen()with{Cap="Square"}),Source(style:Pen()with{DashPattern=[0,3,1,2]}),Source(style:Pen(width:0)),Source("M 4 8 L 4 8")}){using var r=Open(p);Refuse(()=>Pdf(r));}
-        var d=New();var f=d.AddEmbeddedFont("Owned",SyntheticFont.Create());var pen=d.AddDrawingParameters(lineWidth:1,cap:"Round",dashPattern:[0,2]);d.AddPage().AddPaintedText("A",new(0,0,100,80),f,10,true,false,style:new(DrawParameter:pen));using(var r=Open(d.BuildPackage()))Refuse(()=>Pdf(r));
+        var d=New();var f=d.AddEmbeddedFont("Owned",File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf")));var pen=d.AddDrawingParameters(lineWidth:1,cap:"Round",dashPattern:[0,2]);d.AddPage().AddPaintedText("A",new(0,0,100,80),f,10,true,false,style:new(DrawParameter:pen));using(var r=Open(d.BuildPackage()))Refuse(()=>Pdf(r));
         var path=OfdXml.Element("Path",new System.Xml.Linq.XAttribute("Stroke",true),new System.Xml.Linq.XAttribute("Fill",false),new System.Xml.Linq.XAttribute("Cap","Round"),new System.Xml.Linq.XAttribute("DashPattern","0 2"),OfdXml.Element("AbbreviatedData","M 0 0 L 30 0"));using var clip=Open(Source(style:Pen()with{Clips=new ClipSet(OfdXml.Element("Clips",OfdXml.Element("Clip",OfdXml.Element("Area",path))))}));Refuse(()=>Pdf(clip));
     }
     static void Budgets()

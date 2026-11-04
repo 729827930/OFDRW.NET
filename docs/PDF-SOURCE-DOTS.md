@@ -29,6 +29,11 @@ pen on page2; **whole-document SourceCircles conversion refuses**. The command
 above deliberately selects page1. This is not a successful conversion of the
 complete original document, nor an implicit omission of unsupported content.
 
+The later [explicit curve-flatness extension](PDF-CURVE-DOTS.md) converts that
+complete two-page sample when additionally requested with
+`--round-dot-flatness .001`. Without this extra approximation choice, the curved
+glyph still refuses; the strict-linear command above retains its original scope.
+
 ## Geometry, alpha and rejection boundary
 
 Only M/S moveto, L and C close paths are admitted. Phase is normalized with the
@@ -46,8 +51,10 @@ winding, using Stroke RGB and Stroke×object opacity. Overlapping dots therefore
 union before alpha compositing. Existing Boundary/SMask clipping remains;
 no new hard clip or background-colored covering shape is inserted.
 
-Filled-and-stroked paths, curves/arcs, hairlines, zero-length subpaths, other
-zero-entry arrays and zero-dashed text/clip pens refuse in SourceCircles mode.
+In the original163 floor, filled-and-stroked paths, curves/arcs, hairlines,
+zero-length subpaths, other zero-entry arrays and zero-dashed text/clip pens
+refuse in SourceCircles mode.164 separately admits linear glyph strokes and
+explicitly flattened Q/B curves; arcs/clip pens still refuse.
 The current clip validator also refuses a clip Area's zero-entry pen even if
 that pen would be unused by a fill-only Area. Other positive-dash/solid pens
 still use the previous exporter. Unsupported cases do not silently fall back
