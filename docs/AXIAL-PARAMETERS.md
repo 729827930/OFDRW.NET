@@ -97,3 +97,5 @@ Windows/macOS, GUI/HTML, PDF/UA and broad interoperability remain unverified.
 No new full restoration/binary reproduction, module promotion, push or deployment
 is claimed. Evidence is in `artifacts/local-increment-170/` and
 `artifacts/axial-parameters-170-probe/report.json`.
+
+Later[image coexistence](IMAGE-INHERITED-FILL.md) validates but does not paint a supported inherited axial fill for images. This supersedes the earlier image-context refusal without adding image gradient coloring; original170 evidence remains unchanged.

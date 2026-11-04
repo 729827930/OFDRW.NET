@@ -1,0 +1,138 @@
+{
+  "feature": "Validated but unused inherited axial fill no longer rejects ImageObject conversion",
+  "sourceBase": "9869f12e0baf66758d330afb2de35e0df4505ac0",
+  "targeted": {
+    "tests": 6,
+    "failures": 0,
+    "seconds": 2.241325
+  },
+  "fullLogicalSuite": {
+    "tests": 1328,
+    "failures": 0,
+    "seconds": 54.117301
+  },
+  "ordinaryPublishedChecks": 23,
+  "functionalPassed": true,
+  "unusedImageFillEquivalencePassed": true,
+  "probeCliCalls": {
+    "total": 13,
+    "success": 12,
+    "expectedRefusal": 1
+  },
+  "negativeCLIStderr": "PNG lacks IEND.\n",
+  "independentStyleAudits": [
+    {
+      "sha256": "6257f0c04fb07ae550c679c102c75cd40bdee918cb5aacea8a0310012b016173",
+      "gradientParameterDefinitions": 1,
+      "resources": 7,
+      "paintedObjects": 12,
+      "imagesWithUnusedFill": 6,
+      "embeddedRgbaPayloads": 1,
+      "normalizedStylesSha256": "f86393f24be871d2bbdc2acc12c2c17635f4d800a2cea13d06c820a1cff4192d"
+    },
+    {
+      "sha256": "e553f37322d3e12b52300d5a26f7b9122ecf0b05eec8893966d18cca96d649ed",
+      "gradientParameterDefinitions": 1,
+      "resources": 7,
+      "paintedObjects": 12,
+      "imagesWithUnusedFill": 6,
+      "embeddedRgbaPayloads": 1,
+      "normalizedStylesSha256": "f86393f24be871d2bbdc2acc12c2c17635f4d800a2cea13d06c820a1cff4192d"
+    }
+  ],
+  "rawAuditTotalsPerSource": {
+    "objectsAcrossTwoPages": 12,
+    "imagePlacementsAcrossTwoPages": 6,
+    "RgbaPayloads": 1
+  },
+  "firstPagePixelEquivalence": [
+    {
+      "label": "native-source-control",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "label": "Cairo-source-control",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    }
+  ],
+  "twoSourceSvgBytePairs": [
+    true,
+    true
+  ],
+  "actualPdfSourceControlBytesEqual": true,
+  "independentPdf": {
+    "uniqueRgbImageObjects": 1,
+    "width": 4,
+    "height": 1,
+    "exactRgbAndSoftMaskBytesChecked": true
+  },
+  "pdfRendererCalls": 2,
+  "scopeOfVisualCheck": "FirstpageNative/Cairo source/basiccontrol only;2sourceSVGbytepairs and5mergedPDF text pages. Not all-page/renderer/codec visualparity.",
+  "alphaContract": "IntrinsicPNG alpha*objectAlpha;unused fillalpha never multiplies picture. SelectedinheritedAXstillReadAxial+outer/allstopRGB8 validation; no shader or PathCTMinverse added. Legacycomplexsolidquery/Text/inlineImage andothercomplexparams refuse.",
+  "historyBytePairs": 26,
+  "testEvolution": "Original170ImageRefusal supersededbypositivepixelcomparison on sameinput;Text refusalkept. Scope-clonednewPage/Layer/Image IDs madeuniquebeforefullrun. No failedtarget/fullrun in171.",
+  "fullLibraryVisualPassed": false,
+  "inheritedStrictProbesNotRerun": [
+    "168SVG1/1/2channelsmax1",
+    "167idealcircle96/max8",
+    "default8ppm",
+    "Splash/PDF radial/oldSVGrotation",
+    "version-scoped Java/image failures"
+  ],
+  "upstreamBoundary": "Selectedmanaged imagepolicy supported by drawImage alpha/no-tintcall;notfullJavaAXDP loading/rendererparity.",
+  "SDKEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "sdk": "10.0.403",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "CairoTool": "pdftocairo25.03.0 actualversionqueried171",
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "GUIOrBrowserTested": false,
+  "PDFUATested": false,
+  "wideInteroperabilityTested": false,
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "push": false,
+  "deployment": false,
+  "bindings": {
+    "README.md": "fcda155b013dd8ff5a8edcf2eef7faa241b453112e5e78fb9799f5d90d94295e",
+    "docs/AXIAL-PARAMETERS.md": "c9d4bf473f7d8449894a9ed3d559e0349fb2a37ba3fd828933d5176df1685ec8",
+    "docs/IMAGE-INHERITED-FILL.md": "947ed283ac8c01421e95cb865bc302146530050097e37a74d8344c1ee062086b",
+    "docs/MIGRATION.md": "e2279a3b67702ddc72e463aa890c0b30004e29a389057e60de1c497413db7cc3",
+    "docs/inventory/migration-status.json": "1222c9f5b8941a922698b5962afccfb06651e03d3722909a5cdee183dcc9e0c4",
+    "samples/documents/image-inherited-fill/README.md": "852ba8d6d49b94149d58e6672550bdea6310747a575c34943d05f6649483b4f4",
+    "samples/documents/image-inherited-fill/control.ofd": "e553f37322d3e12b52300d5a26f7b9122ecf0b05eec8893966d18cca96d649ed",
+    "samples/documents/image-inherited-fill/native-1.png": "4ab91f8daf458aa4b735be3dd11d7a3eb009ecc7dab6ce9b294a4dde770b2966",
+    "samples/documents/image-inherited-fill/page-1.svg": "7e10b23f01acc23272e1cdc8a0626db6017890cd01fbbf0012bfd8f04dc7290e",
+    "samples/documents/image-inherited-fill/source.ofd": "6257f0c04fb07ae550c679c102c75cd40bdee918cb5aacea8a0310012b016173",
+    "samples/documents/image-inherited-fill/source.pdf": "67b1addb9bd12e421881583c5e41602b1b65046766b4bc7aa08e86befaaa8803",
+    "scripts/acceptance_image_inherited.py": "14be89e56aaa434cf59f3cd320b28c952e0dd85e420a8071b1a09f14e2e8ef56",
+    "src/Ofdrw.Reader/ResourceCatalog.cs": "13e02fc49d53d56ad4f04cfbba8b1e075daa6ac9a00ce2b658f1cdc9d260130f",
+    "tests/Ofdrw.Tests/AxialParameterTests.cs": "5a2235f8f1e7e77c3d10772ffe175c57ef1878b63020e797603c44db195a31ee",
+    "tests/Ofdrw.Tests/ImageInheritedPaintTests.cs": "ae422096135eb80d3c7fee6c8a2527fce23c357a1d3b4ac2cb0482972d8805d3",
+    "tests/Ofdrw.Tests/Program.cs": "8a82714db55c42e8a023827f59edb9703816a90a76ec59418f235beeb1848332"
+  }
+}

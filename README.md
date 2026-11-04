@@ -4,6 +4,8 @@
 
 SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md)，保持填充裁剪和完整描边；严格对照的1/1/2通道差异仍未通过。
 
+[渐变图层中的图片](docs/IMAGE-INHERITED-FILL.md)已修正误拒绝：图片验证继承画笔而不使用其填充色，保留像素和自身Alpha，不代表新增图片渐变着色。
+
 轴向渐变另支持[可复用DrawParam填充继承](docs/AXIAL-PARAMETERS.md)，保持整字段覆盖、作用域和精确Alpha，不扩展为所有渐变或全视觉通过。
 
 读取与转换另支持[页面/模板资源中的嵌套矢量](docs/PAGE-VECTOR-RESOURCES.md)，含中文字体、图片和编辑合并；这是有界作用域能力，非Java页面资源加载等价。

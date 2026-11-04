@@ -30,6 +30,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Reusable axial parameters](AXIAL-PARAMETERS.md) add Direct RGB8 Path FillColor through DrawParam/Relative, layer and Composite inheritance, page scopes and merged stop-CS rebinding. Only selected axial consumers are added; legacy solid queries still refuse. Complex Fields XML copies are charged separately before raw/effective parsing, with unchanged wire return costs and upper limits. Chinese source/inline-control workflows pass; old strict visual gates remain inherited. No mapping/module promotion.
 
+[Images under inherited fill](IMAGE-INHERITED-FILL.md) fix ImageObject misclassification under valid axial parameters. Selected inherited declarations/references still validate, while images retain intrinsic pixels/object Alpha and no fill shader. Basic-image output and unsupported Text/inline/radial/pattern boundaries remain. Selected source/basic-control equivalence passes; old strict visual gates remain inherited. No mapping/module promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

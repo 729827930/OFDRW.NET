@@ -122,9 +122,14 @@ public sealed class ResourceCatalog
             if(color==null)return missing;var cs=color.ColorSpace??defaultColorSpace;
             if(!color.IsBasic&&fill&&allowAxial)
             {
-                if(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor)&&!color.HasAxialShading)throw new NotSupportedException("Non-solid paint requires supported Path fill; inherited paints support Direct axial only.");
+                var unusedImageFill=graphic.Kind=="ImageObject"&&color.HasAxialShading&&!ReferenceEquals(color,declared.FillColor);
+                if(!unusedImageFill&&(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor)&&!color.HasAxialShading))throw new NotSupportedException("Non-solid paint requires supported Path fill; inherited paints support Direct axial only.");
                 if(color.ColorSpace is{}outer)Rgb8(GetColorSpace(outer));
                 Rgba Endpoint(OfdColor stop){var stopCs=stop.ColorSpace??defaultColorSpace;var space=stopCs is{}sid?GetColorSpace(sid):DefaultRgb;Rgb8(space);return stop.Resolve(space);}
+                // Images use decoded pixels and object Alpha, not a pen fill.
+                // Validate the inherited axial declaration/references, but do not
+                // compile a shader or let its color Alpha affect image opacity.
+                if(unusedImageFill){foreach(var stop in color.ReadAxial().Stops)_=Endpoint(stop.Color);return missing;}
                 if(color.HasTilingPattern){var m=declared.Transform??AffineMatrix.Identity;var det=m.A*m.D-m.B*m.C;if(!double.IsFinite(det)||Math.Abs(det)<1e-12)throw new NotSupportedException("Pattern requires a stable invertible object CTM even when hidden.");var definition=color.ReadPattern();pattern=new(definition,Endpoint(definition.Ink));}
                 else if(color.HasRadialShading){var definition=color.ReadRadial();radial=definition.Stops.Count==2?new(definition.Center,definition.StartRadius,definition.EndRadius,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Center,definition.StartRadius,definition.EndRadius,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
                 else{var definition=color.ReadAxial();axial=definition.Stops.Count==2?new(definition.Start,definition.End,Endpoint(definition.First),Endpoint(definition.Last),definition.Extend):new(definition.Start,definition.End,new ResolvedColorRamp(definition.Stops.Select(s=>new ResolvedGradientStop(s.Position,Endpoint(s.Color)))),definition.Extend);}
