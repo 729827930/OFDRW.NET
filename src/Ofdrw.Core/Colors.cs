@@ -53,6 +53,11 @@ public sealed class ColorSpaceDefinition
 public sealed class OfdColor
 {
     private readonly XElement? complex;
+    // Metadata belongs to this immutable XML snapshot, never a resource scope.
+    // Retain parsed geometry (or its error) once; endpoints still resolve their
+    // ColorSpace references at each reader/scene use. Basic colors allocate none.
+    private readonly Lazy<AxialShading>? axialMetadata;
+    private readonly Lazy<RadialShading>? radialMetadata;
     public bool IsBasic => complex is null;
     public IReadOnlyList<int>? Values { get; }
     public int? Index { get; }
@@ -75,9 +80,11 @@ public sealed class OfdColor
     }
     private OfdColor(XElement element)
     {
-        complex = new(element);
+        var snapshot = new XElement(element); complex = snapshot;
         Alpha = element.Attribute("Alpha") is { } alpha ? byte.Parse(alpha.Value, CultureInfo.InvariantCulture) : (byte)255;
         ColorSpace = element.Attribute("ColorSpace") is { } space ? OfdId.Parse(space.Value) : null;
+        axialMetadata = new(() => AxialShading.ParseColor(snapshot), LazyThreadSafetyMode.ExecutionAndPublication);
+        radialMetadata = new(() => RadialShading.ParseColor(snapshot), LazyThreadSafetyMode.ExecutionAndPublication);
     }
     /// <summary>Presence of a declared axial node; ReadAxial validates its bounded structure.</summary>
     public bool HasAxialShading=>complex?.Element(OfdXml.Namespace+"AxialShd")!=null;
@@ -91,8 +98,8 @@ public sealed class OfdColor
     public static OfdColor FromPattern(TilingPattern pattern,byte alpha=255)
     {ArgumentNullException.ThrowIfNull(pattern);return new OfdColor(OfdXml.Element("FillColor",new XAttribute("Alpha",alpha),pattern.ToXml()));}
     public TilingPattern ReadPattern()=>complex!=null?TilingPattern.ParseColor(complex):throw new NotSupportedException("This color is basic, not a tiling pattern.");
-    public RadialShading ReadRadial()=>complex!=null?RadialShading.ParseColor(complex):throw new NotSupportedException("This color is basic, not radial paint.");
-    public AxialShading ReadAxial()=>complex!=null?AxialShading.ParseColor(complex):throw new NotSupportedException("This color is basic, not axial paint.");
+    public RadialShading ReadRadial()=>complex!=null?radialMetadata!.Value:throw new NotSupportedException("This color is basic, not radial paint.");
+    public AxialShading ReadAxial()=>complex!=null?axialMetadata!.Value:throw new NotSupportedException("This color is basic, not axial paint.");
     internal static int[] ParseChannels(string text)
     {
         // Every supported device space has at most four channels; do not split an
