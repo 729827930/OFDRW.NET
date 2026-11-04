@@ -65,3 +65,6 @@ Windows/macOS、GUI、PDF/UA、广泛互操作未验范围不变；本地链不�
 在不超过像素预算时做 16 像素/mm 零差内点控制。核对原文档 SHA 不变、视口
 前后文字 Boundary、X/Y/DeltaX、字号、颜色和字体字节不变。这些局部控制不
 替代原全页失败，也不代表整页视觉验收通过。
+
+
+Increment154 update: bounded positioned `FlowSpan.Underline` is now supported with exact frame/stroke validation; the earlier blanket refusal is superseded, not the other precision/geometry or historical visual restrictions. See [POSITIONED-UNDERLINES.md](POSITIONED-UNDERLINES.md).

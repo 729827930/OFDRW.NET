@@ -287,11 +287,11 @@ public sealed partial class FlowDocument
             }
             return lines;
         }
-        private FlowLine DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null,bool recordBody=true)
+        private FlowLine DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null,bool recordBody=true,Box? decorationFrame=null)
         {
             if(++emittedLines>owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
-            if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift);
+            if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift,decorationFrame);
             else if(line.Text.Length>0)
             {
                 TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color));

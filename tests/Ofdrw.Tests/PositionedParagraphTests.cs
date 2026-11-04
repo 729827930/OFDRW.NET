@@ -11,7 +11,7 @@ internal static class PositionedParagraphTests
         ("Positioned paragraph wraps in absolute frame and never advances surrounding body flow",Placement),
         ("Positioned paragraphs follow explicit page breaks and remain on exactly full active body page",Pages),
         ("Positioned rich spans preserve colour shared baseline placeholders integrity and independent snapshots",Rich),
-        ("Positioned overflow unimplemented decorations geometry and pagination controls refuse explicitly",Refusals),
+        ("Positioned overflow invalid decoration geometry and pagination controls refuse explicitly",Refusals),
         ("Positioned paragraphs share source glyph line output work limits and original result contracts",Bounds),
         ("Positioned text actual glyphs survive native PDF rotation duplication and merge",Output)
     ];
@@ -52,7 +52,7 @@ internal static class PositionedParagraphTests
     {
         var d=Flow();foreach(var frame in new[]{new Box(-1,0,10,10),new Box(0,-1,10,10),new Box(75,0,10,10),new Box(0,55,10,10)})Refuse<NotSupportedException>(()=>d.AddPositionedParagraph("A",Placed(),frame));
         foreach(var style in new[]{Placed()with{KeepTogether=false},Placed()with{After=1},Placed()with{Before=1},Placed()with{OrphanLines=2},Placed()with{WidowLines=2}})Refuse<NotSupportedException>(()=>d.AddPositionedParagraph("A",style,new(0,0,10,10)));
-        Refuse<NotSupportedException>(()=>d.AddPositionedRichParagraph([new("A"){Underline=new()}],Placed(),new(0,0,20,20)));
+        Refuse<ArgumentOutOfRangeException>(()=>d.AddPositionedRichParagraph([new("A"){Underline=new(Width:-1)}],Placed(),new(0,0,20,20)));
         Refuse<NotSupportedException>(()=>d.AddPositionedParagraph("A",Placed(),new(1e-30,0,20,20)));
         Refuse<NotSupportedException>(()=>d.AddPositionedParagraph("A",Placed()with{FirstLineIndent=1e-30},new(0,0,20,20)));
         Refuse<NotSupportedException>(()=>Flow(page:new(20,60,1,1,1,1)).AddPositionedParagraph("A",Placed(),new(1e-28,0,20,10)));

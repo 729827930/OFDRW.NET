@@ -144,3 +144,6 @@ Increment112 extends the existing bounded VirtualContainer Partial mapping with 
 
 
 Increment153: [PNG grayscale tRNS causal diagnosis and explicit RGBA8 import](PNG-NORMALIZATION.md). Correct decoder unchanged; original five tool zero-difference failures retained. Explicit opt-in adapter, default source bytes/ID preserved; no mapping promotion. 14 modules0Complete/9Partial/5Pending;570main-source mappings0Complete/208Partial/362Pending, not feature completion.
+
+
+Increment154: [explicit-frame positioned rich underlines](POSITIONED-UNDERLINES.md), exact separate wire translation/stroke enclosure and existing budgets; ordinary flow/default output retained. Unrepresentable multiline control remains Unsupported. No mapping promotion or full visual/API parity;14modules0Complete/9Partial/5Pending and570source mappings0Complete/208Partial/362Pending.

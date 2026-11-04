@@ -1,0 +1,188 @@
+{
+  "page": {
+    "width": 80,
+    "height": 50,
+    "left": 8,
+    "top": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "info": {
+    "docId": "positioned-underline154",
+    "title": "中文定位表单",
+    "creationDate": "2026-11-04"
+  },
+  "paragraphs": [
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "中文"
+        }
+      ]
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "after": 0,
+        "keepTogether": true,
+        "alignment": 0
+      },
+      "position": {
+        "x": 2,
+        "y": 0,
+        "width": 70,
+        "height": 8
+      },
+      "spans": [
+        {
+          "text": "中文",
+          "color": [
+            20,
+            100,
+            220
+          ],
+          "letterSpacing": 0.25,
+          "underline": {
+            "offset": 1.2,
+            "width": 0.4
+          }
+        },
+        {
+          "text": "",
+          "placeholderWidth": 3
+        },
+        {
+          "text": "OFD",
+          "size": 3,
+          "color": [
+            20,
+            130,
+            50
+          ],
+          "underline": {
+            "offset": 0.6,
+            "width": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "测试"
+        }
+      ]
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "after": 0,
+        "keepTogether": true,
+        "alignment": 0
+      },
+      "position": {
+        "x": 4,
+        "y": 42,
+        "width": 70,
+        "height": 8
+      },
+      "spans": [
+        {
+          "text": "中文测试",
+          "color": [
+            220,
+            30,
+            40
+          ],
+          "underline": {
+            "offset": 0.8,
+            "width": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 3,
+        "after": 0
+      },
+      "spans": [
+        {
+          "text": "OFD"
+        }
+      ],
+      "pageBreakBefore": true
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 5,
+        "after": 0,
+        "keepTogether": true,
+        "alignment": 1
+      },
+      "position": {
+        "x": 8,
+        "y": 10,
+        "width": 64,
+        "height": 30
+      },
+      "spans": [
+        {
+          "text": "中文测试中文\nOFD",
+          "color": [
+            130,
+            50,
+            190
+          ],
+          "underline": {
+            "offset": 1.2,
+            "width": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": {
+        "font": 1,
+        "size": 4,
+        "after": 0,
+        "keepTogether": true,
+        "alignment": 2
+      },
+      "position": {
+        "x": 2,
+        "y": 42,
+        "width": 76,
+        "height": 8
+      },
+      "spans": [
+        {
+          "text": "中文",
+          "color": [
+            160,
+            100,
+            20
+          ],
+          "underline": {
+            "offset": -0.5,
+            "width": 0.001
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -61,21 +61,21 @@ public sealed partial class FlowDocument
         Add(new PositionedParagraph(text.Replace("\r\n","\n",StringComparison.Ordinal).Replace('\r','\n'),null,style,frame));textUnits+=text.Length;return this;
     }
     /// <summary>Same fixed content box for immutable styled spans, sharing existing
-    /// baseline, integrity, placeholder and explicit-font rules. Underlines refuse
-    /// here until their existing body-relative enclosure supports this new frame.</summary>
+    /// baseline, integrity, placeholder and explicit-font rules. Underline paths and
+    /// their complete stroke/clip bounds must fit this exact serialized frame.</summary>
     public FlowDocument AddPositionedRichParagraph(IReadOnlyList<FlowSpan> spans,ParagraphStyle style,Box content)
     {
         var frame=PositionedBox(style,content);ArgumentNullException.ThrowIfNull(spans);
         if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Positioned paragraph block bound exceeded.");
         var nextText=textUnits;var nextSpans=spanCount;var copied=SnapshotSpans(spans,style,ref nextText,ref nextSpans);
-        if(copied.Any(s=>s.Style.Underline!=null))throw new NotSupportedException("Positioned rich paragraphs do not support underline decorations yet.");
         Add(new PositionedParagraph("",copied,style,frame));textUnits=nextText;spanCount=nextSpans;return this;
     }
     private sealed partial class Engine
     {
         private readonly List<FlowPositionedTrace> positioned=[];
-        private void ValidatePositionedLine(Line line,ParagraphStyle style,double room)
+        private void ValidatePositionedLine(Line line,ParagraphStyle style,Box boundary,Box frame)
         {
+            var room=boundary.Width;
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
             var width=PositionedNumber(room);var baseline=PositionedNumber(line.Baseline);var height=PositionedNumber(line.Height);
             if(baseline<0||baseline>height)throw new NotSupportedException("Positioned serialized baseline exceeds its line box.");
@@ -111,6 +111,9 @@ public sealed partial class FlowDocument
                     Run(run.Text,run.Style.Font,run.Style.Size,offset+line.Shift+run.Offset,run.Advances);
             }
             else Run(line.Text,style.Font,style.Size,offset+line.Shift,null);
+            if(line.Runs is{}decorated)
+                foreach(var run in decorated)if(run.Style.Underline!=null&&run.Width>0)
+                {Charge(16);_=UnderlineGeometry(run,line,boundary,UnderlineStart(run,boundary,offset+line.Shift,frame),frame);}
         }
         private void DrawPositionedParagraph(PositionedParagraph paragraph,int block)
         {
@@ -132,11 +135,11 @@ public sealed partial class FlowDocument
                 if(PositionedNumber(x)<PositionedNumber(frame.X)||PositionFixed(PositionedNumber(x))+PositionFixed(PositionedNumber(room))>PositionFixed(PositionedNumber(frame.X))+PositionFixed(PositionedNumber(frame.Width))||
                     PositionedNumber(yy)<PositionedNumber(frame.Y)||PositionFixed(PositionedNumber(yy))+PositionFixed(PositionedNumber(lines[n].Height))>PositionFixed(PositionedNumber(frame.Y))+PositionFixed(PositionedNumber(frame.Height)))
                     throw new NotSupportedException("Positioned serialized line box exceeds its exact content rectangle.");
-                ValidatePositionedLine(lines[n],style,room);plans.Add((lines[n],x,yy,room));
+                ValidatePositionedLine(lines[n],style,new(x,yy,room,lines[n].Height),frame);plans.Add((lines[n],x,yy,room));
                 top=PositionAdd(top,PositionedNumber(lines[n].Height));
             }
             if(pages==0||pageBreakPending)NewPage();
-            foreach(var plan in plans)DrawLine(plan.Line,style,plan.X,plan.Top,plan.Room,block);
+            foreach(var plan in plans)DrawLine(plan.Line,style,plan.X,plan.Top,plan.Room,block,decorationFrame:frame);
             positioned.Add(new(pages,block,frame,lines.Count));
             // Deliberately leave body y unchanged; block order controls paint order.
         }

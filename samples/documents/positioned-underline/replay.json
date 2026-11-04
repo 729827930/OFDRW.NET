@@ -1,0 +1,36 @@
+{
+  "origin": "Owned MIT sample with existing OFL test font; no external document input",
+  "files": [
+    {
+      "path": "form.json",
+      "bytes": 3156,
+      "sha256": "b34f449693561db3768fe1be61643e1b78bd2648f9e3c1c4ed03fee90de714f4"
+    },
+    {
+      "path": "form.ofd",
+      "bytes": 50880,
+      "sha256": "7f4d1f6084e74a9772ec14f91de4cec04ab73005a97def8b54b54c3cb56bf963"
+    },
+    {
+      "path": "form.pdf",
+      "bytes": 28888,
+      "sha256": "bbe6b9ed82b4530e83d30a53ef4f9663e38c61bf5286b66cab8c8800b2159fd6"
+    },
+    {
+      "path": "native-1.png",
+      "bytes": 16082,
+      "sha256": "f72423f21be2457fe9b7eafcf2aeb0879ba3cb107c1fc6a057c6ace2413dc01c"
+    },
+    {
+      "path": "native-2.png",
+      "bytes": 16514,
+      "sha256": "82b4658160f408daa553131298ad8067fdb3c66649ac27b63e9a22358fb29cd7"
+    },
+    {
+      "path": "retained-four-mm-multiline.json",
+      "bytes": 3156,
+      "sha256": "38262ad6e6cfb5e5477d0556f184f081f86f0d3ddd2ffc5f7a45433d8bd76d4c"
+    }
+  ],
+  "retainedFourMmMultilineInputStillUnsupported": true
+}

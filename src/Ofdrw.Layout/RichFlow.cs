@@ -83,7 +83,41 @@ public sealed partial class FlowDocument
         }
         private static GraphicStyle? ColorStyle(Rgba? color)=>color is{}c?new(FillColor:new OfdColor([c.Red,c.Green,c.Blue],alpha:c.Alpha)):null;
         private void TextObjectBudget(){if(++textObjects>owner.limits.MaxTextObjects)throw new InvalidDataException("Flow emitted text-object budget exceeded.");Charge(1);}
-        private void DrawRuns(IReadOnlyList<RichRun> runs,Line line,Box boundary,double origin)
+        private static double UnderlineStart(RichRun run,Box boundary,double origin,Box? decorationFrame)
+        {
+            // Positioned paths retain the separately serialized TextCode X as a local
+            // translation. Do not collapse Boundary.X+TextCode.X into another double.
+            var startX=decorationFrame is null?boundary.X+origin+run.Offset:origin+run.Offset;
+            if(run.Width*run.Width==0||startX+run.Width<=startX)throw new NotSupportedException("Flow underline advance cannot be represented at its output origin.");
+            return startX;
+        }
+        private (double BoundaryX,double BoundaryWidth,double? TranslationX,double? TranslationY,double Y,double Thickness,double ClipHeight,Rgba Color) UnderlineGeometry(RichRun run,Line line,Box boundary,double startX,Box? decorationFrame)
+        {
+            var u=run.Style.Underline!;
+            var thickness=u.Width==0?run.Style.Size*.05:u.Width;var yy=line.Baseline+u.Offset;
+            var clipHeight=UnderlineHeight(yy,thickness,boundary.Height);
+            if(decorationFrame is{}frame)
+            {
+                // Compare the actual separately serialized path/Boundary spellings. Twice the
+                // fixed integer coordinates keep half-width exact without decimal division.
+                var fx=PositionFixed(PositionedNumber(frame.X));var fy=PositionFixed(PositionedNumber(frame.Y));
+                var fw=PositionFixed(PositionedNumber(frame.Width));var fh=PositionFixed(PositionedNumber(frame.Height));
+                var bx=PositionFixed(PositionedNumber(boundary.X));var by=PositionFixed(PositionedNumber(boundary.Y));
+                var bw=PositionFixed(PositionedNumber(boundary.Width));var bh=PositionFixed(PositionedNumber(clipHeight));
+                var tx=PositionFixed(PositionedNumber(startX));var advance=PositionFixed(PositionedNumber(run.Width));
+                var cy=PositionFixed(PositionedNumber(line.Baseline))+PositionFixed(PositionedNumber(u.Offset));var stroke=PositionFixed(PositionedNumber(thickness));
+                for(var step=0;2*cy+stroke>2*bh;step++)
+                {
+                    if(step==8)throw new NotSupportedException("Positioned underline bottom cannot retain its exact wire enclosure.");
+                    Charge(1);clipHeight=Math.BitIncrement(clipHeight);bh=PositionFixed(PositionedNumber(clipHeight));
+                }
+                if(bx<fx||by<fy||bx+bw>fx+fw||by+bh>fy+fh||tx<0||tx+advance>bw||2*cy-stroke<0||2*cy+stroke>2*bh)
+                    throw new NotSupportedException($"Positioned underline exceeds its exact serialized content or stroke boundary: localX={OfdXml.Number(startX)}, advance={OfdXml.Number(run.Width)}, boundary={new Box(boundary.X,boundary.Y,boundary.Width,clipHeight)}, frame={frame}, Y={OfdXml.Number(yy)}, width={OfdXml.Number(thickness)}.");
+            }
+            else if(clipHeight>height||boundary.Y+clipHeight>bottom)throw new NotSupportedException("Flow underline exceeds the fresh page/body after exact boundary enclosure.");
+            return(decorationFrame is null?startX:boundary.X,decorationFrame is null?run.Width:boundary.Width,decorationFrame is null?null:startX,decorationFrame is null?null:u.Offset,decorationFrame is null?yy:line.Baseline,thickness,clipHeight,run.Style.Color??new Rgba(0,0,0));
+        }
+        private void DrawRuns(IReadOnlyList<RichRun> runs,Line line,Box boundary,double origin,Box? decorationFrame)
         {
             foreach(var run in runs)
             {
@@ -92,15 +126,12 @@ public sealed partial class FlowDocument
                     x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
                 if(run.Style.Underline is{}u&&run.Width>0)
                 {
-                    var startX=boundary.X+origin+run.Offset;
-                    if(run.Width*run.Width==0||startX+run.Width<=startX)throw new NotSupportedException("Flow underline advance cannot be represented at its output origin.");
+                    var startX=UnderlineStart(run,boundary,origin,decorationFrame);
                     if(++decorations>owner.limits.MaxDecorations)throw new InvalidDataException("Flow emitted decoration count budget exceeded.");Charge(16);
-                    var thickness=u.Width==0?run.Style.Size*.05:u.Width;var color=run.Style.Color??new Rgba(0,0,0);var yy=line.Baseline+u.Offset;
-                    var clipHeight=UnderlineHeight(yy,thickness,boundary.Height);
-                    if(clipHeight>height||boundary.Y+clipHeight>bottom)throw new NotSupportedException("Flow underline exceeds the fresh page/body after exact boundary enclosure.");
-                    var path=new PathData([new("M",0,yy),new("L",run.Width,yy)]);
-                    current.AddPath(path,new Box(startX,boundary.Y,run.Width,clipHeight),stroke:true,fill:false,
-                        style:new(LineWidth:thickness,StrokeColor:new OfdColor([color.Red,color.Green,color.Blue],alpha:color.Alpha)){Cap="Butt"});
+                    var geometry=UnderlineGeometry(run,line,boundary,startX,decorationFrame);var color=geometry.Color;
+                    var path=new PathData([new("M",0,geometry.Y),new("L",run.Width,geometry.Y)]);
+                    current.AddPath(path,new Box(geometry.BoundaryX,boundary.Y,geometry.BoundaryWidth,geometry.ClipHeight),stroke:true,fill:false,
+                        style:new(Transform:geometry.TranslationX is{}tx?new AffineMatrix(1,0,0,1,tx,geometry.TranslationY!.Value):null,LineWidth:geometry.Thickness,StrokeColor:new OfdColor([color.Red,color.Green,color.Blue],alpha:color.Alpha)){Cap="Butt"});
                 }
             }
         }
