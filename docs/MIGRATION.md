@@ -1,10 +1,12 @@
 # Current migration status
 
-Current inventory after bounded [OFDEntries declarations and file-set inspection](ENTRY-MANIFEST.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are211 Partial/359 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Entry file-set inspection always remains NOT_VERIFIED; the crypto module is not promoted. Earlier increment counts below are historical snapshots.
+Current inventory after bounded [explicit glyph batches](GLYPH-BATCHES.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are212 Partial/358 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. The selected global-offset mapping behavior promotes CGTransformMap from Pending to Partial; its raw lookup/duplicate semantics and full renderer parity remain different. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Entry file-set inspection always remains NOT_VERIFIED; the crypto module is not promoted. Earlier increment counts below are historical snapshots.
 
 New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends existing Partial OFDDoc/Attachment behavior mappings without promoting another file or module. Actual bounded capabilities, errors and managed differences are documented; these counts are unchanged.
 
 [Final page-count margin text](TOTAL-PAGE-TEXT.md) now supports `{pages}` after one body pagination pass using bounded Background templates. This extends the already Partial VPageHandler/OFDDoc adaptations without claiming complete callback/layout parity; inventory counts stay unchanged.
+
+[Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. General many-to-many shaping and legacy count-changing cluster positioning parity remain unfinished; all old visual gates remain unchanged.
 
 # Migration scope and roadmap
 

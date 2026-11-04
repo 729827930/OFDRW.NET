@@ -76,21 +76,14 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
             foreach(var(i,rune)in runes.Select((r,i)=>(i,r))){var offset=all.Length;all.Append(rune.ToString());scalars.Add((rune,offset,rune.Utf16SequenceLength,x,y));if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
         }
-        var maps=new Dictionary<int,(int Length,ushort Id)>();
-        foreach(var cg in xml.Elements(OfdXml.Namespace+"CGTransform"))
-        {
-            PdfExporter.Check(cg,"CodePosition CodeCount GlyphCount","Glyphs");var start=(int)cg.Attribute("CodePosition")!;var length=(int?)cg.Attribute("CodeCount")??1;var count=(int?)cg.Attribute("GlyphCount")??1;
-            if(count!=1)throw new NotSupportedException("PDF many-glyph CGTransform clusters are unsupported.");
-            if(start<0||length<1||(long)start+length>all.Length||cg.Elements(OfdXml.Namespace+"Glyphs").Count()!=1||!ushort.TryParse(cg.RequiredText("Glyphs"),out var gid)||gid>=font.GlyphCount||!maps.TryAdd(start,(length,gid)))throw new InvalidDataException("Invalid PDF CGTransform range/glyph.");
-            PdfExporter.Check(cg.Element(OfdXml.Namespace+"Glyphs")!,"","");
-        }
+        var maps=TextGlyphMappings.Read(xml,font.GlyphCount,charge);
         var used=new HashSet<int>();var glyphs=new List<PdfPlacedGlyph>();var text=all.ToString();
         for(var i=0;i<scalars.Count;i++)
         {
             var scalar=scalars[i];var gid=font.GetGlyphId(scalar.Rune.Value);var length=scalar.Length;
             if(maps.TryGetValue(scalar.Start,out var map))
             {
-                used.Add(scalar.Start);gid=map.Id;length=map.Length;var end=scalar.Start+length;
+                used.Add(scalar.Start);gid=map.Glyph;length=map.Length;var end=scalar.Start+length;
                 while(i+1<scalars.Count&&scalars[i+1].Start<end){if(maps.ContainsKey(scalars[i+1].Start))throw new InvalidDataException("Overlapping PDF CGTransforms.");i++;}
                 if(scalars[i].Start+scalars[i].Length!=end)throw new InvalidDataException("PDF CGTransform splits a Unicode scalar.");
             }

@@ -6329,10 +6329,12 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Writer/FixedDocumentBuilder.cs",
-      "notes": "AddShapedText emits zero-based UTF-16 cluster CodePosition/CodeCount and one actual glyph per cluster. Renderer validates/uses this selected mapping and preserves original text. Many-glyph/complex mapping and full upstream typed API remain pending.",
+      "target": "src/Ofdrw.Core/GlyphTransforms.cs; src/Ofdrw.Writer/GlyphTransforms.cs; src/Ofdrw.Converter/PdfText.cs; src/Ofdrw.Graphics/PageRasterizer.cs",
+      "notes": "Existing single-glyph cluster behavior plus bounded BMP equal-count2..256glyph batches within one explicitly positioned TextCode. Immutable declaration read/write, strict Unicode/global-offset/font/overlap/work validation and atomic writer replacement/clear; native/PDF/SVG and template/Composite/block/edit/merge. Batch TextObject refuses CRLF and count-changing maps; no general shaping/Java output-ordinal positioning/full mutable API parity. Legacy selected count-changing positions remain source-scalar based. docs/GLYPH-BATCHES.md.",
       "target_symbols": [
-        "FixedPageBuilder"
+        "OfdGlyphTransform",
+        "TextGlyphMappings.Read",
+        "SetLastTextGlyphTransforms"
       ],
       "evidence": [
         {
@@ -6342,9 +6344,31 @@
             "BadText",
             "Utf16Clusters"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/GlyphBatchTests.cs",
+          "test_functions": [
+            "Models",
+            "Mapping",
+            "Refusals",
+            "Legacy",
+            "Budgets",
+            "Setter",
+            "Native",
+            "Scopes"
+          ]
+        },
+        {
+          "path": "tests/reference/GlyphBatchOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_glyph_batches.py"
+        },
+        {
+          "path": "docs/GLYPH-BATCHES.md"
         }
       ],
-      "evidence_scope": "Selected writer/renderer adaptation, explicit scalar-boundary validation; UTF-16 is documented in INCREMENT-04.md. Not full supplementary or Java converter parity."
+      "evidence_scope": "Pinned original wire/model/default and lookup probes plus actual bounded renderer/writer behavior. BMP one-to-one batches only; no complete Java class, general glyph positioning or module parity. Original missing-CodePosition getter exception and duplicate-last-wins behavior are retained as differences."
     },
     {
       "module": "ofdrw-core",
@@ -13742,9 +13766,36 @@
           "name": "CGTransformMap"
         }
       ],
-      "status": "Pending",
-      "target": null,
-      "notes": "No upstream class/API parity claimed."
+      "status": "Partial",
+      "target": "src/Ofdrw.Core/GlyphTransforms.cs; src/Ofdrw.Converter/PdfText.cs; src/Ofdrw.Graphics/PageRasterizer.cs",
+      "notes": "Actual global UTF16-offset mapping consumed by native/PDF/SVG, preserving raw CGTransform wire nodes through editing/merge. Legacy one-glyph clusters and bounded BMP equal-count batches, strict scalar/font/count/overlap/budget validation. Rendering-only flat plan deliberately differs from original raw get-at-start and duplicate-last-wins semantics; missing position refuses. Batch mixtures with count changes/CRLF/cross-TextCode/supplementary text refuse. Not mutable/raw-map API or general Java glyph ordinal positioning parity.",
+      "target_symbols": [
+        "TextGlyphMappings.Read",
+        "GlyphSubstitution"
+      ],
+      "evidence": [
+        {
+          "path": "tests/Ofdrw.Tests/GlyphBatchTests.cs",
+          "test_functions": [
+            "Mapping",
+            "Refusals",
+            "Legacy",
+            "Budgets",
+            "Native",
+            "Scopes"
+          ]
+        },
+        {
+          "path": "tests/reference/GlyphBatchOracle.java"
+        },
+        {
+          "path": "scripts/acceptance_glyph_batches.py"
+        },
+        {
+          "path": "docs/GLYPH-BATCHES.md"
+        }
+      ],
+      "evidence_scope": "Promoted only selected working global-offset renderer mapping. Direct-compiled pinned Java wire/lookup evidence, FontTools glyph IDs, nominal native/PDF/SVG controls, independent PDF source Unicode extraction and actual edit/merge. No complete source/module or all Java behavior claim."
     },
     {
       "module": "ofdrw-converter",

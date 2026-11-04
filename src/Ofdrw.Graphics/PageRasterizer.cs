@@ -356,14 +356,7 @@ public static class PageRasterizer
                 var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
                 for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
             }
-            var maps=new Dictionary<int,(int Length,ushort Glyph)>();
-            foreach(var cg in xml.Elements(OfdXml.Namespace+"CGTransform"))
-            {
-                Check(cg,"CodePosition CodeCount GlyphCount","Glyphs");var start=int.Parse(cg.RequireAttribute("CodePosition"),System.Globalization.CultureInfo.InvariantCulture);var length=(int?)cg.Attribute("CodeCount")??1;var count=(int?)cg.Attribute("GlyphCount")??1;
-                if(count!=1)throw new NotSupportedException("Drawing many-glyph CGTransforms is unsupported.");
-                if(start<0||length<=0||(long)start+length>offset||cg.Elements(OfdXml.Namespace+"Glyphs").Count()!=1||!ushort.TryParse(cg.RequiredText("Glyphs"),out var mapped)||mapped>=font.GlyphCount||!maps.TryAdd(start,(length,mapped)))throw new InvalidDataException("Invalid CGTransform range/glyph.");
-                Check(cg.Element(OfdXml.Namespace+"Glyphs")!,"","");
-            }
+            var maps=TextGlyphMappings.Read(xml,font.GlyphCount,Charge);
             var used=new HashSet<int>();
             for(var i=0;i<glyphs.Count;i++)
             {

@@ -217,7 +217,7 @@ public sealed partial class FixedDocumentBuilder
     public void Write(string path, bool overwrite = false) => BuildPackage().Write(path, overwrite);
 }
 
-public sealed class FixedPageBuilder
+public sealed partial class FixedPageBuilder
 {
     private readonly FixedDocumentBuilder document;
     private readonly OfdId layerId;
@@ -441,7 +441,7 @@ public sealed class FixedPageBuilder
 }
 
 /// <summary>Document-owned builder for an ID-bearing, bounded transparent PageBlock.</summary>
-public sealed class FixedBlockBuilder
+public sealed partial class FixedBlockBuilder
 {
     private readonly FixedPageBuilder page;
     public OfdId Id { get; }
@@ -472,7 +472,7 @@ public sealed class FixedBlockBuilder
 }
 
 /// <summary>Document-owned bounded vector content. Children use nominal millimetre coordinates.</summary>
-public sealed class FixedCompositeBuilder
+public sealed partial class FixedCompositeBuilder
 {
     private readonly FixedPageBuilder page;
     private int count,blocks;
