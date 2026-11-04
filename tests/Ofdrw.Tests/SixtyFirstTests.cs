@@ -18,7 +18,7 @@ internal static class SixtyFirstTests
         ("BMP24 DWORD padding and either row order decode into exact opaque top-down RGB",Rows),
         ("BMP32 BI_RGB reserved X bytes cannot become alpha",Bgrx),
         ("BMP header dimensions extents image size and reserved fields reject malformed bytes",Malformed),
-        ("BMP palettes masks profiles compressed indexed and alternate headers explicitly refuse",Unsupported),
+        ("BMP direct-color optimization palettes masks compressed modes and alternate headers refuse",Unsupported),
         ("BMP input pixel work limits precede allocation and do not mutate caller bytes",Budgets),
         ("BMP builder registration snapshots and failures leave resource identity unchanged",Registration),
         ("BMP page and mixed cell flow retain decoded source pixels and caller snapshots",Flow),
