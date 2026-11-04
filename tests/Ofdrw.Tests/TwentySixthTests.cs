@@ -19,7 +19,7 @@ internal static class TwentySixthTests
         ("page rotation maps XYZ world coordinates and preserves zoom and named references",Rotate),
         ("body object transforms leave document navigation coordinates fixed",Objects),
         ("base document navigation cannot silently vanish after all base pages are deleted",Registry),
-        ("navigation overlay refuses until explicit clear and failed overlay is atomic",Overlay),
+        ("navigation overlay preserves host and refuses donor navigation atomically",Overlay),
         ("navigation malformed duplicate foreign undefined and automatic action XML rejects",Malformed),
         ("navigation tree occurrence depth text and combined merge budgets are bounded",Budgets),
         ("PDF named destinations outline tree and attachment name tree coexist with safe internal targets",Pdf),
@@ -58,7 +58,7 @@ internal static class TwentySixthTests
     private static void Registry()
     {using var a=Source();using var b=Source(nav:false);var e=new OfdEditor(a).InsertPages(4,b,numbers:[1]).RemovePages([1,2,3]);Throws<NotSupportedException>(()=>e.Build());using var r=Open(e.ClearNavigation().Build());Equal(1,r.GetPageCount());Equal(false,r.GetNavigation().HasContent);}
     private static void Overlay()
-    {using var a=Source();using var b=Source(nav:false);var e=new OfdEditor(a);Throws<NotSupportedException>(()=>e.OverlayPage(1,b,1));using var unchanged=Open(e.Build());Equal(2,unchanged.GetNavigation().Bookmarks.Count);using var cleared=Open(e.ClearNavigation().OverlayPage(1,b,1).Build());Equal(false,cleared.GetNavigation().HasContent);}
+    {using var a=Source();using var b=Source(nav:false);var e=new OfdEditor(a);Throws<NotSupportedException>(()=>e.OverlayPage(1,a,1));using var unchanged=Open(e.Build());Equal(2,unchanged.GetNavigation().Bookmarks.Count);using var retained=Open(e.OverlayPage(1,b,1).Build());Equal(2,retained.GetNavigation().Bookmarks.Count);using var cleared=Open(e.ClearNavigation().OverlayPage(1,b,1).Build());Equal(false,cleared.GetNavigation().HasContent);}
     private static void Malformed()
     {
         using var a=Source();foreach(var edit in new Action<XElement>[] {r=>r.Add(new XElement(r.Element(OfdXml.Namespace+"Bookmarks")!)),r=>r.Descendants(OfdXml.Namespace+"Dest").First().SetAttributeValue("PageID",99999),r=>r.Descendants(OfdXml.Namespace+"Action").First().SetAttributeValue("Event","DO"),r=>r.Descendants(OfdXml.Namespace+"Goto").First().Add(OfdXml.Element("URI","not-opened")),r=>r.Descendants(OfdXml.Namespace+"Dest").First().SetAttributeValue("Type","FitR"),r=>r.Descendants(OfdXml.Namespace+"Dest").First().SetAttributeValue("Left",15),r=>r.Descendants(OfdXml.Namespace+"Action").First().Add(OfdXml.Element("Region")),r=>r.Descendants(OfdXml.Namespace+"Bookmark").First(b=>b.Attribute("Name")!=null).SetAttributeValue("Name","missing")})

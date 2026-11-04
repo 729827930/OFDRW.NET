@@ -14,6 +14,7 @@ SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md
 [段落框左右外边距](docs/PARAGRAPH-MARGINS.md)为中文表单保留真实外侧留白，自动扣除内容宽度并整块分页；显式溢出拒绝，不缩字或丢文字。
 [画布小数角度旋转](docs/CANVAS-ROTATION.md)补齐斜向文字、图片和路径绘制所需的有界变换；保留原整数接口与四个既有角度的精确矩阵。
 [原生 RGB 采样归约修复](docs/NATIVE-RGB-REDUCTION.md)通过实际子样本定位最终求和的方向误差，保留原采样和零差门槛；历史冻结图像与当前动态判定分别记录。
+[带导航文档叠加](docs/OVERLAY-HOST-NAVIGATION.md)允许叠加无导航来源并保留主体书签、大纲和正确目标坐标，无须先清除导航；其余未支持组合明确拒绝。
 
 [集合字体普通字形](docs/COLLECTION-MONO-METADATA.md)支持 TTC/OTC 中有界 COLR0/CPAL0 元数据，保留精确 face 选择；实际彩色字形继续拒绝。
 

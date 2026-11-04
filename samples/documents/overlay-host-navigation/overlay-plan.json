@@ -1,0 +1,14 @@
+{
+  "modificationDate": "2026-11-04",
+  "operations": [
+    {
+      "action": "overlay",
+      "page": 1,
+      "source": 2,
+      "sourcePage": 1,
+      "dx": 10,
+      "dy": 20,
+      "behind": false
+    }
+  ]
+}

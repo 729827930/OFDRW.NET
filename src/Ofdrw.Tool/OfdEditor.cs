@@ -106,11 +106,16 @@ public sealed partial class OfdEditor
     }
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
-    /// own objects. Original world coordinates plus dx/dy are used without fit/scale.</summary>
+    /// own objects. Original world coordinates plus dx/dy are used without fit/scale.
+    /// Existing host document navigation is retained. The overlay source must have no
+    /// document bookmarks/outlines unless navigation was explicitly cleared.</summary>
     public OfdEditor OverlayPage(int number,OfdReader source,int sourcePage,int documentIndex=0,double dx=0,double dy=0,bool behind=false,bool annotationLayers=false)
     {
         var index=Index(number);ArgumentNullException.ThrowIfNull(source);Signed(source);source.RequireUnrestrictedPermissions(documentIndex,"Page editing");CheckAttachmentDocument(source,documentIndex);
-        if(preserveNavigation&&(source.GetNavigation(documentIndex).HasContent||attachmentDocuments.Any(s=>s.Reader.GetNavigation(s.DocumentIndex).HasContent)))throw new NotSupportedException("Overlay with document navigation is unsupported; explicitly ClearNavigation before mixing scenes.");
+        // A navigation-free donor cannot contribute competing bookmark names/targets.
+        // Existing host destinations still bind to their own source-page piece, whose
+        // transform and final viewport are validated by the normal navigation collector.
+        if(preserveNavigation&&source.GetNavigation(documentIndex).HasContent)throw new NotSupportedException("Overlay source document navigation is unsupported; use a navigation-free source or explicitly ClearNavigation.");
         var current=Composition(pages[index]);var addition=PageComposition.Source(source,documentIndex,sourcePage);
         if((current.HasDeclaredAnnotations||addition.HasDeclaredAnnotations)&&!annotationLayers)throw new NotSupportedException("Overlay with declared annotations requires annotationLayers consent: body pieces stack first, then their separate annotation pieces above all body content.");
         if(current.Pieces.Count>=limits.MaxComponentInstances)throw new InvalidDataException("Composition component-instance limit exceeded.");var result=current.Overlay(addition,dx,dy,behind);ApplyComposition(index,pages[index],result,result.Pieces.Count);RegisterAttachmentDocument(source,documentIndex);return this;

@@ -103,6 +103,7 @@ tests=tests.Concat(PaintMetadataCacheTests.Cases).ToArray();
 tests=tests.Concat(ParagraphMarginTests.Cases).ToArray();
 tests=tests.Concat(CanvasRotationTests.Cases).ToArray();
 tests=tests.Concat(SupersampleReductionTests.Cases).ToArray();
+tests=tests.Concat(OverlayNavigationTests.Cases).ToArray();
 
 // Optional developer subset: the default invocation still executes every case.
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
