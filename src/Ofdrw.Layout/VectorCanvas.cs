@@ -13,6 +13,8 @@ public sealed record VectorCanvasUsage(int Operations,long Work,int SavedStates,
 }
 public enum CanvasLineCap { Butt,Round,Square }
 public enum CanvasLineJoin { Miter,Round,Bevel }
+/// <summary>Horizontal LTR advance alignment. Start/End alias Left/Right; not ink bounds or BiDi.</summary>
+public enum CanvasTextAlignment { Start,End,Center,Left,Right }
 public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool Fill,RgbColor StrokeColor,RgbColor FillColor,GraphicStyle Style,bool EvenOdd);
 
 /// <summary>Bounded pinned-Java-style imperative vector context in local millimetres.
@@ -34,13 +36,14 @@ public sealed partial class VectorCanvas
         internal byte Alpha=255;
         internal CanvasLineCap Cap=CanvasLineCap.Butt;
         internal CanvasLineJoin Join=CanvasLineJoin.Miter;
+        internal CanvasTextAlignment TextAlignment=CanvasTextAlignment.Start;
         internal double MiterLimit=3.528,DashOffset;
         internal IReadOnlyList<double> Dash=Array.Empty<double>();
         internal PathData? ClipPath;
         internal ClipSet? Clip;
         // Both clip values are immutable; path under construction needs a copy.
         internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip,
-            Cap=Cap,Join=Join,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
+            Cap=Cap,Join=Join,TextAlignment=TextAlignment,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
     }
     private readonly Box viewport;
     private readonly VectorCanvasLimits limits;

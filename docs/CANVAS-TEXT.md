@@ -21,11 +21,11 @@ asset复制独立SFNT字节，检查cmap/hmtx及内嵌标志；TTF/glyf与既有
 轮廓或证明调用方版权。构造asset发生在canvas计数器之外；字体最多16MiB，名称
 最多128UTF16。GetFontBytes返回副本。
 
-尺寸.1–100毫米、有限坐标，水平左对齐基线；Unicode按scalar而非UTF16半字计位移。
+尺寸.1–100毫米、有限坐标，水平基线（默认Start，现可设置水平对齐）；Unicode按scalar而非UTF16半字计位移。
 DX取hmtx/UPEM×size，DY为0，Advance包含最后一字的前进宽度，不是可见ink框。
 支持有字形的有界可打印Latin/Han，包括Han扩展区；缺字、坏UTF16、组合标记、
 BiDi/复杂文字、emoji明确拒绝。没有kerning、ligature、自动换行、字体合成、垂直
-方向、对齐、描边文字、最大宽缩放。完全由≤U+0020构成的Java-trim-empty输入
+方向、描边文字、最大宽缩放。水平对齐见[对齐API](CANVAS-TEXT-ALIGNMENT.md)。完全由≤U+0020构成的Java-trim-empty输入
 计费但不绘制；混合内容中的控制字符拒绝。
 
 调用捕获当前Fill颜色alpha、独立globalAlpha、CTM、clip和固定Boundary，不改当前

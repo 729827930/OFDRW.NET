@@ -60,6 +60,11 @@ public sealed partial class VectorCanvas
     private int textAttempts,textInput,textScalars;
     private long textFontBytes,textWork;
     public CanvasTextUsage TextUsage=>new(textAttempts,textPaints.Count,textInput,textScalars,textFonts.Count,textFontBytes,textWork);
+    public CanvasTextAlignment TextAlignment=>state.TextAlignment;
+    /// <summary>Anchor horizontal advance at x: Start/Left0, Center-width/2, End/Right-width.
+    /// Captured by Save/Restore; applied in local space before the current CTM. Baseline y is unchanged.</summary>
+    public VectorCanvas SetTextAlign(CanvasTextAlignment value)
+    {Begin();if(!Enum.IsDefined(value))throw new ArgumentOutOfRangeException(nameof(value));state.TextAlignment=value;return this;}
     /// <summary>Explicit fourth argument preserves the old three-argument image-limit constructor,
     /// including its null-call source compatibility.</summary>
     public VectorCanvas(Box viewport,VectorCanvasLimits? limits,CanvasImageLimits imageLimits,CanvasTextLimits textLimits):this(viewport,limits,imageLimits)
@@ -71,7 +76,7 @@ public sealed partial class VectorCanvas
     }
     private void TextCharge(long count)
     {if(count<0||count>textLimits.MaxWork-textWork)throw new InvalidDataException("Canvas text work budget exceeded.");textWork+=count;}
-    /// <summary>Horizontal, left-aligned unshaped printable Latin/Han at an explicit baseline.
+    /// <summary>Horizontal unshaped printable Latin/Han at an explicit baseline and current advance alignment.
     /// Font advances are measured, with no kerning, ligatures, wrapping, maximum-width scaling,
     /// vertical directions or synthesized face. Capture current Fill/Alpha/CTM/Clip; leave path
     /// construction unchanged. All Java-trim-empty text is a charged no-op.</summary>
@@ -89,6 +94,7 @@ public sealed partial class VectorCanvas
         var newFont=!textFonts.Contains(font);
         if(newFont&&(textFonts.Count>=textLimits.MaxFonts||font.ByteLength>textLimits.MaxStoredFontBytes-textFontBytes))throw new InvalidDataException("Canvas distinct font storage budget exceeded.");
         var remaining=text.AsSpan();var advances=new List<double>();var width=0d;var pen=x;
+        var shifted=state.TextAlignment is CanvasTextAlignment.Center or CanvasTextAlignment.End or CanvasTextAlignment.Right;
         while(!remaining.IsEmpty)
         {
             TextCharge(8);
@@ -100,13 +106,24 @@ public sealed partial class VectorCanvas
             if(textScalars>=textLimits.MaxScalars)throw new InvalidDataException("Canvas text scalar budget exceeded.");textScalars++;
             var glyph=font.Metrics.GetGlyphId(cp);if(glyph==0)throw new NotSupportedException($"Canvas font has no glyph for U+{cp:X}.");
             var advance=font.Metrics.GetGlyphMetrics(glyph).AdvanceWidth/(double)font.Metrics.UnitsPerEm*size;
-            Coordinate(pen);var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);
-            width+=advance;pen+=advance;Coordinate(width);Coordinate(pen);advances.Add(advance);
+            if(!shifted){Coordinate(pen);var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);}
+            width+=advance;pen+=advance;Coordinate(width);if(!shifted)Coordinate(pen);advances.Add(advance);
+        }
+        var originX=x;
+        if(shifted)
+        {
+            // Width includes the final glyph advance. Never shift a world-space point or
+            // estimate alignment from a glyph/ink bounding box. Precharge this extra pass.
+            TextCharge(advances.Count+1L);
+            originX=x-(state.TextAlignment==CanvasTextAlignment.Center?width/2:width);
+            Coordinate(originX);pen=originX;
+            foreach(var advance in advances)
+            {var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);pen+=advance;Coordinate(pen);}
         }
         Charge(2L*clips+1);TextCharge(advances.Count);
         var style=new GraphicStyle(Transform:state.Transform,LineWidth:0,Alpha:state.Alpha,Clips:state.Clip,
             FillColor:new OfdColor([state.Fill.Red,state.Fill.Green,state.Fill.Blue],alpha:state.Fill.Alpha));
-        var paint=new CanvasTextPaint(text,font,size,new(x,y),width,viewport,style,advances.Take(advances.Count-1).ToArray(),state.ClipPath);
+        var paint=new CanvasTextPaint(text,font,size,new(originX,y),width,viewport,style,advances.Take(advances.Count-1).ToArray(),state.ClipPath);
         drawingOrder.Add((PaintKind.Text,textPaints.Count));textPaints.Add(paint);storedCommands+=clips;
         if(newFont){textFonts.Add(font);textFontBytes+=font.ByteLength;}return this;
     }
