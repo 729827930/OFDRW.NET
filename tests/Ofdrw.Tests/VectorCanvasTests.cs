@@ -32,7 +32,7 @@ internal static class VectorCanvasTests
     {
         var c=new VectorCanvas(new(10,15,80,60));c.Translate(20,10).Scale(2,.5).Rect(1,3,4,6).Fill();var p=c.Build().Single();Eq(new AffineMatrix(2,0,0,.5,20,10),p.Style.Transform!.Value);Eq(new Point(22,11.5),p.Style.Transform.Value.Transform(new(1,3)));Eq(new Box(10,15,80,60),p.Boundary);Eq("M 1 3 L 5 3 L 5 9 L 1 9 C",p.Path.ToString());
         c.SetTransform(new(1.5,.25,.5,1,4,3)).SetLineWidth(2).BeginPath().MoveTo(4,12).LineTo(24,12).Stroke();var stroke=c.Build()[1];Eq(2d,stroke.Style.LineWidth!.Value);Eq(new Point(16,16),stroke.Style.Transform!.Value.Transform(new(4,12)));
-        Refuse<NotSupportedException>(()=>c.SetTransform(default));Refuse<NotSupportedException>(()=>c.Scale(0,1));Refuse<NotSupportedException>(()=>c.Rotate(45));Eq(2,c.Build().Count);
+        Refuse<NotSupportedException>(()=>c.SetTransform(default));Refuse<NotSupportedException>(()=>c.Scale(0,1));Refuse<ArgumentOutOfRangeException>(()=>c.Rotate(361));Eq(2,c.Build().Count);
         var doc=new FixedDocumentBuilder(new("canvas-parent-pen"),new(0,0,50,40));var parent=doc.AddDrawingParameters(lineWidth:5,cap:"Round",dashPattern:[8,4]);var page=doc.AddPage().SetDrawingParameters(parent);
         new VectorCanvas(new(10,10,30,20)).SetLineWidth(2).MoveTo(2,10).LineTo(28,10).Stroke().DrawTo(page);
         var later=doc.AddDrawingParameters(lineWidth:7,cap:"Square",join:"Bevel",dashPattern:[1,8]);page.SetDrawingParameters(later);

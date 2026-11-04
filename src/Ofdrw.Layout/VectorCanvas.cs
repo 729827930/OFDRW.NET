@@ -124,9 +124,23 @@ public sealed partial class VectorCanvas
     public VectorCanvas SetTransform(AffineMatrix value){Begin();CheckMatrix(value);state.Transform=value;return this;}
     public VectorCanvas Translate(double x,double y){Begin();Coordinate(x);Coordinate(y);Compose(new(1,0,0,1,x,y));return this;}
     public VectorCanvas Scale(double x,double y){Begin();Compose(new(x,0,0,y,0,0));return this;}
-    public VectorCanvas Rotate(int degrees)
+    /// <summary>Retains the original integer API; delegates to the bounded degree overload.</summary>
+    public VectorCanvas Rotate(int degrees)=>Rotate((double)degrees);
+    /// <summary>Clockwise degrees in the downward canvas coordinate system, finite -360..360.
+    /// Rotation acts before the existing CTM. Cardinal angles retain exact integer matrices;
+    /// other angles use managed double trigonometry, without a Java bit-parity guarantee.</summary>
+    public VectorCanvas Rotate(double degrees)
     {
-        Begin();var m=degrees switch{0=>AffineMatrix.Identity,90=>new(0,1,-1,0,0,0),180=>new(-1,0,0,-1,0,0),270=>new(0,-1,1,0,0,0),_=>throw new NotSupportedException("Canvas Rotate accepts only0/90/180/270 degrees.")};Compose(m);return this;
+        Begin();if(!double.IsFinite(degrees)||Math.Abs(degrees)>360)throw new ArgumentOutOfRangeException(nameof(degrees),"Canvas rotation requires finite -360..360 degrees.");
+        var angle=degrees%360;
+        var m=angle switch{0=>AffineMatrix.Identity,90 or -270=>new(0,1,-1,0,0,0),180 or -180=>new(-1,0,0,-1,0,0),270 or -90=>new(0,-1,1,0,0,0),_=>Rotation()};
+        Compose(m);return this;
+        AffineMatrix Rotation()
+        {
+            var radians=angle*Math.PI/180;
+            if(radians==0)throw new NotSupportedException("Canvas angle is too small to retain a nonzero radian value.");
+            var cos=Math.Cos(radians);var sin=Math.Sin(radians);return new(cos,sin,-sin,cos,0,0);
+        }
     }
     public VectorCanvas Save()
     {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge((state.Path?.Count??0)+(state.ClipPath?.Commands.Count??0)+state.Dash.Count);saved.Push(state.Copy());return this;}
