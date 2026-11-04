@@ -66,7 +66,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
         var size=OfdXml.ParseNumber(xml.RequireAttribute("Size"));if(size<=0)throw new InvalidDataException("Invalid PDF text size.");
         var horizontal=xml.Attribute("HScale")is{}hs?OfdXml.ParseNumber(hs.Value):1;if(horizontal<1e-6||horizontal>100)throw new NotSupportedException("PDF horizontal scale outside1e-6..100.");
         var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
-        var all=new StringBuilder();var scalars=new List<(Rune Rune,int Start,int Length,double X,double Y)>();double originX=0,originY=0;
+        var all=new StringBuilder();var scalars=new List<(Rune Rune,int Start,int Length,double X,double Y,int CodeStart)>();double originX=0,originY=0;
         foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
         {
             PdfExporter.Check(code,"X Y DeltaX DeltaY","");
@@ -74,10 +74,11 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
             if(code.Value.Length>32768-all.Length)throw new InvalidDataException("PDF TextCode UTF16 length limit exceeded.");
             var runes=code.Value.EnumerateRunes().ToArray();if(scalars.Count+runes.Length>16384)throw new InvalidDataException("PDF text glyph limit exceeded.");
             var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
-            foreach(var(i,rune)in runes.Select((r,i)=>(i,r))){var offset=all.Length;all.Append(rune.ToString());scalars.Add((rune,offset,rune.Utf16SequenceLength,x,y));if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
+            var codeStart=scalars.Count;
+            foreach(var(i,rune)in runes.Select((r,i)=>(i,r))){var offset=all.Length;all.Append(rune.ToString());scalars.Add((rune,offset,rune.Utf16SequenceLength,x,y,codeStart));if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
         }
         var maps=TextGlyphMappings.Read(xml,font.GlyphCount,charge);
-        var used=new HashSet<int>();var glyphs=new List<PdfPlacedGlyph>();var text=all.ToString();
+        var used=new HashSet<int>();var glyphs=new List<PdfPlacedGlyph>();var text=all.ToString();var previousCode=-1;var outputOrdinal=0;
         for(var i=0;i<scalars.Count;i++)
         {
             var scalar=scalars[i];var gid=font.GetGlyphId(scalar.Rune.Value);var length=scalar.Length;
@@ -88,8 +89,12 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge)
                 if(scalars[i].Start+scalars[i].Length!=end)throw new InvalidDataException("PDF CGTransform splits a Unicode scalar.");
             }
             else if(gid==0)throw new NotSupportedException($"PDF embedded font has no glyph for U+{scalar.Rune.Value:X}.");
+            if(scalar.CodeStart!=previousCode){previousCode=scalar.CodeStart;outputOrdinal=0;}
+            // Deltas address the output glyph sequence, not consumed source units.
+            // Keep source start/length for ToUnicode; only coordinates use this prefix.
+            var position=scalars[scalar.CodeStart+outputOrdinal++];
             if(++glyphInstances>100000)throw new InvalidDataException("PDF document glyph-instance limit exceeded.");
-            glyphs.Add(new(gid,text.Substring(scalar.Start,length),scalar.X,scalar.Y));
+            glyphs.Add(new(gid,text.Substring(scalar.Start,length),position.X,position.Y));
         }
         if(used.Count!=maps.Count)throw new InvalidDataException("PDF CGTransform position is not a scalar boundary.");return new(font,size,horizontal,glyphs.AsReadOnly(),direction){ReadDirection=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))};
     }

@@ -6330,7 +6330,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/GlyphTransforms.cs; src/Ofdrw.Writer/GlyphTransforms.cs; src/Ofdrw.Converter/PdfText.cs; src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Existing single-glyph cluster behavior plus bounded BMP equal-count2..256glyph batches within one explicitly positioned TextCode. Immutable declaration read/write, strict Unicode/global-offset/font/overlap/work validation and atomic writer replacement/clear; native/PDF/SVG and template/Composite/block/edit/merge. Batch TextObject refuses CRLF and count-changing maps; no general shaping/Java output-ordinal positioning/full mutable API parity. Legacy selected count-changing positions remain source-scalar based. docs/GLYPH-BATCHES.md.",
+      "notes": "Existing single-glyph cluster behavior plus bounded BMP equal-count2..256glyph batches within one explicitly positioned TextCode. Immutable declaration read/write, strict Unicode/global-offset/font/overlap/work validation and atomic writer replacement/clear; native/PDF/SVG and template/Composite/block/edit/merge. Batch TextObject refuses CRLF and count-changing maps; no general shaping/missing-delta font advance/full mutable API parity. Legacy single-output cluster positions now correctly use output glyph ordinal with explicit deltas; source Unicode is unchanged. docs/GLYPH-BATCHES.md. Position fix159: native/PDF/SVG use per-TextCode output ordinal, including empty outlines. All mapped ranges stay within one valid-UTF16 TextCode; linear charged owner index preserves16384 legacy admission. Explicit origin/deltas/direction unchanged; no general shaping or automatic missing-DeltaX font-width parity. docs/GLYPH-CLUSTER-POSITIONS.md.",
       "target_symbols": [
         "OfdGlyphTransform",
         "TextGlyphMappings.Read",
@@ -6366,6 +6366,28 @@
         },
         {
           "path": "docs/GLYPH-BATCHES.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/GlyphClusterPositionTests.cs",
+          "test_functions": [
+            "Collapsed",
+            "Mixed",
+            "Directions",
+            "Codes",
+            "CrossCode",
+            "EmptyAndRepeated",
+            "LinearOwnership",
+            "Scopes"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_glyph_cluster_positions.py"
+        },
+        {
+          "path": "tests/reference/GlyphClusterPositionOracle.java"
+        },
+        {
+          "path": "docs/GLYPH-CLUSTER-POSITIONS.md"
         }
       ],
       "evidence_scope": "Pinned original wire/model/default and lookup probes plus actual bounded renderer/writer behavior. BMP one-to-one batches only; no complete Java class, general glyph positioning or module parity. Original missing-CodePosition getter exception and duplicate-last-wins behavior are retained as differences."
@@ -13768,7 +13790,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Core/GlyphTransforms.cs; src/Ofdrw.Converter/PdfText.cs; src/Ofdrw.Graphics/PageRasterizer.cs",
-      "notes": "Actual global UTF16-offset mapping consumed by native/PDF/SVG, preserving raw CGTransform wire nodes through editing/merge. Legacy one-glyph clusters and bounded BMP equal-count batches, strict scalar/font/count/overlap/budget validation. Rendering-only flat plan deliberately differs from original raw get-at-start and duplicate-last-wins semantics; missing position refuses. Batch mixtures with count changes/CRLF/cross-TextCode/supplementary text refuse. Not mutable/raw-map API or general Java glyph ordinal positioning parity.",
+      "notes": "Actual global UTF16-offset mapping consumed by native/PDF/SVG, preserving raw CGTransform wire nodes through editing/merge. Legacy one-glyph clusters and bounded BMP equal-count batches, strict scalar/font/count/overlap/budget validation. Rendering-only flat plan deliberately differs from original raw get-at-start and duplicate-last-wins semantics; missing position refuses. Batch mixtures with count changes/CRLF/cross-TextCode/supplementary text refuse. Not mutable/raw-map API or general Java shaping/missing-delta positioning parity. Position fix159: native/PDF/SVG use per-TextCode output ordinal, including empty outlines. All mapped ranges stay within one valid-UTF16 TextCode; linear charged owner index preserves16384 legacy admission. Explicit origin/deltas/direction unchanged; no general shaping or automatic missing-DeltaX font-width parity. docs/GLYPH-CLUSTER-POSITIONS.md.",
       "target_symbols": [
         "TextGlyphMappings.Read",
         "GlyphSubstitution"
@@ -13793,6 +13815,28 @@
         },
         {
           "path": "docs/GLYPH-BATCHES.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/GlyphClusterPositionTests.cs",
+          "test_functions": [
+            "Collapsed",
+            "Mixed",
+            "Directions",
+            "Codes",
+            "CrossCode",
+            "EmptyAndRepeated",
+            "LinearOwnership",
+            "Scopes"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_glyph_cluster_positions.py"
+        },
+        {
+          "path": "tests/reference/GlyphClusterPositionOracle.java"
+        },
+        {
+          "path": "docs/GLYPH-CLUSTER-POSITIONS.md"
         }
       ],
       "evidence_scope": "Promoted only selected working global-offset renderer mapping. Direct-compiled pinned Java wire/lookup evidence, FontTools glyph IDs, nominal native/PDF/SVG controls, independent PDF source Unicode extraction and actual edit/merge. No complete source/module or all Java behavior claim."

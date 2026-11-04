@@ -6,7 +6,7 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Final page-count margin text](TOTAL-PAGE-TEXT.md) now supports `{pages}` after one body pagination pass using bounded Background templates. This extends the already Partial VPageHandler/OFDDoc adaptations without claiming complete callback/layout parity; inventory counts stay unchanged.
 
-[Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. General many-to-many shaping and legacy count-changing cluster positioning parity remain unfinished; all old visual gates remain unchanged.
+[Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. The subsequent [output-ordinal cluster-position fix](GLYPH-CLUSTER-POSITIONS.md) repairs a confirmed legacy count-changing-cluster display defect. General many-to-many shaping and missing-DeltaX font-width estimation remain unfinished; all unrelated old visual gates remain unchanged. No mapping or module promotion for the position fix.
 
 # Migration scope and roadmap
 

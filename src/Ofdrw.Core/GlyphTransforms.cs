@@ -104,9 +104,18 @@ public static class TextGlyphMappings
             Bill(1);var value=OfdGlyphTransform.Text(code,32768-all.Length,Bill);spans.Add((all.Length,all.Length+value.Length,code,value));all.Append(value);
         }
         var text=all.ToString();var boundaries=new bool[text.Length+1];boundaries[0]=true;
-        for(var at=0;at<text.Length;)
+        // A source cluster belongs to one TextCode. Index ownership once rather
+        // than repeatedly scanning up to16384 code spans for every declaration.
+        var owners=new int[text.Length];
+        for(var codeIndex=0;codeIndex<spans.Count;codeIndex++)
         {
-            Bill(1);var c=text[at++];if(char.IsHighSurrogate(c)){if(at>=text.Length||!char.IsLowSurrogate(text[at++]))throw new InvalidDataException("Invalid mapped UTF16.");}else if(char.IsLowSurrogate(c))throw new InvalidDataException("Invalid mapped UTF16.");boundaries[at]=true;
+            var s=spans[codeIndex];Bill(1);
+            for(var at=s.Start;at<s.End;)
+            {
+                Bill(1);owners[at]=codeIndex;var c=text[at++];
+                if(char.IsHighSurrogate(c)){if(at>=s.End||!char.IsLowSurrogate(text[at]))throw new InvalidDataException("Invalid UTF16 within mapped TextCode.");Bill(1);owners[at++]=codeIndex;}
+                else if(char.IsLowSurrogate(c))throw new InvalidDataException("Invalid UTF16 within mapped TextCode.");boundaries[at]=true;
+            }
         }
         var transforms=raw.Select(e=>OfdGlyphTransform.Parse(e,Bill)).ToArray();
         if(batch&&(text.IndexOfAny(['\r','\n'])>=0||transforms.Any(t=>t.CodeCount!=t.GlyphCount)))throw new NotSupportedException("Batch glyph maps require no CR/LF or count-changing clusters in the TextObject.");
@@ -115,13 +124,13 @@ public static class TextGlyphMappings
         {
             Bill(1);var end=t.CodePosition+t.CodeCount;
             if(end>text.Length||!boundaries[t.CodePosition]||!boundaries[end])throw new InvalidDataException("CGTransform range splits/outside Unicode scalar.");
+            var ownerSpan=spans[owners[t.CodePosition]];
+            if(end>ownerSpan.End)throw new NotSupportedException("A glyph cluster must stay within one TextCode.");
             foreach(var glyph in t.Glyphs){Bill(1);if(glyph>=fontGlyphCount)throw new InvalidDataException("CGTransform glyph exceeds font glyph count.");}
             for(var at=t.CodePosition;at<end;at++){Bill(1);if(occupied[at])throw new InvalidDataException("Duplicate/overlapping CGTransform ranges.");occupied[at]=true;}
             if(t.GlyphCount>1)
             {
-                (int Start,int End,XElement Code,string Text)? span=null;
-                foreach(var candidateSpan in spans){Bill(1);if(t.CodePosition>=candidateSpan.Start&&end<=candidateSpan.End){span=candidateSpan;break;}}
-                if(span is not{}s)throw new NotSupportedException("A batch glyph map must stay within one TextCode.");
+                var s=ownerSpan;
                 if(checkedCodes.Add(s.Code))
                 {
                     var delta=(string?)s.Code.Attribute("DeltaX");Bill(s.Text.Length+(long)(delta?.Length??0));if(s.Text.Any(char.IsSurrogate)||string.IsNullOrWhiteSpace(delta))throw new NotSupportedException("Batch TextCode requires BMP characters and explicit DeltaX.");

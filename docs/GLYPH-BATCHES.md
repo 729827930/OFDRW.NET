@@ -29,8 +29,9 @@ font is used to interpret glyph IDs.
 
 ## Supported rendering subset
 
-- Existing one-glyph clusters retain their selected behavior, including a
-  multi-unit Unicode scalar or source cluster mapped to one glyph.
+- Existing one-glyph clusters include a multi-unit Unicode scalar or source
+  cluster mapped to one glyph. Their output-ordinal positioning defect is now
+  fixed as described in [GLYPH-CLUSTER-POSITIONS](GLYPH-CLUSTER-POSITIONS.md).
 - A new batch contains 2–256 glyph IDs and must have equal `CodeCount` and
   `GlyphCount`. Its range stays within one TextCode. That entire TextCode must
   contain BMP characters and explicit nonblank `DeltaX`; optional `DeltaY` uses
@@ -44,11 +45,13 @@ font is used to interpret glyph IDs.
   or CR/LF. One-to-many/general many-to-many mapping, supplementary characters
   within a batch's TextCode, and batches spanning TextCodes explicitly refuse.
 
-The restrictions matter because the pinned Java AWT renderer advances by **output
-glyph ordinal**. Existing managed single-glyph count-changing clusters use source
-scalar origins. Equal-count BMP batches avoid this difference; mixtures are refused
-rather than advertised as compatible. The older selected cluster path has not
-become a general Java positioning/shaping implementation. Complex shaping, BiDi,
+The pinned Java AWT renderer advances by **output glyph ordinal**. The initial
+batch implementation preserved an older managed single-glyph positioning defect;
+the subsequent [cluster-position fix](GLYPH-CLUSTER-POSITIONS.md) corrects explicit
+deltas for those clusters too. Batch/count-changing mixtures still refuse; this
+does not create general many-to-many support. Every cluster must stay within one
+TextCode, with valid UTF-16 in that code. The selected path has not become a
+general Java positioning/shaping implementation. Complex shaping, BiDi,
 marks, arbitrary replacement fonts and cmap-less glyph-only fonts remain outside
 this change.
 

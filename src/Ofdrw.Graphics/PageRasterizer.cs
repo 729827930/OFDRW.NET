@@ -347,17 +347,18 @@ public static class PageRasterizer
             var direction=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
             var id=OfdId.Parse(xml.RequireAttribute("Font"));var font=resources.ResolveEmbeddedFont(id).Font;
             if(!state.Fonts.Contains(font)){if(state.Fonts.Count>=32)throw new InvalidDataException("Page font limit exceeded.");if(font.DataLength>64*1024*1024-state.FontBytes)throw new InvalidDataException("Page font byte limit exceeded.");state.FontBytes+=font.DataLength;state.Fonts.Add(font);}
-            var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y)>();int offset=0;double originX=0,originY=0;
+            var glyphs=new List<(Rune Rune,int Start,int Length,double X,double Y,int CodeStart)>();int offset=0;double originX=0,originY=0;
             foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode"))
             {
                 Charge();Check(code,"X Y DeltaX DeltaY","");if(code.Value.Length>32768)throw new InvalidDataException("TextCode UTF16 limit exceeded.");if(code.HasElements)throw new NotSupportedException("Nested TextCode content is unsupported.");
                 if(code.Attribute("X")is{}cx)originX=OfdXml.ParseNumber(cx.Value);if(code.Attribute("Y")is{}cy)originY=OfdXml.ParseNumber(cy.Value);
                 var runes=code.Value.EnumerateRunes().ToArray();if(glyphs.Count+runes.Length>16384)throw new InvalidDataException("Text glyph limit exceeded.");
                 var dx=Deltas((string?)code.Attribute("DeltaX"),runes.Length);var dy=Deltas((string?)code.Attribute("DeltaY"),runes.Length);double x=originX,y=originY;
-                for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
+                var codeStart=glyphs.Count;
+                for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y,codeStart));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
             }
             var maps=TextGlyphMappings.Read(xml,font.GlyphCount,Charge);
-            var used=new HashSet<int>();
+            var used=new HashSet<int>();var previousCode=-1;var outputOrdinal=0;
             for(var i=0;i<glyphs.Count;i++)
             {
                 var g=glyphs[i];var gid=font.GetGlyphId(g.Rune.Value);
@@ -368,6 +369,9 @@ public static class PageRasterizer
                     if(glyphs[i].Start+glyphs[i].Length!=end)throw new InvalidDataException("CGTransform splits a Unicode scalar.");
                 }
                 else if(gid==0)throw new NotSupportedException($"Embedded font has no glyph for U+{g.Rune.Value:X}.");
+                if(g.CodeStart!=previousCode){previousCode=g.CodeStart;outputOrdinal=0;}
+                // Empty outlines still consume an output position.
+                var position=glyphs[g.CodeStart+outputOrdinal++];
                 Charge();
                 if(!state.Outlines.TryGetValue((font,gid),out var outline))
                 {
@@ -377,8 +381,8 @@ public static class PageRasterizer
                 }
                 if(outline.Commands.Count==0)continue;
                 var scale=size/font.UnitsPerEm;
-                if(direction==0)paint(outline,p=>new(g.X+p.X*scale*horizontal,g.Y-p.Y*scale));
-                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(g.X,g.Y));paint(outline,glyphMatrix.Transform);}
+                if(direction==0)paint(outline,p=>new(position.X+p.X*scale*horizontal,position.Y-p.Y*scale));
+                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(position.X,position.Y));paint(outline,glyphMatrix.Transform);}
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }
