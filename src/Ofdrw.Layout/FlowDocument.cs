@@ -225,7 +225,7 @@ public sealed partial class FlowDocument
         private void NewPage()
         {
             if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;pageBreakPending=false;
-            DrawPageText(owner.pageHeader,true);DrawPageText(owner.pageFooter,false);
+            if(owner.pageTextUsesTotal)AdmitDeferredPageText();else{DrawPageText(owner.pageHeader,true);DrawPageText(owner.pageFooter,false);}
         }
         private void Ensure(double amount)
         {
@@ -287,7 +287,7 @@ public sealed partial class FlowDocument
             }
             return lines;
         }
-        private FlowLine DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null,bool recordBody=true,Box? decorationFrame=null)
+        private FlowLine DrawLine(Line line,ParagraphStyle style,double x,double top,double room,int block,int row=-1,int column=-1,bool header=false,int? contentIndex=null,bool recordBody=true,Box? decorationFrame=null,int? pageNumber=null)
         {
             if(++emittedLines>owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
@@ -296,7 +296,7 @@ public sealed partial class FlowDocument
             {
                 TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color));
             }
-            var trace=new FlowLine(pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex};
+            var trace=new FlowLine(pageNumber??pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex};
             if(recordBody)result.Add(trace);return trace;
         }
         private void Rect(double x,double top,double w,double h,RgbColor color)
@@ -423,6 +423,7 @@ public sealed partial class FlowDocument
                     case Table table:DrawTable(table,index);break;
                 }
             }
+            FinishDeferredPageTexts();
             return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly()};
         }
     }

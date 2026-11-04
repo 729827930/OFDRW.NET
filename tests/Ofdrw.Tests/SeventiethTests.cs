@@ -56,7 +56,8 @@ internal static class SeventiethTests
     static void Atomic()
     {
         var f=Create().SetHeaderFooter(footer:new("F {page}",1));var before=Bytes(f.Build());
-        foreach(var text in new[]{"", " ","{pages}","{page:00}","{page","}","x\ny","x\ty",new string('A',257),"\ud800"})Refuse(()=>f.SetHeaderFooter(new(text,1),new("replaced",1)));
+        // Increment157 supersedes ONLY the historical {pages} refusal; unknown total/format syntax still refuses.
+        foreach(var text in new[]{"", " ","{total}","{page:00}","{page","}","x\ny","x\ty",new string('A',257),"\ud800"})Refuse(()=>f.SetHeaderFooter(new(text,1),new("replaced",1)));
         Refuse(()=>f.SetHeaderFooter(new("H",2)));Refuse(()=>f.SetHeaderFooter(new("H",1,Size:double.NaN)));Refuse(()=>f.SetHeaderFooter(new("H",1,Alignment:(FlowAlignment)99)));Refuse(()=>f.SetHeaderFooter(new("H",1,Padding:double.PositiveInfinity)));
         Eq(true,before.SequenceEqual(Bytes(f.Build())));
     }
