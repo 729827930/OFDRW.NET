@@ -16,7 +16,11 @@ public sealed record ImageConversionLimits(int MaxImages=64,int MaxInputBytes=32
     /// <summary>Sum of generated PNG bytes per unique source asset, before output/dedup. Not a process-memory limit.</summary>
     public int MaxTranscodedBytes {get;init;}=32*1024*1024;
 }
-public sealed record ImageConversionOptions(double PageWidth=210,double PageHeight=297,double PixelsPerMillimeter=15,ImageConversionLimits? Limits=null);
+public sealed record ImageConversionOptions(double PageWidth=210,double PageHeight=297,double PixelsPerMillimeter=15,ImageConversionLimits? Limits=null)
+{
+    /// <summary>Explicitly re-encode supported PNGs as RGBA8, preserving decoded code values, not ancillary metadata or source bytes. Default false.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool NormalizePng {get;init;}
+}
 public sealed record ImagePlacement(int PageNumber,OfdId ResourceId,string Format,int PixelWidth,int PixelHeight,Box Boundary,string EncodedSHA256)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? InputFormat {get;init;}
@@ -27,7 +31,8 @@ public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyLi
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long TranscodedBytes {get;init;}
 }
 
-/// <summary>Full decoding before output, original PNG/JPEG bytes and selected static BMP/GIF/TIFF to RGBA8 PNG.
+/// <summary>Full decoding before output, original PNG/JPEG bytes by default and selected static BMP/GIF/TIFF to RGBA8 PNG.
+/// NormalizePng explicitly selects RGBA8 PNG resources; it is not color management or a reference-decoder repair.
 /// One centered image per page. Transcoded resources retain decoded pixels, not source encoding or metadata.
 /// Natural pixel/ppm extent only shrinks to fit both axes; explicit Width/Height must both fit.
 /// Encoded raster orientation, no metadata-DPI/EXIF transforms, OCR or Java mutable API parity.</summary>
@@ -46,6 +51,7 @@ public static class ImageConverter
         if(!double.IsFinite(o.PageWidth)||!double.IsFinite(o.PageHeight)||o.PageWidth is<1 or>5000||o.PageHeight is<1 or>5000||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.01 or>1000)throw new ArgumentException("Invalid image page geometry or PPM0.01..1000.");
         var assets=new Dictionary<string,Asset>(StringComparer.Ordinal);var plan=new List<(string Key,Box Box)>();long bytes=0,pixels=0,work=0,transcoded=0;
         using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);hash.AppendData(JsonSerializer.SerializeToUtf8Bytes(new{o.PageWidth,o.PageHeight,o.PixelsPerMillimeter}));
+        if(o.NormalizePng)hash.AppendData("NormalizePng:RGBA8:v1"u8);
         for(var i=0;i<n;i++)
         {
             var input=inputs[i]??throw new ArgumentException("Null image input.");if(input.Bytes.Length is<1 or>16*1024*1024||input.Bytes.Length>l.MaxInputBytes-bytes)throw new InvalidDataException("Image aggregate input bytes exceeded before copy.");bytes+=input.Bytes.Length;
@@ -56,12 +62,22 @@ public static class ImageConverter
             if(!assets.TryGetValue(key,out var asset))
             {
                 if(owned.Length*8L>l.MaxDecodeWork-work)throw new InvalidDataException("Image decode input-work budget exceeded.");work+=owned.Length*8L;int width,height;var stored=owned;var storedFormat=format;var storedHash=key;string? sourceFormat=null;
+                void Normalize(int w,int h,byte[] rgba)
+                {
+                    // Bounded processing counter, not an exact CPU/RSS measurement. Charge before encoding.
+                    var encodeReservation=(long)w*h*40+h*16L+4096;
+                    if(encodeReservation>l.MaxDecodeWork-work)throw new InvalidDataException("Image PNG normalization work budget exceeded before encode.");
+                    work+=encodeReservation;var png=PngEncoder.EncodeRgba(w,h,rgba);
+                    if(png.Length>16*1024*1024||png.Length>l.MaxTranscodedBytes-transcoded)throw new InvalidDataException("Image normalized PNG part/aggregate byte budget exceeded.");
+                    transcoded+=png.Length;stored=png;storedFormat="PNG";storedHash=Convert.ToHexString(SHA256.HashData(png));sourceFormat=format;
+                }
                 var remainingPixels=(int)Math.Min(4*1024*1024,l.MaxPixels-pixels);if(remainingPixels<1)throw new InvalidDataException("Image pixel budget exhausted before decode.");
                 if(format=="PNG")
                 {
                     if(owned.Length<24)throw new InvalidDataException("Truncated PNG header.");var wx=BinaryPrimitives.ReadUInt32BigEndian(owned.AsSpan(16));var hy=BinaryPrimitives.ReadUInt32BigEndian(owned.AsSpan(20));var px=(ulong)wx*hy;
                     if(wx==0||hy==0||px>(ulong)remainingPixels||px*16>(ulong)(l.MaxDecodeWork-work))throw new InvalidDataException("Image PNG pixel/work budget exceeded before decode.");
                     var image=PngImage.Decode(owned,remainingPixels);width=image.Width;height=image.Height;work+=(long)width*height*16;
+                    if(o.NormalizePng)Normalize(width,height,image.Rgba);
                 }
                 else if(format=="JPEG")
                 {var image=JpegDecoder.Decode(owned,new(MaxBytes:16*1024*1024,MaxPixels:remainingPixels,MaxWork:l.MaxDecodeWork-work));width=image.Width;height=image.Height;work+=image.WorkUnits;}
@@ -76,12 +92,7 @@ public static class ImageConverter
                         default:throw new NotSupportedException("Unsupported image page source format.");
                     }
                     work+=decodedWork;
-                    // Encoding reservation is a bounded processing counter, not an exact CPU/RSS measurement.
-                    var encodeReservation=(long)width*height*40+height*16L+4096;
-                    if(encodeReservation>l.MaxDecodeWork-work)throw new InvalidDataException("Image PNG normalization work budget exceeded before encode.");
-                    work+=encodeReservation;var png=PngEncoder.EncodeRgba(width,height,rgba);
-                    if(png.Length>16*1024*1024||png.Length>l.MaxTranscodedBytes-transcoded)throw new InvalidDataException("Image normalized PNG part/aggregate byte budget exceeded.");
-                    transcoded+=png.Length;stored=png;storedFormat="PNG";storedHash=Convert.ToHexString(SHA256.HashData(png));sourceFormat=format;
+                    Normalize(width,height,rgba);
                 }
                 asset=new(owned,stored,storedFormat,width,height,storedHash,sourceFormat);assets.Add(key,asset);
             }

@@ -1,0 +1,42 @@
+{
+  "origin": "Original MIT generated fixtures and existing separately licensed test font only",
+  "files": [
+    {
+      "path": "source-gray2-adam7.png",
+      "bytes": 158,
+      "sha256": "d9f08b1f0130103b38cb40faa4aa780648873ed1b61e96956be691aa0b5782aa"
+    },
+    {
+      "path": "normalized-gray2.png",
+      "bytes": 96,
+      "sha256": "72d2d92073d595b82e448da824e3daf02fbb81851bb0190148832f429ae8cb31"
+    },
+    {
+      "path": "canvas.ofd",
+      "bytes": 52520,
+      "sha256": "c523270b023bb075e3d7cbac9d0528234bf7fb5309d6b875a461ac0e2ced8d49"
+    },
+    {
+      "path": "canvas.pdf",
+      "bytes": 51896,
+      "sha256": "26c8737b8251c33e8d0f5ea0f0a3ab64aecb1940d398553938e12717bb3aae88"
+    },
+    {
+      "path": "preview.png",
+      "bytes": 3696,
+      "sha256": "e55613ceb18a1fcf6dfc4d1ee0c5a8ab100b036e25b9b681239d149d4ca3e672"
+    },
+    {
+      "path": "normalized.ofd",
+      "bytes": 15243,
+      "sha256": "f63272ebf8bb52576bbaeef720269e09655b2b884f45a000651c93ca3fb1da53"
+    },
+    {
+      "path": "normalized.pdf",
+      "bytes": 39477,
+      "sha256": "3717fe86a328cd0387d59495eac13bab19305dc59090c7d725d3d9aa82c26301"
+    }
+  ],
+  "threshold": 0,
+  "originalPillow2AndJava3FailuresRetained": true
+}
