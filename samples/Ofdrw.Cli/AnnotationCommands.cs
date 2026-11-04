@@ -26,7 +26,7 @@ internal static class AnnotationCommands
             var output=JsonSerializer.Serialize(Enumerable.Range(0,r.Root.Documents.Count).Select(d=>new{Document=d,Pages=r.GetAnnotationAppearances(d).Select(p=>new{PageID=p.PageId.Value,p.PartPath,Annotations=p.Annotations.Select(a=>new{ID=a.Id.Value,GraphicID=a.GraphicId.Value,Type=a.AnnotationType,AppearanceKind=a.DrawingObject.Kind,GroupBlocks=(a as GroupedAnnotation)?.Structure.Blocks,Text=(GroupedAnnotation.Unwrap(a) as TextAnnotation)?.Text,FontID=(GroupedAnnotation.Unwrap(a) as TextAnnotation)?.Text.Font.Value,Rectangle=(GroupedAnnotation.Unwrap(a) as PathAnnotation)?.Rectangle,Image=(GroupedAnnotation.Unwrap(a) as ImageAnnotation)?.Image,ResourceID=(GroupedAnnotation.Unwrap(a) as ImageAnnotation)?.ResourceId.Value,ImageInfo=GroupedAnnotation.Unwrap(a) is ImageAnnotation image?r.GetAnnotationImageInfo(image.ResourceId,d):null})})}),new JsonSerializerOptions{DefaultIgnoreCondition=JsonIgnoreCondition.WhenWritingNull});
             if(System.Text.Encoding.UTF8.GetByteCount(output)>2*1024*1024)throw new InvalidDataException("Annotation inspection output limit exceeded.");Console.WriteLine(output);return 0;
         }
-        if(args.Length is <4 or >20)throw new ArgumentException("edit-annots plan.json output.ofd input.ofd [explicit-image.png ... up to16]");
+        if(args.Length is <4 or >20)throw new ArgumentException("edit-annots plan.json output.ofd input.ofd [explicit-image.png|jpg ... up to16]");
         using var stream=File.OpenRead(args[1]);if(stream.Length>1024*1024)throw new InvalidDataException("Annotation plan exceeds1MiB.");var bytes=new byte[(int)stream.Length];stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw new InvalidDataException("Annotation plan grew during read.");
         using(var check=JsonDocument.Parse(bytes,new(){MaxDepth=16}))Duplicates(check.RootElement);
         var plan=JsonSerializer.Deserialize<Plan>(bytes,new JsonSerializerOptions{PropertyNameCaseInsensitive=false,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,MaxDepth=16})??throw new ArgumentException("Null annotation plan.");
@@ -34,10 +34,10 @@ internal static class AnnotationCommands
         using var reader=OfdReader.Open(args[3]);var editor=new OfdAnnotationEditor(reader,Date(plan.ModificationDate));var added=new List<uint>();var images=new Dictionary<int,byte[]>();long imageBytes=0;
         byte[] ImageData(int number)
         {
-            if(number<1||number>args.Length-4)throw new ArgumentException("Image index must select an explicit PNG argument starting at one.");
+            if(number<1||number>args.Length-4)throw new ArgumentException("Image index must select an explicit PNG/JPEG argument starting at one.");
             if(images.TryGetValue(number,out var cached))return cached;using var input=File.OpenRead(args[number+3]);
-            if(input.Length>Math.Min(16*1024*1024,32*1024*1024-imageBytes))throw new InvalidDataException("Annotation PNG arguments exceed encoded input budget.");
-            var data=new byte[(int)input.Length];input.ReadExactly(data);if(input.ReadByte()!=-1)throw new InvalidDataException("PNG argument grew during bounded read.");imageBytes+=data.Length;images.Add(number,data);return data;
+            if(input.Length>Math.Min(16*1024*1024,32*1024*1024-imageBytes))throw new InvalidDataException("Annotation PNG/JPEG arguments exceed encoded input budget.");
+            var data=new byte[(int)input.Length];input.ReadExactly(data);if(input.ReadByte()!=-1)throw new InvalidDataException("Image argument grew during bounded read.");imageBytes+=data.Length;images.Add(number,data);return data;
         }
         static Box? View(Operation op)
         {if(op.Viewport==null)return null;if(op.Viewport.Length!=4)throw new ArgumentException("Viewport requires four numbers.");return new(op.Viewport[0],op.Viewport[1],op.Viewport[2],op.Viewport[3]);}

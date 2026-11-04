@@ -45,7 +45,7 @@ public sealed partial class OfdReader
         if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent grouped/image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
         var result=Array.AsReadOnly(full.Select(p=>new AnnotationPage(p.PageId,p.PartPath,Array.AsReadOnly(p.Annotations.Cast<PathAnnotation>().ToArray()))).ToArray());annotations.Add(documentIndex,result);return result;
     }
-    /// <summary>Every supported Path/PNG/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
+    /// <summary>Every supported Path/PNG/JPEG/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
     public IReadOnlyList<AnnotationAppearancePage> GetAnnotationAppearances(int documentIndex=0)
     {
         EnsureOpen();if(appearances.TryGetValue(documentIndex,out var fast))return fast;var document=GetDocument(documentIndex);
