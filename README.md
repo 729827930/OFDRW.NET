@@ -4,6 +4,8 @@
 
 SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md)，保持填充裁剪和完整描边；严格对照的1/1/2通道差异仍未通过。
 
+[SVG 直线描边裁剪](docs/SVG-STROKE-CLIPS.md)新增纯描边 Clip 子集；混合填充并集明确拒绝，原有文字裁剪和跨后端视觉失败继续保留。
+
 [SVG 填充文字裁剪](docs/SVG-TEXT-CLIPS.md)已接入内嵌字形、模板与编辑合并；独立 SVG 控制两页零差，原生/PDF 对 SVG 的四项严格比较仍失败，不能称全视觉通过。
 
 [可复用径向渐变参数](docs/RADIAL-PARAMETERS.md)补齐 Path 从图层、Relative 和 Composite 继承同心圆填充的转换能力；沿用原坐标和透明度，不扩展文字/图片渐变。

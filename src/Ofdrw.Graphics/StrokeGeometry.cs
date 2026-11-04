@@ -10,7 +10,7 @@ internal static class StrokeGeometry
 {
     private sealed record Line(List<Point> Points,bool Closed,bool ExplicitZeroLines=false);
     internal static List<List<Point>> Create(IEnumerable<OutlineCommand> commands,Func<Point,Point> coordinates,
-        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint,bool allowZeroLineMarkers=true)
+        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint,bool allowZeroLineMarkers=true,bool rejectCollapsedContours=false)
     {
         if(style.LineWidth==0)throw new NotSupportedException("Native zero-width hairline strokes are unsupported.");
         if(style.LineWidth<0||style.LineWidth>1e9)throw new InvalidDataException("Native stroke width limit exceeded.");
@@ -39,6 +39,7 @@ internal static class StrokeGeometry
             foreach(var p in contour){Validate(p);_=device(p);countPoint();}
             var origin=contour[0];var extent=contour.Max(p=>Math.Max(Math.Abs(p.X-origin.X),Math.Abs(p.Y-origin.Y)));var area=0d;
             if(extent>0)for(var i=0;i<contour.Count;i++){charge(1);var a=Minus(contour[i],origin);var b=Minus(contour[(i+1)%contour.Count],origin);area+=(a.X/extent)*(b.Y/extent)-(b.X/extent)*(a.Y/extent);}
+            if(area==0&&rejectCollapsedContours)throw new NotSupportedException("SVG stroke clip primitive is collapsed or numerically unstable.");
             if(area<0)contour.Reverse();if(area!=0)result.Add(contour);
         }
         var circleCount=0;

@@ -12,7 +12,7 @@ explicit nonzero clip rule. A ClipSet containing Text uses geometric `clipPath`
 for **all** its Clip groups, including enclosing Composite viewports. Separate
 glyphs and Areas form a union; nested Clip groups intersect. Empty glyphs add
 no silhouette: an all-empty Clip clips everything away, while another Area in
-the same Clip still contributes its geometry. Pure Path-only sets retain their
+the same Clip still contributes its geometry. Pure filled Path-only sets retain their
 previous output mode and visible text retains its previous serialized output.
 
 This representation follows the SVG1.1
@@ -25,8 +25,8 @@ permits direct references to paths and unions the child silhouettes. No nested
 Text permits `Font Size HScale CharDirection ReadDirection CTM Fill Stroke`,
 one or more TextCode children and the existing bounded CGTransform mappings.
 Fill defaults true and Stroke false; Boundary, inline pen fields, nested clips
-and unsupported properties refuse. Stroked Text/Path clip Areas remain outside
-the SVG subset. Area CTM and a valid Area DrawParam remain supported. Pen color
+and unsupported properties refuse. Stroked Text clip Areas remain outside the SVG subset. Increment175 adds the
+separate [straight stroked Path subset](SVG-STROKE-CLIPS.md). Area CTM and a valid Area DrawParam remain supported. Pen color
 and its Alpha do not color or fade an opaque clipping silhouette.
 
 The existing DeclaredOffsets policy applies: multi-scalar TextCode needs an
@@ -108,3 +108,6 @@ All earlier strict failures keep their own original thresholds/version scopes.
 Signatures remain NOT_VERIFIED. Windows/macOS, GUI/HTML, PDF/UA, broad OFD
 interoperability and full visual acceptance remain unverified/incomplete.
 No full restoration, binary reproduction, push or deployment was repeated.
+
+The follow-up [role and causal-control investigation](TEXT-CLIP-DIAGNOSIS.md)
+retains all four original failures and does not establish a Native/PDF fix.
