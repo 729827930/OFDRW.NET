@@ -175,7 +175,8 @@ public sealed partial class OfdReader
                 foreach(var color in new[]{fields.FillColor,fields.StrokeColor}.OfType<OfdColor>())
                 {
                     if(color.ColorSpace is{}cs){Require(cs,ResourceKind.ColorSpace);_=scope.GetColorSpace(cs);}
-                    if(color.HasAxialShading)foreach(var stop in color.ReadAxial().Stops)if(stop.Color.ColorSpace is{}stopCs){Require(stopCs,ResourceKind.ColorSpace);_=scope.GetColorSpace(stopCs);}
+                    var stops=color.HasAxialShading?color.ReadAxial().Stops:color.HasRadialShading?color.ReadRadial().Stops:Array.Empty<GradientStop>();
+                    foreach(var stop in stops)if(stop.Color.ColorSpace is{}stopCs){Require(stopCs,ResourceKind.ColorSpace);_=scope.GetColorSpace(stopCs);}
                 }
                 if(fields.Relative is not{}parent)break;current=parent;
             }

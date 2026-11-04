@@ -106,7 +106,7 @@ public sealed class ResourceCatalog
         =>ResolvePaintCore(graphic,parent,layer,defaultColorSpace,approximateDeviceCmyk,false).Style;
     public ResolvedPaintStyle ResolvePaintStyleWithParent(GraphicObject graphic,DrawingParameterDefinition? parent,PageLayer? layer=null,OfdId? defaultColorSpace=null)
         =>ResolvePaintCore(graphic,parent,layer,defaultColorSpace,false,true);
-    private ResolvedPaintStyle ResolvePaintCore(GraphicObject graphic,DrawingParameterDefinition? parent,PageLayer? layer,OfdId? defaultColorSpace,bool approximateDeviceCmyk,bool allowAxial)
+    private ResolvedPaintStyle ResolvePaintCore(GraphicObject graphic,DrawingParameterDefinition? parent,PageLayer? layer,OfdId? defaultColorSpace,bool approximateDeviceCmyk,bool allowComplexFill)
     {
         parent?.Validate();if(parent?.Relative!=null)throw new ArgumentException("Parent context must have an already resolved Relative chain.",nameof(parent));
         if(graphic.Kind is not("TextObject"or"PathObject"or"ImageObject"))throw new NotSupportedException($"Style resolution for {graphic.Name} is not implemented.");
@@ -120,10 +120,10 @@ public sealed class ResourceCatalog
         Rgba Color(OfdColor? color,Rgba missing,bool fill=false)
         {
             if(color==null)return missing;var cs=color.ColorSpace??defaultColorSpace;
-            if(!color.IsBasic&&fill&&allowAxial)
+            if(!color.IsBasic&&fill&&allowComplexFill)
             {
                 var unusedImageFill=graphic.Kind=="ImageObject"&&color.HasAxialShading&&!ReferenceEquals(color,declared.FillColor);
-                if(!unusedImageFill&&(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor)&&!color.HasAxialShading))throw new NotSupportedException("Non-solid paint requires supported Path fill; inherited paints support Direct axial only.");
+                if(!unusedImageFill&&(graphic.Kind!="PathObject"||!ReferenceEquals(color,declared.FillColor)&&!color.HasAxialShading&&!color.HasRadialShading))throw new NotSupportedException("Non-solid paint requires supported Path fill; inherited paints support bounded Direct axial/radial only.");
                 if(color.ColorSpace is{}outer)Rgb8(GetColorSpace(outer));
                 Rgba Endpoint(OfdColor stop){var stopCs=stop.ColorSpace??defaultColorSpace;var space=stopCs is{}sid?GetColorSpace(sid):DefaultRgb;Rgb8(space);return stop.Resolve(space);}
                 // Images use decoded pixels and object Alpha, not a pen fill.

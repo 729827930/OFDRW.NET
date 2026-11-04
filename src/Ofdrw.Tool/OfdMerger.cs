@@ -291,7 +291,7 @@ public static class OfdMerger
         }
         private void Color(XElement e)
         {
-            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject"&&e.Parent?.Name!=OfdXml.Namespace+"DrawParam")throw new NotSupportedException("Merge paint requires supported Path or DrawParam fill.");if(e.Parent?.Name==OfdXml.Namespace+"DrawParam")_=AxialShading.ParseColor(e);else if(e.Element(OfdXml.Namespace+"Pattern")!=null)_=TilingPattern.ParseColor(e);else if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}
+            if(e.HasElements){if(e.Name.LocalName!="FillColor"||e.Parent?.Name!=OfdXml.Namespace+"PathObject"&&e.Parent?.Name!=OfdXml.Namespace+"DrawParam")throw new NotSupportedException("Merge paint requires supported Path or DrawParam fill.");if(e.Parent?.Name==OfdXml.Namespace+"PathObject"&&e.Element(OfdXml.Namespace+"Pattern")!=null)_=TilingPattern.ParseColor(e);else if(e.Element(OfdXml.Namespace+"RadialShd")!=null)_=RadialShading.ParseColor(e);else _=AxialShading.ParseColor(e);}
             else Check(e,"Value Index ColorSpace Alpha","");
         }
         private void Resource(XElement e)

@@ -4,6 +4,8 @@
 
 SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md)，保持填充裁剪和完整描边；严格对照的1/1/2通道差异仍未通过。
 
+[可复用径向渐变参数](docs/RADIAL-PARAMETERS.md)补齐 Path 从图层、Relative 和 Composite 继承同心圆填充的转换能力；沿用原坐标和透明度，不扩展文字/图片渐变。
+
 [带 COLR0/CPAL0 的字体中的普通字形](docs/MONOCHROME-COLOR-METADATA.md)现在可按原轮廓显示；实际彩色字形继续明确拒绝，不静默丢色或替代字体。
 
 [渐变图层中的图片](docs/IMAGE-INHERITED-FILL.md)已修正误拒绝：图片验证继承画笔而不使用其填充色，保留像素和自身Alpha，不代表新增图片渐变着色。

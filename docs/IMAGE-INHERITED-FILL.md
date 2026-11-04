@@ -76,3 +76,6 @@ Signatures remain NOT_VERIFIED. Windows/macOS, GUI/HTML, PDF/UA and broad
 interoperability remain unverified. No new full recovery, binary reproduction,
 module promotion, push or deployment is claimed. Actual records are in
 `artifacts/local-increment-171/` and `artifacts/image-inherited-171-probe/report.json`.
+
+Later[radial Path parameters](RADIAL-PARAMETERS.md) expand only Path consumption;
+the Image exception on this page remains axial-only.

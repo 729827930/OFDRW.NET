@@ -32,7 +32,7 @@ internal static class AxialParameterTests
     {
         var color=A();var definition=new DrawingParameterDefinition(FillColor:color,LineWidth:.5);var xml=definition.ToXml(new(7));var parsed=DrawingParameterDefinition.Parse(xml);Yes(parsed.FillColor!.ReadAxial().Stops.Count==3&&parsed.FillColor.Alpha==173);xml.Element(O+"FillColor")!.RemoveNodes();Yes(parsed.FillColor.ReadAxial().Stops.Count==3);
         var d=new FixedDocumentBuilder(new("d58db23bea524831979ea735a84f0665"));var bad=A(new(99999));Refuse(()=>d.AddDrawingParameter(new(FillColor:bad)));var id=d.AddDrawingParameter(new(FillColor:color));Yes(id.Value==1);d.AddPage();using var r=Open(d.BuildPackage());Yes(r.GetResources().ResolveDrawingParameters(id).Element(O+"FillColor")!.Descendants(O+"Segment").Count()==3);
-        Refuse(()=>new DrawingParameterDefinition(StrokeColor:color).Validate());Refuse(()=>new DrawingParameterDefinition(FillColor:OfdColor.FromRadial(new(new(0,0),0,20,new([0,0,0]),new([255,255,255]),3))).Validate());
+        Refuse(()=>new DrawingParameterDefinition(StrokeColor:color).Validate());var radial=new DrawingParameterDefinition(FillColor:OfdColor.FromRadial(new(new(0,0),0,20,new([0,0,0]),new([255,255,255]),3)));radial.Validate();Yes(DrawingParameterDefinition.Parse(radial.ToXml(new(8))).FillColor!.ReadRadial().EndRadius==20);
     }
     static FixedDocumentBuilder Document(bool inline=false)
     {
