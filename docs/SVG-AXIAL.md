@@ -73,3 +73,7 @@ Unresolved prior strict visual gates remain, including the default full-page
 NOT_VERIFIED. Windows/macOS, browser/GUI, PDF/UA and broad interoperability remain
 unverified. No full OFD-A, complete converter/module parity, complex shaping,
 cryptographic verification, push or deployment is claimed.
+
+Later[non-padded H/V axial support](SVG-AXIAL-EXTENTS.md) extends the earlier165
+subset to Extend0/1/2. The165 data and historical strict results above remain
+unchanged; new168 strict residuals are recorded separately.

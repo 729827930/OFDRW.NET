@@ -7414,7 +7414,7 @@
     "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/color/color/CT_AxialShd.java": {
       "status": "Partial",
       "target": "src/Ofdrw.Core/AxialShading.cs; src/Ofdrw.Core/Colors.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfExporter.cs; src/Ofdrw.Core/GradientStops.cs",
-      "notes": "Increment37: Actual bounded Direct axial inline Path fill, two opaque direct RGB8 stops with missing/default or explicit0/1 positions, Extend0..3, object-local inverseCTM interpolation, continuous sampled RGB and PDFShading2/Function2/N1. Typed parse/write with32node/8192char paint bounds; stopownCS/documentDefault binding; template/Composite/page editing/merge preserved. No Repeat/Reflect/MapUnit/multistop/varying stopAlpha/ICC/Text/stroke/DP gradient or JavaAPI parity. Native16Fractioncentres and full rotation/crop/merge controls pass; Cairo1/Splash3>0 strict failures retained. Evidence: tests/Ofdrw.Tests/ThirtySeventhTests.cs; scripts/acceptance_axial.py; docs/INCREMENT-37.md.\n\nIncrement40: Actual piecewise Direct axial fill keeps every middlecolour/position, original local-axis and Extend semantics; binary interval sampling and PDFstitching; original2stop constructors/output preserved. Remaining: No missing3+position allocation, hardstops/duplicatepositions, Repeat/Reflect/MapUnit, variable stopAlpha, groupopacity, general radial/ICC/Text/stroke/DP paints or completeAPI/renderparity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.",
+      "notes": "Increment37: Actual bounded Direct axial inline Path fill, two opaque direct RGB8 stops with missing/default or explicit0/1 positions, Extend0..3, object-local inverseCTM interpolation, continuous sampled RGB and PDFShading2/Function2/N1. Typed parse/write with32node/8192char paint bounds; stopownCS/documentDefault binding; template/Composite/page editing/merge preserved. No Repeat/Reflect/MapUnit/multistop/varying stopAlpha/ICC/Text/stroke/DP gradient or JavaAPI parity. Native16Fractioncentres and full rotation/crop/merge controls pass; Cairo1/Splash3>0 strict failures retained. Evidence: tests/Ofdrw.Tests/ThirtySeventhTests.cs; scripts/acceptance_axial.py; docs/INCREMENT-37.md.\n\nIncrement40: Actual piecewise Direct axial fill keeps every middlecolour/position, original local-axis and Extend semantics; binary interval sampling and PDFstitching; original2stop constructors/output preserved. Remaining: No missing3+position allocation, hardstops/duplicatepositions, Repeat/Reflect/MapUnit, variable stopAlpha, groupopacity, general radial/ICC/Text/stroke/DP paints or completeAPI/renderparity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.\nIncrement168: Direct RGB8 inline Path SVG Extend0/1/2 including omitted0 on local H/V axes, both directions, object affine/template/Composite/edit/merge. Bounded cubic-hull enclosure clips fill at exact declared endpoint planes; separate original stroke/alpha preserved, empty fill keeps stroke. Nonpad local diagonals and unsupported paints refuse. Final logical1309/0 and23 published ordinary checks pass; strict independent SVG buffers1/1/2channels,max1 remainfalse. Equivalent-enclosure diagnostics limited to source1 do not replace original gates or prove unique backend cause. Existing pad3/radial controls byte-identical; no mapping/module promotion. See docs/SVG-AXIAL-EXTENTS.md.",
       "target_symbols": [
         "AxialShading.CreateWithStops",
         "AxialShading.Stops",
@@ -7446,6 +7446,23 @@
         },
         {
           "path": "docs/SVG-AXIAL.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SvgExtentTests.cs",
+          "test_functions": [
+            "Directions",
+            "DefaultAndEmpty",
+            "Precision",
+            "Refusals",
+            "Composition",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "tests/reference/svg_extent_enclosure_control.py"
+        },
+        {
+          "path": "docs/SVG-AXIAL-EXTENTS.md"
         }
       ],
       "evidence_scope": "Increment40 named functions: FortiethTests.Model, FortiethTests.Samples, FortiethTests.Parse, FortiethTests.Fixture. Source/namedtests inspected; parent reports500/500+23, not rerun here. Actual historical46PDF+9native/Java13controls are separate scoped evidence, not allnewvisual acceptance."
@@ -9099,7 +9116,7 @@
         "SvgPageOptions",
         "SvgPageExporter"
       ],
-      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.\nIncrement166: bounded inline Path Direct concentric circular RGB8 Extend=3 fill now exports SVG1.1 local userSpaceOnUse/pad radialGradient; inner radius maps knots to(r0+(r1-r0)*p)/r1 with final1, retaining constant inner disk and precise independent alpha/stroke, template/nested Composite/page edit/merge and geometric clips. Normalized intervals<1e-6 and unsupported maps/geometry/extensions refuse. Independent Fraction/rawOFD/FontTools whole-page controls pass three tolerance0 buffers on tested librsvg, not full Batik/API/module parity. Native/PDF algorithms and old strict failures unchanged. See docs/SVG-RADIAL.md.",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.\nIncrement166: bounded inline Path Direct concentric circular RGB8 Extend=3 fill now exports SVG1.1 local userSpaceOnUse/pad radialGradient; inner radius maps knots to(r0+(r1-r0)*p)/r1 with final1, retaining constant inner disk and precise independent alpha/stroke, template/nested Composite/page edit/merge and geometric clips. Normalized intervals<1e-6 and unsupported maps/geometry/extensions refuse. Independent Fraction/rawOFD/FontTools whole-page controls pass three tolerance0 buffers on tested librsvg, not full Batik/API/module parity. Native/PDF algorithms and old strict failures unchanged. See docs/SVG-RADIAL.md.\nIncrement168: Direct RGB8 inline Path SVG Extend0/1/2 including omitted0 on local H/V axes, both directions, object affine/template/Composite/edit/merge. Bounded cubic-hull enclosure clips fill at exact declared endpoint planes; separate original stroke/alpha preserved, empty fill keeps stroke. Nonpad local diagonals and unsupported paints refuse. Final logical1309/0 and23 published ordinary checks pass; strict independent SVG buffers1/1/2channels,max1 remainfalse. Equivalent-enclosure diagnostics limited to source1 do not replace original gates or prove unique backend cause. Existing pad3/radial controls byte-identical; no mapping/module promotion. See docs/SVG-AXIAL-EXTENTS.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/NinetyThirdTests.cs",
@@ -9173,6 +9190,23 @@
         },
         {
           "path": "docs/SVG-RADIAL.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SvgExtentTests.cs",
+          "test_functions": [
+            "Directions",
+            "DefaultAndEmpty",
+            "Precision",
+            "Refusals",
+            "Composition",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "tests/reference/svg_extent_enclosure_control.py"
+        },
+        {
+          "path": "docs/SVG-AXIAL-EXTENTS.md"
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."

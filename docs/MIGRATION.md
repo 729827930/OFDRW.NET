@@ -24,6 +24,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Native point markers](POINT-MARKERS.md) now admit positive-width solid Round explicit open zero-L subpaths, including overlapping union opacity, affine frames and stroked Path clips. Body/clip arc-preconversion admission was independently reviewed and fixed; other degenerate forms refuse. Real native/PDF/SVG/Chinese editing flows work, while the ideal8x whole-buffer gate remains false at96 channels/max8. The tested55-edge-circle representation fully reproduces that sample; no default tolerance change or module/file promotion.
 
+[Non-padded axial SVG fills](SVG-AXIAL-EXTENTS.md) add Direct local horizontal/vertical Extend=0/1/2, including omitted0, reversed axes, fill-only endpoint clipping and independent full stroke, across existing affine/template/vector/edit/merge frames. Local diagonal nonpad axes refuse. Logical/published workflows pass; three new strict buffers remain1/1/2channels/max1 false. Equivalent-enclosure controls only narrow the sample's representation dependence, not full visual parity. No module/file promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

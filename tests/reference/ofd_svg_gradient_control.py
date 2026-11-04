@@ -72,10 +72,10 @@ def independent(source,page,target):
     fill=ob.find(q+'FillColor');axis=fill.find(q+'AxialShd')if fill is not None else None;radial=fill.find(q+'RadialShd')if fill is not None else None;assert axis is None or radial is None;paint=color(fill,'none')if axis is None and radial is None else None
     shading=axis if axis is not None else radial
     if shading is not None:
-     assert shading.attrib['MapType']=='Direct'and shading.attrib['Extend']=='3';name=ident();start=shading.attrib['StartPoint'].split();end=shading.attrib['EndPoint'].split()
+     assert shading.attrib.get('MapType','Direct')=='Direct';extent=int(shading.attrib.get('Extend','0'));assert extent in [0,1,2,3];name=ident();start=shading.attrib['StartPoint'].split();end=shading.attrib['EndPoint'].split()
      if axis is not None:grad=E.SubElement(defs,s+'linearGradient',dict(id=name,gradientUnits='userSpaceOnUse',spreadMethod='pad',x1=start[0],y1=start[1],x2=end[0],y2=end[1],**{'color-interpolation':'sRGB'}))
      else:
-      assert start==end and Fraction(radial.attrib.get('Eccentricity','0'))==0 and Fraction(radial.attrib.get('Angle','0'))==0
+      assert extent==3 and start==end and Fraction(radial.attrib.get('Eccentricity','0'))==0 and Fraction(radial.attrib.get('Angle','0'))==0
       inner=Fraction(radial.attrib.get('StartRadius','0'));outer=Fraction(radial.attrib['EndRadius']);assert 0<=inner<outer
       grad=E.SubElement(defs,s+'radialGradient',dict(id=name,gradientUnits='userSpaceOnUse',spreadMethod='pad',cx=start[0],cy=start[1],fx=start[0],fy=start[1],r=radial.attrib['EndRadius'],**{'color-interpolation':'sRGB'}))
      for seg in shading:
@@ -84,7 +84,22 @@ def independent(source,page,target):
     attrs=dict(d=pathdata(ob.find(q+'AbbreviatedData').text),fill=paint if ob.attrib.get('Fill','false')=='true'else'none',**{'fill-opacity':str(int(ob.attrib.get('Alpha','255'))*int(fill.attrib.get('Alpha','255')if fill is not None else'0')/65025),'fill-rule':'nonzero','stroke':'none'})
     if ob.attrib.get('Stroke','true')=='true':
      c=ob.find(q+'StrokeColor');attrs.update(stroke=color(c,'black'),**{'stroke-width':ob.attrib.get('LineWidth','0.353'),'stroke-opacity':str(int(ob.attrib.get('Alpha','255'))*int(c.attrib.get('Alpha','255')if c is not None else'255')/65025),'stroke-linejoin':'miter','stroke-miterlimit':'3.528','stroke-linecap':'butt'})
-    E.SubElement(placed,s+'path',attrs)
+    if axis is not None and extent!=3 and attrs['fill']!='none':
+     # A fixture-only large enclosure, independent of the product control hull.
+     # All fixture path coordinates lie strictly inside+-500; these finite
+     # bounds cannot crop ink except at the declared extension planes.
+     assert all(abs(float(v))<500 for v in ob.find(q+'AbbreviatedData').text.split()if v not in ['M','L','C'])
+     start=list(map(Fraction,axis.attrib['StartPoint'].split()));end=list(map(Fraction,axis.attrib['EndPoint'].split()));lo=[Fraction(-1000),Fraction(-1000)];hi=[Fraction(1000),Fraction(1000)];dimension=0 if start[1]==end[1]else 1;assert start[1-dimension]==end[1-dimension]
+     if end[dimension]>start[dimension]:
+      if not extent&1:lo[dimension]=start[dimension]
+      if not extent&2:hi[dimension]=end[dimension]
+     else:
+      if not extent&1:hi[dimension]=start[dimension]
+      if not extent&2:lo[dimension]=end[dimension]
+     name=ident();cp=E.SubElement(defs,s+'clipPath',dict(id=name,clipPathUnits='userSpaceOnUse'));corners=[(lo[0],lo[1]),(hi[0],lo[1]),(hi[0],hi[1]),(lo[0],hi[1])];E.SubElement(cp,s+'path',dict(d='M '+' L '.join(str(float(x))+' '+str(float(y))for x,y in corners)+' Z'))
+     fillattrs=dict(attrs,stroke='none');E.SubElement(E.SubElement(placed,s+'g',{'clip-path':'url(#'+name+')'}),s+'path',fillattrs)
+     if attrs['stroke']!='none':E.SubElement(placed,s+'path',dict(attrs,fill='none'))
+    else:E.SubElement(placed,s+'path',attrs)
   try:
    world=rectclip(world,box);templates={x.attrib['ID']:x for x in common.findall(q+'TemplatePage')}
    for ref in pg.findall(q+'Template'):

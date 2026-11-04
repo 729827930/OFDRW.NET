@@ -1,0 +1,156 @@
+{
+  "feature": "SVG Direct local H/V axial Extend0/1/2 with fill-only clipping and independent stroke",
+  "sourceBase": "96e19357141925f2e933c40a3bf5166aa4d1521d",
+  "targeted": {
+    "tests": 6,
+    "failures": 0,
+    "path": "artifacts/local-increment-168/target-tests3.xml"
+  },
+  "fullLogicalSuite": {
+    "tests": 1309,
+    "failures": 0,
+    "seconds": 50.102239
+  },
+  "ordinaryPublishedChecks": 23,
+  "functionalPassed": true,
+  "strictIndependentSvgPairs": [
+    {
+      "label": "source-1",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "label": "source-2",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    },
+    {
+      "label": "merged-rotated",
+      "dimensions": [
+        160,
+        200
+      ],
+      "differentChannels": 2,
+      "maxChannelError": 1,
+      "tolerance": 0,
+      "passed": false
+    }
+  ],
+  "probeExit": 1,
+  "probeCliCalls": {
+    "total": 10,
+    "success": 9,
+    "expectedRefusal": 1
+  },
+  "extraCliCalls": {
+    "noStrokeControl": 1,
+    "historyMergedByteChecks": 2
+  },
+  "staticSvgRenders": 9,
+  "noStrokeDiagnostic": {
+    "command": [
+      "/tmp/ofdrw-svg-extent-168-acceptance/published/Ofdrw.Cli",
+      "export-svg",
+      "/workspace/OFDRW.NET/artifacts/local-increment-168/stroke-isolation/no-stroke.ofd",
+      "1",
+      "2",
+      "/workspace/OFDRW.NET/artifacts/local-increment-168/stroke-isolation/actual.svg"
+    ],
+    "exit": 0,
+    "sourcePathsWithStrokeDisabled": 17,
+    "differentChannels": 2,
+    "maxChannelError": 1,
+    "tolerance": 0,
+    "scope": "Additional no-stroke source/control only; original1/1/2channel gates remain unchanged"
+  },
+  "equivalentEnclosureDiagnostic": {
+    "changedClips": 7,
+    "originalPrimaryGateUnchanged": true,
+    "scope": "Only perpendicular enclosure changes; original fixture hull is0..20. No claim about unique renderer internals.",
+    "vs_actual": {
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    "vs_control": {
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  },
+  "scopeOfDiagnostic": "Only source1 perpendicular-enclosure representation; does not establish unique renderer internals or a common cause for all3 failures. Product hull and original reference remain unchanged.",
+  "oldControlBytePairs": 6,
+  "historyBytePairs": 21,
+  "compileDrafts": "target-tests.log and target-tests2.log preserve compile failures, no tests executed; final target-tests3 passed.",
+  "transportIncident": "Reviewer read-only command failed before process start with exec-server transport disconnected; root then verified git/df readable, no uncertain write repeated.",
+  "fullLibraryVisualPassed": false,
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "browserTested": false,
+  "push": false,
+  "deployment": false,
+  "inheritedStrictProbesNotRerun": [
+    "167 ideal-circle96/max8",
+    "8ppm",
+    "Splash",
+    "PDF radial",
+    "old SVG rotation"
+  ],
+  "SDKEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "sdk": "10.0.403",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "externalTools": {
+    "rsvg-2": {
+      "library": "librsvg-2.so.2",
+      "version": "2.60.0"
+    },
+    "cairo": {
+      "library": "libcairo.so.2",
+      "version": "1.18.4"
+    }
+  },
+  "bindings": {
+    "README.md": "2c6bf7afaf108c868c17ec3eca50de0c8032327bcc0830d3cd8041e945b5a478",
+    "docs/MIGRATION.md": "dbfda55e59ac9e293f58bb7e92d34bcd7bd6990de96d8169480a139f778dd617",
+    "docs/SVG-AXIAL-EXTENTS.md": "5e8a445f405a15b9dfc2f766a69ac1833a1e9081e0ec8f6048995b2dc5210620",
+    "docs/SVG-AXIAL.md": "97cded9252fd603e718ce62117684df039e1790e1f1f4e52a850359da4dd0d68",
+    "docs/inventory/migration-status.json": "bc70c11deeac93dc8dbf7ada5909034a0f57cf31aea68d64d05e35b34a4aeb6e",
+    "samples/documents/svg-extents/README.md": "eaed1bc6be9490c525cd2c106a46b8cf828c933193f9cc9c75c59e07f4258de6",
+    "samples/documents/svg-extents/page-1.png": "dc401c06a9d2dd6b483907c6000b513c43316861d964bf559b201748c5de1ab7",
+    "samples/documents/svg-extents/page-1.svg": "8d8886a2644f4159dd3cbe6525446b59d34cec86889c5746ed281f60e55e792c",
+    "samples/documents/svg-extents/source.ofd": "484ea160b897bc9c6426d899bea96b2cd9a0debbe58ac6ca7a6ba8a1acb76ddf",
+    "samples/documents/svg-extents/source.pdf": "07ab7055a7658ef43324568fe27c58997ce5630053993c855c8c35344df250d5",
+    "scripts/acceptance_svg_axial.py": "6f5a797260dedcd0607cbafd52d8c358dde2059c6e12a7d934e94daec35bef8e",
+    "src/Ofdrw.Converter/SvgPageExporter.cs": "cda1fac2ba84fcdeb42f11a54991660de0fe8689449146a068a87fd66c82784f",
+    "tests/Ofdrw.Tests/Program.cs": "a75e9957562c2abc065a9dd5688608232efab487e4912c57ee570cc9ec9b42cf",
+    "tests/Ofdrw.Tests/SvgAxialTests.cs": "a9ffe766bd8b022d2c80cf80f3e5aa0273db6c5abe2a49de8161d221a9205dd9",
+    "tests/Ofdrw.Tests/SvgExtentTests.cs": "e6d6dbe1037175f3c529bf6648140421702b490332987ccf83dbf8e69a8f6407",
+    "tests/reference/ofd_svg_gradient_control.py": "df36751a7098a8a878d31ada818d561df72f106906f2e3d0fa83ea146c98884e",
+    "tests/reference/svg_extent_enclosure_control.py": "825caeaa1e602a6c91ea0df96b485b1ec0c72465a5a8790c2ee8e18e4180a538",
+    "tests/reference/svg_extent_stroke_isolation.py": "adca3861412827f1ada90ba3a4454a025ea17f12374e32c0bc43e78323aad343"
+  }
+}

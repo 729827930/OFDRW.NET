@@ -13,7 +13,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from pypdf import PdfReader
 p=argparse.ArgumentParser()
 for n in ['published','dotnet-root','source','work-dir']:p.add_argument('--'+n,required=True,type=Path)
-p.add_argument('--paint-kind',choices=['axial','radial'],default='axial')
+p.add_argument('--paint-kind',choices=['axial','radial','extent'],default='axial')
 a=p.parse_args();root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'tests/reference'));from svg_rasterizer import render
 w=a.work_dir.resolve();w.mkdir(exist_ok=False);(w/'clean').mkdir();(w/'empty').mkdir()
 q='{http://www.ofdspec.org/2016}';s='{http://www.w3.org/2000/svg}';E.register_namespace('',s[1:-1]);env=dict(os.environ,DOTNET_ROOT=str(a.dotnet_root.resolve()),PATH=str(w/'empty'))
@@ -36,7 +36,16 @@ try:
  # Constant terminal colors outside the axis remain real padded ink, not transparent.
  with Image.open(w/'source-1-actual.png')as im:
   if a.paint_kind=='axial':assert im.convert('RGB').getpixel((15,20))==(220,40,80)and im.convert('RGB').getpixel((185,20))==(40,60,220)
-  else:assert im.convert('RGB').getpixel((100,20))==(220,40,80)and im.convert('RGB').getpixel((15,20))==(40,60,220)
+  elif a.paint_kind=='radial':assert im.convert('RGB').getpixel((100,20))==(220,40,80)and im.convert('RGB').getpixel((15,20))==(40,60,220)
+ if a.paint_kind=='extent':
+  with Image.open(w/'source-1-actual.png')as im:
+   im=im.convert('RGB');white=(255,255,255)
+   assert im.getpixel((15,20))==white and im.getpixel((45,20))==white and im.getpixel((10,20))!=white
+   assert im.getpixel((15,44))!=white and im.getpixel((45,44))==white
+   assert im.getpixel((15,68))==white and im.getpixel((45,68))!=white
+   assert im.getpixel((75,44))==white and im.getpixel((105,44))!=white
+  with Image.open(w/'source-2-actual.png')as im:
+   im=im.convert('RGB');assert im.getpixel((30,12))==white and im.getpixel((30,28))==white and im.getpixel((30,20))!=white
  plan=w/'edit.json';plan.write_text(json.dumps(dict(modificationDate='2026-11-04',operations=[dict(action='duplicate',page=1,before=3),dict(action='rotate',page=3,degrees=90)])));run(['edit-ofd',plan,w/'edited.ofd',source]);run(['merge-ofd',w/'merged.ofd',source,w/'edited.ofd']);run(['convert-pdf',w/'merged.ofd',w/'merged.pdf']);m=PdfReader(w/'merged.pdf',strict=True);assert len(m.pages)==5
  run(['export-svg',w/'merged.ofd',5,2,w/'merged.svg']);text=independent(w/'merged.ofd',5,w/'merged-control.svg');assert''.join(m.pages[4].extract_text().split())==''.join(text.split());pair(w/'merged.svg',w/'merged-control.svg','merged-rotated')
  # Unsupported extensions must still fail atomically, including at the CLI path.
@@ -45,7 +54,10 @@ try:
    raw=z.read(n)
    if n.endswith('.xml'):
     x=E.fromstring(raw)
-    for axis in x.iter(q+('AxialShd'if a.paint_kind=='axial'else'RadialShd')):axis.set('Extend','0')
+    for axis in x.iter(q+('RadialShd'if a.paint_kind=='radial'else'AxialShd')):
+     axis.set('Extend','0')
+     if a.paint_kind!='radial':
+      start=list(map(float,axis.attrib['StartPoint'].split()));axis.set('EndPoint',f'{start[0]+1} {start[1]+1}')
     raw=E.tostring(x,encoding='utf-8')
    out.writestr(n,raw)
  run(['export-svg',w/'unsupported.ofd',1,2,w/'refused.svg'],1);assert not(w/'refused.svg').exists()

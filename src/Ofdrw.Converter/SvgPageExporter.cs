@@ -101,8 +101,10 @@ public static class SvgPageExporter
         }
         private static void Area(XElement area){Check(area,"","PhysicalBox ApplicationBox ContentBox BleedBox");foreach(var b in area.Elements())Check(b,"","");}
         private string Path(PathData source,AffineMatrix? checkTransform=null)
+            =>CubicPath(PathGeometry.ToCubics(source),checkTransform);
+        private string CubicPath(PathData path,AffineMatrix? checkTransform=null)
         {
-            var path=PathGeometry.ToCubics(source);if(path.Commands.Count>500000-commands)throw new InvalidDataException("SVG path/outline command budget exceeded.");commands+=path.Commands.Count;Charge(path.Commands.Count*8L);var b=new StringBuilder();
+            if(path.Commands.Count>500000-commands)throw new InvalidDataException("SVG path/outline command budget exceeded.");commands+=path.Commands.Count;Charge(path.Commands.Count*8L);var b=new StringBuilder();
             foreach(var c in path.Commands)
             {
                 b.Append(c.Operator switch{"M"=>"M","L"=>"L","B"=>"C","C"=>"Z",_=>throw new InvalidDataException("Unexpected cubic SVG path operator.")});
@@ -122,7 +124,7 @@ public static class SvgPageExporter
         {
             // userSpaceOnUse is the referencing path's local coordinate system:
             // its enclosing object CTM transforms both the axis and the ink once.
-            if(paint.Extend!=3)throw new NotSupportedException("SVG axial fills require Direct Extend=3; nonextended/one-sided paints are not padded implicitly.");
+            if(paint.Extend!=3&&paint.Start.X!=paint.End.X&&paint.Start.Y!=paint.End.Y)throw new NotSupportedException("Non-padded SVG axial fills require a horizontal or vertical local axis.");
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
             if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG axial paint requires a stable invertible object CTM.");
             foreach(var point in new[]{paint.Start,paint.End}){var transformed=matrix.Transform(point);_=N(transformed.X);_=N(transformed.Y);}
@@ -131,6 +133,35 @@ public static class SvgPageExporter
             var stops=paint.Ramp?.Stops??new[]{new ResolvedGradientStop(0,paint.First),new ResolvedGradientStop(1,paint.Last)};
             foreach(var stop in stops)gradient.Add(E("stop",A("offset",N(stop.Position)),A("stop-color",Color(stop.Color)),A("stop-opacity","1")));
             defs.Add(gradient);return "url(#"+id+")";
+        }
+        private string AxialExtentClip(ResolvedAxialShading paint,PathData data,AffineMatrix matrix)
+        {
+            var left=double.PositiveInfinity;var top=left;var right=double.NegativeInfinity;var bottom=right;
+            // The cubic control hull encloses all fill ink. Padding only the
+            // enclosure avoids an unnecessary clip at an existing path edge.
+            foreach(var c in data.Commands)for(var i=0;i<c.Operands.Count;i+=2)
+            {Charge(1);left=Math.Min(left,c.Operands[i]);right=Math.Max(right,c.Operands[i]);top=Math.Min(top,c.Operands[i+1]);bottom=Math.Max(bottom,c.Operands[i+1]);}
+            left-=1;right+=1;top-=1;bottom+=1;
+            if(paint.Start.Y==paint.End.Y)
+            {
+                if(paint.End.X>paint.Start.X){if((paint.Extend&1)==0)left=Math.Max(left,paint.Start.X);if((paint.Extend&2)==0)right=Math.Min(right,paint.End.X);}
+                else{if((paint.Extend&1)==0)right=Math.Min(right,paint.Start.X);if((paint.Extend&2)==0)left=Math.Max(left,paint.End.X);}
+            }
+            else
+            {
+                if(paint.End.Y>paint.Start.Y){if((paint.Extend&1)==0)top=Math.Max(top,paint.Start.Y);if((paint.Extend&2)==0)bottom=Math.Min(bottom,paint.End.Y);}
+                else{if((paint.Extend&1)==0)bottom=Math.Min(bottom,paint.Start.Y);if((paint.Extend&2)==0)top=Math.Max(top,paint.End.Y);}
+            }
+            var id=Id();var clip=E("clipPath",A("id",id),A("clipPathUnits","userSpaceOnUse"));
+            if(right>left&&bottom>top)
+            {
+                var corners=new[]{new Point(left,top),new Point(right,top),new Point(right,bottom),new Point(left,bottom)};
+                foreach(var point in corners){_=N(point.X);_=N(point.Y);var world=matrix.Transform(point);_=N(world.X);_=N(world.Y);}Charge(4);
+                // Use endpoint coordinates directly: width subtraction must not
+                // move an exact declared gradient endpoint by a rounding step.
+                clip.Add(E("path",A("d","M "+string.Join(" L ",corners.Select(p=>N(p.X)+" "+N(p.Y)))+" Z"),A("clip-rule","nonzero")));
+            }
+            defs.Add(clip);return id;
         }
         private string Radial(ResolvedRadialShading paint,AffineMatrix matrix)
         {
@@ -169,7 +200,15 @@ public static class SvgPageExporter
             switch(graphic.Kind)
             {
                 case "PathObject":
-                    if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var path=E("path",A("d",Path(graphic.Path!,matrix)),A("fill",Bool(x,"Fill",false)?fillPaint:"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);break;
+                {
+                    if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var data=PathGeometry.ToCubics(graphic.Path!);var d=CubicPath(data,matrix);var path=E("path",A("d",d),A("fill",Bool(x,"Fill",false)?fillPaint:"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));
+                    if(Bool(x,"Fill",false)&&paint.AxialFill is{}limited&&limited.Extend!=3)
+                    {
+                        path.Add(A("clip-path","url(#"+AxialExtentClip(limited,data,matrix)+")"));placed.Add(path);
+                        if(Bool(x,"Stroke",true)){var outline=E("path",A("d",d),A("fill","none"));Stroke(outline,s,Color(s.Stroke),stroke);placed.Add(outline);}
+                    }
+                    else{if(Bool(x,"Stroke",true)){path.Attribute("stroke")!.Remove();Stroke(path,s,Color(s.Stroke),stroke);}placed.Add(path);}break;
+                }
                 case "TextObject":
                     var textStroke=Bool(x,"Stroke",false);var textFill=Bool(x,"Fill",true);
                     if(!textStroke&&!textFill)throw new NotSupportedException("SVG text with neither fill nor stroke is outside the visible text subset.");
