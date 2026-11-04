@@ -26,3 +26,5 @@ dotnet /tmp/canvas-text-published/Ofdrw.Cli.dll convert-pdf /tmp/canvas-text-new
 replay.json记录全部原始产物/字体SHA，不额外复制字体。
 
 第149批仅完全不透明可见字形的PDF表示兼容修复后，当前转换原字节参照为canvas-149.pdf；原canvas.pdf及OFD/PNG保持原字节，原失败记录未改。replay.json分别记录两版。非不透明文字、描边和搜索层不改；不是全视觉通过。
+
+第150批当前转换参照为canvas-150.pdf，仅省略已严格证明几何冗余的矩形clip软蒙版使用；所有验证、蒙版对象、原Boundary及绘制几何保持。前两版PDF和原OFD/PNG保留。该样例四个角度的表示比较仍须按本轮实跑报告判断，不能推断全视觉或全部格式等价。

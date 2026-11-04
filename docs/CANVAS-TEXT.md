@@ -70,3 +70,5 @@ Native/Cairo/Splash表示均零差，严格表示探针退出0；这不是全视
 PDF/UA及广泛互操作未验。无新增依赖，无JDK内部源码复制；根MIT与实际Apache
 NOTICE及样例字体OFL分别保留。14模块、570源码映射不能换算完成功能率。
 本地提交和恢复验证不等于远端交付，本轮不推送部署。
+
+第150版矩形裁剪表示修复及四角度实跑范围见[PDF矩形裁剪](PDF-RECTANGLE-CLIPS.md)。旧PDF和失败保留，当前样例参照由replay.json显式选取。

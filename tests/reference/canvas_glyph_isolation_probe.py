@@ -5,16 +5,18 @@ from pathlib import Path
 from PIL import Image
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
+from pdf_clip_equivalence import normalized_redundant_masks
 ROOT=Path(__file__).resolve().parents[2]
 
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def normalized(page):
+def normalized(page,reader):
     forms=page['/Resources']['/XObject']
     def replace(m):
         obj=forms['/'+m.group(1)].get_object()
         signature=hashlib.sha256(obj.get_data()+str(obj['/BBox']).encode()).hexdigest()
         return '/Ink'+signature+' Do'
-    return re.sub(r'/(Glyph[0-9]+) Do',replace,page.get_contents().get_data().decode())
+    data,_=normalized_redundant_masks(page,reader)
+    return re.sub(r'/(Glyph[0-9]+) Do',replace,data)
 
 def run(a):
     out=a.output.resolve();out.mkdir(mode=0o700);sample=ROOT/'samples/documents/canvas-text'
@@ -22,12 +24,12 @@ def run(a):
     env=dict(os.environ,PATH='',DOTNET_ROOT='/workspace/.toolchains/dotnet',DOTNET_CLI_HOME='/tmp/ofdrw-dotnet-home',DOTNET_GENERATE_ASPNET_CERTIFICATE='false')
     p=subprocess.run([a.published.resolve()/'Ofdrw.Cli','convert-pdf',source,out/'current.pdf'],cwd=out,env=env,capture_output=True,timeout=180)
     (out/'convert.stdout').write_bytes(p.stdout);(out/'convert.stderr').write_bytes(p.stderr);assert p.returncode==0
-    assert(out/'current.pdf').read_bytes()==(sample/'canvas-149.pdf').read_bytes()
+    assert(out/'current.pdf').read_bytes()==(sample/json.loads((sample/'replay.json').read_text())['currentPdf']).read_bytes()
     choices=[]
     with PdfReader(original)as old,PdfReader(out/'current.pdf')as new:
         assert len(old.pages)==len(new.pages)==2
         for page,prior in zip(new.pages,old.pages):
-            assert normalized(page)==normalized(prior),'Existing path/BBox/matrix/color/clip/alpha/text numeric content changed'
+            assert normalized(page,new)==normalized(prior,old),'Existing path/BBox/matrix/color/clip/alpha/text numeric content changed'
             assert page.extract_text()==prior.extract_text()
             stack=[];alpha=1
             for args,op in ContentStream(page.get_contents(),new).operations:
@@ -97,7 +99,7 @@ def run(a):
         raw_control=json.loads((out/'independent-raw/report.json').read_text())
         assert all(m['zeroTolerancePassed']for m in raw_control['metrics']if m['variant']=='opaque-only')
     assert before==(digest(source),digest(original))
-    report=dict(passed=True,actualCleanPublishedCLI=True,smoke=a.smoke,originalOFD_SHA256=before[0],originalPDF_SHA256=before[1],originalFrozenInputRetained=True,currentPDFRawReproduced=True,actualOriginalAndCurrentCanonicalVisiblePathsBBoxMatricesColorsAlphaClipsAndSearchUnchanged=True,actualPerGlyphOpacityChoice=choices,perGlyphNotWholeRunIsolation=True,actualCLIReceipts=calls,actualQuarterTurnSameBackendPairs=rotated,actualOldExporterFrozenRotatedZeroGates=old_rotated,rotationEvidenceInheritedWhenSmoke=a.smoke,opaqueAndOrdinaryCacheVariantsBothUsed=True,originalAndCurrentZeroGates=pairs,oldToNewPixelChanges=changed,originalNonopaqueGreenPixelsExact=True if not a.smoke else'InheritedFromMain',independentFontToolsHandPDF=raw_control,independentReferenceInheritedWhenSmoke=a.smoke,currentSameBackendRepresentationZeroPassed=True if not a.smoke else'InheritedFromMain',rotationVisualStrictPassed=not a.smoke and all(p['zeroTolerancePassed']for p in rotated),strictVisualRequested=a.strict_visual,fullVisualAcceptancePassed=False,originalOtherFailureGatesRetained=True,uniqueCairoInternalCauseProven=False,SDKCalls=0,browserCalls=0,HTMLProbeCalls=0,pushAttempted=False)
+    report=dict(passed=True,actualCleanPublishedCLI=True,smoke=a.smoke,originalOFD_SHA256=before[0],originalPDF_SHA256=before[1],originalFrozenInputRetained=True,currentPDFRawReproduced=True,actualCanonicalDrawingNumericContentAndNonredundantClipsAndSearchUnchanged=True,onlyIndependentlyProvedGeometricMaskUsesMayNormalize=True,actualPerGlyphOpacityChoice=choices,perGlyphNotWholeRunIsolation=True,actualCLIReceipts=calls,actualQuarterTurnSameBackendPairs=rotated,actualOldExporterFrozenRotatedZeroGates=old_rotated,rotationEvidenceInheritedWhenSmoke=a.smoke,opaqueAndOrdinaryCacheVariantsBothUsed=True,originalAndCurrentZeroGates=pairs,oldToNewPixelChanges=changed,originalNonopaqueGreenPixelsExact=True if not a.smoke else'InheritedFromMain',independentFontToolsHandPDF=raw_control,independentReferenceInheritedWhenSmoke=a.smoke,currentSameBackendRepresentationZeroPassed=True if not a.smoke else'InheritedFromMain',rotationVisualStrictPassed=not a.smoke and all(p['zeroTolerancePassed']for p in rotated),strictVisualRequested=a.strict_visual,fullVisualAcceptancePassed=False,originalOtherFailureGatesRetained=True,uniqueCairoInternalCauseProven=False,SDKCalls=0,browserCalls=0,HTMLProbeCalls=0,pushAttempted=False)
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(passed=True,smoke=a.smoke,actualGlyphCalls=len(choices),pairs=pairs,fullVisualAcceptancePassed=False)))
     return 1 if a.strict_visual and not report['rotationVisualStrictPassed'] else 0
 

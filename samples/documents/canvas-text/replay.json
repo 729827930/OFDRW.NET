@@ -24,6 +24,11 @@
       "path": "canvas-149.pdf",
       "bytes": 75889,
       "sha256": "133c846f9f5a03524fe962428f218e75a480d27f0069a0db60f48b97ebe0b7e3"
+    },
+    {
+      "path": "canvas-150.pdf",
+      "bytes": 75888,
+      "sha256": "7b2dab113beac66245bd7d43448ad844feed79cbe5f242551c9320ab2def827d"
     }
   ],
   "font": {
@@ -35,7 +40,11 @@
   "CairoZeroTolerancePassed": false,
   "CairoDifferenceChannels": 2234,
   "CairoMax": 148,
-  "currentPdf": "canvas-149.pdf",
+  "currentPdf": "canvas-150.pdf",
   "originalPDFFrozenAndRetained": "canvas.pdf",
-  "currentCairoBodyVersusCompositeZeroTolerancePassed": true
+  "currentCairoBodyVersusCompositeZeroTolerancePassed": true,
+  "previousPDFVersionsRetained": [
+    "canvas.pdf",
+    "canvas-149.pdf"
+  ]
 }

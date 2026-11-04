@@ -29,6 +29,11 @@
       "path": "canvas-149.pdf",
       "bytes": 32538,
       "sha256": "7350f41b589c204448ead5a801939dcdb5bad7bb76cb501df961915da0c0a648"
+    },
+    {
+      "path": "canvas-150.pdf",
+      "bytes": 32538,
+      "sha256": "7350f41b589c204448ead5a801939dcdb5bad7bb76cb501df961915da0c0a648"
     }
   ],
   "font": {
@@ -37,6 +42,10 @@
     "sha256": "3ea63d50cde657ce78dd45ea0de964f05b54efa2ae04267d7c98c1afcef82a2a"
   },
   "scope": "Two-page PNG pixel-crop canvas, native preview is not full backend visual acceptance",
-  "currentPdf": "canvas-149.pdf",
-  "originalPDFFrozenAndRetained": "canvas.pdf"
+  "currentPdf": "canvas-150.pdf",
+  "originalPDFFrozenAndRetained": "canvas.pdf",
+  "previousPDFVersionsRetained": [
+    "canvas.pdf",
+    "canvas-149.pdf"
+  ]
 }

@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "c19cbae9d7b57eab753c560752914a0f3d527930",
+  "sourceBundleSHA256": "a2f44f5d162ded41a6882a185e61cf611847db82e91db7b67b3fd49e3565f1c0",
+  "oldPublicationInventorySHA256": "61ef7ad1b659d637012ad218277f629a92d293021a808d1ef9be537269fee544",
+  "rows": [
+    {
+      "angle": 90,
+      "oldPDF": {
+        "path": "original-90.pdf",
+        "bytes": 44724,
+        "sha256": "dde7a023f80862e2a485d91bd89348df73d14297c602d0fc407e9c91ebd78485"
+      },
+      "sourceOFD": {
+        "path": "tests/reference/fixtures/canvas-text-148-rotations/rotate-90.ofd",
+        "sha256": "59213395a3351fb657d250dca2e37d8c6443a28a9879ad2070dfa95924f9a4d6"
+      }
+    },
+    {
+      "angle": 180,
+      "oldPDF": {
+        "path": "original-180.pdf",
+        "bytes": 44738,
+        "sha256": "485a803d07341327f94051714b40f6a67040b27359a22f94e4c98706a9622e82"
+      },
+      "sourceOFD": {
+        "path": "tests/reference/fixtures/canvas-text-148-rotations/rotate-180.ofd",
+        "sha256": "2661b8a20e6b732d53a7dc72c42cd33fb1f209ca963a10a515bb4503b9fd956d"
+      }
+    },
+    {
+      "angle": 270,
+      "oldPDF": {
+        "path": "original-270.pdf",
+        "bytes": 44719,
+        "sha256": "602b46b86ee95a60a70e22e9b8bb17f4fe1dd7f37d4def6f74c31fd647bfe0a6"
+      },
+      "sourceOFD": {
+        "path": "tests/reference/fixtures/canvas-text-148-rotations/rotate-270.ofd",
+        "sha256": "7269b3691caa347db04a7bc9031f167625fe0e7296981c65452e29679a3ac8dd"
+      }
+    }
+  ],
+  "original149Cairo90And270": {
+    "channels": 1728,
+    "max": 3,
+    "passed": false
+  },
+  "original149Cairo180ZeroPassed": true,
+  "notNewExpectedOutput": true
+}

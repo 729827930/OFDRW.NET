@@ -219,9 +219,13 @@ public static class PdfExporter
             var paint=source.ResolvePaintStyle(graphic);var style=paint.Style;if(!style.Visible)return;var box=graphic.Boundary??throw new InvalidDataException("PDF graphic lacks Boundary.");
             var prefixStart=output.Length;
             output.AppendLine($"q {N(box.X)} {N(box.Y)} {N(box.Width)} {N(box.Height)} re W n");
-            Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform);
-            var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));output.AppendLine(Matrix(matrix)+" cm");
+            var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));
             var fillAlpha=OpacityMath.Product(style.Fill.Alpha,style.Alpha);var strokeAlpha=OpacityMath.Product(style.Stroke.Alpha,style.Alpha);
+            Box? rectangularInk=null;
+            if(graphic.Kind=="PathObject"&&Bool(xml,"Fill",false)&&!Bool(xml,"Stroke",true)&&fillAlpha==OpacityMath.ProductScale&&paint.PatternFill==null&&paint.AxialFill==null&&paint.RadialFill==null)
+            {Charge(128);rectangularInk=SimpleRectangle(graphic.Path!,matrix);if(rectangularInk is{}ink&&!ProofContains(currentPageBox,ink))rectangularInk=null;}
+            Clip(output,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,rectangularInk);
+            output.AppendLine(Matrix(matrix)+" cm");
             if(graphic.Kind=="ImageObject")fillAlpha=OpacityMath.Product(255,style.Alpha);
             if(!alphas.TryGetValue((fillAlpha,strokeAlpha),out var alpha)){alpha=("GS"+(alphas.Count+1),file.Add($"<< /Type /ExtGState /ca {N(OpacityMath.Normalize(fillAlpha))} /CA {N(OpacityMath.Normalize(strokeAlpha))} >>"));alphas.Add((fillAlpha,strokeAlpha),alpha);}output.AppendLine($"/{alpha.Name} gs");
             output.AppendLine($"{Color(style.Fill)} rg {Color(style.Stroke)} RG");
@@ -373,43 +377,86 @@ public static class PdfExporter
             var cap=style.Cap.ToLowerInvariant()switch{"butt"=>0,"round"=>1,"square"=>2,_=>throw new InvalidDataException("Unknown cap.")};var join=style.Join.ToLowerInvariant()switch{"miter"=>0,"round"=>1,"bevel"=>2,_=>throw new InvalidDataException("Unknown join.")};
             output.AppendLine($"{N(style.LineWidth)} w {cap} J {join} j {N(Math.Max(1,style.MiterLimit))} M [{string.Join(' ',pattern.Select(N))}] {N(phase)} d");
         }
-        private void Clip(StringBuilder output,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform)
+        // Only an exact, nondegenerate, single-contour rectangle is a proof witness.
+        // No epsilon, curve/stroke bounds or union-of-Area bounding-box inference.
+        private static Box? SimpleRectangle(PathData path,AffineMatrix matrix)
+        {
+            var c=path.Commands;
+            if(c.Count!=5||c[0].Operator is not("M"or"S")||c[4].Operator!="C"||c[4].Operands.Count!=0||
+                c.Take(4).Any(v=>v.Operands.Count!=2)||c.Skip(1).Take(3).Any(v=>v.Operator!="L"))return null;
+            // Restrict the witness to exact integer arithmetic: each product is
+            // <=1e12 and each sum <=2e12+1e6, below the53-bit integer limit.
+            // Other finite coordinates/matrices remain supported through the old mask.
+            static bool Integral(double v)=>double.IsFinite(v)&&Math.Abs(v)<=1e6&&v==Math.Truncate(v);
+            if(new[]{matrix.A,matrix.B,matrix.C,matrix.D,matrix.E,matrix.F}.Any(v=>!Integral(v))||
+                c.Take(4).SelectMany(v=>v.Operands).Any(v=>!Integral(v)))return null;
+            var points=c.Take(4).Select(v=>matrix.Transform(new(v.Operands[0],v.Operands[1]))).ToArray();
+            if(points.Any(p=>!double.IsFinite(p.X)||!double.IsFinite(p.Y)||Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)||points.Distinct().Count()!=4)return null;
+            var x0=points.Min(p=>p.X);var x1=points.Max(p=>p.X);var y0=points.Min(p=>p.Y);var y1=points.Max(p=>p.Y);
+            if(x0>=x1||y0>=y1||points.Any(p=>(p.X!=x0&&p.X!=x1)||(p.Y!=y0&&p.Y!=y1)))return null;
+            for(var i=0;i<4;i++){var a=points[i];var b=points[(i+1)%4];if(a.X!=b.X&&a.Y!=b.Y)return null;}
+            return new(x0,y0,x1-x0,y1-y0);
+        }
+        private static bool ProofContains(Box outer,Box inner)
+        {
+            // All endpoints/differences are exact bounded integers; do not round
+            // fractional bounds outward to manufacture a containment witness.
+            var values=new[]{outer.X,outer.Y,outer.Width,outer.Height,inner.X,inner.Y,inner.Width,inner.Height};
+            if(values.Any(v=>!double.IsFinite(v)||Math.Abs(v)>2e9||v!=Math.Truncate(v))||outer.Width<=0||outer.Height<=0||inner.Width<=0||inner.Height<=0)return false;
+            return outer.X<=inner.X&&outer.Y<=inner.Y&&outer.X+outer.Width>=inner.X+inner.Width&&outer.Y+outer.Height>=inner.Y+inner.Height;
+        }
+        private void Clip(StringBuilder output,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform,Box? rectangularInk=null)
         {
             if(set==null)return;var root=set.ToXml();Check(root,"TransFlag","Clip");if(root.Elements().Count()>128)throw new InvalidDataException("PDF clip count limit exceeded.");
-            var forms=new List<int>();
+            var forms=new List<int>();var redundant=rectangularInk!=null;
             foreach(var clip in root.Elements())
             {
                 Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length==0||areas.Length>128)throw new InvalidDataException("PDF Clip Area count is outside1..128.");
                 var content=new StringBuilder("1 g 1 G\n");
+                var covered=false;var simple=true;
                 foreach(var area in areas)
                 {
                     Check(area,"CTM DrawParam","Path Text");var items=area.Elements().ToArray();if(items.Length!=1)throw new InvalidDataException("PDF clip Area needs one Path or Text.");var item=items[0];
                     var matrix=item.Attribute("CTM")is{}pm?AffineMatrix.Parse(pm.Value):AffineMatrix.Identity;if(area.Attribute("CTM")is{}am)matrix=matrix.Then(AffineMatrix.Parse(am.Value));if(set.TransformWithObject)matrix=matrix.Then(transform??AffineMatrix.Identity);matrix=matrix.Then(new(1,0,0,1,boundary.X,boundary.Y));
                     XElement? parameters=null;if(area.Attribute("DrawParam")is{}dp){var penId=OfdId.Parse(dp.Value);ValidateParameters(resources,penId);parameters=resources.ResolveDrawingParameters(penId);}
-                    if(matrix.A*matrix.D-matrix.B*matrix.C==0)continue; // A collapsed area paints no region.
-                    var style=ClipStroke(item,parameters);content.AppendLine($"q {N(matrix.A)} {N(matrix.B)} {N(matrix.C)} {N(matrix.D)} {N(matrix.E)} {N(matrix.F)} cm");
+                    var collapsed=matrix.A*matrix.D-matrix.B*matrix.C==0; // Still validate the complete Area before discarding collapsed paint.
+                    var areaContent=new StringBuilder();var style=ClipStroke(item,parameters);areaContent.AppendLine($"q {N(matrix.A)} {N(matrix.B)} {N(matrix.C)} {N(matrix.D)} {N(matrix.E)} {N(matrix.F)} cm");
                     // Stroke in area coordinates; PDF's CTM transforms its geometry as well as its centerline.
                     // Glyph size/HScale is already applied to outlines, but never to the millimetre pen width.
-                    Stroke(content,style);
+                    Stroke(areaContent,style);
                     if(item.Name==OfdXml.Namespace+"Path")
                     {
                         Check(item,"Stroke Fill Rule CTM LineWidth Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData");
                         if(item.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("PDF clip Path requires one AbbreviatedData.");
                         Check(item.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");
-                        var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(content,data,AffineMatrix.Identity);PaintClip(content,Bool(item,"Stroke",true),Bool(item,"Fill",false),Rule(item));
+                        var data=PathData.Parse(item.RequiredText("AbbreviatedData"));Charge(data.Commands.Count*8L);AppendPath(areaContent,data,AffineMatrix.Identity);PaintClip(areaContent,Bool(item,"Stroke",true),Bool(item,"Fill",false),Rule(item));
+                        if(rectangularInk is{}ink)
+                        {
+                            Charge(128);
+                            var rectangle=!collapsed&&Bool(item,"Fill",false)&&!Bool(item,"Stroke",true)?SimpleRectangle(data,matrix):null;
+                            if(rectangle is{}r)covered|=ProofContains(r,ink);
+                            else simple=false;
+                        }
                     }
                     else
                     {
+                        simple=false;
                         Check(item,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                         var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;
                             var glyphMatrix=TextOrientation.GlyphMatrix(run.CharDirection,scale,run.HorizontalScale,new(glyph.X,glyph.Y));
-                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(content,data,glyphMatrix);PaintClip(content,Bool(item,"Stroke",false),Bool(item,"Fill",true),false);
+                            var data=new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray())));Charge(data.Commands.Count*8L);AppendPath(areaContent,data,glyphMatrix);PaintClip(areaContent,Bool(item,"Stroke",false),Bool(item,"Fill",true),false);
                         }
                     }
-                    content.AppendLine("Q");
+                    areaContent.AppendLine("Q");
+                    const int clipContentLimit=16*1024*1024;
+                    if(areaContent.Length>clipContentLimit||!collapsed&&areaContent.Length>clipContentLimit-content.Length)
+                        throw new InvalidDataException("PDF clip content length limit exceeded.");
+                    Charge(areaContent.Length); // New temporary-buffer copy/discard work, before appending.
+                    if(collapsed)simple=false;else content.Append(areaContent);
                 }
+                redundant&=simple&&covered;
                 Charge(content.Length);forms.Add(MaskForm(content.ToString(),""));
             }
             if(forms.Count==0)return;
@@ -419,7 +466,12 @@ public static class PdfExporter
                 var state=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {next} 0 R >> >>");
                 combined=MaskForm("/Next gs /Previous Do\n",$"/ExtGState << /Next {state} 0 R >> /XObject << /Previous {combined} 0 R >>");
             }
-            var name="Clip"+(clipStates.Count+1);var id=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {combined} 0 R >> >>");clipStates.Add((name,id));output.AppendLine($"/{name} gs");
+            var name="Clip"+(clipStates.Count+1);var id=file.Add($"<< /Type /ExtGState /SMask << /S /Alpha /G {combined} 0 R >> >>");clipStates.Add((name,id));
+            // Retain the validated mask objects/resources and their original ordering.
+            // Suppress only its use after EVERY Clip proved containment. Geometric
+            // intersection is idempotent; multiplying two separately rasterized edge
+            // coverages is not. This does not introduce a replacement hard clip.
+            if(!redundant)output.AppendLine($"/{name} gs");
         }
         private static void PaintClip(StringBuilder output,bool stroke,bool fill,bool evenOdd)
         {

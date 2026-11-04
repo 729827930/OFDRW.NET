@@ -1,6 +1,6 @@
 # Current migration status
 
-Current inventory after bounded [opaque PDF glyph isolation compatibility fix](PDF-GLYPH-ISOLATION.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are208 Partial/362 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Earlier increment counts below are historical snapshots.
+Current inventory after bounded [exact redundant rectangular PDF mask-use omission](PDF-RECTANGLE-CLIPS.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are208 Partial/362 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Earlier increment counts below are historical snapshots.
 
 # Migration scope and roadmap
 
