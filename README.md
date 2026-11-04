@@ -11,6 +11,7 @@ SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md
 [SVG径向渐变外圆范围](docs/SVG-RADIAL-EXTENTS.md)支持零起始半径的缺省Extend0及有界单端延伸，填充按圆形范围裁剪、描边完整保留；需要内孔的组合仍拒绝。
 
 [共享渐变元数据复用](docs/PAINT-METADATA-CACHE.md)消除同一不可变声明的重复解析分配，仍逐次验证页面颜色作用域；实测暖读取零分配不代表整份文档转换零分配。
+[段落框左右外边距](docs/PARAGRAPH-MARGINS.md)为中文表单保留真实外侧留白，自动扣除内容宽度并整块分页；显式溢出拒绝，不缩字或丢文字。
 
 [集合字体普通字形](docs/COLLECTION-MONO-METADATA.md)支持 TTC/OTC 中有界 COLR0/CPAL0 元数据，保留精确 face 选择；实际彩色字形继续拒绝。
 
