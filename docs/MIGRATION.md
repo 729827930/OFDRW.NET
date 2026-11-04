@@ -8,6 +8,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Explicit glyph batches](GLYPH-BATCHES.md) add BMP equal-count CGTransform rendering and fixed-writer replacement/clear with embedded font validation, explicit positions, source Unicode preservation and template/Composite/edit/merge evidence. The subsequent [output-ordinal cluster-position fix](GLYPH-CLUSTER-POSITIONS.md) repairs a confirmed legacy count-changing-cluster display defect. General many-to-many shaping and missing-DeltaX font-width estimation remain unfinished; all unrelated old visual gates remain unchanged. No mapping or module promotion for the position fix.
 
+[Current visual status](VISUAL-STATUS.md) records the exact original105 clip/glyph case passing on the current159 chain, with a byte-preserving Glyph Group ablation restoring its170/max187 Cairo failure. Existing isolation is effective in this case; no new production-runtime change or all-visual claim. Frozen old results remain unchanged and other current cases require their own evidence.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

@@ -10,7 +10,8 @@ internal static class PdfGlyphIsolationTests
 {
     internal static readonly(string,Action)[] Cases=[
         ("PDF opaque and nonopaque reused glyphs keep independent bounded forms and identical original paths",Variants),
-        ("PDF glyph isolation preserves searchable and stroked text paths without run grouping",StrokeAndSearch)
+        ("PDF glyph isolation preserves searchable and stroked text paths without run grouping",StrokeAndSearch),
+        ("PDF opaque glyph isolation survives a covering and degenerate clip union without dropping masks",CoveringDegenerateClip)
     ];
     static void Eq<T>(T a,T b){if(!Equals(a,b))throw new Exception($"Expected {a}; got {b}");}
     static byte[] Build(bool reverse=false,bool stroke=false)
@@ -52,5 +53,21 @@ internal static class PdfGlyphIsolationTests
         Eq(true,streams.Any(s=>s.Body.Contains("BT 3 Tr")&&s.Body.Contains(" TJ")));
         Eq(true,streams.Any(s=>s.Body.Contains("\nS\n")&&s.Body.Contains("\nf\n")));
         Eq(1,streams.Count(s=>s.Body.StartsWith("600 0 d0",StringComparison.Ordinal)));
+    }
+    static void CoveringDegenerateClip()
+    {
+        var root=OfdXml.Element("Clips",new System.Xml.Linq.XAttribute("TransFlag",true),OfdXml.Element("Clip",
+            Area("M -1000 -1000 L 1000 -1000 L 1000 1000 L -1000 1000 C"),Area("M 0 0 L 0 0 L 0 3 L 0 3 C")));
+        Ofdrw.Packaging.OfdPackageBuilder Package(bool clipped)
+        {
+            var d=new FixedDocumentBuilder(new("opaque-covering-degenerate160"),new(0,0,80,60));var f=d.AddEmbeddedFont("Owned synthetic",SyntheticFont.Create());
+            d.AddPage().AddText("AA",new(10,10,50,20),f,8,y:12,advances:[6],style:clipped?new(Clips:new ClipSet(root)):null);return d.BuildPackage();
+        }
+        using var a=new MemoryStream();Package(true).Write(a);a.Position=0;using var source=OfdReader.Open(a);var pdf=PdfExporter.Build(source);var streams=Streams(pdf);
+        var glyph=streams.Single(s=>s.Dict.Contains("/Subtype /Form")&&s.Dict.Contains("/CS /DeviceRGB"));Eq(true,glyph.Dict.Contains("/I true /K false"));Eq(true,glyph.Dict.Contains("/BBox [20 0 520 700]"));Eq(true,glyph.Body.EndsWith("f\n",StringComparison.Ordinal));
+        Eq(1,streams.Count(s=>s.Dict.Contains("/Subtype /Form")&&s.Dict.Contains("/CS /DeviceGray")));Eq(true,streams.Any(s=>s.Body.Contains("/Clip1 gs")));Eq(2,Regex.Matches(string.Join('\n',streams.Select(s=>s.Body)),@"/Glyph\d+ Do").Count);
+        Eq(true,streams.Any(s=>s.Body.Contains("-1000 -1000 m")&&s.Body.Contains("0 3 l")));
+        using var b=new MemoryStream();Package(false).Write(b);b.Position=0;using var control=OfdReader.Open(b);Eq(true,Ofdrw.Graphics.PageRasterizer.Render(source,1,240,180).SequenceEqual(Ofdrw.Graphics.PageRasterizer.Render(control,1,240,180)));
+        static System.Xml.Linq.XElement Area(string path)=>OfdXml.Element("Area",OfdXml.Element("Path",new System.Xml.Linq.XAttribute("Stroke",false),new System.Xml.Linq.XAttribute("Fill",true),OfdXml.Element("AbbreviatedData",path)));
     }
 }
