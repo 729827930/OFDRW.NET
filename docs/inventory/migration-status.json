@@ -7487,7 +7487,7 @@
         "RadialShading.Stops",
         "ResolvedRadialShading.Ramp"
       ],
-      "notes": "Increment39: Typed Direct concentric local circular fill; defaultStartRadius0/Eccentricity0/Angle0/Extend0; two opaqueRGB8 stops; bounded radii gap>=1e-6mm; independent Native parameter and true PDFType3. Remaining: Nonconcentric, ellipse/Angle, equal/decreasing/too-small-gap radius, Repeat/Reflect/MapUnit, multistop and JavaAPI parity remain unsupported. Original strict visual failures and new radial9of48 remain false.\n\nIncrement40: Existing concentric expanding circular radial subset now carries every2..16knot; radial localdistance/Extend and ShadingType3 preserved, with FunctionType3stitching only for3+. Remaining: No missing3+position allocation, hardstops/duplicatepositions, Repeat/Reflect/MapUnit, variable stopAlpha, groupopacity, general radial/ICC/Text/stroke/DP paints or completeAPI/renderparity.",
+      "notes": "Increment39: Typed Direct concentric local circular fill; defaultStartRadius0/Eccentricity0/Angle0/Extend0; two opaqueRGB8 stops; bounded radii gap>=1e-6mm; independent Native parameter and true PDFType3. Remaining: Nonconcentric, ellipse/Angle, equal/decreasing/too-small-gap radius, Repeat/Reflect/MapUnit, multistop and JavaAPI parity remain unsupported. Original strict visual failures and new radial9of48 remain false.\n\nIncrement40: Existing concentric expanding circular radial subset now carries every2..16knot; radial localdistance/Extend and ShadingType3 preserved, with FunctionType3stitching only for3+. Remaining: No missing3+position allocation, hardstops/duplicatepositions, Repeat/Reflect/MapUnit, variable stopAlpha, groupopacity, general radial/ICC/Text/stroke/DP paints or completeAPI/renderparity.\nIncrement166: bounded inline Path Direct concentric circular RGB8 Extend=3 fill now exports SVG1.1 local userSpaceOnUse/pad radialGradient; inner radius maps knots to(r0+(r1-r0)*p)/r1 with final1, retaining constant inner disk and precise independent alpha/stroke, template/nested Composite/page edit/merge and geometric clips. Normalized intervals<1e-6 and unsupported maps/geometry/extensions refuse. Independent Fraction/rawOFD/FontTools whole-page controls pass three tolerance0 buffers on tested librsvg, not full Batik/API/module parity. Native/PDF algorithms and old strict failures unchanged. See docs/SVG-RADIAL.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirtyNinthTests.cs",
@@ -7509,7 +7509,27 @@
         "scripts/acceptance_multistop.py",
         "docs/verification/increment-40-upstream-source-evidence.json",
         "docs/verification/increment-40-upstream-java-stop-checks.json",
-        "docs/verification/increment-40-upstream-final-history-audit.json"
+        "docs/verification/increment-40-upstream-final-history-audit.json",
+        {
+          "path": "tests/Ofdrw.Tests/SvgRadialTests.cs",
+          "test_functions": [
+            "Structure",
+            "Coordinates",
+            "Composition",
+            "Refusals",
+            "Budgets",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "tests/reference/ofd_svg_gradient_control.py",
+          "test_functions": [
+            "independent"
+          ]
+        },
+        {
+          "path": "docs/SVG-RADIAL.md"
+        }
       ],
       "evidence_scope": "Reviewed bounded behavioral adaptation; full JavaAPI/module and visual parity remains pending.\nIncrement40 named functions: FortiethTests.Model, FortiethTests.Samples, FortiethTests.Compose, FortiethTests.Fixture. Source/namedtests inspected; parent reports500/500+23, not rerun here. Actual historical46PDF+9native/Java13controls are separate scoped evidence, not allnewvisual acceptance."
     },
@@ -9025,7 +9045,7 @@
         "SvgPageOptions",
         "SvgPageExporter"
       ],
-      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.\nIncrement165: bounded Direct RGB8 Extend=3 inline Path fill now exports local userSpaceOnUse/pad sRGB SVG gradients with2..16 opaque knots, precise independent fill/stroke opacity and geometric clip unions/intersections across template/nested Composite/page edit/merge. Other Extend/paint/text-gradient modes refuse. Original mask-based draft visual failure retained; independent whole-page XML/FontTools controls pass tolerance0 on tested librsvg, not full Batik/API/renderer parity. See docs/SVG-AXIAL.md.\nIncrement166: bounded inline Path Direct concentric circular RGB8 Extend=3 fill now exports SVG1.1 local userSpaceOnUse/pad radialGradient; inner radius maps knots to(r0+(r1-r0)*p)/r1 with final1, retaining constant inner disk and precise independent alpha/stroke, template/nested Composite/page edit/merge and geometric clips. Normalized intervals<1e-6 and unsupported maps/geometry/extensions refuse. Independent Fraction/rawOFD/FontTools whole-page controls pass three tolerance0 buffers on tested librsvg, not full Batik/API/module parity. Native/PDF algorithms and old strict failures unchanged. See docs/SVG-RADIAL.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/NinetyThirdTests.cs",
@@ -9079,6 +9099,26 @@
         },
         {
           "path": "docs/SVG-AXIAL.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/SvgRadialTests.cs",
+          "test_functions": [
+            "Structure",
+            "Coordinates",
+            "Composition",
+            "Refusals",
+            "Budgets",
+            "Fixture"
+          ]
+        },
+        {
+          "path": "tests/reference/ofd_svg_gradient_control.py",
+          "test_functions": [
+            "independent"
+          ]
+        },
+        {
+          "path": "docs/SVG-RADIAL.md"
         }
       ],
       "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."

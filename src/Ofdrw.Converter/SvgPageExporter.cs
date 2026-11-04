@@ -14,7 +14,7 @@ namespace Ofdrw.Converter;
 public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
 {public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;}
 
-/// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded axial paths, embedded
+/// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
 /// outline glyphs and self-contained PNG images. Text is outlined, with separate
 /// source Unicode metadata; no selectable SVG text, scripting, external resources
 /// or complete Batik/OFD parity. Unsupported content fails before caller output.</summary>
@@ -132,6 +132,25 @@ public static class SvgPageExporter
             foreach(var stop in stops)gradient.Add(E("stop",A("offset",N(stop.Position)),A("stop-color",Color(stop.Color)),A("stop-opacity","1")));
             defs.Add(gradient);return "url(#"+id+")";
         }
+        private string Radial(ResolvedRadialShading paint,AffineMatrix matrix)
+        {
+            if(paint.Extend!=3)throw new NotSupportedException("SVG radial fills require Direct Extend=3; inner/outer paint is not extended implicitly.");
+            var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
+            if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG radial paint requires a stable invertible object CTM.");
+            foreach(var x in new[]{paint.Center.X-paint.EndRadius,paint.Center.X+paint.EndRadius})foreach(var y in new[]{paint.Center.Y-paint.EndRadius,paint.Center.Y+paint.EndRadius}){var p=matrix.Transform(new(x,y));_=N(p.X);_=N(p.Y);}
+            var id=Id();var gradient=E("radialGradient",A("id",id),A("gradientUnits","userSpaceOnUse"),A("spreadMethod","pad"),A("color-interpolation","sRGB"),
+                A("cx",N(paint.Center.X)),A("cy",N(paint.Center.Y)),A("fx",N(paint.Center.X)),A("fy",N(paint.Center.Y)),A("r",N(paint.EndRadius)));
+            var stops=paint.Ramp?.Stops??new[]{new ResolvedGradientStop(0,paint.First),new ResolvedGradientStop(1,paint.Last)};var previous=-1d;
+            foreach(var stop in stops)
+            {
+                // SVG1.1 starts at radius0. Moving the first knot to r0/r1
+                // retains the constant inner disk without an extra opacity mask.
+                var offset=stop.Position==1?1:(paint.StartRadius+(paint.EndRadius-paint.StartRadius)*stop.Position)/paint.EndRadius;
+                if(!double.IsFinite(offset)||offset<0||offset>1||previous>=0&&offset-previous<1e-6)throw new NotSupportedException("SVG radial normalized knot intervals require at least1e-6; thin/lossy ramps are not merged silently.");
+                previous=offset;gradient.Add(E("stop",A("offset",N(offset)),A("stop-color",Color(stop.Color)),A("stop-opacity","1")));
+            }
+            defs.Add(gradient);return "url(#"+id+")";
+        }
         private void Draw(XElement canvas,SceneLayer source,GraphicObject graphic)
         {
             if(++objects>4096)throw new InvalidDataException("SVG object budget exceeded.");var x=graphic.ToXml();
@@ -144,9 +163,9 @@ public static class SvgPageExporter
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
-            var paint=source.ResolvePaintStyle(graphic);if(paint.RadialFill!=null||paint.PatternFill!=null)throw new NotSupportedException("SVG radial gradients and tiling paints are unsupported.");var s=paint.Style;if(!s.Visible&&paint.AxialFill==null)return;
-            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):Color(s.Fill);if(!s.Visible)return;
-            var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,paint.AxialFill!=null||graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
+            var paint=source.ResolvePaintStyle(graphic);if(paint.PatternFill!=null)throw new NotSupportedException("SVG tiling paints are unsupported.");var s=paint.Style;if(!s.Visible&&paint.AxialFill==null&&paint.RadialFill==null)return;
+            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):paint.RadialFill is{}radial?Radial(radial,matrix):Color(s.Fill);if(!s.Visible)return;
+            var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,paint.AxialFill!=null||paint.RadialFill!=null||graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
             switch(graphic.Kind)
             {
                 case "PathObject":
@@ -193,7 +212,7 @@ public static class SvgPageExporter
             foreach(var clip in root.Elements())
             {
                 if(++masks>1024)throw new InvalidDataException("SVG mask count exceeded.");Check(clip,"","Area");var areas=clip.Elements().ToArray();if(areas.Length is<1 or>128)throw new InvalidDataException("SVG clip Area count requires1..128.");var id=Id();
-                // Stroked text and axial paint need geometric opaque clipping,
+                // Stroked text and gradient paints need geometric opaque clipping,
                 // not an intermediate RGBA mask that quantizes overlapping ink.
                 // Each Area is a filled shape; one clipPath unions its Areas,
                 // nested groups intersect Clip elements. Legacy output is retained.

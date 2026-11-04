@@ -20,6 +20,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Padded axial SVG fills](SVG-AXIAL.md) now map the existing Direct RGB8 Extend=3 Path subset to local userSpaceOnUse gradients, preserving explicit knots, independent alpha/stroke, geometric clipping and scoped page composition. Unsupported extension/paint modes still refuse. Two source pages and a rotated merged page match independent raw-OFD/FontTools SVG controls at tolerance0; old mask-based draft failures and all unrelated visual failures remain recorded. No mapping or module promotion.
 
+[Concentric radial SVG fills](SVG-RADIAL.md) add the existing Direct RGB8 Extend=3 circular Path subset, including a constant nonzero inner disk, to static SVG. Normalized thin/lossy knot intervals explicitly refuse; full object CTM, precise independent alpha/stroke and geometric clips are retained. Two source pages and a rotated merged page pass independent Fraction/raw-OFD/FontTools controls at tolerance0. Native/PDF algorithms and all inherited strict failures remain unchanged; no mapping/module promotion.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).

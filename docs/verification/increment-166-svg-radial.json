@@ -1,0 +1,115 @@
+{
+  "feature": "Concentric Direct radial RGB8 Extend3 Path SVG export",
+  "sourceBase": "73ddab9a6bd3016897494fd6dee6a88752221ccc",
+  "fullTests": {
+    "total": 1297,
+    "failures": 0,
+    "seconds": 48.605074
+  },
+  "targeted": {
+    "tests": 6,
+    "failures": 0
+  },
+  "ordinaryPublishedChecks": 23,
+  "independentStrictPixelPairs": [
+    {
+      "label": "source-1",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "label": "source-2",
+      "dimensions": [
+        200,
+        160
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    },
+    {
+      "label": "merged-rotated",
+      "dimensions": [
+        160,
+        200
+      ],
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0,
+      "passed": true
+    }
+  ],
+  "probe": "artifacts/svg-radial-166-probe/report.json",
+  "probeCliCalls": 10,
+  "probeSuccesses": 9,
+  "probeExpectedRefusals": 1,
+  "pureSvgGuard": {
+    "cases": 3,
+    "negativeSubcases": 12,
+    "SDKCalls": 0,
+    "renderCalls": 0
+  },
+  "inheritedAndNotRerun": [
+    "original radial PDF9/48",
+    "dotted Splash",
+    "default8ppm full page",
+    "old SVG quarterturn382/max16"
+  ],
+  "oldEvidenceReuse": {
+    "referenceControlBytePairs": 3,
+    "rawFixtureBytePairs": 8,
+    "publishedAdditionalCliCalls": 1,
+    "rerenderedUnchangedBuffers": 0
+  },
+  "fullLibraryVisualAcceptance": false,
+  "newFullRestore": false,
+  "newBinaryReproduction": false,
+  "signature": "NOT_VERIFIED",
+  "WindowsTested": false,
+  "macOSTested": false,
+  "browserTested": false,
+  "push": false,
+  "deployment": false,
+  "SDKEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "sdk": "10.0.403",
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "pythonTools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "bindings": {
+    "docs/MIGRATION.md": "46e3f8596a5221da2f8c936cc97d25a3ad328ada93bc9fa83fe9f5f999aa345e",
+    "docs/SVG-RADIAL.md": "f384ea98363bf81ce60cd9dc95dd43f4b1e982f3e6a36565343a4d60ebc42b43",
+    "docs/inventory/migration-status.json": "edce7ec19ca305f1a5210f0f119c25959a54d7aa5b01ef4f3051cb3176f310f5",
+    "samples/documents/svg-radial/README.md": "189feea239e3498913882797581296964dde7d2f208488c5e76522b9222306c5",
+    "samples/documents/svg-radial/page-1.png": "33e7bad44a0e922a66943dcdbdae8276e0206e13de33093db1e42caae48d5f76",
+    "samples/documents/svg-radial/page-1.svg": "7d081d857ff15066f1a5db8d79c6a352b58aacea198959f6a88fcbbe18e22f6e",
+    "samples/documents/svg-radial/source.ofd": "0d8ac0a573a42d62c17685202feee372e0b948b2fd544744cfc376c700f225e3",
+    "samples/documents/svg-radial/source.pdf": "468a5153c77dcd41b78564eb78b55186d754f33b8806dd4afeb9ef048e4d8c81",
+    "scripts/acceptance_svg_axial.py": "758f0c7c31ec0eacaa3c88a90fdefa754d7868c5f7641d7b5cb4e16d5c9ec9ed",
+    "src/Ofdrw.Converter/SvgPageExporter.cs": "2e10b2bc4e509b7d29b5ecf748aa14e73ed42267ecd33e115b0857ad221ea59d",
+    "tests/Ofdrw.Tests/Program.cs": "f0366ed641d9ba397642405c69c3e748611fec1f229829de2f4e877ce8c174b8",
+    "tests/Ofdrw.Tests/SvgRadialTests.cs": "b89aa7f89a35803efedbd8f8f198ee3413f6149e10dff1b9c644dbc062c89617",
+    "tests/reference/ofd_svg_gradient_control.py": "9c70c113a615b36aa115fed630986080c66757cdb6a606b8b9eefdf71dee59e1",
+    "tests/reference/svg_rasterizer.py": "52f4dc0fd2f872ecf7028f78252e4342ae242f00e1c6c66f67cea557af9d5590",
+    "tests/reference/test_svg_rasterizer_guard.py": "4b8e28e6a73257617f09ddd8931fba34022f128b12aabc9d49cacf350383b2ac",
+    "README.md": "5f753f2d34014f607decf0e2c3d9f07a64e144fcc54e98ca79bbe1b8a2b1b1b2"
+  }
+}

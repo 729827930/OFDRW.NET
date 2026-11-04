@@ -1,5 +1,9 @@
 # OFDRW.NET
 
+当前有界SVG转换已支持[双向延伸轴向渐变](docs/SVG-AXIAL.md)及[同心径向渐变](docs/SVG-RADIAL.md)，含真实中文多页、裁剪和编辑合并样例。完整移植仍未完成：14模块0完整/9部分/5待做，570主Java源码映射212部分/358待做；这不是功能数量或完成率。当前范围见[迁移清单](docs/MIGRATION.md)，视觉通过与未通过项分别见[当前视觉状态](docs/VISUAL-STATUS.md)及各能力文档。
+
+下文逐批记录是历史检查点；旧统计和当时失败不代表当前代码的状态，保留供追溯。
+
 第105批补充[外部引用与矩形裁剪诊断](docs/INCREMENT-105.md)，提供[中文OFD/PDF样例和命令](samples/documents/archive-reference-clips/README.md)。23个有界规则ID均有实现，仍不是完整OFD-A或完整模块等价；不访问外链或载荷。新增Cairo零差170通道/max187失败明确保留，原生像素与PDF文字一致但整体视觉未通过。14模块0完整/9部分/5待做，570源码映射201部分/369待做，不是功能完成率。
 
 第104批补充[物理页面四项归档诊断](docs/INCREMENT-104.md)：Size/HScale/Interpolate/PageBlock深度，标准Content/Layer有界遍历与上游直子节点选择差异明确。当前21/23有界规则，SIGNATURE-only仍只是索引声明诊断且NOT_VERIFIED。14模块0完整/9部分/5待做，570源码映射199部分/371待做，不是功能完成率。保留103的FD/路径安全与原失败门槛。
