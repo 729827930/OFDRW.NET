@@ -6,6 +6,8 @@ SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md
 
 [1/4/8位索引BMP](docs/BMP-INDEXED.md)补齐未压缩黑白扫描件及调色板图片的原生/PDF/SVG与图片导入；不支持RLE或调色板Alpha，不代表整体视觉通过。
 
+[径向图层中的图片](docs/IMAGE-INHERITED-RADIAL.md)修复继承填充导致整页拒绝的问题；图片保留自身像素和Alpha，继承声明仍完整验证，不生成图片渐变着色。
+
 [集合字体普通字形](docs/COLLECTION-MONO-METADATA.md)支持 TTC/OTC 中有界 COLR0/CPAL0 元数据，保留精确 face 选择；实际彩色字形继续拒绝。
 
 [XYZ 缺省坐标](docs/XYZ-DEFAULT-AXES.md)支持内部跳转省略 Left/Top 时按 OFD 世界坐标0解析，并贯通 PDF、编辑合并；不执行动作或声称 GUI 验收。

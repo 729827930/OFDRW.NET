@@ -1,4 +1,8 @@
-# Images under inherited axial fill
+# Images under inherited fill
+
+Current update: [inherited radial image fills](IMAGE-INHERITED-RADIAL.md) now
+receive the same bounded validation-only policy. The171 axial evidence below
+is historical and remains unchanged; neither image policy paints a gradient.
 
 An ImageObject can now coexist with a valid inherited axial FillColor in its
 own DrawParam/Relative chain, layer or Composite parent. Previously the shared
@@ -16,7 +20,7 @@ intrinsic pixel alpha. The legacy solid-only `ResolveStyle` still refuses a
 complex fill rather than claiming a solid color.
 
 Basic image queries/output remain unchanged. Text gradient consumers, inline
-Image color children, gradient strokes and resource radial/pattern fills remain
+Image color children, gradient strokes and resource pattern fills remain
 unsupported. Unknown maps, bad stops and missing/wrong color-space resources
 are not silently ignored. A hidden Image still validates the selected inherited
 axial declaration. Returning no fill shader must not bypass image resource
@@ -78,4 +82,4 @@ module promotion, push or deployment is claimed. Actual records are in
 `artifacts/local-increment-171/` and `artifacts/image-inherited-171-probe/report.json`.
 
 Later[radial Path parameters](RADIAL-PARAMETERS.md) expand only Path consumption;
-the Image exception on this page remains axial-only.
+the179 image update validates inherited radial declarations without consumption.

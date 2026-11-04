@@ -41,9 +41,10 @@ and effective Fields charge, before parsing/cloning. No budget was increased;
 wire/public-return costs and failure caching remain. This is bounded XML/work
 accounting, not a total process CPU/RSS guarantee.
 
-Only Path fill consumption expands. Text, radial pen fills on Image, gradient
-strokes and DrawParam Pattern remain unsupported. The171 image exception still
-only validates an inherited axial fill without painting it. Mixed/duplicate
+Only Path fill consumption expands. Text, inline Image radial fills, gradient
+strokes and DrawParam Pattern remain unsupported. The later
+[image radial update](IMAGE-INHERITED-RADIAL.md) also validates inherited radial
+fills without painting them, extending the171 axial-only exception. Mixed/duplicate
 gradient children, unknown siblings/attributes, Repeat, nonconcentric or
 eccentric source definitions refuse rather than being reduced to a supported
 branch. Existing visibility, clips, group-opacity and general paint limitations
