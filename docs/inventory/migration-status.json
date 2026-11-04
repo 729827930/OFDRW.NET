@@ -1748,8 +1748,8 @@
     },
     "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/drawParam/CT_DrawParam.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Reader/ResourceCatalog.cs; src/Ofdrw.Core/DrawingParameters.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Reader/StyleCache.cs",
-      "notes": "Increment36: Existing finite Relative plus wrapper role added to presence-aware closest-field cascade. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Full arbitrary resource/style and complex paint behavior remains outside subset; no raw DrawParam Alpha. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: Increment35: Typed selected line/color/Relative fields preserve null absence, whole-color replacement and explicit empty dash; validated writer ownership and strict unknown/foreign/basic-color-only admission. Mutable Java API/getter defaults not matched; unsupported paints, arbitrary fields, and raw DrawParam Alpha remain refused. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: Selected Relative inheritance fields and raw color snapshots; cycle/missing/depth errors explicit. Full typed graphic resolution remains pending. Writer and PDF now apply selected Cap/Join/DashPattern/DashOffset/MiterLimit and stroked paths.",
+      "target": "src/Ofdrw.Reader/ResourceCatalog.cs; src/Ofdrw.Core/DrawingParameters.cs; src/Ofdrw.Writer/FixedDocumentBuilder.cs; src/Ofdrw.Reader/StyleCache.cs; src/Ofdrw.Graphics/StrokeGeometry.cs",
+      "notes": "Increment161: Native Round cap [0,positive gap] dotted pen now expands in source space with normalized phase, half-open endpoints, per-subpath reset, CTM/clip/opacity and shared stroked text/clip callers. Candidate/numeric-stall budgets refuse. PDF/SVG bytes unchanged; strict PDF core/exterior gates remain false (Cairo180/max255, Splash111/93/102/141). Other zero modes/hairlines/general edge parity remain unsupported. This extends the existing Partial pen behavior, not DrawStyle or full Graphics2DRenderer API parity. Evidence: tests/Ofdrw.Tests/RoundDotTests.cs; tests/reference/RoundDotOracle.java; scripts/acceptance_round_dots.py; docs/ROUND-DOTS.md. Previous: Increment36: Existing finite Relative plus wrapper role added to presence-aware closest-field cascade. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Full arbitrary resource/style and complex paint behavior remains outside subset; no raw DrawParam Alpha. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: Increment35: Typed selected line/color/Relative fields preserve null absence, whole-color replacement and explicit empty dash; validated writer ownership and strict unknown/foreign/basic-color-only admission. Mutable Java API/getter defaults not matched; unsupported paints, arbitrary fields, and raw DrawParam Alpha remain refused. Evidence: tests/Ofdrw.Tests/ThirtyFifthTests.cs; docs/INCREMENT-35.md. Previous: Selected Relative inheritance fields and raw color snapshots; cycle/missing/depth errors explicit. Full typed graphic resolution remains pending. Writer and PDF now apply selected Cap/Join/DashPattern/DashOffset/MiterLimit and stroked paths.",
       "target_symbols": [
         "ResolveDrawingParameters",
         "DrawingParameterDefinition.Parse",
@@ -1784,6 +1784,19 @@
         {
           "path": "docs/verification/increment-35-upstream-style-color-observations.json",
           "scope": "Actual Java observations; known reference differences, no full visual parity."
+        },
+        {
+          "path": "tests/Ofdrw.Tests/RoundDotTests.cs",
+          "test_functions": [
+            "Centers",
+            "Vertices",
+            "Opacity",
+            "Scopes",
+            "Refusals",
+            "Budgets",
+            "EndpointNeighbors",
+            "SharedCallers"
+          ]
         }
       ],
       "evidence_scope": "Increment35: Bounded semantic source-role adaptation backed by real typed/runtime implementation and named tests; class identity/count is not completion. No Complete or overall visual pass. Previous: Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."

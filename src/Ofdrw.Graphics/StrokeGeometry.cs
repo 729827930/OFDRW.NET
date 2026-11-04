@@ -19,7 +19,8 @@ internal static class StrokeGeometry
         if(join=="miter"&&style.MiterLimit<1)throw new NotSupportedException("Native miter joins require MiterLimit >= 1.");
         if(style.DashPattern.Count>256)throw new InvalidDataException("Native dash count limit exceeded.");
         if(style.DashPattern.Any(v=>!double.IsFinite(v))||!double.IsFinite(style.DashOffset))throw new InvalidDataException("Invalid native dash pattern/phase.");
-        if(style.DashPattern.Any(v=>v<=0))throw new NotSupportedException("Native dash patterns require positive entries; zero-length dotted dashes are unsupported.");
+        var roundDots=cap=="round"&&style.DashPattern.Count==2&&style.DashPattern[0]==0&&style.DashPattern[1]>0;
+        if(!roundDots&&style.DashPattern.Any(v=>v<=0))throw new NotSupportedException("Native zero-entry dash support requires Round cap and exactly[0,positive gap].");
         charge(style.DashPattern.Count+1);
         var pattern=style.DashPattern.ToArray();if(pattern.Length%2!=0)pattern=pattern.Concat(pattern).ToArray();
         var period=pattern.Sum();var initialPhase=0d;
@@ -28,6 +29,9 @@ internal static class StrokeGeometry
             if(!double.IsFinite(period)||period<=0)throw new InvalidDataException("Native dash period is invalid.");
             initialPhase=style.DashOffset%period;if(initialPhase<0)initialPhase+=period;if(initialPhase==period)initialPhase=0;
         }
+        var dottedStart=roundDots&&initialPhase!=0?period-initialPhase:0;
+        if(roundDots&&(initialPhase!=0&&(dottedStart<=0||dottedStart>=period)||initialPhase==0&&style.DashOffset!=0&&Math.Abs(style.DashOffset)<period))
+            throw new InvalidDataException("Round dotted phase cannot be represented distinctly.");
         var radius=style.LineWidth/2;var result=new List<List<Point>>();
         void Validate(Point p){if(Math.Abs(p.X)>1e9||Math.Abs(p.Y)>1e9)throw new InvalidDataException("Stroke source coordinate limit exceeded.");}
         void Add(List<Point> contour)
@@ -52,9 +56,11 @@ internal static class StrokeGeometry
             var contour=new List<Point>(circleCount);
             for(var i=0;i<circleCount;i++){charge(1);var t=2*Math.PI*i/circleCount;contour.Add(new(p.X+radius*Math.Cos(t),p.Y+radius*Math.Sin(t)));}Add(contour);
         }
+        var dottedCandidates=0;
         foreach(var source in Flatten())
         {
             if(source.Points.Count<2)throw new NotSupportedException("Native zero-length stroke subpaths are unsupported.");
+            if(roundDots){Dots(source);continue;}
             foreach(var line in Dash(source))
             {
                 var points=line.Points;var count=points.Count;
@@ -94,6 +100,30 @@ internal static class StrokeGeometry
         }
         return result;
 
+        void Dots(Line source)
+        {
+            var remaining=dottedStart;
+            for(var i=0;i<source.Points.Count-1;i++)
+            {
+                charge(1);var a=source.Points[i];var b=source.Points[i+1];var dx=b.X-a.X;var dy=b.Y-a.Y;var length=Math.Sqrt(dx*dx+dy*dy);var at=0d;Point? previousCenter=null;
+                if(!double.IsFinite(length)||length<=0)throw new InvalidDataException("Round dotted segment did not advance.");
+                // Half-open arc intervals emit a vertex at the next segment's start,
+                // but not the terminal path endpoint. Closed paths do not double
+                // their initial dot. Self-intersections remain real occurrences.
+                while(remaining<length-at)
+                {
+                    charge(1);if(++dottedCandidates>16384)throw new InvalidDataException("Round dotted stroke candidate limit16384 exceeded.");
+                    var next=at+remaining;
+                    if(next>=length||remaining>0&&next<=at)throw new InvalidDataException("Round dotted subdivision did not advance distinctly.");
+                    var center=next==0?a:new Point(a.X+dx*(next/length),a.Y+dy*(next/length));
+                    if(previousCenter==center)throw new InvalidDataException("Round dotted centers did not advance distinctly within a segment.");
+                    Circle(center);previousCenter=center;at=next;remaining=period;
+                }
+                var tail=length-at;var reduced=remaining-tail;
+                if(tail>0&&reduced>=remaining)throw new InvalidDataException("Round dotted cross-segment distance did not decrease distinctly.");
+                remaining=reduced;
+            }
+        }
         List<Line> Flatten()
         {
             var lines=new List<Line>();List<Point>? points=null;Point position=default,start=default;var closed=false;

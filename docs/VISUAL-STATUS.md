@@ -79,6 +79,12 @@ Other historical false gates keep their original records and thresholds; absence
 of a new replay is not evidence that every old count still describes the current
 binary. In particular:
 
+- [161 round dots](ROUND-DOTS.md) now work in native preview, but the unchanged
+  PDF export's strict selected-pixel probe is false: Cairo first row180/max255
+  (including an extra terminal dot), Splash four rows111/93/102/141 channels,
+  max4/4/3/2. It is a new retained PDF compatibility boundary; no tolerance or
+  sample predicate was loosened and Splash causes are not all located.
+
 - [8ppm/cap-boundary precision](VISUAL-PRECISION.md) and the default device-space
   half-open policy remain limited. [Source-space boundaries](STROKE-BOUNDARIES.md)
   are an explicit optional convention, not a universal fix or revised reference.

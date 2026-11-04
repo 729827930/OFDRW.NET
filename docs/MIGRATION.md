@@ -10,6 +10,8 @@ New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends exist
 
 [Current visual status](VISUAL-STATUS.md) records the exact original105 clip/glyph case passing on the current159 chain, with a byte-preserving Glyph Group ablation restoring its170/max187 Cairo failure. Existing isolation is effective in this case; no new production-runtime change or all-visual claim. Frozen old results remain unchanged and other current cases require their own evidence.
 
+[Round-cap dotted strokes](ROUND-DOTS.md) repair native rejection of the bounded `Round + [0, positive gap]` pen, including shared stroked text/clip geometry, phase carry, CTM and overlap opacity. Final full suite1262/0 and23 ordinary published checks pass; the separate strict PDF visual probe still fails (Cairo first row180/max255, Splash four rows111/93/102/141 channels). PDF/SVG bytes remain unchanged. Other zero-dash modes and complete antialiasing-edge parity remain outside the native subset; no mapping/module promotion or full visual claim.
+
 # Migration scope and roadmap
 
 The current work establishes a .NET foundation for namespace-aware OFD XML, package I/O, document/page metadata, direct/template text extraction, scoped resources, ordered path/image snapshots and writing fixed-position text/path/RGB-image/template content. It does not establish complete parity with upstream 2.5.0. The full pinned source inventory is in [UPSTREAM.md](UPSTREAM.md).
