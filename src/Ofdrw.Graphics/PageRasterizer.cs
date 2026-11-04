@@ -229,8 +229,18 @@ public static class PageRasterizer
                     {var at=(y*w+x)*3;pixels[at]=state.Background.Red;pixels[at+1]=state.Background.Green;pixels[at+2]=state.Background.Blue;}
             for(var y=0;y<height;y++)for(var x=0;x<width;x++)for(var c=0;c<3;c++)
             {
-                double sum=0;for(var sy=0;sy<Samples;sy++)for(var sx=0;sx<Samples;sx++)sum+=pixels[((y*Samples+sy)*w+x*Samples+sx)*3+c];
-                result[((y+top)*fullWidth+x+left)*3+c]=OpacityMath.Quantize(sum/(Samples*Samples));
+                // Preserve low-order terms until the final average. A rotated lattice
+                // visits the same64 samples in another order; plain summation could
+                // put a true half-channel on either side of final RGB rounding.
+                // Neumaier compensation adds only constant scratch/work per sample;
+                // no sample, coverage, alpha or intermediate8-bit quantization changes.
+                double sum=0,correction=0;
+                for(var sy=0;sy<Samples;sy++)for(var sx=0;sx<Samples;sx++)
+                {
+                    var value=pixels[((y*Samples+sy)*w+x*Samples+sx)*3+c];var next=sum+value;
+                    correction+=Math.Abs(sum)>=Math.Abs(value)?(sum-next)+value:(value-next)+sum;sum=next;
+                }
+                result[((y+top)*fullWidth+x+left)*3+c]=OpacityMath.Quantize((sum+correction)/(Samples*Samples));
             }
         }
         private static bool Bool(XElement e,string attr,bool fallback)=>e.Attribute(attr)is{}a?XmlConvert.ToBoolean(a.Value):fallback;

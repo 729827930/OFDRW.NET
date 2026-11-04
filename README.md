@@ -13,6 +13,7 @@ SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md
 [共享渐变元数据复用](docs/PAINT-METADATA-CACHE.md)消除同一不可变声明的重复解析分配，仍逐次验证页面颜色作用域；实测暖读取零分配不代表整份文档转换零分配。
 [段落框左右外边距](docs/PARAGRAPH-MARGINS.md)为中文表单保留真实外侧留白，自动扣除内容宽度并整块分页；显式溢出拒绝，不缩字或丢文字。
 [画布小数角度旋转](docs/CANVAS-ROTATION.md)补齐斜向文字、图片和路径绘制所需的有界变换；保留原整数接口与四个既有角度的精确矩阵。
+[原生 RGB 采样归约修复](docs/NATIVE-RGB-REDUCTION.md)通过实际子样本定位最终求和的方向误差，保留原采样和零差门槛；历史冻结图像与当前动态判定分别记录。
 
 [集合字体普通字形](docs/COLLECTION-MONO-METADATA.md)支持 TTC/OTC 中有界 COLR0/CPAL0 元数据，保留精确 face 选择；实际彩色字形继续拒绝。
 
