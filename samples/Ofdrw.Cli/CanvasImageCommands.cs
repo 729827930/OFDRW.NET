@@ -15,7 +15,7 @@ internal static class CanvasImageCommands
     private static Box Frame(BoxPlan p)=>new(p.X,p.Y,p.Width,p.Height);
     internal static int Run(string[] args)
     {
-        if(args.Length!=5)throw new ArgumentException("create-image-canvas new.ofd image.png plan.json licensed-cjk.otf");
+        if(args.Length!=5)throw new ArgumentException("create-image-canvas new.ofd image.png|jpg|bmp|gif|tif plan.json licensed-cjk.otf");
         using var planFile=File.OpenRead(args[3]);if(planFile.Length>65536)throw new InvalidDataException("Image canvas plan exceeds64KiB.");var json=new byte[(int)planFile.Length];planFile.ReadExactly(json);if(planFile.ReadByte()!=-1)throw new InvalidDataException("Image canvas plan grew.");
         var p=JsonSerializer.Deserialize<Plan>(json,new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,AllowDuplicateProperties=false,MaxDepth=8})??throw new JsonException("Image canvas plan cannot be null.");
         if(!double.IsFinite(p.Alpha)||p.Alpha<0||p.Alpha>1)throw new ArgumentException("Image canvas alpha must be0..1.");
@@ -32,6 +32,6 @@ internal static class CanvasImageCommands
         var template=d.AddTemplate("Shared cropped canvas");var t=new VectorCanvas(new(10,15,80,60));
         t.BeginPath().Rect(8,6,48,30).Clip().SetGlobalAlpha(.75).DrawImage(asset,sourcePixels,new(8,6,48,30)).DrawTo(template);
         var second=d.AddPage().UseTemplate(template.Id);Caption(second);
-        d.BuildPackage().Write(args[1]);Console.WriteLine("Created bounded PNG source crop canvas; no OCR, redaction or signature authentication.");return 0;
+        d.BuildPackage().Write(args[1]);Console.WriteLine("Created bounded raster source crop canvas with PNG paint snapshots; no OCR, redaction or signature authentication.");return 0;
     }
 }

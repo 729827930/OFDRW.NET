@@ -53,7 +53,7 @@ public sealed partial class VectorCanvas
     {if(n<0||n>imageLimits.MaxWork-imageWork)throw new InvalidDataException("Canvas image work budget exceeded.");imageWork+=n;}
     public VectorCanvas DrawImage(FlowImageAsset image,Box destination)
     {Begin();ArgumentNullException.ThrowIfNull(image);return DrawImageCore(image,new(0,0,image.PixelWidth,image.PixelHeight),destination);}
-    /// <summary>Crop PNG RGBA8 samples exactly, without resampling, then map the unit image
+    /// <summary>Crop supported PNG/JPEG/BMP/static GIF/TIFF decoded RGBA8 samples without resampling, then map the unit image
     /// through destination millimetres and current CTM. Capture Alpha and prior polygon Clip;
     /// path construction/pen state stay unchanged. Each admitted decode attempt reserves full source decode
     /// and crop work; no cache credit. Invalid geometry does not add a paint.</summary>
@@ -62,7 +62,7 @@ public sealed partial class VectorCanvas
     private VectorCanvas DrawImageCore(FlowImageAsset image,ImagePixelBox source,Box destination)
     {
         ArgumentNullException.ThrowIfNull(image);
-        if(image.Format!="PNG")throw new NotSupportedException("Canvas image paints currently require supported PNG assets.");
+        if(image.Format is not("PNG"or"JPEG"or"BMP"or"GIF"or"TIFF"))throw new NotSupportedException("Unsupported Canvas raster asset format.");
         if(source.X<0||source.Y<0||source.Width<1||source.Height<1||(long)source.X+source.Width>image.PixelWidth||(long)source.Y+source.Height>image.PixelHeight)throw new ArgumentOutOfRangeException(nameof(source),"Canvas source pixels must be a positive complete in-image rectangle.");
         destination.Validate();if(destination.Width<=0||destination.Height<=0)throw new ArgumentException("Canvas destination needs positive millimetre dimensions.");
         foreach(var n in new[]{destination.X,destination.Y,destination.Width,destination.Height,destination.X+destination.Width,destination.Y+destination.Height})Coordinate(n);
@@ -74,13 +74,32 @@ public sealed partial class VectorCanvas
         if(imageAttempts>=imageLimits.MaxDecodeAttempts||image.Bytes.Length>imageLimits.MaxInputBytes-imageInputs||sourcePixels>imageLimits.MaxSourcePixels-imageSources||cropPixels>imageLimits.MaxCropPixels-imageCrops)throw new InvalidDataException("Canvas image attempt/input/pixel budget exceeded before decode.");
         Charge(2L*clips+1);ImageCharge(image.Bytes.Length+sourcePixels*4+cropPixels*8);
         imageAttempts++;imageInputs+=image.Bytes.Length;imageSources+=sourcePixels;imageCrops+=cropPixels;
-        var decoded=PngImage.Decode(image.Bytes);var rgba=new byte[checked((int)cropPixels*4)];
+        var decoded=DecodeCanvasImage(image,sourcePixels);var rgba=new byte[checked((int)cropPixels*4)];
         for(var y=0;y<source.Height;y++)decoded.Rgba.AsSpan(((y+source.Y)*decoded.Width+source.X)*4,source.Width*4).CopyTo(rgba.AsSpan(y*source.Width*4));
         var encoded=PngEncoder.EncodeRgba(source.Width,source.Height,rgba);ImageCharge(encoded.Length);
         if(encoded.Length>imageLimits.MaxStoredBytes-imageStored)throw new InvalidDataException("Canvas stored image byte budget exceeded.");
         var style=new GraphicStyle(Transform:matrix,Alpha:state.Alpha,Clips:state.Clip);
         var paint=new CanvasImagePaint(viewport,destination,source,style,encoded,state.ClipPath);
         drawingOrder.Add((PaintKind.Image,imagePaints.Count));imagePaints.Add(paint);imageStored+=encoded.Length;storedCommands+=clips;return this;
+    }
+    private (int Width,int Height,byte[] Rgba) DecodeCanvasImage(FlowImageAsset image,long sourcePixels)
+    {
+        // Preserve the original PNG path and its established accounting/output bytes.
+        if(image.Format=="PNG"){var png=PngImage.Decode(image.Bytes);return(png.Width,png.Height,png.Rgba);}
+        var allowance=imageLimits.MaxWork-imageWork;if(allowance<=0)throw new InvalidDataException("Canvas raster decode work budget exhausted.");
+        // Reserve before calling a codec. A failed attempt keeps its full bounded reservation;
+        // only successful decoding refunds unused work. No retry or asset-cache credit.
+        ImageCharge(allowance);(int Width,int Height,byte[] Rgba,long Work) result;
+        switch(image.Format)
+        {
+            case"JPEG":{var d=JpegDecoder.Decode(image.Bytes,new(MaxBytes:image.Bytes.Length,MaxPixels:(int)sourcePixels,MaxCoefficientBytes:32*1024*1024,MaxWork:allowance));result=(d.Width,d.Height,d.Rgba,d.WorkUnits);break;}
+            case"BMP":{var d=BmpDecoder.Decode(image.Bytes,new(MaxBytes:image.Bytes.Length,MaxPixels:(int)sourcePixels,MaxWork:allowance));result=(d.Width,d.Height,d.Rgba,d.WorkUnits);break;}
+            case"GIF":{var d=GifDecoder.Decode(image.Bytes,new(MaxBytes:image.Bytes.Length,MaxPixels:(int)sourcePixels,MaxWork:allowance));result=(d.Width,d.Height,d.Rgba,d.WorkUnits);break;}
+            case"TIFF":{var d=TiffDecoder.Decode(image.Bytes,new(MaxBytes:image.Bytes.Length,MaxPixels:(int)sourcePixels,MaxWork:allowance));result=(d.Width,d.Height,d.Rgba,d.WorkUnits);break;}
+            default:throw new NotSupportedException("Unsupported Canvas raster codec.");
+        }
+        if(result.Width!=image.PixelWidth||result.Height!=image.PixelHeight)throw new InvalidDataException("Canvas asset dimensions changed during decode.");
+        imageWork-=allowance-result.Work;return(result.Width,result.Height,result.Rgba);
     }
     public IReadOnlyList<CanvasDrawingPaint> BuildDrawing()
     {

@@ -15,7 +15,7 @@ internal static class CanvasImageTests
         ("Canvas mixed path image paints preserve order and reject lossy path-only Build",Order),
         ("Canvas image CTM alpha clip and saved path restore independently",State),
         ("Canvas image decoding storage and mixed paint budgets charge failures",Budgets),
-        ("Canvas rejects invalid crop PNG formats and transforms without a paint",Refusals),
+        ("Canvas rejects invalid crop and transforms while accepted BMP retains exact PNG pixels",Refusals),
         ("Writer page-owned encoded image registration refuses invalid fields before identities",Registration),
         ("Canvas image native output matches independent integer pixel and alpha arithmetic",Pixels),
         ("Canvas images survive shared templates quarter-turn edit and merge with encoded bytes",Pipeline)
@@ -53,7 +53,7 @@ internal static class CanvasImageTests
     static void Refusals()
     {
         var c=new VectorCanvas(View);foreach(var b in new[]{new ImagePixelBox(-1,0,1,1),new(0,0,0,1),new(3,3,2,2),new(int.MaxValue,0,int.MaxValue,1)})Refuse<ArgumentOutOfRangeException>(()=>c.DrawImage(Asset(),b,new(0,0,1,1)));Eq(4,c.Usage.Operations);/* Box rejects zero width before the DrawImage invocation; no canvas call occurs. */Refuse<ArgumentException>(()=>c.DrawImage(Asset(),new(0,0,0,1)));Eq(4,c.Usage.Operations);Refuse<ArgumentNullException>(()=>c.DrawImage(null!,new Box(0,0,1,1)));Eq(5,c.Usage.Operations);Eq(0,c.ImageUsage.DecodeAttempts);Eq(0,c.BuildDrawing().Count);
-        var bmp=new FlowImageAsset(BmpEncoder.EncodeRgb(1,1,[1,2,3]));Refuse<NotSupportedException>(()=>c.DrawImage(bmp,new(0,0,1,1)));c.SetTransform(new(100,0,0,100,0,0));Refuse<NotSupportedException>(()=>c.DrawImage(Asset(),new(0,0,1000,1000)));Eq(0,c.ImageUsage.PaintedImages);
+        var bmp=new FlowImageAsset(BmpEncoder.EncodeRgb(1,1,[1,2,3]));c.DrawImage(bmp,new(0,0,1,1));Eq(true,PngImage.Decode(c.BuildDrawing().Single().Image!.GetPngBytes()).Rgba.SequenceEqual(new byte[]{1,2,3,255}));c.SetTransform(new(100,0,0,100,0,0));Refuse<NotSupportedException>(()=>c.DrawImage(Asset(),new(0,0,1000,1000)));Eq(1,c.ImageUsage.PaintedImages);
     }
     static void Registration()
     {

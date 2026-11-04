@@ -1,10 +1,10 @@
-# 画布PNG源像素裁剪与混合绘制
+# 画布源像素裁剪与混合绘制
 
 `VectorCanvas.DrawImage(asset, sourcePixels, destination)`从已验证、不可变的
-`FlowImageAsset` PNG中复制完整整数源像素框，重新编码RGBA8 PNG，再映射到
+`FlowImageAsset` 的受支持 PNG/JPEG/BMP/静态 GIF/TIFF 解码结果中复制完整整数源像素框，重新编码RGBA8 PNG，再映射到
 目标毫米框。省略sourcePixels为整图。RGBA8指既有解码器的规范化结果，不保留索引/位深或原PNG字节。保持包括alpha=0的RGBA样本，不做
-源框重采样、颜色替换、越界补齐、负尺寸翻转、ICC/gamma处理或原文件元数据保留。
-其它Flow图片模式及旧PNG/JPEG/BMP/GIF/TIFF asset能力不变；**新canvas图像仅PNG**。
+源框重采样、颜色替换、越界补齐、负尺寸翻转或原文件元数据保留。非PNG格式沿既有解码器的颜色/ICC/灰度传递规则，不新增颜色管理策略。
+其它Flow图片模式及旧PNG行为不变；非PNG格式接通范围与工作计费见 [CANVAS-RASTERS.md](CANVAS-RASTERS.md)。
 目标伸缩和最终像素采样属于既有原生/PDF渲染器，不宣称图像放置完全无采样。
 
 固定上游`ofdrw-layout/.../canvas/DrawContext.java`九参数drawImage创建裁剪PNG后
@@ -20,7 +20,7 @@ CTM和已捕获的直线NonZero多边形clip；Save/Restore包含路径和绘图
 一个detached有序块。不接受外部资源ID别名，不跨document缓存ID。每次DrawTo
 创建本次资源；异常writer失败可能留下ID间隙/未引用资源，**不是整个writer事务**。
 新writer注册helper沿旧document编码格式检查，PNG/JPEG注册不等于完整解码；
-canvas准备过程已实际验证PNG。生成/编辑/删除均不是文档脱敏。
+canvas准备过程已实际解码受支持的源格式，绘制快照仍是PNG。生成/编辑/删除均不是文档脱敏。
 
 ## 有界资源与失败
 

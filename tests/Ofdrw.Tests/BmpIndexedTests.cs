@@ -20,7 +20,7 @@ internal static class BmpIndexedTests
         ("Indexed BMP bounded bytes pixels work and caller ownership precede output",Budgets),
         ("Indexed BMP writer registration failure consumes no ID and snapshots source",Registration),
         ("Indexed BMP template nested composite transforms clipping and edit merge match RGB24",Pipeline),
-        ("Indexed BMP flow table and explicit PNG-normalized canvas retain opaque pixels",Consumers),
+        ("Indexed BMP flow table direct canvas and PNG controls retain exact opaque pixels",Consumers),
         ("Indexed BMP malformed shared resource refuses semantic output atomically",Refusal)
     ];
     static void Eq<T>(T a,T b){if(!Equals(a,b))throw new Exception($"Expected {a}; actual {b}");}
@@ -90,7 +90,7 @@ internal static class BmpIndexedTests
     static void Consumers()
     {
         var b=Bmp(8,used:3);var rgba=Expected(17,9,3);var converted=ImageConverter.Build([new(b)],new(PageWidth:17,PageHeight:9,PixelsPerMillimeter:1));Eq("BMP",converted.Pages[0].InputFormat);using(var r=Open(converted.Package)){var stored=r.GetPageResources(1).ReadImageData(converted.Pages[0].ResourceId);Same(rgba,Ofdrw.Imaging.PngImage.Decode(stored).Rgba);}
-        var a=new FlowImageAsset(b);var flow=new FlowDocument();var font=flow.AddFont("Owned",FourthTests.CjkBytes);flow.AddImageBlock(a,34,18).AddStyledTable([new[]{new FlowTableCell(""){Image=new(a,17,9)}}],[1],new(font));using var f=Open(flow.Build().Package);_=PdfExporter.Build(f);var canvas=new VectorCanvas(new(0,0,100,80));Refuse(()=>canvas.DrawImage(a,new(3,4,34,18)));canvas.DrawImage(new FlowImageAsset(PngEncoder.EncodeRgba(17,9,rgba)),new(3,4,34,18));var d=Builder();canvas.DrawTo(d.AddPage());using var cr=Open(d.BuildPackage());_=SvgPageExporter.Build(cr,1);
+        var a=new FlowImageAsset(b);var flow=new FlowDocument();var font=flow.AddFont("Owned",FourthTests.CjkBytes);flow.AddImageBlock(a,34,18).AddStyledTable([new[]{new FlowTableCell(""){Image=new(a,17,9)}}],[1],new(font));using var f=Open(flow.Build().Package);_=PdfExporter.Build(f);var canvas=new VectorCanvas(new(0,0,100,80));canvas.DrawImage(a,new(3,4,34,18));Same(rgba,Ofdrw.Imaging.PngImage.Decode(canvas.BuildDrawing().Single().Image!.GetPngBytes()).Rgba);canvas.DrawImage(new FlowImageAsset(PngEncoder.EncodeRgba(17,9,rgba)),new(3,4,34,18));var d=Builder();canvas.DrawTo(d.AddPage());using var cr=Open(d.BuildPackage());_=SvgPageExporter.Build(cr,1);
     }
     static void Refusal()
     {
