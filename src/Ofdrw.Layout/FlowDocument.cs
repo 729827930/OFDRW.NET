@@ -196,8 +196,10 @@ public sealed partial class FlowDocument
     public void Write(string path)=>Build().Package.Write(path);
     public void Write(Stream target,bool leaveOpen=true)=>Build().Package.Write(target,leaveOpen);
 
-    private sealed record Glyph(int Cp,int Start,int Length,double Advance,double MinX,double MaxX,double Up,double Down);
-    private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs,IReadOnlyList<RichRun>? Runs=null);
+    private sealed record Glyph(int Cp,int Start,int Length,double Advance,double MinX,double MaxX,double Up,double Down)
+    {internal ushort? VariationGlyph {get;init;}}
+    private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs,IReadOnlyList<RichRun>? Runs=null)
+    {internal VariationLine? Variation {get;init;}}
     private sealed partial class Engine
     {
         private readonly FlowDocument owner;
@@ -232,7 +234,7 @@ public sealed partial class FlowDocument
             if(!double.IsFinite(amount)||amount>height+1e-9)throw new NotSupportedException("Flow line/block/row cannot fit a fresh page; content is not discarded.");
             if(pages==0||pageBreakPending||y+amount>bottom+1e-9)NewPage();
         }
-        private List<Glyph> Parse(string text,ParagraphStyle style)
+        private List<Glyph> Parse(string text,ParagraphStyle style,bool variations=false)
         {
             var font=owner.fonts[style.Font-1].Metrics;var scale=style.Size/font.UnitsPerEm;var glyphs=new List<Glyph>();
             for(var at=0;at<text.Length;)
@@ -241,14 +243,23 @@ public sealed partial class FlowDocument
                 if(++scalars>owner.limits.MaxScalars)throw new InvalidDataException("Flow scalar limit exceeded.");Charge(1);var cp=rune.Value;
                 if(cp==10){glyphs.Add(new(cp,at,used,0,0,0,0,0));at+=used;continue;}
                 if(!(cp is >=32 and <=0x24f or >=0x3000 and <=0x303f or >=0x3400 and <=0x9fff or >=0xff01 and <=0xff60 or >=0xffe0 and <=0xffe6 or >=0x20000 and <=0x323af)||Rune.GetUnicodeCategory(rune)is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format or UnicodeCategory.Control)throw new NotSupportedException("Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.");
-                var id=font.GetGlyphId(cp);if(id==0)throw new NotSupportedException($"Flow font has no glyph for U+{cp:X}.");
+                ushort? variationGlyph=null;
+                var id=font.GetGlyphId(cp);
+                if(variations&&at+used<text.Length&&Rune.DecodeFromUtf16(text.AsSpan(at+used),out var selector,out var selectorLength)==OperationStatus.Done&&VariationSelector(selector.Value))
+                {
+                    if(++scalars>owner.limits.MaxScalars)throw new InvalidDataException("Flow scalar limit exceeded.");Charge(1);
+                    ChargeVariationLookup(style.Font);
+                    id=font.GetGlyphId(cp,selector.Value);if(id==0)throw new NotSupportedException($"Flow font does not declare variation sequence U+{cp:X} U+{selector.Value:X}.");
+                    used+=selectorLength;variationGlyph=id;
+                }
+                if(id==0)throw new NotSupportedException($"Flow font has no glyph for U+{cp:X}.");
                 if(!bounds.TryGetValue((style.Font,id),out var b))
                 {
                     if(bounds.Count>=owner.limits.MaxGlyphs)throw new InvalidDataException("Flow distinct glyph limit exceeded.");var outline=font.GetOutline(id);Charge(outline.DecodingWork+outline.Commands.Count*8L);commands+=outline.Commands.Count;if(commands>owner.limits.MaxOutlineCommands)throw new InvalidDataException("Flow outline command limit exceeded.");
                     var min=0d;var max=0d;var up=0d;var down=0d;foreach(var command in outline.Commands)for(var j=0;j<command.Values.Count;j+=2){min=Math.Min(min,command.Values[j]);max=Math.Max(max,command.Values[j]);up=Math.Max(up,command.Values[j+1]);down=Math.Max(down,-command.Values[j+1]);}
                     b=(min,max,up,down);bounds.Add((style.Font,id),b);
                 }
-                glyphs.Add(new(cp,at,used,font.GetGlyphMetrics(id).AdvanceWidth*scale,b.MinX*scale,b.MaxX*scale,b.Up*scale,b.Down*scale));at+=used;
+                glyphs.Add(new(cp,at,used,font.GetGlyphMetrics(id).AdvanceWidth*scale,b.MinX*scale,b.MaxX*scale,b.Up*scale,b.Down*scale){VariationGlyph=variationGlyph});at+=used;
             }
             return glyphs;
         }
@@ -257,9 +268,9 @@ public sealed partial class FlowDocument
         private static bool Has(string set,int cp)=>cp<=char.MaxValue&&set.Contains((char)cp,StringComparison.Ordinal);
         private static bool Safe(Glyph a,Glyph b)=>a.Cp!=0xa0&&b.Cp!=0xa0&&!Has(Opening,a.Cp)&&!Has(Closing,b.Cp);
         private static bool Preferred(Glyph a,Glyph b)=>Safe(a,b)&&(a.Cp is 32 or 45||a.Cp>=0x3000||b.Cp>=0x3000);
-        private List<Line> Wrap(string text,ParagraphStyle style,double available,bool indent)
+        private List<Line> Wrap(string text,ParagraphStyle style,double available,bool indent,bool variations=false)
         {
-            if(available<=0)throw new NotSupportedException("Flow text has no available width.");var gs=Parse(text,style);var lines=new List<Line>();var at=0;var first=true;
+            if(available<=0)throw new NotSupportedException("Flow text has no available width.");var gs=Parse(text,style,variations);var lines=new List<Line>();var at=0;var first=true;
             while(at<gs.Count||first||gs.Count>0&&gs[^1].Cp==10&&at==gs.Count)
             {
                 Charge(1);if(++preparedLines>owner.limits.MaxLines)throw new InvalidDataException("Flow aggregate prepared-line limit exceeded.");
@@ -282,7 +293,9 @@ public sealed partial class FlowDocument
                 for(var i=at;i<end;i++){Charge(1);var g=gs[i];min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);}
                 var h=Math.Max(style.Size*style.LineSpacing,up+down+Math.Max(0d,font.LineGap)*(style.Size/font.UnitsPerEm));
                 if(end-at>16384||stopUtf-startUtf>32768)throw new InvalidDataException("Flow line exceeds downstream text-glyph/UTF16 limit.");
-                lines.Add(new(text[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at));
+                var line=new Line(text[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,end-at);
+                if(variations)line=line with{Variation=PrepareVariationLine(line,gs,at,end)};
+                lines.Add(line);
                 first=false;if(end==gs.Count)break;at=hard?end+1:end;
             }
             return lines;
@@ -294,7 +307,8 @@ public sealed partial class FlowDocument
             if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift,decorationFrame);
             else if(line.Text.Length>0)
             {
-                TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color));
+                TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,advances:line.Variation?.Deltas,style:ColorStyle(style.Color));
+                if(line.Variation is{}variation)current.SetLastTextGlyphTransforms(variation.Maps);
             }
             var trace=new FlowLine(pageNumber??pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex};
             if(recordBody)result.Add(trace);return trace;
@@ -413,6 +427,7 @@ public sealed partial class FlowDocument
                         y=bottom;pageBreakPending=true;break;
                     case Paragraph p:
                         DrawParagraph(p,index);break;
+                    case VariationParagraph p:Paginate(Wrap(p.Text,p.Style,width,true,true),p.Style,index);break;
                     case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;
                     case BoxedParagraph boxed:DrawBoxedParagraph(boxed,index);break;
                     case PositionedParagraph placed:DrawPositionedParagraph(placed,index);break;

@@ -34,3 +34,5 @@ Use `VariationCmapTests` for targeted tests and `scripts/acceptance_variation_cm
 ## Actual result (Linux SDK10.0.403)
 
 1607/1607 standalone tests, 5/5 focused cases and 23 ordinary publish checks passed. Independent FontTools4.61.1/HarfBuzz10.2.0 matched all8 runs including BMP and supplementary clusters. All50 CLI calls completed, 20PDF pages retained original source text, and30 same-backend pixel pairs were zero. [Compact evidence](verification/increment-216-unicode-variations.json) and [Chinese form](../samples/documents/unicode-variations/README.md) are tracked. Older failures and cold-start restrictions remain unchanged; this round did not retry them.
+
+Follow-up217 connects these mappings to [opt-in plain paragraph flow](VARIATION-FLOW.md). Ordinary default APIs and rich/table layout do not silently enable shaping.

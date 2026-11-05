@@ -90,3 +90,14 @@ python3 scripts/acceptance_variation_cmap.py \
 ```
 
 在记录的Linux版本组合下本探针exit0；这不改变BMP/legacy kern保留的exit1，也不解决新Home SDK初始化阻塞。
+
+段落UVS使用相同参数，输入资产由完整测试程序或VariationFlowTests生成：
+
+```bash
+python3 scripts/acceptance_variation_flow.py \
+  --published "$PWD/artifacts/acceptance-new/published" \
+  --assets "$PWD/artifacts/acceptance-new/assets" \
+  --work-dir "$PWD/artifacts/uvs-flow-probe-new" --dotnet-root "$DOTNET_ROOT"
+```
+
+记录环境下exit0，检查FontTools度量、中文两页、原文、旋转合并和同后端像素。该脚本不调用SDK、不绑定旧CLI Home路径；需要已有可用发布文件及显式禁证书生成。原环境通过不代替冷构建。

@@ -12,7 +12,7 @@
 | SVG文字裁剪/渐变 | [SVG-TEXT-CLIPS](../SVG-TEXT-CLIPS.md)、[SVG-DIAGONAL-EXTENTS](../SVG-DIAGONAL-EXTENTS.md) | 独立SVG对照与跨Native/PDF比较不同；既有2070/2152等及小通道差异只按各自输入/版本解释 |
 | JPEG/PNG/TIFF/GIF参考差异 | [JPEG-EXPORT](../JPEG-EXPORT.md)、[PNG16](../PNG16.md)、[PNG-NORMALIZATION](../PNG-NORMALIZATION.md)、[TIFF-PALETTE](../TIFF-PALETTE.md)、[INCREMENT-69](../INCREMENT-69.md)、[INCREMENT-73](../INCREMENT-73.md) | 保留IDCT、色键/量化、Java交错和灰度等限定结论；例如211的Java调色板139通道/max1仍失败。部分更早原始载荷已删除，不能承诺每条都能复放 |
 
-当前216的显式UVS和SVG整TextCode单字形簇测试通过；普通文字自动UVS、完整IVD注册表/复杂文字整形仍未实现。该局部通过不重分类上表历史失败。
+当前216显式UVS和217显式启用的普通段落UVS自动换行/分页通过；富文本/表格UVS、完整IVD注册表/复杂文字整形仍未实现。该局部通过不重分类上表历史失败。
 
 ## 不可写成已验收
 

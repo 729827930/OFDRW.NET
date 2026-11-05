@@ -1,6 +1,6 @@
 # 当前能力与明确缺口
 
-基准产品提交：`5b942d5e3e490ecf2e1e3c02b77303cafe962e30`，日期2026-11-05。
+当前产品：217显式UVS段落流，日期2026-11-05；准确提交见HANDOFF。
 14上游模块：0完整、9部分、5待做。570主Java源码映射：0完整、212部分、358待做。**这些不是功能数量或完成率**，不能据此估计“还差百分之几”。源码清单以固定上游完整清单为分母；未开始模块不能漏计。
 
 ## 仓库结构
@@ -29,8 +29,8 @@
 |---|---|---|
 | core / Partial | 文档页区、文字/路径/图片、资源、模板/Composite、裁剪/样式、部分注释/导航/附件/权限声明 | 完整schema/API、全部动作和注释类型、任意颜色/绘制/扩展语义；声明权限不是DRM |
 | pkg / Partial | 安全ZIP、目录查看、原始部件导入导出、可变草稿及整体Flush | Java活XML缓存/对象身份/父子目录修改/局部dirty flush等完整容器行为；仍有内存缓存，流I/O可能部分写出 |
-| layout / Partial | 单列段落/富文本、图片、表格内容与有界跨行跨列、重复表头、分页控制、页眉页脚/总页数、Canvas | 复杂排版/复杂整形、浮动多栏、通用事件/回调及任意表格等价；表格为显式.NET适配，不能虚称上游完整Table |
-| font / Partial | SFNT/TTC选面、精确名称、cmap4/6/10/12/13及显式cmap14 UVS、glyf/CFF1、显式liga/GPOS和legacy kern | ccmp/locl/marks/双向/复杂脚本、普通自动排版的UVS接入、变量字体、真正彩色字形、通用子集化和系统发现等；不能静默换字体 |
+| layout / Partial | 单列段落（含显式UVS自动流）/富文本、图片、表格内容与有界跨行跨列、重复表头、分页控制、页眉页脚/总页数、Canvas | 复杂排版/复杂整形、浮动多栏、通用事件/回调及任意表格等价；表格为显式.NET适配，不能虚称上游完整Table |
+| font / Partial | SFNT/TTC选面、精确名称、cmap4/6/10/12/13及显式cmap14 UVS、glyf/CFF1、显式liga/GPOS和legacy kern | ccmp/locl/marks/双向/复杂脚本、富文本/表格的UVS接入、变量字体、真正彩色字形、通用子集化和系统发现等；不能静默换字体 |
 | full / Pending | 无完整聚合模块等价 | 依赖齐备后的.NET聚合分发设计；不要发布空壳包冒充完成 |
 | reader / Partial | 元数据、多文档、资源作用域、模板/Composite、源文字/区域/关键词、部分注释附件 | 完整阅读器/资源与外观组合、印章文档、所有编码/交互语义；源文字不是OCR、可见字形或脱敏 |
 | sign / Partial | 签名声明/引用读取、明确SHA256或SM3的未认证摘要比较 | 密码学签名/验签、CMS/SES/信任链/时间/印章；始终NOT_VERIFIED |
@@ -45,3 +45,5 @@
 “未实现”与“未验证”不同：上述缺口需要代码/设计；Windows/macOS、GUI/受限HTML显示、PDF/UA、广泛厂商互操作和远端CI状态等缺少实际验收证据，不能仅补文档便称支持。已有实现的严格比较失败另见 [KNOWN-ISSUES.md](KNOWN-ISSUES.md)。
 
 最新工作补齐显式Unicode异体字序列及SVG整TextCode单字形簇，见 [UNICODE-VARIATIONS.md](../UNICODE-VARIATIONS.md)。固定Java格式14为忽略，因此这是明确的.NET规范扩展。此前legacy kern和完整行BMP RLE保持；不提升任何模块为Complete。详见 [LEGACY-KERN.md](../LEGACY-KERN.md)、[BMP-RLE.md](../BMP-RLE.md)。原生/PDF/SVG共享图片解码，但“同后端控制通过”不证明各后端输出像素互相一致。
+
+最新217：[显式UVS段落流](../VARIATION-FLOW.md)通过1611全套、4专项、23发布检查；独立FontTools8行两页、49CLI、16PDF页及24同后端零差对照。按选中字形度量，基础字与选择符不拆行，原文保留；普通无选择符路径字节不变。复杂整形、富文本/表格UVS与完整Java布局仍待做。旧216/215/214独立参考结果继承，本轮未重跑；未改冷启动/平台/视觉失败判定。
