@@ -9,14 +9,14 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能是多页TIFF扫描件完整导入OFD；本轮产品提交在随后的交接记录中标明。以 `git rev-parse HEAD` 得到实际检出版本。冷启动验证结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能是多页TIFF扫描件完整导入OFD，产品提交：`4a97ee76b22c3f2a1430f90aeb12a20f41c41046`。后续交接提交只追加验证与文档。以 `git rev-parse HEAD` 得到实际检出版本。冷启动验证结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
 - Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1616通过、0失败**；本轮5项专项、23项普通发布检查通过。
 - 本轮多页TIFF：显式导入完整页链，坏尾页整份拒绝，原PNG／JPEG等输入可混合；独立Pillow12页、78次CLI、40页PDF实际RGB流及42组同后端零差对照通过。[范围](docs/MULTIPAGE-TIFF.md)、[验证](docs/verification/increment-218-tiff-documents.json)、[中文扫描样例](samples/documents/tiff-documents/README.md)已入库。不是完整TIFF/OCR/Java模块等价。
 - 继承217段落UVS（独立参考本轮未重跑）：FontTools独立核对8行两页的簇边界/度量/位置；49次CLI、16页PDF原文和24组同后端零差对照通过。[范围](docs/VARIATION-FLOW.md)、[验证](docs/verification/increment-217-variation-flow.json)、[中文样例](samples/documents/variation-flow/README.md)已入库。普通段落显式启用，非复杂整形或通用表格UVS。
-- 217同提交/SDK/Linux原工作树两次非增量构建的27发布文件原字节一致；[217追加记录](docs/verification/increment-217-completion.json)包含Git回读及本轮临时回收，不替代新克隆/跨平台验收。
+- 218同提交/SDK/Linux原工作树两次非增量构建的27发布文件原字节一致；[218追加交付记录](docs/verification/increment-218-completion.json)包含Git回读及本轮临时回收，不替代新克隆/跨平台验收。
 - 继承216显式UVS（独立参考本轮未重跑）：8组FontTools/HarfBuzz字形与UTF16簇完全一致，50次CLI、20页PDF原文及30组同后端零差对照通过。[功能/边界](docs/UNICODE-VARIATIONS.md)、[验证记录](docs/verification/increment-216-unicode-variations.json)、[中文样例](samples/documents/unicode-variations/README.md)已入库。固定Java格式14实际忽略；此为明确.NET规范扩展，不提升模块等价状态。
 - 继承RLE BMP结果（本轮未重跑独立参考）：44份自生成图像与产品/JDK21.0.12.1像素一致；Pillow12.3.0为39通过、5异常。30组 Native/RSVG/Cairo **同后端**输入对照零差，20页PDF文字和原始图像流已核验。严格独立探针仍退出1，不能写成全视觉通过。
 - 继承legacy kern结果（本轮未重跑独立参考）：规范/FontTools18组一致；HarfBuzz10.2.0为14通过、4项覆盖字距不同，原失败保留。
