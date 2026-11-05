@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+237产品提交 `7d042d9add7975a5196192ee16327b28c06ef5f5`；[追加交付记录](../verification/increment-237-completion.json)含27发布文件字节复现、29产品文件Git回读及5项提交后新旧CLI字节检查。本轮9个关闭临时目录守卫回收；不是冷启动/跨平台或全模块验收。
+
 237表格简单整形：TableTextStyle.ShapingScript显式latn/hani接入纯文字与Content文字块，按整簇换行并逐行重算字距，覆盖整行/合并行组及两种跨页模式；富文本启用整形明确拒绝。6专项、1728全套、23发布检查通过；独立23行、24CLI、8PDF页原始文字流及12同后端零差。旧整形段落38CLI/15PDF页/18零差、旧图文表格40CLI/17PDF页/21零差重跑通过。非复杂整形/Java完整等价。 [范围](../SHAPED-TABLES.md)、[证据](../verification/increment-237-shaped-table.json)。
 
 236产品提交 `22d3e7d105a3fcd5f5adc36195869871331f897b`；[追加交付记录](../verification/increment-236-completion.json)含27发布文件字节复现、27产品文件Git回读及5项提交后新旧CLI字节检查。本轮7个关闭临时目录已守卫回收，持久源码与样例保留；不是冷启动或跨平台验收。
