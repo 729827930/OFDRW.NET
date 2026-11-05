@@ -1,5 +1,13 @@
 # Current migration status
 
+## Increment215: compressed palette BMP
+
+共享解码补齐完整行 RLE4/RLE8 编码与原始索引段，贯通中文 OFD 显示、PDF/SVG、导入及编辑合并；跳位、缺行和未支持头部仍拒绝。保留既有失败和预算，见 [BMP-RLE.md](BMP-RLE.md)。
+
+## Increment214: explicit legacy TrueType kerning
+
+显式整形在无 GPOS 时支持有界水平 kern 字距，含连字后的叠加/覆盖。HarfBuzz10.2.0 的4项覆盖字距严格差异仍未通过，不代表完整整形或 Java API 等价；见 [LEGACY-KERN.md](LEGACY-KERN.md)。
+
 ## Increment213: TIFF scan orientation
 
 共享 TIFF 解码补齐 Orientation1–8 的精确旋转/镜像归一化，贯通导入、原生/PDF/SVG、Canvas/Flow 与图像注释；5–8同步交换尺寸，按原预算提前计费。1593/0功能、131次CLI预期状态、72份Pillow/独立像素及30组页面零差控制通过；不扩展编码/ICC/多页或宣称ImageIO等价，旧视觉失败保持。见 [TIFF-ORIENTATION.md](TIFF-ORIENTATION.md)。

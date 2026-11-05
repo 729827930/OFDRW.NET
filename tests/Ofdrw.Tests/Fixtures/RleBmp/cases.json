@@ -1,0 +1,310 @@
+[
+  {
+    "name": "4-1-encoded",
+    "width": 1,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-1-literal",
+    "width": 1,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-1-mixed",
+    "width": 1,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-2-encoded",
+    "width": 2,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-2-literal",
+    "width": 2,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-2-mixed",
+    "width": 2,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-3-encoded",
+    "width": 3,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-3-literal",
+    "width": 3,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-3-mixed",
+    "width": 3,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-4-encoded",
+    "width": 4,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-4-literal",
+    "width": 4,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-4-mixed",
+    "width": 4,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-5-encoded",
+    "width": 5,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-5-literal",
+    "width": 5,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-5-mixed",
+    "width": 5,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-17-encoded",
+    "width": 17,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-17-literal",
+    "width": 17,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-17-mixed",
+    "width": 17,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-257-encoded",
+    "width": 257,
+    "height": 3,
+    "bits": 4,
+    "mode": "encoded"
+  },
+  {
+    "name": "4-257-literal",
+    "width": 257,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal"
+  },
+  {
+    "name": "4-257-mixed",
+    "width": 257,
+    "height": 3,
+    "bits": 4,
+    "mode": "mixed"
+  },
+  {
+    "name": "4-full-palette",
+    "width": 17,
+    "height": 3,
+    "bits": 4,
+    "mode": "literal-full-palette"
+  },
+  {
+    "name": "8-1-encoded",
+    "width": 1,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-1-literal",
+    "width": 1,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-1-mixed",
+    "width": 1,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-2-encoded",
+    "width": 2,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-2-literal",
+    "width": 2,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-2-mixed",
+    "width": 2,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-3-encoded",
+    "width": 3,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-3-literal",
+    "width": 3,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-3-mixed",
+    "width": 3,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-4-encoded",
+    "width": 4,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-4-literal",
+    "width": 4,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-4-mixed",
+    "width": 4,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-5-encoded",
+    "width": 5,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-5-literal",
+    "width": 5,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-5-mixed",
+    "width": 5,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-17-encoded",
+    "width": 17,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-17-literal",
+    "width": 17,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-17-mixed",
+    "width": 17,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-257-encoded",
+    "width": 257,
+    "height": 3,
+    "bits": 8,
+    "mode": "encoded"
+  },
+  {
+    "name": "8-257-literal",
+    "width": 257,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal"
+  },
+  {
+    "name": "8-257-mixed",
+    "width": 257,
+    "height": 3,
+    "bits": 8,
+    "mode": "mixed"
+  },
+  {
+    "name": "8-full-palette",
+    "width": 17,
+    "height": 3,
+    "bits": 8,
+    "mode": "literal-full-palette"
+  }
+]
