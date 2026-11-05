@@ -160,6 +160,7 @@ tests=tests.Concat(ShapedTableTests.Cases).ToArray();
 tests=tests.Concat(ObjectImageTests.Cases).ToArray();
 tests=tests.Concat(MaskedImageReplacementTests.Cases).ToArray();
 tests=tests.Concat(RgbaTiffTests.Cases).ToArray();
+tests=tests.Concat(Gray16TiffTests.Cases).ToArray();
 tests=tests.Concat(PdfScopedNavigationTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)

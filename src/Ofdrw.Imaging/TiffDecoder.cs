@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8/RGBA8(straight alpha) and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
+/// <summary>Selected classic TIFF bilevel1/Gray8/Gray16/RGB8/RGBA8(straight alpha) and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
 /// chunky or RGB/RGBA component-plane strips, either byte order. Orientation1..8 is normalized to top-left pixels. Unsupported tags refuse.
 /// Decode admits one IFD; DecodeDocument explicitly traverses a bounded page chain.
 /// Not complete Baseline TIFF; other compression, tiles, ICC, associated alpha and other extra channels refuse.</summary>
@@ -17,13 +17,13 @@ public static partial class TiffDecoder
     private ref struct Parser
     {
         private readonly ReadOnlySpan<byte> bytes;private readonly TiffDecodeLimits limits;private bool little;private long work;
-        private uint[]? colorMap;private int paletteBits,paletteWidth;
+        private uint[]? colorMap;private int paletteBits,paletteWidth;private bool gray16;
         private readonly Dictionary<ushort,Field> fields;private readonly List<(int Start,int End)> ranges;
         public uint NextIfd {get;private set;}
         public uint CurrentIfd {get;private set;}
         public int? PageNumber {get;private set;}
         public int? DeclaredPages {get;private set;}
-        public Parser(ReadOnlySpan<byte>b,TiffDecodeLimits l,List<(int Start,int End)>? sharedRanges=null){bytes=b;limits=l;little=false;work=0;colorMap=null;paletteBits=paletteWidth=0;fields=[];ranges=sharedRanges??[];NextIfd=CurrentIfd=0;PageNumber=DeclaredPages=null;}
+        public Parser(ReadOnlySpan<byte>b,TiffDecodeLimits l,List<(int Start,int End)>? sharedRanges=null){bytes=b;limits=l;little=false;work=0;colorMap=null;paletteBits=paletteWidth=0;gray16=false;fields=[];ranges=sharedRanges??[];NextIfd=CurrentIfd=0;PageNumber=DeclaredPages=null;}
         private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("TIFF decoding work budget exceeded.");work+=n;}
         private int Range(uint at,long count)
         {if(at>int.MaxValue||count<0||count>bytes.Length||(long)at+count>bytes.Length)throw new InvalidDataException("TIFF range is truncated or outside input.");return(int)at;}
@@ -90,13 +90,14 @@ public static partial class TiffDecoder
             if(fields.TryGetValue(293,out var t6)&&(compression!=4||t6.Type!=4||t6.Count!=1||One(293)!=0))throw new NotSupportedException("TIFF T6Options must be LONG zero on Group4 only.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
-            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples is 3 or 4||photo==3&&samples==1))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/RGB8/RGBA8 or bounded palette RGB is supported.");
+            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples is 3 or 4||photo==3&&samples==1))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/Gray16/RGB8/RGBA8 or bounded palette RGB is supported.");
             if(planar==2&&photo!=2)throw new NotSupportedException("Only RGB8/RGBA8 component-plane TIFF is supported.");
             var alpha=photo==2&&samples==4;
             if(alpha){if(One(338,null,true)!=2)throw new NotSupportedException("RGBA TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.");}
             else if(fields.ContainsKey(338))throw new NotSupportedException("ExtraSamples requires supported RGBA TIFF; no extra channel is discarded.");
             var bits=Numbers(258,1,4,true);var bilevel=photo!=3&&samples==1&&bits.Length==1&&bits[0]==1;
-            if(bits.Length!=samples||(photo==3?bits[0] is not(1 or 2 or 4 or 8):!bilevel&&bits.Any(v=>v!=8)))throw new NotSupportedException("Only TIFF bilevel1,8-bit components or1/2/4/8-bit palette indices are supported.");
+            gray16=photo is 0 or 1&&samples==1&&bits.Length==1&&bits[0]==16;
+            if(bits.Length!=samples||(photo==3?bits[0] is not(1 or 2 or 4 or 8):!bilevel&&!gray16&&bits.Any(v=>v!=8)))throw new NotSupportedException("Only TIFF bilevel1,Gray16,8-bit components or1/2/4/8-bit palette indices are supported.");
             if(fax&&!bilevel)throw new NotSupportedException("TIFF CCITT requires bilevel components.");
             if((bilevel||photo==3&&bits[0]<8)&&predictor!=1)throw new NotSupportedException("Packed TIFF horizontal prediction is unsupported.");
             if(photo==3)
@@ -108,10 +109,10 @@ public static partial class TiffDecoder
             }
             else if(fields.ContainsKey(320))throw new NotSupportedException("TIFF ColorMap is supported only for palette photometric interpretation.");
             var format=Numbers(339,1,4,true);if((fields.ContainsKey(339)?format.Length!=samples:format.Length!=1)||format.Any(v=>v!=1))throw new NotSupportedException("Only TIFF unsigned integer samples are supported.");
-            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,photo==3?(1u<<paletteBits)-1:bilevel?1u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,4,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
+            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,photo==3?(1u<<paletteBits)-1:bilevel?1u:gray16?65535u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,4,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
             // Every scanline begins at a byte boundary, independently of its strip.
             // Byte order does not reverse pixel bits for FillOrder=1.
-            var scanlineBytes=checked((int)(photo==3?((long)x*paletteBits+7)/8:bilevel?((long)x+7)/8:(long)x*(planar==2?1:samples)));
+            var scanlineBytes=checked((int)(photo==3?((long)x*paletteBits+7)/8:bilevel?((long)x+7)/8:(long)x*(gray16?2:planar==2?1:samples)));
             var rows=One(278,uint.MaxValue);if(rows==0)throw new InvalidDataException("TIFF RowsPerStrip must be positive.");
             var stripsPerPlane=((long)y+rows-1)/rows;var stripCount=stripsPerPlane*(planar==2?samples:1);if(stripCount>limits.MaxStrips)throw new InvalidDataException("TIFF aggregate strip count budget exceeded.");
             var offsets=Numbers(273,null,limits.MaxStrips);var counts=Numbers(279,null,limits.MaxStrips);if(offsets.Length!=stripCount||counts.Length!=stripCount)throw new InvalidDataException("TIFF strip count disagrees with image geometry.");
@@ -125,7 +126,7 @@ public static partial class TiffDecoder
             Charge(ranges.Count*(document?32L:16L));ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
-            Charge((long)x*y*(bilevel||photo==3?6:planar==2?5:4));
+            Charge((long)x*y*(gray16?14:bilevel||photo==3?6:planar==2?5:4));
             // Reserve one extra RGBA read/write permutation before either output allocation.
             // Orientation1 retains its existing allocation and work count.
             if(orientation!=1)Charge((long)x*y*8);var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
@@ -152,7 +153,7 @@ public static partial class TiffDecoder
                     for(var r=0;r<stripRows;r++)
                     {
                         var row=raw.Slice(r*rowBytes,rowBytes);
-                        if(predictor==2){Charge(rowBytes-components);for(var c=components;c<rowBytes;c++)row[c]=unchecked((byte)(row[c]+row[c-components]));}
+                        if(predictor==2)UndoHorizontal(row,components);
                         WriteRow(row,components,photo,pixels,ref output,planar==2,bilevel?(int)x:0);
                     }
                 }
@@ -191,7 +192,7 @@ public static partial class TiffDecoder
             }
             if(compression==32773)
             {
-                if(bilevel||photo==3)Charge(scanlineBytes);var row=new byte[scanlineBytes];
+                if(bilevel||photo==3||gray16)Charge(scanlineBytes);var row=new byte[scanlineBytes];
                 for(var i=0;i<offsets.Length;i++)
                 {
                     var stripRows=(int)Math.Min((long)rows,(long)y-i*(long)rows);
@@ -199,10 +200,10 @@ public static partial class TiffDecoder
                 }
                 return Oriented((int)x,(int)y,pixels,orientation);
             }
-            if(bilevel||photo==3)
+            if(bilevel||photo==3||gray16)
             {
                 for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=scanlineBytes)
-                    WriteRow(bytes.Slice(source,scanlineBytes),1,photo,pixels,ref output,false,(int)x);
+                    WriteRow(bytes.Slice(source,scanlineBytes),1,photo,pixels,ref output,false,bilevel?(int)x:0);
                 return Oriented((int)x,(int)y,pixels,orientation);
             }
             for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=(int)samples)
@@ -266,15 +267,29 @@ public static partial class TiffDecoder
         {
             Charge(1);if(rowsDone>=rowCount)throw new InvalidDataException("TIFF LZW contains surplus decoded bytes.");row[column++]=value;
             if(column!=row.Length)return;
-            if(predicted)
-            {
-                Charge(row.Length-samples);
-                for(var i=samples;i<row.Length;i++)row[i]=unchecked((byte)(row[i]+row[i-samples]));
-            }
+            if(predicted)UndoHorizontal(row,samples);
             WriteRow(row,samples,photo,pixels,ref output,plane,packedWidth);column=0;rowsDone++;
+        }
+        private ushort Sample16(ReadOnlySpan<byte> value)=>little?BinaryPrimitives.ReadUInt16LittleEndian(value):BinaryPrimitives.ReadUInt16BigEndian(value);
+        private void UndoHorizontal(Span<byte> row,int samples)
+        {
+            if(!gray16){Charge(row.Length-samples);for(var i=samples;i<row.Length;i++)row[i]=unchecked((byte)(row[i]+row[i-samples]));return;}
+            // TIFF Predictor2 adds complete unsigned samples modulo2^16, not bytes.
+            // Gray16 has one component; each scanline starts with a literal sample.
+            Charge(4L*(row.Length/2-1));
+            for(var i=2;i<row.Length;i+=2){var value=unchecked((ushort)(Sample16(row.Slice(i,2))+Sample16(row.Slice(i-2,2))));if(little)BinaryPrimitives.WriteUInt16LittleEndian(row.Slice(i,2),value);else BinaryPrimitives.WriteUInt16BigEndian(row.Slice(i,2),value);}
         }
         private void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane,int packedWidth=0)
         {
+            if(gray16)
+            {
+                for(var i=0;i<row.Length;i+=2)
+                {
+                    var value=Sample16(row.Slice(i,2));if(photo==0)value=(ushort)(65535-value);
+                    var v=Gray16ToSrgb(value);pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;pixels[output++]=255;
+                }
+                return;
+            }
             if(colorMap!=null)
             {
                 var count=1<<paletteBits;var mask=count-1;

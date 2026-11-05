@@ -1,5 +1,7 @@
 当前237：[表格简单整形](SHAPED-TABLES.md)接入实际连字/字距换行并完成独立控制；旧失败保持，以交接为准，非完整迁移。
 
+242无符号Gray16 TIFF：完整16位线性强度转sRGB8，支持大小端/条带压缩/16位水平预测/方向/显式多页，贯通中文OFD导入显示、PDF/SVG和编辑合并；非16位无损转码，signed/float/RGB16/alpha/ICC仍拒绝。6专项、1758全套、23发布检查通过；44libTIFF样本及65536灰阶公式精确，76CLI/8PDF页/12同后端零差。Pillow8解码错误及36直接RGBA严格失败、Java22预测拒绝保留，参考探针exit1；旧RGBA回归77CLI/8PDF/12零差通过。旧77 PDF字节差异及其他旧失败不变。 [最新交接](../HANDOFF.md) · [范围](TIFF-GRAY16.md)
+
 241多段定位文字批注：单个Watermark TextObject支持2..32个同样式显式TextCode，贯通分组、读取显示、PDF/SVG扁平化、移动裁剪旋转缩放复制合并；总4096 UTF16单位，旧高层AddText/UpdateText仍单段，非自动排版/复杂整形。6专项、1752全套、23发布检查通过；独立33CLI/6段FontTools/12PDF页/24同后端零差，旧批注纸幅回归62CLI/22PDF页/33零差通过。新发现Cairo678/max116、RSVG2/max1源于冗余软遮罩，本输入修复并保留原失败；旧77 PDF字节差异和其他旧失败不改。 [最新交接](../HANDOFF.md) · [范围](MULTI-CODE-TEXT-ANNOTATIONS.md)
 
 240包目录子树删除：有界内存草稿可删除直接子目录及全部后代，显式空目录与推导目录均支持，保持同名前缀隔离、缓存冲突和原子拒绝；不是引用修复、磁盘删除或脱敏。6专项、1746全套、23发布检查通过；独立29CLI/12PDF页/16同后端零差，相关目录XML刷新23CLI/18PDF页/20零差重跑通过。旧239发现的77 PDF字节差异仍失败，不能称全部旧PDF/整体视觉通过。 [最新交接](../HANDOFF.md) · [范围](DRAFT-DIRECTORY-REMOVAL.md)
