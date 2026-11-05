@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+238已补单host图片显式PreserveBinary蒙版保留，不重复该能力。后续优先其他真实文档核心缺口；软蒙版、Substitution编辑策略、模板/Composite内部目标及完整Java等价尚未实现。[范围](../MASKED-IMAGE-REPLACEMENT.md)。
+
 237已实现表格纯文字/Content文字块显式ShapingScript，勿重复。下一项优先其他真实文档核心缺口；复杂脚本、rich跨span整形和任意表格等价仍需完整设计。[范围](../SHAPED-TABLES.md)。
 
 236已补显式SplitOversizedContent图文块流跨页，不重复232纯文本入口；后续优先核查其他真实文档核心缺口。跨行组分页、复杂rich/table整形仍需完整设计，不能扩称本模式支持。[范围](../SPLIT-CONTENT-TABLES.md)。

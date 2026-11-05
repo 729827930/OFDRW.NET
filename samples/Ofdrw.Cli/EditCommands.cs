@@ -73,12 +73,13 @@ internal static class EditCommands
                         }
                         editor.SetObjectAppearance(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(Color("fill"),Color("stroke"),operation.TryGetProperty("lineWidth",out var width)?width.GetDouble():null,operation.TryGetProperty("alpha",out var opacity)?opacity.GetByte():null,operation.TryGetProperty("visible",out var visibility)?visibility.GetBoolean():null));break;
                     case"replace-image":
-                        Fields(operation,"action page object file");var imageFile=operation.GetProperty("file").GetString()??throw new JsonException("Image file path required.");
+                        Fields(operation,"action page object file mask");var imageFile=operation.GetProperty("file").GetString()??throw new JsonException("Image file path required.");
                         using(var imageInput=File.OpenRead(Path.GetFullPath(imageFile,Path.GetDirectoryName(Path.GetFullPath(args[1]))!)))
                         {
                             if(imageInput.Length is<1 or>8*1024*1024)throw new InvalidDataException("Image replacement input exceeds8MiB.");
                             var imageBytes=new byte[(int)imageInput.Length];imageInput.ReadExactly(imageBytes);if(imageInput.ReadByte()!=-1)throw new InvalidDataException("Image replacement input grew during read.");
-                            editor.ReplaceImage(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),imageBytes);
+                            var maskMode=operation.TryGetProperty("mask",out var maskValue)?maskValue.GetString() switch {"reject"=>ImageReplacementMaskMode.Reject,"preserve-binary"=>ImageReplacementMaskMode.PreserveBinary,_=>throw new JsonException("Image mask policy must be reject or preserve-binary.")}:ImageReplacementMaskMode.Reject;
+                            editor.ReplaceImage(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),imageBytes,maskMode);
                         }
                         break;
                     case"replace-text":

@@ -23,7 +23,7 @@ editor.Write("new.ofd");
 `file` 相对计划文件所在目录解析，也接受调用者明确提供的绝对本地路径；不下载或发现资源。使用 `edit-ofd plan.json new.ofd input.ofd`，不覆盖已有输出。
 
 - 输入限定现有 PNG/JPEG 解码子集，完整解码后快照字节。保持原 Boundary、CTM、裁剪、透明度/可见性及已有链接；新图按原几何映射，**不自动保持新图宽高比**。
-- PNG 自带透明度支持；显式 `ImageMask` 拒绝，不静默删除掩码。其他未支持源语义由原有 composition/merge 检查拒绝，包括 Substitution。
+- PNG 自带透明度支持；默认显式 `ImageMask` 拒绝。现可用四参数重载明确保留同尺寸二值蒙版，见 [蒙版替换](MASKED-IMAGE-REPLACEMENT.md)。Substitution 仍拒绝，不猜测替代策略。
 - 选择使用原始页 host ID，包括既有支持的 host 层结构；不直接选模板/Composite 内部，也不猜测叠加后的混合来源。需要时先 Build、重新打开并检查。
 - 编辑快照可复制、旋转、裁剪、叠加、移页；复制后再改一份不修改另一份。删除对象会移除其待应用替换。原资源可能保留，**不是脱敏或删除旧图保证**。
 - 沿现有 unsigned/权限/导航准入；不能保持密码学签名有效性，不是任意格式安全认证。
