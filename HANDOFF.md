@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+236产品提交 `22d3e7d105a3fcd5f5adc36195869871331f897b`；[追加交付记录](docs/verification/increment-236-completion.json)含27发布文件字节复现、27产品文件Git回读及5项提交后新旧CLI字节检查。本轮7个关闭临时目录已守卫回收，持久源码与样例保留；不是冷启动或跨平台验收。
+
 **当前236图文单元格跨页：显式SplitOversizedContent按完整文字行和整图分页，保留块间距、重复表头、ColumnSpan及来源索引；不拆图片、不支持RowSpan/MinimumHeight拆分。6专项、1722全套、23发布检查通过；独立40CLI、17PDF页、21同后端零差，受影响232旧表格45CLI/23PDF页/27同后端零差重跑通过。非完整Java布局等价。** [范围](docs/SPLIT-CONTENT-TABLES.md) · [证据](docs/verification/increment-236-split-content-table.json) · [中文样例](samples/documents/split-content-table/README.md)。
 
 235产品提交 `cba262839e1e651772d5fcea0d00961a087ab800`；[追加记录](docs/verification/increment-235-completion.json)含27发布文件同提交/SDK10.0.403/Linux原字节复现、34文件Git回读和5次新旧CLI字节检查；6个本轮已结束临时目录回收46,882,816B，无完整恢复副本。非冷启动/全库视觉验收。
