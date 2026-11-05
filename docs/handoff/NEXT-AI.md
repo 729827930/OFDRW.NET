@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+239已补RGB8 TIFF单个非预乘alpha，勿重复此子集。下一项优先真实文档核心模块；预乘/灰度透明、16位/ICC、任意TIFF及PDF输入/复杂字体等仍需独立设计。[范围](../TIFF-RGBA.md)。
+
 238已补单host图片显式PreserveBinary蒙版保留，不重复该能力。后续优先其他真实文档核心缺口；软蒙版、Substitution编辑策略、模板/Composite内部目标及完整Java等价尚未实现。[范围](../MASKED-IMAGE-REPLACEMENT.md)。
 
 237已实现表格纯文字/Content文字块显式ShapingScript，勿重复。下一项优先其他真实文档核心缺口；复杂脚本、rich跨span整形和任意表格等价仍需完整设计。[范围](../SHAPED-TABLES.md)。

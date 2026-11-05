@@ -1,0 +1,2251 @@
+{
+  "round": 239,
+  "baseCommit": "43010c804ede73135152396a9a700b34c3b82edc",
+  "scope": "Classic RGB8 TIFF with exactly one SHORT ExtraSamples=2 unassociated alpha; raw/PackBits/LZW/zlib8/32946, chunky/four planes, endian, predictor, orientation and explicit multipage input. Same stored RGBA including zero-alpha RGB; no associated alpha/gray-alpha/16bit/ICC/tiles/BigTIFF/full parity.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "path": "ofdrw-converter/src/main/java/org/ofdrw/converter/PdfboxMaker.java",
+    "sha256": "10a33f24ad15ebf85259ef5799d778ee5ea317f984a1c648288a7e4c763d85e0",
+    "basis": "PdfboxMaker.writeImage calls ResourceManage.getImage, which uses ImageIO.read for ordinary images. JDK image decoding is an isolated reference; no complete Java OFD pipeline equivalence claimed.",
+    "primaryFieldReference": "https://libtiff.gitlab.io/libtiff/functions/TIFFGetField.html",
+    "imageLoader": {
+      "path": "ofdrw-reader/src/main/java/org/ofdrw/reader/ResourceManage.java",
+      "sha256": "5cb6b180e52c865cb496c0c532710c04fe861c58290e1d8605a7de9dc4407e65"
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    }
+  },
+  "targetTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "0.576749"
+  },
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1740",
+    "failures": "0",
+    "time": "85.832741"
+  },
+  "ordinaryPublishedChecks": [
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "run",
+        "--project",
+        "tests/Ofdrw.Tests",
+        "-c",
+        "Release",
+        "--no-build",
+        "--",
+        "/tmp/ofdrw-239-acceptance/tests.xml"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "publish",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--self-contained",
+        "false",
+        "-o",
+        "/tmp/ofdrw-239-acceptance/published",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "create-graphics",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "/tmp/ofdrw-239-acceptance/assets/synthetic.ttf",
+        "measured.ofd",
+        "AB中😀"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "measured.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-239-acceptance/assets/polygons.ofd",
+        "1",
+        "4",
+        "4",
+        "polygons.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/tmp/ofdrw-239-acceptance/clean/simple.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "simple.ofd",
+        "1",
+        "4",
+        "4",
+        "unsupported.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "simple.ofd",
+        "unsupported.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "malformed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-239-acceptance/assets/polygons.ofd",
+        "1",
+        "999999999999999999999",
+        "4",
+        "overflow.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Value was either too large or too small for an Int32.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "hostile.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "deep.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "XML nesting depth limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "oversized.ttf",
+        "oversized.ofd",
+        "A"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Font byte limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-239-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd",
+        "--strict-dates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported OFD date: 2023-7-12.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "--list-runtimes"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c1-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c1-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c32773-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c32773-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c5-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c5-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c5-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c5-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c8-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c8-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c8-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c8-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c32946-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c32946-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p0-c32946-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p0-c32946-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c1-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c1-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c32773-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c32773-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c5-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c5-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c5-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c5-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c8-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c8-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c8-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c8-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c32946-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c32946-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/ii-p1-c32946-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/ii-p1-c32946-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c1-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c1-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c32773-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c32773-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c5-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c5-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c5-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c5-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c8-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c8-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c8-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c8-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c32946-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c32946-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p0-c32946-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p0-c32946-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c1-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c1-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c32773-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c32773-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c5-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c5-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c5-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c5-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c8-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c8-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c8-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c8-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c32946-pred1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c32946-pred1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/mm-p1-c32946-pred2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/mm-p1-c32946-pred2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation1.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation1.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation2.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation2.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation3.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation3.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation4.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation4.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation5.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation5.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation6.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation6.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation7.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation7.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/orientation8.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/orientation8.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/pillow-raw.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/pillow-raw.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/pillow-packbits.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/pillow-packbits.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/pillow-tiff_lzw.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/pillow-tiff_lzw.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/pillow-tiff_adobe_deflate.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/pillow-tiff_adobe_deflate.tif",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/document.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/document.tif",
+          "--expand-tiff-pages",
+          "--page",
+          "80",
+          "60",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-associated.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-associated.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: RGBA TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-document-tail.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-document-tail.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "TIFF range is truncated or outside input.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-invalid.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-invalid.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: RGBA TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-long.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-long.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "TIFF numeric tag type/count is invalid or exceeds budget.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-missing.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-missing.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Required TIFF tag 338 is missing.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-rgb-extra.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-rgb-extra.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: ExtraSamples requires supported RGBA TIFF; no extra channel is discarded.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-truncated-alpha-plane.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-truncated-alpha-plane.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "TIFF range is truncated or outside input.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-truncated-deflate.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-truncated-deflate.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "TIFF range is truncated or outside input.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-two.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-two.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "TIFF numeric tag type/count is invalid or exceeds budget.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/bad-unspecified.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/bad-unspecified.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: RGBA TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/sentinel.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/document.tif",
+          "--expand-tiff-pages"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The file '/tmp/ofdrw-239-independent/sentinel.ofd' already exists.\n"
+      },
+      {
+        "args": [
+          "convert-images",
+          "/tmp/ofdrw-239-independent/no-expand.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/RgbaTiff/document.tif"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: TIFF additional IFDs require explicit document decoding.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/source.ofd",
+          "/tmp/ofdrw-239-independent/actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/source.ofd",
+          "1",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-239-independent/actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/source.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-239-independent/actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-239-independent/control.ofd",
+          "/tmp/ofdrw-239-independent/control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-independent/control.ofd",
+          "1",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-independent/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-239-independent/control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-independent/control.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-independent/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-239-independent/control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/edited.ofd",
+          "/tmp/ofdrw-239-independent/edited.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/edited.ofd",
+          "1",
+          "120",
+          "160",
+          "/tmp/ofdrw-239-independent/edited-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-239-independent/edited-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/edited.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/edited-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-239-independent/edited-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/merged.ofd",
+          "/tmp/ofdrw-239-independent/merged.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/merged.ofd",
+          "1",
+          "120",
+          "160",
+          "/tmp/ofdrw-239-independent/merged-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-239-independent/merged-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/merged.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-239-independent/merged-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-239-acceptance/assets/rgba-tiff/merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-239-independent/merged-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pixels": [
+      {
+        "name": "ii-p0-c1-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c32773-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c5-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c5-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c8-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c8-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c32946-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p0-c32946-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c1-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c32773-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c5-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c5-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c8-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c8-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c32946-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "ii-p1-c32946-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c1-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c32773-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c5-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c5-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c8-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c8-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c32946-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p0-c32946-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c1-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c32773-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c5-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c5-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c8-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c8-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c32946-pred1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "mm-p1-c32946-pred2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation1",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation2",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation3",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation4",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation5",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation6",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation7",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "orientation8",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "pillow-raw",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "pillow-packbits",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "pillow-tiff_lzw",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      },
+      {
+        "name": "pillow-tiff_adobe_deflate",
+        "pillowDifferentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0,
+        "productImportedExact": true
+      }
+    ],
+    "pairs": [
+      {
+        "label": "actual-control1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 8,
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "libtiff": "4.7.1",
+    "wholeLibraryVisualPassed": false,
+    "functionalPassed": true
+  },
+  "java": {
+    "exit": 0,
+    "version": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+    "scope": "36 orientation1 inputs, public ImageIO read; eight orientation controls validated separately with Pillow, no inferred all-Java parity",
+    "cases": [
+      {
+        "name": "ii-p0-c1-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c32773-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c5-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c5-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c8-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c8-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c32946-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p0-c32946-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c1-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c32773-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c5-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c5-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c8-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c8-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c32946-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "ii-p1-c32946-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c1-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c32773-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c5-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c5-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c8-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c8-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c32946-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p0-c32946-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c1-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c32773-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c5-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c5-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c8-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c8-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c32946-pred1",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "mm-p1-c32946-pred2",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "pillow-raw",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "pillow-packbits",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "pillow-tiff_lzw",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      },
+      {
+        "name": "pillow-tiff_adobe_deflate",
+        "width": 7,
+        "height": 5,
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "fixtureRegeneration": {
+    "passed": true,
+    "files": 100,
+    "sha256": {
+      "mm-p1-c8-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p1-c32946-pred1.tif": "dcf50a9bfd23fe34bed61220f0515b9fdb78f9413e5a726be169cda7fb9bc9c0",
+      "mm-p0-c32773-pred1.tif": "6a3efa915c1648fe390b16886ff1ed68ed7ba2971c47e5929d708eb66efcbb41",
+      "orientation2.png": "bfbb85a689a65fdb76e5687a900b90773b394c31bfbc3ad7c2743d313d1431ac",
+      "ii-p1-c8-pred2.tif": "a576230835ac432279b2e86ad3e10f7113c2bb0977e4e0ea0c841bbda3a77a3d",
+      "ii-p1-c5-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c1-pred1.tif": "f9e73a9443032629ccb4803e08609e87b94c8eab2c2ec090bd1affc6d15aab82",
+      "mm-p0-c5-pred1.tif": "5ec5258a9f390086bdf96945b80d0cddc5151f0622e223c486298e69d5f40e61",
+      "mm-p0-c8-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c5-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "pillow-raw.tif": "f0f0968dda8223132b13a8eac16b54f3e10b1a7bb730d6a8ca815e157098a4e6",
+      "mm-p1-c8-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c8-pred2.tif": "321c1919d67d53b0e6e1443dd447235210d2b6b7d7dc62776b3c513e33ecbd7b",
+      "mm-p1-c32946-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c32946-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "bad-truncated-deflate.tif": "68af6f87ababec994c74ef4638a3ffef7495995c6dbe155f333cf5f8f905f10c",
+      "bad-document-tail.tif": "cea00746f7a2311b9d31bd1653872eb435da0736dcee50caa6c912b194a6da98",
+      "ii-p1-c32773-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation6.tif": "ca25f847e6b6f4571310ea2a729180142f4741d7012d8c7937cc88b42d8e79e5",
+      "bad-two.tif": "b46d572bd561bc947b63f0585ba0a8c16deb147f8df29561ff01513fa3715953",
+      "bad-long.tif": "f73500b471947a4416c7d515b334b34a87c08a1024297d705577e0ac0995b629",
+      "ii-p1-c8-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c5-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c5-pred1.tif": "ff02cbc380f0273eb3223d9a7b5991c81970060e713b4e419d716df493898611",
+      "manifest.json": "3cd312759c398a7e822382fb471edf9876a531d1601288274a62bfbd88f6a860",
+      "mm-p1-c5-pred1.tif": "251663bc287b8292faa6d2fafb7ee4ae42de815d80fca5b9f4ef9f376deb614c",
+      "ii-p0-c32773-pred1.tif": "5690c73d1f5c9c56703bbecc70d2a65dca205a973e976e901a2676d5fafbb0b6",
+      "mm-p0-c32946-pred1.tif": "19c7628a8b6558a32c9c0e5e0963d1b14409814f270af795a7956f54e875ab7c",
+      "ii-p0-c5-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c1-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c32773-pred1.tif": "38f93e7c8b0a44e242253da74dd0bb3338f9d0d5fec2765f51a45e70baa823a4",
+      "mm-p0-c8-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation2.tif": "f4b76badaca45ddc7230255d0e013f701d58e8b94956129d34a58dc647283b3c",
+      "pillow-tiff_adobe_deflate.tif": "64a2e0c2ef415af03d7cdb7fa1d850c58f1ff48ef8722ae262e68d552bcd3879",
+      "mm-p1-c5-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation3.png": "61e692ee5d030ad88de630a108c6b4533fa22b1c70205315fed7a451f82462a2",
+      "ii-p1-c1-pred1.tif": "a1724a1181e5f7d13cf192f1959abaea762a118defe8c97667f872d490fce9ce",
+      "ii-p1-c5-pred2.tif": "ff086ef4aa8edf630d6c1eb9de971c320500de1376e497bbc77e23afdcdb7f83",
+      "ii-p1-c32946-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation1.tif": "a83fd082af9c4fd4caf1bb37d9f40c7f46549000173f86d674493077740885bf",
+      "ii-p0-c32773-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p1-c1-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c8-pred1.tif": "053bc249857cdb30f9977bdf849709ecc4c39052928ca9d609c7e1f8db31916a",
+      "document.tif": "5bbe74d20f7e8890621a514f24a477a80b551011b393fd5c234f6aab5f9cf629",
+      "ii-p1-c32946-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c1-pred1.tif": "53ec5030d27c22087c3171c5ae9cd88f7387bbb74678c3a4f6dba35d282e2d40",
+      "pillow-raw.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c32946-pred2.tif": "e9f0938bfa2630600bdbbeb54ec2f5e2ed67108e00c8dffd87fa7e92ae05bbdf",
+      "ii-p1-c5-pred1.tif": "c463d12f74bb3facc31c919c9426319b124326d81da427ccd6cc2e2f8c8d8f76",
+      "ii-p0-c8-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "bad-missing.tif": "d612fe789be36962940ed4808d406a1252e548a9b57504b1977fe7e3b0ef1154",
+      "mm-p1-c32773-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c5-pred2.tif": "d927336b2ebc2c8f42a081cac9fb89d002ecaee62811aa9f32b081398fe420c4",
+      "orientation4.tif": "8caf8c7a38dc47f95bb27692e1d82a635c5b8dd262551c9cb4af8f354721a7a4",
+      "orientation7.tif": "3daa427738ec264092e28c65b24d08121fafc473daa2559a5c0eadfa821d23e7",
+      "ii-p1-c5-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c32946-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c5-pred2.tif": "a4bcafe51d8efd5b0fc09da248ebe90f180ffe6eb3ab5f7536e959847ee04e60",
+      "mm-p0-c32946-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation4.png": "5cf36750ff2b5a2d62e090396ec578a5849c089913bd625d7381e6a6b49ad038",
+      "pillow-packbits.tif": "9c5b074ec72bef18d54a0f1f73dc94a60ef52b10321917c769cd53ce953d2caf",
+      "orientation3.tif": "b790bc656527a9b74af2cb947b858f474c7152c8e3c42a5577e51cbd49bf8d89",
+      "ii-p0-c8-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c5-pred2.tif": "0052ca8101eb6cc646f92e7d4bd84388e9cb96d52ab634568debeef55f1f9030",
+      "mm-p1-c8-pred1.tif": "4dcd189a37cf4b9de7f3a18a3211c89d3c77ae7eccf73fa05ef9fab5667cbbea",
+      "mm-p0-c8-pred2.tif": "25a54977e946a5c51ffc8fac42fa4b1f605ba8fca3751bfa8b7536d6b9bf3eca",
+      "mm-p1-c32946-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "pillow-tiff_lzw.tif": "d8252814072ae60fd4830905b633227688dfabb164325c5cf71489326872deaf",
+      "ii-p1-c8-pred1.tif": "2938dc6f7976f396651dbf5ed149540a515d2a2a7f34ad5932cd823c4e5cd545",
+      "bad-rgb-extra.tif": "53853c4cc643f1f105de32a607684ae609cb75892080d0591c6faeea94dbebef",
+      "orientation5.tif": "8bc9cd610dfea7b9ebe3e2e7d49dd1b0612586fde516c4c4963fb65939c0d6b8",
+      "bad-associated.tif": "772bac472b7560215e80c23a9ce2472cdda648955a13613b3b5c698e43eef65a",
+      "ii-p1-c8-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation6.png": "576617995722503a8ada25d316b836c02389f4e3d36233b7b5a495b4b8e5d9cc",
+      "mm-p0-c1-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "orientation8.png": "ba60eb3cb2c60a9c4234a848769dbd68dd1e15fd7af7ce81bd83870a5315673a",
+      "bad-truncated-alpha-plane.tif": "811f59cf14dd5723be9e4c95d5715fcea5b34b1a2b51968303b79a553437ff5b",
+      "bad-invalid.tif": "7d040f17a84f6ecb984b04141fadf4d381fcbf93acfb945c2d4405c8b898a3b3",
+      "ii-p0-c1-pred1.tif": "0a569d01bc6460e0b9fa7cb386c189aa4bba940a6b3f1cde00c66fe6aa3c4452",
+      "orientation7.png": "b163360e30eb8b85e473b0ca39a16a9e3172968d03911f19ce3c29643740e317",
+      "ii-p0-c32946-pred1.tif": "e3efe134e874b5bc0d0f29dc6eb93a9b7d499e7c3a6f7b0d1f7775d23818b36d",
+      "ii-p1-c32946-pred2.tif": "7764ffe0fb8dffecaa5cd4d7e5cdd2784fe19e6bea893b4373e470322d76f0cc",
+      "pillow-packbits.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p1-c32773-pred1.tif": "89ed1b0a664a3daa6431b7c3dee173a3bb59fc672fbe80564b5b9544713664fe",
+      "mm-p1-c8-pred2.tif": "a83fd082af9c4fd4caf1bb37d9f40c7f46549000173f86d674493077740885bf",
+      "mm-p0-c32773-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c32946-pred2.tif": "d05a94a34e89e097db86ab4d69ef99fb078bf89385b512226535fa94ea006d74",
+      "orientation5.png": "9c84c3352a32f232db3519d9df85a9fb80ff604376f64947b8cc38d6293eef3f",
+      "mm-p1-c5-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c1-pred1.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c32946-pred1.tif": "cefd5033ce7059af58b63ddb66e4937e358e434fa2b096c012012c8f67c2f7d0",
+      "pillow-tiff_adobe_deflate.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "ii-p0-c32946-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "pillow-tiff_lzw.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p0-c5-pred2.png": "a2c8f636eab48fbd448e329a588c51b61d20ec97dfaf34c7dd4bff5d7eb6bc2a",
+      "mm-p1-c32946-pred2.tif": "010cdb301c9d88bbc93c8cda4c76b5b2e67374352ea906fc301082b7e1e41e48",
+      "bad-unspecified.tif": "2f3f188582bbc2fc76d56928454cdb90daeb3d6b465a826d566422159d43b3a6",
+      "ii-p0-c8-pred1.tif": "0ad61143ac07254caf44a87d80037b3855cb1cb206bf70d65acde585726d8356",
+      "orientation8.tif": "e77ecadbbb170f52d2094f077439079c75387674ab9df84543daed6607e2414d"
+    }
+  },
+  "review": {
+    "actor": "Main-session source/budget review plus independent TIFF byte writer, Pillow/libTIFF, JDK ImageIO, pypdf and RSVG/Cairo; no second AI reviewer",
+    "checks": [
+      "ExtraSamples is admitted only for RGB4, exactly one SHORT value2; missing, unspecified, associated, wrong type/count, extra on RGB3 refuse",
+      "Four BitsPerSample8 and unsigned samples; no extra channel discarded, no opaque alpha overwrite on planes",
+      "Planar strip count multiplies by actual samples; byte range/count validation includes last alpha plane before allocation; predictors use four-channel or plane stride and row reset",
+      "Existing pixel/output/work reservation precedes allocation; no reset for alpha plane; exact limits and one-less budgets exercised",
+      "Original RGB branch fills255 and retains original work bounds; whole existing registered suite actually rerun",
+      "Raw RGBA preserves hidden RGB at alpha0; full RGBA orientations and multipage atomic final-payload refusal tested",
+      "Writer validation leaves resource IDs unchanged after rejected input; source mutation and returned decoded buffers isolated",
+      "Published CLI has empty PATH and clean cwd; malformed import produces no output, existing sentinel remains unchanged",
+      "Fresh generator100files exactly reproduce before fixture README added; no full recovery tree generated"
+    ]
+  },
+  "initialFailures": [
+    {
+      "kind": "Truncating one/five bytes from Pillow multipage file removed unused trailing padding, not image data. Test now uses exact final StripOffsets+StripByteCounts minus one; no product or validation threshold change.",
+      "firstLog": "PASS TIFF straight RGBA preserves every code value across endian codecs predictors and planes\nPASS TIFF straight alpha orientation and independently encoded multipage inputs retain RGBA\nFAIL TIFF alpha declarations unknown associated missing and truncated planes refuse\nSystem.Exception: Expected RGBA TIFF refusal\n   at RgbaTiffTests.Refuse(Action a) in /_/tests/Ofdrw.Tests/RgbaTiffTests.cs:line 22\n   at RgbaTiffTests.Malformed() in /_/tests/Ofdrw.Tests/RgbaTiffTests.cs:line 25\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 177\nPASS TIFF RGBA exact byte pixel strip work and document budgets include fourth plane\nPASS TIFF RGBA registration and mutation isolation hold after refusal\nPASS Chinese TIFF RGBA documents remain transparent through PDF SVG native editing and merging\n5/6 passed in 0.54s\n",
+      "firstTests": {
+        "name": "Ofdrw.Foundation",
+        "tests": "6",
+        "failures": "1",
+        "time": "0.542920"
+      },
+      "secondLog": "PASS TIFF straight RGBA preserves every code value across endian codecs predictors and planes\nPASS TIFF straight alpha orientation and independently encoded multipage inputs retain RGBA\nFAIL TIFF alpha declarations unknown associated missing and truncated planes refuse\nSystem.Exception: Expected RGBA TIFF refusal\n   at RgbaTiffTests.Refuse(Action a) in /_/tests/Ofdrw.Tests/RgbaTiffTests.cs:line 22\n   at RgbaTiffTests.Malformed() in /_/tests/Ofdrw.Tests/RgbaTiffTests.cs:line 25\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 177\nPASS TIFF RGBA exact byte pixel strip work and document budgets include fourth plane\nPASS TIFF RGBA registration and mutation isolation hold after refusal\nPASS Chinese TIFF RGBA documents remain transparent through PDF SVG native editing and merging\n5/6 passed in 0.50s\n",
+      "finalLog": "PASS TIFF straight RGBA preserves every code value across endian codecs predictors and planes\nPASS TIFF straight alpha orientation and independently encoded multipage inputs retain RGBA\nPASS TIFF alpha declarations unknown associated missing and truncated planes refuse\nPASS TIFF RGBA exact byte pixel strip work and document budgets include fourth plane\nPASS TIFF RGBA registration and mutation isolation hold after refusal\nPASS Chinese TIFF RGBA documents remain transparent through PDF SVG native editing and merging\n6/6 passed in 0.58s\n"
+    }
+  ],
+  "sampleFiles": [
+    {
+      "path": "samples/documents/rgba-tiff/README.md",
+      "bytes": 1111,
+      "sha256": "9a284de101cd4a845322e08f40c843d4b317aaed51a4554536df12cbf651f140"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/edited.ofd",
+      "bytes": 99135,
+      "sha256": "b27497c086ce86c59a349b57ad6c69cc6403797af0a8f0932e64439476205bac"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/merged.ofd",
+      "bytes": 99573,
+      "sha256": "e408bf5c04bba940102020d3f2e06d4b8e7773bd758c45313f60b4ae1a3b6aaf"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/merged.pdf",
+      "bytes": 27698,
+      "sha256": "c06a1fa65e2b4cceef262ecdf36cf3bc8865b12f02ef452544287ac883b04314"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/preview.png",
+      "bytes": 1080,
+      "sha256": "aa85c817145dac17952be9add73b68eaf19410a146b6c2a3574a0ac760d5604c"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/source.ofd",
+      "bytes": 98701,
+      "sha256": "3eace06e31a0b43d7d71a0803ac4bca037e1402d010dfb9876911be2d0a81114"
+    },
+    {
+      "path": "samples/documents/rgba-tiff/source.pdf",
+      "bytes": 27604,
+      "sha256": "60212e8b0163abe89b47c7f00ffc9a52abc8d7db5d05b760df19e6e3e763c62c"
+    }
+  ],
+  "inherited": [
+    "All1740 registered product tests rerun including previous TIFF codecs and budgets; other historical independent probes inherited unless explicitly listed",
+    "Original TIFF14/GIF20/PackBits/JPEG/PNG/LittleCMS/HarfBuzz strict failures remain; no tolerance change and no all-backend equivalence claim",
+    "Cold-clone EROFS, original HTML administrator refusal and Actions denial not retried; remote CI unknown",
+    "NOT_VERIFIED is not crypto verification; Windows/macOS/GUI/PDFUA/broad interoperability unverified"
+  ],
+  "fullMigrationComplete": false,
+  "wholeLibraryVisualPassed": false
+}

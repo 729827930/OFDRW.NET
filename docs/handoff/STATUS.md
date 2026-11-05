@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+239透明TIFF：支持RGB8＋一个非预乘alpha，覆盖已有raw/PackBits/LZW/Deflate、大小端/交错与四平面/预测/方向及显式多页导入。6专项、1740全套、23发布检查通过；44份Pillow零差、36份方向1的JDK ImageIO零差，独立77CLI/8PDF页原始RGB与SMask/12同后端零差。预乘、灰度alpha、16位TIFF、ICC等仍拒绝，非完整TIFF或模块等价。 [范围](../TIFF-RGBA.md)、[证据](../verification/increment-239-rgba-tiff.json)。
+
 238产品提交 `64a50d7f6bce1d2dcd5623d65eac4077a3d3e40a`；[追加交付记录](../verification/increment-238-completion.json)含27发布文件原字节复现、26产品文件Git回读及5项提交后新旧CLI字节检查。8个本轮关闭临时目录已守卫回收；非冷启动/跨平台或全库视觉验收。
 
 238单对象图片保留蒙版：显式PreserveBinary更新PNG/JPEG并保留原二值PNG蒙版；默认拒绝保持，尺寸严格相同，失败计费且不改变已接受快照。6专项、1734全套、23发布检查通过；独立31CLI、10PDF页、12同后端零差及Pillow/PDF原始RGBA流一致。旧233独立28CLI/10PDF页/12零差重跑通过。不是软蒙版、替代图编辑、脱敏或完整模块等价。 [范围](../MASKED-IMAGE-REPLACEMENT.md)、[证据](../verification/increment-238-masked-image-replacement.json)。
