@@ -4,7 +4,7 @@ namespace Ofdrw.Imaging;
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
 /// <summary>Selected classic TIFF bilevel1/Gray8/RGB8 and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
-/// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
+/// chunky or RGB component-plane strips, either byte order. Orientation1..8 is normalized to top-left pixels. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
 {
@@ -62,9 +62,10 @@ public static class TiffDecoder
             }
             if(One(254,0)!=0||One(255,1)!=1)throw new NotSupportedException("TIFF subfiles are unsupported.");
             var compression=One(259,1,true);var planar=One(284,1,true);
-            var predictor=One(317,1,true);
+            var predictor=One(317,1,true);var orientation=One(274,1,true);
+            if(orientation is <1 or >8)throw new InvalidDataException("TIFF Orientation must be one SHORT in1..8.");
             var fax=compression is 2 or 3 or 4;var fillOrder=One(266,1,true);
-            if(compression is not(1 or 2 or 3 or 4 or 5 or 8 or 32946 or 32773)||fillOrder is not(1 or 2)||fillOrder==2&&!fax||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits/LZW/Deflate/CCITT, top-left orientation and chunky/component-plane layout required.");
+            if(compression is not(1 or 2 or 3 or 4 or 5 or 8 or 32946 or 32773)||fillOrder is not(1 or 2)||fillOrder==2&&!fax||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits/LZW/Deflate/CCITT, chunky/component-plane layout required.");
             uint t4Options=0;
             if(fields.TryGetValue(292,out var t4))
             {
@@ -106,14 +107,17 @@ public static class TiffDecoder
             Charge(ranges.Count*16L);ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
-            Charge((long)x*y*(bilevel||photo==3?6:planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            Charge((long)x*y*(bilevel||photo==3?6:planar==2?5:4));
+            // Reserve one extra RGBA read/write permutation before either output allocation.
+            // Orientation1 retains its existing allocation and work count.
+            if(orientation!=1)Charge((long)x*y*8);var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
             if(fax)
             {
                 var hasReference=compression==4||compression==3&&(t4Options&1)!=0;
                 Charge((hasReference?8L*(x+2L):0)+4096);var first=hasReference?new int[checked((int)x+2)]:[];var second=hasReference?new int[checked((int)x+2)]:[];
                 for(var i=0;i<offsets.Length;i++)
                     output=CcittGroup4Decoder.DecodeStrip(bytes.Slice((int)offsets[i],(int)counts[i]),(int)x,(int)Math.Min((long)rows,(long)y-i*(long)rows),photo,pixels,output,first,second,ref work,limits.MaxWork,compression,t4Options,fillOrder);
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             if(compression is 8 or 32946)
             {
@@ -135,7 +139,7 @@ public static class TiffDecoder
                     }
                 }
                 if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             if(compression==5)
             {
@@ -150,7 +154,7 @@ public static class TiffDecoder
                     LzwStrip((int)offsets[i],(int)counts[i],(int)Math.Min((long)rows,y-firstRow),row,components,photo,pixels,ref output,table,planar==2,predictor==2,bilevel?(int)x:0);
                 }
                 if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             if(planar==2)
             {
@@ -165,7 +169,7 @@ public static class TiffDecoder
                         for(var at=(int)offsets[i];at<(long)offsets[i]+counts[i];at++){pixels[output]=bytes[at];output+=4;}
                 }
                 for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             if(compression==32773)
             {
@@ -175,13 +179,13 @@ public static class TiffDecoder
                     var stripRows=(int)Math.Min((long)rows,(long)y-i*(long)rows);
                     PackBitsStrip((int)offsets[i],(int)counts[i],stripRows,row,(int)samples,photo,pixels,ref output,false,bilevel?(int)x:0);
                 }
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             if(bilevel||photo==3)
             {
                 for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=scanlineBytes)
                     WriteRow(bytes.Slice(source,scanlineBytes),1,photo,pixels,ref output,false,(int)x);
-                return new((int)x,(int)y,pixels,work);
+                return Oriented((int)x,(int)y,pixels,orientation);
             }
             for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=(int)samples)
             {
@@ -189,7 +193,24 @@ public static class TiffDecoder
                 else{var raw=photo==0?(byte)(255-bytes[source]):bytes[source];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
                 pixels[output++]=255;
             }
-            return new((int)x,(int)y,pixels,work);
+            return Oriented((int)x,(int)y,pixels,orientation);
+        }
+        private TiffDecodedImage Oriented(int sourceWidth,int sourceHeight,byte[] pixels,uint orientation)
+        {
+            if(orientation==1)return new(sourceWidth,sourceHeight,pixels,work);
+            var width=orientation>=5?sourceHeight:sourceWidth;var height=orientation>=5?sourceWidth:sourceHeight;
+            var result=new byte[pixels.Length]; // work and both bounded buffers reserved before decoding
+            for(var y=0;y<sourceHeight;y++)for(var x=0;x<sourceWidth;x++)
+            {
+                var(dx,dy)=orientation switch
+                {
+                    2=>(sourceWidth-1-x,y),3=>(sourceWidth-1-x,sourceHeight-1-y),4=>(x,sourceHeight-1-y),
+                    5=>(y,x),6=>(sourceHeight-1-y,x),7=>(sourceHeight-1-y,sourceWidth-1-x),8=>(y,sourceWidth-1-x),
+                    _=>throw new InvalidDataException("Invalid validated TIFF Orientation.")
+                };
+                pixels.AsSpan((y*sourceWidth+x)*4,4).CopyTo(result.AsSpan((dy*width+dx)*4,4));
+            }
+            return new(width,height,result,work);
         }
         private void LzwStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,LzwTable table,bool plane,bool predicted,int packedWidth=0)
         {

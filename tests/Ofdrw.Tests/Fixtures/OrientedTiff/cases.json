@@ -1,0 +1,582 @@
+{
+  "cases": [
+    {
+      "name": "rgb-1",
+      "source": "Tiff/main.tif",
+      "orientation": 1,
+      "width": 3,
+      "height": 2,
+      "sha256": "a1a73601ec7009d4dd561a35ae793ac70a5047c66c8311df882a4ea8c588453c"
+    },
+    {
+      "name": "rgb-2",
+      "source": "Tiff/main.tif",
+      "orientation": 2,
+      "width": 3,
+      "height": 2,
+      "sha256": "4dcb462e4112340e4e21472ce6e3f2265540d980d9ecab20d2574052c4fcb44d"
+    },
+    {
+      "name": "rgb-3",
+      "source": "Tiff/main.tif",
+      "orientation": 3,
+      "width": 3,
+      "height": 2,
+      "sha256": "48a58a40580bdbbc4562f5eadac0d139cd094c9da7f28fc9ba06d20678aa259f"
+    },
+    {
+      "name": "rgb-4",
+      "source": "Tiff/main.tif",
+      "orientation": 4,
+      "width": 3,
+      "height": 2,
+      "sha256": "f9f277b74baca9febad3a77ee20fe7d3ae9b5fdd5de8219b1a1f83a12d393b1f"
+    },
+    {
+      "name": "rgb-5",
+      "source": "Tiff/main.tif",
+      "orientation": 5,
+      "width": 2,
+      "height": 3,
+      "sha256": "1c14aaba64bc59bcf382787a737cafa2ee3f6c772a35d17ad6a9a02ec3098989"
+    },
+    {
+      "name": "rgb-6",
+      "source": "Tiff/main.tif",
+      "orientation": 6,
+      "width": 2,
+      "height": 3,
+      "sha256": "cf68036eefc0615b2ee42d17728ebd6ee0ba0f3ab2cf6a742c277a95d3a498e9"
+    },
+    {
+      "name": "rgb-7",
+      "source": "Tiff/main.tif",
+      "orientation": 7,
+      "width": 2,
+      "height": 3,
+      "sha256": "9018063fe1b4fea10c7721710281405b35e221dddee1b510e5b88c7ea797fd99"
+    },
+    {
+      "name": "rgb-8",
+      "source": "Tiff/main.tif",
+      "orientation": 8,
+      "width": 2,
+      "height": 3,
+      "sha256": "6f62c323eefc86a005d85690e4351975ba58a831aa2ed26af9dc1a057701e774"
+    },
+    {
+      "name": "planar-1",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 1,
+      "width": 3,
+      "height": 2,
+      "sha256": "caeab6f489037d34872f45bce611eccc4fb7fb22f795af1ccb683fdec574f32c"
+    },
+    {
+      "name": "planar-2",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 2,
+      "width": 3,
+      "height": 2,
+      "sha256": "b3924b9c746ac5194a7e13f36d3616739bf0e67e71f8693d0bd33f631f154767"
+    },
+    {
+      "name": "planar-3",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 3,
+      "width": 3,
+      "height": 2,
+      "sha256": "1e9b2f25e68f4bb31113c59ecf29446eeb11216647cd1fdf994b15d5a88d0726"
+    },
+    {
+      "name": "planar-4",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 4,
+      "width": 3,
+      "height": 2,
+      "sha256": "85b11273d3b135fd33d608b44ebd05c7953606f23578e2fc651b108eb9aa10d7"
+    },
+    {
+      "name": "planar-5",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 5,
+      "width": 2,
+      "height": 3,
+      "sha256": "293d4b0a1afdbedc50106c85cd85c4be77450d5785ddfca1db62e4468fcbe120"
+    },
+    {
+      "name": "planar-6",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 6,
+      "width": 2,
+      "height": 3,
+      "sha256": "4e19043ca91a242f11ee5502e730cc1aac50f524c7aad5b7e54956f690df6c41"
+    },
+    {
+      "name": "planar-7",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 7,
+      "width": 2,
+      "height": 3,
+      "sha256": "bb66126e7b5d260dbaa43cfba1293c4fe6ecf8999d50816fa5d143c5b27cee13"
+    },
+    {
+      "name": "planar-8",
+      "source": "PlanarTiff/main.tif",
+      "orientation": 8,
+      "width": 2,
+      "height": 3,
+      "sha256": "70ee86fb2cd0d13992419e2139c5e3e1da3cea6f1e5f29e8bb4a3dffd899683d"
+    },
+    {
+      "name": "packbits-1",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 1,
+      "width": 7,
+      "height": 5,
+      "sha256": "c49dcfa2d0d24dd6e32278904e9e7e5ef394c97550c2677cbe2cbf5b30210f05"
+    },
+    {
+      "name": "packbits-2",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 2,
+      "width": 7,
+      "height": 5,
+      "sha256": "00271d8b78f027c2ed798d7cb2f09fc4f06243e1f51e511cd1c779c5388a5ce6"
+    },
+    {
+      "name": "packbits-3",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 3,
+      "width": 7,
+      "height": 5,
+      "sha256": "d1744b98179de8bc03e5dd75a67fdf92a5da76506b599592a1b7b5dff2767bb3"
+    },
+    {
+      "name": "packbits-4",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 4,
+      "width": 7,
+      "height": 5,
+      "sha256": "ce259adf63354faa13cd52e27038f5ca27dae9c94c57d90c605b98d092a6e221"
+    },
+    {
+      "name": "packbits-5",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 7,
+      "sha256": "4444703396158c674fb9dfef10357be819a33faea22e10c84c403a704d534bc7"
+    },
+    {
+      "name": "packbits-6",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 7,
+      "sha256": "95317391ae6d05acc50fa0de01b4e1d3af5b0fc8bd6e3fe92e8c8b3082497967"
+    },
+    {
+      "name": "packbits-7",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 7,
+      "sha256": "ddb6616f33357e3c8ecb0f8d44dc6c84dcb6351ac6e50d5e9bffa7d1129ab275"
+    },
+    {
+      "name": "packbits-8",
+      "source": "PlanarTiff/mm-32773.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 7,
+      "sha256": "40195e752df5e25eddf1bd167608cca7c49554cade7a64b6f9a080023d74a669"
+    },
+    {
+      "name": "packed-1",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 1,
+      "width": 17,
+      "height": 5,
+      "sha256": "22b1adf493af0c0d24fbc743032a658b1dba69329c90dc5f3becdbadf49267ff"
+    },
+    {
+      "name": "packed-2",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 2,
+      "width": 17,
+      "height": 5,
+      "sha256": "773a59399e58692ea183f2753a3bff3592fe0a0176d40fc2e95be5771bfa059f"
+    },
+    {
+      "name": "packed-3",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 3,
+      "width": 17,
+      "height": 5,
+      "sha256": "2ee1271eb7a0d438bcd3221dccadb98ddaa4a59170b56f3429180c572dcb3ffd"
+    },
+    {
+      "name": "packed-4",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 4,
+      "width": 17,
+      "height": 5,
+      "sha256": "ee458249f579f44485e14fc8d152b92f28a989b666b4c3815f6edee5a828103c"
+    },
+    {
+      "name": "packed-5",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 17,
+      "sha256": "1e35ebe6ef3029ecadccbb2f871249bc05a6dc3424cfc1614faf63e5624c44e6"
+    },
+    {
+      "name": "packed-6",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 17,
+      "sha256": "9aebef5dc4d63c22cd0227800eb09c6e519db5e1dd1c500943b8a1c8642bf276"
+    },
+    {
+      "name": "packed-7",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 17,
+      "sha256": "9bc1dc184f1d44c2f5c737ba1e97a81920012966b552b3e26c9f20680a7bb1ae"
+    },
+    {
+      "name": "packed-8",
+      "source": "BilevelTiff/mm-c1-p1-w17.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 17,
+      "sha256": "ab2533135dad95164f31f015f680ab1445b77d18b5c344c337f25e0f6d45952a"
+    },
+    {
+      "name": "palette-1",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 1,
+      "width": 19,
+      "height": 5,
+      "sha256": "8392d710250f70cc57b3217be5fe93a2f310c6836681066af78d94ab624c5fcb"
+    },
+    {
+      "name": "palette-2",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 2,
+      "width": 19,
+      "height": 5,
+      "sha256": "2ae7c22ee57ed31dc37bd40b89791f9176c724a642b352763ff7cce702ad2c22"
+    },
+    {
+      "name": "palette-3",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 3,
+      "width": 19,
+      "height": 5,
+      "sha256": "efba7ff918cacdc392511866337d0a95b327a2f691949476571fc18969acf9e8"
+    },
+    {
+      "name": "palette-4",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 4,
+      "width": 19,
+      "height": 5,
+      "sha256": "f6f32fdc192c03e58f3f925831b932fa02477c25f3854cb8543fc904bfa73a49"
+    },
+    {
+      "name": "palette-5",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 19,
+      "sha256": "60c7b24871bb5afc57b0ce4d337bf9ed66c2a3bab738781e7fc10893f92a9b02"
+    },
+    {
+      "name": "palette-6",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 19,
+      "sha256": "8712b796e0299e437453a2b0070c38b75f355b62cef6f01a2774a9b06a1b75df"
+    },
+    {
+      "name": "palette-7",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 19,
+      "sha256": "1b50ca532091b57c6f1954323430d87987cfd53616c5cbf4a4ea3f7dd8250557"
+    },
+    {
+      "name": "palette-8",
+      "source": "PaletteTiff/ii-d4-c32773.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 19,
+      "sha256": "48d960de8220b3e658b1223f3f2d3b587158ee2957714d4231262054bb57f191"
+    },
+    {
+      "name": "palette-raw-1",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 1,
+      "width": 19,
+      "height": 5,
+      "sha256": "dc3027bbe50aea0e04ad82e89d770a1ccf756500a6817a3702c7d7bf02c0b1f6"
+    },
+    {
+      "name": "palette-raw-2",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 2,
+      "width": 19,
+      "height": 5,
+      "sha256": "08f2a3f28cc5c03ed10d82ede76a497f80ca5a903cbf85ab1effca66803b67f6"
+    },
+    {
+      "name": "palette-raw-3",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 3,
+      "width": 19,
+      "height": 5,
+      "sha256": "ae3990c59d840a3ce1d28ced371e611320ff03123f6f638f899af01e0be33a89"
+    },
+    {
+      "name": "palette-raw-4",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 4,
+      "width": 19,
+      "height": 5,
+      "sha256": "71e0ba2061415f3ff64a1ac350285d98f7b79ad553bf78cd0bf7d19028565e1c"
+    },
+    {
+      "name": "palette-raw-5",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 19,
+      "sha256": "fc5d83c61144e412c89b4c52bae05f10efefd78ea1b42ab90aa1250a27a23cf7"
+    },
+    {
+      "name": "palette-raw-6",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 19,
+      "sha256": "bc6c8435af223dd7cf48fc3785c3b7fcd63449b3043547feee99120f465da4e0"
+    },
+    {
+      "name": "palette-raw-7",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 19,
+      "sha256": "4816cd13c15a004e7cccc400517a64964e8e200854f006880c224078f527bed5"
+    },
+    {
+      "name": "palette-raw-8",
+      "source": "PaletteTiff/mm-d2-c1.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 19,
+      "sha256": "26d5ab6a1c647867e32d0d2db539398b07d4c2a491977482eb6a384dd90ae3de"
+    },
+    {
+      "name": "deflate-1",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 1,
+      "width": 7,
+      "height": 5,
+      "sha256": "86bdd45ea5401e1227e299c902891727779571dc634962a1d7d6c78846731098"
+    },
+    {
+      "name": "deflate-2",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 2,
+      "width": 7,
+      "height": 5,
+      "sha256": "c57ae207f84c542f4457a28c0ab08da8bd17a38ef0e2e27aec69003a3c5618e8"
+    },
+    {
+      "name": "deflate-3",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 3,
+      "width": 7,
+      "height": 5,
+      "sha256": "feff3b5a67ddc5ca3352f4bceef8a9d74569b47778c9a01e644a1811d65c52c2"
+    },
+    {
+      "name": "deflate-4",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 4,
+      "width": 7,
+      "height": 5,
+      "sha256": "a0f2d8c0e77c6b354a21d3f5f005df6a7939b43e38cf6c979e3295097ac171bd"
+    },
+    {
+      "name": "deflate-5",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 7,
+      "sha256": "8fd32e184f5b484d373d46e15b15ed43c23044b975ecc7aaf7663554bdeb3843"
+    },
+    {
+      "name": "deflate-6",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 7,
+      "sha256": "c57c910b329c186495219f8409a157152cc07b56d3578af1be43d142e11c9c7b"
+    },
+    {
+      "name": "deflate-7",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 7,
+      "sha256": "7dd3c7dc6de2ed2505eec72fff0abd0db668dfeaf607141739f0d0d0e97652ea"
+    },
+    {
+      "name": "deflate-8",
+      "source": "DeflateTiff/mm-c8-p2-pred2.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 7,
+      "sha256": "14e26b4fcad47b69e170c1d4bc0d5121c25384e4d8fc13d15c15ce27ee418335"
+    },
+    {
+      "name": "lzw-1",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 1,
+      "width": 7,
+      "height": 5,
+      "sha256": "d85ac5d693f7424f84a0a9f630b97671766b8c1966ef54dd032d563d9119d1e5"
+    },
+    {
+      "name": "lzw-2",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 2,
+      "width": 7,
+      "height": 5,
+      "sha256": "f165f0b3a21d250c7f6601be5368343c20a883214ee4783928f58f6906273130"
+    },
+    {
+      "name": "lzw-3",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 3,
+      "width": 7,
+      "height": 5,
+      "sha256": "a1c3e826ce5296548b575d0bf1ddafe2cc7e796ae9f8598ca3039f6219128f86"
+    },
+    {
+      "name": "lzw-4",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 4,
+      "width": 7,
+      "height": 5,
+      "sha256": "df1097ed9fb542b02365dd650ef2fbf3b46f9366174081d4116fee6457bb4cb2"
+    },
+    {
+      "name": "lzw-5",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 5,
+      "width": 5,
+      "height": 7,
+      "sha256": "ffcd7f6a6e3aafaebb49ea19fabd757607cf493f3009abcbdca94431121989a4"
+    },
+    {
+      "name": "lzw-6",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 6,
+      "width": 5,
+      "height": 7,
+      "sha256": "3b63e23325c1223d77d3533d1cc24cc48f1109eaa2772a34055c6500c40de430"
+    },
+    {
+      "name": "lzw-7",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 7,
+      "width": 5,
+      "height": 7,
+      "sha256": "ec81fb0ec27d9baf6ed778d152e12290622a13ff4388fdf167ac46806c2989c4"
+    },
+    {
+      "name": "lzw-8",
+      "source": "LzwTiff/mm-planar-pred2.tif",
+      "orientation": 8,
+      "width": 5,
+      "height": 7,
+      "sha256": "924bd36723089dbbe790cc1e5a782ea7e1c0ea48dd300357a41b8db74bdddff0"
+    },
+    {
+      "name": "fax-1",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 1,
+      "width": 16,
+      "height": 3,
+      "sha256": "2f25570cc76968602d80f0802e11c5cc34d7bae4e8edab7084fa333cbf7643da"
+    },
+    {
+      "name": "fax-2",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 2,
+      "width": 16,
+      "height": 3,
+      "sha256": "a2593727c03445fe41c38e1c258264a0a48ef4e3943ea255c308d60c6a037122"
+    },
+    {
+      "name": "fax-3",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 3,
+      "width": 16,
+      "height": 3,
+      "sha256": "5e5d5007fc8604eb04d4b2bff64e44b6585a4914a7aae42c63606db2978df7b3"
+    },
+    {
+      "name": "fax-4",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 4,
+      "width": 16,
+      "height": 3,
+      "sha256": "6dee6285ea3443367176923d4c3652b48ce1c54f2550151823e0434ea0883ed2"
+    },
+    {
+      "name": "fax-5",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 5,
+      "width": 3,
+      "height": 16,
+      "sha256": "302d4f498b8252ecbb722900be3e310437d2f732add469711047fe3d49515bab"
+    },
+    {
+      "name": "fax-6",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 6,
+      "width": 3,
+      "height": 16,
+      "sha256": "174208c86ead20870a17d949eff5876b5886d30abc320990b215ebbcc7eb6781"
+    },
+    {
+      "name": "fax-7",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 7,
+      "width": 3,
+      "height": 16,
+      "sha256": "714396be023223cb4a0c95f95a85ced3dfb1187d2d198d04208877cc3311a7aa"
+    },
+    {
+      "name": "fax-8",
+      "source": "Group4Tiff/vertical-1.tif",
+      "orientation": 8,
+      "width": 3,
+      "height": 16,
+      "sha256": "41c78e228000c3a586ab97be62c6a2ab069d47a3cb720d379e888165720242bd"
+    }
+  ],
+  "owned": true,
+  "oracle": "Existing independently authored codec PNG pixels transformed by Pillow transpose operations, not TIFF/.NET decoding"
+}

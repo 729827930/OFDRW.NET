@@ -38,7 +38,7 @@ public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyLi
 /// NormalizePng explicitly selects RGBA8 PNG resources; it is not color management or a reference-decoder repair.
 /// One centered image per page. Transcoded resources retain decoded pixels, not source encoding or metadata.
 /// Natural pixel/ppm extent only shrinks to fit both axes; explicit Width/Height must both fit.
-/// Encoded raster orientation by default; explicit ApplyJpegExifOrientation only. No metadata-DPI, OCR or Java mutable API parity.</summary>
+/// TIFF Orientation1..8 is normalized by its shared decoder. JPEG encoded orientation by default; explicit ApplyJpegExifOrientation only. No metadata-DPI, OCR or Java mutable API parity.</summary>
 public static class ImageConverter
 {
     private sealed record Asset(byte[] InputBytes,byte[] Bytes,string Format,int Width,int Height,string StoredSHA256,string? InputFormat,int? AppliedOrientation);

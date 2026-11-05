@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment213: TIFF scan orientation
+
+共享 TIFF 解码补齐 Orientation1–8 的精确旋转/镜像归一化，贯通导入、原生/PDF/SVG、Canvas/Flow 与图像注释；5–8同步交换尺寸，按原预算提前计费。1593/0功能、131次CLI预期状态、72份Pillow/独立像素及30组页面零差控制通过；不扩展编码/ICC/多页或宣称ImageIO等价，旧视觉失败保持。见 [TIFF-ORIENTATION.md](TIFF-ORIENTATION.md)。
+
 ## Increment212: nonpainting source text conversion
 
 PDF/SVG 接受 `Fill=false Stroke=false` 的既有源文字，画面不增加字形，PDF 保留可提取文字、SVG 保留源 Unicode 元数据。1588/0 功能、77 次 CLI 预期状态、16 张四方向空白页和30组同后端页面零差控制通过；非法输入仍拒绝。不是 OCR、脱敏或可选择 SVG 文字，不扩展注释/裁剪文字解析，旧视觉失败和平台未验保持。见 [UNPAINTED-TEXT.md](UNPAINTED-TEXT.md)。

@@ -1,5 +1,8 @@
 # Bounded palette TIFF resources
 
+Later extension: [Orientation1–8 normalization](TIFF-ORIENTATION.md) supersedes
+the top-left-only admission below; the original palette acceptance is retained.
+
 The shared managed TIFF decoder now accepts PhotometricInterpretation=3,
 SamplesPerPixel=1 and 1/2/4/8-bit palette indices. This closes an input gap for
 indexed TIFF illustrations and scanned forms across image-page import, document

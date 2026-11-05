@@ -51,7 +51,16 @@ internal static class HundredFourteenthTests
     static void Refusals()
     {
         foreach(var dir in new[]{"Gif","Tiff","LzwTiff","DeflateTiff","PlanarTiff"})foreach(var p in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory,"Fixtures",dir),"bad-*"))
-            if(Path.GetExtension(p)is".gif"or".tif")Reject(()=>ImageConverter.Build([new(File.ReadAllBytes(p))]));
+            if(Path.GetExtension(p)is".gif"or".tif")
+            {
+                if(dir=="Tiff"&&Path.GetFileName(p)=="bad-orientation.tif")
+                {
+                    var normalized=ImageConverter.Build([new(File.ReadAllBytes(p))]);Eq(2,normalized.Pages[0].PixelWidth);Eq(3,normalized.Pages[0].PixelHeight);
+                    var original=TiffDecoder.Decode(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Tiff/main.tif")));
+                    Same(new[]{3,0,4,1,5,2}.SelectMany(i=>original.Rgba.Skip(i*4).Take(4)).ToArray(),PngImage.Decode(Stored(normalized)).Rgba);
+                }
+                else Reject(()=>ImageConverter.Build([new(File.ReadAllBytes(p))]));
+            }
         var bmp=SixtyFirstTests.Bmp();bmp[30]=1;Reject(()=>ImageConverter.Build([new(bmp)]));
     }
     static void Legacy()

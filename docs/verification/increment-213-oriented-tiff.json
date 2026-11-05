@@ -1,0 +1,944 @@
+{
+  "functionalPassed": true,
+  "newIndependentPassed": true,
+  "fullSuite": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1593",
+    "failures": "0",
+    "time": "71.840199"
+  },
+  "targetedCases": 5,
+  "cliCalls": 131,
+  "cliSuccess": 123,
+  "expectedRejections": 8,
+  "pillowVersion": "12.3.0",
+  "independentDecoderCases": [
+    {
+      "name": "rgb-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "rgb-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "rgb-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "planar-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "planar-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packbits-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packbits-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "packed-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "packed-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "palette-raw-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "palette-raw-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "deflate-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "deflate-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "lzw-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "lzw-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-1",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-1 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-2",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-2 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-3",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-3 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-4",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-4 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-5",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-5 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-6",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-6 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-7",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-7 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "fax-8",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "fax-8 Pillow oriented pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    }
+  ],
+  "pagePairs": [
+    {
+      "label": "source/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pdfPages": 20,
+  "pdfImageUses": 32,
+  "exactPdfPixels": true,
+  "defaultTiffDirection": "Normalize Orientation1..8 to top-left decoded pixels;5..8exchangeWidthHeight",
+  "strictTolerance": 0,
+  "separateModelReviewer": false,
+  "review": "Manual source/range/budget review plus independent Pillow TIFF decoder, authored permutation grids, pypdf original streams and RSVG/Cairo pages; not separate model review",
+  "rerun": [
+    "Full functional suite1593tests after obsolete import refusal updated",
+    "Published ordinary23checks",
+    "Fresh CLI131calls",
+    "Independent72encoded TIFF and30document pages"
+  ],
+  "inherited": [
+    "Old TIFF palette Java139/max1, SVG and JPEG strict failures unchanged",
+    "Existing platform/GUI/HTML/PDFUA/interop unverified",
+    "No full restore/binary repro or Java orientation parity rerun"
+  ],
+  "initialFullRun": {
+    "tests": 1593,
+    "failures": 1,
+    "reason": "Old validOrientation6 import refusal assertion; original failure retained and replaced by exact positive pixel check"
+  },
+  "wholeLibraryVisualPassed": false,
+  "sourceManifestRecovery": "Git blob readback and connectivity; no duplicate full recovery tree"
+}

@@ -127,6 +127,7 @@ tests=tests.Concat(PngAlpha16Tests.Cases).ToArray();
 tests=tests.Concat(PngSrgbTests.Cases).ToArray();
 tests=tests.Concat(PaletteTiffTests.Cases).ToArray();
 tests=tests.Concat(UnpaintedTextTests.Cases).ToArray();
+tests=tests.Concat(OrientedTiffTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
 tests=tests.Concat(SvgContextTests.Cases).ToArray();

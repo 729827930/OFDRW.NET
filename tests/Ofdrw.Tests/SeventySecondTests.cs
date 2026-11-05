@@ -6,7 +6,7 @@ internal static class SeventySecondTests
 {
     internal static readonly(string Name,Action Run)[] Cases=[
         ("TIFF II MM Gray RGB multi-strip gaps and reverse physical order match independent pixels",Pixels),
-        ("TIFF malformed unsupported compression orientation ICC and IFD cycles refuse",Malformed),
+        ("TIFF malformed unsupported compression invalid orientation ICC and IFD cycles refuse",Malformed),
         ("TIFF all truncations and hostile count dimension offset arithmetic refuse",Truncation),
         ("TIFF exact byte pixel entry strip work budgets and caller ownership",Budgets),
         ("TIFF failed registration preserves identity and aliases normalize",Register),
@@ -18,7 +18,7 @@ internal static class SeventySecondTests
     static void Same(byte[]a,byte[]b){if(!a.SequenceEqual(b))throw new Exception("Pixels/bytes differ");}
     static void Refuse(Action a){try{a();}catch(Exception e)when(e is ArgumentException or InvalidDataException or NotSupportedException or FormatException){return;}throw new Exception("Expected explicit refusal");}
     static void Pixels(){foreach(var p in Directory.GetFiles(Root,"*.tif").Where(p=>!Path.GetFileName(p).StartsWith("bad-",StringComparison.Ordinal))){var a=TiffDecoder.Decode(File.ReadAllBytes(p));var b=PngImage.Decode(File.ReadAllBytes(Path.ChangeExtension(p,".srgb.png")));Eq(b.Width,a.Width);Eq(b.Height,a.Height);Same(b.Rgba,a.Rgba);}}
-    static void Malformed(){foreach(var p in Directory.GetFiles(Root,"bad-*.tif"))Refuse(()=>TiffDecoder.Decode(File.ReadAllBytes(p)));}
+    static void Malformed(){foreach(var p in Directory.GetFiles(Root,"bad-*.tif").Where(p=>Path.GetFileName(p)!="bad-orientation.tif"))Refuse(()=>TiffDecoder.Decode(File.ReadAllBytes(p)));var rotated=TiffDecoder.Decode(B("bad-orientation.tif"));Eq(2,rotated.Width);Eq(3,rotated.Height);var original=TiffDecoder.Decode(B());Same(new[]{3,0,4,1,5,2}.SelectMany(i=>original.Rgba.Skip(i*4).Take(4)).ToArray(),rotated.Rgba);}
     static void Truncation()
     {
         var b=B();for(var n=0;n<b.Length;n++){var v=b.AsSpan(0,n).ToArray();Refuse(()=>TiffDecoder.Decode(v));}
