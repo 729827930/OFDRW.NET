@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+239产品提交 `b3a5c05f7854b2522402cc0ff50121405f30c2a3`；[追加记录](docs/verification/increment-239-completion.json)含27发布文件字节复现、122产品文件Git回读及6项提交后检查（5字节相等、旧77 planar PDF字节不等）。首差异是早于本轮的字形透明组字段，旧新图像流一致；冻结参考及失败保留。7个关闭临时目录已守卫回收。
+
 **当前239透明TIFF：支持RGB8＋一个非预乘alpha，覆盖已有raw/PackBits/LZW/Deflate、大小端/交错与四平面/预测/方向及显式多页导入。6专项、1740全套、23发布检查通过；44份Pillow零差、36份方向1的JDK ImageIO零差，独立77CLI/8PDF页原始RGB与SMask/12同后端零差。预乘、灰度alpha、16位TIFF、ICC等仍拒绝，非完整TIFF或模块等价。** [范围](docs/TIFF-RGBA.md) · [证据](docs/verification/increment-239-rgba-tiff.json) · [样例](samples/documents/rgba-tiff/README.md)。
 
 238产品提交 `64a50d7f6bce1d2dcd5623d65eac4077a3d3e40a`；[追加交付记录](docs/verification/increment-238-completion.json)含27发布文件原字节复现、26产品文件Git回读及5项提交后新旧CLI字节检查。8个本轮关闭临时目录已守卫回收；非冷启动/跨平台或全库视觉验收。
