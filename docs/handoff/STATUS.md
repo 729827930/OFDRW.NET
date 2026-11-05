@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+232超高文本表格行分段：显式模式支持普通/富文本、UVS和列跨度，长行跨页、短行保持整体、重复完整表头；默认Whole原字节保持。6专项、1698全套、23发布检查通过；独立7页48行15片段79网格、45CLI、23PDF页和27同后端零差通过。跨行合并/图片/Content/MinimumHeight拆分仍拒绝，非完整Java表格等价。 [范围](../SPLIT-TEXT-TABLES.md)、[验证](../verification/increment-232-split-table.json)。
+
 231产品提交 `fc449855206312b7c65a6a02fef87730ac35b6d4`；[追加记录](../verification/increment-231-completion.json)含同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、26文件Git回读、6次提交后CLI检查（4份新旧PDF与新替换OFD逐字节相同）及7个已关闭临时目录回收。非冷启动或全模块验收。
 
 231共享图片资源替换：按资源部件＋ID精确选择，完整解码PNG/JPEG后用独立新载荷替换，隔离共享旧路径和同ID遮蔽，保留坐标/模板/文字/旧载荷。6专项、1692全套、23发布检查通过；独立29CLI、10PDF页、12同后端零差及JPEG原始流保留通过。不是单对象图片编辑、脱敏或完整模块等价。 [范围](../IMAGE-RESOURCE-REPLACEMENT.md)、[验证](../verification/increment-231-image-replacement.json)。
@@ -51,7 +53,7 @@
 |---|---|---|
 | core / Partial | 文档页区、文字/路径/图片、资源、模板/Composite、裁剪/样式、部分注释/导航/附件/权限声明 | 完整schema/API、全部动作和注释类型、任意颜色/绘制/扩展语义；声明权限不是DRM |
 | pkg / Partial | 安全ZIP、目录查看、原始部件导入导出、可变草稿、显式活XML缓存/局部内存刷新及整体Flush | Java父子目录对象身份/修改、文件系统dirty flush等完整容器行为；仍有内存缓存，流I/O可能部分写出 |
-| layout / Partial | 单列段落、显式UVS普通/富文本/表格、图片、表格内容与有界跨行跨列、重复表头、分页控制、页眉页脚/总页数、Canvas | 复杂排版/复杂整形、浮动多栏、通用事件/回调及任意表格等价；表格为显式.NET适配，不能虚称上游完整Table |
+| layout / Partial | 单列段落、显式UVS普通/富文本/表格、图片、表格内容与有界跨行跨列、显式超高文本行分段、重复表头、分页控制、页眉页脚/总页数、Canvas | 复杂排版/复杂整形、浮动多栏、通用事件/回调及任意表格等价；表格为显式.NET适配，不能虚称上游完整Table |
 | font / Partial | SFNT/TTC选面、精确名称、cmap4/6/10/12/13及显式cmap14 UVS、glyf/CFF1、显式liga/GPOS single+pair及legacy kern | ccmp/locl/marks/双向/复杂脚本、跨span序列、变量字体、真正彩色字形、通用子集化和系统发现等；不能静默换字体 |
 | full / Pending | 无完整聚合模块等价 | 依赖齐备后的.NET聚合分发设计；不要发布空壳包冒充完成 |
 | reader / Partial | 元数据、多文档、资源作用域、模板/Composite、源文字/区域/关键词、部分注释附件 | 完整阅读器/资源与外观组合、印章文档、所有编码/交互语义；源文字不是OCR、可见字形或脱敏 |

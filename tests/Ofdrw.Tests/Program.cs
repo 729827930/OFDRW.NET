@@ -150,6 +150,7 @@ tests=tests.Concat(XmlCacheTests.Cases).ToArray();
 tests=tests.Concat(XmlDirectoryFlushTests.Cases).ToArray();
 tests=tests.Concat(ShapedFlowTests.Cases).ToArray();
 tests=tests.Concat(ImageReplacementTests.Cases).ToArray();
+tests=tests.Concat(SplitTableTests.Cases).ToArray();
 tests=tests.Concat(PdfScopedNavigationTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)

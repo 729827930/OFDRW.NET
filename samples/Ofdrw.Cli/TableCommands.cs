@@ -10,7 +10,7 @@ internal static class TableCommands
     private sealed record ImageInput(int Resource,double Width,double Height,FlowAlignment Alignment=FlowAlignment.Left);
     private sealed record BlockInput(string? Text=null,IReadOnlyList<FlowSpan>? Spans=null,ImageInput? Image=null,TableTextStyle? Style=null,double After=0);
     private sealed record CellInput(string Text,TableTextStyle? Style=null,FlowVerticalAlignment VerticalAlignment=FlowVerticalAlignment.Center,double MinimumHeight=0,ImageInput? Image=null,IReadOnlyList<FlowSpan>? Spans=null,IReadOnlyList<BlockInput>? Content=null,int ColumnSpan=1,int RowSpan=1);
-    private sealed record Input(IReadOnlyList<IReadOnlyList<CellInput>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null);
+    private sealed record Input(IReadOnlyList<IReadOnlyList<CellInput>> Rows,IReadOnlyList<double> ColumnWeights,TableTextStyle Style,FlowPage? Page=null,double Padding=1.5,bool RepeatHeader=true,DocumentInfo? Info=null,FlowPageText? Header=null,FlowPageText? Footer=null,TableRowFlow RowFlow=TableRowFlow.Whole);
     private sealed class ColorConverter:JsonConverter<Rgba>
     {
         public override Rgba Read(ref Utf8JsonReader reader,Type type,JsonSerializerOptions options)
@@ -37,7 +37,7 @@ internal static class TableCommands
         var raw=new byte[(int)input.Length];input.ReadExactly(raw);if(input.ReadByte()!=-1)throw new InvalidDataException("Table input grew during bounded read.");
         var text=new UTF8Encoding(false,true).GetString(raw);if(text.StartsWith('\uFEFF'))text=text[1..];
         var options=new JsonSerializerOptions{PropertyNamingPolicy=JsonNamingPolicy.CamelCase,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,RespectRequiredConstructorParameters=true,RespectNullableAnnotations=true,MaxDepth=32,AllowDuplicateProperties=false};
-        options.Converters.Add(new ColorConverter());options.Converters.Add(new JsonStringEnumConverter<FlowAlignment>(JsonNamingPolicy.CamelCase,false));options.Converters.Add(new JsonStringEnumConverter<FlowVerticalAlignment>(JsonNamingPolicy.CamelCase,false));
+        options.Converters.Add(new JsonStringEnumConverter<TableRowFlow>(JsonNamingPolicy.CamelCase,false));options.Converters.Add(new ColorConverter());options.Converters.Add(new JsonStringEnumConverter<FlowAlignment>(JsonNamingPolicy.CamelCase,false));options.Converters.Add(new JsonStringEnumConverter<FlowVerticalAlignment>(JsonNamingPolicy.CamelCase,false));
         var data=JsonSerializer.Deserialize<Input>(text,options)??throw new JsonException("Table document cannot be null.");
         if(data.Rows.Count==0||data.Rows.Count>10000||data.Rows.Any(row=>row==null||row.Count>16)||data.Rows.Sum(row=>(long)row.Count)>10000)throw new InvalidDataException("Table CLI cell count/row shape exceeds bounds.");
         var used=new HashSet<int>();var contentCount=0;
@@ -64,7 +64,7 @@ internal static class TableCommands
         }
         FlowCellImage? Image(ImageInput? image)=>image is null?null:new(assets[image.Resource-1],image.Width,image.Height,image.Alignment);
         var rows=data.Rows.Select(row=>(IReadOnlyList<FlowTableCell>)row.Select(cell=>new FlowTableCell(cell.Text,cell.Style,cell.VerticalAlignment,cell.MinimumHeight){ColumnSpan=cell.ColumnSpan,RowSpan=cell.RowSpan,Image=Image(cell.Image),Spans=cell.Spans,Content=cell.Content?.Select(part=>new FlowCellBlock(part.Text,part.Spans,Image(part.Image),part.Style,part.After)).ToArray()}).ToArray()).ToArray();
-        flow.AddStyledTable(rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader);
+        flow.AddStyledTable(rows,data.ColumnWeights,data.Style,data.Padding,data.RepeatHeader,data.RowFlow);
         var result=flow.Build();result.Package.Write(args[2]);
         Console.WriteLine(result.PageTexts is{}pageTexts?JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count,PageTexts=pageTexts.Count}):JsonSerializer.Serialize(new{result.PageCount,Lines=result.Lines.Count}));return 0;
     }

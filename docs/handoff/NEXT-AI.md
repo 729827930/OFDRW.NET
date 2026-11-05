@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+232已补齐显式SplitOversizedText长文本行分页，不重复此入口。下一项重新审视影响实际文档的核心转换/容器/布局缺口；图片/Content跨页、任意RowSpan、复杂整形需要完整设计，不能扩大现有支持。[范围](../SPLIT-TEXT-TABLES.md)。
+
 231已补齐共享Image资源显式替换及inspect-image-bindings/replace-images，不重复此入口。下一项继续核对真实文档的核心转换、布局或容器缺口；单对象替换、全部格式/复杂外观和完整Java模块仍未完成。[范围](../IMAGE-RESOURCE-REPLACEMENT.md)。
 
 230已补齐显式AddShapedParagraph和layout-text --shape-simple，勿重复此入口。下一项优先其他重要转换/布局/容器缺口；复杂脚本、marks/BiDi、rich/table整形仍需要完整设计。 [实际范围](../SHAPED-PARAGRAPHS.md)。

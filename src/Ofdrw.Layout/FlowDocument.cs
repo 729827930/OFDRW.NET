@@ -10,6 +10,7 @@ using Ofdrw.Writer;
 namespace Ofdrw.Layout;
 
 public enum FlowAlignment { Left, Center, Right }
+public enum TableRowFlow { Whole, SplitOversizedText }
 public enum FlowVerticalAlignment { Top, Center, Bottom }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
@@ -62,6 +63,8 @@ public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnl
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowPageTextLine>? PageTexts {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowTableFragment>? TableFragments {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowBoxTrace>? Boxes {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowPositionedTrace>? PositionedParagraphs {get;init;}
@@ -80,7 +83,7 @@ public sealed partial class FlowDocument
     private sealed record Paragraph(string Text,ParagraphStyle Style):Block;
     private sealed record Image(byte[] Bytes,string Format,int PixelsX,int PixelsY,double? Width,double After):Block;
     private sealed record TableCell(string Text,ParagraphStyle Style,FlowVerticalAlignment VerticalAlignment,double MinimumHeight,FlowCellImage? Image=null,RichSpan[]? Spans=null,CellBlock[]? Content=null,int ColumnSpan=1,int RowSpan=1);
-    private sealed record Table(TableCell[][] Rows,double[] Weights,double Padding,bool RepeatHeader,int[][] Starts):Block;
+    private sealed record Table(TableCell[][] Rows,double[] Weights,double Padding,bool RepeatHeader,int[][] Starts,TableRowFlow RowFlow=TableRowFlow.Whole):Block;
     private sealed record FontData(byte[] Bytes,SfntFont Metrics,string Name);
     private readonly List<FontData> fonts=[];
     private readonly List<Block> blocks=[];
@@ -139,6 +142,13 @@ public sealed partial class FlowDocument
     /// Explicit Content may stack paragraphs/images; ColumnSpan combines adjacent logical columns.
     /// RowSpan connects unsplit row groups. No inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
+        =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,TableRowFlow.Whole);
+    /// <summary>Opt-in oversized text-row splitting. Plain/rich cells and ColumnSpan only; no RowSpan,
+    /// images, Content streams or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
+    /// cell alignment locally; short rows stay whole. Not the pinned Java Div splitting behavior.</summary>
+    public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,TableRowFlow rowFlow)
+        =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,rowFlow);
+    private FlowDocument AddStyledTableCore(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,TableRowFlow rowFlow)
         =>AddTableCore(rows,columnWeights,style,padding,repeatHeader,(cell,defaults)=>
         {
             ArgumentNullException.ThrowIfNull(cell);
@@ -152,13 +162,14 @@ public sealed partial class FlowDocument
                 if(cell.Text!=""||cell.Style!=null||!Enum.IsDefined(image.Alignment)||!double.IsFinite(image.Width)||!double.IsFinite(image.Height)||image.Width is <=0 or >5000||image.Height is <=0 or >5000)throw new ArgumentException("Image cells require empty text, no text style, valid alignment and positive finite dimensions up to5000mm.");
             }
             return(new(cell.Text,cell.Style is{}s?TableStyle(s):defaults,cell.VerticalAlignment,cell.MinimumHeight,cell.Image,ColumnSpan:cell.ColumnSpan,RowSpan:cell.RowSpan),cell.Spans,cell.Content);
-        });
+        },rowFlow);
     private ParagraphStyle TableStyle(TableTextStyle style)
     {
         ArgumentNullException.ThrowIfNull(style);var paragraph=new ParagraphStyle(style.Font,style.Size,style.LineSpacing,After:0,Alignment:style.Alignment,Color:style.Color);Style(paragraph);return paragraph;
     }
-    private FlowDocument AddTableCore<T>(IReadOnlyList<IReadOnlyList<T>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,Func<T,ParagraphStyle,(TableCell Cell,IReadOnlyList<FlowSpan>? Spans,IReadOnlyList<FlowCellBlock>? Content)> resolve)
+    private FlowDocument AddTableCore<T>(IReadOnlyList<IReadOnlyList<T>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,Func<T,ParagraphStyle,(TableCell Cell,IReadOnlyList<FlowSpan>? Spans,IReadOnlyList<FlowCellBlock>? Content)> resolve,TableRowFlow rowFlow=TableRowFlow.Whole)
     {
+        if(!Enum.IsDefined(rowFlow))throw new ArgumentException("Invalid table row-flow mode.");
         var paragraph=TableStyle(style);ArgumentNullException.ThrowIfNull(rows);ArgumentNullException.ThrowIfNull(columnWeights);
         if(blocks.Count>=limits.MaxBlocks)throw new InvalidDataException("Flow block limit exceeded.");
         if(columnWeights.Count is <1 or >16||rows.Count==0||!double.IsFinite(padding)||padding<0||columnWeights.Any(v=>!double.IsFinite(v)||v<=0)||!double.IsFinite(columnWeights.Sum()))throw new ArgumentException("Invalid flow table geometry.");
@@ -171,6 +182,7 @@ public sealed partial class FlowDocument
             for(var j=0;j<row.Count;j++)
             {
                 var(cell,spans,content)=resolve(row[j],paragraph);var text=cell.Text;ArgumentNullException.ThrowIfNull(text);
+                if(rowFlow==TableRowFlow.SplitOversizedText&&(cell.RowSpan!=1||cell.Image!=null||content!=null||cell.MinimumHeight!=0))throw new NotSupportedException("Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.");
                 while(covered<columnWeights.Count&&occupied[i,covered])covered++;
                 if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered||cell.RowSpan<1||cell.RowSpan>rows.Count-i)throw new ArgumentException("Table spans exceed their logical grid.");
                 if(repeatHeader&&i==0&&cell.RowSpan!=1)throw new NotSupportedException("A repeated table header cannot span body rows.");
@@ -190,7 +202,7 @@ public sealed partial class FlowDocument
             }
             for(var cc=0;cc<columnWeights.Count;cc++)if(!occupied[i,cc])throw new ArgumentException("Table row spans leave uncovered logical columns.");
         }
-        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader,starts));textUnits=nextText;spanCount=nextSpans;cells+=rows.Count*columnWeights.Count;binaryBytes=nextBinary;imagePixels=nextPixels;imageCount=nextImages;cellContentBlocks=nextContent;return this;
+        Add(new Table(copied,columnWeights.ToArray(),padding,repeatHeader,starts,rowFlow));textUnits=nextText;spanCount=nextSpans;cells+=rows.Count*columnWeights.Count;binaryBytes=nextBinary;imagePixels=nextPixels;imageCount=nextImages;cellContentBlocks=nextContent;return this;
     }
     public FlowResult Build()=>new Engine(this).Build();
     public void Write(string path)=>Build().Package.Write(path);
@@ -327,6 +339,7 @@ public sealed partial class FlowDocument
             =>current.AddPath(PathData.Parse($"M 0 0 L {OfdXml.Number(w)} 0 L {OfdXml.Number(w)} {OfdXml.Number(h)} L 0 {OfdXml.Number(h)} C"),new Box(x,top,w,h),stroke:false,fill:true,fillColor:color);
         private void DrawTable(Table table,int block)
         {
+            if(table.RowFlow==TableRowFlow.SplitOversizedText){DrawSplitTextTable(table,block);return;}
             if(table.Rows.Any(row=>row.Any(cell=>cell.RowSpan>1))){DrawSpanningTable(table,block);return;}
             var weights=table.Weights;var widths=weights.Select(v=>width*(v/weights.Sum())).ToArray();
             var starts=table.Rows.Select(row=>{var at=0;return row.Select(cell=>{var start=at;at+=cell.ColumnSpan;return start;}).ToArray();}).ToArray();
@@ -450,7 +463,7 @@ public sealed partial class FlowDocument
                 }
             }
             FinishDeferredPageTexts();
-            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly()};
+            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),TableFragments=tableFragments.Count==0?null:tableFragments.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly()};
         }
     }
 }

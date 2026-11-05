@@ -1,4 +1,6 @@
-当前231：[共享图片资源替换](IMAGE-RESOURCE-REPLACEMENT.md)已完成有界实现和独立控制；以最新交接为准，不代表完整移植。
+当前232：[超高文本表格行分段](SPLIT-TEXT-TABLES.md)已完成有界实现与独立控制；以最新交接为准，不代表完整移植。
+
+此前231：[共享图片资源替换](IMAGE-RESOURCE-REPLACEMENT.md)已完成有界实现和独立控制；以最新交接为准，不代表完整移植。
 
 此前230：[简单整形段落流](SHAPED-PARAGRAPHS.md)；范围与实际验证见[最新交接](../HANDOFF.md)，历史批次不代表完整度。
 
