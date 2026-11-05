@@ -1,5 +1,7 @@
 当前237：[表格简单整形](SHAPED-TABLES.md)接入实际连字/字距换行并完成独立控制；旧失败保持，以交接为准，非完整迁移。
 
+245定位原生圆端帽/连接的14边采样相位差，新增显式四象限模式（CLI --round-strokes quadrants），13组原生零差；为保留137冻结画笔，默认6项失败不改。精确扫描逐轮廓缓冲保持原4MiB限制。7专项、1771全套及23发布检查通过；独立最小SVG4失败/2通过仅限定本机RSVG/Cairo，非全库视觉通过。 [原因和限制](ROUND-STROKE-PHASE.md) · [证据](verification/increment-245-round-stroke-phase.json)
+
 244多路径批注：2–64条同框实色路径保留全部笔画、顺序和逐路径透明度/隐藏状态，支持读取/绘制/PDF/SVG及移动、裁剪、精确缩放旋转、复制合并；不含混合/分组多路径或高层自由手写API。1770全套、23发布检查通过；独立70CLI、26PDF页、8路径几何和39严格比较（33通过/6失败max2）；旧批注适配回归62CLI/22PDF页/33零差通过。颜色资源重分配的探针假设已纠正并保留原失败；旧参考解码/视觉/77 PDF字节失败和未验边界不变。 [范围](MULTI-PATH-ANNOTATIONS.md) · [证据](verification/increment-244-multi-path-annotations.json)
 
 243显式沿阅读方向替换文字：保留基线/字形方向，支持变长Latin/Han及16种方向组合，字体宽度或字号生成新DeltaX/Y；不是竖排整形/自动换行/脱敏。6专项、1764全套、23发布检查通过；独立16Java/FontTools字距、47CLI、8PDF页与24同后端零差通过；旧保留字位回归53CLI/9PDF页/27零差通过。原窄框越界输入仍拒绝，初始探针模板计数和CTM假设修正记录保留；旧参考解码和77 PDF字节失败不变。 [当前交接](../HANDOFF.md) · [范围](READING-DIRECTION-REPLACEMENT.md)

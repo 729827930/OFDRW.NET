@@ -118,23 +118,23 @@ internal sealed class ExactStrokeScan
             var side=Side(primary);return(side==0?Side(secondary):side)>0;
         }
         var coefficientBits=new[]{ax.Bits,cx.Bits,ex.Bits,ay.Bits,cy.Bits,ey.Bits}.Max();
-        var rows=new List<(R X,R Y)[]>(contours.Count);var denominator=BigInteger.One;
-        foreach(var contour in contours)
+        // Discover the common denominator without retaining every rational point.
+        // Then materialize one contour at a time. Both passes charge arithmetic;
+        // the shared4MiB admission still includes source geometry and live edges.
+        (R X,R Y) Map(Point point)
         {
-            var row=new(R X,R Y)[contour.Count];
-            for(var i=0;i<contour.Count;i++)
-            {
-                // Internal pen coordinates retain their actual binary64 values;
-                // declared frame factors are converted before any composition.
-                Arithmetic(1100,2);var x=R.Binary(contour[i].X);var y=R.Binary(contour[i].Y);
-                Arithmetic(coefficientBits+Math.Max(x.Bits,y.Bits)+32,96);
-                var xx=ax*x+cx*y+ex;var yy=ay*x+cy*y+ey;
-                if(BigInteger.Abs(xx.N)>xx.D*1000000000000L||BigInteger.Abs(yy.N)>yy.D*1000000000000L)throw new InvalidDataException("Exact stroke device coordinate limit exceeded.");
-                temporary+=Bytes(xx.N)+Bytes(xx.D)+Bytes(yy.N)+Bytes(yy.D);Room(temporary);row[i]=(xx,yy);
-                foreach(var value in new[]{xx.D,yy.D})
-                {Arithmetic(Math.Max(Bits(denominator),Bits(value))*2+1);denominator=denominator/BigInteger.GreatestCommonDivisor(denominator,value)*value;if(Bits(denominator)>MaxBits)throw new InvalidDataException("Exact stroke common denominator bound exceeded.");}
-            }
-            rows.Add(row);
+            Arithmetic(1100,2);var x=R.Binary(point.X);var y=R.Binary(point.Y);
+            Arithmetic(coefficientBits+Math.Max(x.Bits,y.Bits)+32,96);
+            var xx=ax*x+cx*y+ex;var yy=ay*x+cy*y+ey;
+            if(BigInteger.Abs(xx.N)>xx.D*1000000000000L||BigInteger.Abs(yy.N)>yy.D*1000000000000L)throw new InvalidDataException("Exact stroke device coordinate limit exceeded.");
+            return(xx,yy);
+        }
+        var denominator=BigInteger.One;var baseTemporary=temporary;
+        foreach(var contour in contours)foreach(var point in contour)
+        {
+            var (xx,yy)=Map(point);Room(baseTemporary+Bytes(xx.N)+Bytes(xx.D)+Bytes(yy.N)+Bytes(yy.D));
+            foreach(var value in new[]{xx.D,yy.D})
+            {Arithmetic(Math.Max(Bits(denominator),Bits(value))*2+1);denominator=denominator/BigInteger.GreatestCommonDivisor(denominator,value)*value;if(Bits(denominator)>MaxBits)throw new InvalidDataException("Exact stroke common denominator bound exceeded.");}
         }
         var list=new List<Edge>();long retained=128+Bytes(denominator);var largestBits=1;
         BigInteger Scaled(R n)
@@ -142,10 +142,18 @@ internal sealed class ExactStrokeScan
             Arithmetic(n.Bits+Bits(denominator)+1);var result=n.N*(denominator/n.D);
             if(Bits(result)>MaxBits)throw new InvalidDataException("Exact stroke scaled coordinate bound exceeded.");return result;
         }
-        foreach(var row in rows)
-            for(var i=0;i<row.Length;i++)
+        var row=new(R X,R Y)[contours.Select(c=>c.Count).DefaultIfEmpty(0).Max()];
+        foreach(var contour in contours)
+        {
+            charge(row.Length);Array.Clear(row);temporary=baseTemporary;
+            for(var i=0;i<contour.Count;i++)
             {
-                var p=row[i];var q=row[(i+1)%row.Length];var x1=Scaled(p.X);var y1=Scaled(p.Y);var x2=Scaled(q.X);var y2=Scaled(q.Y);if(y1==y2)continue;
+                var (xx,yy)=Map(contour[i]);temporary+=Bytes(xx.N)+Bytes(xx.D)+Bytes(yy.N)+Bytes(yy.D);
+                Room(temporary+retained+list.Count*(160L+2*((largestBits+63L)/64)*8));row[i]=(xx,yy);
+            }
+            for(var i=0;i<contour.Count;i++)
+            {
+                var p=row[i];var q=row[(i+1)%contour.Count];var x1=Scaled(p.X);var y1=Scaled(p.Y);var x2=Scaled(q.X);var y2=Scaled(q.Y);if(y1==y2)continue;
                 var winding=y2>y1?1:-1;if(winding<0){(x1,x2)=(x2,x1);(y1,y2)=(y2,y1);}
                 var bits=new[]{x1,y1,x2,y2,denominator}.Max(Bits);Arithmetic(bits*2+8,64);
                 var first=Ceil(2*y1-denominator,2*denominator,fullHeight,afterRow);var last=Ceil(2*y2-denominator,2*denominator,fullHeight,afterRow);if(last<=first)continue;
@@ -158,6 +166,7 @@ internal sealed class ExactStrokeScan
                 Room(temporary+retained+(list.Count+1L)*(160+2*((largestBits+63L)/64)*8));
                 list.Add(new(first,last,winding,slope,intercept,den,Words(edgeBits+32),sourceOwned&&After(dx,dy)));
             }
+        }
         charge(list.Count*(1L+(int)Math.Log2(list.Count+1)));list.Sort((x,y)=>x.First.CompareTo(y.First));edges=list.ToArray();
         StorageBytes=retained+edges.Length*(160L+2*((largestBits+63L)/64)*8);Room(StorageBytes);charge(StorageBytes);
         hits=new Hit[edges.Length];active=new List<int>(edges.Length);

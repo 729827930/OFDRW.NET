@@ -10,6 +10,8 @@ namespace Ofdrw.Graphics;
 
 public sealed record PageRasterOptions(int DocumentIndex=0,StrokeBoundaryRule StrokeBoundaries=StrokeBoundaryRule.DeviceSpace)
 {
+    /// <summary>Opt-in complete-quadrant cap/join sampling; legacy default pixels are retained.</summary>
+    public bool QuadrantRoundStrokes {get;init;}
     public Rgba Background {get;init;}=new(255,255,255);
     public ImageSourceMode ImageSources {get;init;}=ImageSourceMode.RejectSubstitution;
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
@@ -23,9 +25,9 @@ public static class PageRasterizer
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
     public static byte[] RenderWithOptions(OfdReader reader,int pageNumber,int width,int height,PageRasterOptions options)
-    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);return RenderCore(reader,pageNumber,width,height,options.DocumentIndex,null,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources);}
+    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);return RenderCore(reader,pageNumber,width,height,options.DocumentIndex,null,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources,options.QuadrantRoundStrokes);}
     public static byte[] RenderAtPixelsPerMillimeterWithOptions(OfdReader reader,int pageNumber,double pixelsPerMillimeter,PageRasterOptions options)
-    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,options.DocumentIndex),pixelsPerMillimeter);return RenderCore(reader,pageNumber,size.Width,size.Height,options.DocumentIndex,pixelsPerMillimeter,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources);}
+    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,options.DocumentIndex),pixelsPerMillimeter);return RenderCore(reader,pageNumber,size.Width,size.Height,options.DocumentIndex,pixelsPerMillimeter,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources,options.QuadrantRoundStrokes);}
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)
         =>RenderCore(reader,pageNumber,width,height,documentIndex,null,StrokeBoundaryRule.DeviceSpace,new(255,255,255));
 
@@ -73,7 +75,7 @@ public static class PageRasterizer
         var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
         if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
     }
-    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution)
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool quadrantRoundStrokes=false)
     {
         if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));
         if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
@@ -88,7 +90,7 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background,textAdvances,imageSources);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background,textAdvances,imageSources,quadrantRoundStrokes);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
@@ -105,6 +107,7 @@ public static class PageRasterizer
         internal readonly IReadOnlyList<SceneLayer> Sources;
         internal long Work, Intersections, FontBytes, ImagePixels, ExactGeometryBytes;
         internal bool StrokeScratchReserved;
+        internal readonly bool QuadrantRoundStrokes;
         internal readonly StrokeBoundaryRule StrokeBoundaries;
         internal readonly Rgba Background;
         internal readonly TextAdvanceMode TextAdvances;
@@ -125,9 +128,9 @@ public static class PageRasterizer
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances,ImageSourceMode imageSources)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances,ImageSourceMode imageSources,bool quadrantRoundStrokes)
         {
-            Reader=reader;StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;ImageSources=imageSources;
+            Reader=reader;QuadrantRoundStrokes=quadrantRoundStrokes;StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;ImageSources=imageSources;
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
@@ -206,7 +209,7 @@ public static class PageRasterizer
                                 if(!state.Strokes.TryGetValue(graphic,out var contours))
                                 {
                                     var sourceContours=StrokeGeometry.Create(commands,p=>p,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,
-                                        allowZeroLineMarkers:!graphic.Path!.Commands.Any(c=>c.Operator=="A"));
+                                        allowZeroLineMarkers:!graphic.Path!.Commands.Any(c=>c.Operator=="A"),quadrantCircles:state.QuadrantRoundStrokes);
                                     var available=4*1024*1024-state.ExactGeometryBytes+(state.StrokeScratchReserved?ExactStrokeScan.ScratchReserve:0);
                                     contours=new ExactStrokeScan(sourceContours,graphic.Style.Transform??AffineMatrix.Identity,boundary,state.Box,fullWidth,fullHeight,density,Charge,available,state.StrokeBoundaries==StrokeBoundaryRule.SourceSpace);
                                     state.ExactGeometryBytes+=contours.StorageBytes+(state.StrokeScratchReserved?0:ExactStrokeScan.ScratchReserve);
@@ -278,7 +281,7 @@ public static class PageRasterizer
                         void Paint(IEnumerable<OutlineCommand> commands,Func<Point,Point> map,bool fill,bool stroke,bool evenOdd,bool allowZeroLineMarkers=true)
                         {
                             if(fill)shapes.Add(new(Flatten(commands,p=>matrix.Transform(map(p)),Device),evenOdd));
-                            if(stroke)shapes.Add(new(StrokeGeometry.Create(commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,allowZeroLineMarkers).Select(c=>c.Select(matrix.Transform).ToList()).ToList(),false));
+                            if(stroke)shapes.Add(new(StrokeGeometry.Create(commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,allowZeroLineMarkers,quadrantCircles:state.QuadrantRoundStrokes).Select(c=>c.Select(matrix.Transform).ToList()).ToList(),false));
                         }
                         if(item.Name==OfdXml.Namespace+"Path")
                         {
@@ -356,7 +359,7 @@ public static class PageRasterizer
                 paths=[];var strokes=new List<List<List<Point>>>();
                 GlyphOutlines(source.Resources,xml,(outline,map)=>{
                     paths.Add(fill?Flatten(outline.Commands,p=>matrix.Transform(map(p)),Device):[]);
-                    if(stroke)strokes.Add(StrokeGeometry.Create(outline.Commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint).Select(c=>c.Select(matrix.Transform).ToList()).ToList());
+                    if(stroke)strokes.Add(StrokeGeometry.Create(outline.Commands,map,p=>Device(matrix.Transform(p)),DeviceScale(matrix),style,Charge,CountPoint,quadrantCircles:state.QuadrantRoundStrokes).Select(c=>c.Select(matrix.Transform).ToList()).ToList());
                 });
                 state.TextPaths.Add(graphic,paths);if(stroke)state.TextStrokes.Add(graphic,strokes);
             }

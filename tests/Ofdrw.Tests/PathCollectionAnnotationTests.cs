@@ -14,6 +14,7 @@ internal static class PathCollectionAnnotationTests
   ("Multi-path appearance refuses mixed leaves duplicate IDs hidden invalid geometry and unequal clips",Rejects),
   ("Multi-path appearance enforces per-appearance and aggregate reader budgets",Budgets),
   ("Multi-path appearance survives exact fit rotation crop duplication and merge",Transforms),
+  ("Opt-in native quadrant round strokes retain exact2ppm coverage after scaling and rotation",RoundCoverage),
   ("Multi-path annotation editor moves and removes whole appearance without dropping leaves",Editing),
   ("Chinese multi-stroke annotations match independent body controls and save reusable samples",Samples)
  ];
@@ -65,6 +66,16 @@ internal static class PathCollectionAnnotationTests
  {
   using var r=Open(Source());using var control=Open(Control(r));foreach(var scale in new[]{.5,2d})foreach(var turn in new[]{0,90,180,270}){var e=new OfdEditor(r,modificationDate:Date).FitPage(1,new(0,0,100*scale,80*scale));var c=new OfdEditor(control,modificationDate:Date).FitPage(1,new(0,0,100*scale,80*scale));if(turn!=0){e.RotatePage(1,turn);c.RotatePage(1,turn);}using var a=Open(e.Build());using var b=Open(c.Build());Yes(Note(a).Paths.Count==4&&!Note(a).Paths[3].AppearanceVisible);Same(PageRasterizer.Render(a,1,200,160),PageRasterizer.Render(b,1,200,160));}
   using var crop=Open(new OfdEditor(r,modificationDate:Date).CropPage(1,new(20,25,45,35)).DuplicatePage(1,3).Build());using var merged=Open(OfdMerger.Build([new(crop),new(r)]));var ids=merged.GetAnnotationAppearances().SelectMany(p=>p.Annotations).SelectMany(a=>a.DefinitionIds).ToArray();Yes(ids.Length==ids.Distinct().Count());Yes(merged.GetPageAnnotationAppearances(1).Single().DrawingObjectCount==4);_=PdfExporter.Build(merged,flattenAnnotations:true);
+ }
+ static void RoundCoverage()
+ {
+  using var r=Open(Source());using var control=Open(Control(r));
+  foreach(var turn in new[]{90,180,270})
+  {
+   using var a=Open(new OfdEditor(r,modificationDate:Date).FitPage(1,new(0,0,200,160)).RotatePage(1,turn).Build());
+   using var b=Open(new OfdEditor(control,modificationDate:Date).FitPage(1,new(0,0,200,160)).RotatePage(1,turn).Build());
+   Same(PageRasterizer.RenderAtPixelsPerMillimeterWithOptions(a,1,2,new(){QuadrantRoundStrokes=true}),PageRasterizer.RenderAtPixelsPerMillimeterWithOptions(b,1,2,new(){QuadrantRoundStrokes=true}));
+  }
  }
  static void Editing()
  {using var r=Open(Source());var a=Note(r);var editor=new OfdAnnotationEditor(r,Date).Move(1,a.Id,2);using var moved=Open(editor.Build());Yes(moved.GetPageAnnotationAppearances(1).Count==0&&moved.GetPageAnnotationAppearances(2).Count==2&&moved.GetPageAnnotationAppearances(2).All(n=>n.DrawingObjectCount==4));var remove=new OfdAnnotationEditor(moved,Date);remove.Remove(2,a.Id);using var removed=Open(remove.Build());Yes(removed.GetPageAnnotationAppearances(2).Count==1);Reject(()=>new OfdAnnotationEditor(r,Date).WrapInPageBlocks(1,a.Id,1));}

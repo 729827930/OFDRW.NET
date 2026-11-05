@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+245定位原生圆端帽/连接的14边采样相位差，新增显式四象限模式（CLI --round-strokes quadrants），13组原生零差；为保留137冻结画笔，默认6项失败不改。精确扫描逐轮廓缓冲保持原4MiB限制。7专项、1771全套及23发布检查通过；独立最小SVG4失败/2通过仅限定本机RSVG/Cairo，非全库视觉通过。 [原因和限制](../ROUND-STROKE-PHASE.md) · [证据](../verification/increment-245-round-stroke-phase.json)
+
 244新增6项严格视觉失败：缩放旋转及合并对应页Native20通道/max2、RSVG24/max2、Cairo24/max2。源/裁剪/其余页及额外已变换坐标正文控制通过，原CTM控制失败仍保留；未完全定位，不能宣称后端无缺陷。独立探针原先误要求导入前后资源ID相同，已改为解析对应RGB8定义并精确比较颜色/alpha，原失败记录保留。全部旧参考和视觉失败不变；多路径仅同框、同视口直接路径，混合/分组/高层添加API仍未实现。
 
 243功能/同后端对照通过，不代表跨后端/全库视觉通过。原38mm窄框/X18反向字形越界仍拒绝，初始模板计数/单位CTM探针错误有记录。旧242Gray16参考解码、LittleCMS/HarfBuzz、旧77 PDF字节差异及所有旧失败、NOT_VERIFIED、平台/冷启动/HTML/CI未验保持。 [范围](../READING-DIRECTION-REPLACEMENT.md)。

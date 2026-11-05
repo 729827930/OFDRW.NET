@@ -10,7 +10,7 @@ internal static class StrokeGeometry
 {
     private sealed record Line(List<Point> Points,bool Closed,bool ExplicitZeroLines=false);
     internal static List<List<Point>> Create(IEnumerable<OutlineCommand> commands,Func<Point,Point> coordinates,
-        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint,bool allowZeroLineMarkers=true,bool rejectCollapsedContours=false)
+        Func<Point,Point> device,double deviceScale,ResolvedGraphicStyle style,Action<long> charge,Action countPoint,bool allowZeroLineMarkers=true,bool rejectCollapsedContours=false,bool quadrantCircles=false)
     {
         if(style.LineWidth==0)throw new NotSupportedException("Native zero-width hairline strokes are unsupported.");
         if(style.LineWidth<0||style.LineWidth>1e9)throw new InvalidDataException("Native stroke width limit exceeded.");
@@ -52,6 +52,10 @@ internal static class StrokeGeometry
                 var angle=pixelRadius<=.15?Math.PI/4:2*Math.Acos(Math.Clamp(1-.15/pixelRadius,-1,1));
                 if(angle<=0||!double.IsFinite(angle))throw new InvalidDataException("Stroke circular geometry is numerically unstable.");
                 circleCount=Math.Max(8,(int)Math.Min(16385,Math.Ceiling(2*Math.PI/angle)));
+                // Complete quadrants keep this bounded circular approximation invariant
+                // under exact quarter turns. An arbitrary count (e.g.14) rotates the
+                // polygon sampling phase and changes cap/join coverage for equivalent CTMs.
+                if(quadrantCircles)circleCount=(circleCount+3)/4*4;
                 if(circleCount>16384)throw new InvalidDataException("Stroke circular segment limit exceeded.");
             }
             var contour=new List<Point>(circleCount);
