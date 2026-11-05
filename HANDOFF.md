@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+244产品提交 `39a2e2b263cfa18bd0346a9efa6e9dcc0081e621`；27发布文件同提交/SDK/Linux字节复现、26产品文件Git回读、4份新旧样例PDF原字节一致。旧77 PDF仍字节失败，本轮6项严格视觉失败保持。10个已关闭本轮临时目录守卫回收55,189,504 B，仅/tmp毛释放，持久删除0 B。[追加交付记录](docs/verification/increment-244-completion.json)。
+
 244多路径批注：2–64条同框实色路径保留全部笔画、顺序和逐路径透明度/隐藏状态，支持读取/绘制/PDF/SVG及移动、裁剪、精确缩放旋转、复制合并；不含混合/分组多路径或高层自由手写API。1770全套、23发布检查通过；独立70CLI、26PDF页、8路径几何和39严格比较（33通过/6失败max2）；旧批注适配回归62CLI/22PDF页/33零差通过。颜色资源重分配的探针假设已纠正并保留原失败；旧参考解码/视觉/77 PDF字节失败和未验边界不变。 [范围](docs/MULTI-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-244-multi-path-annotations.json)
 
 243产品提交 `10ea2b3ea7cf81c7257ccffeb8684dabecaff33e`；27发布文件同提交/SDK10.0.403/Linux原字节复现、25入库文件Git回读和5份提交后PDF检查完成（4字节一致、旧77仍失败）。11个本轮关闭临时目录守卫回收52,097,024 B，仅/tmp毛释放；源码、样例和原失败输入保留。 [追加交付记录](docs/verification/increment-243-completion.json)。

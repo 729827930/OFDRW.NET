@@ -1,0 +1,230 @@
+{
+  "round": 244,
+  "productCommit": "39a2e2b263cfa18bd0346a9efa6e9dcc0081e621",
+  "recordedUTC": "2026-11-05T20:52:41.957468+00:00",
+  "verificationSha256": "8ace41f73d94bd6b2edeac6dea2ebb6fb106d29d526f6c572cb6f45a94281601",
+  "repro": {
+    "commit": "39a2e2b263cfa18bd0346a9efa6e9dcc0081e621",
+    "passed": true,
+    "count": 27,
+    "sha256": {
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Ofdrw.Cli.dll": "7d032b4e783511f85d177a72ea66882dd1fd4643489a1f565706d0f52c6eac91",
+      "Ofdrw.Cli.pdb": "4b2f45bd26ee9bf5d56a58f0e4f0c9006c760ab9efc6239d4770cfb24be82f51",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Converter.dll": "a14a39c86a02005a067499aa5c47e8de9a31a6b8077297498ee548eefecb6ba8",
+      "Ofdrw.Converter.pdb": "73dcfa996fdba9ebd17e60d1c537be778c8a5285ccd211e05798bf876bc6ef06",
+      "Ofdrw.Core.dll": "99323c420e080421d3de6846514e6cea999f414323df2fd6a93b407e4b8e0353",
+      "Ofdrw.Core.pdb": "63f6b24aad8b5fc8a32bf72a63feafd9e4a57cd60e429a4fbc4ee64fcb3743f7",
+      "Ofdrw.Font.dll": "28e9d9fd9c0f9a63509e318beb9236757c3a9e652fe85cc50e71af8e8938222c",
+      "Ofdrw.Font.pdb": "6046fb30afa12d67e52ea57a6eb22186abd270e2d867505e4dae086985a27e84",
+      "Ofdrw.Graphics.dll": "1ee376b090afdc2a560c097015e5bc2270f3a3e4b73c432f7e8e5dc17091c4b5",
+      "Ofdrw.Graphics.pdb": "e6d88d43d1f7e6d6207e5d74d94a7204c0c7158f0a0b24a4d8e9a5eb0fba12bd",
+      "Ofdrw.Imaging.dll": "3ac6471e706f8c36ed9527978f712e0dcc3cdc104f6b4a6dd618a3607af1dd1d",
+      "Ofdrw.Imaging.pdb": "993cbddd455e71b8719459117a4f1e9f7ef33427b24aac6964892cc8868f2545",
+      "Ofdrw.Layout.dll": "4ce3d3a69c386d857b7cd490081d0655f4f7e842154c12e008d33f7485a5e134",
+      "Ofdrw.Layout.pdb": "da4638942fe080fe4e56bc367142060d7add4fd2793bca62b7fd7ebf2c299e4c",
+      "Ofdrw.Packaging.dll": "177e0835b722a24d5ec3f012ac124e4dc30bd3da659aa870a1d35f36fb4f3a51",
+      "Ofdrw.Packaging.pdb": "db1f30dabdcd334208f5bbff4fd252c84aa3a2c81418b86232a7029fa6362483",
+      "Ofdrw.Reader.dll": "ff8e2e57977b733517a8667a3f0e2a8221a5fc00b2020727417142ef68e91483",
+      "Ofdrw.Reader.pdb": "e6b3a4cc6c33eaf0030df1f90bb6be7b100ea7f17dd6f16355a2f2a1d172e21b",
+      "Ofdrw.Tool.dll": "33572e3b2b682abca1fb53cd47a840cb9d3ac65cf7633aabc2b58093ba0abbf2",
+      "Ofdrw.Tool.pdb": "6e614328b27a0ae25c865144f1bae4c572e7b25d9e1654fea331365c5a6d9c2f",
+      "Ofdrw.Writer.dll": "788aa884ab171057781fe731e5df1abf5d0501bb214a1abb3a8a4665afeb92d7",
+      "Ofdrw.Writer.pdb": "89c1db232e535b6c1a9a44469a78f4534bad9fbbb74744224e04ff843cd98bd9"
+    },
+    "seconds": 12.567898029985372,
+    "scope": "Same commit SDK10.0.403 Linux existing worktree two forced nonincremental builds; not cold start/cross-platform"
+  },
+  "gitReadback": {
+    "commit": "39a2e2b263cfa18bd0346a9efa6e9dcc0081e621",
+    "passed": true,
+    "files": 26,
+    "checked": "All product files byte-compared against committed Git objects; no recovery clone"
+  },
+  "postcommit": {
+    "functionalPassed": true,
+    "allFrozenByteComparisonsPassed": false,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/multi-path-annotations/source.ofd",
+          "/tmp/ofdrw-244-postcommit/multi-path-annotations-source.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/multi-path-annotations/merged.ofd",
+          "/tmp/ofdrw-244-postcommit/multi-path-annotations-merged.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/annotation-fit/fitted.ofd",
+          "/tmp/ofdrw-244-postcommit/annotation-fit-fitted.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/gray16-tiff/source.ofd",
+          "/tmp/ofdrw-244-postcommit/gray16-tiff-source.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/planar-tiff/source.ofd",
+          "/tmp/ofdrw-244-postcommit/old77.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": false,
+        "actualBytes": 37684,
+        "frozenBytes": 36878,
+        "actualSha256": "b008588a66e8be3808a0583514c63f81b9aac470ef3ded0b1d75aa7d48a0e00e",
+        "frozenSha256": "2805e8a134d19c344ad304782613e5efbf500ce354612e2dd4c53a3f58e9a494",
+        "scope": "Original strict frozen byte comparison; inherited first-difference explanation in239 does not prove all-byte/raster equivalence"
+      }
+    ],
+    "legacyFailure": {
+      "bytesEqual": false,
+      "actualBytes": 37684,
+      "frozenBytes": 36878,
+      "actualSha256": "b008588a66e8be3808a0583514c63f81b9aac470ef3ded0b1d75aa7d48a0e00e",
+      "frozenSha256": "2805e8a134d19c344ad304782613e5efbf500ce354612e2dd4c53a3f58e9a494",
+      "scope": "Original strict frozen byte comparison; inherited first-difference explanation in239 does not prove all-byte/raster equivalence"
+    }
+  },
+  "cleanup": {
+    "before": {
+      "/workspace": 15501156352,
+      "/tmp": 9361612800
+    },
+    "after": {
+      "/workspace": 15501152256,
+      "/tmp": 9416802304
+    },
+    "observedFreeChange": {
+      "/workspace": -4096,
+      "/tmp": 55189504
+    },
+    "removed": [
+      {
+        "path": "/tmp/ofdrw-244-target-assets",
+        "files": 6,
+        "allocatedBytes": 466944,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-target-final-assets",
+        "files": 6,
+        "allocatedBytes": 466944,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-acceptance",
+        "files": 940,
+        "allocatedBytes": 41402368,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-independent",
+        "files": 24,
+        "allocatedBytes": 479232,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-reference",
+        "files": 108,
+        "allocatedBytes": 1593344,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-reference-final",
+        "files": 127,
+        "allocatedBytes": 1888256,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-fit-regression",
+        "files": 112,
+        "allocatedBytes": 1884160,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-repro-a",
+        "files": 27,
+        "allocatedBytes": 3424256,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-repro-b",
+        "files": 27,
+        "allocatedBytes": 3424256,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-244-postcommit",
+        "files": 5,
+        "allocatedBytes": 159744,
+        "removed": true
+      }
+    ],
+    "persistentDeletedBytes": 0,
+    "allBindingsAndFDGuardsPassed": true
+  },
+  "cleanupGuards": {
+    "passed": true,
+    "tests": [
+      {
+        "test": "Proof mismatch prevents mutation callback",
+        "rejected": true
+      },
+      {
+        "test": "Root inode mismatch stops",
+        "rejected": true
+      },
+      {
+        "test": "Root metadata mismatch stops",
+        "rejected": true
+      }
+    ],
+    "validRoots": 10,
+    "planSha256": "1ee45f5dcdae300a07cfd4b2b69eefe1824fbbd69e1e70b393a23c1b5a18a23c",
+    "helperSha256": "25f9e86acc5aaefdcc9d40ee281cbd7cd20a409af8685be73dc71781868d1239"
+  },
+  "space": {
+    "startFreeBytes": {
+      "/workspace": 15503491072,
+      "/tmp": 9416822784
+    },
+    "afterCleanupFreeBytes": {
+      "/workspace": 15501148160,
+      "/tmp": 9416802304
+    },
+    "observedNetFreeChange": {
+      "/workspace": -2342912,
+      "/tmp": -20480
+    },
+    "temporaryGrossReclaimedBytes": 55189504,
+    "persistentDeletedBytes": 0
+  },
+  "scope": "Same commit SDK10.0.403 Linux existing worktree only; no new clone or cross-platform acceptance. New strict visual probe remains exit1 with six max2 failures, inherited old77 bytes remain false. Git and tracked generators/samples replace redundant temporary output; unique compact failures retained."
+}
