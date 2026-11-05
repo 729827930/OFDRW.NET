@@ -11,7 +11,7 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能为228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能为228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[228追加记录](docs/verification/increment-228-completion.json)含27发布文件字节复现、37文件Git回读、4次新旧CLI字节检查及临时回收。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 

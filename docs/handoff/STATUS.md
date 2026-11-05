@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+228产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[追加交付记录](../verification/increment-228-completion.json)含同提交/SDK/Linux27文件字节复现、37文件Git回读、4次真实CLI字节回归和12个已关闭临时目录守卫清理。
+
 当前产品：228批注随纸幅等比缩放：现有矩形、图片/文字Watermark、实色Path/Highlight及透明分组与正文一起变换。修复冗余裁剪导致的新视觉差异；62CLI、22PDF页、33同后端零差通过，初始12项失败保留。非任意注释或完整Java等价。 [范围](../ANNOTATION-PAGE-FIT.md)、[证据](../verification/increment-228-annotation-fit.json)。
 
 227产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](../verification/increment-227-completion.json)记录27发布文件同提交/SDK/Linux字节复现、27文件Git回读、4次样例字节回归及6个本轮临时目录守卫回收。
