@@ -1,0 +1,506 @@
+{
+  "feature": "Explicit source-document namespacing of PDF named destinations without cross-document target confusion",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "upstreamPaths": [
+    "ofdrw-converter/src/main/java/org/ofdrw/converter/export/PDFExporterPDFBox.java:export"
+  ],
+  "upstreamScope": "Read-only source inspection. No matching Java option; explicit .NET multi-document compatibility extension, not parity.",
+  "environment": {
+    "sdk": "10.0.403",
+    "platform": "Linux",
+    "sdkSetup": "env42, existing CLI Home, DOTNET_GENERATE_ASPNET_CERTIFICATE=false"
+  },
+  "tests": {
+    "full": {
+      "tests": 1644,
+      "failures": 0,
+      "seconds": 73.908084
+    },
+    "target": {
+      "tests": 6,
+      "failures": 0,
+      "seconds": 0.760647
+    },
+    "targetScope": "6 cases before adding the extra Unicode fixture output; final full suite includes it",
+    "ordinary": {
+      "passed": true,
+      "checks": 23
+    }
+  },
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/default-must-not-exist.pdf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: PDF bookmark Name collision across documents; explicitly rename or enable NamespaceBookmarks before export.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/multi.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/again.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/selected.pdf",
+          "--document",
+          "2",
+          "--pages",
+          "2,1,2",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/single-0.pdf",
+          "--document",
+          "1"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/named-0.pdf",
+          "--document",
+          "1",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/single-1.pdf",
+          "--document",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/named-1.pdf",
+          "--document",
+          "2",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/merged.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/merged.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/merged.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/merged-unscoped.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/edited.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/edited.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/edited.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/edited-unscoped.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/unicode.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/unicode.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/invalid.pdf",
+          "--namespace-bookmarks",
+          "--namespace-bookmarks"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Duplicate convert-pdf option.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/invalid.pdf",
+          "--namespace-bookmarks",
+          "--pages",
+          "1"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "PDF page selection on multiple documents requires an explicit documentIndex.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/invalid.pdf",
+          "--namespace-bookmarks",
+          "--document",
+          "2",
+          "--pages",
+          "1"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "PDF navigation target page is not exported.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/invalid.pdf",
+          "--namespace-bookmarks",
+          "--document",
+          "3"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Specified argument was out of the range of valid values. (Parameter 'documentIndex')\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+          "/tmp/ofdrw-pdfscope223-independent/sentinel.pdf",
+          "--namespace-bookmarks"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "PDF target already exists.\n"
+      }
+    ],
+    "xmlChecks": [],
+    "pdfChecks": [
+      {
+        "file": "multi.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      },
+      {
+        "file": "selected.pdf",
+        "pages": 3,
+        "bookmarks": 5,
+        "links": 3,
+        "passed": true
+      },
+      {
+        "file": "single-0.pdf",
+        "pages": 2,
+        "bookmarks": 5,
+        "links": 2,
+        "passed": true
+      },
+      {
+        "file": "named-0.pdf",
+        "pages": 2,
+        "bookmarks": 5,
+        "links": 2,
+        "passed": true
+      },
+      {
+        "file": "single-1.pdf",
+        "pages": 2,
+        "bookmarks": 5,
+        "links": 2,
+        "passed": true
+      },
+      {
+        "file": "named-1.pdf",
+        "pages": 2,
+        "bookmarks": 5,
+        "links": 2,
+        "passed": true
+      },
+      {
+        "file": "merged.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      },
+      {
+        "file": "merged-unscoped.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      },
+      {
+        "file": "edited.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      },
+      {
+        "file": "edited-unscoped.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      },
+      {
+        "file": "unicode.pdf",
+        "pages": 4,
+        "bookmarks": 10,
+        "links": 4,
+        "passed": true
+      }
+    ],
+    "pairs": [
+      {
+        "label": "single/scoped/0/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "single/scoped/0/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "single/scoped/1/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "single/scoped/1/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "multidoc/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "multidoc/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "multidoc/3",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "multidoc/4",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "selected/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "selected/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "selected/3",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "wholeLibraryVisualPassed": false,
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "sourceUnmodified": true
+  },
+  "initialFailures": [
+    {
+      "stage": "New test compile",
+      "cause": "Incorrect guessed DocumentBody type name in test helper",
+      "resolution": "Use existing DocumentBody model; no production API change",
+      "logSha256": "f49b05b88e258737ae84cfea431eb448336b06a5f461f584cf40979bfd2a0d07"
+    }
+  ],
+  "baselineRefusal": {
+    "input": "samples/documents/pdf-scoped-navigation/multi.ofd",
+    "defaultModeStillRefuses": true,
+    "actual": {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-pdfscope223-acceptance/assets/pdf-scoped-navigation/multi.ofd",
+        "/tmp/ofdrw-pdfscope223-independent/default-must-not-exist.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF bookmark Name collision across documents; explicitly rename or enable NamespaceBookmarks before export.\n"
+    }
+  },
+  "review": {
+    "kind": "Main-session source review plus independent XML/pypdf/Cairo checks; no second AI reviewer",
+    "checks": [
+      "Original per-document navigation validation retained, duplicate in-document names still reject",
+      "All emitted names prefixed by invariant original document index, raw original name retained; ordinal UTF16 tree ordering independently checked",
+      "All named/outline/object-link targets use existing document-and-page keys and first occurrence semantics",
+      "Aggregate 256/512/65536 limits remain active including prefix lengths; no default constructors or public signatures removed",
+      "Whole PDF semantic validation before output, signatures/permissions/unknown actions unchanged",
+      "No source mutation, browser, external fetch, certificate or auth operations"
+    ]
+  },
+  "inherited": [
+    "Old independent visual comparisons not rerun or reclassified; full library suite rerun",
+    "NOT_VERIFIED is not cryptographic verification",
+    "Cold-clone build EROFS/HTML admin restriction/Actions denial respected; CI unknown",
+    "Windows/macOS/GUI/PDF-UA/wide interoperability not verified"
+  ],
+  "sourceAndSampleHashes": {
+    "src/Ofdrw.Converter/PdfExporter.cs": "8ea65768da9af3e934cadcc748357bf5120ebfab30d1f777ea23ae7240f3a68b",
+    "src/Ofdrw.Converter/PdfNavigation.cs": "f9cd85510119887c82be30313914959e6f14c375b362d31ddee498cdde57144a",
+    "samples/Ofdrw.Cli/PdfPageCommands.cs": "a1a070a3f65571508501e1e98210aa21e96c7e953c13390134162442919ed99a",
+    "samples/Ofdrw.Cli/Program.cs": "22ca79c5e97eb03d0a1f0e32c3195efdaec762767c8e009c409b78828b1e4fb8",
+    "tests/Ofdrw.Tests/PdfScopedNavigationTests.cs": "ba27f525595748a6e16d4bdc513e8b782a1962cac08e1e86f79f67e2c1f5fcb4",
+    "scripts/acceptance_pdf_scoped_navigation.py": "baa464f086083c24998691ff260809d3a2c773eef59f83261b3d5ea29658138e",
+    "samples/documents/pdf-scoped-navigation/COPYRIGHT.txt": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491",
+    "samples/documents/pdf-scoped-navigation/OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "samples/documents/pdf-scoped-navigation/README.md": "3f264b4fed36811681b741b072ae33dd8b5c727a4f2a4eb97b2aaf9eb6e5c4c4",
+    "samples/documents/pdf-scoped-navigation/a.ofd": "bf04cb9847b9b4eee8a1c5ab07c6ee6c915755c863e845d5dccbe3d584e796fb",
+    "samples/documents/pdf-scoped-navigation/b.ofd": "6acb32898dcda967e7b3e486b78242fbaed7dd9551f3abe8d92d0447f0d6c80d",
+    "samples/documents/pdf-scoped-navigation/multi.ofd": "355ed624c650cc2a7cd3dbb3285fc6093d9abfa1572d3201ea68bfa3ba23ec73",
+    "samples/documents/pdf-scoped-navigation/multi.pdf": "76492773078efdbcb26694198fcbc3fb24dcaa319fd7ce413a1cfc32f9456d67",
+    "samples/documents/pdf-scoped-navigation/selected.pdf": "4f2f89923c559c9283bb2a666f8e9c1ee30c7025dba6d24feb3ae3d9cece966b"
+  }
+}

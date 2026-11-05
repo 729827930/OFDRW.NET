@@ -474,3 +474,5 @@ Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与�
 当前新增：[显式书签命名空间合并](docs/BOOKMARK-MERGE.md)支持同名目录的成套文档合并，默认冲突拒绝保持；完整移植仍未完成。
 
 当前新增：[显式活XML缓存及局部刷新](docs/LIVE-XML-CACHE.md)保持未变部件原字节，整批失败不部分写入草稿；不是完整Java容器或自动OFD修复。
+
+多文档PDF可显式启用[书签命名空间](docs/PDF-SCOPED-NAVIGATION.md)，避免不同源文档同名书签冲突；默认拒绝和已有验收边界保持。最新状态以HANDOFF为准。

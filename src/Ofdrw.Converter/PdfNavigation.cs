@@ -3,16 +3,32 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
-internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
+internal sealed class PdfNavigation(PdfFile file,OfdReader reader,bool namespaceBookmarks=false)
 {
     private readonly Dictionary<int,OfdNavigation> documents=[];
     private readonly Dictionary<(int,OfdId),(int Page,Box Box)> pages=[];
     private readonly List<OfdBookmark> bookmarks=[];private readonly List<OfdOutline> outlines=[];
+    private long scopedCharacters;private int scopedOutlineCount;
+    private string Name(int document,string original)=>namespaceBookmarks?"doc"+(document+1L).ToString(System.Globalization.CultureInfo.InvariantCulture)+"/"+original:original;
     internal void AddDocument(int document)
     {
         var nav=reader.GetNavigation(document);if(!nav.HasContent)return;
-        foreach(var b in nav.Bookmarks)if(bookmarks.Any(existing=>existing.Name==b.Name))throw new NotSupportedException("PDF bookmark Name collision across documents; explicitly rename before export.");
-        bookmarks.AddRange(nav.Bookmarks);outlines.AddRange(nav.Outlines);_=new OfdNavigation(bookmarks,outlines);documents.Add(document,nav);
+        if(namespaceBookmarks)
+        {
+            // Each source navigation is already validated. Bound the aggregate without
+            // merging source name scopes or resolving a target against another document.
+            long added=nav.Bookmarks.Sum(b=>(long)Name(document,b.Name).Length);var nodes=0;
+            void Visit(OfdOutline node){nodes++;added+=node.Title.Length+(node.Target?.Bookmark?.Length??0);foreach(var child in node.Children)Visit(child);}
+            foreach(var node in nav.Outlines)Visit(node);
+            if(nav.Bookmarks.Count>256-bookmarks.Count||nodes>512-scopedOutlineCount||added>65536-scopedCharacters)throw new InvalidDataException("Scoped PDF navigation exceeds aggregate bookmark/outline/text budgets.");
+            scopedCharacters+=added;scopedOutlineCount+=nodes;
+        }
+        else
+        {
+            foreach(var b in nav.Bookmarks)if(bookmarks.Any(existing=>existing.Name==b.Name))throw new NotSupportedException("PDF bookmark Name collision across documents; explicitly rename or enable NamespaceBookmarks before export.");
+            _=new OfdNavigation(bookmarks.Concat(nav.Bookmarks),outlines.Concat(nav.Outlines));
+        }
+        bookmarks.AddRange(nav.Bookmarks);outlines.AddRange(nav.Outlines);documents.Add(document,nav);
     }
     internal void Page(int document,OfdId id,int pdfPage,Box box,bool repeatedOccurrence=false)
     {
@@ -38,8 +54,8 @@ internal sealed class PdfNavigation(PdfFile file,OfdReader reader)
     }
     internal (string NameEntries,string OutlineEntry) Finish()
     {
-        var named=documents.SelectMany(d=>d.Value.Bookmarks.Select(b=>(Document:d.Key,Bookmark:b))).OrderBy(x=>x.Bookmark.Name,StringComparer.Ordinal).ToArray();var names="";
-        if(named.Length>0){var entries=named.Select(v=>$"{PdfFile.Unicode(v.Bookmark.Name)} {file.Add("<< /D "+Destination(v.Document,v.Bookmark.Destination)+" >>")} 0 R");var tree=file.Add("<< /Names ["+string.Join(' ',entries)+"] >>");names=$" /Dests {tree} 0 R";}
+        var named=documents.SelectMany(d=>d.Value.Bookmarks.Select(b=>(Document:d.Key,Bookmark:b,Name:Name(d.Key,b.Name)))).OrderBy(x=>x.Name,StringComparer.Ordinal).ToArray();var names="";
+        if(named.Length>0){var entries=named.Select(v=>$"{PdfFile.Unicode(v.Name)} {file.Add("<< /D "+Destination(v.Document,v.Bookmark.Destination)+" >>")} 0 R");var tree=file.Add("<< /Names ["+string.Join(' ',entries)+"] >>");names=$" /Dests {tree} 0 R";}
         var roots=documents.SelectMany(d=>d.Value.Outlines.Select(n=>(Document:d.Key,Node:n))).ToArray();if(roots.Length==0)return(names,"");var root=file.Reserve();
         int Visible(IEnumerable<OfdOutline> nodes)=>nodes.Sum(n=>1+(n.Expanded?Visible(n.Children):0));
         (int First,int Last) Nodes((int Document,OfdOutline Node)[] nodes,int parent)
