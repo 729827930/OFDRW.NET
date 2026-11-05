@@ -1,6 +1,6 @@
 # 当前能力与明确缺口
 
-当前产品：225显式简单整形GPOS单字形定位；[范围](../GPOS-SINGLE-POSITION.md)、[验证](../verification/increment-225-single-position.json)。1654全套、5专项通过；30组FontTools/HarfBuzz一致。
+当前产品：225显式简单整形GPOS单字形定位，产品提交 `b7d372cc2d4d2300b328ced5030b987ba86a1b9d`；[完成记录](../verification/increment-225-completion.json)；[范围](../GPOS-SINGLE-POSITION.md)、[验证](../verification/increment-225-single-position.json)。1654全套、5专项通过；30组FontTools/HarfBuzz一致。
 14上游模块：0完整、9部分、5待做。570主Java源码映射：0完整、212部分、358待做。**这些不是功能数量或完成率**，不能据此估计“还差百分之几”。源码清单以固定上游完整清单为分母；未开始模块不能漏计。
 
 ## 仓库结构
