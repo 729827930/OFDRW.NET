@@ -6,6 +6,9 @@ namespace Ofdrw.Packaging;
 
 public sealed record PackageLimits
 {
+    /// <summary>Explicit legacy ZIP name interpretation. No auto-detection; UTF8-flagged names retain UTF8.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public PackageEntryNameEncoding EntryNameEncoding {get;init;}
     public long MaxArchiveBytes { get; init; } = 100 * 1024 * 1024;
     public long MaxEntryBytes { get; init; } = 64 * 1024 * 1024;
     public long MaxTotalUncompressedBytes { get; init; } = 256 * 1024 * 1024;
@@ -15,6 +18,7 @@ public sealed record PackageLimits
 
     internal void Validate()
     {
+        if(!Enum.IsDefined(EntryNameEncoding))throw new ArgumentOutOfRangeException(nameof(EntryNameEncoding));
         if (MaxArchiveBytes <= 0 || MaxEntryBytes <= 0 || MaxTotalUncompressedBytes <= 0 || MaxEntries <= 0 || MaxXmlCharacters <= 0 || MaxXmlDepth <= 0)
             throw new ArgumentOutOfRangeException(nameof(PackageLimits), "All package limits must be positive.");
     }
@@ -27,14 +31,16 @@ public sealed partial class OfdPackage : IDisposable
     private readonly MemoryStream source;
     private readonly Dictionary<string, ZipArchiveEntry> entries = new(StringComparer.Ordinal);
     private readonly PackageLimits limits;
+    private readonly ZipEntryNames entryNames;
     private bool disposed;
 
     private OfdPackage(MemoryStream source, PackageLimits limits)
     {
         this.limits = limits;
         this.source = source;
-        ZipDirectoryGuard.Validate(source, limits.MaxEntries);
-        archive = new ZipArchive(source, ZipArchiveMode.Read, leaveOpen: false);
+        entryNames=new(limits.EntryNameEncoding);
+        ZipDirectoryGuard.Validate(source, limits.MaxEntries,entryNames);
+        archive = entryNames.ArchiveEncoding is{}encoding?new ZipArchive(source,ZipArchiveMode.Read,leaveOpen:false,entryNameEncoding:encoding):new ZipArchive(source, ZipArchiveMode.Read, leaveOpen: false);
         try
         {
             if (archive.Entries.Count > limits.MaxEntries) throw new InvalidDataException("ZIP entry count limit exceeded.");

@@ -1,0 +1,57 @@
+{
+  "archives": [
+    {
+      "label": "csharp",
+      "sourceSHA256": "9b8a84699aa78fa873a97e42bfcd1290c49c1730ceb5db1e00d493f29468a6b9",
+      "parts": 12,
+      "uncompressedBytes": 121027,
+      "allPayloadSHA256Matched": true,
+      "nonAsciiOutputEfs": true
+    },
+    {
+      "label": "python",
+      "sourceSHA256": "6ca6b3fcbc320a3a293793814a79ecb42fd4b3b8baede50548374ed4d04547c4",
+      "parts": 12,
+      "uncompressedBytes": 121027,
+      "allPayloadSHA256Matched": true,
+      "nonAsciiOutputEfs": true
+    },
+    {
+      "label": "mixed",
+      "sourceSHA256": "061830720e17ea8c7a94ab52a86474fb742b6f2138c5f975a9f73e6b79a82fa2",
+      "parts": 12,
+      "uncompressedBytes": 121027,
+      "allPayloadSHA256Matched": true,
+      "nonAsciiOutputEfs": true
+    }
+  ],
+  "pairs": [
+    {
+      "label": "Chinese GBK normalized edited page1 native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "Chinese GBK normalized edited page1 cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "Chinese GBK normalized edited page2 native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "Chinese GBK normalized edited page2 cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "defaultCliJsonContractBytesMatched": true,
+  "functionalPassed": true,
+  "scope": "Explicit unflagged two-byte GBK/CP936 path import, EFS UTF8 precedence, whole payload integrity and guarded unsigned unrestricted UTF8 repack. Not auto detection, arbitrary ZIP/OFD validation, cryptographic verification, extraction, broad encoding or platform parity. Old strict visual failures inherited unchanged."
+}

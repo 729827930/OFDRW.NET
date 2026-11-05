@@ -109,6 +109,7 @@ tests=tests.Concat(JpegAnnotationTests.Cases).ToArray();
 tests=tests.Concat(RasterAnnotationTests.Cases).ToArray();
 tests=tests.Concat(PathAppearanceTests.Cases).ToArray();
 tests=tests.Concat(ExifOrientationTests.Cases).ToArray();
+tests=tests.Concat(LegacyZipNamesTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
 tests=tests.Concat(SvgContextTests.Cases).ToArray();

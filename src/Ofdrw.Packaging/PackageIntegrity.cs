@@ -110,7 +110,7 @@ public sealed partial class OfdPackage
                 BinaryPrimitives.ReadUInt16LittleEndian(header[34..]) != 0)
                 throw new NotSupportedException("Package payload reads do not support ZIP64/multidisk entries.");
             if (recordLength > end - position || entry.Crc32 != crc || entry.Length != uncompressed || entry.CompressedLength != compressed ||
-                !string.Equals(Encoding.UTF8.GetString(bytes.Slice(position + 46, nameLength)), entry.FullName, StringComparison.Ordinal))
+                !string.Equals(entryNames.Decode(bytes.Slice(position + 46, nameLength),BinaryPrimitives.ReadUInt16LittleEndian(header[8..])), entry.FullName, StringComparison.Ordinal))
                 throw new InvalidDataException("ZIP entry metadata/order mismatch.");
             positions.Add(entry, position); position += recordLength;
         }
@@ -153,6 +153,7 @@ public sealed partial class OfdPackage
             if (offset > directory || compressed > directory - offset || localName != nameLength ||
                 !bytes.Slice(local + 30, localName).SequenceEqual(bytes.Slice(position + 46, nameLength)))
                 throw new InvalidDataException("ZIP local name or compressed extent mismatch.");
+            entryNames.ValidateExtra(bytes.Slice(local+30+localName,extra));
             if ((flags & 8) == 0 && (BinaryPrimitives.ReadUInt32LittleEndian(localHeader[14..]) != crc ||
                 BinaryPrimitives.ReadUInt32LittleEndian(localHeader[18..]) != compressed ||
                 BinaryPrimitives.ReadUInt32LittleEndian(localHeader[22..]) != uncompressed))

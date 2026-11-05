@@ -5,7 +5,7 @@ namespace Ofdrw.Packaging;
 /// <summary>Checks classic ZIP directory structure and entry count before ZipArchive allocates entry objects.</summary>
 internal static class ZipDirectoryGuard
 {
-    public static void Validate(MemoryStream stream, int maxEntries)
+    public static void Validate(MemoryStream stream, int maxEntries,ZipEntryNames? names=null)
     {
         var bytes = stream.GetBuffer().AsSpan(0, checked((int)stream.Length));
         var end = -1;
@@ -40,6 +40,12 @@ internal static class ZipDirectoryGuard
                 throw new InvalidDataException("Invalid ZIP central directory entry.");
             var recordLength = 46 + U16(bytes, position + 28) + U16(bytes, position + 30) + U16(bytes, position + 32);
             if (recordLength > end - position) throw new InvalidDataException("Truncated ZIP central directory entry.");
+            if(names is not null&&names.ArchiveEncoding is not null)
+            {
+                var nameLength=U16(bytes,position+28);
+                _=names.Decode(bytes.Slice(position+46,nameLength),U16(bytes,position+8));
+                names.ValidateExtra(bytes.Slice(position+46+nameLength,U16(bytes,position+30)));
+            }
             position += recordLength;
         }
         if (count != declaredCount) throw new InvalidDataException("ZIP central directory entry count mismatch.");

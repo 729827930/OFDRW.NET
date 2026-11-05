@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment194: explicit legacy Chinese ZIP names
+
+新增GBK未标记文件名读取与受保护UTF8重包完整流程，EFS始终UTF8；中央/局部名称一致性、路径碰撞、7075拒绝和原载荷预算保留。真实中文模板/字体/图片/附件、Python独立ZIP、编辑页序合并与Native/Cairo控制通过；默认API/JSON保持。旧失败、签名和平台未验边界不变。见[LEGACY-ZIP-NAMES.md](LEGACY-ZIP-NAMES.md)。
+
 ## Increment193: explicit JPEG EXIF orientation import
 
 Bounded singleIFD0 direction1..8 import is opt-in; non1 pixels are permuted into PNG, final dimensions drive placement. Default拒绝、原JPEG解码算术、no-op字节及旧API/JSON保持。双端序/资源预算/中文模板/editmerge及发布CLI已实测；Pillow严格gray9/max1、旧color3/max1和后置APP1尺寸失败保留，专门probe仍exit1。见[JPEG-EXIF-ORIENTATION.md](JPEG-EXIF-ORIENTATION.md)。未新增模块完整等价或全视觉验收声明。
