@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+238产品提交 `64a50d7f6bce1d2dcd5623d65eac4077a3d3e40a`；[追加交付记录](docs/verification/increment-238-completion.json)含27发布文件原字节复现、26产品文件Git回读及5项提交后新旧CLI字节检查。8个本轮关闭临时目录已守卫回收；非冷启动/跨平台或全库视觉验收。
+
 **当前238单对象图片保留蒙版：显式PreserveBinary更新PNG/JPEG并保留原二值PNG蒙版；默认拒绝保持，尺寸严格相同，失败计费且不改变已接受快照。6专项、1734全套、23发布检查通过；独立31CLI、10PDF页、12同后端零差及Pillow/PDF原始RGBA流一致。旧233独立28CLI/10PDF页/12零差重跑通过。不是软蒙版、替代图编辑、脱敏或完整模块等价。** [范围](docs/MASKED-IMAGE-REPLACEMENT.md) · [证据](docs/verification/increment-238-masked-image-replacement.json) · [样例](samples/documents/masked-image-replacement/README.md)。
 
 237产品提交 `7d042d9add7975a5196192ee16327b28c06ef5f5`；[追加交付记录](docs/verification/increment-237-completion.json)含27发布文件字节复现、29产品文件Git回读及5项提交后新旧CLI字节检查。本轮9个关闭临时目录守卫回收；不是冷启动/跨平台或全模块验收。
