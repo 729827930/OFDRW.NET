@@ -30,7 +30,8 @@ public sealed class PathAnnotation : AnnotationAppearance
     public override Box? Viewport=>Rectangle.Viewport;
     public override bool AppearanceVisible=>Rectangle.AppearanceVisible;
     public override string AnnotationType=>"Path";
-    public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform)=>Reframe(id,graphicId,boundary,viewport,appearanceVisible);
+    public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform)
+    {_=UniformPageScale(pageTransform);return Reframe(id,graphicId,boundary,viewport,appearanceVisible);}
     public override XElement ToXml()=>new(xml);
     public override PathAnnotation WithLastModificationDate(DateOnly date)
     {var copy=ToXml();copy.SetAttributeValue("LastModDate",date.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture));return new(copy,Rectangle with{LastModificationDate=date});}
@@ -51,7 +52,7 @@ public sealed class PathAnnotation : AnnotationAppearance
             new XAttribute("Visible",XmlConvert.ToString(rectangle.Visible)),new XAttribute("ReadOnly",XmlConvert.ToString(rectangle.ReadOnly)),
             rectangle.Remark is null?null:OfdXml.Element("Remark",rectangle.Remark),OfdXml.Element("Appearance",new XAttribute("Boundary",b),p)),rectangle);
     }
-    /// <summary>Creates a fresh rectangle instance under a whole-page quarter-turn/translation.
+    /// <summary>Creates a fresh rectangle instance under a whole-page uniform scale/quarter-turn/translation.
     /// Preserves original metadata and wire color/object alpha; viewport is page-world mm, separate from the full Boundary.</summary>
     public PathAnnotation Reframe(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible)
     {

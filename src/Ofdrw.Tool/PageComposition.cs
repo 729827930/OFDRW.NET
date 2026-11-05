@@ -108,7 +108,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
     private static (Box Boundary,Box? Viewport,bool AppearanceVisible) MapAnnotation(AnnotationAppearance annotation,PagePiece piece)
     {
         var original=annotation;var matrix=piece.Transform;
-        if(!(matrix.B==0&&matrix.C==0&&Math.Abs(matrix.A)==1&&Math.Abs(matrix.D)==1||matrix.A==0&&matrix.D==0&&Math.Abs(matrix.B)==1&&Math.Abs(matrix.C)==1))throw new NotSupportedException("Rectangle annotation page transforms require quarter-turns and translations.");
+        var scale=Math.Max(Math.Abs(matrix.A),Math.Abs(matrix.B));
+        if(!double.IsFinite(scale)||scale<.001||scale>1000||!(matrix.B==0&&matrix.C==0&&Math.Abs(matrix.A)==scale&&Math.Abs(matrix.D)==scale||matrix.A==0&&matrix.D==0&&Math.Abs(matrix.B)==scale&&Math.Abs(matrix.C)==scale))throw new NotSupportedException("Annotation page transforms require bounded uniform axis-preserving scale.");
         Box Exact(Box box)
         {if(matrix==AffineMatrix.Identity)return box;var mapped=Map(box,matrix);return new(mapped.X,mapped.Y,Math.Abs(matrix.A)*box.Width+Math.Abs(matrix.C)*box.Height,Math.Abs(matrix.B)*box.Width+Math.Abs(matrix.D)*box.Height);}
         var boundary=Exact(original.Boundary);Box? clip=original.Viewport is{}v?Exact(v):null;var visible=original.AppearanceVisible;
@@ -118,6 +119,11 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             var x=Math.Max(old.X,viewport.X);var y=Math.Max(old.Y,viewport.Y);var right=Math.Min(old.X+old.Width,viewport.X+viewport.Width);var bottom=Math.Min(old.Y+old.Height,viewport.Y+viewport.Height);
             if(right<=x||bottom<=y){visible=false;clip=null;break;}clip=new(x,y,right-x,bottom-y);
         }
+        // Every annotation drawing is already clipped to its full Boundary by
+        // the renderers. After scaling, do not add a second equivalent viewport
+        // (PDF represents it as a soft mask, which can quantize glyph coverage).
+        // Preserve legacy unit-transform output and all genuinely smaller clips.
+        if(scale!=1&&clip is{}full&&full.X<=boundary.X&&full.Y<=boundary.Y&&full.X+full.Width>=boundary.X+boundary.Width&&full.Y+full.Height>=boundary.Y+boundary.Height)clip=null;
         return (boundary,clip,visible);
     }
     internal void ValidateAnnotations(MergeLimits limits)

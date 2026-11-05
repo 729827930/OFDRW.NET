@@ -85,15 +85,21 @@ public sealed class PathAppearanceAnnotation : AnnotationAppearance
     public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix m)
     {
         id.Validate();graphicId.Validate();if(id==graphicId)throw new InvalidDataException("Annotation IDs collide.");
-        if(!new[]{m.A,m.B,m.C,m.D}.All(v=>v is -1 or 0 or 1)||m.A*m.A+m.B*m.B!=1||m.C*m.C+m.D*m.D!=1||m.A*m.C+m.B*m.D!=0||!double.IsFinite(m.E)||!double.IsFinite(m.F)||Math.Abs(m.E)>1e6||Math.Abs(m.F)>1e6)throw new NotSupportedException("Path annotation reframing supports axis-preserving unit transforms and bounded translations only.");
+        var scale=UniformPageScale(m);if(Math.Abs(m.E)>1e6||Math.Abs(m.F)>1e6)throw new NotSupportedException("Path annotation translation exceeds bounds.");
         Frame(Metadata,boundary,viewport);
         Exact Origin(double a,double c,double translation)=>Exact.From(a)*Exact.From(Boundary.X)+Exact.From(c)*Exact.From(Boundary.Y)+Exact.From(translation)+Exact.From(Math.Min(a,0))*Exact.From(Boundary.Width)+Exact.From(Math.Min(c,0))*Exact.From(Boundary.Height);
-        if(!Origin(m.A,m.C,m.E).EqualsDouble(boundary.X)||!Origin(m.B,m.D,m.F).EqualsDouble(boundary.Y)||boundary.Width!=Math.Abs(m.A)*Boundary.Width+Math.Abs(m.C)*Boundary.Height||boundary.Height!=Math.Abs(m.B)*Boundary.Width+Math.Abs(m.D)*Boundary.Height)throw new NotSupportedException("Path annotation transformed full Boundary must be exactly representable.");
+        if(!Origin(m.A,m.C,m.E).EqualsDouble(boundary.X)||!Origin(m.B,m.D,m.F).EqualsDouble(boundary.Y)||!(Exact.From(Math.Abs(m.A))*Exact.From(Boundary.Width)+Exact.From(Math.Abs(m.C))*Exact.From(Boundary.Height)).EqualsDouble(boundary.Width)||!(Exact.From(Math.Abs(m.B))*Exact.From(Boundary.Width)+Exact.From(Math.Abs(m.D))*Exact.From(Boundary.Height)).EqualsDouble(boundary.Height))throw new NotSupportedException("Path annotation transformed full Boundary must be exactly representable.");
+        double Scaled(double value)
+        {
+            var result=value*scale;
+            if(!double.IsFinite(result)||!(Exact.From(value)*Exact.From(scale)).EqualsDouble(result))throw new NotSupportedException("Scaled annotation geometry must be exactly representable; no rounded path fallback.");return result;
+        }
         double Axis(double a,double c,double x,double y)
         {
-            if(a==1)return x;if(c==1)return y;var extent=a==-1?Boundary.Width:Boundary.Height;var value=a==-1?x:y;var result=extent-value;
-            if(!(Exact.From(extent)-Exact.From(value)).EqualsDouble(result))throw new NotSupportedException("Flipped annotation local coordinate is not exactly representable; original geometry is retained by refusal.");return result;
+            var value=a!=0?x:y;if(a>0||c>0)return Scaled(value);
+            var extent=a<0?Boundary.Width:Boundary.Height;var result=Scaled(extent)-Scaled(value);
+            if(!((Exact.From(extent)-Exact.From(value))*Exact.From(scale)).EqualsDouble(result))throw new NotSupportedException("Flipped annotation local coordinate is not exactly representable; original geometry is retained by refusal.");return result;
         }
-        var commands=geometry.Commands.Select(c=>new PathCommand(c.Operator,c.Operands.Chunk(2).SelectMany(v=>new[]{Axis(m.A,m.C,v[0],v[1]),Axis(m.B,m.D,v[0],v[1])}).ToArray()));var data=new PathData(commands);var raw=ToXml();raw.SetAttributeValue("ID",id);var a=raw.RequireElement("Appearance");a.SetAttributeValue("Boundary",boundary);var shape=a.RequireElement("PathObject");shape.SetAttributeValue("ID",graphicId);shape.SetAttributeValue("Boundary",new Box(0,0,boundary.Width,boundary.Height));shape.RequireElement("AbbreviatedData").Value=data.ToString();shape.Element(OfdXml.Namespace+"Clips")?.Remove();if(PathAnnotation.ViewportClip(boundary,viewport)is{}clip)shape.Add(clip.ToXml());if(!appearanceVisible||shape.Attribute("Visible")!=null)shape.SetAttributeValue("Visible",XmlConvert.ToString(appearanceVisible));data=Geometry(shape,boundary);return new PathAppearanceAnnotation(raw,Metadata,boundary,viewport,appearanceVisible,data);
+        var commands=geometry.Commands.Select(c=>new PathCommand(c.Operator,c.Operands.Chunk(2).SelectMany(v=>new[]{Axis(m.A,m.C,v[0],v[1]),Axis(m.B,m.D,v[0],v[1])}).ToArray()));var data=new PathData(commands);var raw=ToXml();raw.SetAttributeValue("ID",id);var a=raw.RequireElement("Appearance");a.SetAttributeValue("Boundary",boundary);var shape=a.RequireElement("PathObject");shape.SetAttributeValue("ID",graphicId);shape.SetAttributeValue("Boundary",new Box(0,0,boundary.Width,boundary.Height));shape.RequireElement("AbbreviatedData").Value=data.ToString();if(scale!=1&&Bool(shape,"Stroke",true))shape.SetAttributeValue("LineWidth",OfdXml.Number(Scaled(Number(shape,"LineWidth",.353))));shape.Element(OfdXml.Namespace+"Clips")?.Remove();if(PathAnnotation.ViewportClip(boundary,viewport)is{}clip)shape.Add(clip.ToXml());if(!appearanceVisible||shape.Attribute("Visible")!=null)shape.SetAttributeValue("Visible",XmlConvert.ToString(appearanceVisible));data=Geometry(shape,boundary);return new PathAppearanceAnnotation(raw,Metadata,boundary,viewport,appearanceVisible,data);
     }
 }

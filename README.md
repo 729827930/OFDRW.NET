@@ -1,5 +1,7 @@
 最新225：[GPOS单字形定位](docs/GPOS-SINGLE-POSITION.md)，完整移植仍未完成，以交接入口为准。
 
+最新228：[批注纸幅适配](docs/ANNOTATION-PAGE-FIT.md)。现有注释与正文等比缩放，修复新冗余裁剪视觉差异；以[最新交接](HANDOFF.md)为当前状态，以下旧批次摘要为历史记录。
+
 最新227：[带内部链接的静态SVG导出](docs/SVG-OBJECT-LINK-OMISSION.md)已接入独立显式选项；功能/30项同后端控制通过，旧失败保持，以最新交接为准。
 
 此前226：[页面等比适配纸张](docs/PAGE-FIT.md)已接入编辑API/CLI；严格视觉11通过/1保留失败，详见最新交接。

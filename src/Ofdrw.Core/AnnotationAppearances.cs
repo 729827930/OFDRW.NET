@@ -17,6 +17,22 @@ public abstract class AnnotationAppearance
 {
     public AnnotationMetadata Metadata { get; }
     protected AnnotationAppearance(AnnotationMetadata metadata){metadata.Validate();Metadata=metadata;}
+    // Equal nonzero axis lengths only: shear/arbitrary rotation/nonuniform scale
+    // would require a different appearance representation and hit/clip semantics.
+    protected static double UniformPageScale(AffineMatrix m)
+    {
+        var scale=Math.Max(Math.Abs(m.A),Math.Abs(m.B));
+        if(!double.IsFinite(scale)||scale<.001||scale>1000||!double.IsFinite(m.E)||!double.IsFinite(m.F)||
+           !(m.B==0&&m.C==0&&Math.Abs(m.A)==scale&&Math.Abs(m.D)==scale||m.A==0&&m.D==0&&Math.Abs(m.B)==scale&&Math.Abs(m.C)==scale))
+            throw new NotSupportedException("Annotation page transform requires a bounded uniform axis-preserving scale.");
+        return scale;
+    }
+    protected static (double Scale,int Angle) PageScaleAndRotation(AffineMatrix m)
+    {
+        var s=UniformPageScale(m);
+        var angle=(m.A/s,m.B/s,m.C/s,m.D/s)switch{(1,0,0,1)=>0,(0,1,-1,0)=>90,(-1,0,0,-1)=>180,(0,-1,1,0)=>270,_=>throw new NotSupportedException("This annotation does not support page reflection.")};
+        return(s,angle);
+    }
     public abstract OfdId Id { get; }
     public abstract OfdId GraphicId { get; }
     public abstract Box Boundary { get; }
@@ -73,7 +89,7 @@ public sealed class ImageAnnotation : AnnotationAppearance
     {var copy=ToXml();copy.SetAttributeValue("LastModDate",date.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture));return new(copy,Image with{LastModificationDate=date});}
     public override AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix matrix)
     {
-        var rotation=(matrix.A,matrix.B,matrix.C,matrix.D)switch{(1,0,0,1)=>0,(0,1,-1,0)=>90,(-1,0,0,-1)=>180,(0,-1,1,0)=>270,_=>throw new NotSupportedException("Image annotation page transforms require quarter-turns and translations.")};
+        var (_,rotation)=PageScaleAndRotation(matrix);
         var definition=Image with{Boundary=boundary,Viewport=viewport,AppearanceVisible=appearanceVisible,Rotation=(Image.Rotation+rotation)%360};
         var created=Create(id,graphicId,ResourceId,definition).ToXml();var original=ToXml();original.SetAttributeValue("ID",id);original.RequireElement("Appearance").ReplaceWith(created.RequireElement("Appearance"));return new ImageAnnotation(original,definition);
     }

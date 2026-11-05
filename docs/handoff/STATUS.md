@@ -1,8 +1,10 @@
 # 当前能力与明确缺口
 
+当前产品：228批注随纸幅等比缩放：现有矩形、图片/文字Watermark、实色Path/Highlight及透明分组与正文一起变换。修复冗余裁剪导致的新视觉差异；62CLI、22PDF页、33同后端零差通过，初始12项失败保留。非任意注释或完整Java等价。 [范围](../ANNOTATION-PAGE-FIT.md)、[证据](../verification/increment-228-annotation-fit.json)。
+
 227产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](../verification/increment-227-completion.json)记录27发布文件同提交/SDK/Linux字节复现、27文件Git回读、4次样例字节回归及6个本轮临时目录守卫回收。
 
-当前产品：227静态SVG对象链接显式省略：已验证的正文/PageBlock/重复模板内部CLICK链接可生成同样外观，并记录省略数量；书签省略仍是单独选项。1668全套、7专项、23发布检查、58CLI、20PDF页及30同后端零差通过。不是交互SVG，未知/外部动作仍拒绝。 [范围](../SVG-OBJECT-LINK-OMISSION.md)、[证据](../verification/increment-227-svg-object-links.json)。
+此前227产品：227静态SVG对象链接显式省略：已验证的正文/PageBlock/重复模板内部CLICK链接可生成同样外观，并记录省略数量；书签省略仍是单独选项。1668全套、7专项、23发布检查、58CLI、20PDF页及30同后端零差通过。不是交互SVG，未知/外部动作仍拒绝。 [范围](../SVG-OBJECT-LINK-OMISSION.md)、[证据](../verification/increment-227-svg-object-links.json)。
 
 此前226产品提交 `efe42f6e6caec4c250d438f0e81fbd401b2c207c`（[完成记录](../verification/increment-226-completion.json)）：226页面等比适配纸张：FitPage/fit-page使文字、图片、描边、模板及导航一起缩放居中，旧裁剪视口保持。1661最终全套、7专项、23发布检查、36CLI和20PDF页通过；12同后端零差控制中11通过，RSVG裁剪145通道/max2仍失败，独立纯SVG复现同一带符号差值。非单位注释/显式Region变换仍拒绝，不是完整Java等价。 [范围](../PAGE-FIT.md)、[证据](../verification/increment-226-page-fit.json)。
 

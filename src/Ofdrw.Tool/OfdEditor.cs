@@ -107,7 +107,8 @@ public sealed partial class OfdEditor
     /// <summary>Fit the current physical page uniformly and centrally to a new paper
     /// box in millimetres. Source viewports remain clips, never redaction. Optional
     /// area boxes and navigation coordinates transform; numeric zoom is retained.
-    /// Existing annotation and explicit link-region transform restrictions apply.</summary>
+    /// Supported annotation appearances scale with content; exact path/pen limits and
+    /// explicit link-region transform restrictions still apply.</summary>
     public OfdEditor FitPage(int number,Box target)
     {
         var index=Index(number);var value=Composition(pages[index]).Fit(target);

@@ -1,0 +1,1436 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-actual.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-actual-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-actual-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-control-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/source-control-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-actual.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "1",
+        "400",
+        "320",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-actual-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-actual-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "1",
+        "400",
+        "320",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-actual.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "1",
+        "70",
+        "60",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-actual-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "2",
+        "100",
+        "80",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-actual-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "1",
+        "70",
+        "60",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "2",
+        "100",
+        "80",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/crop-control-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-actual.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-actual.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-actual.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-control.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/duplicate-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "1",
+        "400",
+        "320",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-3.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-4.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-actual-5.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "1",
+        "400",
+        "320",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-1.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-2.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-3.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-4.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/merged-control-5.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/fitted.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/no-consent.pdf"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/lossy.json",
+        "/tmp/ofdrw-annotation-fit-228-fixed-independent/lossy.ofd",
+        "/tmp/ofdrw-annotation-fit-228-fixed-target/assets/annotation-fit/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Path annotation transformed full Boundary must be exactly representable.\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source/1",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/1",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/1",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/1",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/2",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/2",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "fitted/2",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/1",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/1",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/1",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/2",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/2",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop/2",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pdfPages": 22,
+  "geometryChecks": 10,
+  "wholeLibraryVisualPassed": false,
+  "round": 228,
+  "scope": "Bounded uniform page fit of existing supported annotation appearances; NOT arbitrary annotation/Java module parity",
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1674",
+    "failures": "0",
+    "time": "74.279024"
+  },
+  "targetedTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "4.520668"
+  },
+  "ordinaryPublishedChecks": {
+    "count": 23,
+    "passed": true
+  },
+  "initialStrictResult": {
+    "passed": false,
+    "exit": 1,
+    "pairs": [
+      {
+        "label": "source/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "RSVG",
+        "differentChannels": 198,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "Cairo",
+        "differentChannels": 572,
+        "maxChannelError": 130,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "RSVG",
+        "differentChannels": 204,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "Cairo",
+        "differentChannels": 802,
+        "maxChannelError": 126,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "RSVG",
+        "differentChannels": 83,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Cairo",
+        "differentChannels": 109,
+        "maxChannelError": 48,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "RSVG",
+        "differentChannels": 198,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Cairo",
+        "differentChannels": 572,
+        "maxChannelError": 130,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "RSVG",
+        "differentChannels": 204,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Cairo",
+        "differentChannels": 802,
+        "maxChannelError": 126,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "RSVG",
+        "differentChannels": 204,
+        "maxChannelError": 1,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Cairo",
+        "differentChannels": 802,
+        "maxChannelError": 126,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "calls": 62,
+    "pdfPages": 22
+  },
+  "finalStrictExit": 0,
+  "maskIsolation": {
+    "changedOnly": "Removed two Clip3 gs applications for already Boundary-contained page clip in isolated PDF",
+    "differentChannels": 0,
+    "maxChannelError": 0,
+    "scope": "Independent control only; not yet product fix"
+  },
+  "rootCause": "Nonunit page composition added redundant full-frame viewport clips. PDF soft-mask and SVG repeated clip coverage produced strict pixel differences. Remove only when viewport provably contains entire already-clipped annotation Boundary; retain unit-transform bytes and all smaller clips.",
+  "review": {
+    "kind": "Main-session source review and independent XML/pypdf/Pillow/librsvg/Cairo checks; no second AI reviewer",
+    "checked": [
+      "Default/unit transform behavior retained; no new annotation kinds",
+      "Finite bounded equal-axis transforms only; image/text reflection refusal retained",
+      "Path full frame, scaled coordinates and stroked pen require exact binary64 representation; revalidate control hull",
+      "Scale text size baseline DeltaX, image CTM, raw alpha/color and transparent groups correctly",
+      "Contained viewport removal safe because Native/PDF/SVG already clip to annotation Boundary; smaller viewport test remains",
+      "Invalid operations refuse before edit cost/state commit; NoZoom/NoRotate, visibility and output budgets retained",
+      "Existing PageFit rectangle-refusal test updated to still-refused out-of-range annotation frame; original226 frozen evidence unchanged"
+    ]
+  },
+  "testHistory": [
+    {
+      "path": "/tmp/ofdrw-annotation-fit-228-acceptance/tests.xml",
+      "suite": {
+        "name": "Ofdrw.Foundation",
+        "tests": "1674",
+        "failures": "0",
+        "time": "77.561746"
+      }
+    },
+    {
+      "path": "/tmp/ofdrw-annotation-fit-228-final-acceptance/tests.xml",
+      "suite": {
+        "name": "Ofdrw.Foundation",
+        "tests": "1674",
+        "failures": "0",
+        "time": "77.467683"
+      }
+    },
+    {
+      "path": "/tmp/ofdrw-annotation-fit-228-verified-acceptance/tests.xml",
+      "suite": {
+        "name": "Ofdrw.Foundation",
+        "tests": "1674",
+        "failures": "0",
+        "time": "74.279024"
+      }
+    }
+  ],
+  "testHistoryReason": "Initial full run; rerun after exact full-frame guard; final rerun after confirmed redundant-clip fix and assertions. Independent final run uses post-fix product before only XML-doc comment/test assertions changed.",
+  "initialIntegration": {
+    "exit": 2,
+    "message": "No tests match the requested declaring type.\n",
+    "resolution": "New class was compiled but omitted from standalone suite registration; registered then actual6 tests ran. No zero-test pass claimed."
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "sdk": "10.0.403",
+    "certificateGeneration": false,
+    "cliHome": "/tmp/ofdrw-dotnet-home",
+    "references": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0",
+      "librsvg": "2.60.0",
+      "Cairo": "1.18.4",
+      "Poppler": "25.03.0"
+    }
+  },
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "paths": [
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java"
+    ],
+    "scope": "Static Appearance Boundary/PageBlock representation and NoZoom/NoRotate defaults inspected; FitPage is explicit .NET adaptation, no Java runtime parity claim"
+  },
+  "inheritedNotRerun": [
+    "226 RSVG145/max2 plus prior strict image/font/visual failures",
+    "Cold-clone EROFS; blocked HTML browser; Actions denied/CI unknown",
+    "Windows/macOS/GUI/PDFUA/broad interoperability; NOT_VERIFIED not cryptographic signature"
+  ],
+  "budget": {
+    "initialFree": {
+      "persistent": 15449993216,
+      "temporary": 9417117696
+    },
+    "commit": "6349a4cbbce09552963094440f09e685f856a225",
+    "reserve": 134217728,
+    "persistentAdditionalBudget": 33554432,
+    "temporaryPeakBudget": 536870912,
+    "scope": "Uniformly scale existing supported annotation appearances with page fit; no new annotation types"
+  },
+  "files": [
+    {
+      "path": "samples/documents/annotation-fit/README.md",
+      "bytes": 1406,
+      "sha256": "f70c8d19ac3509034485d8b2dd598ae5c4ae9ffacc143d285e2c2cab7e4ce4f4"
+    },
+    {
+      "path": "samples/documents/annotation-fit/control.ofd",
+      "bytes": 101246,
+      "sha256": "9e7746d5a8d4ef805222d94021281aa0e08f9ca65f74d4191dd8d36f54f1f33e"
+    },
+    {
+      "path": "samples/documents/annotation-fit/fitted.ofd",
+      "bytes": 100389,
+      "sha256": "4a1dae74181c5e2364567f35408ac8a2f9cb193d6f0da87fe9e7884fd3ad4071"
+    },
+    {
+      "path": "samples/documents/annotation-fit/fitted.pdf",
+      "bytes": 31290,
+      "sha256": "d7e8345b60e6ccda87ce31d9824f3d7d91f29dbcff832bf9cd9560b22ee8b6bc"
+    },
+    {
+      "path": "samples/documents/annotation-fit/fitted.svg",
+      "bytes": 12049,
+      "sha256": "6a611d1605269492bfe3e78695b87f845f8dd29f71f2c315f0f83c25bfe1345b"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-actual.svg",
+      "bytes": 13447,
+      "sha256": "2b1295fdc6a05f90c74a317c20c990d41bf19010d14af03439a8b0a5e760d156"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-cairo.png",
+      "bytes": 7018,
+      "sha256": "1a8b3e48fedfe0012a2db063a71682c256c4b948caa2070e9c0bb33ccf526da7"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-control-cairo.png",
+      "bytes": 7041,
+      "sha256": "ef0e745d83de81affae7cd056425ab175ba89b366da6c4a0c01417b8db80d64f"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-control.pdf",
+      "bytes": 31266,
+      "sha256": "b16f76f35eba60bcdaf9a0c3ad2a5b718d301520312ea2b1bd81a1fbeef3ec78"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-control.svg",
+      "bytes": 12044,
+      "sha256": "4bea01fe7f22d4994b4be0c40a16fc7c93329a9106ffb807dc62020fa9842729"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-fitted.ofd",
+      "bytes": 100649,
+      "sha256": "3d16b745acf37b0c99c231d8d2ef3a41115e0dafbbf22c3b62e8202ee2bc8733"
+    },
+    {
+      "path": "samples/documents/annotation-fit/initial-fitted.pdf",
+      "bytes": 36071,
+      "sha256": "99792dffd67f519f88ca26edeb12edfe4222346b7ec1cba1c3976bff683864d0"
+    },
+    {
+      "path": "samples/documents/annotation-fit/isolated-no-text-mask.pdf",
+      "bytes": 17681,
+      "sha256": "37cc5f894b0245eae6e7e9b6e0f8c65d607dc7e006fb08438c2b73d6d5d7a3d8"
+    },
+    {
+      "path": "samples/documents/annotation-fit/preview.png",
+      "bytes": 9422,
+      "sha256": "972fdb7250584a3b57af240d7fcf002cfe8ef3a030b092007e464b5da0bd4e2e"
+    },
+    {
+      "path": "samples/documents/annotation-fit/source.ofd",
+      "bytes": 100469,
+      "sha256": "dc271a4da9d240dec42e5da143d41bcec907439984d1b7faddefb3dae57ba762"
+    }
+  ]
+}
