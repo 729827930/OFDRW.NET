@@ -17,6 +17,11 @@ public sealed partial class OfdReader
     {
         EnsureOpen();ArgumentNullException.ThrowIfNull(definition);definition.Validate();return ValidateAnnotationText(definition,null,GetResources(documentIndex));
     }
+    private void ValidateAnnotationTextAppearance(AnnotationAppearance annotation,ResourceCatalog catalog)
+    {
+        if(annotation is TextAnnotation single)_=ValidateAnnotationText(single.Text,single.Advances,catalog);
+        else if(annotation is MultiCodeTextAnnotation multi)foreach(var code in multi.Codes)_=ValidateAnnotationText(code.Text,code.Advances,catalog);
+    }
     private IReadOnlyList<double> ValidateAnnotationText(TextAnnotationDefinition definition,IReadOnlyList<double>? explicitSteps,ResourceCatalog catalog)
     {
         resourceBudget.Visit(1);TextWork(definition.Text.Length+1);

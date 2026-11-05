@@ -150,6 +150,7 @@ tests=tests.Concat(SvgContextTests.Cases).ToArray();
 tests=tests.Concat(IdentityMergeTests.Cases).ToArray();
 tests=tests.Concat(XmlCacheTests.Cases).ToArray();
 tests=tests.Concat(DraftDirectoryRemovalTests.Cases).ToArray();
+tests=tests.Concat(MultiCodeAnnotationTests.Cases).ToArray();
 tests=tests.Concat(XmlDirectoryFlushTests.Cases).ToArray();
 tests=tests.Concat(ShapedFlowTests.Cases).ToArray();
 tests=tests.Concat(ImageReplacementTests.Cases).ToArray();

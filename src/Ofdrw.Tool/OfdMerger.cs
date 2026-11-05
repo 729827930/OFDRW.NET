@@ -275,7 +275,7 @@ public static partial class OfdMerger
             if(input.Annotations.Count>limits.MaxAnnotationsPerPage||input.Annotations.Count>limits.MaxAnnotations-annotationCount)throw new InvalidDataException("Merge annotation instance budget exceeded.");
             var chars=input.Annotations.Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0));
             if(chars>limits.MaxAnnotationCharacters-annotationCharacters)throw new InvalidDataException("Merge annotation metadata budget exceeded.");
-            var text=input.Annotations.Select(GroupedAnnotation.Unwrap).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length);if(text>128*1024-annotationTextCharacters)throw new InvalidDataException("Merge annotation text character budget exceeded.");annotationTextCharacters+=text;
+            var text=input.Annotations.Sum(a=>(long)a.TextCharacterCount);if(text>128*1024-annotationTextCharacters)throw new InvalidDataException("Merge annotation text character budget exceeded.");annotationTextCharacters+=text;
             // Annotation appearance resources use document scope, independently of page overrides/layers.
             var catalog=c.Reader.GetResources(c.Index);var scope=CopyScope(c,catalog);var root=OfdXml.Element("PageAnnot");
             foreach(var annotation in input.Annotations)

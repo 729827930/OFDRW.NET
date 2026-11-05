@@ -20,7 +20,7 @@ internal static class TwentyThirdTests
         ("text source physical viewports survive overlay and contained crop without clamping bounds",Clip),
         ("annotation font scope ignores PageRes shadows and cross input merge rebinds both fonts",Merge),
         ("hidden text rejects missing corrupt or name only fonts and malformed cached aliases",Malformed),
-        ("plain text rejects unsupported XML shaping glyph mapping and excessive scalar gaps",Unsupported),
+        ("plain text admits bounded multiple codes and rejects unsupported XML shaping glyph mapping and excessive scalar gaps",Unsupported),
         ("annotation specific font count budget is enforced even after general body cache warmup",FontBudget),
         ("text fit output resource part node and cumulative input work failures are atomic",Atomic),
         ("merge and composition refuse repeated annotation output beyond fresh reader budgets",OutputClosure),
@@ -77,8 +77,11 @@ internal static class TwentyThirdTests
     }
     private static void Unsupported()
     {
-        using var s=Annotated();foreach(var edit in new Action<XElement>[] {t=>t.SetAttributeValue("HScale",1),t=>t.Add(new XElement(t.RequireElement("TextCode"))),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaY","0"),t=>t.Add(OfdXml.Element("CGTransform")),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaX","g 999999 1"),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaX","1"),t=>t.RequireElement("TextCode").Add(OfdXml.Element("nested")),t=>t.SetAttributeValue("Font",99999)})
+        using var s=Annotated();foreach(var edit in new Action<XElement>[] {t=>t.SetAttributeValue("HScale",1),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaY","0"),t=>t.Add(OfdXml.Element("CGTransform")),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaX","g 999999 1"),t=>t.RequireElement("TextCode").SetAttributeValue("DeltaX","1"),t=>t.RequireElement("TextCode").Add(OfdXml.Element("nested")),t=>t.SetAttributeValue("Font",99999)})
         {using var r=Mutate(s,(p,x)=>{if(x.Root!.Name==OfdXml.Namespace+"PageAnnot")edit(x.Descendants(OfdXml.Namespace+"TextObject").Single());});ThrowsAny(()=>r.GetAnnotationAppearances());}
+        // Multiple explicit TextCodes are supported since241; do not silently drop the second code.
+        using var multi=Mutate(s,(p,x)=>{if(x.Root!.Name==OfdXml.Namespace+"PageAnnot"){var t=x.Descendants(OfdXml.Namespace+"TextObject").Single();t.Add(new XElement(t.RequireElement("TextCode")));}});
+        var appearance=(MultiCodeTextAnnotation)multi.GetPageAnnotationAppearances(1).Single();Equal(2,appearance.Codes.Count);Equal(appearance.Codes[0].Text,appearance.Codes[1].Text);Equal(2,appearance.ToXml().Descendants(OfdXml.Namespace+"TextCode").Count());
         Throws<NotSupportedException>(()=>s.MeasureAnnotationText(Def("a\u0301")));Throws<NotSupportedException>(()=>s.MeasureAnnotationText(Def("مرحبا")));
     }
     private static void FontBudget()

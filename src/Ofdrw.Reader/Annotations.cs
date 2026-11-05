@@ -100,14 +100,14 @@ public sealed partial class OfdReader
                 if(e.Element(OfdXml.Namespace+"Appearance")?.Descendants(OfdXml.Namespace+"PageBlock").Any()==true)
                 {
                     var group=GroupedAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
-                    if(group.Primitive is TextAnnotation gt)_=ValidateAnnotationText(gt.Text,gt.Advances,catalog);
+                    ValidateAnnotationTextAppearance(group.Primitive,catalog);
                     if(group.Primitive is ImageAnnotation gi)_=ValidateAnnotationImage(gi.ResourceId,catalog);
                     annotation=group;
                 }
                 else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase))annotation=HighlightAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
-                {var text=TextAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);_=ValidateAnnotationText(text.Text,text.Advances,catalog);annotation=text;}
+                {annotation=MultiCodeTextAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);ValidateAnnotationTextAppearance(annotation,catalog);}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}
                 metadata+=annotation.Metadata.Creator.Length+(annotation.Metadata.Remark?.Length??0);if(metadata>1024*1024)throw new InvalidDataException("Annotation metadata budget exceeded.");
                 foreach(var definition in annotation.DefinitionIds)if(!ids.Add(definition))throw new InvalidDataException("Annotation/group IDs collide with document/annotation definitions.");list.Add(annotation);

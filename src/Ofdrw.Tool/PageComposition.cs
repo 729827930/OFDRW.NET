@@ -129,8 +129,10 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         // Every annotation drawing is already clipped to its full Boundary by
         // the renderers. After scaling, do not add a second equivalent viewport
         // (PDF represents it as a soft mask, which can quantize glyph coverage).
-        // Preserve legacy unit-transform output and all genuinely smaller clips.
-        if(scale!=1&&clip is{}full&&full.X<=boundary.X&&full.Y<=boundary.Y&&full.X+full.Width>=boundary.X+boundary.Width&&full.Y+full.Height>=boundary.Y+boundary.Height)clip=null;
+        // Preserve legacy single-primitive unit-transform output. The new multi-code
+        // appearance has no legacy unit-transform contract; avoid redundant masks
+        // there at every scale. All genuinely smaller clips remain mandatory.
+        if((scale!=1||GroupedAnnotation.Unwrap(original)is MultiCodeTextAnnotation)&&clip is{}full&&full.X<=boundary.X&&full.Y<=boundary.Y&&full.X+full.Width>=boundary.X+boundary.Width&&full.Y+full.Height>=boundary.Y+boundary.Height)clip=null;
         return (boundary,clip,visible);
     }
     internal void ValidateAnnotations(MergeLimits limits)
@@ -190,7 +192,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(pages.Sum(p=>p.TextValidationWork+p.AnnotationValidationWork)>edit.MaxOperationWork)throw new InvalidDataException("Replacement/annotation validation work limit exceeded.");foreach(var page in pages){page.ValidateTextFits();page.ValidateAnnotations(limits);page.ValidateLinks();}
         var totalAnnotations=pages.Sum(p=>p.Pieces.Sum(s=>(long)(s.Annotations?.Count??0)));if(totalAnnotations>limits.MaxAnnotations||totalAnnotations>4096||totalAnnotations>0&&pages.Count>1000)throw new InvalidDataException("Composed annotation/document instance budget exceeded.");
         if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Sum(a=>(long)a.Metadata.Creator.Length+(a.Metadata.Remark?.Length??0))>limits.MaxAnnotationCharacters)throw new InvalidDataException("Composed aggregate annotation metadata budget exceeded.");
-        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Select(GroupedAnnotation.Unwrap).OfType<TextAnnotation>().Sum(a=>(long)a.Text.Text.Length)>128*1024)throw new InvalidDataException("Composed aggregate annotation text character budget exceeded.");
+        if(pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.Annotations??Array.Empty<AnnotationAppearance>()).Sum(a=>(long)a.TextCharacterCount)>128*1024)throw new InvalidDataException("Composed aggregate annotation text character budget exceeded.");
         var keys=new Dictionary<(OfdReader,int,int),int>();var imports=new List<(OfdReader Reader,int Document,int Number)>();long instances=0;
         foreach(var page in pages)foreach(var piece in page.Pieces)
         {

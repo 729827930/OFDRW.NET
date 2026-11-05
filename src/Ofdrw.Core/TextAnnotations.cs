@@ -42,6 +42,7 @@ public sealed class TextAnnotation : AnnotationAppearance
     public override Box? Viewport=>Text.Viewport;
     public override bool AppearanceVisible=>Text.AppearanceVisible;
     public override string AnnotationType=>"Watermark";
+    public override int TextCharacterCount=>Text.Text.Length;
     private TextAnnotation(XElement xml,TextAnnotationDefinition definition,IEnumerable<double> advances):base(new(definition.Creator,definition.LastModificationDate,definition.Remark,definition.Visible,definition.ReadOnly))
     {this.xml=new(xml);Text=definition;Advances=Array.AsReadOnly(advances.ToArray());Id=OfdId.Parse(xml.RequireAttribute("ID"));GraphicId=OfdId.Parse(xml.RequireElement("Appearance").RequireElement("TextObject").RequireAttribute("ID"));}
     private static void Steps(TextAnnotationDefinition definition,IReadOnlyList<double> advances)

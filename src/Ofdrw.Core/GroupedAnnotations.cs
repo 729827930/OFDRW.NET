@@ -15,6 +15,7 @@ public sealed class GroupedAnnotation : AnnotationAppearance
     public override Box? Viewport=>Primitive.Viewport;
     public override bool AppearanceVisible=>Primitive.AppearanceVisible;
     public override string AnnotationType=>Primitive.AnnotationType;
+    public override int TextCharacterCount=>Primitive.TextCharacterCount;
     public override GraphicObject DrawingObject=>Primitive.DrawingObject;
     public override IReadOnlyList<OfdId> DefinitionIds { get; }
     public override XElement ToXml()=>new(xml);
@@ -32,7 +33,7 @@ public sealed class GroupedAnnotation : AnnotationAppearance
         var flat=new XElement(source);var target=flat.RequireElement("Appearance");target.RemoveNodes();target.Add(new XElement(FindLeaf(appearance)));
         AnnotationAppearance primitive=flat.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase)?PathAnnotation.ParseAppearance(flat,colorSpace,defaultColorSpace,options):
             flat.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase)?HighlightAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):
-            FindLeaf(appearance).Name==OfdXml.Namespace+"TextObject"?TextAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):ImageAnnotation.Parse(flat,options);
+            FindLeaf(appearance).Name==OfdXml.Namespace+"TextObject"?MultiCodeTextAnnotation.ParseAppearance(flat,colorSpace,defaultColorSpace,options):ImageAnnotation.Parse(flat,options);
         return new(new XElement(source),primitive,statistics);
     }
     private static PageStructureStatistics Validate(XElement appearance)

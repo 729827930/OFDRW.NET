@@ -39,6 +39,8 @@ public abstract class AnnotationAppearance
     public abstract Box? Viewport { get; }
     public abstract bool AppearanceVisible { get; }
     public abstract string AnnotationType { get; }
+    /// <summary>Source UTF16 units across all text codes, for aggregate admission budgets; not visible glyph count.</summary>
+    public virtual int TextCharacterCount=>0;
     public abstract GraphicObject DrawingObject { get; }
     public abstract XElement ToXml();
     public abstract AnnotationAppearance WithLastModificationDate(DateOnly date);
