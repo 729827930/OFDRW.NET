@@ -90,9 +90,10 @@ internal static class ThirtyFourthTests
     private static void Malformed()
     {
         using var a=Notes();var path=a.GetAnnotationAppearances()[0].PartPath;
-        foreach(var kind in new[]{"CTM","Alpha","collision","extra"})
+        foreach(var kind in new[]{"CTM","Alpha","collision","extra","mixed"})
         {
-            using var bad=Open(Copy(a,(part,x)=>{if(part!=path)return;var note=x.Root!.Elements().First();var block=note.Descendants(OfdXml.Namespace+"PageBlock").First();if(kind=="collision")block.SetAttributeValue("ID",note.RequireAttribute("ID"));else if(kind=="extra"){var leaf=note.Descendants(OfdXml.Namespace+"PathObject").First();var extra=new XElement(leaf);extra.SetAttributeValue("ID",999999);block.Add(extra);}else block.SetAttributeValue(kind,"0");}));
+            using var bad=Open(Copy(a,(part,x)=>{if(part!=path)return;var note=x.Root!.Elements().First();var block=note.Descendants(OfdXml.Namespace+"PageBlock").First();if(kind=="collision")block.SetAttributeValue("ID",note.RequireAttribute("ID"));else if(kind is "extra" or "mixed"){var leaf=note.Descendants(OfdXml.Namespace+"PathObject").First();var extra=new XElement(leaf);extra.SetAttributeValue("ID",999999);if(kind=="mixed")extra.Name=OfdXml.Namespace+"TextObject";block.Add(extra);}else block.SetAttributeValue(kind,"0");}));
+            if(kind=="extra"){var supported=(GroupedAnnotation)bad.GetAnnotationAppearances()[0].Annotations[0];Equal(2,supported.DrawingObjectCount);Equal(6,supported.DefinitionIds.Count);Equal(3,supported.Structure.Blocks);continue;}
             ThrowsAny(()=>bad.GetAnnotationAppearances());var usage=bad.AnnotationUsage;ThrowsAny(()=>bad.GetAnnotationAppearances());Equal(usage,bad.AnnotationUsage);
         }
     }

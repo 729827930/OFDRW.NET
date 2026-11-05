@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+246透明嵌套页块中的2–64笔路径批注，保留分支/空组/绘制顺序/隐藏笔画和全部ID，支持编辑转换合并。6专项、10旧分组、1777全套及23发布检查通过；独立75CLI/26PDF页/39同后端零差、8路径几何和99身份核对通过。仅透明组去除对照；244原6项默认失败、旧77PDF字节及其他旧失败未清除。 [能力与限制](docs/GROUPED-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-246-grouped-path-annotations.json)
+
 245产品提交 `f18ebce04f17d631ac2991f3a2f424ff727807db`；27发布文件同提交/SDK/Linux字节复现、15产品文件Git回读，4份PDF及新显式模式PNG字节一致，旧77 PDF仍失败。13个已关闭临时目录守卫回收95,096,832 B，仅/tmp毛释放，默认6项视觉失败未变。[追加交付记录](docs/verification/increment-245-completion.json)。
 
 245定位原生圆端帽/连接的14边采样相位差，新增显式四象限模式（CLI --round-strokes quadrants），13组原生零差；为保留137冻结画笔，默认6项失败不改。精确扫描逐轮廓缓冲保持原4MiB限制。7专项、1771全套及23发布检查通过；独立最小SVG4失败/2通过仅限定本机RSVG/Cairo，非全库视觉通过。 [原因和限制](docs/ROUND-STROKE-PHASE.md) · [证据](docs/verification/increment-245-round-stroke-phase.json)

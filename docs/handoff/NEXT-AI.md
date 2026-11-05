@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+246透明嵌套页块中的2–64笔路径批注，保留分支/空组/绘制顺序/隐藏笔画和全部ID，支持编辑转换合并。6专项、10旧分组、1777全套及23发布检查通过；独立75CLI/26PDF页/39同后端零差、8路径几何和99身份核对通过。仅透明组去除对照；244原6项默认失败、旧77PDF字节及其他旧失败未清除。 [能力与限制](../GROUPED-PATH-ANNOTATIONS.md) · [证据](../verification/increment-246-grouped-path-annotations.json)
+
 245定位原生圆端帽/连接的14边采样相位差，新增显式四象限模式（CLI --round-strokes quadrants），13组原生零差；为保留137冻结画笔，默认6项失败不改。精确扫描逐轮廓缓冲保持原4MiB限制。7专项、1771全套及23发布检查通过；独立最小SVG4失败/2通过仅限定本机RSVG/Cairo，非全库视觉通过。 [原因和限制](../ROUND-STROKE-PHASE.md) · [证据](../verification/increment-245-round-stroke-phase.json)
 
 最新244：[多路径批注](../MULTI-PATH-ANNOTATIONS.md)已接通读取与编辑，6项缩放/旋转严格视觉差异max2仍失败。应先核对变换后的控制点与CTM表示的采样/笔画路径，不能把额外已变换坐标控制通过替代原失败。下一步继续真实批注兼容或其他核心缺口，不扩称完整模块。

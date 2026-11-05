@@ -1,5 +1,7 @@
 最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
 
+246透明嵌套页块中的2–64笔路径批注，保留分支/空组/绘制顺序/隐藏笔画和全部ID，支持编辑转换合并。6专项、10旧分组、1777全套及23发布检查通过；独立75CLI/26PDF页/39同后端零差、8路径几何和99身份核对通过。仅透明组去除对照；244原6项默认失败、旧77PDF字节及其他旧失败未清除。 [能力与限制](docs/GROUPED-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-246-grouped-path-annotations.json)
+
 245定位原生圆端帽/连接的14边采样相位差，新增显式四象限模式（CLI --round-strokes quadrants），13组原生零差；为保留137冻结画笔，默认6项失败不改。精确扫描逐轮廓缓冲保持原4MiB限制。7专项、1771全套及23发布检查通过；独立最小SVG4失败/2通过仅限定本机RSVG/Cairo，非全库视觉通过。 [原因和限制](docs/ROUND-STROKE-PHASE.md) · [证据](docs/verification/increment-245-round-stroke-phase.json)
 
 244多路径批注：2–64条同框实色路径保留全部笔画、顺序和逐路径透明度/隐藏状态，支持读取/绘制/PDF/SVG及移动、裁剪、精确缩放旋转、复制合并；不含混合/分组多路径或高层自由手写API。1770全套、23发布检查通过；独立70CLI、26PDF页、8路径几何和39严格比较（33通过/6失败max2）；旧批注适配回归62CLI/22PDF页/33零差通过。颜色资源重分配的探针假设已纠正并保留原失败；旧参考解码/视觉/77 PDF字节失败和未验边界不变。 [范围](docs/MULTI-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-244-multi-path-annotations.json)

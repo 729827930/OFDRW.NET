@@ -1,5 +1,7 @@
 # 多路径批注外观
 
+后续246已补齐透明嵌套页块中的多路径，见[最新分组范围](GROUPED-PATH-ANNOTATIONS.md)。下述244测试和限制是历史记录，原6项视觉失败未撤销。
+
 真实手写和多笔画标记可在一个 `Type="Path"` 批注中包含多条直接 `PathObject`。固定上游 `cfff87a210109080fbdf2bdf4025da5c3a70d3a3` 的 `ofdrw-core/.../annotation/pageannot/Appearance.java` 继承 `CT_PageBlock`；`.../pageObj/layer/block/CT_PageBlock.java#getPageBlocks` 按XML顺序返回全部页块。本实现扩展既有单路径支持，但不声称完整外观容器等价。
 
 支持2–64条既有RGB8实色矩形或 M/L/Q/B/C 路径，全部使用同一个局部零原点外观框和同一个矩形视口。保留顺序、每条路径的颜色/透明度/隐藏状态、批注元数据。贯通Reader、原生显示、显式PDF/SVG扁平化，以及整批注移动/删除、精确缩放、四向旋转、裁剪、复制和合并。每条笔画都有独立ID，导入时全部重分配。

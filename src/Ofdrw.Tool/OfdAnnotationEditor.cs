@@ -77,7 +77,7 @@ public sealed class OfdAnnotationEditor
     // Includes XDocument/root nodes, pointer text nodes and a possibly new ModDate.
     // This is conservative when ModDate already existed, and precedes state publication.
     private long OutputNodes(long notes,int active,bool newRgb,int assets)=>inputDefinitionNodes+notes+(active>0?4+5L*active:0)+(newRgb?6:0)+(assets>0?5+3L*assets:0)+2;
-    /// <summary>Wrap one existing supported primitive in transparent ID-bearing groups; no visual state is added.</summary>
+    /// <summary>Wrap one existing supported primitive or path collection in transparent ID-bearing groups; no visual state is added.</summary>
     public OfdAnnotationEditor WrapInPageBlocks(int pageNumber,OfdId id,int depth)
     {
         if(depth is <1 or >8)throw new ArgumentOutOfRangeException(nameof(depth));var found=Find(pageNumber,id);var next=maximum;var ids=Enumerable.Range(0,depth).Select(_=>new OfdId(checked(++next))).ToArray();
