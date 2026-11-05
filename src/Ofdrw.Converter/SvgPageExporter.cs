@@ -154,7 +154,6 @@ public static partial class SvgPageExporter
         {
             // userSpaceOnUse is the referencing path's local coordinate system:
             // its enclosing object CTM transforms both the axis and the ink once.
-            if(paint.Extend!=3&&paint.Start.X!=paint.End.X&&paint.Start.Y!=paint.End.Y)throw new NotSupportedException("Non-padded SVG axial fills require a horizontal or vertical local axis.");
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
             if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG axial paint requires a stable invertible object CTM.");
             foreach(var point in new[]{paint.Start,paint.End}){var transformed=matrix.Transform(point);_=N(transformed.X);_=N(transformed.Y);}
@@ -172,6 +171,14 @@ public static partial class SvgPageExporter
             foreach(var c in data.Commands)for(var i=0;i<c.Operands.Count;i+=2)
             {Charge(1);left=Math.Min(left,c.Operands[i]);right=Math.Max(right,c.Operands[i]);top=Math.Min(top,c.Operands[i+1]);bottom=Math.Max(bottom,c.Operands[i+1]);}
             left-=1;right+=1;top-=1;bottom+=1;
+            if(paint.Start.X!=paint.End.X&&paint.Start.Y!=paint.End.Y)
+            {
+                var polygon=new AxialHalfPlanes(Charge).Clip(left,top,right,bottom,paint);
+                var diagonalId=Id();var diagonalClip=E("clipPath",A("id",diagonalId),A("clipPathUnits","userSpaceOnUse"));
+                foreach(var point in polygon){_=N(point.X);_=N(point.Y);var world=matrix.Transform(point);_=N(world.X);_=N(world.Y);}Charge(polygon.Count);
+                if(polygon.Count>=3)diagonalClip.Add(E("path",A("d","M "+string.Join(" L ",polygon.Select(p=>N(p.X)+" "+N(p.Y)))+" Z"),A("clip-rule","nonzero")));
+                defs.Add(diagonalClip);return diagonalId;
+            }
             if(paint.Start.Y==paint.End.Y)
             {
                 if(paint.End.X>paint.Start.X){if((paint.Extend&1)==0)left=Math.Max(left,paint.Start.X);if((paint.Extend&2)==0)right=Math.Min(right,paint.End.X);}

@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><defs><clipPath id="clip" clipPathUnits="userSpaceOnUse"><path d="M 325 -315 L 335 -305 L -305 335 L -315 325 Z"/></clipPath></defs><g transform="matrix(2 0 0 2 6 6)"><path d="M 0 0 L 20 0 L 20 20 L 0 20 Z" fill="red" clip-path="url(#clip)"/></g></svg>

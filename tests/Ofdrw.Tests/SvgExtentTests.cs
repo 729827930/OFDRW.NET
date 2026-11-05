@@ -14,7 +14,7 @@ internal static class SvgExtentTests
         ("SVG local horizontal vertical and reversed axial extensions clip fill independently",Directions),
         ("SVG default zero extension and wholly outside fill retain the independent stroke",DefaultAndEmpty),
         ("SVG extent clipping keeps declared endpoint coordinates and bounded cubic hull",Precision),
-        ("SVG diagonal non-padded maps invalid definitions and quotas refuse atomically",Refusals),
+        ("SVG invalid gradient definitions and quotas refuse atomically",Refusals),
         ("SVG extent templates vectors clipping and rotated merged pages retain local semantics",Composition),
         ("Chinese two-page axial extent OFD SVG native and PDF fixture is generated",Fixture)
     ];
@@ -41,7 +41,7 @@ internal static class SvgExtentTests
     }
     static void Refusals()
     {
-        var diagonal=new AxialShading(new(0,0),new(10,10),new([0,0,0]),new([255,255,255]),0);using var r=Open(Single(diagonal));using var stream=new MemoryStream();stream.Write([7,8]);stream.Position=1;Refuse(()=>SvgPageExporter.Write(r,1,stream));using var good=Open(Single());Refuse(()=>SvgPageExporter.Write(good,1,stream,new(MaxOutputBytes:128)));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8}));
+        using var original=Open(Single());var invalid=new OfdPackageBuilder();foreach(var part in original.Parts){if(part==original.GetPagePath(1)){var xml=original.ReadXmlPart(part);xml.Descendants(O+"PathObject").Single().SetAttributeValue("CTM","0 0 0 0 0 0");invalid.AddXml(part,xml);}else invalid.AddPart(part,original.ReadPart(part));}using var r=Open(invalid);using var stream=new MemoryStream();stream.Write([7,8]);stream.Position=1;Refuse(()=>SvgPageExporter.Write(r,1,stream));using var good=Open(Single());Refuse(()=>SvgPageExporter.Write(good,1,stream,new(MaxOutputBytes:128)));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8}));
         using var big=Open(Single(Axis(0),PathData.Parse("M 0 0 L 0 1000000000 L 10 1000000000 C")));Refuse(()=>Svg(big));
     }
     static FixedDocumentBuilder Document()

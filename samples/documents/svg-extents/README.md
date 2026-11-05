@@ -1,5 +1,9 @@
 # 轴向渐变不延伸与单向延伸
 
+Current update209: local diagonal Extend0/1/2 is now supported; the historical
+implementation scope and frozen failure results below describe increment168.
+See docs/SVG-DIAGONAL-EXTENTS.md for the current bounded behavior.
+
 自生成两页中文/英文表单，横轴/竖轴、正向/反向分别展示Extend=0/1/2/3，
 含独立描边、模板、Composite、裁剪及剪切变换。`page-1.svg/png`为实际
 SVG及librsvg预览，`source.pdf`保留两页源文字。

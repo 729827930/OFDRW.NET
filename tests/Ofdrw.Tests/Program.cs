@@ -86,6 +86,7 @@ tests=tests.Concat(PdfRoundDotTests.Cases).ToArray();
 tests=tests.Concat(PdfCurveDotTests.Cases).ToArray();
 tests=tests.Concat(SvgAxialTests.Cases).ToArray();
 tests=tests.Concat(SvgPatternTests.Cases).ToArray();
+tests=tests.Concat(SvgDiagonalTests.Cases).ToArray();
 tests=tests.Concat(SvgRadialTests.Cases).ToArray();
 tests=tests.Concat(ZeroSegmentTests.Cases).ToArray();
 tests=tests.Concat(SvgExtentTests.Cases).ToArray();

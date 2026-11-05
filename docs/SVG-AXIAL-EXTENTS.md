@@ -1,5 +1,9 @@
 # Non-padded axial SVG fills
 
+Current update209: local diagonal Extend0/1/2 is now supported; the historical
+implementation scope and frozen failure results below describe increment168.
+See docs/SVG-DIAGONAL-EXTENTS.md for the current bounded behavior.
+
 Static SVG now exports Direct RGB8 axial Path fills with Extend=0/1/2 when the
 **local** axis is horizontal or vertical. Both directions work. Omitted Extend
 keeps the existing model default0, rather than implicitly padding. Arbitrary

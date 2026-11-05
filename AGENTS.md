@@ -2,7 +2,7 @@
 
 This is an independent, incremental, pure .NET port of the pinned public OFDRW source. Keep all work in this repository. Do not read or copy unrelated business repositories, credentials, application data, or real database services.
 
-- Use `gpt-6.1-sol` only for this migration, including independent review. Do not use a more expensive fallback.
+- The latest explicit user instruction selects `gpt-6-astra` with high reasoning for subsequent OFD work (after increment208). Do not silently switch models as a capacity fallback.
 - In this execution environment, every SDK caller, including independent test/review agents, must first source `/tmp/ofdrw-env42.sh` and explicitly retain `DOTNET_GENERATE_ASPNET_CERTIFICATE=false` and the existing `DOTNET_CLI_HOME=/tmp/ofdrw-dotnet-home`. Do not create an alternate CLI Home or rely on `DOTNET_SKIP_FIRST_TIME_EXPERIENCE`. Use default sandbox permissions; if a mutex/permission failure or new sensitive side effect occurs, stop that action and report it instead of escalating. Do not read/export/trust/delete the existing development PFX or alter certificate stores; cleanup requires separate authorization.
 - Preserve the upstream MIT copyright/license and separately audit third-party source, dependencies and font assets.
 - Implement real behavior with evidence. Do not add placeholder APIs that imply layout, conversion, merge, cryptography or signature support.

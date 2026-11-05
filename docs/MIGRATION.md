@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment209: diagonal axial SVG extent clipping
+
+SVG补齐已有Direct轴向渐变的本地斜轴Extend0/1/2转换，精确有理数半平面交集后单次binary64舍入，保留独立描边、Alpha及模板/Composite裁剪。见[SVG-DIAGONAL-EXTENTS.md](SVG-DIAGONAL-EXTENTS.md)。1573/0功能通过，30组独立精确几何通过；有限参考6组简单零差通过、10组中文组合仍1或4通道/max1失败。原16组超长参考失败与无产品控制证据保留。旧视觉失败、签名与平台未验边界保持，不代表全模块等价。
+
 ## Increment208: bounded SVG vector pattern fills
 
 SVG补齐已有Object/Normal不透明多边形图案，按有界矢量单次Alpha展开，保留间距、仿射及模板/Composite裁剪。独审修复命令合计越界及病态逆矩阵漏格准入；修正新路线漏选几何裁剪造成的10组差异，原材料与零门槛保留。最终1569/0和15组独立名义几何全页对照通过；旧视觉失败不改判，CI Actions读取被拒仍未知。见[SVG-PATTERNS.md](SVG-PATTERNS.md)，不代表全模块或任意CTM像素等价。

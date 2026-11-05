@@ -1,0 +1,281 @@
+{
+  "functionalPassed": true,
+  "originalStrictVisualPassed": false,
+  "originalFailures": 16,
+  "boundedStrictVisualPassed": false,
+  "boundedFailures": 10,
+  "boundedPairs": [
+    {
+      "label": "simple-0-False",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "simple-0-True",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "simple-1-False",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "simple-1-True",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "simple-2-False",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "simple-2-True",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-1",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-2",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-3",
+      "differentChannels": 4,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4",
+      "differentChannels": 1,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5",
+      "differentChannels": 4,
+      "maxChannelError": 1,
+      "tolerance": 0
+    }
+  ],
+  "geometryCases": [
+    {
+      "case": 0,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 1,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 2,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 3,
+      "vertices": 6,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 4,
+      "vertices": 3,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 5,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 6,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 7,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 8,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 9,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 10,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 11,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 12,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 13,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 14,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 15,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 16,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 17,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 18,
+      "vertices": 6,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 19,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 20,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 21,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 22,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 23,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 24,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 25,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 26,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 27,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 28,
+      "vertices": 4,
+      "exactRoundedVertices": true
+    },
+    {
+      "case": 29,
+      "vertices": 5,
+      "exactRoundedVertices": true
+    }
+  ],
+  "cliChecks": 57,
+  "cliSuccess": 53,
+  "expectedRefusals": 4,
+  "pdfPages": 10,
+  "legacySVGBytes": [
+    1
+  ],
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1573",
+    "failures": "0",
+    "time": "68.027307"
+  },
+  "ordinaryChecks": 23,
+  "independentMethod": "raw OFD/FontTools axis-frame reference plus Fraction feasible line intersections; no separate model review",
+  "actionsRead": "Previous Forbidden, no retry",
+  "modelPreference": "user requested astra/high; repository preference updated",
+  "sdkEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "retainedOldFailures": true
+}

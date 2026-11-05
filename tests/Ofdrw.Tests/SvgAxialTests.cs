@@ -15,7 +15,7 @@ internal static class SvgAxialTests
         ("SVG padded axial fills retain local axes sRGB knots and independent stroke alpha",Structure),
         ("SVG sixteen axial stops survive explicit color resources and affine coordinates",StopsAndCoordinates),
         ("SVG axial templates nested Composite clips and page edits retain references",Composition),
-        ("SVG unsupported diagonal extensions and malformed hidden colors refuse",Refusals),
+        ("SVG diagonal extensions are supported and malformed hidden colors refuse",Refusals),
         ("SVG gradient output budgets and unsupported paints leave caller output intact",Atomic),
         ("Chinese multipage padded axial OFD SVG PDF and native sample is generated",Fixture)
     ];
@@ -54,12 +54,12 @@ internal static class SvgAxialTests
     }
     static void Refusals()
     {
-        foreach(var extend in new[]{0,1,2})foreach(var visible in new[]{true,false}){using var r=Change(Single(extend,visible),x=>x.Descendants(O+"AxialShd").Single().SetAttributeValue("EndPoint","25 5"));Refuse(()=>Svg(r));}
+        foreach(var extend in new[]{0,1,2})foreach(var visible in new[]{true,false}){using var r=Change(Single(extend,visible),x=>x.Descendants(O+"AxialShd").Single().SetAttributeValue("EndPoint","25 5"));_=Svg(r);}
         foreach(var kind in new[]{"repeat","stop-alpha","singular","foreign"}){using var r=Change(Single(),x=>{var axis=x.Descendants(O+"AxialShd").Single();if(kind=="repeat")axis.SetAttributeValue("MapType","Repeat");if(kind=="stop-alpha")axis.Descendants(O+"Color").First().SetAttributeValue("Alpha",128);if(kind=="singular")x.Descendants(O+"PathObject").Single().SetAttributeValue("CTM","0 0 0 0 0 0");if(kind=="foreign")axis.Add(new XElement(XName.Get("Segment","urn:foreign")));});Refuse(()=>Svg(r));}
     }
     static void Atomic()
     {
-        using var r=Open(Single());using var stream=new MemoryStream();stream.Write([7,8,9]);stream.Position=1;Refuse(()=>SvgPageExporter.Write(r,1,stream,new(MaxOutputBytes:128)));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8,9}));using var no=Change(Single(0),x=>x.Descendants(O+"AxialShd").Single().SetAttributeValue("EndPoint","25 5"));Refuse(()=>SvgPageExporter.Write(no,1,stream));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8,9}));
+        using var r=Open(Single());using var stream=new MemoryStream();stream.Write([7,8,9]);stream.Position=1;Refuse(()=>SvgPageExporter.Write(r,1,stream,new(MaxOutputBytes:128)));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8,9}));using var no=Change(Single(0),x=>x.Descendants(O+"AxialShd").Single().SetAttributeValue("MapType","Repeat"));Refuse(()=>SvgPageExporter.Write(no,1,stream));Eq(stream.Position==1&&stream.ToArray().SequenceEqual(new byte[]{7,8,9}));
     }
     static void Fixture()
     {

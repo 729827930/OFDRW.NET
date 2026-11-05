@@ -89,14 +89,26 @@ def independent(source,page,target):
      # All fixture path coordinates lie strictly inside+-500; these finite
      # bounds cannot crop ink except at the declared extension planes.
      assert all(abs(float(v))<500 for v in ob.find(q+'AbbreviatedData').text.split()if v not in ['M','L','C'])
-     start=list(map(Fraction,axis.attrib['StartPoint'].split()));end=list(map(Fraction,axis.attrib['EndPoint'].split()));lo=[Fraction(-1000),Fraction(-1000)];hi=[Fraction(1000),Fraction(1000)];dimension=0 if start[1]==end[1]else 1;assert start[1-dimension]==end[1-dimension]
-     if end[dimension]>start[dimension]:
-      if not extent&1:lo[dimension]=start[dimension]
-      if not extent&2:hi[dimension]=end[dimension]
+     start=list(map(Fraction,axis.attrib['StartPoint'].split()));end=list(map(Fraction,axis.attrib['EndPoint'].split()))
+     if start[0]!=end[0] and start[1]!=end[1]:
+      # Independent axis-frame parallelogram, not product hull clipping. Fixed
+      # Fixed32 requires explicit source-space projection containment below.
+      dx=end[0]-start[0];dy=end[1]-start[1];length=dx*dx+dy*dy
+      assert length>=1 and max(map(abs,start+end))<500
+      coords=ob.find(q+'AbbreviatedData').text.split();points=[(Fraction(coords[i]),Fraction(coords[i+1]))for i in range(1,len(coords)-1,3)]
+      assert all(abs(((x-start[0])*dx+(y-start[1])*dy)/length)<16 and abs((-(x-start[0])*dy+(y-start[1])*dx)/length)<16 for x,y in points)
+      u0=Fraction(-32) if extent&1 else Fraction(0);u1=Fraction(32) if extent&2 else Fraction(1)
+      corners=[(start[0]+dx*u-dy*v,start[1]+dy*u+dx*v)for u,v in [(u0,-32),(u1,-32),(u1,32),(u0,32)]]
      else:
-      if not extent&1:hi[dimension]=start[dimension]
-      if not extent&2:lo[dimension]=end[dimension]
-     name=ident();cp=E.SubElement(defs,s+'clipPath',dict(id=name,clipPathUnits='userSpaceOnUse'));corners=[(lo[0],lo[1]),(hi[0],lo[1]),(hi[0],hi[1]),(lo[0],hi[1])];E.SubElement(cp,s+'path',dict(d='M '+' L '.join(str(float(x))+' '+str(float(y))for x,y in corners)+' Z'))
+      lo=[Fraction(-1000),Fraction(-1000)];hi=[Fraction(1000),Fraction(1000)];dimension=0 if start[1]==end[1]else 1
+      if end[dimension]>start[dimension]:
+       if not extent&1:lo[dimension]=start[dimension]
+       if not extent&2:hi[dimension]=end[dimension]
+      else:
+       if not extent&1:hi[dimension]=start[dimension]
+       if not extent&2:lo[dimension]=end[dimension]
+      corners=[(lo[0],lo[1]),(hi[0],lo[1]),(hi[0],hi[1]),(lo[0],hi[1])]
+     name=ident();cp=E.SubElement(defs,s+'clipPath',dict(id=name,clipPathUnits='userSpaceOnUse'));E.SubElement(cp,s+'path',dict(d='M '+' L '.join(str(float(x))+' '+str(float(y))for x,y in corners)+' Z'))
      fillattrs=dict(attrs,stroke='none');E.SubElement(E.SubElement(placed,s+'g',{'clip-path':'url(#'+name+')'}),s+'path',fillattrs)
      if attrs['stroke']!='none':E.SubElement(placed,s+'path',dict(attrs,fill='none'))
     else:E.SubElement(placed,s+'path',attrs)
