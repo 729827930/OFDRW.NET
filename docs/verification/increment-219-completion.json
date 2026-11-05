@@ -1,0 +1,259 @@
+{
+  "productCommit": "b8f6560c957b9caf9bb8937587be4d4565fdb594",
+  "testsAndIndependentEvidence": "increment-219-attachment-merge.json",
+  "evidenceSha256": "397e0c9b400c048595a17e0be32d17e5d2be46e20f49bd89ee1c27cd1e944d25",
+  "reproducibility": {
+    "commit": "b8f6560c957b9caf9bb8937587be4d4565fdb594",
+    "files": {
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Packaging.pdb": "034846c055ef5074e0c6072b5fe4dcb2e064fb548a878206ad398f5f81fe78dd",
+      "Ofdrw.Imaging.pdb": "3cf447208146b7ab9d49a492274735a9d73bf4a30b0226b15d0c308d94f0f163",
+      "Ofdrw.Font.pdb": "565e7701a0c5c5ce2062bed5d0f3ddf33c98127ebef35d83a5e1c50592642ad7",
+      "Ofdrw.Core.pdb": "79e392740e2c1d9d5b3f8201f72370f16a488daefbeeb1b045b9c20a45366bf2",
+      "Ofdrw.Writer.pdb": "18c27cee412a001e53924f62a6db79c513cd566ffa9333648e9b1933d887a00d",
+      "Ofdrw.Reader.pdb": "2987973d32c1b0d99070ca7206899914997f19f690b609fa2d3e6fca89a2357f",
+      "Ofdrw.Graphics.pdb": "101b6f11aaeeb7d52659eb23ac3dc8974da863ad437908d92b4dd309dc80e769",
+      "Ofdrw.Converter.pdb": "bb43fff472fa55ec1e37bf63acf82011e841b01210273c35d9ca6b0efe765666",
+      "Ofdrw.Tool.pdb": "8168565aff50493b422f7abb11e21d21508d322b3eef62e7eb7bffcc4049037a",
+      "Ofdrw.Layout.pdb": "b37bd9ea2ef627832764a8fa12c4e6871987127536ce80f1eaebc5762f0d714f",
+      "Ofdrw.Tool.dll": "beea1499bc1422f13fefe9eabc6999ccfd04ef237d9c287b2256eb97c74afe68",
+      "Ofdrw.Writer.dll": "db71a894198321c760d76c87e0c0c04a9b9e761d15791403e3262a6c857a9140",
+      "Ofdrw.Reader.dll": "27ab2e3335982ce1d4c5f2bc3603597a60326d097c2520a8a95c86defae15f7e",
+      "Ofdrw.Packaging.dll": "3b0affc3777555d8100d32ee6c8443be408ad36ed0981c8af1c47504ab038f03",
+      "Ofdrw.Layout.dll": "7a76118918b8e018aea2d7a6a9a3f9461b2cd34c0b0b412f34a9fdf4ed961627",
+      "Ofdrw.Imaging.dll": "74269a152263f53102cf04b34b740d668016376bce95aa4fb5835d78b8d43f0d",
+      "Ofdrw.Graphics.dll": "50b64fbb2ba67be51d53b78b2e3f12416f541352d4f2a0c9c552abe61716c245",
+      "Ofdrw.Font.dll": "192b2cc6045776d67f045d64b44d0abf1378ab0518ddf9f8f980621a8ff4bce1",
+      "Ofdrw.Core.dll": "e28c7368ea7f7d8efcb58a633f00f54dc445e00c1b5f9c6bd8d610aeefe846d4",
+      "Ofdrw.Converter.dll": "dda1586673cdca3d26cfa3d1e219213b0264153ca3f1c2f0cc42a2d35b9d3b7f",
+      "Ofdrw.Cli.pdb": "245a3fad2246f19c9f4b6877356939c9be6128ac25855544a3fe9401c17e1f50",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Cli.dll": "7b4e7eac7d65fdcc7119cee70e2bf5a3d4dc1824323564ea1c41197326f12622",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d"
+    },
+    "fileCount": 27,
+    "equal": true,
+    "scope": "Two forced nonincremental builds in the same worktree, SDK10.0.403/Linux; not cross-path/platform/cold-clone proof"
+  },
+  "gitReadback": {
+    "commit": "b8f6560c957b9caf9bb8937587be4d4565fdb594",
+    "passed": true,
+    "files": [
+      {
+        "path": "samples/Ofdrw.Cli/PageMergeCommands.cs",
+        "sha256": "03ff208aa1c9defc6065d063245f6c60a773eb06d4469c00384d672aa8709dbd"
+      },
+      {
+        "path": "samples/documents/attachment-merge/COPYRIGHT.txt",
+        "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+      },
+      {
+        "path": "samples/documents/attachment-merge/OFL.txt",
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "samples/documents/attachment-merge/README.md",
+        "sha256": "c729af85c2964b50b4134836ca721e50ec2abaf274bdfe0f8c2c903c60d775d8"
+      },
+      {
+        "path": "samples/documents/attachment-merge/edited.ofd",
+        "sha256": "730b41ece96e034288b1cad52ac857ba7da5126190d58c42e972d57957c900b0"
+      },
+      {
+        "path": "samples/documents/attachment-merge/edited.pdf",
+        "sha256": "3b1fae52039345fb9679d8db8ccaf211449d51025c4ea90e0f406d7eac6f0410"
+      },
+      {
+        "path": "samples/documents/attachment-merge/first.ofd",
+        "sha256": "c273ab32d15f512a55291fbc1e51187e82aef43bff69c97003d4ab4e19b028c9"
+      },
+      {
+        "path": "samples/documents/attachment-merge/merge.json",
+        "sha256": "4b8c4d2db2f23aa4b4f665e04e711c4b4f7215709e3f3625bc0c617f4e90d91c"
+      },
+      {
+        "path": "samples/documents/attachment-merge/merged.ofd",
+        "sha256": "264c3c0b171edbbfb670d9142eda7b823c10e207ba6cb7335047450bd52cf1a5"
+      },
+      {
+        "path": "samples/documents/attachment-merge/merged.pdf",
+        "sha256": "5c6628d47e260588a24b37fa3d1b909728e1ced105937202c4a4647d10a40235"
+      },
+      {
+        "path": "samples/documents/attachment-merge/preview.png",
+        "sha256": "83b341977b3df65f999974da5e306ac1afad3c2e832a801924d17464cce00564"
+      },
+      {
+        "path": "samples/documents/attachment-merge/second.ofd",
+        "sha256": "8fc8d59cb4678ae310eb299ffd2f13f3efb805ce62d78ed9d7b941a9d1cfa2d6"
+      },
+      {
+        "path": "scripts/acceptance_attachment_merge.py",
+        "sha256": "e14aad6f5a4520a4e8b67af942cdde8670e34e4807b7a632cf254976a1c43699"
+      },
+      {
+        "path": "src/Ofdrw.Tool/AttachmentMerge.cs",
+        "sha256": "b6a363d9cf16f2f5a0cfbdfa909ed26ff248d9dddd711525efa7773d9de82791"
+      },
+      {
+        "path": "src/Ofdrw.Tool/OfdMerger.cs",
+        "sha256": "899fa7dc403fd8cc0be3fae41452b9e633ee62dfb096059e3806a4a569a90b2c"
+      },
+      {
+        "path": "tests/Ofdrw.Tests/AttachmentMergeTests.cs",
+        "sha256": "b21619c0368a7c7b5bd380d50693d7a1eb861a2f612b14cde09ae5ea2b05b6a4"
+      }
+    ],
+    "scope": "Git object byte readback of changed source/probe/sample materials; no duplicate checkout or historical archive replay"
+  },
+  "postcommitCli": {
+    "commit": "b8f6560c957b9caf9bb8937587be4d4565fdb594",
+    "exit": 0,
+    "ids": [
+      "attachment-1-1",
+      "attachment-2-1"
+    ],
+    "freshDirectory": true,
+    "emptyPath": true
+  },
+  "cleanup": {
+    "before": {
+      "/workspace": 15464951808,
+      "/tmp": 9379909632
+    },
+    "after": {
+      "/workspace": 15464947712,
+      "/tmp": 9417117696
+    },
+    "observedFreeChange": {
+      "/workspace": -4096,
+      "/tmp": 37208064
+    },
+    "removed": [
+      {
+        "path": "/tmp/ofdrw-attachments219-target",
+        "files": 6,
+        "allocatedBytes": 438272,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-attachments219-acceptance",
+        "files": 708,
+        "allocatedBytes": 29659136,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-attachments219-independent",
+        "files": 31,
+        "allocatedBytes": 540672,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-attachments219-repro-a",
+        "files": 27,
+        "allocatedBytes": 3284992,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-attachments219-repro-b",
+        "files": 27,
+        "allocatedBytes": 3284992,
+        "removed": true
+      }
+    ],
+    "persistentDeletedBytes": 0,
+    "allBindingsAndFDGuardsPassed": true
+  },
+  "guardTests": {
+    "passed": true,
+    "rejectedBeforeMutation": [
+      "wrong-hash",
+      "missing-proof",
+      "wrong-inode"
+    ],
+    "callbackInvocations": 0,
+    "allFiveSnapshotsPassed": true,
+    "planSha256": "7aaf1f1723abc69a5d91f1b0917767c48e4414eec7dfd54e8d16f1ee5c6e75d3"
+  },
+  "spaceAtCompletionMeasurement": {
+    "persistentFree": 15464939520,
+    "tmpFree": 9417117696,
+    "persistentNetOccupiedIncrease": 1916928,
+    "tmpNetOccupiedIncrease": 0,
+    "tmpGrossFreeRecovery": 37208064,
+    "persistentDeletedBytes": 0
+  },
+  "timing": {
+    "elapsedSinceFirstWriteSeconds": 534.7957873344421,
+    "includes": "Implementation, local builds, probes, documentation and review through this measurement; no invented breakdown of unmeasured periods",
+    "twoBuildSteps": [
+      {
+        "command": [
+          "dotnet",
+          "build",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--no-incremental"
+        ],
+        "exit": 0,
+        "seconds": 5.685167774994625
+      },
+      {
+        "command": [
+          "dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "-o",
+          "/tmp/ofdrw-attachments219-repro-a"
+        ],
+        "exit": 0,
+        "seconds": 1.0829802149964962
+      },
+      {
+        "command": [
+          "dotnet",
+          "build",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--no-incremental"
+        ],
+        "exit": 0,
+        "seconds": 4.921056921011768
+      },
+      {
+        "command": [
+          "dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "-o",
+          "/tmp/ofdrw-attachments219-repro-b"
+        ],
+        "exit": 0,
+        "seconds": 1.1477381539880298
+      }
+    ]
+  },
+  "scope": "No duplicate restore clone; necessary source/fixtures/sample bytes recoverable from Git. Historical deleted archives are not restored. Same-worktree SDK10.0.403/Linux publication repeatability only.",
+  "remoteCI": "UNKNOWN; denied Actions read not retried",
+  "coldStart": "Previous NuGet named-mutex EROFS remains BLOCKED; original Home only",
+  "remaining": [
+    "General attachment internal-reference rewriting and GotoA are unsupported",
+    "Namespace opt-in not automatically applied to merge-ofd/editors; duplicate bookmark names still reject",
+    "Complete Java tool/module equivalence, PDF input conversion, complex shaping and cryptographic signing/verification remain incomplete",
+    "Earlier strict visual/reference failures inherited; Windows/macOS/GUI/HTML/PDFUA/broad interoperability not accepted"
+  ]
+}
