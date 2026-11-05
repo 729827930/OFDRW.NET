@@ -9,13 +9,14 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能源码是 RLE4/RLE8 BMP 支持：`afdcf72c95cda96b0e4a240a58e28f46f182f871`。本交接的后续提交只调整可移植工具和文档；以 `git rev-parse HEAD` 得到实际检出版本。交接验证结果见 [cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能源码是显式Unicode异体字序列及SVG单字形簇：`5b942d5e3e490ecf2e1e3c02b77303cafe962e30`。本交接的后续提交只调整可移植工具和文档；以 `git rev-parse HEAD` 得到实际检出版本。交接验证结果见 [cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1602通过、0失败**；本轮5项专项、23项普通发布检查通过。
-- RLE BMP：44份自生成图像与产品/JDK21.0.12.1像素一致；Pillow12.3.0为39通过、5异常。30组 Native/RSVG/Cairo **同后端**输入对照零差，20页PDF文字和原始图像流已核验。严格独立探针仍退出1，不能写成全视觉通过。
-- 上轮 legacy kern：规范/FontTools18组一致；HarfBuzz10.2.0为14通过、4项覆盖字距不同，原失败保留。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1607通过、0失败**；本轮5项专项、23项普通发布检查通过。
+- 本轮UVS：8组FontTools/HarfBuzz字形与UTF16簇完全一致，50次CLI、20页PDF原文及30组同后端零差对照通过。[功能/边界](docs/UNICODE-VARIATIONS.md)、[验证记录](docs/verification/increment-216-unicode-variations.json)、[中文样例](samples/documents/unicode-variations/README.md)已入库。固定Java格式14实际忽略；此为明确.NET规范扩展，不提升模块等价状态。
+- 继承RLE BMP结果（本轮未重跑独立参考）：44份自生成图像与产品/JDK21.0.12.1像素一致；Pillow12.3.0为39通过、5异常。30组 Native/RSVG/Cairo **同后端**输入对照零差，20页PDF文字和原始图像流已核验。严格独立探针仍退出1，不能写成全视觉通过。
+- 继承legacy kern结果（本轮未重跑独立参考）：规范/FontTools18组一致；HarfBuzz10.2.0为14通过、4项覆盖字距不同，原失败保留。
 - [215完整紧凑验证记录](docs/verification/increment-215-rle-bmp.json)、[214记录](docs/verification/increment-214-legacy-kern.json)、[中文RLE样例](samples/documents/rle-bmp/README.md)、[字距样例](samples/documents/legacy-kern/README.md)均在Git中。原始输入、生成器、测试源码和必要许可也在Git中。
 - 新克隆/新CLI Home已实际尝试：SDK版本检查通过，首次构建在NuGet命名互斥锁初始化遇只读目录EROFS，已停止。**冷启动构建/测试/publish未完成**；使用已有发布文件的新Home应用探针通过功能检查，不能替代冷构建。详见 [启动限制和接续步骤](docs/handoff/SETUP.md)。
 - Actions 读取曾被平台拒绝；**远端 CI 状态未知**。本地通过和成功推送不等于 CI 通过，不能换接口绕过拒绝。

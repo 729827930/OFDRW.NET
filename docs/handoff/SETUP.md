@@ -76,6 +76,17 @@ python3 scripts/acceptance_legacy_kern.py \
   --work-dir "$PWD/artifacts/kern-probe-new" --dotnet-root "$DOTNET_ROOT"
 ```
 
-两个当前探针已解除旧CLI Home路径绑定，仍强制禁生成证书和绝对Home。其严格独立判定在已测参考版本下预期退出1；必须读取JSON区分产品流程完成与参考差异，不能将exit1自动忽略。更早的历史脚本可能仍含旧路径或依赖本地材料，先读脚本参数和对应文档，不批量运行整个 scripts 目录。
+BMP/legacy kern两个探针已解除旧CLI Home路径绑定，仍强制禁生成证书和绝对Home。其严格独立判定在已测参考版本下预期退出1；必须读取JSON区分产品流程完成与参考差异，不能将exit1自动忽略。更早的历史脚本可能仍含旧路径或依赖本地材料，先读脚本参数和对应文档，不批量运行整个 scripts 目录。
 
 固定工具版本是记录实测条件，不是用户必须获得某种订阅；新机器缺工具时先做BCL构建/测试并明确剩余未验。安装或网络被拒就停止相应动作，不提权或更换接口绕过。
+
+当前新增UVS探针使用相同环境、发布目录和资产参数：
+
+```bash
+python3 scripts/acceptance_variation_cmap.py \
+  --published "$PWD/artifacts/acceptance-new/published" \
+  --assets "$PWD/artifacts/acceptance-new/assets" \
+  --work-dir "$PWD/artifacts/uvs-probe-new" --dotnet-root "$DOTNET_ROOT"
+```
+
+在记录的Linux版本组合下本探针exit0；这不改变BMP/legacy kern保留的exit1，也不解决新Home SDK初始化阻塞。
