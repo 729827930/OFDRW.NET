@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW or zlib Deflate,
+/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel T.6,
 /// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
@@ -52,7 +52,7 @@ public static class TiffDecoder
             }
             foreach(var (tag,f)in fields)
             {
-                if(tag is 254 or 255 or 256 or 257 or 258 or 259 or 262 or 266 or 273 or 274 or 277 or 278 or 279 or 280 or 281 or 284 or 296 or 317 or 339)continue;
+                if(tag is 254 or 255 or 256 or 257 or 258 or 259 or 262 or 266 or 273 or 274 or 277 or 278 or 279 or 280 or 281 or 284 or 293 or 296 or 317 or 339)continue;
                 if(tag is 269 or 270 or 271 or 272 or 285 or 305 or 306 or 315 or 316 or 33432)
                 {if(f.Type!=2||bytes[f.At+(int)f.Count-1]!=0)throw new InvalidDataException("Invalid TIFF descriptive ASCII field.");continue;}
                 if(tag is 282 or 283)
@@ -62,13 +62,15 @@ public static class TiffDecoder
             if(One(254,0)!=0||One(255,1)!=1)throw new NotSupportedException("TIFF subfiles are unsupported.");
             var compression=One(259,1,true);var planar=One(284,1,true);
             var predictor=One(317,1,true);
-            if(compression is not(1 or 5 or 8 or 32946 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits or modern LZW/zlib Deflate with predictor1/2, top-left orientation and chunky/component-plane layout required.");
+            if(compression is not(1 or 4 or 5 or 8 or 32946 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits/LZW/Deflate/T.6, top-left orientation and chunky/component-plane layout required.");
+            if(fields.TryGetValue(293,out var t6)&&(compression!=4||t6.Type!=4||t6.Count!=1||One(293)!=0))throw new NotSupportedException("TIFF T6Options must be LONG zero on Group4 only.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
             var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/RGB8 is supported.");
             if(planar==2&&photo!=2)throw new NotSupportedException("Only RGB8 component-plane TIFF is supported.");
             var bits=Numbers(258,1,3,true);var bilevel=samples==1&&bits.Length==1&&bits[0]==1;
             if(bits.Length!=samples||!bilevel&&bits.Any(v=>v!=8))throw new NotSupportedException("Only TIFF bilevel1 or 8-bit components are supported.");
+            if(compression==4&&!bilevel)throw new NotSupportedException("TIFF Group4 requires bilevel components.");
             if(bilevel&&predictor!=1)throw new NotSupportedException("Bilevel TIFF horizontal prediction is unsupported.");
             var format=Numbers(339,1,3,true);if((fields.ContainsKey(339)?format.Length!=samples:format.Length!=1)||format.Any(v=>v!=1))throw new NotSupportedException("Only TIFF unsigned integer samples are supported.");
             foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,bilevel?1u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
@@ -89,6 +91,13 @@ public static class TiffDecoder
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
             Charge((long)x*y*(bilevel?6:planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            if(compression==4)
+            {
+                Charge(8L*(x+2L)+4096);var first=new int[checked((int)x+2)];var second=new int[checked((int)x+2)];
+                for(var i=0;i<offsets.Length;i++)
+                    output=CcittGroup4Decoder.DecodeStrip(bytes.Slice((int)offsets[i],(int)counts[i]),(int)x,(int)Math.Min((long)rows,(long)y-i*(long)rows),photo,pixels,output,first,second,ref work,limits.MaxWork);
+                return new((int)x,(int)y,pixels,work);
+            }
             if(compression is 8 or 32946)
             {
                 var components=planar==2?1:(int)samples;var rowBytes=scanlineBytes;

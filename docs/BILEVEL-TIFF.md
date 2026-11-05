@@ -70,3 +70,6 @@ reproducibility claim is made: current source and required payloads are checked
 against local Git objects, with prior unchanged evidence inherited. No push or
 deployment is part of this delivery. The full 14-module port remains unfinished;
 570 Java main-source mappings are an inventory, not a feature completion rate.
+
+Follow-up: [Group4 TIFF decoding](GROUP4-TIFF.md) now adds a separately verified
+CCITT T.6 subset. The results and remaining limitations above describe increment203.
