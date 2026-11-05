@@ -269,7 +269,22 @@ public static partial class SvgPageExporter
         private static void GlyphBounds(GlyphDefinition definition,AffineMatrix world)
         {foreach(var p in new[]{new Point(definition.Left,definition.Top),new Point(definition.Right,definition.Top),new Point(definition.Right,definition.Bottom),new Point(definition.Left,definition.Bottom)}){var v=world.Transform(p);_=N(v.X);_=N(v.Y);}}
         private void TextOffsets(XElement text)
-        {if(options.TextAdvances==TextAdvanceMode.DeclaredOffsets)foreach(var code in text.Elements(OfdXml.Namespace+"TextCode"))if(code.Value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null)throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas or explicit FontMetrics compatibility mode.");}
+        {
+            if(options.TextAdvances!=TextAdvanceMode.DeclaredOffsets)return;
+            // One explicit glyph for an entire TextCode (liga or UVS) needs no
+            // inter-glyph delta. Validate wire structure here; Layout below
+            // still validates IDs against the actual embedded font.
+            var maps=text.Elements(OfdXml.Namespace+"CGTransform").Any()?TextGlyphMappings.Read(text,65535,Charge):null;
+            var position=0;
+            foreach(var code in text.Elements(OfdXml.Namespace+"TextCode"))
+            {
+                var value=code.Value;
+                if(value.EnumerateRunes().Take(2).Count()>1&&code.Attribute("DeltaX")==null&&code.Attribute("DeltaY")==null&&
+                    !(maps!=null&&maps.TryGetValue(position,out var glyph)&&glyph.Length==value.Length))
+                    throw new NotSupportedException("SVG multi-scalar TextCode requires explicit positioning deltas, one whole-code glyph mapping, or explicit FontMetrics compatibility mode.");
+                position=checked(position+value.Length);
+            }
+        }
         private static ResolvedGraphicStyle ClipPen(XElement shape,XElement? parameters)
         {
             string? A(string name)=>(string?)shape.Attribute(name)??(string?)parameters?.Attribute(name);

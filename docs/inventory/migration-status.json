@@ -16,7 +16,7 @@
     },
     "ofdrw-font": {
       "status": "Partial",
-      "notes": "Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained. Increment56: bounded immutable Unicode formats0/1 name records and reader-owned exact localized family aliases, strict legal ASCII PS aliases; independent name budgets. ASF headers apply to original Java NamingTable/NameRecord; new specification-based C# copied no Java parser source. Full module/API parity pending."
+      "notes": "Increment216: explicit specification-based cmap14 default/non-default UVS lookup and Han/Latin shaped UTF16 clusters with bounded lazy validation; undeclared sequences refuse, no fallback/registry/general shaping. Pinned Java CmapSubtable.processSubtype14 ignores format14: this is a .NET extension, not Java API parity. SVG admits one validated glyph covering an entire TextCode without deltas; multiple glyph positions remain strict. See docs/UNICODE-VARIATIONS.md. Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained. Increment56: bounded immutable Unicode formats0/1 name records and reader-owned exact localized family aliases, strict legal ASCII PS aliases; independent name budgets. ASF headers apply to original Java NamingTable/NameRecord; new specification-based C# copied no Java parser source. Full module/API parity pending."
     },
     "ofdrw-converter": {
       "status": "Partial",
@@ -2865,7 +2865,7 @@
       "target_symbols": [
         "SfntFont"
       ],
-      "notes": "Increment59: original managed Unicode cmap6 trimmed BMP explicit GID arrays and cmap13 constant-GID groups; priority12>4>6>13, no system fallback. Selected extent/language/GID/entry-group budgets, immutable binary lookup, real renamed OFL CJK, FontTools and fixed original Java mapping, embedded mixed OTC/native/vectorPDF/editmerge. Format0/2/8/10/14, symbol legacy encodings, reverse lookup and complete API parity remain pending. Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.\nIncrement200: specification-based Unicode0/4 cmap10 trimmed arrays, selected only after existing4/12/6/13. Exact length/reserved/language/range/GID/entry budgets; immutable direct lookup. Original Java processSubtype10 only checks the range without building a map, so this is not Java behavior equivalence.6 targeted/1507 suite,23 ordinary CLI,51 specialized calls, independent raw+FontTools12+FreeType2.13.3 mapping and24 same-backend zero pairs;9 layout pages Unicode. No Windows guarantee, cross-table union, formats0/2/8/14, IVS/complex shaping/full API. Earlier format10-pending text is the historical59 snapshot; current bounded scope is docs/UNICODE-CMAP10.md.",
+      "notes": "Increment216: explicit specification-based cmap14 default/non-default UVS lookup and Han/Latin shaped UTF16 clusters with bounded lazy validation; undeclared sequences refuse, no fallback/registry/general shaping. Pinned Java CmapSubtable.processSubtype14 ignores format14: this is a .NET extension, not Java API parity. SVG admits one validated glyph covering an entire TextCode without deltas; multiple glyph positions remain strict. See docs/UNICODE-VARIATIONS.md. Increment59: original managed Unicode cmap6 trimmed BMP explicit GID arrays and cmap13 constant-GID groups; priority12>4>6>13, no system fallback. Selected extent/language/GID/entry-group budgets, immutable binary lookup, real renamed OFL CJK, FontTools and fixed original Java mapping, embedded mixed OTC/native/vectorPDF/editmerge. Format0/2/8/10/14, symbol legacy encodings, reverse lookup and complete API parity remain pending. Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.\nIncrement200: specification-based Unicode0/4 cmap10 trimmed arrays, selected only after existing4/12/6/13. Exact length/reserved/language/range/GID/entry budgets; immutable direct lookup. Original Java processSubtype10 only checks the range without building a map, so this is not Java behavior equivalence.6 targeted/1507 suite,23 ordinary CLI,51 specialized calls, independent raw+FontTools12+FreeType2.13.3 mapping and24 same-backend zero pairs;9 layout pages Unicode. No Windows guarantee, cross-table union, formats0/2/8/14, IVS/complex shaping/full API. Earlier format10-pending text is the historical59 snapshot; current bounded scope is docs/UNICODE-CMAP10.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirdTests.cs",
@@ -2898,6 +2898,16 @@
         },
         {
           "path": "samples/documents/unicode-cmap10/validation.json"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/VariationCmapTests.cs",
+          "test_functions": [
+            "Maps",
+            "Clusters",
+            "Invalid",
+            "Documents",
+            "SvgOffsets"
+          ]
         }
       ],
       "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."
@@ -2944,7 +2954,7 @@
       "target_symbols": [
         "SfntFont"
       ],
-      "notes": "Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
+      "notes": "Increment216: explicit specification-based cmap14 default/non-default UVS lookup and Han/Latin shaped UTF16 clusters with bounded lazy validation; undeclared sequences refuse, no fallback/registry/general shaping. Pinned Java CmapSubtable.processSubtype14 ignores format14: this is a .NET extension, not Java API parity. SVG admits one validated glyph covering an entire TextCode without deltas; multiple glyph positions remain strict. See docs/UNICODE-VARIATIONS.md. Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirdTests.cs",
@@ -2961,6 +2971,16 @@
             "Invalid",
             "Precedence",
             "Documents"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/VariationCmapTests.cs",
+          "test_functions": [
+            "Maps",
+            "Clusters",
+            "Invalid",
+            "Documents",
+            "SvgOffsets"
           ]
         }
       ],
@@ -9716,7 +9736,7 @@
         "SvgPageOptions",
         "SvgPageExporter"
       ],
-      "notes": "Increment212: nonpainting TextObject Fill=false/Stroke=false now exports PDF searchable3Tr source text without visible glyph Forms and SVG empty source-Unicode metadata groups. Body/template/nested Composite with existing fonts/limits; no OCR, redaction, selectable SVG text, annotation/clip parser expansion or full API parity. See docs/UNPAINTED-TEXT.md. Increment209: Direct diagonal axial Extend0/1/2 SVG fill-only half-plane clipping, bounded8192bit rational intersections and one rounded output, independent stroke/alpha and existing composition. Horizontal/vertical/pad bytes unchanged. Independent raw-OFD/FontTools axis-frame and30 Fraction boundary-line enumeration controls; no full Batik/API/visual claim. docs/SVG-DIAGONAL-EXTENTS.md. Earlier scopes: Increment208: bounded Object/Normal opaque RGB polygon pattern SVG via explicit compound vector cells, local lattice CTM then owner frame, one opacity and independent stroke; hidden/singular/unsupported cells refuse. Exact binary64-rational inverse composition/boundary endpoints/step floor/ceil, relative conditioning rejection,8192bit work and original64Miwork/500Kcommands/4MiBpath/16Mioutput plus1Mcell caps. Closed owner499995+6 command admission and ill-conditioned missed-cell proof; original failures retained. Pattern route now selects existing geometric ClipSet, closing10new nominal failures without changing references; final15raw-OFD/Fraction/FontTools wholepage controls zero,1569/0full,38CLI(28success/10expected). CLI command-count label actually cell-cap; combined command cap proved by dedicated unit. Chinese template/nestedComposite/editmerge and frozen43/44native assertions retained. ExistingNative/PDF unchanged. No genericPattern/text/imagePattern/Java/Batik or completeAPI/module/visual parity; CI Actions readForbidden unknown. docs/SVG-PATTERNS.md. Earlier scopes: Increment180: SVG radial outer-circle extents support r0=0 Extend0/default0 and2, plus Extend1 for existing bounded r0; fill-only userSpaceOnUse circle clip and independent full stroke, unchanged normalized ramp/alpha/affine geometry. Extend2/r0=0 exact old pad bytes; positive-inner-radius Extend0/2 annular holes still refuse including hidden inputs. Default3/axial/Native/PDF/thresholds unchanged. Raw OFD+Fraction/FontTools independent reference, scoped static circle guard and real Chinese/template/vector/editmerge workflows; docs/SVG-RADIAL-EXTENTS.md. No class/module promotion.\n\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
+      "notes": "Increment216: explicit specification-based cmap14 default/non-default UVS lookup and Han/Latin shaped UTF16 clusters with bounded lazy validation; undeclared sequences refuse, no fallback/registry/general shaping. Pinned Java CmapSubtable.processSubtype14 ignores format14: this is a .NET extension, not Java API parity. SVG admits one validated glyph covering an entire TextCode without deltas; multiple glyph positions remain strict. See docs/UNICODE-VARIATIONS.md. Increment212: nonpainting TextObject Fill=false/Stroke=false now exports PDF searchable3Tr source text without visible glyph Forms and SVG empty source-Unicode metadata groups. Body/template/nested Composite with existing fonts/limits; no OCR, redaction, selectable SVG text, annotation/clip parser expansion or full API parity. See docs/UNPAINTED-TEXT.md. Increment209: Direct diagonal axial Extend0/1/2 SVG fill-only half-plane clipping, bounded8192bit rational intersections and one rounded output, independent stroke/alpha and existing composition. Horizontal/vertical/pad bytes unchanged. Independent raw-OFD/FontTools axis-frame and30 Fraction boundary-line enumeration controls; no full Batik/API/visual claim. docs/SVG-DIAGONAL-EXTENTS.md. Earlier scopes: Increment208: bounded Object/Normal opaque RGB polygon pattern SVG via explicit compound vector cells, local lattice CTM then owner frame, one opacity and independent stroke; hidden/singular/unsupported cells refuse. Exact binary64-rational inverse composition/boundary endpoints/step floor/ceil, relative conditioning rejection,8192bit work and original64Miwork/500Kcommands/4MiBpath/16Mioutput plus1Mcell caps. Closed owner499995+6 command admission and ill-conditioned missed-cell proof; original failures retained. Pattern route now selects existing geometric ClipSet, closing10new nominal failures without changing references; final15raw-OFD/Fraction/FontTools wholepage controls zero,1569/0full,38CLI(28success/10expected). CLI command-count label actually cell-cap; combined command cap proved by dedicated unit. Chinese template/nestedComposite/editmerge and frozen43/44native assertions retained. ExistingNative/PDF unchanged. No genericPattern/text/imagePattern/Java/Batik or completeAPI/module/visual parity; CI Actions readForbidden unknown. docs/SVG-PATTERNS.md. Earlier scopes: Increment180: SVG radial outer-circle extents support r0=0 Extend0/default0 and2, plus Extend1 for existing bounded r0; fill-only userSpaceOnUse circle clip and independent full stroke, unchanged normalized ramp/alpha/affine geometry. Extend2/r0=0 exact old pad bytes; positive-inner-radius Extend0/2 annular holes still refuse including hidden inputs. Default3/axial/Native/PDF/thresholds unchanged. Raw OFD+Fraction/FontTools independent reference, scoped static circle guard and real Chinese/template/vector/editmerge workflows; docs/SVG-RADIAL-EXTENTS.md. No class/module promotion.\n\nIncrement93 bounded static single-page SVG1.1 export, positive rounded density viewport, solid paths/strokes, embedded explicit-position CJK outlines, decoded PNG data URIs, filled clip union/intersection, scoped scene/template/Composite/PageBlock and explicit annotation flatten. No selectable SVG text, general paints, implicit font fallback, interactions/signatures/attachments/business XML or Batik/AWT/API parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/NinetyThirdTests.cs",
@@ -9745,7 +9765,17 @@
         "tests/reference/ofd_svg_pattern_control.py",
         "scripts/acceptance_svg_pattern.py",
         "docs/SVG-PATTERNS.md",
-        "samples/documents/svg-pattern/validation.json"
+        "samples/documents/svg-pattern/validation.json",
+        {
+          "path": "tests/Ofdrw.Tests/VariationCmapTests.cs",
+          "test_functions": [
+            "Maps",
+            "Clusters",
+            "Invalid",
+            "Documents",
+            "SvgOffsets"
+          ]
+        }
       ],
       "evidence_scope": "Bounded behavioral adaptation reviewed against pinned source and independent FontTools/RSVG geometry, not full SVG/API/module parity."
     },

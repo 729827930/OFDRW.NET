@@ -8,7 +8,7 @@ public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance
 
 public sealed partial class SfntFont
 {
-    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap, optional GSUB liga and GPOS kern,
+    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap including declared variation sequences, optional GSUB liga and GPOS kern,
     /// or TrueType version-zero horizontal format-zero kern when GPOS is absent.
     /// No normalization, ccmp/locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
     public ShapedRun ShapeSimpleHorizontal(string text, double size, string script = "latn")
@@ -18,14 +18,23 @@ public sealed partial class SfntFont
         if (text.Length > 16384) throw new InvalidDataException("Shaping text limit exceeded.");
         if (script is not ("latn" or "hani")) throw new NotSupportedException("Simple shaping supports latn/hani only.");
         var glyphs = new List<ShapedGlyph>(); var position = 0;
-        foreach (var rune in text.EnumerateRunes())
+        while (position < text.Length)
         {
+            if (Rune.DecodeFromUtf16(text.AsSpan(position), out var rune, out var consumed) != System.Buffers.OperationStatus.Done)
+                throw new ArgumentException("Invalid UTF-16 shaping text.", nameof(text));
             var cp = rune.Value;
             if (!(cp is >= 0x20 and <= 0x24f or >= 0x3000 and <= 0x303f or >= 0x3400 and <= 0x9fff or >= 0xff01 and <= 0xff60 or >= 0xffe0 and <= 0xffe6 or >= 0x20000 and <= 0x323af) ||
                 Rune.GetUnicodeCategory(rune) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or UnicodeCategory.Format or UnicodeCategory.Control)
                 throw new NotSupportedException("Simple shaping does not support this script, combining mark or format character.");
-            var id = GetGlyphId(cp); if (id == 0) throw new NotSupportedException($"Font has no glyph for U+{cp:X}.");
-            glyphs.Add(new(id, position, rune.Utf16SequenceLength, 0, 0, 0)); position += rune.Utf16SequenceLength;
+            ushort id;
+            if (position + consumed < text.Length && Rune.DecodeFromUtf16(text.AsSpan(position + consumed), out var next, out var nextLength) == System.Buffers.OperationStatus.Done && IsVariationSelector(next.Value))
+            {
+                id = GetGlyphId(cp, next.Value); consumed += nextLength;
+                if (id == 0) throw new NotSupportedException($"Font does not declare variation sequence U+{cp:X} U+{next.Value:X}.");
+            }
+            else id = GetGlyphId(cp);
+            if (id == 0) throw new NotSupportedException($"Font has no glyph for U+{cp:X}.");
+            glyphs.Add(new(id, position, consumed, 0, 0, 0)); position += consumed;
         }
         var budget = 0;
         if (tables.TryGetValue("GSUB", out var gsub))
