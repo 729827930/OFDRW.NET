@@ -1,0 +1,683 @@
+{
+  "functionalPassed": true,
+  "strictNominalPixelsPassed": true,
+  "passed": true,
+  "calls": [
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/case-0.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/case-0.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/case-1.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/case-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/case-2.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/case-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/case-3.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/case-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/case-4.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/case-4.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/source.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/source-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/source-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/source-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/repeat.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edit.json",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/edited.ofd",
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/assets/svg-pattern/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-4.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-5.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/merged-native.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/pattern-affine/plain.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/original44-plain.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/pattern-affine/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/original44-source.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/svg-radial-holes/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/legacy-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/svg-radial-holes/source.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/legacy-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/hidden-singular.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/hidden-singular-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Pattern requires a stable invertible object CTM even when hidden.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/hidden-singular.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/hidden-singular-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/page-relative.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/page-relative-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Pattern supports Object/Normal only.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/page-relative.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/page-relative-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-alpha.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-alpha-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Pattern cell must be explicitly filled, unstroked, opaque and visible.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-alpha.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-alpha-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-count.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-count-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG aggregate conservative pattern-cell budget exceeds1000000.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-count.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/cell-count-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/command-count.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/command-count-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG aggregate conservative pattern-cell budget exceeds1000000.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-svg-pattern-208-acceptance-exact/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/command-count.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-pattern-208-probe-final/command-count-refused.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "case-0",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "case-1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "case-2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "case-3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "case-4",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited-3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "controls": [
+    {
+      "label": "case-0",
+      "sourceUnicode": "",
+      "expandedNominalCells": 144,
+      "productSVGRead": false
+    },
+    {
+      "label": "case-1",
+      "sourceUnicode": "",
+      "expandedNominalCells": 165,
+      "productSVGRead": false
+    },
+    {
+      "label": "case-2",
+      "sourceUnicode": "",
+      "expandedNominalCells": 272,
+      "productSVGRead": false
+    },
+    {
+      "label": "case-3",
+      "sourceUnicode": "",
+      "expandedNominalCells": 156,
+      "productSVGRead": false
+    },
+    {
+      "label": "case-4",
+      "sourceUnicode": "",
+      "expandedNominalCells": 156,
+      "productSVGRead": false
+    },
+    {
+      "label": "source-1",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "source-2",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 610,
+      "productSVGRead": false
+    },
+    {
+      "label": "edited-1",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "edited-2",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 610,
+      "productSVGRead": false
+    },
+    {
+      "label": "edited-3",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "merged-1",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "merged-2",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 610,
+      "productSVGRead": false
+    },
+    {
+      "label": "merged-3",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "merged-4",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 611,
+      "productSVGRead": false
+    },
+    {
+      "label": "merged-5",
+      "sourceUnicode": "中文表单 Pattern",
+      "expandedNominalCells": 610,
+      "productSVGRead": false
+    }
+  ],
+  "pdfPages": 10,
+  "browserCalls": 0,
+  "wholeLibraryVisualPassed": false
+}

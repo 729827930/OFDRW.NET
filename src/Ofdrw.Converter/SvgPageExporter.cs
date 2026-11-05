@@ -30,7 +30,7 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
 /// outline glyphs and self-contained PNG images. Text is outlined, with separate
 /// source Unicode metadata; no selectable SVG text, scripting, external resources
 /// or complete Batik/OFD parity. Unsupported content fails before caller output.</summary>
-public static class SvgPageExporter
+public static partial class SvgPageExporter
 {
     public static byte[] Build(OfdReader reader,int pageNumber,SvgPageOptions? options=null)
     {ArgumentNullException.ThrowIfNull(reader);return new Export(reader,options??new()).Build(pageNumber);}
@@ -44,7 +44,7 @@ public static class SvgPageExporter
         var data=Build(reader,pageNumber,options);var temporary=Path.Combine(Path.GetDirectoryName(destination)!,".ofdrw-svg-"+Guid.NewGuid().ToString("N")+".tmp");
         try{using(var file=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))file.Write(data);File.Move(temporary,destination,false);}finally{if(File.Exists(temporary))File.Delete(temporary);}
     }
-    private sealed class Export
+    private sealed partial class Export
     {
         private static readonly XNamespace Ns="http://www.w3.org/2000/svg",Xlink="http://www.w3.org/1999/xlink";
         private readonly OfdReader reader;private readonly SvgPageOptions options;private readonly Action<long>? aggregateCharge;
@@ -312,14 +312,20 @@ public static class SvgPageExporter
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
-            var paint=source.ResolvePaintStyle(graphic);if(paint.PatternFill!=null)throw new NotSupportedException("SVG tiling paints are unsupported.");var s=paint.Style;if(!s.Visible&&paint.AxialFill==null&&paint.RadialFill==null)return;
-            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):paint.RadialFill is{}radial?Radial(radial,matrix):Color(s.Fill);if(!s.Visible)return;
-            var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,paint.AxialFill!=null||paint.RadialFill!=null||graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
+            var paint=source.ResolvePaintStyle(graphic);var s=paint.Style;if(!s.Visible&&paint.AxialFill==null&&paint.RadialFill==null&&paint.PatternFill==null)return;
+            var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var pattern=paint.PatternFill is{}tiles?PlanPattern(tiles,matrix,box):null;var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):paint.RadialFill is{}radial?Radial(radial,matrix):Color(s.Fill);if(!s.Visible)return;
+            var group=Clipped(canvas,ClipBox(box));group=Clip(group,source.Resources,graphic.Style.Clips,box,graphic.Style.Transform,paint.AxialFill!=null||paint.RadialFill!=null||paint.PatternFill!=null||graphic.Kind=="TextObject"&&Bool(x,"Stroke",false));var placed=E("g",A("transform",Matrix(matrix)));group.Add(placed);var fill=OpacityMath.Normalize(OpacityMath.Product(s.Fill.Alpha,s.Alpha));var stroke=OpacityMath.Normalize(OpacityMath.Product(s.Stroke.Alpha,s.Alpha));
             switch(graphic.Kind)
             {
                 case "PathObject":
                 {
                     if(x.Elements(OfdXml.Namespace+"AbbreviatedData").Count()!=1)throw new InvalidDataException("SVG Path requires one AbbreviatedData.");Check(x.Element(OfdXml.Namespace+"AbbreviatedData")!,"","");var data=PathGeometry.ToCubics(graphic.Path!);var d=CubicPath(data,matrix);var path=E("path",A("d",d),A("fill",Bool(x,"Fill",false)?fillPaint:"none"),A("fill-opacity",N(fill)),A("fill-rule",Rule(x)),A("stroke","none"));
+                    if(pattern!=null)
+                    {
+                        if(Bool(x,"Fill",false))placed.Add(PatternFill(pattern,d,Rule(x),fill));
+                        if(Bool(x,"Stroke",true)){var outline=E("path",A("d",d),A("fill","none"));Stroke(outline,s,Color(s.Stroke),stroke);placed.Add(outline);}
+                        break;
+                    }
                     string? extentClip=null;
                     if(Bool(x,"Fill",false))
                     {
@@ -381,7 +387,7 @@ public static class SvgPageExporter
             foreach(var items in plans)
             {
                 masks++;var id=Id();
-                // Stroked text and gradient paints need geometric opaque clipping,
+                // Stroked text, gradient and pattern paints need geometric opaque clipping,
                 // not an intermediate RGBA mask that quantizes overlapping ink.
                 // Each Area is a filled shape; one clipPath unions its Areas,
                 // nested groups intersect Clip elements. Legacy output is retained.

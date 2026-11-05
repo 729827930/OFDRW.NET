@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Ofdrw.Foundation" tests="8" failures="1" time="0.687926">
+  <testcase name="SVG pattern is finite vector compound ink under an owner clip with one opacity and independent stroke" classname="Ofdrw.Foundation" time="0.186878" />
+  <testcase name="SVG pattern handles gap lattice reflection shear translation and negative local cells" classname="Ofdrw.Foundation" time="0.034901" />
+  <testcase name="SVG pattern Chinese templates nested composites and all rotated merged pages export" classname="Ofdrw.Foundation" time="0.382282" />
+  <testcase name="SVG pattern hidden malformed singular and unsupported cell semantics still refuse" classname="Ofdrw.Foundation" time="0.012028" />
+  <testcase name="SVG pattern aggregate cells commands and output work limits reject atomically" classname="Ofdrw.Foundation" time="0.016824" />
+  <testcase name="SVG pattern owner plus499995cell commands refuses before expansion allocation" classname="Ofdrw.Foundation" time="0.002018" />
+  <testcase name="SVG pattern cancellation-prone inverse refuses instead of losing physical cells" classname="Ofdrw.Foundation" time="0.029725">
+    <failure type="Exception">System.Exception: Expected ill-conditioned pattern refusal; double inverse misses cell(-41,41)
+   at SvgPatternTests.IllConditioned() in /_/tests/Ofdrw.Tests/SvgPatternTests.cs:line 82
+   at Program.&lt;Main&gt;$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 146</failure>
+  </testcase>
+  <testcase name="SVG nonpattern frozen axial radial and source buffers retain exact bytes" classname="Ofdrw.Foundation" time="0.023041" />
+</testsuite>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Ofdrw.Foundation" tests="7" failures="1" time="0.902847">
+  <testcase name="SVG pattern is finite vector compound ink under an owner clip with one opacity and independent stroke" classname="Ofdrw.Foundation" time="0.178850" />
+  <testcase name="SVG pattern handles gap lattice reflection shear translation and negative local cells" classname="Ofdrw.Foundation" time="0.027021" />
+  <testcase name="SVG pattern Chinese templates nested composites and all rotated merged pages export" classname="Ofdrw.Foundation" time="0.440575" />
+  <testcase name="SVG pattern hidden malformed singular and unsupported cell semantics still refuse" classname="Ofdrw.Foundation" time="0.008646" />
+  <testcase name="SVG pattern aggregate cells commands and output work limits reject atomically" classname="Ofdrw.Foundation" time="0.010524" />
+  <testcase name="SVG pattern owner plus499995cell commands refuses before expansion allocation" classname="Ofdrw.Foundation" time="0.203607">
+    <failure type="InvalidDataException">System.IO.InvalidDataException: SVG expanded pattern path exceeds4MiB.
+   at Ofdrw.Converter.SvgPageExporter.Export.PatternFill(PatternPlan plan, String owner, String rule, Double opacity) in /_/src/Ofdrw.Converter/SvgPatternFill.cs:line 41
+   at Ofdrw.Converter.SvgPageExporter.Export.Draw(XElement canvas, SceneLayer source, GraphicObject graphic) in /_/src/Ofdrw.Converter/SvgPageExporter.cs:line 325
+   at Ofdrw.Converter.SvgPageExporter.Export.Build(Int32 number) in /_/src/Ofdrw.Converter/SvgPageExporter.cs:line 128
+   at Ofdrw.Converter.SvgPageExporter.Build(OfdReader reader, Int32 pageNumber, SvgPageOptions options) in /_/src/Ofdrw.Converter/SvgPageExporter.cs:line 36
+   at SvgPatternTests.CombinedCommands() in /_/tests/Ofdrw.Tests/SvgPatternTests.cs:line 75
+   at Program.&lt;Main&gt;$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 146</failure>
+  </testcase>
+  <testcase name="SVG nonpattern frozen axial radial and source buffers retain exact bytes" classname="Ofdrw.Foundation" time="0.033369" />
+</testsuite>

@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment208: bounded SVG vector pattern fills
+
+SVG补齐已有Object/Normal不透明多边形图案，按有界矢量单次Alpha展开，保留间距、仿射及模板/Composite裁剪。独审修复命令合计越界及病态逆矩阵漏格准入；修正新路线漏选几何裁剪造成的10组差异，原材料与零门槛保留。最终1569/0和15组独立名义几何全页对照通过；旧视觉失败不改判，CI Actions读取被拒仍未知。见[SVG-PATTERNS.md](SVG-PATTERNS.md)，不代表全模块或任意CTM像素等价。
+
 ## Increment207: static16-bit alpha PNG images
 
 共享PNG解码补齐GrayAlpha16/RGBA16，普通/Adam7及5种字节滤波沿原预算，完整样本高字节缩减为straight RGBA8，保留隐藏RGB和默认原始PNG。完整功能1561/0；4份FFmpeg原始16位参考、8份旧无Alpha参考和30组全页Native/RSVG/Cairo控制通过。原JPEG17项严格像素失败及其他旧失败不改判；这不是完整16位输出、色彩管理、全ImageIO或模块等价。见[PNG16-ALPHA.md](PNG16-ALPHA.md)。

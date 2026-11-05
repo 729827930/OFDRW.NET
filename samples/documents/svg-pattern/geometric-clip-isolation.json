@@ -1,0 +1,7 @@
+{
+  "replacedMaskCount": 5,
+  "differentChannels": 0,
+  "maxChannelError": 0,
+  "tolerance": 0,
+  "scope": "Only derivedSVG mask-to-geometric causal isolation; originalfailedSVG/reference retained"
+}
