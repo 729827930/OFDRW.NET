@@ -84,8 +84,9 @@ internal static class EditCommands
                     case"insert":
                         Fields(operation,"action source document pages before");var source=Number(operation,"source");if(source<1||source>readers.Count)throw new ArgumentOutOfRangeException(nameof(args),"Edit source indices start at one.");
                         editor.InsertPages(Number(operation,"before"),readers[source-1],Number(operation,"document",1)-1,operation.TryGetProperty("pages",out _)?Pages(operation,"pages"):null);break;
+                    case"fit-page":
                     case"crop":
-                        Fields(operation,"action page box");var array=operation.GetProperty("box");if(array.ValueKind!=JsonValueKind.Array||array.GetArrayLength()!=4)throw new JsonException("Crop box requires[x,y,width,height].");var v=array.EnumerateArray().Select(e=>e.GetDouble()).ToArray();editor.CropPage(Number(operation,"page"),new(v[0],v[1],v[2],v[3]));break;
+                        Fields(operation,"action page box");var array=operation.GetProperty("box");if(array.ValueKind!=JsonValueKind.Array||array.GetArrayLength()!=4)throw new JsonException("Crop box requires[x,y,width,height].");var v=array.EnumerateArray().Select(e=>e.GetDouble()).ToArray();if(action=="fit-page")editor.FitPage(Number(operation,"page"),new(v[0],v[1],v[2],v[3]));else editor.CropPage(Number(operation,"page"),new(v[0],v[1],v[2],v[3]));break;
                     default:throw new NotSupportedException("Unknown edit operation: "+action);
                 }
             }

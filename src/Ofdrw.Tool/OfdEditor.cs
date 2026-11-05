@@ -104,6 +104,15 @@ public sealed partial class OfdEditor
     {
         var index=Index(number);var value=Composition(pages[index]).Rotate(clockwiseDegrees);ApplyComposition(index,pages[index],value,value.Pieces.Sum(p=>1+(p.ObjectTransforms?.Count??0)+(p.ObjectAppearances?.Count??0)));return this;
     }
+    /// <summary>Fit the current physical page uniformly and centrally to a new paper
+    /// box in millimetres. Source viewports remain clips, never redaction. Optional
+    /// area boxes and navigation coordinates transform; numeric zoom is retained.
+    /// Existing annotation and explicit link-region transform restrictions apply.</summary>
+    public OfdEditor FitPage(int number,Box target)
+    {
+        var index=Index(number);var value=Composition(pages[index]).Fit(target);
+        ApplyComposition(index,pages[index],value,value.Pieces.Sum(p=>1+p.Viewports.Count+(p.ObjectTransforms?.Count??0)+(p.ObjectAppearances?.Count??0)));return this;
+    }
     /// <summary>Stack an original source page as one complete template/content scene.
     /// Host Physical/Application canvas and print hints remain; source viewports clip its
     /// own objects. Original world coordinates plus dx/dy are used without fit/scale.

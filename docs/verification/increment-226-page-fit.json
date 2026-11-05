@@ -1,0 +1,716 @@
+{
+  "passed": false,
+  "functionalPassed": true,
+  "calls": [
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/body-fit.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/body-fit.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd",
+        "1",
+        "4",
+        "/tmp/ofdrw-page-fit-226-final-independent/unsupported-nav.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: SVG does not support Document property/child.\n"
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-1.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd",
+        "1",
+        "320",
+        "240",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd",
+        "1",
+        "4",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-1.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "1",
+        "320",
+        "320",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-independent/body-fit.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-2.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd",
+        "2",
+        "320",
+        "240",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd",
+        "2",
+        "4",
+        "/tmp/ofdrw-page-fit-226-final-independent/source-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-2.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "2",
+        "320",
+        "320",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-independent/body-fit.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/source.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: XYZ destination lies outside the supported page physical/application viewport; no clamping is performed.\n"
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fit.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fit.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/cropped-source.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.ofd",
+        "1",
+        "240",
+        "120",
+        "/tmp/ofdrw-page-fit-226-final-independent/cropped-source.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-plain.ofd",
+        "1",
+        "4",
+        "/tmp/ofdrw-page-fit-226-final-independent/cropped-source.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fit.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fitted.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fit.ofd",
+        "1",
+        "240",
+        "240",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fitted.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fit.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-page-fit-226-final-independent/crop-fitted.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-aspect.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-aspect.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-source.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd",
+        "1",
+        "320",
+        "240",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-source.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd",
+        "1",
+        "4",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-source.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-aspect.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-fitted.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-aspect.ofd",
+        "1",
+        "320",
+        "240",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-fitted.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-aspect.ofd",
+        "1",
+        "8",
+        "/tmp/ofdrw-page-fit-226-final-independent/same-fitted.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/merged.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/fitted.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-page-fit-226-final-independent/merged.ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/merged.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/huge.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/huge.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Composed page geometry exceeds supported bounds.\n"
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/tiny.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/tiny.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Page fit scale must be between 0.001 and 1000.\n"
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-page-fit-226-final-independent/extra.json",
+        "/tmp/ofdrw-page-fit-226-final-independent/extra.ofd",
+        "/tmp/ofdrw-page-fit-226-final-acceptance/assets/page-fit/plain.ofd"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unknown/duplicate edit property: stretch\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "letterbox-1",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "letterbox-1",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "letterbox-1",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "letterbox-2",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "letterbox-2",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "letterbox-2",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "crop",
+      "backend": "RSVG",
+      "differentChannels": 145,
+      "maxChannelError": 2,
+      "tolerance": 0
+    },
+    {
+      "label": "crop",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "same-aspect",
+      "backend": "Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "same-aspect",
+      "backend": "RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "same-aspect",
+      "backend": "Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pdfPages": 20,
+  "wholeLibraryVisualPassed": false,
+  "reference": "Pillow white padding of unchanged source; pypdf raw PDF boxes and destinations",
+  "svgNavigation": "Existing navigation export refusal retained; SVG comparisons use explicitly body-only source and fitted documents",
+  "rsvgImageTranslationIsolation": [
+    {
+      "kind": "direct",
+      "differentChannels": 145,
+      "maxChannelError": 2,
+      "sameSignedDifferencesAsOriginalCrop": true
+    },
+    {
+      "kind": "nested",
+      "differentChannels": 145,
+      "maxChannelError": 2,
+      "sameSignedDifferencesAsOriginalCrop": true
+    }
+  ],
+  "versions": {
+    "librsvg": "2.60.0",
+    "Cairo": "1.18.4",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0",
+    "pdftocairo": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "SDK": "10.0.403"
+  },
+  "round": 226,
+  "scope": "Uniform centered page fit; bounded .NET editing extension built on existing page/CTM semantics. Not an upstream Java API parity claim.",
+  "unitTests": {
+    "fullBeforeAdditionalScopedCase": {
+      "name": "Ofdrw.Foundation",
+      "tests": "1660",
+      "failures": "0",
+      "time": "71.828593"
+    },
+    "finalTargeted": {
+      "name": "Ofdrw.Foundation",
+      "tests": "7",
+      "failures": "0",
+      "time": "2.675423"
+    },
+    "fullSuiteAfterAdditionalTestCaseRerun": true,
+    "fullFinal": {
+      "name": "Ofdrw.Foundation",
+      "tests": "1661",
+      "failures": "0",
+      "time": "78.905261"
+    },
+    "fullFinalXmlSha256": "8dc58f772f04c02f7fef25814b360ebb45508d3ad843904b1d20244d1514f6e2"
+  },
+  "ordinaryPublishedChecks": {
+    "count": 23,
+    "passed": true
+  },
+  "independentProbeExitCode": 1,
+  "failureAnalysis": "Original crop RSVG 145 channels/max2 is retained. Independently authored direct and nested SVG images reproduce identical signed differences without OFD/editor/exporter. Limited to recorded versions, not proof of every SVG/image behavior.",
+  "review": {
+    "kind": "Main-session source review plus independent pypdf/Pillow/librsvg/Cairo controls; not a second AI reviewer",
+    "checks": [
+      "Operation charge occurs after geometry/annotation/link/text validation",
+      "Old crop physical viewport retained even after letterboxing",
+      "Optional page boxes and PageBlock/Composite geometry retained",
+      "Default link source and target coordinates transform independently; numeric zoom unchanged",
+      "Nonunit annotation and explicit Region source transforms refuse before charge",
+      "No source mutation, no resource bytes rewritten, original signature/permission rejection retained",
+      "Per-fit scale .001..1000, accumulated matrix and 128 viewport guards",
+      "CLI unknown properties/oversize/bad targets fail before output",
+      "Final review found and fixed omitted accumulated object-edit matrix bounds; 1000x object edit then 2x fit refuses before consuming the second operation"
+    ],
+    "additionalCaseFinding": "Outside-physical BleedBox already refused by PDF for source and fitted documents; retained explicit refusals rather than removing this input."
+  },
+  "earlyFailures": [
+    {
+      "path": "artifacts/local-increment-226/target.log",
+      "sha256": "31496add30ff4dd1d696a378d235ca4a62cae31c3e83555d18bb11fdbef1308a",
+      "text": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/PageFitTests.cs(37,61): error CS0104: 'PngImage' is an ambiguous reference between 'Ofdrw.Graphics.PngImage' and 'Ofdrw.Imaging.PngImage' [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/PageFitTests.cs(42,263): error CS1061: 'TextObject' does not contain a definition for 'TextCodes' and no accessible extension method 'TextCodes' accepting a first argument of type 'TextObject' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/PageFitTests.cs(65,126): error CS1061: 'OfdId' does not contain a definition for 'Build' and no accessible extension method 'Build' accepting a first argument of type 'OfdId' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n"
+    },
+    {
+      "path": "artifacts/local-increment-226/target2.log",
+      "sha256": "c3e553005e5ab87f4d45dcb194c9fca3b851cb8d201ab6b85a5b3db87d8f487c",
+      "text": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/PageFitTests.cs(42,263): error CS1061: 'TextObject' does not contain a definition for 'ToXml' and no accessible extension method 'ToXml' accepting a first argument of type 'TextObject' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n"
+    },
+    {
+      "path": "artifacts/local-increment-226/target3.log",
+      "sha256": "0cf8e758d703b88792b5afe80bdde79e0136671523e12b472d7e2e2e946ab2cc",
+      "text": "FAIL Page fit scales Chinese text paths images and templates without changing normalized pixels\nSystem.NotSupportedException: PDF embedded font has no glyph for U+7B2C.\n   at Ofdrw.Converter.PdfFonts.Layout(ResourceCatalog resources, XElement xml) in /_/src/Ofdrw.Converter/PdfText.cs:line 91\n   at Ofdrw.Converter.PdfExporter.Export.Draw(StringBuilder output, StringBuilder textLayer, SceneLayer source, GraphicObject graphic) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 276\n   at Ofdrw.Converter.PdfExporter.Export.Build(Nullable`1 selected) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 171\n   at Ofdrw.Converter.PdfExporter.Build(OfdReader reader, Nullable`1 documentIndex, Boolean flattenAnnotations, Boolean embedAttachments) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 36\n   at PageFitTests.Geometry() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 42\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nFAIL Page fit letterboxes rather than stretching and preserves original crop viewport\nSystem.ArgumentException: Source array was not long enough. Check the source index, length, and the array's lower bounds. (Parameter 'sourceArray')\n   at System.Array.CopyImpl(Array sourceArray, Int32 sourceIndex, Array destinationArray, Int32 destinationIndex, Int32 length, Boolean reliable)\n   at PageFitTests.Clipping() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 47\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nFAIL Page fit maps navigation and default link rectangles while retaining explicit zoom\nSystem.NotSupportedException: PDF embedded font has no glyph for U+7B2C.\n   at Ofdrw.Converter.PdfFonts.Layout(ResourceCatalog resources, XElement xml) in /_/src/Ofdrw.Converter/PdfText.cs:line 91\n   at Ofdrw.Converter.PdfExporter.Export.Draw(StringBuilder output, StringBuilder textLayer, SceneLayer source, GraphicObject graphic) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 276\n   at Ofdrw.Converter.PdfExporter.Export.Build(Nullable`1 selected) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 171\n   at Ofdrw.Converter.PdfExporter.Build(OfdReader reader, Nullable`1 documentIndex, Boolean flattenAnnotations, Boolean embedAttachments) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 36\n   at PageFitTests.Navigation() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 53\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nFAIL Page fit composes with rotation object edits overlay duplication and merge\nSystem.NotSupportedException: Embedded font has no glyph for U+7B2C.\n   at Ofdrw.Graphics.PageRasterizer.Canvas.GlyphOutlines(ResourceCatalog resources, XElement xml, Action`2 paint) in /_/src/Ofdrw.Graphics/PageRasterizer.cs:line 396\n   at Ofdrw.Graphics.PageRasterizer.Canvas.Text(SceneLayer source, GraphicObject graphic, XElement xml, AffineMatrix matrix, Box boundary, UInt32[] clip, ResolvedGraphicStyle style) in /_/src/Ofdrw.Graphics/PageRasterizer.cs:line 354\n   at Ofdrw.Graphics.PageRasterizer.Canvas.Draw(Byte[] result) in /_/src/Ofdrw.Graphics/PageRasterizer.cs:line 219\n   at Ofdrw.Graphics.PageRasterizer.RenderCore(OfdReader reader, Int32 pageNumber, Int32 width, Int32 height, Int32 documentIndex, Nullable`1 density, StrokeBoundaryRule strokeBoundaries, Rgba background, TextAdvanceMode textAdvances) in /_/src/Ofdrw.Graphics/PageRasterizer.cs:line 93\n   at Ofdrw.Graphics.PageRasterizer.Render(OfdReader reader, Int32 pageNumber, Int32 width, Int32 height, Int32 documentIndex) in /_/src/Ofdrw.Graphics/PageRasterizer.cs:line 29\n   at PageFitTests.Pixels(OfdReader r, Int32 page, Int32 w, Int32 h) in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 37\n   at PageFitTests.Composition() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 59\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nFAIL Page fit unsupported annotations regions geometry and work limits reject atomically\nSystem.ArgumentOutOfRangeException: Box coordinates must be finite and dimensions positive. (Parameter 'width')\n   at Ofdrw.Core.Box..ctor(Double x, Double y, Double width, Double height) in /_/src/Ofdrw.Core/BasicTypes.cs:line 17\n   at PageFitTests.Refusals() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 63\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nPASS Page fit emits reproducible Chinese two-page form and cropped fixtures\n1/6 passed in 2.67s\n"
+    },
+    {
+      "path": "artifacts/local-increment-226/target4.log",
+      "sha256": "b8e4bfe71fc529f23c4bb10d5625389a5be197568c0ad839ae26151c19a56401",
+      "text": "PASS Page fit scales Chinese text paths images and templates without changing normalized pixels\nPASS Page fit letterboxes rather than stretching and preserves original crop viewport\nPASS Page fit maps navigation and default link rectangles while retaining explicit zoom\nPASS Page fit composes with rotation object edits overlay duplication and merge\nFAIL Page fit unsupported annotations regions geometry and work limits reject atomically\nSystem.ArgumentOutOfRangeException: Box coordinates must be finite and dimensions positive. (Parameter 'width')\n   at Ofdrw.Core.Box..ctor(Double x, Double y, Double width, Double height) in /_/src/Ofdrw.Core/BasicTypes.cs:line 17\n   at PageFitTests.Refusals() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 63\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nPASS Page fit emits reproducible Chinese two-page form and cropped fixtures\n5/6 passed in 2.73s\n"
+    },
+    {
+      "path": "artifacts/local-increment-226/target7.log",
+      "sha256": "6d860a4b3963c9777ac67652f134b20a2b7c16c5b587160812c7372fd9637b51",
+      "text": "PASS Page fit scales Chinese text paths images and templates without changing normalized pixels\nPASS Page fit letterboxes rather than stretching and preserves original crop viewport\nPASS Page fit maps navigation and default link rectangles while retaining explicit zoom\nPASS Page fit composes with rotation object edits overlay duplication and merge\nPASS Page fit unsupported annotations regions geometry and work limits reject atomically\nFAIL Page fit preserves application and print boxes plus PageBlock Composite geometry\nSystem.NotSupportedException: PDF ContentBox/BleedBox extending outside PhysicalBox needs further print-semantics handling.\n   at Ofdrw.Converter.PdfExporter.Export.ValidateHint(Nullable`1 hint, Box physical) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 211\n   at Ofdrw.Converter.PdfExporter.Export.Build(Nullable`1 selected) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 163\n   at Ofdrw.Converter.PdfExporter.Build(OfdReader reader, Nullable`1 documentIndex, Boolean flattenAnnotations, Boolean embedAttachments) in /_/src/Ofdrw.Converter/PdfExporter.cs:line 36\n   at PageFitTests.ScopedGeometry() in /_/tests/Ofdrw.Tests/PageFitTests.cs:line 74\n   at Program.<Main>$(String[] args) in /_/tests/Ofdrw.Tests/Program.cs:line 164\nPASS Page fit emits reproducible Chinese two-page form and cropped fixtures\n6/7 passed in 2.43s\n"
+    },
+    {
+      "path": "artifacts/local-increment-226/independent.log",
+      "sha256": "18c9b9ccb51a37aff50731e33032c823f7632bf4a9118b2518edd999b07c1752",
+      "text": "Traceback (most recent call last):\n  File \"/workspace/OFDRW.NET/scripts/acceptance_page_fit.py\", line 39, in <module>\n    for page in [1,2]:compare('letterbox-'+str(page),images('source-'+str(page),assets/'source.ofd',page,320,240,4),images('fitted-'+str(page),fitted,page,320,320,2),(320,320),(0,40))\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/OFDRW.NET/scripts/acceptance_page_fit.py\", line 26, in images\n    png=w/(name+'.png');svg=w/(name+'.svg');run(['render',source,page,width,height,png]);run(['export-svg',source,page,ppm,svg]);validate(svg.read_bytes());render(svg,w/(name+'-svg.png'))\n                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/OFDRW.NET/scripts/acceptance_page_fit.py\", line 19, in run\n    v=subprocess.run([str(a.published.resolve()/'Ofdrw.Cli'),*map(str,args)],cwd=w/'clean',env=env,capture_output=True,text=True,timeout=180);r['calls'].append(dict(args=list(map(str,args)),exit=v.returncode,expected=expected,stderr=v.stderr));assert v.returncode==expected,(args,v.stdout,v.stderr);return v.stdout\n                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (['export-svg', PosixPath('/tmp/ofdrw-page-fit-226-target/assets/page-fit/source.ofd'), 1, 4, PosixPath('/tmp/ofdrw-page-fit-226-independent/source-1.svg')], '', 'Unsupported: SVG does not support Document property/child.\\n')\n"
+    }
+  ],
+  "earlyFailuresExplanation": "Test integration defects (API names, RGB byte width, missing owned-font glyph, constructor evaluated before refusal callback), existing SVG navigation refusal and PDF external BleedBox restriction. Inputs/results preserved here; no threshold changes.",
+  "sampleFiles": [
+    {
+      "path": "samples/documents/page-fit/crop-fitted-svg.png",
+      "bytes": 4563,
+      "sha256": "47bfa5508485f3661f23e2f846c12789b07fef12b978d822ccabc38df06738bb"
+    },
+    {
+      "path": "samples/documents/page-fit/crop-fitted.svg",
+      "bytes": 11758,
+      "sha256": "c12a7d44bc6183a9ad8a7860b81b05a879fcf62346b02f323b039ee51e078210"
+    },
+    {
+      "path": "samples/documents/page-fit/cropped-source-svg.png",
+      "bytes": 4100,
+      "sha256": "e50c6753f767550109749107ef8d1579b51f5b8801005b078e9f03d0a25cbf4d"
+    },
+    {
+      "path": "samples/documents/page-fit/cropped-source.svg",
+      "bytes": 11225,
+      "sha256": "2d136addf41be56f81f22949f92ea1553d6bda1c2897e189bafa7565f9fd85c5"
+    },
+    {
+      "path": "samples/documents/page-fit/fitted.ofd",
+      "bytes": 98844,
+      "sha256": "9a9a9596159b12de3ac83f8054d9ffba152d9ad3926624a126c17e4bc1e3dfa7"
+    },
+    {
+      "path": "samples/documents/page-fit/fitted.pdf",
+      "bytes": 29738,
+      "sha256": "bd00c73678701ac5a8983f0daf42f8df634e4231a8b640eeca7e9b5f90432a0b"
+    },
+    {
+      "path": "samples/documents/page-fit/isolated-direct-source.svg",
+      "bytes": 379,
+      "sha256": "6a509c3b2d999773cd7533aa27e7cfec18c2ccbbf1dfbbb5280aca7ab90dcea0"
+    },
+    {
+      "path": "samples/documents/page-fit/isolated-direct-target.svg",
+      "bytes": 380,
+      "sha256": "677fccf09d354be17b4b842526ce32373eea8c10c8f41bb8984d9106284560e2"
+    },
+    {
+      "path": "samples/documents/page-fit/isolated-nested-source.svg",
+      "bytes": 450,
+      "sha256": "59e23dd96acf71014951079ce024dca438dd583671b31d9b780e1adffb4bd8ff"
+    },
+    {
+      "path": "samples/documents/page-fit/isolated-nested-target.svg",
+      "bytes": 445,
+      "sha256": "7eaa7e9c8cddbbb2fd131d69fa5cb79834bf8aad33b7cea4c9fc2a7383b75576"
+    },
+    {
+      "path": "samples/documents/page-fit/plain.ofd",
+      "bytes": 98633,
+      "sha256": "e5ab4f92ee544e5505f60962e2aa0d1d9d9585e79a509587193d02d901d2247e"
+    },
+    {
+      "path": "samples/documents/page-fit/preview.png",
+      "bytes": 3305,
+      "sha256": "0ac2fd9a477e8d9489647c739b7c9b33cb4c2ead8130580a4f154e6d2fb48f70"
+    },
+    {
+      "path": "samples/documents/page-fit/source.ofd",
+      "bytes": 98955,
+      "sha256": "7059b92bb521adc2a356b3bba0e77a9afac372087604db5d80cbbc2b48513c1d"
+    }
+  ],
+  "inheritedNotRerun": [
+    "Previous independent font/visual reference runs, all frozen historical strict failures",
+    "Cold-clone EROFS; HTML admin block; Actions denied/CI unknown",
+    "Windows/macOS GUI PDFUA broad interoperability and cryptographic signatures"
+  ],
+  "budget": {
+    "round": 226,
+    "initialCommit": "2fcaf76d21b5fa7e7b233e622df5e9bbce8f4da4",
+    "initialFree": {
+      "persistent": 15453511680,
+      "temporary": 9417113600
+    },
+    "reservePerVolume": 134217728,
+    "plannedMaximumAdditionalPersistent": 33554432,
+    "plannedMaximumAdditionalTemporary": 536870912,
+    "scope": "Explicit uniform page fit, preserving crops/navigation, existing annotation/Region limits. No full recovery tree.",
+    "startedUtc": "2026-11-05T13:44:50Z"
+  },
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "paths": [
+      "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/doc/CT_PageArea.java",
+      "ofdrw-core/src/main/java/org/ofdrw/core/pageDescription/CT_GraphicUnit.java",
+      "ofdrw-core/src/main/java/org/ofdrw/core/action/actionType/actionGoto/CT_Dest.java",
+      "ofdrw-tool/src/main/java/org/ofdrw/tool/merge/OFDMerger.java"
+    ],
+    "finding": "Pinned core stores page boxes and six-value graphic CTM; merge selects source pages. No matching FitPage convenience API claimed."
+  },
+  "rsvgFailurePixelBounds": [
+    140,
+    109,
+    236,
+    110
+  ],
+  "finalPublishedAcceptance": {
+    "sha256": "103a2249a841601740b71b6f5727ad3df5b0c0e2f9b928a651b3a29f5d9837c7",
+    "checks": 23,
+    "passed": true
+  },
+  "finalIndependentResultSha256": "c0cce72410bcde84635df09b55c770453b8f9d67a84d13d049217808f90777c1"
+}

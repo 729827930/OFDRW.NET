@@ -131,6 +131,7 @@ tests=tests.Concat(UnpaintedTextTests.Cases).ToArray();
 tests=tests.Concat(OrientedTiffTests.Cases).ToArray();
 tests=tests.Concat(LegacyKernTests.Cases).ToArray();
 tests=tests.Concat(SinglePositionTests.Cases).ToArray();
+tests=tests.Concat(PageFitTests.Cases).ToArray();
 tests=tests.Concat(RleBmpTests.Cases).ToArray();
 tests=tests.Concat(VariationCmapTests.Cases).ToArray();
 tests=tests.Concat(VariationFlowTests.Cases).ToArray();

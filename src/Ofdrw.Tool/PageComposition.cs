@@ -42,6 +42,30 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         var area=new PageArea(MapArea(Area.PhysicalBox),MapArea(Area.ApplicationBox),MapArea(Area.ContentBox),MapArea(Area.BleedBox));ValidateBox(area.PhysicalBox!.Value);
         return new(area,Pieces.Select(p=>p with{Transform=p.Transform.Then(matrix),Viewports=p.Viewports.Select(v=>Map(v,matrix)).ToArray(),ObjectTransforms=p.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value.Then(matrix))}).ToArray());
     }
+    internal PageComposition Fit(Box target)
+    {
+        ValidateBox(target);var source=Area.PhysicalBox!.Value;
+        var scale=Math.Min(target.Width/source.Width,target.Height/source.Height);
+        var matrix=new AffineMatrix(scale,0,0,scale,target.X+(target.Width-source.Width*scale)/2-source.X*scale,target.Y+(target.Height-source.Height*scale)/2-source.Y*scale);
+        if(!double.IsFinite(scale)||scale<.001||scale>1000)throw new NotSupportedException("Page fit scale must be between 0.001 and 1000.");
+        // Keep the old viewport even when the new paper adds blank margins. In
+        // particular, CropPage must never reveal formerly cropped source content.
+        AffineMatrix Combine(AffineMatrix original)
+        {
+            var transform=original.Then(matrix);
+            if(new[]{transform.A,transform.B,transform.C,transform.D}.Any(v=>!double.IsFinite(v)||Math.Abs(v)>1000)||Math.Abs(transform.A*transform.D-transform.B*transform.C)<1e-12)throw new NotSupportedException("Accumulated page fit transform exceeds supported bounds.");
+            return transform;
+        }
+        var pieces=Pieces.Select(p=>
+        {
+            var transform=Combine(p.Transform);
+            var viewports=p.Viewports.Append(source).Distinct().ToArray();
+            if(viewports.Length>128)throw new InvalidDataException("Page fit viewport count limit exceeded.");
+            return p with{Transform=transform,Viewports=viewports.Select(v=>Map(v,matrix)).ToArray(),ObjectTransforms=p.ObjectTransforms?.ToDictionary(v=>v.Key,v=>Combine(v.Value))};
+        }).ToArray();
+        Box? Mapped(Box? b)=>b is{}v?Map(v,matrix):null;
+        return new(new(target,Mapped(Area.ApplicationBox),Mapped(Area.ContentBox),Mapped(Area.BleedBox)),pieces);
+    }
     internal PageComposition Overlay(PageComposition source,double dx,double dy,bool behind)
     {
         if(!double.IsFinite(dx)||!double.IsFinite(dy)||Math.Abs(dx)>1e6||Math.Abs(dy)>1e6)throw new ArgumentOutOfRangeException(nameof(dx),"Overlay translation must be finite and bounded.");

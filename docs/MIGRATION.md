@@ -1,5 +1,7 @@
 最新225：[GPOS单字形定位](GPOS-SINGLE-POSITION.md)，完整移植仍未完成，以交接入口为准。
 
+最新226：[页面等比适配纸张](PAGE-FIT.md)已接入编辑API/CLI；严格视觉11通过/1保留失败，详见最新交接。
+
 最新224：Canvas四向文字及字距，见[交接入口](../HANDOFF.md)和[实际范围](CANVAS-TEXT-DIRECTIONS.md)。历史统计不代表完整度。
 
 # Current migration status
