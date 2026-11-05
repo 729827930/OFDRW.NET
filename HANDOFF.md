@@ -17,6 +17,7 @@
 - RLE BMP：44份自生成图像与产品/JDK21.0.12.1像素一致；Pillow12.3.0为39通过、5异常。30组 Native/RSVG/Cairo **同后端**输入对照零差，20页PDF文字和原始图像流已核验。严格独立探针仍退出1，不能写成全视觉通过。
 - 上轮 legacy kern：规范/FontTools18组一致；HarfBuzz10.2.0为14通过、4项覆盖字距不同，原失败保留。
 - [215完整紧凑验证记录](docs/verification/increment-215-rle-bmp.json)、[214记录](docs/verification/increment-214-legacy-kern.json)、[中文RLE样例](samples/documents/rle-bmp/README.md)、[字距样例](samples/documents/legacy-kern/README.md)均在Git中。原始输入、生成器、测试源码和必要许可也在Git中。
+- 新克隆/新CLI Home已实际尝试：SDK版本检查通过，首次构建在NuGet命名互斥锁初始化遇只读目录EROFS，已停止。**冷启动构建/测试/publish未完成**；使用已有发布文件的新Home应用探针通过功能检查，不能替代冷构建。详见 [启动限制和接续步骤](docs/handoff/SETUP.md)。
 - Actions 读取曾被平台拒绝；**远端 CI 状态未知**。本地通过和成功推送不等于 CI 通过，不能换接口绕过拒绝。
 - 过去有18个独有历史载荷经明确授权删除，不能从当前克隆回放。旧 `artifacts/` 链不是本项目的构建前提，也不能承诺历史证据全部齐全。
 

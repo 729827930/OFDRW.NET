@@ -2,6 +2,12 @@
 
 以下是从仓库根目录执行的 Linux/Bash 路线。已验证的具体冷克隆结果在 [cold-start.json](cold-start.json)；Windows/macOS尚无本次实测，不能把CI配置矩阵当平台通过。
 
+## 本次冷克隆的实际结果
+
+已从已提交源码用 `git clone --no-local` 建立独立克隆；没有复制旧 artifacts、bin/obj 或 CLI Home。新脚本下 `dotnet --version` 为10.0.403，但首次 `dotnet build` 在 NuGet 初始化中失败：`NuGet-Migrations` 命名互斥锁尝试在 `/home/agent/.dotnet/corefx/Runtime/SharedMemory` 下创建目录，返回 `EROFS`。该动作已停止，没有改权限、改互斥锁路径或提权重试；**新Home的构建、全套测试和publish尚未通过**。继续该项需要正常受支持且用户目录可写的SDK环境，不能绕过当前限制。以下命令是接续步骤，不是本次全部通过的声明。
+
+新Home下两项应用探针已经实际执行，但输入是原环境已成功构建的发布文件：RLE功能通过/严格5项失败，kern功能通过/严格4项失败。它们证明探针不再硬编码旧Home，不能代替冷启动SDK验收。完整条件、结果和发布文件哈希见 [cold-start.json](cold-start.json)。
+
 ## 所需环境
 
 - Git；**.NET SDK 10.0.403**。`global.json` 禁止版本滚动，`Directory.Build.props` 为 `net10.0`、警告视为错误、确定性构建。运行发布程序需.NET10运行时；当前实测10.0.14。SDK的获取/安装由新环境按正常权限处理，本仓库不内置SDK。

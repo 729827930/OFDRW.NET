@@ -1,5 +1,182 @@
 {
-  "status": "pending actual fresh-clone verification",
+  "status": "blocked: fresh-home SDK initialization; portable application probes verified",
+  "date": "2026-11-05",
   "productCommit": "afdcf72c95cda96b0e4a240a58e28f46f182f871",
-  "note": "Updated only after execution; this pending record is not a pass."
+  "cloneCommit": "dd74d8fc923e6c608abbc7f8d2ca87fe8f020f97",
+  "cloneMethod": "git clone --no-local from committed local repository; no original artifacts/bin/obj or CLI Home copied",
+  "sdk": "10.0.403",
+  "platform": "Linux",
+  "bootstrap": "source scripts/dev-env.sh with inherited CLI Home/XDG/test-assets variables removed in a separate new-clone shell",
+  "certificateGeneration": "false",
+  "sdkVersionCheck": {
+    "exitCode": 0,
+    "observed": "10.0.403"
+  },
+  "coldBuild": {
+    "exitCode": 1,
+    "action": "scripts/acceptance.py: dotnet build OFDRW.NET.sln -c Release --nologo",
+    "reason": "NuGet-Migrations named mutex initialization failed: mkdirat under /home/agent/.dotnet/corefx/Runtime/SharedMemory/.dotnet/shm returned EROFS",
+    "state": "stopped; not retried or routed around; no elevation, permissions, credentials or certificate changes",
+    "logSha256": "f228181df5379949499bd09fd40dd02bf8047d4e08f1385ecc29b4a089381428"
+  },
+  "coldTestsRun": false,
+  "coldPublishRun": false,
+  "portableApplicationProbes": [
+    {
+      "name": "portable-rle",
+      "exitCode": 1,
+      "functionalPassed": true,
+      "strictPassed": false,
+      "cliCalls": 154,
+      "sameBackendPairs": 30,
+      "pdfPages": 20,
+      "reportSha256": "6c9b66aa1e95e67a0237c5104f2159fecc0aee0961ff04ef8c46ddcfdbba51a6",
+      "fixtures": 44,
+      "authoredAndJdkExact": 44,
+      "pillowExact": 39,
+      "pillowExceptions": 5,
+      "pdfImageUses": 20,
+      "pillowVersion": "12.3.0"
+    },
+    {
+      "name": "portable-kern",
+      "exitCode": 1,
+      "functionalPassed": true,
+      "strictPassed": false,
+      "cliCalls": 50,
+      "sameBackendPairs": 30,
+      "pdfPages": 20,
+      "reportSha256": "d546129eb92bd08fe6406ccf621bde58fe6c9850768429931fad6929ab7e7e6a",
+      "shapes": 18,
+      "harfBuzzExact": 14,
+      "harfBuzzDifferences": 4,
+      "harfBuzzVersion": "10.2.0",
+      "fontToolsVersion": "4.61.1"
+    }
+  ],
+  "publication": {
+    "origin": "Previously successful original-environment product acceptance; NOT built in cold clone",
+    "files": [
+      {
+        "file": "Licenses/Collection-APACHE-LICENSE.txt",
+        "sha256": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d"
+      },
+      {
+        "file": "Licenses/Collection-NOTICE.txt",
+        "sha256": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0"
+      },
+      {
+        "file": "Ofdrw.Cli",
+        "sha256": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e"
+      },
+      {
+        "file": "Ofdrw.Cli.deps.json",
+        "sha256": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1"
+      },
+      {
+        "file": "Ofdrw.Cli.dll",
+        "sha256": "7682c59240f0fe5b91242817855bc933b66124690251578b70f09b01584a58e2"
+      },
+      {
+        "file": "Ofdrw.Cli.pdb",
+        "sha256": "fb3f7ed3abda1ef0b2c4c601d2411f46897691e6d75603528b6d2a50766623e4"
+      },
+      {
+        "file": "Ofdrw.Cli.runtimeconfig.json",
+        "sha256": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f"
+      },
+      {
+        "file": "Ofdrw.Converter.dll",
+        "sha256": "e915305c84e5fa89aaca18079bcea107867dd83031a2a94de7f2a9db4eb8236c"
+      },
+      {
+        "file": "Ofdrw.Converter.pdb",
+        "sha256": "d643a65179499324564bd5cf65a4ff7ef1a86d22d122e97ede7cbd732b5d3c10"
+      },
+      {
+        "file": "Ofdrw.Core.dll",
+        "sha256": "526f0c159fa8f515e92d3a1b7b5f4da57aa2317d5cf5d833f27cc647f46e37bf"
+      },
+      {
+        "file": "Ofdrw.Core.pdb",
+        "sha256": "cd688e8fc2a793612edfa9dadeaa06a2d8ec784a26a4ad719e8f36d7d01ae359"
+      },
+      {
+        "file": "Ofdrw.Font.dll",
+        "sha256": "0e8749611564f33700d85e485778d72d23facc442f62940fd24bab26dbaa5126"
+      },
+      {
+        "file": "Ofdrw.Font.pdb",
+        "sha256": "9387d7bd882d77bd063a3d2800f7e8b66610278270c62c5d4ee3cd11dab30f8b"
+      },
+      {
+        "file": "Ofdrw.Graphics.dll",
+        "sha256": "c6c9364fc24117780088963a299124c36cbf843983c139bc4b148a29e11f2a28"
+      },
+      {
+        "file": "Ofdrw.Graphics.pdb",
+        "sha256": "b7acd5062b62e82596cf74ee24f027b4c659551a080674d4a9887249f4ef513c"
+      },
+      {
+        "file": "Ofdrw.Imaging.dll",
+        "sha256": "4bd960ba13945d324bbfce85eea8fed5f222462b066b298980c788d885a084d8"
+      },
+      {
+        "file": "Ofdrw.Imaging.pdb",
+        "sha256": "abb87f33d875aa6f3edcccab701c73acbdadda3ed00c417a14cb1d88b6a7fb64"
+      },
+      {
+        "file": "Ofdrw.Layout.dll",
+        "sha256": "da13414cb612a41526f1d11654e7befbf51138111ebb8bb9458addd453555e33"
+      },
+      {
+        "file": "Ofdrw.Layout.pdb",
+        "sha256": "32be8da1d0e2c094caf71ba3d70addbe6279a1a27a62e20930db46b01bf28452"
+      },
+      {
+        "file": "Ofdrw.Packaging.dll",
+        "sha256": "416f1e9a9b9dedf99677aaedde7b56b70e30898dfa828806c65e0b23813a0e89"
+      },
+      {
+        "file": "Ofdrw.Packaging.pdb",
+        "sha256": "499a03c47f0e1c16dfcec996f26a84b552bae93a226d57f2ef1a159efb8c77cf"
+      },
+      {
+        "file": "Ofdrw.Reader.dll",
+        "sha256": "65a53cdfa729bbe942d5dcc21b178ecec727c11523122b7d982b4c7c7d8dd4af"
+      },
+      {
+        "file": "Ofdrw.Reader.pdb",
+        "sha256": "b557e71cdd5720a8b63794fb5903ed2d026651d875cdc864dc0551be28f8251d"
+      },
+      {
+        "file": "Ofdrw.Tool.dll",
+        "sha256": "cb8cbf8dbac2cdfe052e47fbcc35956876bde95f05c41fdf862d2bae8010f6a5"
+      },
+      {
+        "file": "Ofdrw.Tool.pdb",
+        "sha256": "56b6638e3b832dc9a274df0b90bef3d4dfd1521faf15effbfdaa69a677709d97"
+      },
+      {
+        "file": "Ofdrw.Writer.dll",
+        "sha256": "b94d1e6455d587c8ed10ea3d1d535b6441315e58f4886aa466fed906d834f66a"
+      },
+      {
+        "file": "Ofdrw.Writer.pdb",
+        "sha256": "2b982225392703dc6568485e538c6b64ac75f2a2de02344041501ca0a0bacc73"
+      }
+    ]
+  },
+  "limitations": [
+    "Fresh user-Home SDK initialization/build/test/publish not verified successfully in this managed environment. A normally writable supported SDK environment is needed; not permission to bypass current read-only restriction.",
+    "Portable probes execute existing publication and demonstrate application/probe Home independence only.",
+    "No Windows/macOS, remote Actions, or blocked HTML display acceptance.",
+    "No claim of cross-platform binary reproducibility."
+  ],
+  "priorProductAcceptance": {
+    "testsPassed": 1602,
+    "testsFailed": 0,
+    "ordinaryChecksPassed": 23,
+    "evidence": "docs/verification/increment-215-rle-bmp.json"
+  }
 }
