@@ -1,3 +1,5 @@
+当前229：[按目录原子刷新XML缓存](docs/DIRECTORY-XML-FLUSH.md)已完成有界实现与独立控制；完整移植仍未完成，以[最新交接](HANDOFF.md)为准。以下旧批次条目为历史记录。
+
 最新225：[GPOS单字形定位](docs/GPOS-SINGLE-POSITION.md)，完整移植仍未完成，以交接入口为准。
 
 最新228：[批注纸幅适配](docs/ANNOTATION-PAGE-FIT.md)。现有注释与正文等比缩放，修复新冗余裁剪视觉差异；以[最新交接](HANDOFF.md)为当前状态，以下旧批次摘要为历史记录。

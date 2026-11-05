@@ -10657,7 +10657,7 @@
     },
     "ofdrw-pkg/src/main/java/org/ofdrw/pkg/container/VirtualContainer.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs;src/Ofdrw.Packaging/DraftStreamImport.cs;samples/Ofdrw.Cli/DraftStreamCommands.cs",
+      "target": "src/Ofdrw.Packaging/OfdPackage.cs;src/Ofdrw.Packaging/PackageDirectories.cs;samples/Ofdrw.Cli/PackageDirectoryCommands.cs;src/Ofdrw.Packaging/OfdPackageBuilder.cs;src/Ofdrw.Packaging/MutablePackageDirectories.cs;samples/Ofdrw.Cli/PackageDraftCommands.cs;src/Ofdrw.Packaging/DraftStreamImport.cs;samples/Ofdrw.Cli/DraftStreamCommands.cs;src/Ofdrw.Packaging/PackageXmlCache.cs",
       "target_symbols": [
         "OfdPackage",
         "OfdPackage.GetDirectory",
@@ -10671,9 +10671,10 @@
         "MutableDirectory.RemovePart",
         "OfdPackageBuilder.Flush",
         "MutableDirectory.PutPartFromStream",
-        "DraftPartImport"
+        "DraftPartImport",
+        "OfdPackageBuilder.XmlCache.FlushDirectory"
       ],
-      "notes": "Increment141: caller-owned sequential PutPartFromStream stages exact raw bytes plus SHA256 receipt from current input position without seek/Length/close; bounded partial reads, cap+1 sentinel, existing16MiB part/64MiB aggregate replacement credit, metadata-first admission and reentrant mutation guard across new/legacy paths. Actual original pinned VirtualContainer addRaw/putFile short reads/empty/ownership match; original I/O failure leaves a prefix while managed draft refuses atomically, an intentional stricter adaptation. Explicit raw CLI uses guarded unsigned/unrestricted CreatePackageDraft; no XML/OFD/content-safety/authentication guarantee or constant-memory claim. Real Chinese/native/PDF/editmerge and source-bundle recovery evidence in docs/DRAFT-STREAM-IMPORT.md. Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call. Increment222: explicit bounded live XML cache over package draft, same-path XDocument identity, serialized-model dirty detection retaining original untouched bytes, staged per-part/all-cache commit, stale-source conflicts and discard/dispose semantics. Raw memory draft only; no automatic graph repair or filesystem/parent-child container parity. See docs/LIVE-XML-CACHE.md.",
+      "notes": "Increment229: XmlCache.FlushDirectory selects an existing canonical case-sensitive directory and all cached descendants; atomic staged validation, outside pending/stale models isolated, unchanged bytes and identity retained, shared serialization budget preserved. Empty root selects all. Raw memory draft only, no filesystem flush/cache clearing/reference repair or module parity. See docs/DIRECTORY-XML-FLUSH.md.\nIncrement141: caller-owned sequential PutPartFromStream stages exact raw bytes plus SHA256 receipt from current input position without seek/Length/close; bounded partial reads, cap+1 sentinel, existing16MiB part/64MiB aggregate replacement credit, metadata-first admission and reentrant mutation guard across new/legacy paths. Actual original pinned VirtualContainer addRaw/putFile short reads/empty/ownership match; original I/O failure leaves a prefix while managed draft refuses atomically, an intentional stricter adaptation. Explicit raw CLI uses guarded unsigned/unrestricted CreatePackageDraft; no XML/OFD/content-safety/authentication guarantee or constant-memory claim. Real Chinese/native/PDF/editmerge and source-bundle recovery evidence in docs/DRAFT-STREAM-IMPORT.md. Increment111/112 bounded adapters: immutable ZIP directory lookup plus mutable builder directory creation, copied raw replacement/removal, detached XML snapshot commits and whole-package Flush with explicit empty directories. Candidate preflight budgets/collision checks and revalidation after old AddPart. No extracted filesystem, live mutable XML object cache/identity, typed factories, parent changes, partial dirty-file flush, automatic OFD graph repair, signature preservation or full Java parity. Original ZIP remains memory buffered; stream target failures can leave partial bytes. Legacy Write stays file-only; both file-output cleanup paths only remove a temp successfully created by that call. Increment222: explicit bounded live XML cache over package draft, same-path XDocument identity, serialized-model dirty detection retaining original untouched bytes, staged per-part/all-cache commit, stale-source conflicts and discard/dispose semantics. Raw memory draft only; no automatic graph repair or filesystem/parent-child container parity. See docs/LIVE-XML-CACHE.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/HundredEleventhTests.cs",
@@ -10738,6 +10739,20 @@
         },
         {
           "path": "docs/DRAFT-STREAM-IMPORT.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/XmlDirectoryFlushTests.cs",
+          "test_functions": [
+            "Scope",
+            "Isolation",
+            "Atomic",
+            "Budget",
+            "Guards",
+            "Workflow"
+          ]
+        },
+        {
+          "path": "scripts/acceptance_xml_directory_flush.py"
         }
       ],
       "evidence_scope": "Increment141 actually compiles the fixed pinned original VirtualContainer for raw stream behavior; bounded stronger failure semantics are explicit. Pinned MIT VirtualContainer original35a03 methods; independent ZIP/XML/Pillow/PDF/native and publish CLI controls for a bounded adaptation, not original Java object-cache/API equivalence."

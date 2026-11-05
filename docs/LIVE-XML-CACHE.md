@@ -1,6 +1,6 @@
 # 显式活 XML 缓存与局部刷新
 
-`OfdPackageBuilder.OpenXmlCache()` 为现有有界包草稿提供活 XML 编辑会话。同一路径的 `GetXml` 返回同一 `XDocument`，修改后可以刷新一个部件或整批提交到草稿内存。已有 `ReadXml`/`PutXml` 继续使用独立快照，不会因新增缓存而暗中改变行为。
+`OfdPackageBuilder.OpenXmlCache()` 为现有有界包草稿提供活 XML 编辑会话。同一路径的 `GetXml` 返回同一 `XDocument`，修改后可以刷新一个部件、指定目录子树或整批提交到草稿内存。已有 `ReadXml`/`PutXml` 继续使用独立快照，不会因新增缓存而暗中改变行为。
 
 ```csharp
 using var reader = OfdReader.Open("unsigned-unrestricted.ofd");
@@ -49,3 +49,5 @@ python3 scripts/acceptance_xml_cache.py \
 ```
 
 固定上游 `cfff87a210109080fbdf2bdf4025da5c3a70d3a3` 的 `ofdrw-pkg/.../container/VirtualContainer.java`：`getObj`缓存同一对象，`fileSrcHash/fileChanged`避免只读加载导致格式改写，`flushFileByName`和`flush`刷新单文件/全部缓存。这里实现的是内存草稿上的显式有界适配：整批校验后提交、源替换冲突检测、Dispose不写入为明确.NET策略；不是Java文件系统容器、父子对象身份或完整缓存/API等价。
+
+229新增 `FlushDirectory(location)`：递归选中现有目录的缓存条目，目录外待编辑模型隔离，整批校验后提交；完整语义及复现见[目录刷新](DIRECTORY-XML-FLUSH.md)。

@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+229目录XML原子刷新：按规范目录选择缓存子树，未选文档/根元数据保持原字节与待提交状态；选中条目异常则整批不提交，全局预算不重置。6专项、1680全套、23普通发布检查通过；独立23CLI、18PDF页、20同后端零差。非完整文件系统容器等价。 [范围](../DIRECTORY-XML-FLUSH.md)、[证据](../verification/increment-229-directory-flush.json)。
+
 228产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[追加交付记录](../verification/increment-228-completion.json)含同提交/SDK/Linux27文件字节复现、37文件Git回读、4次真实CLI字节回归和12个已关闭临时目录守卫清理。
 
 当前产品：228批注随纸幅等比缩放：现有矩形、图片/文字Watermark、实色Path/Highlight及透明分组与正文一起变换。修复冗余裁剪导致的新视觉差异；62CLI、22PDF页、33同后端零差通过，初始12项失败保留。非任意注释或完整Java等价。 [范围](../ANNOTATION-PAGE-FIT.md)、[证据](../verification/increment-228-annotation-fit.json)。

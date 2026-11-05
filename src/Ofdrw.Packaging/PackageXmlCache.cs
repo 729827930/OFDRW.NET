@@ -61,12 +61,23 @@ public sealed partial class OfdPackageBuilder
         public XmlCacheFlushResult Flush()=>Commit(null);
         /// <summary>Flush exactly one already-cached part. Other pending edits remain uncommitted.</summary>
         public XmlCacheFlushResult FlushPart(string path)=>Commit(PathKey(path));
-        private XmlCacheFlushResult Commit(string? only)
+        /// <summary>Atomically flush cached XML parts in an existing draft directory and all descendants.
+        /// Use an empty string for the package root; otherwise use a canonical relative directory path
+        /// without a trailing slash. Sibling directories, root metadata and their pending edits are not selected.
+        /// Does not discover/parse uncached XML, clear the cache, repair references or write the package.</summary>
+        public XmlCacheFlushResult FlushDirectory(string location)
         {
-            Open();_=owner.DraftIndex();
-            var selected=only==null?entries.ToArray():entries.TryGetValue(only,out var entry)?[new KeyValuePair<string,Entry>(only,entry)]:throw new KeyNotFoundException("XML part is not cached: "+only);
+            ArgumentNullException.ThrowIfNull(location);
+            return Commit(null,location.Length==0?"":PathKey(location));
+        }
+        private XmlCacheFlushResult Commit(string? only,string? directory=null)
+        {
+            Open();var index=owner.DraftIndex();
+            if(directory!=null&&!index.ContainsKey(directory))throw new DirectoryNotFoundException("Draft directory not found: "+directory);
+            var selected=directory!=null?entries.Where(p=>directory.Length==0||p.Key.StartsWith(directory+"/",StringComparison.Ordinal)).ToArray():
+                only==null?entries.ToArray():entries.TryGetValue(only,out var entry)?[new KeyValuePair<string,Entry>(only,entry)]:throw new KeyNotFoundException("XML part is not cached: "+only);
             foreach(var item in selected)UnchangedSource(item.Key,item.Value);
-            var staged=new List<(string Path,Entry Old,byte[] Data,byte[] Hash)>();long nextBytes=only==null?0:serializedBytes-selected[0].Value.SerializedBytes;
+            var staged=new List<(string Path,Entry Old,byte[] Data,byte[] Hash)>();long nextBytes=serializedBytes-selected.Sum(p=>p.Value.SerializedBytes);
             foreach(var item in selected)
             {
                 var data=SerializeDraftXml(item.Value.Document,MaxSerialized-nextBytes);nextBytes+=data.Length;var hash=SHA256.HashData(data);
