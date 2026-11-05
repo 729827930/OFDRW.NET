@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+242产品提交 `f1bfe79f63a4c17809c0e06554745c4a0b077b7e`；追加记录含27发布文件同提交/SDK/Linux字节复现、126产品文件Git回读及5份提交后PDF检查（4字节相等、旧77仍失败）。10个本轮关闭临时目录守卫回收49,733,632 B，仅/tmp毛释放；参考探针exit1及所有旧未验边界保持。 [追加交付记录](../verification/increment-242-completion.json)。
+
 242无符号Gray16 TIFF：完整16位线性强度转sRGB8，支持大小端/条带压缩/16位水平预测/方向/显式多页，贯通中文OFD导入显示、PDF/SVG和编辑合并；非16位无损转码，signed/float/RGB16/alpha/ICC仍拒绝。6专项、1758全套、23发布检查通过；44libTIFF样本及65536灰阶公式精确，76CLI/8PDF页/12同后端零差。Pillow8解码错误及36直接RGBA严格失败、Java22预测拒绝保留，参考探针exit1；旧RGBA回归77CLI/8PDF/12零差通过。旧77 PDF字节差异及其他旧失败不变。 [范围](../TIFF-GRAY16.md) · [证据](../verification/increment-242-gray16-tiff.json)
 
 241产品提交 `886cb87b0fb2d9cf5a8534c140971b2586029cd0`；追加记录含27发布文件同提交/SDK/Linux字节复现、38产品文件Git回读及5次提交后PDF检查（4字节相等、旧77仍失败）。14个本轮关闭临时目录已守卫回收，临时文件分配量128,815,104 B；不是持久盘净释放或全库视觉通过。 [追加交付记录](../verification/increment-241-completion.json)。
