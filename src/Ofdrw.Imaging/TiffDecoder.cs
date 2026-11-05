@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW or zlib Deflate,
+/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW or zlib Deflate,
 /// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
@@ -65,17 +65,22 @@ public static class TiffDecoder
             if(compression is not(1 or 5 or 8 or 32946 or 32773)||One(266,1,true)!=1||One(274,1,true)!=1||planar is not(1 or 2)||predictor is not(1 or 2)||predictor==2&&compression is not(5 or 8 or 32946))throw new NotSupportedException("Selected TIFF raw/PackBits or modern LZW/zlib Deflate with predictor1/2, top-left orientation and chunky/component-plane layout required.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
-            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned Gray8/RGB8 is supported.");
+            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/RGB8 is supported.");
             if(planar==2&&photo!=2)throw new NotSupportedException("Only RGB8 component-plane TIFF is supported.");
-            var bits=Numbers(258,1,3,true);if(bits.Length!=samples||bits.Any(v=>v!=8))throw new NotSupportedException("Only TIFF8-bit components are supported.");
+            var bits=Numbers(258,1,3,true);var bilevel=samples==1&&bits.Length==1&&bits[0]==1;
+            if(bits.Length!=samples||!bilevel&&bits.Any(v=>v!=8))throw new NotSupportedException("Only TIFF bilevel1 or 8-bit components are supported.");
+            if(bilevel&&predictor!=1)throw new NotSupportedException("Bilevel TIFF horizontal prediction is unsupported.");
             var format=Numbers(339,1,3,true);if((fields.ContainsKey(339)?format.Length!=samples:format.Length!=1)||format.Any(v=>v!=1))throw new NotSupportedException("Only TIFF unsigned integer samples are supported.");
-            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("TIFF sample-range interpretation is unsupported.");}
+            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,bilevel?1u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
+            // Every scanline begins at a byte boundary, independently of its strip.
+            // Byte order does not reverse pixel bits for FillOrder=1.
+            var scanlineBytes=checked((int)(bilevel?((long)x+7)/8:(long)x*(planar==2?1:samples)));
             var rows=One(278,uint.MaxValue);if(rows==0)throw new InvalidDataException("TIFF RowsPerStrip must be positive.");
             var stripsPerPlane=((long)y+rows-1)/rows;var stripCount=stripsPerPlane*(planar==2?3:1);if(stripCount>limits.MaxStrips)throw new InvalidDataException("TIFF aggregate strip count budget exceeded.");
             var offsets=Numbers(273,null,limits.MaxStrips);var counts=Numbers(279,null,limits.MaxStrips);if(offsets.Length!=stripCount||counts.Length!=stripCount)throw new InvalidDataException("TIFF strip count disagrees with image geometry.");
             for(var i=0;i<offsets.Length;i++)
             {
-                Charge(8);var n=Math.Min((long)rows,(long)y-(i%stripsPerPlane)*(long)rows)*x*(planar==2?1:samples);
+                Charge(8);var n=Math.Min((long)rows,(long)y-(i%stripsPerPlane)*(long)rows)*scanlineBytes;
                 if(compression==1&&counts[i]!=n)throw new InvalidDataException("TIFF uncompressed strip byte count disagrees with geometry.");
                 if(counts[i]==0)throw new InvalidDataException("TIFF strip data cannot be empty.");
                 var start=Range(offsets[i],counts[i]);ranges.Add((start,checked(start+(int)counts[i])));
@@ -83,10 +88,10 @@ public static class TiffDecoder
             Charge(ranges.Count*16L);ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
-            Charge((long)x*y*(planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            Charge((long)x*y*(bilevel?6:planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
             if(compression is 8 or 32946)
             {
-                var components=planar==2?1:(int)samples;var rowBytes=checked((int)x*components);
+                var components=planar==2?1:(int)samples;var rowBytes=scanlineBytes;
                 var maximumRows=(int)Math.Min(rows,y);var maximumDecoded=checked(rowBytes*maximumRows);
                 Charge(ZlibInflater.Workspace.AllocationWork+maximumDecoded);
                 var workspace=new ZlibInflater.Workspace();var decoded=new byte[maximumDecoded];
@@ -100,7 +105,7 @@ public static class TiffDecoder
                     {
                         var row=raw.Slice(r*rowBytes,rowBytes);
                         if(predictor==2){Charge(rowBytes-components);for(var c=components;c<rowBytes;c++)row[c]=unchecked((byte)(row[c]+row[c-components]));}
-                        WriteRow(row,components,photo,pixels,ref output,planar==2);
+                        WriteRow(row,components,photo,pixels,ref output,planar==2,bilevel?(int)x:0);
                     }
                 }
                 if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
@@ -110,13 +115,13 @@ public static class TiffDecoder
             {
                 // One bounded workspace per image. A strip resets its logical dictionary,
                 // never the predictor state of a different row or component plane.
-                var components=planar==2?1:(int)samples;var rowBytes=checked((int)x*components);
+                var components=planar==2?1:(int)samples;var rowBytes=scanlineBytes;
                 Charge(16*1024L+rowBytes);var table=new LzwTable();var row=new byte[rowBytes];
                 for(var i=0;i<offsets.Length;i++)
                 {
                     var firstRow=(i%stripsPerPlane)*(long)rows;
                     if(planar==2)output=checked((int)(firstRow*x*4)+(int)(i/stripsPerPlane));
-                    LzwStrip((int)offsets[i],(int)counts[i],(int)Math.Min((long)rows,y-firstRow),row,components,photo,pixels,ref output,table,planar==2,predictor==2);
+                    LzwStrip((int)offsets[i],(int)counts[i],(int)Math.Min((long)rows,y-firstRow),row,components,photo,pixels,ref output,table,planar==2,predictor==2,bilevel?(int)x:0);
                 }
                 if(planar==2)for(var at=3;at<pixels.Length;at+=4)pixels[at]=255;
                 return new((int)x,(int)y,pixels,work);
@@ -138,12 +143,18 @@ public static class TiffDecoder
             }
             if(compression==32773)
             {
-                var row=new byte[checked((int)((long)x*samples))];
+                if(bilevel)Charge(scanlineBytes);var row=new byte[scanlineBytes];
                 for(var i=0;i<offsets.Length;i++)
                 {
                     var stripRows=(int)Math.Min((long)rows,(long)y-i*(long)rows);
-                    PackBitsStrip((int)offsets[i],(int)counts[i],stripRows,row,(int)samples,photo,pixels,ref output);
+                    PackBitsStrip((int)offsets[i],(int)counts[i],stripRows,row,(int)samples,photo,pixels,ref output,false,bilevel?(int)x:0);
                 }
+                return new((int)x,(int)y,pixels,work);
+            }
+            if(bilevel)
+            {
+                for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=scanlineBytes)
+                    WriteRow(bytes.Slice(source,scanlineBytes),1,photo,pixels,ref output,false,(int)x);
                 return new((int)x,(int)y,pixels,work);
             }
             for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=(int)samples)
@@ -154,7 +165,7 @@ public static class TiffDecoder
             }
             return new((int)x,(int)y,pixels,work);
         }
-        private void LzwStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,LzwTable table,bool plane,bool predicted)
+        private void LzwStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,LzwTable table,bool plane,bool predicted,int packedWidth=0)
         {
             if(count>=2&&bytes[start]==0&&(bytes[start+1]&1)!=0)throw new NotSupportedException("Old bit-reversed TIFF LZW is unsupported.");
             var bits=new LzwBits(bytes.Slice(start,count));var width=9;var next=258;var previous=-1;var rowsDone=0;var column=0;
@@ -176,8 +187,8 @@ public static class TiffDecoder
                     table.Stack[length++]=table.Suffix[walk];walk=table.Prefix[walk];
                 }
                 var first=(byte)walk;table.Stack[length++]=first;
-                for(var k=length-1;k>=0;k--)LzwByte(table.Stack[k],row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column);
-                if(special)LzwByte(first,row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column);
+                for(var k=length-1;k>=0;k--)LzwByte(table.Stack[k],row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column,packedWidth);
+                if(special)LzwByte(first,row,samples,photo,pixels,ref output,plane,predicted,rowCount,ref rowsDone,ref column,packedWidth);
                 if(previous>=0)
                 {
                     table.Prefix[next]=(ushort)previous;table.Suffix[next]=first;next++;
@@ -186,7 +197,7 @@ public static class TiffDecoder
                 previous=code;
             }
         }
-        private void LzwByte(byte value,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool plane,bool predicted,int rowCount,ref int rowsDone,ref int column)
+        private void LzwByte(byte value,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool plane,bool predicted,int rowCount,ref int rowsDone,ref int column,int packedWidth)
         {
             Charge(1);if(rowsDone>=rowCount)throw new InvalidDataException("TIFF LZW contains surplus decoded bytes.");row[column++]=value;
             if(column!=row.Length)return;
@@ -195,10 +206,19 @@ public static class TiffDecoder
                 Charge(row.Length-samples);
                 for(var i=samples;i<row.Length;i++)row[i]=unchecked((byte)(row[i]+row[i-samples]));
             }
-            WriteRow(row,samples,photo,pixels,ref output,plane);column=0;rowsDone++;
+            WriteRow(row,samples,photo,pixels,ref output,plane,packedWidth);column=0;rowsDone++;
         }
-        private static void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane)
+        private static void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane,int packedWidth=0)
         {
+            if(packedWidth>0)
+            {
+                for(var x=0;x<packedWidth;x++)
+                {
+                    var bit=(row[x>>3]>>(7-(x&7)))&1;var v=(byte)((photo==0?1-bit:bit)*255);
+                    pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;pixels[output++]=255;
+                }
+                return;
+            }
             if(plane){foreach(var value in row){pixels[output]=value;output+=4;}return;}
             for(var x=0;x<row.Length;x+=samples)
             {
@@ -207,7 +227,7 @@ public static class TiffDecoder
                 pixels[output++]=255;
             }
         }
-        private void PackBitsStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool componentPlane=false)
+        private void PackBitsStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool componentPlane=false,int packedWidth=0)
         {
             var at=start;var end=start+count;
             for(var y=0;y<rowCount;y++)
@@ -233,17 +253,7 @@ public static class TiffDecoder
                     }
                     written+=length;
                 }
-                if(componentPlane)
-                {
-                    foreach(var value in row){pixels[output]=value;output+=4;}
-                    continue;
-                }
-                for(var x=0;x<row.Length;x+=samples)
-                {
-                    if(samples==3){pixels[output++]=row[x];pixels[output++]=row[x+1];pixels[output++]=row[x+2];}
-                    else{var raw=photo==0?(byte)(255-row[x]):row[x];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
-                    pixels[output++]=255;
-                }
+                WriteRow(row,samples,photo,pixels,ref output,componentPlane,packedWidth);
             }
             // A no-op has no output and is legal anywhere. Extra data-bearing
             // controls after the last complete row are never silently discarded.
