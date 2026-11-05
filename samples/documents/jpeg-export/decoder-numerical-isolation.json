@@ -1,0 +1,215 @@
+{
+  "precisionDecimalDigits": 60,
+  "scope": "Only16new patterned4:4:4 JPEGs that failed Pillow gate; no decoder conformance/source attribution proof or change to original gates",
+  "inputs": [
+    {
+      "label": "pattern-6",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 2,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-13",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 4,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-14",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 8,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-15",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 1,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-20",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 5,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-21",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 4,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-22",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 10,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-23",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 6,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-28",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 10,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-29",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 3,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-30",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 8,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-31",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 3,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-36",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 7,
+        "maxChannelError": 1,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-37",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 17,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-38",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 17,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "label": "pattern-39",
+      "managedVsMathematical": {
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "PillowVsMathematical": {
+        "differentChannels": 15,
+        "maxChannelError": 2,
+        "tolerance": 0
+      }
+    }
+  ],
+  "passed": true
+}

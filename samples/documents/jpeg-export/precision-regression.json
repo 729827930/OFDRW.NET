@@ -1,0 +1,26 @@
+{
+  "before": {
+    "width": 8,
+    "height": 1,
+    "coefficients": 192,
+    "quantizationBinViolations": 13,
+    "maxExcessCoefficientUnits": 6.5,
+    "binary64CoefficientAllowance": 3.725290298461914e-09,
+    "stuffedBytes": 0,
+    "formatAndQuantizationTablesExact": true,
+    "quantizationBinsPassed": false,
+    "jpegSHA256": "b2cde76ddd678f21493e190881895dfa31093f97da89fce55bcea5bdac61ea8d"
+  },
+  "after": {
+    "width": 8,
+    "height": 1,
+    "coefficients": 192,
+    "quantizationBinViolations": 0,
+    "maxExcessCoefficientUnits": 0.0,
+    "binary64CoefficientAllowance": 3.725290298461914e-09,
+    "stuffedBytes": 0,
+    "formatAndQuantizationTablesExact": true,
+    "quantizationBinsPassed": true,
+    "jpegSHA256": "bd995652543b9120413967d4778920f86a80002a498a73b09ad0dda9bdf096fe"
+  }
+}

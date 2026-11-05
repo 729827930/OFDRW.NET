@@ -117,6 +117,7 @@ tests=tests.Concat(PositionedReplacementTests.Cases).ToArray();
 tests=tests.Concat(BilevelTiffTests.Cases).ToArray();
 tests=tests.Concat(Group4TiffTests.Cases).ToArray();
 tests=tests.Concat(T4TiffTests.Cases).ToArray();
+tests=tests.Concat(JpegExportTests.Cases).ToArray();
 tests=tests.Concat(ExifOrientationTests.Cases).ToArray();
 tests=tests.Concat(LegacyZipNamesTests.Cases).ToArray();
 tests=tests.Concat(PngWideTests.Cases).ToArray();
