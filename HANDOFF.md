@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+231产品提交 `fc449855206312b7c65a6a02fef87730ac35b6d4`；[追加记录](docs/verification/increment-231-completion.json)含同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、26文件Git回读、6次提交后CLI检查（4份新旧PDF与新替换OFD逐字节相同）及7个已关闭临时目录回收。非冷启动或全模块验收。
+
 **当前：231共享图片资源替换：按资源部件＋ID精确选择，完整解码PNG/JPEG后用独立新载荷替换，隔离共享旧路径和同ID遮蔽，保留坐标/模板/文字/旧载荷。6专项、1692全套、23发布检查通过；独立29CLI、10PDF页、12同后端零差及JPEG原始流保留通过。不是单对象图片编辑、脱敏或完整模块等价。** [范围](docs/IMAGE-RESOURCE-REPLACEMENT.md) · [证据](docs/verification/increment-231-image-replacement.json) · [中文样例](samples/documents/image-replacement/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。

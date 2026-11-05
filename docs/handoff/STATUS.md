@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+231产品提交 `fc449855206312b7c65a6a02fef87730ac35b6d4`；[追加记录](../verification/increment-231-completion.json)含同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、26文件Git回读、6次提交后CLI检查（4份新旧PDF与新替换OFD逐字节相同）及7个已关闭临时目录回收。非冷启动或全模块验收。
+
 231共享图片资源替换：按资源部件＋ID精确选择，完整解码PNG/JPEG后用独立新载荷替换，隔离共享旧路径和同ID遮蔽，保留坐标/模板/文字/旧载荷。6专项、1692全套、23发布检查通过；独立29CLI、10PDF页、12同后端零差及JPEG原始流保留通过。不是单对象图片编辑、脱敏或完整模块等价。 [范围](../IMAGE-RESOURCE-REPLACEMENT.md)、[验证](../verification/increment-231-image-replacement.json)。
 
 230产品提交 `1991e192d346d8eab7ce730231036d43606fd7ba`；[追加交付记录](../verification/increment-230-completion.json)记录同提交/SDK10.0.403/Linux两次非增量构建27文件字节一致、27文件Git回读、4份新旧PDF原字节回归、新CLI结构/PDF原文检查及11个已关闭临时目录回收。CLI随机DocID使原整包字节比较失败，原失败保留；不改产品ID语义或视觉阈值。非冷启动/跨平台验收。
