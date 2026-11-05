@@ -1,6 +1,6 @@
 # 当前能力与明确缺口
 
-当前产品：224画布四向文字/字距，日期2026-11-05；[范围](../CANVAS-TEXT-DIRECTIONS.md)、[实际验证](../verification/increment-224-canvas-directions.json)。1649全套通过，5专项；固定Java80组一致，非完整竖排整形。
+当前产品：224画布四向文字/字距，日期2026-11-05；产品提交 `54ccc5d2ab859c26bc5d4172e5cc2a47ac73f986`，[完成记录](../verification/increment-224-completion.json)；[范围](../CANVAS-TEXT-DIRECTIONS.md)、[实际验证](../verification/increment-224-canvas-directions.json)。1649全套通过，5专项；固定Java80组一致，非完整竖排整形。
 14上游模块：0完整、9部分、5待做。570主Java源码映射：0完整、212部分、358待做。**这些不是功能数量或完成率**，不能据此估计“还差百分之几”。源码清单以固定上游完整清单为分母；未开始模块不能漏计。
 
 ## 仓库结构

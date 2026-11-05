@@ -1,0 +1,251 @@
+{
+  "productCommit": "54ccc5d2ab859c26bc5d4172e5cc2a47ac73f986",
+  "completedAtUTC": "2026-11-05T13:19:30Z",
+  "measuredWallSecondsFromImplementationPreflight": 531.6116142272949,
+  "timingScope": "Excludes earlier read-only selection; no invented attribution for uninstrumented stages",
+  "reproducibility": {
+    "commit": "54ccc5d2ab859c26bc5d4172e5cc2a47ac73f986",
+    "scope": "Same commit SDK10.0.403 Linux original worktree; two forced nonincremental builds; not cold-clone or cross-platform",
+    "initialVerifierFailure": "Root-only enumeration found25 files rather than27, omitted Licenses directory; builds/publishes succeeded, corrected recursive enumeration without rebuilding",
+    "a": {
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Ofdrw.Cli.dll": "b0b7d202c5f2bdba7da47a83a03e3237c9ef4f1a2bb0f5f58d209836969096b1",
+      "Ofdrw.Cli.pdb": "7d8934b40c4fed460bee9323abf655aa53025a3b998fbfe0130d06286304e545",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Converter.dll": "67416c1bd3158901d8a3ab0a3726e4d831d35e045562c2d108a8fedb56b2a8a4",
+      "Ofdrw.Converter.pdb": "e77e554e7a311184090aedbffb27fa20b60bd3291f3afa42e1fd8c2290095e93",
+      "Ofdrw.Core.dll": "5bd8fb657a7beae8c5ea13ba54f576e070debec646d4665d47279d8cd1d83ff7",
+      "Ofdrw.Core.pdb": "b0ca303b882c4649ff18b495189269da00c8e7bba7693b6abe6dafd904de1b38",
+      "Ofdrw.Font.dll": "b2c5d6d1e19a27ea6ab2bb8ffe24fa15f9d51290a3c25481cf7bbc14bc74a7ca",
+      "Ofdrw.Font.pdb": "3f278e913ff585ba2d453b81e19a3918d3b619ac209dd32c96ae25916b6cf66e",
+      "Ofdrw.Graphics.dll": "8f7cdf9741c2220a2aedd204fc6aead80e13355434352085a131a8d4e037e84f",
+      "Ofdrw.Graphics.pdb": "5ef8c7356369cdec8e3f921f67b842e8209d6c434e5431d1c1177bb497159bf2",
+      "Ofdrw.Imaging.dll": "1905ffa0f8d3984f5a5d4fc59928f71aa2e84fe7fe4886d59f1dd02dfa37d1c0",
+      "Ofdrw.Imaging.pdb": "3c384077575066b182765b27a6d4c70177715752a603e5992d63c8060a48a104",
+      "Ofdrw.Layout.dll": "3705fb63e977c3fa3aae04766c0285c28f18981893bc72f4b4c0b8fc8825b3d6",
+      "Ofdrw.Layout.pdb": "219a28852d0a3dce3f626639f0bc92fc023162ed1540f4d87fb2c03fbbde99e2",
+      "Ofdrw.Packaging.dll": "a002981ded41fe5bb4ed969e07f1f615403655e8d020b39ec30b27870127dfd9",
+      "Ofdrw.Packaging.pdb": "4865397b754885477d04962c8da41c723d71d86a4d171ab785dcb938be8a2946",
+      "Ofdrw.Reader.dll": "e963a033e4e1e28657ce203ceda689c3c554df16da03f2acf35ae8e1dbae11ba",
+      "Ofdrw.Reader.pdb": "b02698b0c609602307b509229ea53608d70da3ebc6ace3a50331c8fe812f1a40",
+      "Ofdrw.Tool.dll": "115b1e21702dfbeb63b770637a2ee8e4ea6c9f2b13bbdf0b2d47507b0de4b6e4",
+      "Ofdrw.Tool.pdb": "f793b1749ca148639caabee77a2d5d5190d75f152acc0442ae471f62b776c856",
+      "Ofdrw.Writer.dll": "26757f0df02378827ecfc87f4d8dc9fed6fe4d75264d6127036777001cde8000",
+      "Ofdrw.Writer.pdb": "de3e9e092bd7075f6adfc2dd05a2155e97dcecff270d9ebdc8a2b60345e6d591"
+    },
+    "b": {
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Ofdrw.Cli.dll": "b0b7d202c5f2bdba7da47a83a03e3237c9ef4f1a2bb0f5f58d209836969096b1",
+      "Ofdrw.Cli.pdb": "7d8934b40c4fed460bee9323abf655aa53025a3b998fbfe0130d06286304e545",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Converter.dll": "67416c1bd3158901d8a3ab0a3726e4d831d35e045562c2d108a8fedb56b2a8a4",
+      "Ofdrw.Converter.pdb": "e77e554e7a311184090aedbffb27fa20b60bd3291f3afa42e1fd8c2290095e93",
+      "Ofdrw.Core.dll": "5bd8fb657a7beae8c5ea13ba54f576e070debec646d4665d47279d8cd1d83ff7",
+      "Ofdrw.Core.pdb": "b0ca303b882c4649ff18b495189269da00c8e7bba7693b6abe6dafd904de1b38",
+      "Ofdrw.Font.dll": "b2c5d6d1e19a27ea6ab2bb8ffe24fa15f9d51290a3c25481cf7bbc14bc74a7ca",
+      "Ofdrw.Font.pdb": "3f278e913ff585ba2d453b81e19a3918d3b619ac209dd32c96ae25916b6cf66e",
+      "Ofdrw.Graphics.dll": "8f7cdf9741c2220a2aedd204fc6aead80e13355434352085a131a8d4e037e84f",
+      "Ofdrw.Graphics.pdb": "5ef8c7356369cdec8e3f921f67b842e8209d6c434e5431d1c1177bb497159bf2",
+      "Ofdrw.Imaging.dll": "1905ffa0f8d3984f5a5d4fc59928f71aa2e84fe7fe4886d59f1dd02dfa37d1c0",
+      "Ofdrw.Imaging.pdb": "3c384077575066b182765b27a6d4c70177715752a603e5992d63c8060a48a104",
+      "Ofdrw.Layout.dll": "3705fb63e977c3fa3aae04766c0285c28f18981893bc72f4b4c0b8fc8825b3d6",
+      "Ofdrw.Layout.pdb": "219a28852d0a3dce3f626639f0bc92fc023162ed1540f4d87fb2c03fbbde99e2",
+      "Ofdrw.Packaging.dll": "a002981ded41fe5bb4ed969e07f1f615403655e8d020b39ec30b27870127dfd9",
+      "Ofdrw.Packaging.pdb": "4865397b754885477d04962c8da41c723d71d86a4d171ab785dcb938be8a2946",
+      "Ofdrw.Reader.dll": "e963a033e4e1e28657ce203ceda689c3c554df16da03f2acf35ae8e1dbae11ba",
+      "Ofdrw.Reader.pdb": "b02698b0c609602307b509229ea53608d70da3ebc6ace3a50331c8fe812f1a40",
+      "Ofdrw.Tool.dll": "115b1e21702dfbeb63b770637a2ee8e4ea6c9f2b13bbdf0b2d47507b0de4b6e4",
+      "Ofdrw.Tool.pdb": "f793b1749ca148639caabee77a2d5d5190d75f152acc0442ae471f62b776c856",
+      "Ofdrw.Writer.dll": "26757f0df02378827ecfc87f4d8dc9fed6fe4d75264d6127036777001cde8000",
+      "Ofdrw.Writer.pdb": "de3e9e092bd7075f6adfc2dd05a2155e97dcecff270d9ebdc8a2b60345e6d591"
+    },
+    "passed": true
+  },
+  "gitReplay": {
+    "commit": "54ccc5d2ab859c26bc5d4172e5cc2a47ac73f986",
+    "gitBytesVerified": [
+      {
+        "path": "HANDOFF.md",
+        "sha256": "24b5bdbdbae044f9d295ee09219f69e9dca72561b0d6d2ec47b2c2df5f85102a"
+      },
+      {
+        "path": "README.md",
+        "sha256": "dac84ee2b85a9475e304756265945a747008c2c7b656d9578dcd9ce33f2e8981"
+      },
+      {
+        "path": "docs/CANVAS-TEXT-DIRECTIONS.md",
+        "sha256": "802cc6fe4a6743b1ebef8edfa2bdb87dc6746100d6cfb8c44d064920308428a1"
+      },
+      {
+        "path": "docs/MIGRATION.md",
+        "sha256": "d386337d6623de8476cd87f829018e8438551f06a2634e319f08d4b18bf3c494"
+      },
+      {
+        "path": "docs/handoff/KNOWN-ISSUES.md",
+        "sha256": "5c3be83da845b070044ba8105a0ab2aabb5304a0c7430666ae5bd579a75695b7"
+      },
+      {
+        "path": "docs/handoff/NEXT-AI.md",
+        "sha256": "6245e9d1219325c281a20eaed4c4f8d106027f77c3fdfd99b6ea46143b4f99e3"
+      },
+      {
+        "path": "docs/handoff/STATUS.md",
+        "sha256": "a31597131c663790f6668d8d28a19013716919650f7d4713b1630f505bb22323"
+      },
+      {
+        "path": "docs/inventory/migration-status.json",
+        "sha256": "d6eab8d2c4f7230f5c43589a257bacbe28825404d92c19784bd6b95acaefe63a"
+      },
+      {
+        "path": "docs/verification/increment-224-canvas-directions.json",
+        "sha256": "b5526838b9a81a83221fd7e5cdcd9f8aa8b4ee7c7a7fc97069afbaec1d4e8e4a"
+      },
+      {
+        "path": "samples/Ofdrw.Cli/CanvasDirectionCommands.cs",
+        "sha256": "57a3b2b4d34a54f2d2656f3d8d8aa3ddaa7e78829b74a22f98f7fd466b5ca560"
+      },
+      {
+        "path": "samples/Ofdrw.Cli/Program.cs",
+        "sha256": "8a2df0b47a63a8abaa8049f333693e1be5681d164ea2d918c2d13afaf838e9e5"
+      },
+      {
+        "path": "samples/documents/canvas-directions/README.md",
+        "sha256": "40d12dc2f04fbdfe1729d31fd2ae3831bfd132ccc555c2f26c22b9bccb5534e9"
+      },
+      {
+        "path": "samples/documents/canvas-directions/directed.ofd",
+        "sha256": "240c9ed7c4bbaef428f62193aecd263df36332fac8b8ef1205dbf74e5c974231"
+      },
+      {
+        "path": "samples/documents/canvas-directions/directed.pdf",
+        "sha256": "bc1fe98e4b8b64b658904f56c79aee611b9573b29ac53df0b110772a2a88606a"
+      },
+      {
+        "path": "samples/documents/canvas-directions/preview.png",
+        "sha256": "650b1a3869567244c73f72666cac679f89521cf9c231f31c46508976e0b64b16"
+      },
+      {
+        "path": "scripts/acceptance_canvas_directions.py",
+        "sha256": "6908997deebcd5068b6e584c66b6efc80917801641e211e82943294d297f1f41"
+      },
+      {
+        "path": "scripts/verify_handoff.py",
+        "sha256": "52c58d847f7b462287277c4facf8bc46871fc3bd544b57b275c578ba51de247d"
+      },
+      {
+        "path": "src/Ofdrw.Layout/CanvasImages.cs",
+        "sha256": "a0a24a499a5ca28082c86b839617102ae657879f02fa816ba40bf415318037de"
+      },
+      {
+        "path": "src/Ofdrw.Layout/CanvasTexts.cs",
+        "sha256": "1797342dfcc349fdc923ac10b21856dafbf16d64c3a49678c4ee5126f61f56f3"
+      },
+      {
+        "path": "src/Ofdrw.Layout/VectorCanvas.cs",
+        "sha256": "e3124bfd0316ddad0c6d2d70867ac3108a7b56661c95522e75d2a350a1a347a9"
+      },
+      {
+        "path": "tests/Ofdrw.Tests/CanvasDirectionTests.cs",
+        "sha256": "84c6e1fdfb6d64035d1606ce4da40301889c5f5f9341daf59dc4085e4db44fe0"
+      },
+      {
+        "path": "tests/Ofdrw.Tests/Program.cs",
+        "sha256": "efe7af870bbc3f2e8bdaaca74e1a0d3ab270b718d0230f229bb3bc8e2dc192dc"
+      }
+    ],
+    "postCommitPublishedCLIExactSample": true,
+    "passed": true
+  },
+  "cleanup": {
+    "before": {
+      "/workspace": 15455166464,
+      "/tmp": 9376788480
+    },
+    "after": {
+      "/workspace": 15455162368,
+      "/tmp": 9417113600
+    },
+    "observedFreeChange": {
+      "/workspace": -4096,
+      "/tmp": 40325120
+    },
+    "removed": [
+      {
+        "path": "/tmp/ofdrw-directions-224-target",
+        "files": 4,
+        "allocatedBytes": 319488,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-acceptance",
+        "files": 738,
+        "allocatedBytes": 31924224,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-reference",
+        "files": 5,
+        "allocatedBytes": 28672,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-reference2",
+        "files": 27,
+        "allocatedBytes": 610304,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-reference3",
+        "files": 36,
+        "allocatedBytes": 823296,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-repro-a",
+        "files": 27,
+        "allocatedBytes": 3309568,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-directions-224-repro-b",
+        "files": 27,
+        "allocatedBytes": 3309568,
+        "removed": true
+      }
+    ],
+    "persistentDeletedBytes": 0,
+    "allBindingsAndFDGuardsPassed": true
+  },
+  "cleanupGuards": {
+    "badHashStopsBeforeMutation": true,
+    "badInodeStopsBeforeMutation": true
+  },
+  "beforeFree": {
+    "/workspace": 15456288768,
+    "/tmp": 9417117696
+  },
+  "afterFree": {
+    "/workspace": 15455158272,
+    "/tmp": 9417113600
+  },
+  "netFreeChange": {
+    "/workspace": -1130496,
+    "/tmp": -4096
+  },
+  "reservePerVolume": 134217728,
+  "evidenceSHA256": "b5526838b9a81a83221fd7e5cdcd9f8aa8b4ee7c7a7fc97069afbaec1d4e8e4a",
+  "notRerun": [
+    "historical independent visual suites",
+    "cold clone/new CLI Home",
+    "Actions CI",
+    "HTML browser",
+    "Windows/macOS"
+  ],
+  "passed": true
+}
