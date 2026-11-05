@@ -1,8 +1,6 @@
 # OFDRW.NET 项目交接入口
 
-234产品提交 `255e84a4984147fdb81a58badbfd97144992f22d`；[追加记录](docs/verification/increment-234-completion.json)含27发布文件同提交/SDK10.0.403/Linux字节复现、116文件Git回读及5次新旧CLI原字节检查；本轮6个已结束临时目录回收46,092,288B，未复制完整恢复树。LittleCMS原10项失败继续保留。
-
-**当前：234 PNG内嵌ICC：支持相对色度RGB矩阵/TRC、RGB/RGBA8和索引/Adam7，保留alpha，贯通导入/归一化/中文模板批注/编辑合并。6专项、1710全套、23发布检查通过；独立85CLI、20PDF页、30同后端零差。LittleCMS2.19原严格比较13通过、10失败（max1），探针exit1保留；非完整ICC/Java色彩等价。** [范围](docs/PNG-ICC.md) · [证据](docs/verification/increment-234-png-icc.json) · [中文样例](samples/documents/png-icc/README.md)。
+**当前：235显式图片替代资源：PDF/SVG/原生预览可选择Primary或PreferSubstitution，正文/模板/Composite及编辑合并正确保留引用；默认拒绝、损坏不fallback、蒙版不缩放。6专项、1716全套、23发布检查通过；独立60CLI、16PDF页、24同后端零差。非完整印刷/Java等价。** [范围](docs/IMAGE-SUBSTITUTION.md) · [证据](docs/verification/increment-235-image-substitution.json) · [中文样例](samples/documents/image-substitution/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。
 
@@ -13,7 +11,7 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 当前234 PNG ICC见上方；此前233单对象图片替换见[范围](docs/OBJECT-IMAGE-REPLACEMENT.md)和[完成记录](docs/verification/increment-233-completion.json)；此前232表格行分段见[范围](docs/SPLIT-TEXT-TABLES.md)和[完成记录](docs/verification/increment-232-completion.json)；此前231共享图片替换见[范围](docs/IMAGE-RESOURCE-REPLACEMENT.md)和[完成记录](docs/verification/increment-231-completion.json)；此前230简单整形段落见[范围](docs/SHAPED-PARAGRAPHS.md)和[完成记录](docs/verification/increment-230-completion.json)；此前229目录XML刷新，[范围](docs/DIRECTORY-XML-FLUSH.md)、[验证](docs/verification/increment-229-directory-flush.json)。此前228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[228追加记录](docs/verification/increment-228-completion.json)含27发布文件字节复现、37文件Git回读、4次新旧CLI字节检查及临时回收。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
+4. 当前235图片替代资源见上方；此前234 PNG ICC见[范围](docs/PNG-ICC.md)和[完成记录](docs/verification/increment-234-completion.json)；此前233单对象图片替换见[范围](docs/OBJECT-IMAGE-REPLACEMENT.md)和[完成记录](docs/verification/increment-233-completion.json)；此前232表格行分段见[范围](docs/SPLIT-TEXT-TABLES.md)和[完成记录](docs/verification/increment-232-completion.json)；此前231共享图片替换见[范围](docs/IMAGE-RESOURCE-REPLACEMENT.md)和[完成记录](docs/verification/increment-231-completion.json)；此前230简单整形段落见[范围](docs/SHAPED-PARAGRAPHS.md)和[完成记录](docs/verification/increment-230-completion.json)；此前229目录XML刷新，[范围](docs/DIRECTORY-XML-FLUSH.md)、[验证](docs/verification/increment-229-directory-flush.json)。此前228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[228追加记录](docs/verification/increment-228-completion.json)含27发布文件字节复现、37文件Git回读、4次新旧CLI字节检查及临时回收。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
@@ -21,8 +19,9 @@
 - 继承231共享图片替换（独立参考本轮未重跑）：29CLI、10PDF页、12同后端零差；独立Pillow像素及JPEG/PDF原流验证通过，旧视觉失败保持。
 - 继承232长文本表格（独立参考本轮未重跑）：45CLI、23PDF页、27同后端零差；FontTools独立行/片段/网格核对通过，旧视觉失败保持。
 - 继承233单对象图片替换（独立参考本轮未重跑）：28CLI、10PDF页、12同后端零差、Pillow像素及JPEG/PDF原流检查通过。
-- 本轮PNG ICC：23例LittleCMS严格比较13通过/10失败max1，23例独立线性sRGB公式一致；20PDF页原始RGB/alpha和30同后端控制通过，未证明所有色彩差异原因。
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1710通过、0失败**；本轮6项专项、23项普通发布检查通过。
+- 继承234 PNG ICC（独立参考本轮未重跑）：23例LittleCMS严格比较13通过/10失败max1，23例独立线性sRGB公式一致；20PDF页原始RGB/alpha和30同后端控制通过，未证明所有色彩差异原因。
+- 本轮图片替代资源：60CLI、16PDF页原始RGB/alpha及中文文字、24同后端零差通过；普通默认无替代声明文件行为保持。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1716通过、0失败**；本轮6项专项、23项普通发布检查通过。
 - 继承229目录XML刷新（独立参考本轮未重跑）：6专项、23独立CLI、18PDF页及20同后端零差通过。首轮3个测试辅助代码失败已修复并保留日志；未改变产品拒绝语义或阈值。
 - 继承228批注纸幅适配（独立参考本轮未重跑）：62CLI、22PDF页、10份注释几何独立检查及33同后端零差；初始12项差异及修复证据保留。路径不精确缩放明确拒绝。
 - 继承227静态SVG对象链接省略（独立参考本轮未重跑）：58CLI、10SVG页和20PDF页；30同后端零差，普通PDF仍保留原链接。[范围](docs/SVG-OBJECT-LINK-OMISSION.md)。226的RSVG145/max2等旧失败保持。

@@ -125,7 +125,7 @@ public sealed partial class OfdReader
                 foreach(var e in graphic.ToXml().DescendantsAndSelf())foreach(var attribute in e.Attributes())
                 {
                     if(attribute.Name.Namespace!=XNamespace.None)continue;
-                    var kind=attribute.Name.LocalName switch{"Font"=>ResourceKind.Font,"ResourceID"=>e.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"ImageMask"=>ResourceKind.MultiMedia,"DrawParam"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>ResourceKind.Unknown};
+                    var kind=attribute.Name.LocalName switch{"Font"=>ResourceKind.Font,"ResourceID"=>e.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"ImageMask"or"Substitution"=>ResourceKind.MultiMedia,"DrawParam"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>ResourceKind.Unknown};
                     if(kind==ResourceKind.CompositeGraphicUnit)
                     {
                         ChargeCompositeDependency();var target=OfdId.Parse(attribute.Value);ResolvedResource declaredChild;

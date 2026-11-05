@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+235已接入PDF/SVG/native显式Substitution选图及编辑合并引用重映射，勿重复。下一项优先真实文档其他核心模块；图片批注的替代图、自动打印策略、完整复杂整形/签章/跨平台仍缺，不能扩大当前选图范围。[范围](../IMAGE-SUBSTITUTION.md)。
+
 234已补PNG iCCP的相对色度RGB矩阵/TRC子集，勿重复。10例LittleCMS原零差失败已冻结，若继续诊断须有新假设，不改阈值。下一项优先复杂真实文档缺口；灰度/16位ICC和其他意图不支持，勿静默fallback。[范围](../PNG-ICC.md)。
 
 233已实现单host图片ReplaceImage/edit-ofd replace-image，勿重复231共享声明替换或本接口。下一项核查真实文档核心缺口；显式ImageMask替换、模板/Composite内部目标、复杂绘制与完整Java等价仍需设计。[范围](../OBJECT-IMAGE-REPLACEMENT.md)。

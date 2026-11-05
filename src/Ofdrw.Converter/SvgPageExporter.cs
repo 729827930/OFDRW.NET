@@ -17,6 +17,7 @@ namespace Ofdrw.Converter;
 
 public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
 {
+    public ImageSourceMode ImageSources {get;init;}=ImageSourceMode.RejectSubstitution;
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
     /// <summary>Per-page processing allowance,1..64Mi work units; no CPU/RSS guarantee.</summary>
     public long MaxWork {get;init;}=64L*1024*1024;
@@ -57,7 +58,7 @@ public static partial class SvgPageExporter
         private readonly Dictionary<(string Source,string Mask),(string Id,string Format)> maskedImages=[];
         private readonly HashSet<(string Path,int Instance,OfdId Id)> omittedLinks=[];
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId,strokeClipPoints;
-        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(options.MaxWork<=0||options.MaxWork>64L*1024*1024||!Enum.IsDefined(options.TextAdvances))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
+        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(options.MaxWork<=0||options.MaxWork>64L*1024*1024||!Enum.IsDefined(options.TextAdvances)||!Enum.IsDefined(options.ImageSources))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
         private void Charge(long n){if(n<0||n>options.MaxWork-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
         private XElement E(string name,params object[] content)
         {if(++nodes>200000)throw new InvalidDataException("SVG element budget exceeded.");Charge(1);return new(Ns+name,content);}
@@ -340,7 +341,7 @@ public static partial class SvgPageExporter
             {
                 case "PathObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
                 case "TextObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
-                case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");break;
+                case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask Substitution","Clips Actions");break;
                 default:throw new NotSupportedException("SVG primitive unsupported: "+graphic.Kind);
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)
@@ -403,7 +404,7 @@ public static partial class SvgPageExporter
                         placed.Add(E("use",new XAttribute(Xlink+"href","#"+definition.Id),A("transform",Matrix(gm)),A("fill",Color(s.Fill)),A("fill-opacity",N(fill))));
                     }
                     break;
-                case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."),imageMask):Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
+                case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.SelectImageResource(options.ImageSources),imageMask):Image(source.Resources,graphic.SelectImageResource(options.ImageSources));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
             }
         }
         private XElement Clip(XElement parent,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform,bool geometric=false)

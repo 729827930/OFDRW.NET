@@ -20,6 +20,7 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     /// <summary>Prefix every emitted named destination with doc{one-based source document index}/.
     /// Resolves cross-document name collisions explicitly; source names and outline titles stay unchanged.</summary>
     public bool NamespaceBookmarks {get;init;}
+    public ImageSourceMode ImageSources {get;init;}=ImageSourceMode.RejectSubstitution;
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
     public PdfRoundDotMode RoundDots {get;init;}=PdfRoundDotMode.PdfDashes;
     /// <summary>Explicit local-mm curve flattening for SourceCircles only.
@@ -35,7 +36,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -97,10 +98,12 @@ public static class PdfExporter
         private long patternCells;
         private long permissionMetadataCharacters,viewMetadataCharacters;
         private Box currentPageBox;
+        private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution)
         {
+            if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
             if(roundDotFlatness is{}flatness&&(roundDots!=PdfRoundDotMode.SourceCircles||!double.IsFinite(flatness)||flatness is<.00001 or>.1))throw new ArgumentOutOfRangeException(nameof(roundDotFlatness),"Source circle curve flatness requires explicit SourceCircles and0.00001..0.1 local mm.");this.roundDotFlatness=roundDotFlatness;
             if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
@@ -230,7 +233,7 @@ public static class PdfExporter
             {
                 case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
                 case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
-                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");break;
+                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask Substitution","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
             foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);
@@ -345,7 +348,7 @@ public static class PdfExporter
                     Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
                 case "ImageObject":
-                    var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),imageMask):Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
+                    var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.SelectImageResource(imageSources),imageMask):Image(source.Resources,graphic.SelectImageResource(imageSources),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
             }
             output.AppendLine("Q");
         }

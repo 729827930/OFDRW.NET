@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+235显式图片替代资源：PDF/SVG/原生预览可选择Primary或PreferSubstitution，正文/模板/Composite及编辑合并正确保留引用；默认拒绝、损坏不fallback、蒙版不缩放。6专项、1716全套、23发布检查通过；独立60CLI、16PDF页、24同后端零差。非完整印刷/Java等价。 [范围](../IMAGE-SUBSTITUTION.md)、[证据](../verification/increment-235-image-substitution.json)。
+
 234 PNG内嵌ICC：支持相对色度RGB矩阵/TRC、RGB/RGBA8和索引/Adam7，保留alpha，贯通导入/归一化/中文模板批注/编辑合并。6专项、1710全套、23发布检查通过；独立85CLI、20PDF页、30同后端零差。LittleCMS2.19原严格比较13通过、10失败（max1），探针exit1保留；非完整ICC/Java色彩等价。 [范围](../PNG-ICC.md)、[证据](../verification/increment-234-png-icc.json)。
 
 233产品提交 `8adffa5979dbeb4c0471d8e9758f1809eca607ce`；[追加记录](../verification/increment-233-completion.json)含1704全套、6专项、28独立CLI、10PDF页和12同后端零差；同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、27文件Git回读、5次提交后新旧CLI原字节检查。8个本轮关闭临时目录回收44,601,344B；非冷启动或全模块验收。

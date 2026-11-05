@@ -56,7 +56,7 @@ public sealed class CompositeGraphicUnit
             {
                 case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)e.Attribute("ReadDirection"));break;
                 case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips");break;
-                case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips");break;
+                case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask Substitution","Clips");break;
                 case"TextCode":Check(e,"X Y DeltaX DeltaY","",true);break;
                 case"CGTransform":Check(e,"CodePosition CodeCount GlyphCount","Glyphs");break;
                 case"AbbreviatedData":case"Glyphs":Check(e,"","",true);break;
@@ -81,7 +81,7 @@ public sealed class CompositeGraphicUnit
         OfdObjectLink.ValidateBoundary(Box.Parse(root.RequireAttribute("Boundary")));_=OfdId.Parse(root.RequireAttribute("ID"));var transform=GraphicStyle.Parse(root).Transform??AffineMatrix.Identity;
         var determinant=transform.A*transform.D-transform.B*transform.C;
         if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12||new[]{transform.A,transform.B,transform.C,transform.D}.Any(v=>Math.Abs(v)>1000)||Math.Abs(transform.E)>1e6||Math.Abs(transform.F)>1e6)throw new NotSupportedException("Composite child CTM must be bounded and nonsingular.");
-        if(root.Name.LocalName=="ImageObject"){_=OfdId.Parse(root.RequireAttribute("ResourceID"));if(root.Attribute("ImageMask")is{}mask)_=OfdId.Parse(mask.Value);}
+        if(root.Name.LocalName=="ImageObject"){_=OfdId.Parse(root.RequireAttribute("ResourceID"));if(root.Attribute("ImageMask")is{}mask)_=OfdId.Parse(mask.Value);if(root.Attribute("Substitution")is{}alternate)_=OfdId.Parse(alternate.Value);}
         if(root.Name.LocalName=="PathObject"){if(root.Element(OfdXml.Namespace+"AbbreviatedData")==null)throw new InvalidDataException("Composite path data missing.");var path=PathData.Parse(root.RequiredText("AbbreviatedData"));if(path.Commands.Count>16384||path.Commands.Any(c=>c.Operands.Any(v=>Math.Abs(v)>1e9)))throw new InvalidDataException("Composite path command/coordinate bounds exceeded.");}
         if(root.Name.LocalName=="TextObject"){_=OfdId.Parse(root.RequireAttribute("Font"));if(OfdXml.ParseNumber(root.RequireAttribute("Size"))<=0)throw new InvalidDataException("Composite font size must be positive.");}
     }

@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+235无新增已知产品/视觉失败；24同后端控制通过，不是全库视觉通过。默认Substitution拒绝仍在，需显式选择；图片批注和HTML等入口未开放选项。ImageMask尺寸必须匹配所选图；单host ReplaceImage遇替代声明拒绝。LittleCMS234十项strict失败及其限定证据继承，未重跑。
+
 234新增LittleCMS2.19/Pillow12.3.0原零差10失败max1、13通过；NOOPTIMIZE仍10失败，独立线性sRGB公式23例一致，目标colorants量化值有差异，但不是全部根因证明或产品全面无缺陷证明。30同后端控制零差。拒绝灰度/16位ICC、非意图1、LUT/HDR/CMYK；原失败及冷启动/HTML/Actions边界不变。
 
 233新控制12同后端零差；首轮测试ID类型编译失败、独立探针绝对BaseLoc解析失败均保留并修正。Pillow getdata弃用警告非产品错误。显式ImageMask暂拒绝，PNG透明度支持；不是脱敏/任意对象编辑。旧失败及冷启动/HTML/Actions边界保持。

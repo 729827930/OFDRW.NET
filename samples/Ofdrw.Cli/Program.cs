@@ -207,14 +207,15 @@ try
     }
     if (args.Length>=6 && args[0] == "render")
     {
-        var rule=StrokeBoundaryRule.DeviceSpace;var background=new Rgba(255,255,255);var textAdvances=TextAdvanceMode.DeclaredOffsets;var flags=new HashSet<string>(StringComparer.Ordinal);
-        if(args.Length>12||(args.Length-6)%2!=0)throw new ArgumentException("Invalid/incomplete render options.");
+        var rule=StrokeBoundaryRule.DeviceSpace;var background=new Rgba(255,255,255);var textAdvances=TextAdvanceMode.DeclaredOffsets;var imageSources=ImageSourceMode.RejectSubstitution;var flags=new HashSet<string>(StringComparer.Ordinal);
+        if(args.Length>14||(args.Length-6)%2!=0)throw new ArgumentException("Invalid/incomplete render options.");
         for(var i=6;i<args.Length;i+=2)
         {
             if(!flags.Add(args[i]))throw new ArgumentException("Duplicate render option.");
             switch(args[i])
             {
                 case "--stroke-boundaries":rule=args[i+1]switch{"device"=>StrokeBoundaryRule.DeviceSpace,"source"=>StrokeBoundaryRule.SourceSpace,_=>throw new ArgumentException("Stroke boundaries must be device or source.")};break;
+                case "--image-source":imageSources=ImageSourceArguments.Parse(args[i+1]);break;
                 case "--background":background=BackgroundColorText.Parse(args[i+1]);break;
                 case "--missing-deltax":textAdvances=TextAdvanceArguments.Parse(args[i+1]);break;
                 default:throw new ArgumentException("Unknown render option.");
@@ -223,7 +224,7 @@ try
         using var reader = OfdReader.Open(args[1]);
         var page = int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture);
         var width = int.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture); var height = int.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture);
-        var png = PngEncoder.EncodeRgb(width, height, PageRasterizer.RenderWithOptions(reader,page,width,height,new(StrokeBoundaries:rule){Background=background,TextAdvances=textAdvances}));
+        var png = PngEncoder.EncodeRgb(width, height, PageRasterizer.RenderWithOptions(reader,page,width,height,new(StrokeBoundaries:rule){Background=background,TextAdvances=textAdvances,ImageSources=imageSources}));
         using var output = new FileStream(args[5], FileMode.CreateNew, FileAccess.Write); output.Write(png);
         Console.WriteLine($"Rendered {Path.GetFullPath(args[5])}"); return 0;
     }

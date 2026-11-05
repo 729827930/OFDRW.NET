@@ -122,6 +122,9 @@ public sealed record ImageObject(OfdId Id, Box Boundary, OfdId ResourceId, Graph
 }
 
 /// <summary>An immutable, ordered page object snapshot. Unknown object kinds remain visible in the sequence.</summary>
+/// <summary>Explicit image alternate selection. Reject retains existing conversion admission.</summary>
+public enum ImageSourceMode { RejectSubstitution=0, Primary=1, PreferSubstitution=2 }
+
 public sealed class GraphicObject
 {
     private readonly XElement xml;
@@ -133,6 +136,20 @@ public sealed class GraphicObject
     public OfdObjectLink? Link => OfdObjectLink.ParseOwner(xml);
     public OfdId? ResourceId => xml.Attribute("ResourceID") is { } id ? OfdId.Parse(id.Value) : null;
     public OfdId? ImageMask => xml.Attribute("ImageMask") is { } mask ? OfdId.Parse(mask.Value) : null;
+    public OfdId? Substitution => xml.Attribute("Substitution") is{}alternate ? OfdId.Parse(alternate.Value) : null;
+    /// <summary>Select a declared image ID, not its bytes. Primary never reads the alternate;
+    /// PreferSubstitution uses ResourceID only when no alternate is declared. Selected invalid
+    /// or missing resources are errors in the consuming catalog, never a fallback trigger.</summary>
+    public OfdId SelectImageResource(ImageSourceMode mode)
+    {
+        if(!Enum.IsDefined(mode))throw new ArgumentOutOfRangeException(nameof(mode));
+        if(Kind!="ImageObject")throw new InvalidOperationException("Image source selection requires an ImageObject.");
+        var primary=ResourceId??throw new InvalidDataException("Image lacks ResourceID.");
+        var alternate=Substitution;
+        if(alternate==null)return primary;
+        if(mode==ImageSourceMode.RejectSubstitution)throw new NotSupportedException("Image Substitution requires explicit Primary or PreferSubstitution selection.");
+        return mode==ImageSourceMode.Primary?primary:alternate.Value;
+    }
     public PathData? Path => Kind == "PathObject" ? PathData.Parse(xml.RequiredText("AbbreviatedData")) : null;
     public XElement ToXml() => new(xml);
     /// <summary>Bounded XML snapshot cost, available before allocating a cloned snapshot.</summary>

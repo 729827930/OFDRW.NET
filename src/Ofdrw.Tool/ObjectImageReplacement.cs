@@ -23,6 +23,7 @@ public sealed partial class OfdEditor
         if(imageAttempts>=limits.MaxReplacementImageAttempts)throw new InvalidDataException("Image replacement attempt limit exceeded.");imageAttempts++;
         if(operations>=limits.MaxOperations)throw new InvalidDataException("Editor operation limit exceeded.");
         var selected=SelectObject(number,objectId);if(selected.Object.Kind!="ImageObject")throw new NotSupportedException("Image replacement requires a direct ImageObject.");
+        if(selected.Object.Substitution!=null)throw new NotSupportedException("Object image replacement with Substitution needs an explicit alternate editing policy.");
         if(selected.Object.ToXml().Attribute("ImageMask")!=null)throw new NotSupportedException("Object replacement with an explicit ImageMask is not supported; no mask is silently dropped.");
         var composition=Composition(selected.Page);if(composition.Pieces.Count!=1)throw new NotSupportedException("Image selection on mixed pieces requires Build/reopen first.");
         if(image.Length<1||image.Length>limits.MaxReplacementImageBytes||image.Length>limits.MaxReplacementImageBytesTotal-imageAttemptBytes)throw new InvalidDataException("Replacement image input budget exceeded.");imageAttemptBytes+=image.Length;

@@ -1,4 +1,6 @@
-当前234：[PNG内嵌ICC](docs/PNG-ICC.md)支持有界RGB转换；LittleCMS10例原零差失败保留，以交接为准，非完整移植。
+当前235：[显式图片替代资源](docs/IMAGE-SUBSTITUTION.md)已接入PDF/SVG/native及编辑合并；以交接为准，非完整移植。
+
+此前234：[PNG内嵌ICC](docs/PNG-ICC.md)支持有界RGB转换；LittleCMS10例原零差失败保留，以交接为准，非完整移植。
 
 此前233：[单对象图片替换](docs/OBJECT-IMAGE-REPLACEMENT.md)已完成有界实现和独立控制；以交接为准，不代表完整移植。
 
