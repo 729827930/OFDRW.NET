@@ -10,9 +10,10 @@ namespace Ofdrw.Tool;
 
 internal sealed record MeasuredTextCode(string Text,double? X,double? Y,string? DeltaX,bool Replace=true)
 {
+    internal bool KeepPositions {get;init;}
     internal XElement ToXml()=>OfdXml.Element("TextCode",X is{}x?new XAttribute("X",OfdXml.Number(x)):null,Y is{}y?new XAttribute("Y",OfdXml.Number(y)):null,DeltaX==null?null:new XAttribute("DeltaX",DeltaX),Text);
 }
-internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IReadOnlyList<Point> SourceHull)
+internal sealed partial record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IReadOnlyList<Point> SourceHull)
 {
     internal static OfdId ValidateSource(GraphicObject graphic,bool multiple,int maxCodes,int expectedCount)
     {
@@ -68,6 +69,10 @@ internal sealed record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IRe
     internal void Apply(XElement graphic)
     {
         var old=graphic.Elements(OfdXml.Namespace+"TextCode").ToArray();if(old.Length!=Codes.Count)throw new InvalidDataException("TextCode count changed during resource import.");
-        for(var i=0;i<old.Length;i++)if(Codes[i].Replace)old[i].ReplaceWith(Codes[i].ToXml());
+        for(var i=0;i<old.Length;i++)if(Codes[i].Replace)
+        {
+            if(Codes[i].KeepPositions)old[i].Value=Codes[i].Text;
+            else old[i].ReplaceWith(Codes[i].ToXml());
+        }
     }
 }

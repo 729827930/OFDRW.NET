@@ -229,3 +229,5 @@ Increment192 strict rotated controls remain false: Cairo4/max1 and headlessSVG20
 Increment200 adds bounded Unicode cmap10 compatibility to the existing font/consumer flows; [scope and independent mapping/render controls](UNICODE-CMAP10.md). No status promotion or completion percentage; 14 modules remain0Complete/9Partial/5Pending and570 main-file mappings0Complete/212Partial/358Pending.
 
 [Document binary ImageMask](DOCUMENT-IMAGE-MASKS.md) connects body/template/nested vector references to native/PDF/SVG and typed merge, with explicit writer reference generation. PNG/JPEG source plus exact same-size opaque bilevel PNG only; no general mask/Substitution or Java renderer parity. Existing module/source mapping status is unchanged.
+
+[Position-preserving text replacement](POSITION-PRESERVING-REPLACEMENT.md) adds explicit fixed-field editing for original two-axis/directed TextCodes with equal scalar counts, leaving spacing and old automatic APIs intact. New outline/viewport/work admission and pending-edit rejection are tested; no vertical shaping/full module claim or mapping-status promotion.

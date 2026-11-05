@@ -6688,8 +6688,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/PageModels.cs; src/Ofdrw.Core/TextAdvanceMode.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfText.cs",
-      "notes": "Increment162: Explicit TextAdvanceMode.FontMetrics compatibility for supported embedded SFNT in native/PDF/SVG, following pinned AWT previous-output-glyph hmtx/one-em estimation. Published model-zero Native/PDF defaults, SVG default missing-delta refusal, explicit DX/DY and raw source extraction remain unchanged. Not unique normative interpretation, arbitrary font matrices, complex shaping or binary64 Java parity; width700/1000*10 differs by1ulp in isolated original method. Existing Partial mapping only, no promotion. Evidence: tests/Ofdrw.Tests/MissingAdvanceTests.cs; scripts/acceptance_natural_advances.py; docs/TEXT-ADVANCE-MODES.md. Previous: Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.",
+      "target": "src/Ofdrw.Core/PageModels.cs; src/Ofdrw.Core/TextAdvanceMode.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfText.cs;src/Ofdrw.Tool/PositionedTextReplacement.cs",
+      "notes": "Increment162: Explicit TextAdvanceMode.FontMetrics compatibility for supported embedded SFNT in native/PDF/SVG, following pinned AWT previous-output-glyph hmtx/one-em estimation. Published model-zero Native/PDF defaults, SVG default missing-delta refusal, explicit DX/DY and raw source extraction remain unchanged. Not unique normative interpretation, arbitrary font matrices, complex shaping or binary64 Java parity; width700/1000*10 differs by1ulp in isolated original method. Existing Partial mapping only, no promotion. Evidence: tests/Ofdrw.Tests/MissingAdvanceTests.cs; scripts/acceptance_natural_advances.py; docs/TEXT-ADVANCE-MODES.md. Previous: Text, nullable X/Y and raw DeltaX/DeltaY strings; missing positions remain unresolved. Compression/expansion and complete positioning semantics remain pending. Increment16 explicitly replaces content/spacing with measured scalar advances and unchanged baseline; this editing adaptation does not support inherited/multi-code/vertical/layout shaping semantics. Increment17 preserves previous-anchor X/Y inheritance and empty-code updates in atomic all-code replacement; source count/order unchanged, advances remeasured. Increment23: one plain Latin/Han TextObject/TextCode Watermark with existing embedded document font, actual cmap/hmtx and complete outline/final-advance fit, RGB8 alpha, quarter-turn millimetre frames/local rectangle viewport; mixed Path/PNG/text lifecycle and page composition/merge/PDF flatten. Merger/Composition validate completed annotation packages with fresh Reader, fixing aggregate text/font/glyph/work/PNG closure. Full text/drawing/annotation/module parity remains pending; old visual failures stay false. See docs/INCREMENT-23.md. Increment46: GetPageTextInRegion now resolves independently inherited X/Y from last declared TextCode origins within each source TextObject, including validation/update on empty codes; per-code glyph cursors do not change remembered anchors. Nonempty text requiring an axis never declared remains Unsupported. Original RegionTextExtractorFilter defaults omitted axes to zero; this deliberate discrepancy remains, following pinned TextCode contract and original AWT declared-origin semantics. Source-baseline/hidden-clip/non-OCR, scalar offsets, transforms and existing budgets remain unchanged; absent DeltaX remains source zero, not AWT font estimates. No full API/class/module parity or new Partial/Complete count. See docs/verification/increment-46-upstream-report.md.\nIncrement202: explicit body TextCode replacement preserving parsed X/Y/DX/DY and independent Read/Char directions; equal per-code Unicode scalar counts, including empty anchor codes, permit differing UTF16 length. New Latin/Han glyph/control hull/CTM/viewport admission, exact native direction0 multiplication, bounded charged snapshot/deltas/outline/hull and persistent failed-attempt work/font fees. Pending same-object text edit requires Build/reopen; old automatic APIs unchanged.7target/1525full/23ordinary,53CLI48success5expected,27zero samebackend pairs,8exact field slots/baselines plus independent2scalar3UTF16 fixture. No clipping/maps/actions/stroke/template editing/vertical shaping/reflow/redaction/full API parity. See docs/POSITION-PRESERVING-REPLACEMENT.md.",
       "target_symbols": [
         "TextCode"
       ],
@@ -6792,6 +6792,21 @@
             "Svg",
             "Defaults"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/PositionedReplacementTests.cs",
+          "test_functions": [
+            "Directions",
+            "Scalars",
+            "Refusals",
+            "AtomicBudgets",
+            "Precision",
+            "Pipeline",
+            "Editing"
+          ]
+        },
+        {
+          "path": "samples/documents/positioned-replacement/validation.json"
         }
       ]
     },
@@ -6879,8 +6894,8 @@
         }
       ],
       "status": "Partial",
-      "target": "src/Ofdrw.Core/TextAnnotations.cs;src/Ofdrw.Core/TextOrientation.cs;src/Ofdrw.Converter/PdfText.cs",
-      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.",
+      "target": "src/Ofdrw.Core/TextAnnotations.cs;src/Ofdrw.Core/TextOrientation.cs;src/Ofdrw.Converter/PdfText.cs;src/Ofdrw.Tool/PositionedTextReplacement.cs",
+      "notes": "Increment95: explicit Stroke/Fill text model and additive painted-text writer, embedded glyf/CFF outline stroke-before-fill in native/PDF/SVG, millimetre pen after glyph HScale/direction, default black only for enabled stroke; positive width subset, bounded clipping/resources, visible PDF outlines plus single Unicode search layer. AWT hardcoded DrawStyle.defaultStyle pen is not copied; no full API/module/pixel parity. See docs/INCREMENT-95.md.\nIncrement66: four ReadDirection values independently preserved with explicit scalar X/Y/DX/DY, positioned writer and bounded aligned PDF reading text frames/word extraction; no automatic canvas16-way alignment/vertical shaping, nonzero automatic replacement refuses. See docs/INCREMENT-66.md. Increment62 per-glyph CharDirection, HScale-before-rotation/native/PDF/TextCode positions. Type3orientedprograms/bounds keep logical reading matrices, fixing ordinary rotated whole-word search; cache/budgets/compatibility limits documented in INCREMENT-62.\nIncrement23 exposes only strict TextObject/TextCode wire semantics for a single plain Watermark appearance (Font/Size/baseline/gaps/fill/alpha/quarterturn/local viewport). Full mutable CT_Text setters, HScale/directions/style/glyph maps and general text semantics remain Pending; not class/API parity.\nIncrement202: explicit body TextCode replacement preserving parsed X/Y/DX/DY and independent Read/Char directions; equal per-code Unicode scalar counts, including empty anchor codes, permit differing UTF16 length. New Latin/Han glyph/control hull/CTM/viewport admission, exact native direction0 multiplication, bounded charged snapshot/deltas/outline/hull and persistent failed-attempt work/font fees. Pending same-object text edit requires Build/reopen; old automatic APIs unchanged.7target/1525full/23ordinary,53CLI48success5expected,27zero samebackend pairs,8exact field slots/baselines plus independent2scalar3UTF16 fixture. No clipping/maps/actions/stroke/template editing/vertical shaping/reflow/redaction/full API parity. See docs/POSITION-PRESERVING-REPLACEMENT.md.",
       "target_symbols": [
         "TextAnnotationDefinition",
         "TextAnnotation"
@@ -6921,6 +6936,21 @@
         },
         {
           "path": "docs/INCREMENT-95.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/PositionedReplacementTests.cs",
+          "test_functions": [
+            "Directions",
+            "Scalars",
+            "Refusals",
+            "AtomicBudgets",
+            "Precision",
+            "Pipeline",
+            "Editing"
+          ]
+        },
+        {
+          "path": "samples/documents/positioned-replacement/validation.json"
         }
       ],
       "evidence_scope": "Reviewed bounded semantic adaptation only; not full source-file API or interoperability parity."

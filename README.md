@@ -461,3 +461,5 @@ Navigation replacement/clear now preserves supported passive business XML and at
 Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与分页流程；[边界与证据](docs/UNICODE-CMAP10.md)、[实际样例](samples/documents/unicode-cmap10/README.md)。保留现有映射选择优先级，不拼表、不猜编码，不扩称 Windows 或 Java 完整等价。
 
 [二值图像蒙版](docs/DOCUMENT-IMAGE-MASKS.md) 已接入原生、PDF、SVG及模板/嵌套Composite/编辑合并：[中文OFD/PDF样例](samples/documents/binary-image-masks/README.md)。支持同尺寸黑白PNG蒙版与PNG/JPEG原图，不支持软蒙版或Substitution；原视觉失败保留。
+
+[固定字位文字替换](docs/POSITION-PRESERVING-REPLACEMENT.md) 支持同scalar数的二维/定向正文文字，保留原X/Y/DeltaX/DeltaY及方向：[中文实测样例](samples/documents/positioned-replacement/README.md)。旧自动替换行为不变；不推断纵排、不重排、不当作脱敏。
