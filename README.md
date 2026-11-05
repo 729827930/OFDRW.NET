@@ -1,4 +1,6 @@
-当前230：[简单整形段落的自动换行与分页](docs/SHAPED-PARAGRAPHS.md)已通过有界功能和独立控制；完整移植未完成，以[交接](HANDOFF.md)为准。
+当前231：[共享图片资源替换](docs/IMAGE-RESOURCE-REPLACEMENT.md)已完成有界实现和独立控制；以最新交接为准，不代表完整移植。
+
+此前230：[简单整形段落的自动换行与分页](docs/SHAPED-PARAGRAPHS.md)已通过有界功能和独立控制；完整移植未完成，以[交接](HANDOFF.md)为准。
 
 此前229：[按目录原子刷新XML缓存](docs/DIRECTORY-XML-FLUSH.md)已完成有界实现与独立控制；完整移植仍未完成，以[最新交接](HANDOFF.md)为准。以下旧批次条目为历史记录。
 
