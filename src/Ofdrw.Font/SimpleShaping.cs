@@ -8,7 +8,8 @@ public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance
 
 public sealed partial class SfntFont
 {
-    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap, optional GSUB liga and GPOS kern only.
+    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap, optional GSUB liga and GPOS kern,
+    /// or TrueType version-zero horizontal format-zero kern when GPOS is absent.
     /// No normalization, ccmp/locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
     public ShapedRun ShapeSimpleHorizontal(string text, double size, string script = "latn")
     {
@@ -32,8 +33,12 @@ public sealed partial class SfntFont
                 for (var i = 0; i < glyphs.Count; i++) ApplySubstitution(gsub, lookup, glyphs, i, ref budget);
         for (var i = 0; i < glyphs.Count; i++) glyphs[i] = glyphs[i] with { Advance = GetGlyphMetrics(glyphs[i].GlyphId).AdvanceWidth };
         if (tables.TryGetValue("GPOS", out var gpos))
+        {
             foreach (var lookup in FeatureLookups(gpos, script, "kern", ref budget))
                 for (var i = 0; i+1 < glyphs.Count; i++) if (ApplyPair(gpos, lookup, glyphs, i, ref budget)) i++;
+        }
+        else if (tables.TryGetValue("kern", out var kern))
+            ApplyLegacyKerning(kern, glyphs, ref budget);
         var scale = size / UnitsPerEm;
         var result = glyphs.Select(g => g with { Advance = g.Advance * scale, OffsetX = g.OffsetX * scale, OffsetY = g.OffsetY * scale }).ToArray();
         var total = result.Sum(g => g.Advance);

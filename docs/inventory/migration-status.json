@@ -16,7 +16,7 @@
     },
     "ofdrw-font": {
       "status": "Partial",
-      "notes": "Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained. Increment56: bounded immutable Unicode formats0/1 name records and reader-owned exact localized family aliases, strict legal ASCII PS aliases; independent name budgets. ASF headers apply to original Java NamingTable/NameRecord; new specification-based C# copied no Java parser source. Full module/API parity pending."
+      "notes": "Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Bounded SFNT metrics/cmap4/12, unhinted glyf/CFF1 outlines, selected Unicode names/notices and explicit liga+kern shaping. Plain outlines reject variable/color/SVG/bitmap font appearances. Full shaping/discovery/formats pending. Increment16 corrects halfwidth Kana/Hangul/control admission in the selected simple Latin/Han shaping boundary without changing metrics or glyph math. Increment54 adds bounded unsigned TTC1/2 explicit count/index and canonical standalone extraction with absolute shared tables and corrected checksums; raw embedded TTC automatic matching/fallback, signatures, general collections/formats and complete Java API remain unsupported/pending. ASF file-specific Apache-2.0 attribution retained. Increment56: bounded immutable Unicode formats0/1 name records and reader-owned exact localized family aliases, strict legal ASCII PS aliases; independent name budgets. ASF headers apply to original Java NamingTable/NameRecord; new specification-based C# copied no Java parser source. Full module/API parity pending."
     },
     "ofdrw-converter": {
       "status": "Partial",
@@ -2934,7 +2934,7 @@
       "target_symbols": [
         "SfntFont"
       ],
-      "notes": "Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
+      "notes": "Increment214: explicit simple horizontal shaping applies bounded TrueType v0 format0 legacy kern only when GPOS absent, after liga; additive/override, exact ranges/search/glyph sorting and 32subtable/65536pair/work bounds. Does not reflow ordinary text or add full shaping/API parity. Independent FontTools/spec18 exact; HarfBuzz10.2.0 14exact/4override strict failures retained. Chinese native/PDF/SVG/editmerge controls30zero pairs. See docs/LEGACY-KERN.md. Metric-backed horizontal scalar advances for embedded SFNT, selected writer font registration; no AWT/env font discovery/fallback/naming parity.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/ThirdTests.cs",
@@ -2942,6 +2942,15 @@
             "Measurement",
             "EmbeddingFlags",
             "EmbeddedRoundTrip"
+          ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/LegacyKernTests.cs",
+          "test_functions": [
+            "Spacing",
+            "Invalid",
+            "Precedence",
+            "Documents"
           ]
         }
       ],
