@@ -1,4 +1,6 @@
-当前236：[图文单元格跨页](docs/SPLIT-CONTENT-TABLES.md)完成有界实现及独立规划核对；旧失败保持，以最新交接为准，非完整迁移。
+当前237：[表格简单整形](docs/SHAPED-TABLES.md)接入实际连字/字距换行并完成独立控制；旧失败保持，以交接为准，非完整迁移。
+
+此前236：[图文单元格跨页](docs/SPLIT-CONTENT-TABLES.md)完成有界实现及独立规划核对；旧失败保持，以最新交接为准，非完整迁移。
 
 此前235：[显式图片替代资源](docs/IMAGE-SUBSTITUTION.md)已接入PDF/SVG/native及编辑合并；以交接为准，非完整移植。
 

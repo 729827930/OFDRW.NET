@@ -25,7 +25,7 @@ public sealed partial class FlowDocument
             }
             void Text(string text,RichSpan[]? spans,ParagraphStyle style,double after,int? index)
             {
-                var lines=spans is{}rich?WrapRich(new(rich,style),room,false):Wrap(text,style,room,false);
+                var lines=spans is{}rich?WrapRich(new(rich,style),room,false):WrapTableText(text,style,room);
                 for(var i=0;i<lines.Count;i++){Charge(1);units.Add(new(lines[i],null,style,lines[i].Height+(i==lines.Count-1?after:0),index));}
             }
             if(cell.Content is{}content)

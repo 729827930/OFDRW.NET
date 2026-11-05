@@ -28,7 +28,7 @@ public sealed partial class FlowDocument
                     if(image.Width>w-2*table.Padding)throw new NotSupportedException("Flow cell image exceeds its inner column width; no implicit fit or clipping.");
                     contentHeight=image.Height;
                 }
-                else{lines=cell.Spans is{}spans?WrapRich(new(spans,cell.Style),w-2*table.Padding,false):Wrap(cell.Text,cell.Style,w-2*table.Padding,false);contentHeight=lines.Sum(line=>line.Height);}
+                else{lines=cell.Spans is{}spans?WrapRich(new(spans,cell.Style),w-2*table.Padding,false):WrapTableText(cell.Text,cell.Style,w-2*table.Padding);contentHeight=lines.Sum(line=>line.Height);}
                 var required=Math.Max(contentHeight+2*table.Padding,cell.MinimumHeight);
                 if(!double.IsFinite(required)||required>height+1e-9)throw new NotSupportedException("Flow spanning cell cannot fit a fresh page; content is not discarded.");
                 if(cell.RowSpan==1)heights[r]=Math.Max(heights[r],required);

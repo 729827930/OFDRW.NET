@@ -15,10 +15,14 @@ public enum FlowVerticalAlignment { Top, Center, Bottom }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
 /// Deliberately unshaped horizontal Latin/Han; no fallback/justification/hyphenation/BiDi.</summary>
-public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1,Rgba? Color=null);
+public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1,Rgba? Color=null)
+{internal string? TableShapingScript {get;init;}}
 [method: System.Text.Json.Serialization.JsonConstructor]
 public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=1.2,FlowAlignment Alignment=FlowAlignment.Left,Rgba? Color=null)
 {
+    /// <summary>Explicit simple horizontal latn/hani shaping for plain table text or Content text.
+    /// Null preserves unshaped layout. Rich spans with this style reject; no implicit fallback.</summary>
+    public string? ShapingScript {get;init;}
     // Retain the original four-argument constructor/deconstruction for existing consumers.
     public TableTextStyle(int Font,double Size,double LineSpacing,FlowAlignment Alignment):this(Font,Size,LineSpacing,Alignment,null){}
     public void Deconstruct(out int Font,out double Size,out double LineSpacing,out FlowAlignment Alignment)
@@ -165,7 +169,9 @@ public sealed partial class FlowDocument
         },rowFlow);
     private ParagraphStyle TableStyle(TableTextStyle style)
     {
-        ArgumentNullException.ThrowIfNull(style);var paragraph=new ParagraphStyle(style.Font,style.Size,style.LineSpacing,After:0,Alignment:style.Alignment,Color:style.Color);Style(paragraph);return paragraph;
+        ArgumentNullException.ThrowIfNull(style);
+        if(style.ShapingScript is not(null or "latn" or "hani"))throw new NotSupportedException("Table shaping supports explicit latn/hani only.");
+        var paragraph=new ParagraphStyle(style.Font,style.Size,style.LineSpacing,After:0,Alignment:style.Alignment,Color:style.Color){TableShapingScript=style.ShapingScript};Style(paragraph);return paragraph;
     }
     private FlowDocument AddTableCore<T>(IReadOnlyList<IReadOnlyList<T>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,Func<T,ParagraphStyle,(TableCell Cell,IReadOnlyList<FlowSpan>? Spans,IReadOnlyList<FlowCellBlock>? Content)> resolve,TableRowFlow rowFlow=TableRowFlow.Whole)
     {
@@ -352,7 +358,7 @@ public sealed partial class FlowDocument
             var rows=table.Rows.Select((row,r)=>row.Select((cell,i)=>
             {
                 if(cell.Content!=null)return new List<Line>();
-                if(cell.Image is not{}image)return cell.Spans is{}spans?WrapRich(new(spans,cell.Style),cellWidths[r][i]-2*table.Padding,false):Wrap(cell.Text,cell.Style,cellWidths[r][i]-2*table.Padding,false);
+                if(cell.Image is not{}image)return cell.Spans is{}spans?WrapRich(new(spans,cell.Style),cellWidths[r][i]-2*table.Padding,false):WrapTableText(cell.Text,cell.Style,cellWidths[r][i]-2*table.Padding);
                 Charge(1);if(image.Width>cellWidths[r][i]-2*table.Padding)throw new NotSupportedException("Flow cell image exceeds its inner column width; no implicit fit or clipping.");return new List<Line>();
             }).ToArray()).ToArray();
             var contents=table.Rows.Select((row,r)=>row.Select((cell,i)=>cell.Content is{}content?PrepareContent(content,cellWidths[r][i]-2*table.Padding):null).ToArray()).ToArray();

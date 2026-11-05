@@ -55,7 +55,16 @@ public sealed partial class FlowDocument
             }
             return(new(script,used),glyphs);
         }
-        private List<Line> WrapShaped(ShapedParagraph paragraph)
+        private List<Line> WrapTableText(string text,ParagraphStyle style,double room)
+        {
+            if(style.TableShapingScript is not{}script)return Wrap(text,style,room,false);
+            if(!double.IsFinite(room)||room<=0)throw new NotSupportedException("Shaped table text has no inner width.");
+            // AddStyledTable already snapshots/normalizes/bounds source text. Shape lookup
+            // and output budgets are shared with all other blocks, not reset per cell.
+            if(text.Split('\n').Any(s=>s.Length>16384))throw new InvalidDataException("Shaped table hard-break segment exceeds16384 UTF16 units.");
+            return WrapShaped(new(text,style,script),room);
+        }
+        private List<Line> WrapShaped(ShapedParagraph paragraph,double? targetWidth=null)
         {
             var text=paragraph.Text;var style=paragraph.Style;
             // Validate source scalars/UVS once, using existing no-fallback flow rules and budgets.
@@ -67,7 +76,7 @@ public sealed partial class FlowDocument
                 do
                 {
                     Charge(1);if(++preparedLines>owner.limits.MaxLines)throw new InvalidDataException("Flow aggregate prepared-line limit exceeded.");
-                    var room=width-(first?style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Shaped first-line indent leaves no room.");
+                    var room=(targetWidth??width)-(first?style.FirstLineIndent:0);if(room<=0)throw new NotSupportedException("Shaped first-line indent leaves no room.");
                     var full=ShapeFlow(text[at..stop],style,paragraph.Script);var gs=full.Glyphs;
                     var count=0;var advance=0d;var min=0d;var max=0d;var preferred=-1;var safe=-1;
                     bool Boundary(int n,bool prefer=false)

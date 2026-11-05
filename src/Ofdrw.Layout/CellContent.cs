@@ -53,7 +53,7 @@ public sealed partial class FlowDocument
                     if(image.Width>room)throw new NotSupportedException("Flow cell-content image exceeds its inner column width; no implicit fit or clipping.");
                     return new PreparedCellBlock(item,Array.Empty<Line>(),image.Height+item.After);
                 }
-                var lines=item.Spans is{}spans?WrapRich(new(spans,item.Style),room,false):Wrap(item.Text!,item.Style,room,false);
+                var lines=item.Spans is{}spans?WrapRich(new(spans,item.Style),room,false):WrapTableText(item.Text!,item.Style,room);
                 return new PreparedCellBlock(item,lines,lines.Sum(line=>line.Height)+item.After);
             }).ToArray();
         }

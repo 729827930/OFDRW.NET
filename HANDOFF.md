@@ -1,8 +1,10 @@
 # OFDRW.NET 项目交接入口
 
+**当前237表格简单整形：TableTextStyle.ShapingScript显式latn/hani接入纯文字与Content文字块，按整簇换行并逐行重算字距，覆盖整行/合并行组及两种跨页模式；富文本启用整形明确拒绝。6专项、1728全套、23发布检查通过；独立23行、24CLI、8PDF页原始文字流及12同后端零差。旧整形段落38CLI/15PDF页/18零差、旧图文表格40CLI/17PDF页/21零差重跑通过。非复杂整形/Java完整等价。** [范围](docs/SHAPED-TABLES.md) · [证据](docs/verification/increment-237-shaped-table.json) · [中文样例](samples/documents/shaped-table/README.md)。
+
 236产品提交 `22d3e7d105a3fcd5f5adc36195869871331f897b`；[追加交付记录](docs/verification/increment-236-completion.json)含27发布文件字节复现、27产品文件Git回读及5项提交后新旧CLI字节检查。本轮7个关闭临时目录已守卫回收，持久源码与样例保留；不是冷启动或跨平台验收。
 
-**当前236图文单元格跨页：显式SplitOversizedContent按完整文字行和整图分页，保留块间距、重复表头、ColumnSpan及来源索引；不拆图片、不支持RowSpan/MinimumHeight拆分。6专项、1722全套、23发布检查通过；独立40CLI、17PDF页、21同后端零差，受影响232旧表格45CLI/23PDF页/27同后端零差重跑通过。非完整Java布局等价。** [范围](docs/SPLIT-CONTENT-TABLES.md) · [证据](docs/verification/increment-236-split-content-table.json) · [中文样例](samples/documents/split-content-table/README.md)。
+**此前236图文单元格跨页：显式SplitOversizedContent按完整文字行和整图分页，保留块间距、重复表头、ColumnSpan及来源索引；不拆图片、不支持RowSpan/MinimumHeight拆分。6专项、1722全套、23发布检查通过；独立40CLI、17PDF页、21同后端零差，受影响232旧表格45CLI/23PDF页/27同后端零差重跑通过。非完整Java布局等价。** [范围](docs/SPLIT-CONTENT-TABLES.md) · [证据](docs/verification/increment-236-split-content-table.json) · [中文样例](samples/documents/split-content-table/README.md)。
 
 235产品提交 `cba262839e1e651772d5fcea0d00961a087ab800`；[追加记录](docs/verification/increment-235-completion.json)含27发布文件同提交/SDK10.0.403/Linux原字节复现、34文件Git回读和5次新旧CLI字节检查；6个本轮已结束临时目录回收46,882,816B，无完整恢复副本。非冷启动/全库视觉验收。
 
@@ -27,7 +29,7 @@
 - 继承233单对象图片替换（独立参考本轮未重跑）：28CLI、10PDF页、12同后端零差、Pillow像素及JPEG/PDF原流检查通过。
 - 继承234 PNG ICC（独立参考本轮未重跑）：23例LittleCMS严格比较13通过/10失败max1，23例独立线性sRGB公式一致；20PDF页原始RGB/alpha和30同后端控制通过，未证明所有色彩差异原因。
 - 本轮图片替代资源：60CLI、16PDF页原始RGB/alpha及中文文字、24同后端零差通过；普通默认无替代声明文件行为保持。
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1722通过、0失败**；本轮6项专项、23项普通发布检查通过。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1728通过、0失败**；本轮6项专项、23项普通发布检查通过。
 - 继承229目录XML刷新（独立参考本轮未重跑）：6专项、23独立CLI、18PDF页及20同后端零差通过。首轮3个测试辅助代码失败已修复并保留日志；未改变产品拒绝语义或阈值。
 - 继承228批注纸幅适配（独立参考本轮未重跑）：62CLI、22PDF页、10份注释几何独立检查及33同后端零差；初始12项差异及修复证据保留。路径不精确缩放明确拒绝。
 - 继承227静态SVG对象链接省略（独立参考本轮未重跑）：58CLI、10SVG页和20PDF页；30同后端零差，普通PDF仍保留原链接。[范围](docs/SVG-OBJECT-LINK-OMISSION.md)。226的RSVG145/max2等旧失败保持。

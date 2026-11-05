@@ -55,6 +55,7 @@ public sealed partial class FlowDocument
     }
     private RichSpan[] SnapshotSpans(IReadOnlyList<FlowSpan> spans,ParagraphStyle style,ref long nextText,ref int nextSpans)
     {
+        if(style.TableShapingScript!=null)throw new NotSupportedException("Simple table shaping cannot be applied to rich spans; explicitly select an unshaped style.");
         if(spans.Count>limits.MaxSpans-nextSpans)throw new InvalidDataException("Flow block/span budget exceeded.");
         if(spans.Count==0)throw new ArgumentException("Rich paragraphs require at least one span.",nameof(spans));
         var copied=new RichSpan[spans.Count];var previousCr=false;

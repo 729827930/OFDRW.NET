@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+237已实现表格纯文字/Content文字块显式ShapingScript，勿重复。下一项优先其他真实文档核心缺口；复杂脚本、rich跨span整形和任意表格等价仍需完整设计。[范围](../SHAPED-TABLES.md)。
+
 236已补显式SplitOversizedContent图文块流跨页，不重复232纯文本入口；后续优先核查其他真实文档核心缺口。跨行组分页、复杂rich/table整形仍需完整设计，不能扩称本模式支持。[范围](../SPLIT-CONTENT-TABLES.md)。
 
 235已接入PDF/SVG/native显式Substitution选图及编辑合并引用重映射，勿重复。下一项优先真实文档其他核心模块；图片批注的替代图、自动打印策略、完整复杂整形/签章/跨平台仍缺，不能扩大当前选图范围。[范围](../IMAGE-SUBSTITUTION.md)。
