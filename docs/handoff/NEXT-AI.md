@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+240已实现有界包草稿直接子目录整树删除，勿重复；不自动修复OFD引用或清空独立XML缓存。下一项优先影响真实显示/转换的未完成能力。旧77 PDF字节失败未解决，不能改写参考；[当前范围](../DRAFT-DIRECTORY-REMOVAL.md)。
+
 239已补RGB8 TIFF单个非预乘alpha，勿重复此子集。下一项优先真实文档核心模块；预乘/灰度透明、16位/ICC、任意TIFF及PDF输入/复杂字体等仍需独立设计。[范围](../TIFF-RGBA.md)。
 
 238已补单host图片显式PreserveBinary蒙版保留，不重复该能力。后续优先其他真实文档核心缺口；软蒙版、Substitution编辑策略、模板/Composite内部目标及完整Java等价尚未实现。[范围](../MASKED-IMAGE-REPLACEMENT.md)。

@@ -149,6 +149,7 @@ tests=tests.Concat(SvgContextTests.Cases).ToArray();
 // Optional developer subset: the default invocation still executes every case.
 tests=tests.Concat(IdentityMergeTests.Cases).ToArray();
 tests=tests.Concat(XmlCacheTests.Cases).ToArray();
+tests=tests.Concat(DraftDirectoryRemovalTests.Cases).ToArray();
 tests=tests.Concat(XmlDirectoryFlushTests.Cases).ToArray();
 tests=tests.Concat(ShapedFlowTests.Cases).ToArray();
 tests=tests.Concat(ImageReplacementTests.Cases).ToArray();

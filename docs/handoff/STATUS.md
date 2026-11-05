@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+240包目录子树删除：有界内存草稿可删除直接子目录及全部后代，显式空目录与推导目录均支持，保持同名前缀隔离、缓存冲突和原子拒绝；不是引用修复、磁盘删除或脱敏。6专项、1746全套、23发布检查通过；独立29CLI/12PDF页/16同后端零差，相关目录XML刷新23CLI/18PDF页/20零差重跑通过。旧239发现的77 PDF字节差异仍失败，不能称全部旧PDF/整体视觉通过。 [范围](../DRAFT-DIRECTORY-REMOVAL.md) · [证据](../verification/increment-240-directory-removal.json)
+
 239产品提交 `b3a5c05f7854b2522402cc0ff50121405f30c2a3`；[追加记录](../verification/increment-239-completion.json)含27发布文件字节复现、122产品文件Git回读及6项提交后检查（5字节相等、旧77 planar PDF字节不等）。首差异是早于本轮的字形透明组字段，旧新图像流一致；冻结参考及失败保留。7个关闭临时目录已守卫回收。
 
 239透明TIFF：支持RGB8＋一个非预乘alpha，覆盖已有raw/PackBits/LZW/Deflate、大小端/交错与四平面/预测/方向及显式多页导入。6专项、1740全套、23发布检查通过；44份Pillow零差、36份方向1的JDK ImageIO零差，独立77CLI/8PDF页原始RGB与SMask/12同后端零差。预乘、灰度alpha、16位TIFF、ICC等仍拒绝，非完整TIFF或模块等价。 [范围](../TIFF-RGBA.md)、[证据](../verification/increment-239-rgba-tiff.json)。

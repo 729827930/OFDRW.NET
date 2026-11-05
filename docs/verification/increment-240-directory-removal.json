@@ -1,0 +1,1120 @@
+{
+  "round": 240,
+  "baseCommit": "756d5e07a736cfd4aa5cd93d1b9b1b90d3781efc",
+  "scope": "Bounded in-memory direct-child subtree removal; no filesystem delete/reference repair/secure erasure",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "path": "ofdrw-pkg/src/main/java/org/ofdrw/pkg/container/VirtualContainer.java",
+    "sha256": "35a03e078da2e83ce2b3039bb56451560f6ac2f1b309322c225b2cd737e31b7f",
+    "method": "clean",
+    "differences": "Java removes current filesystem directory and clears local caches, logging exceptions. Managed explicit child removal validates then commits memory only; exceptions exposed; independent XML sessions remain stale."
+  },
+  "environment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "targetTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "0.627338"
+  },
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1746",
+    "failures": "0",
+    "time": "84.989764"
+  },
+  "ordinaryPublishedChecks": 23,
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "废弃资源",
+          "/tmp/ofdrw-240-independent/cli.ofd"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "missing",
+          "/tmp/ofdrw-240-independent/refused-0.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "Draft child directory not found: missing\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "OFD.xml",
+          "/tmp/ofdrw-240-independent/refused-1.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "Draft child directory not found: OFD.xml\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "..",
+          "/tmp/ofdrw-240-independent/refused-2.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "A direct child name is required.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "/废弃资源",
+          "/tmp/ofdrw-240-independent/refused-3.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "A direct child name is required.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "废弃资源/层",
+          "/tmp/ofdrw-240-independent/refused-4.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "A direct child name is required.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "废弃资源2/",
+          "/tmp/ofdrw-240-independent/refused-5.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "A direct child name is required.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "",
+          "/tmp/ofdrw-240-independent/refused-6.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "The value cannot be an empty string or composed entirely of whitespace. (Parameter 'name')\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "",
+          "废弃资源",
+          "/tmp/ofdrw-240-independent/exists.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "Draft removal target already exists.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-independent/signed.ofd",
+          "",
+          "废弃资源",
+          "/tmp/ofdrw-240-independent/signed-output.ofd"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "Unsupported: OFD draft import refuses all declared signatures; validity is not preserved.\n"
+      },
+      {
+        "args": [
+          "remove-draft-directory",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "Doc_0",
+          "Pages",
+          "/tmp/ofdrw-240-independent/broken.ofd"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-independent/broken.ofd",
+          "/tmp/ofdrw-240-independent/broken.pdf"
+        ],
+        "exit": 1,
+        "expectedSuccess": false,
+        "stderr": "OFD package part not found.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "/tmp/ofdrw-240-independent/source.pdf"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "1",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/source-1.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/source.ofd",
+          "2",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/source-2.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-target-assets/directory-removal/updated.ofd",
+          "/tmp/ofdrw-240-independent/actual.pdf"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/updated.ofd",
+          "1",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/actual-1.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/updated.ofd",
+          "2",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/actual-2.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-independent/control.ofd",
+          "/tmp/ofdrw-240-independent/control.pdf"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-independent/control.ofd",
+          "1",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/control-1.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-independent/control.ofd",
+          "2",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/control-2.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-target-assets/directory-removal/edited.ofd",
+          "/tmp/ofdrw-240-independent/edited.pdf"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/edited.ofd",
+          "1",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/edited-1.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/edited.ofd",
+          "2",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/edited-2.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-target-assets/directory-removal/merged.ofd",
+          "/tmp/ofdrw-240-independent/merged.pdf"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/merged.ofd",
+          "1",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/merged-1.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/merged.ofd",
+          "2",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/merged-2.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/merged.ofd",
+          "3",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/merged-3.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-240-target-assets/directory-removal/merged.ofd",
+          "4",
+          "120",
+          "80",
+          "/tmp/ofdrw-240-independent/merged-4.png"
+        ],
+        "exit": 0,
+        "expectedSuccess": true,
+        "stderr": ""
+      }
+    ],
+    "removed": [
+      {
+        "path": "废弃资源/",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "废弃资源/层/",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "废弃资源/层/说明.xml",
+        "bytes": 63,
+        "sha256": "69aca4f0e4b36ed01b5d5397d5e3d32d768221cfd8f8def74fd6b7b895f8a14e"
+      },
+      {
+        "path": "废弃资源/旧图.png",
+        "bytes": 72,
+        "sha256": "78253200c249d4d84293b2a1e6fc803adedeba8645f38d6bc2f6734a2dfacec9"
+      },
+      {
+        "path": "废弃资源/空目录/",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "retained": [
+      {
+        "path": "Doc_0/Document.xml",
+        "sha256": "f6f4c7e42feca714088a4aff42c5fcae725cfcbf9622c774756016ad42535736"
+      },
+      {
+        "path": "Doc_0/Pages/Page_0/Content.xml",
+        "sha256": "54be5f2d3efb92a1d017f10115cb69782caf7bfac7c4ab1cd66305062312281a"
+      },
+      {
+        "path": "Doc_0/Pages/Page_1/Content.xml",
+        "sha256": "d8a6536ae309b421f7d596c19e5a0abeb359835080905fc63510e98b69817c49"
+      },
+      {
+        "path": "Doc_0/PublicRes.xml",
+        "sha256": "3b0608c60bb761c836d2a4b31ffba3e96bef71ac4d4a007d2ec25fa918750a5b"
+      },
+      {
+        "path": "Doc_0/Res/font-1.otf",
+        "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+      },
+      {
+        "path": "OFD.xml",
+        "sha256": "395b32a51392636469e30cacd31a6b8e476c54fc49fe66d028f4675410690ebd"
+      },
+      {
+        "path": "废弃资源2/",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "废弃资源2/keep.bin",
+        "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+      }
+    ],
+    "pdfPages": 12,
+    "pairs": [
+      {
+        "label": "actual/control/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/source/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/1-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/source/1-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/source/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/2-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/source/2-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/1",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/1-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/2",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/2-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/3",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/3-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/4",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/4-cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "wholeLibraryVisualPassed": false
+  },
+  "affectedXmlDirectoryFlushRegression": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/source.ofd",
+          "/tmp/ofdrw-240-cache-regression/source.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/source.ofd",
+          "/tmp/ofdrw-240-cache-regression/source-1.zip",
+          "--document",
+          "1",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/source.ofd",
+          "/tmp/ofdrw-240-cache-regression/source-2.zip",
+          "--document",
+          "1",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/source.ofd",
+          "/tmp/ofdrw-240-cache-regression/source-3.zip",
+          "--document",
+          "2",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/source.ofd",
+          "/tmp/ofdrw-240-cache-regression/source-4.zip",
+          "--document",
+          "2",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/updated.ofd",
+          "/tmp/ofdrw-240-cache-regression/actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/updated.ofd",
+          "/tmp/ofdrw-240-cache-regression/actual-1.zip",
+          "--document",
+          "1",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/updated.ofd",
+          "/tmp/ofdrw-240-cache-regression/actual-2.zip",
+          "--document",
+          "1",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/updated.ofd",
+          "/tmp/ofdrw-240-cache-regression/actual-3.zip",
+          "--document",
+          "2",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/updated.ofd",
+          "/tmp/ofdrw-240-cache-regression/actual-4.zip",
+          "--document",
+          "2",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-cache-regression/control.ofd",
+          "/tmp/ofdrw-240-cache-regression/control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-cache-regression/control.ofd",
+          "/tmp/ofdrw-240-cache-regression/control-1.zip",
+          "--document",
+          "1",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-cache-regression/control.ofd",
+          "/tmp/ofdrw-240-cache-regression/control-2.zip",
+          "--document",
+          "1",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-cache-regression/control.ofd",
+          "/tmp/ofdrw-240-cache-regression/control-3.zip",
+          "--document",
+          "2",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-cache-regression/control.ofd",
+          "/tmp/ofdrw-240-cache-regression/control-4.zip",
+          "--document",
+          "2",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/edited.ofd",
+          "/tmp/ofdrw-240-cache-regression/edited.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/edited.ofd",
+          "/tmp/ofdrw-240-cache-regression/edited-1.zip",
+          "--document",
+          "1",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/edited.ofd",
+          "/tmp/ofdrw-240-cache-regression/edited-2.zip",
+          "--document",
+          "1",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/merged.ofd",
+          "/tmp/ofdrw-240-cache-regression/merged.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/merged.ofd",
+          "/tmp/ofdrw-240-cache-regression/merged-1.zip",
+          "--document",
+          "1",
+          "--pages",
+          "1",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/merged.ofd",
+          "/tmp/ofdrw-240-cache-regression/merged-2.zip",
+          "--document",
+          "1",
+          "--pages",
+          "2",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/merged.ofd",
+          "/tmp/ofdrw-240-cache-regression/merged-3.zip",
+          "--document",
+          "1",
+          "--pages",
+          "3",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-png",
+          "/tmp/ofdrw-240-acceptance/assets/directory-flush/merged.ofd",
+          "/tmp/ofdrw-240-cache-regression/merged-4.zip",
+          "--document",
+          "1",
+          "--pages",
+          "4",
+          "--ppm",
+          "2"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "changedParts": [
+      {
+        "path": "First/Doc_0/Pages/Page_0/Content.xml",
+        "sha256": "56b73147da18d6552d7f812bd52e7a34fb3459337f218dd08f57936cef21549a",
+        "independentXml": true
+      },
+      {
+        "path": "First/Doc_0/Pages/Page_1/Content.xml",
+        "sha256": "7aae93d03ea1b64103a5cbed1ecd773452402680e1d1f7cbeaf37a84f7d62dcc",
+        "independentXml": true
+      }
+    ],
+    "unchangedParts": [
+      {
+        "path": "First/Doc_0/Document.xml",
+        "sha256": "f6f4c7e42feca714088a4aff42c5fcae725cfcbf9622c774756016ad42535736"
+      },
+      {
+        "path": "First/Doc_0/PublicRes.xml",
+        "sha256": "3b0608c60bb761c836d2a4b31ffba3e96bef71ac4d4a007d2ec25fa918750a5b"
+      },
+      {
+        "path": "First/Doc_0/Res/font-1.otf",
+        "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+      },
+      {
+        "path": "OFD.xml",
+        "sha256": "7c3af9c8e1a100fd6ab1e31994eae8c46eacdf5ab6bf012b5bf049c88000ab82"
+      },
+      {
+        "path": "Second/Doc_0/Document.xml",
+        "sha256": "f6f4c7e42feca714088a4aff42c5fcae725cfcbf9622c774756016ad42535736"
+      },
+      {
+        "path": "Second/Doc_0/Pages/Page_0/Content.xml",
+        "sha256": "54be5f2d3efb92a1d017f10115cb69782caf7bfac7c4ab1cd66305062312281a"
+      },
+      {
+        "path": "Second/Doc_0/Pages/Page_1/Content.xml",
+        "sha256": "d8a6536ae309b421f7d596c19e5a0abeb359835080905fc63510e98b69817c49"
+      },
+      {
+        "path": "Second/Doc_0/PublicRes.xml",
+        "sha256": "3b0608c60bb761c836d2a4b31ffba3e96bef71ac4d4a007d2ec25fa918750a5b"
+      },
+      {
+        "path": "Second/Doc_0/Res/font-1.otf",
+        "sha256": "8c207abedb56863bbaa9c4e22efde6fad5e7b6d5150568a306f19b1cd299f703"
+      }
+    ],
+    "pdfPages": 18,
+    "pairs": [
+      {
+        "label": "actual/control/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual/control/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "outside/source/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "outside/source/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "outside/source/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "outside/source/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "wholeLibraryVisualPassed": false
+  },
+  "review": {
+    "kind": "Main-session source review plus independently executable Python ZIP/PDF/raster oracle; not second AI reviewer",
+    "paths": {
+      "src/Ofdrw.Packaging/DraftDirectoryRemoval.cs": "ee5a385a7509ee368540cac6ca9b2a642056069d772833645d433156987559b2",
+      "src/Ofdrw.Packaging/MutablePackageDirectories.cs": "48b9c9b10d856f0f620f20ff538a7508d0dfdd77e9a2faa4a521bf169d7c4291",
+      "src/Ofdrw.Packaging/PackageXmlCache.cs": "8046d52d2b929285f393e17cf1875d5d7bc56e355f0974e6022b0957e0e6b366",
+      "src/Ofdrw.Packaging/DraftStreamImport.cs": "eb5a488b1d30649357410369ddc53de92d28c9d663b2542fa6e2bf44b354b53a",
+      "samples/Ofdrw.Cli/DraftDirectoryCommands.cs": "64d196df0b3d3f074155584fb6208f2cee78e45177b30ce451da7c803e83930c"
+    },
+    "checks": [
+      "Whole pre-existing DraftIndex validation before mutation, including over-budget legacy additions",
+      "Direct-child path and ordinal slash boundary prevent sibling prefix matches",
+      "All report allocations before removals; no caller callbacks after preflight; single-threaded scope",
+      "XML session ExpectedBytes identity conflicts even after same-byte re-creation; no resurrection",
+      "EnsureDraftMutable blocks directory removal inside stream callback",
+      "CLI guard rejects existing output, signed/restricted input via existing CreatePackageDraft; raw graph failure remains explicit",
+      "No changes to rendering or historical PDF bytes; old239 byte failure inherited unchanged"
+    ],
+    "limitations": [
+      "No concurrent-use guarantee",
+      "No OFD graph garbage collection or reference repair",
+      "No secure erase or proof of physical memory reclamation",
+      "No Java filesystem/cache/exception parity"
+    ]
+  },
+  "initialFailures": [
+    {
+      "kind": "Test harness compile error; no product failure",
+      "originalLog": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/DraftDirectoryRemovalTests.cs(40,96): error CS1061: 'OfdPackage' does not contain a definition for 'Entries' and no accessible extension method 'Entries' accepting a first argument of type 'OfdPackage' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n",
+      "fix": "OfdPackage.Parts, not nonexistent Entries"
+    }
+  ],
+  "sampleFiles": {
+    "samples/documents/directory-removal/README.md": "324e67f3a80fb3b335501d8d0ab19ccd76f6f20a695042ecc19dfd9c0bf18ff1",
+    "samples/documents/directory-removal/merged.pdf": "ef7b7032434f3626ab8f5b0057326c65bc7f03ef287e2e5d0b233256f3812e31",
+    "samples/documents/directory-removal/baseline.ofd": "343250091d55a75d588a4cfd6efcf3ed7108840138d6cee905dab38aaebd7d72",
+    "samples/documents/directory-removal/updated.pdf": "d4ca226821335412906a9565fd1ae29bee13b51fc196d3c71e6bdf5dcfd0f117",
+    "samples/documents/directory-removal/updated.ofd": "8112927f88b34081244b50b533a2202d98a1649a3417250d2410555479f6b726",
+    "samples/documents/directory-removal/preview.png": "e644c4038326665d6579c407865b5f5006a3f0185b7fddf1dbdbdb69861830ff",
+    "samples/documents/directory-removal/edited.ofd": "a764660d26e1733143aeff54f6401bf3d9d65076a276edeb54f2caac47a08fe7",
+    "samples/documents/directory-removal/merged.ofd": "0ada580a2ed4973abdab63c7407eaf8051f13e7a2c2bdaf4ab76379234490a65",
+    "samples/documents/directory-removal/source.ofd": "e93dbdcf54e5724b1a3bb2ee513625685da65d534f04b63b9bd5544c7a48e936"
+  },
+  "inherited": {
+    "oldPdfByteFailure": "docs/verification/increment-239-completion.json: old77 planar-tiff/source.pdf current37684 vs frozen36878. First glyph Form transparency-group difference pre239 and decoded image streams exact do not prove all-byte/raster equivalence. Original failure/reference retained.",
+    "otherVisualFailures": "LittleCMS/HarfBuzz/GIF/TIFF/PackBits/PNG/JPEG and old strict rendering results unchanged; independent legacy probes not all rerun",
+    "notVerified": "NOT_VERIFIED not cryptographic signature verification; Windows/macOS/GUI/PDFUA/broad interoperability and cold-start remain unverified; Actions read denied"
+  },
+  "fullMigrationComplete": false,
+  "wholeLibraryVisualPassed": false
+}
