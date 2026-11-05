@@ -1,0 +1,179 @@
+{
+  "directGray": {
+    "label": "gray direct unchanged decoder",
+    "dimensionsEqual": true,
+    "differentChannels": 9,
+    "maxChannelError": 1,
+    "tolerance": 0
+  },
+  "decoderPairs": [
+    {
+      "label": "gray orientation1",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation2",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation3",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation4",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation5",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation6",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation7",
+      "dimensionsEqual": true,
+      "differentChannels": 9,
+      "maxChannelError": 1,
+      "tolerance": 0
+    },
+    {
+      "label": "gray orientation8",
+      "dimensionsEqual": false,
+      "actualSize": [
+        9,
+        17
+      ],
+      "referenceSize": [
+        17,
+        9
+      ],
+      "differentChannels": null,
+      "maxChannelError": null,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen188 color orientation6",
+      "dimensionsEqual": true,
+      "differentChannels": 3,
+      "maxChannelError": 1,
+      "tolerance": 0
+    }
+  ],
+  "lateApp1": {
+    "version": "12.3.0",
+    "orientationTag": null,
+    "encodedSize": [
+      17,
+      9
+    ],
+    "scope": "Tested Pillow ImageOps path did not discover this retained post-entropy APP1; strict size comparison remains false."
+  },
+  "permutationPairs": [
+    {
+      "label": "gray managed grid orientation2 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation3 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation4 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation5 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation6 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation7 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "gray managed grid orientation8 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen188 managed color grid orientation6 via Pillow transpose",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "sameBackendPairs": [
+    {
+      "label": "edited page1 native",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited page1 cairo",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited page2 native",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited page2 cairo",
+      "dimensionsEqual": true,
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ]
+}

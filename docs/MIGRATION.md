@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment193: explicit JPEG EXIF orientation import
+
+Bounded singleIFD0 direction1..8 import is opt-in; non1 pixels are permuted into PNG, final dimensions drive placement. Default拒绝、原JPEG解码算术、no-op字节及旧API/JSON保持。双端序/资源预算/中文模板/editmerge及发布CLI已实测；Pillow严格gray9/max1、旧color3/max1和后置APP1尺寸失败保留，专门probe仍exit1。见[JPEG-EXIF-ORIENTATION.md](JPEG-EXIF-ORIENTATION.md)。未新增模块完整等价或全视觉验收声明。
+
 Current inventory after bounded [explicit glyph batches](GLYPH-BATCHES.md):14 modules are0 Complete/9 Partial/5 Pending;570 main-source-file mappings are212 Partial/358 Pending/0 Complete. These are source mappings, not feature counts or a completion percentage. The selected global-offset mapping behavior promotes CGTransformMap from Pending to Partial; its raw lookup/duplicate semantics and full renderer parity remain different. Archive exposes23 bounded diagnostic IDs, not complete OFD-A. Entry file-set inspection always remains NOT_VERIFIED; the crypto module is not promoted. Earlier increment counts below are historical snapshots.
 
 New-document [writer attachment generation](WRITER-ATTACHMENTS.md) extends existing Partial OFDDoc/Attachment behavior mappings without promoting another file or module. Actual bounded capabilities, errors and managed differences are documented; these counts are unchanged.

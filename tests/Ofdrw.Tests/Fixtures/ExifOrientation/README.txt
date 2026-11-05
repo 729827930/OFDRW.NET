@@ -1,0 +1,1 @@
+Original deterministic test raster: 17x9 gray code (13*x+29*y)%256, encoded by Pillow 12.3.0 at JPEG quality95. Project MIT license; no external photo. Metadata variants authored by ExifOrientationTests. Strict comparisons use independently decoded JPEG samples rather than uncompressed source values.

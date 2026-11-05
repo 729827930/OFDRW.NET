@@ -5,11 +5,13 @@ namespace Ofdrw.Imaging;
 /// <summary>Bounded JPEG marker/metadata validation for PDF DCT passthrough. Does not decode entropy/IDCT pixels.</summary>
 public sealed record JpegImageInfo(int Width,int Height,int Components,int? ColorTransform,IccRgbProfile? Profile=null)
 {
-    public static JpegImageInfo Read(ReadOnlySpan<byte> bytes)
+    public static JpegImageInfo Read(ReadOnlySpan<byte> bytes)=>ReadCore(bytes,false).Info;
+    internal static (JpegImageInfo Info,int Orientation,int ValueOffset,bool Little) ReadForOrientation(ReadOnlySpan<byte> bytes)=>ReadCore(bytes,true);
+    private static (JpegImageInfo Info,int Orientation,int ValueOffset,bool Little) ReadCore(ReadOnlySpan<byte> bytes,bool allowOrientation)
     {
         if(bytes.Length<4||bytes.Length>32*1024*1024||bytes[0]!=255||bytes[1]!=216)throw new InvalidDataException("Invalid/bounded JPEG SOI.");
         var at=2;var width=0;var height=0;var components=0;var progressive=false;var scans=0;var markers=0;int? adobe=null;var rgbIds=false;byte[] ids=[];byte[] quantSelectors=[];var quant=new HashSet<int>();var huffman=new HashSet<(int Class,int Id)>();var scanned=new HashSet<byte>();
-        var icc=new SortedDictionary<int,byte[]>();var iccCount=0;var iccBytes=0;
+        var icc=new SortedDictionary<int,byte[]>();var iccCount=0;var iccBytes=0;var exifSeen=false;var orientation=1;var valueOffset=-1;var little=false;
         while(at<bytes.Length)
         {
             if(++markers>65536)throw new InvalidDataException("JPEG marker limit exceeded.");
@@ -24,10 +26,10 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
                     if(icc.Count!=iccCount)throw new InvalidDataException("Incomplete JPEG ICC segment sequence.");if(components!=3)throw new NotSupportedException("JPEG ICC supports RGB profiles with3 image components only.");
                     var joined=new byte[iccBytes];var offset=0;foreach(var part in icc.Values){part.CopyTo(joined,offset);offset+=part.Length;}profile=IccRgbProfile.Load(joined);
                 }
-                return new(width,height,components,components==1?null:adobe??(rgbIds?0:1),profile);
+                return (new(width,height,components,components==1?null:adobe??(rgbIds?0:1),profile),orientation,valueOffset,little);
             }
             if(marker is 0 or 216 or 1 or >=208 and <=215)throw new InvalidDataException("Unexpected standalone JPEG marker.");
-            if(at+2>bytes.Length)throw new InvalidDataException("Truncated JPEG segment.");var length=BinaryPrimitives.ReadUInt16BigEndian(bytes[at..]);if(length<2||length>bytes.Length-at)throw new InvalidDataException("Invalid JPEG segment extent.");var data=bytes.Slice(at+2,length-2);at+=length;
+            if(at+2>bytes.Length)throw new InvalidDataException("Truncated JPEG segment.");var length=BinaryPrimitives.ReadUInt16BigEndian(bytes[at..]);if(length<2||length>bytes.Length-at)throw new InvalidDataException("Invalid JPEG segment extent.");var dataAt=at+2;var data=bytes.Slice(dataAt,length-2);at+=length;
             if(marker is >=192 and <=207 && marker is not (196 or 200 or 204))
             {
                 if(marker is not (192 or 194))throw new NotSupportedException("PDF JPEG passthrough supports baseline/progressive Huffman DCT only.");
@@ -84,7 +86,12 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
                 }
                 if(!found||entropy==0)throw new InvalidDataException("JPEG entropy is empty or lacks terminating marker.");
             }
-            else if(marker==225 && data.StartsWith("Exif\0\0"u8))Exif(data[6..]);
+            else if(marker==225 && data.StartsWith("Exif\0\0"u8))
+            {
+                if(allowOrientation&&exifSeen)throw new NotSupportedException("Multiple JPEG Exif APP1 declarations are ambiguous for explicit orientation.");
+                exifSeen=true;var metadata=Exif(data[6..],allowOrientation);orientation=metadata.Orientation;little=metadata.Little;
+                valueOffset=metadata.Offset<0?-1:checked(dataAt+6+metadata.Offset);
+            }
             else if(marker==226 && data.StartsWith("ICC_PROFILE\0"u8))
             {
                 if(data.Length<=14||data[13]==0||data[12]==0||data[12]>data[13]||iccCount>0&&iccCount!=data[13])throw new InvalidDataException("Invalid JPEG ICC segment sequence/count.");
@@ -99,10 +106,10 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
         }
         throw new InvalidDataException("JPEG lacks EOI.");
     }
-    private static void Exif(ReadOnlySpan<byte> data)
+    private static (int Orientation,int Offset,bool Little) Exif(ReadOnlySpan<byte> data,bool allowOrientation)
     {
         if(data.Length<8||!(data[..2].SequenceEqual("II"u8)||data[..2].SequenceEqual("MM"u8)))throw new InvalidDataException("Invalid JPEG Exif byte order.");
-        var bytes=data.ToArray();var little=data[0]==73;
+        var bytes=data.ToArray();var little=data[0]==73;var orientation=1;var orientationOffset=-1;var entries=0;
         void Need(int at,int n){if(at<0||n<0||(long)at+n>bytes.Length)throw new InvalidDataException("JPEG Exif offset out of range.");}
         ushort U16(int at){Need(at,2);return little?BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(at)):BinaryPrimitives.ReadUInt16BigEndian(bytes.AsSpan(at));}
         uint U32(int at){Need(at,4);return little?BinaryPrimitives.ReadUInt32LittleEndian(bytes.AsSpan(at)):BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(at));}
@@ -110,14 +117,24 @@ public sealed record JpegImageInfo(int Width,int Height,int Components,int? Colo
         void Ifd(uint value,int depth)
         {
             if(value>int.MaxValue||depth>2||!visited.Add((int)value))throw new InvalidDataException("JPEG Exif directory cycle/depth.");var at=(int)value;var count=U16(at);if(count>1024)throw new InvalidDataException("JPEG Exif directory limit exceeded.");Need(at+2,count*12+4);
+            if(allowOrientation&&(entries+=count)>1024)throw new InvalidDataException("JPEG Exif aggregate directory entry limit exceeded.");
             for(var i=0;i<count;i++)
             {
                 var r=at+2+i*12;var tag=U16(r);var type=U16(r+2);var n=U32(r+4);
-                if(tag==274){if(type!=3||n!=1)throw new InvalidDataException("Invalid JPEG Exif orientation.");if(U16(r+8)!=1)throw new NotSupportedException("JPEG Exif orientation other than1 is unsupported.");}
+                if(tag==274)
+                {
+                    if(type!=3||n!=1)throw new InvalidDataException("Invalid JPEG Exif orientation.");var v=U16(r+8);
+                    if(!allowOrientation){if(v!=1)throw new NotSupportedException("JPEG Exif orientation other than1 is unsupported.");}
+                    else
+                    {
+                        if(depth!=0||orientationOffset>=0)throw new NotSupportedException("JPEG Exif orientation must be a single IFD0 field.");
+                        if(v is<1 or>8)throw new InvalidDataException("JPEG Exif orientation must be1..8.");orientation=v;orientationOffset=r+8;
+                    }
+                }
                 if(tag==0x8769){if(type!=4||n!=1)throw new InvalidDataException("Invalid JPEG Exif subdirectory.");Ifd(U32(r+8),depth+1);}
                 if(tag==0xa001&&(type!=3||n!=1||U16(r+8)!=1))throw new NotSupportedException("JPEG Exif color space other than sRGB is unsupported.");
             }
         }
-        Ifd(U32(4),0);
+        Ifd(U32(4),0);return(orientation,orientationOffset,little);
     }
 }

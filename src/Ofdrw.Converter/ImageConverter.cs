@@ -20,11 +20,14 @@ public sealed record ImageConversionOptions(double PageWidth=210,double PageHeig
 {
     /// <summary>Explicitly re-encode supported PNGs as RGBA8, preserving decoded code values, not ancillary metadata or source bytes. Default false.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool NormalizePng {get;init;}
+    /// <summary>Explicitly permute JPEG pixels by a single EXIF IFD0 Orientation1..8. Non1 outputs PNG. Default false.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool ApplyJpegExifOrientation {get;init;}
 }
 public sealed record ImagePlacement(int PageNumber,OfdId ResourceId,string Format,int PixelWidth,int PixelHeight,Box Boundary,string EncodedSHA256)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? InputFormat {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? InputEncodedSHA256 {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? AppliedExifOrientation {get;init;}
 }
 public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyList<ImagePlacement> Pages,long InputBytes,long InputPixels,long DecodeWork)
 {
@@ -35,10 +38,10 @@ public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyLi
 /// NormalizePng explicitly selects RGBA8 PNG resources; it is not color management or a reference-decoder repair.
 /// One centered image per page. Transcoded resources retain decoded pixels, not source encoding or metadata.
 /// Natural pixel/ppm extent only shrinks to fit both axes; explicit Width/Height must both fit.
-/// Encoded raster orientation, no metadata-DPI/EXIF transforms, OCR or Java mutable API parity.</summary>
+/// Encoded raster orientation by default; explicit ApplyJpegExifOrientation only. No metadata-DPI, OCR or Java mutable API parity.</summary>
 public static class ImageConverter
 {
-    private sealed record Asset(byte[] InputBytes,byte[] Bytes,string Format,int Width,int Height,string StoredSHA256,string? InputFormat);
+    private sealed record Asset(byte[] InputBytes,byte[] Bytes,string Format,int Width,int Height,string StoredSHA256,string? InputFormat,int? AppliedOrientation);
     public static byte[] ReadInput(Stream source,int maxBytes=16*1024*1024)
     {
         ArgumentNullException.ThrowIfNull(source);if(maxBytes is<0 or>16*1024*1024)throw new ArgumentOutOfRangeException(nameof(maxBytes));using var output=new MemoryStream();var buffer=new byte[8192];
@@ -61,7 +64,7 @@ public static class ImageConverter
             var key=Convert.ToHexString(SHA256.HashData(owned));
             if(!assets.TryGetValue(key,out var asset))
             {
-                if(owned.Length*8L>l.MaxDecodeWork-work)throw new InvalidDataException("Image decode input-work budget exceeded.");work+=owned.Length*8L;int width,height;var stored=owned;var storedFormat=format;var storedHash=key;string? sourceFormat=null;
+                if(owned.Length*8L>l.MaxDecodeWork-work)throw new InvalidDataException("Image decode input-work budget exceeded.");work+=owned.Length*8L;int width,height;var stored=owned;var storedFormat=format;var storedHash=key;string? sourceFormat=null;int? appliedOrientation=null;
                 void Normalize(int w,int h,byte[] rgba)
                 {
                     // Bounded processing counter, not an exact CPU/RSS measurement. Charge before encoding.
@@ -80,7 +83,15 @@ public static class ImageConverter
                     if(o.NormalizePng)Normalize(width,height,image.Rgba);
                 }
                 else if(format=="JPEG")
-                {var image=JpegDecoder.Decode(owned,new(MaxBytes:16*1024*1024,MaxPixels:remainingPixels,MaxWork:l.MaxDecodeWork-work));width=image.Width;height=image.Height;work+=image.WorkUnits;}
+                {
+                    var limits=new JpegDecodeLimits(MaxBytes:16*1024*1024,MaxPixels:remainingPixels,MaxWork:l.MaxDecodeWork-work);
+                    if(o.ApplyJpegExifOrientation)
+                    {
+                        var image=JpegExifDecoder.Decode(owned,limits);width=image.Width;height=image.Height;work+=image.WorkUnits;
+                        if(image.Orientation!=1){Normalize(width,height,image.Rgba);appliedOrientation=image.Orientation;}
+                    }
+                    else{var image=JpegDecoder.Decode(owned,limits);width=image.Width;height=image.Height;work+=image.WorkUnits;}
+                }
                 else
                 {
                     byte[] rgba;long decodedWork;
@@ -94,7 +105,7 @@ public static class ImageConverter
                     work+=decodedWork;
                     Normalize(width,height,rgba);
                 }
-                asset=new(owned,stored,storedFormat,width,height,storedHash,sourceFormat);assets.Add(key,asset);
+                asset=new(owned,stored,storedFormat,width,height,storedHash,sourceFormat,appliedOrientation);assets.Add(key,asset);
             }
             else if(!owned.AsSpan().SequenceEqual(asset.InputBytes))throw new InvalidDataException("Image content hash collision.");
             var occurrence=(long)asset.Width*asset.Height;if(occurrence>l.MaxPixels-pixels)throw new InvalidDataException("Image aggregate occurrence pixel budget exceeded.");pixels+=occurrence;
@@ -104,7 +115,7 @@ public static class ImageConverter
             var box=new Box((o.PageWidth-widthMm)/2,(o.PageHeight-heightMm)/2,widthMm,heightMm);box.Validate();if(box.X+box.Width<=box.X||box.Y+box.Height<=box.Y||box.Width*box.Height==0)throw new NotSupportedException("Image placement endpoints or determinant collapse at supported numeric precision.");plan.Add((key,box));hash.AppendData(Encoding.ASCII.GetBytes(key));hash.AppendData(JsonSerializer.SerializeToUtf8Bytes(box));
         }
         var document=new FixedDocumentBuilder(info??new(Convert.ToHexString(hash.GetHashAndReset())[..32],Creator:"OFDRW.NET image pages"),new(0,0,o.PageWidth,o.PageHeight));var ids=new Dictionary<string,OfdId>(StringComparer.Ordinal);var trace=new List<ImagePlacement>();
-        foreach(var p in plan){var asset=assets[p.Key];if(!ids.TryGetValue(p.Key,out var id)){id=document.AddEncodedImage(asset.Bytes,asset.Format);ids.Add(p.Key,id);}document.AddPage().AddImage(id,p.Box);trace.Add(new(trace.Count+1,id,asset.Format,asset.Width,asset.Height,p.Box,asset.StoredSHA256){InputFormat=asset.InputFormat,InputEncodedSHA256=asset.InputFormat is null?null:p.Key});}
+        foreach(var p in plan){var asset=assets[p.Key];if(!ids.TryGetValue(p.Key,out var id)){id=document.AddEncodedImage(asset.Bytes,asset.Format);ids.Add(p.Key,id);}document.AddPage().AddImage(id,p.Box);trace.Add(new(trace.Count+1,id,asset.Format,asset.Width,asset.Height,p.Box,asset.StoredSHA256){InputFormat=asset.InputFormat,InputEncodedSHA256=asset.InputFormat is null?null:p.Key,AppliedExifOrientation=asset.AppliedOrientation});}
         return new(document.BuildPackage(),trace.AsReadOnly(),bytes,pixels,work){TranscodedBytes=transcoded};
     }
 }
