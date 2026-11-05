@@ -10437,7 +10437,7 @@
       ],
       "status": "Partial",
       "target": "src/Ofdrw.Font/SfntFont.cs;src/Ofdrw.Font/CompatibilityCmaps.cs",
-      "notes": "Increment59: original managed Unicode cmap6 trimmed BMP explicit GID arrays and cmap13 constant-GID groups; priority12>4>6>13, no system fallback. Selected extent/language/GID/entry-group budgets, immutable binary lookup, real renamed OFL CJK, FontTools and fixed original Java mapping, embedded mixed OTC/native/vectorPDF/editmerge. Format0/2/8/10/14, symbol legacy encodings, reverse lookup and complete API parity remain pending. Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.",
+      "notes": "Increment59: original managed Unicode cmap6 trimmed BMP explicit GID arrays and cmap13 constant-GID groups; priority12>4>6>13, no system fallback. Selected extent/language/GID/entry-group budgets, immutable binary lookup, real renamed OFL CJK, FontTools and fixed original Java mapping, embedded mixed OTC/native/vectorPDF/editmerge. Format0/2/8/10/14, symbol legacy encodings, reverse lookup and complete API parity remain pending. Unicode cmap4/12 mapping with bounded ranges/groups and glyph validation; other cmap formats and variation selectors pending.\nIncrement200: specification-based Unicode0/4 cmap10 trimmed arrays, selected only after existing4/12/6/13. Exact length/reserved/language/range/GID/entry budgets; immutable direct lookup. Original Java processSubtype10 only checks the range without building a map, so this is not Java behavior equivalence.6 targeted/1507 suite,23 ordinary CLI,51 specialized calls, independent raw+FontTools12+FreeType2.13.3 mapping and24 same-backend zero pairs;9 layout pages Unicode. No Windows guarantee, cross-table union, formats0/2/8/14, IVS/complex shaping/full API. Earlier format10-pending text is the historical59 snapshot; current bounded scope is docs/UNICODE-CMAP10.md.",
       "target_symbols": [
         "SfntFont"
       ],
@@ -10459,6 +10459,20 @@
             "Malformed",
             "Budgets"
           ]
+        },
+        {
+          "path": "tests/Ofdrw.Tests/Cmap10Tests.cs",
+          "test_functions": [
+            "Mapping",
+            "Selection",
+            "Malformed",
+            "Budgets",
+            "Outlines",
+            "Pipeline"
+          ]
+        },
+        {
+          "path": "samples/documents/unicode-cmap10/validation.json"
         }
       ],
       "evidence_scope": "Selected semantic adaptation with regressions and native CLI/independent evidence in INCREMENT-03.md; no complete API, rendering or compatibility parity."

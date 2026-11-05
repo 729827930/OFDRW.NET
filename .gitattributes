@@ -24,3 +24,6 @@ samples/documents/custom-tags/*.xml -text -whitespace
 
 # Unicode text-conversion examples preserve original BOM and CR/LF bytes.
 samples/documents/plain-text/*.txt -text -whitespace
+
+# Exact layout input includes an intentional trailing empty paragraph.
+samples/documents/unicode-cmap10/form.txt -text -whitespace

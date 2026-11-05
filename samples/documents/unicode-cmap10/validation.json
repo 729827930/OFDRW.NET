@@ -1,0 +1,957 @@
+{
+  "semanticPassed": true,
+  "strictPairsPassed": true,
+  "calls": [
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "font-probe",
+        "/tmp/ofdrw-cmap10-200-target-assets/owned-cmap10.ttf",
+        "𠀀𠀁𠀂",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-cmap10-200-probe/edit.json",
+        "/tmp/ofdrw-cmap10-200-probe/edited-actual.ofd",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/edited-actual.ofd",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-cmap10-200-probe/edit.json",
+        "/tmp/ofdrw-cmap10-200-probe/edited-control.ofd",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/edited-control.ofd",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/source.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd",
+        "1",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/source-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/source-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd",
+        "1",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/source-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/source-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd",
+        "2",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/source-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap10.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/source-2-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd",
+        "2",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/source-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-target-assets/cmap12-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/source-2-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "1",
+        "140",
+        "180",
+        "/tmp/ofdrw-cmap10-200-probe/merged-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "1",
+        "140",
+        "180",
+        "/tmp/ofdrw-cmap10-200-probe/merged-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "2",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-2-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "2",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-2-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "3",
+        "140",
+        "180",
+        "/tmp/ofdrw-cmap10-200-probe/merged-3-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-3-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "3",
+        "140",
+        "180",
+        "/tmp/ofdrw-cmap10-200-probe/merged-3-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-3-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "4",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-4-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-4-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "4",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-4-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-4-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "5",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-5-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-actual.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-5-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "5",
+        "180",
+        "140",
+        "/tmp/ofdrw-cmap10-200-probe/merged-5-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/merged-control.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/merged-5-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "layout-text",
+        "/tmp/ofdrw-cmap10-200-probe/cjk-cmap10.otf",
+        "/tmp/ofdrw-cmap10-200-probe/form.txt",
+        "/tmp/ofdrw-cmap10-200-probe/layout-10.ofd",
+        "50",
+        "40"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/layout-10.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/layout-10.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "layout-text",
+        "/tmp/ofdrw-cmap10-200-probe/cjk-cmap12.otf",
+        "/tmp/ofdrw-cmap10-200-probe/form.txt",
+        "/tmp/ofdrw-cmap10-200-probe/layout-12.ofd",
+        "50",
+        "40"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/layout-12.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/layout-12.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/layout-10.ofd",
+        "1",
+        "100",
+        "80",
+        "/tmp/ofdrw-cmap10-200-probe/flow-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/layout-10.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/flow-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-cmap10-200-probe/layout-12.ofd",
+        "1",
+        "100",
+        "80",
+        "/tmp/ofdrw-cmap10-200-probe/flow-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/layout-12.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/flow-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/refused-pdf-False.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Invalid Unicode cmap format 10 header.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ofd",
+        "/tmp/ofdrw-cmap10-200-probe/refused-pdf-True.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/refused-svg-False.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Invalid Unicode cmap format 10 header.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-cmap10-200-probe/refused-svg-True.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "layout-text",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ttf",
+        "/tmp/ofdrw-cmap10-200-probe/form.txt",
+        "/tmp/ofdrw-cmap10-200-probe/refused-layout-False.bin",
+        "50",
+        "40"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Invalid Unicode cmap format 10 header.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-cmap10-200-acceptance/published/Ofdrw.Cli",
+        "layout-text",
+        "/tmp/ofdrw-cmap10-200-probe/bad.ttf",
+        "/tmp/ofdrw-cmap10-200-probe/form.txt",
+        "/tmp/ofdrw-cmap10-200-probe/refused-layout-True.bin",
+        "50",
+        "40"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Invalid Unicode cmap format 10 header.\n"
+    }
+  ],
+  "fonts": [
+    {
+      "part": "Doc_0/Res/font-1.otf",
+      "first": 20013,
+      "count": 14908,
+      "format": 10,
+      "rawArrayFontTools12AndFreeTypeAgree": true,
+      "unchangedTables": [
+        "BASE",
+        "CFF ",
+        "GPOS",
+        "GSUB",
+        "OS/2",
+        "VORG",
+        "head",
+        "hhea",
+        "hmtx",
+        "maxp",
+        "name",
+        "post",
+        "vhea",
+        "vmtx"
+      ],
+      "actualSHA256": "fe14c2ecc4e57883055f38e605f933d24bb0680cad2eb9cec9989172fdddb5b8",
+      "controlSHA256": "d5dca4c89c3d76c17edfb0a3d2a3525918087e61546a6c88d8bd94dd43bd1357"
+    },
+    {
+      "part": "Doc_0/Res/font-2.ttf",
+      "first": 65,
+      "count": 4,
+      "format": 10,
+      "rawArrayFontTools12AndFreeTypeAgree": true,
+      "unchangedTables": [
+        "OS/2",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "actualSHA256": "24efecd5656f7b72c23143aabff5599fc9aaed8b648107f1312f8da10e6bd72a",
+      "controlSHA256": "b97a8783342b4b429491ce88671ae629ac89d9654719aaca4d2dddd84cdf6637"
+    },
+    {
+      "part": "Doc_0/Res/font-3.ttf",
+      "first": 131072,
+      "count": 3,
+      "format": 10,
+      "rawArrayFontTools12AndFreeTypeAgree": true,
+      "unchangedTables": [
+        "OS/2",
+        "glyf",
+        "head",
+        "hhea",
+        "hmtx",
+        "loca",
+        "maxp",
+        "name",
+        "post"
+      ],
+      "actualSHA256": "b0d7b2a505eb904cdc76d818c7072a58022178ac93a06b3c77396b5e1eebc1f4",
+      "controlSHA256": "8fad332c42379d43a0763f5be2bfcf82873eed324ee56b9c005655a5dc24ceb8"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "flow-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "flow-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "flow-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pages": [
+    {
+      "label": "source-1",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        90,
+        70
+      ]
+    },
+    {
+      "label": "source-2",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        90,
+        70
+      ]
+    },
+    {
+      "label": "merged-1",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        70,
+        90
+      ]
+    },
+    {
+      "label": "merged-2",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        90,
+        70
+      ]
+    },
+    {
+      "label": "merged-3",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        70,
+        90
+      ]
+    },
+    {
+      "label": "merged-4",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        90,
+        70
+      ]
+    },
+    {
+      "label": "merged-5",
+      "unicode": "中文表单ABDA𠀀𠀁𠀂",
+      "physicalMM": [
+        90,
+        70
+      ]
+    },
+    {
+      "label": "flow-1",
+      "unicode": "中文表单中文表单中文表单中文表单中文表",
+      "physicalMM": [
+        50,
+        40
+      ]
+    }
+  ],
+  "browserCalls": 0,
+  "wholeLibraryVisualPassed": false,
+  "FreeType": "2.13.3",
+  "cliGlyphs": [
+    4,
+    2,
+    1
+  ],
+  "flowPages": 9,
+  "scope": "Unicode0/4 cmap10 fallback; original glyf blocks and OFL CJK CFF. No Java map-equivalence, Windows support, new shaping or full-corpus guarantee.24 exact same-backend controls; no claim cross-backend or whole-library visual acceptance."
+}

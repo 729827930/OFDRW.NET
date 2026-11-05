@@ -122,6 +122,17 @@ public sealed partial class SfntFont
                 previousEnd = end;
             }
         }
+        else if (CmapFormat == 10)
+        {
+            if (cmapLength < 20 || U16(cmapOffset + 2) != 0 || U32(cmapOffset + 8) != 0)
+                throw new InvalidDataException("Invalid Unicode cmap format 10 header.");
+            var first = U32(cmapOffset + 12); var count = U32(cmapOffset + 16);
+            if (count > limits.MaxCmapGroups || 20L + count * 2L != cmapLength || first > 0x10ffff || (ulong)first + count > 0x110000)
+                throw new InvalidDataException("Invalid cmap format 10 range/array or entry budget exceeded.");
+            cmapCount = (int)count;
+            for (var i = 0; i < cmapCount; i++)
+                if (U16(cmapOffset + 20 + i * 2) >= GlyphCount) throw new InvalidDataException("cmap glyph exceeds maxp.numGlyphs.");
+        }
         else if (CmapFormat == 6)
         {
             if (cmapLength < 10 || U16(cmapOffset + 4) != 0) throw new InvalidDataException("Invalid Unicode cmap format 6 header.");
@@ -196,6 +207,11 @@ public sealed partial class SfntFont
     public ushort GetGlyphId(int codePoint)
     {
         if (!Rune.IsValid(codePoint)) throw new ArgumentOutOfRangeException(nameof(codePoint));
+        if (CmapFormat == 10)
+        {
+            var index = (long)codePoint - U32(cmapOffset + 12);
+            return index < 0 || index >= cmapCount ? (ushort)0 : U16(cmapOffset + 20 + (int)index * 2);
+        }
         if (CmapFormat == 6)
         {
             var index = codePoint - U16(cmapOffset + 6);

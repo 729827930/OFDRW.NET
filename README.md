@@ -182,7 +182,7 @@ SVG另补齐[水平/垂直轴不延伸与单向延伸](docs/SVG-AXIAL-EXTENTS.md
 | --- | --- |
 | `Ofdrw.Core` | 有界PageBlock树/条目、严格块ID与兼容读取；受限 CompositeGraphicUnit / CompositeObject 读写与毫米几何；OFD 命名空间、受限 XML 解析、`ST_Box` / ID、文档元数据、页树、四类页面区域、模板、有界书签/层级大纲/Fit与XYZ目标、文字/路径/图片快照、仿射矩阵和选定资源描述 |
 | `Ofdrw.Packaging` | ZIP 包读写、区分大小写的包内路径、相对/绝对资源路径、输入大小/数量限制、拒绝危险或重复条目；读取时不落地解压，校验实际内容 CRC-32（非真实性验证） |
-| `Ofdrw.Font` | 受限 SFNT/cmap4/12/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
+| `Ofdrw.Font` | 受限 SFNT/cmap4/12及6/13/Unicode0/4格式10兼容/度量；无 hint 的 glyf/复合/CFF1 CID 轮廓；显式 Latin/Han liga+kern 整形子集 |
 | `Ofdrw.Imaging` | 实际受限 8 位 JPEG 解码及 RGB matrix/TRC ICC→sRGB；其余明确失败 |
 | `Ofdrw.Layout` | 真正自动单栏段落换行/分页、字体度量和外伸边界、图片等比布局、基础整行表格/重复表头、多字体字号/RGBA/字间距富文本、整段/孤行寡行分页约束；复杂排版明确未完成 |
 | `Ofdrw.Tool` | 多 OFD 合并及无签章页删除/移动/重排/复制/插入/受限裁剪、直角旋转/整页叠加、有界文字/路径/图片对象仿射变换、选定对象颜色/线宽/透明度/可见性、内嵌字体单/多TextCode文字替换及元数据更新；独立矩形 Path / PNG 图片 / 单行中英文文本 Watermark 注释新增/更新/跨页移动/删除；作用域资源/模板/ID/路径重绑定；独立附件增改删、合并及页面编辑保留（保留/删除引用不代表脱敏）；书签/大纲整体替换和显式清除、合并/页操作重绑定；签章或未实现语义明确拒绝 |
@@ -457,3 +457,5 @@ Body PageBlock callbacks can now assign bounded internal links with `FixedBlockB
 Attachment lifecycle editing now preserves validated supported document navigation and passive business XML; active Document.xml aliases remain refused. See [scope](docs/INCREMENT-120.md).
 
 Navigation replacement/clear now preserves supported passive business XML and attachments; [scope and validation](docs/INCREMENT-123.md). Page rebinding of business XML remains unsupported.
+
+Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与分页流程；[边界与证据](docs/UNICODE-CMAP10.md)、[实际样例](samples/documents/unicode-cmap10/README.md)。保留现有映射选择优先级，不拼表、不猜编码，不扩称 Windows 或 Java 完整等价。

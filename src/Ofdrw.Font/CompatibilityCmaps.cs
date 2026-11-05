@@ -15,19 +15,20 @@ public sealed partial class SfntFont
             // Every directory offset was already bounded by the original scan.
             var offset = cmap.Offset + (int)relative; var format = U16(offset);
             var supported = format == 6 && (platform == 0 && encoding <= 3 || platform == 3 && encoding == 1)
-                || format == 13 && platform == 0 && encoding == 6;
+                || format == 13 && platform == 0 && encoding == 6
+                || format == 10 && platform == 0 && encoding == 4;
             if (!supported) continue;
-            var rank = (format == 6 ? 20 : 0) + (platform == 0 ? 10 : 0);
+            var rank = format == 10 ? 0 : (format == 6 ? 20 : 0) + (platform == 0 ? 10 : 0);
             if (rank <= priority) continue;
             selected = offset; selectedFormat = format; priority = rank;
         }
-        if (selected < 0) throw new NotSupportedException("No supported Unicode cmap format 4, 6, 12 or 13 was found.");
+        if (selected < 0) throw new NotSupportedException("No supported Unicode cmap format 4, 6, 10, 12 or 13 was found.");
         var start = selected - cmap.Offset; int length;
         if (start < 4 + encodings * 8) throw new InvalidDataException("Compatibility cmap overlaps its encoding directory.");
-        if (selectedFormat == 13)
+        if (selectedFormat is 10 or 13)
         {
-            Range(start, 16, cmap.Length); var declared = U32(selected + 4);
-            if (declared > int.MaxValue) throw new InvalidDataException("Invalid cmap format 13 length.");
+            Range(start, selectedFormat == 10 ? 20 : 16, cmap.Length); var declared = U32(selected + 4);
+            if (declared > int.MaxValue) throw new InvalidDataException("Invalid compatibility cmap length.");
             length = (int)declared;
         }
         else { Range(start, 10, cmap.Length); length = U16(selected + 2); }
