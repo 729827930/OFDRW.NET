@@ -1,5 +1,8 @@
 # Development recovery retention
 
+> **Historical workflow:** new development follows [current handoff recovery](handoff/RECOVERY.md). This document is not a fresh-clone prerequisite; some historical local payloads were deliberately retired and are no longer replayable. Do not recreate cumulative copies each iteration.
+
+
 Product source, tests, licenses and small reproducible examples are in Git. Large local evidence archives, build outputs and recovery containers remain outside Git; a repository clone alone does not contain the historical visual evidence corpus.
 
 Retain at most the current verified recovery entry and its verified predecessor as active code recovery points. Each entry names one full Git bundle, exact immutable evidence archive references, required helper source and SHA256 identities. Reuse evidence bytes by hash rather than producing another cumulative ZIP or outer tar. Preserve unique historical payloads, failure reports and license provenance. A superseded compressed container may be retired only after actual source/content recovery and independent closure checks; keep its identity and reconstruction mapping. Reconstructing payloads is distinct from reproducing the old compressed container bytes.

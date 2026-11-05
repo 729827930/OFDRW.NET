@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RLE BMP: authored pixels, Pillow/JDK ImageIO, and fresh published CLI documents."""
 if not __debug__:raise RuntimeError('Assertions required')
-import argparse,hashlib,io,json,os,subprocess,sys,zipfile
+import argparse,hashlib,io,json,os,shutil,subprocess,sys,zipfile
 from pathlib import Path
 from PIL import Image,__version__ as pillow_version
 from pypdf import PdfReader
@@ -9,7 +9,7 @@ from pypdf.generic import ContentStream
 p=argparse.ArgumentParser()
 for key in ['published','assets','work-dir','dotnet-root']:p.add_argument('--'+key,type=Path,required=True)
 a=p.parse_args();root=Path(__file__).resolve().parents[1];w=a.work_dir.resolve();w.mkdir(exist_ok=False);(w/'empty').mkdir();(w/'clean').mkdir();(w/'java').mkdir();assets=a.assets.resolve()/'rle-bmp';fixtures=root/'tests/Ofdrw.Tests/Fixtures/RleBmp';sys.path.insert(0,str(root/'tests/reference'));from svg_rasterizer import render,validate
-assert os.environ['DOTNET_GENERATE_ASPNET_CERTIFICATE']=='false'and os.environ['DOTNET_CLI_HOME']=='/tmp/ofdrw-dotnet-home'
+if os.environ.get('DOTNET_GENERATE_ASPNET_CERTIFICATE')!='false' or not os.environ.get('DOTNET_CLI_HOME') or not Path(os.environ['DOTNET_CLI_HOME']).is_absolute():raise RuntimeError('Source scripts/dev-env.sh; certificate generation must be false and CLI Home absolute')
 env=dict(os.environ,DOTNET_ROOT=str(a.dotnet_root.resolve()),PATH=str(w/'empty'));r=dict(passed=False,functionalPassed=False,fixtures=[],pairs=[],calls=[],pdfPages=0,pdfImageUses=0,pillowVersion=pillow_version,wholeLibraryVisualPassed=False)
 def run(args,expected=0):
  v=subprocess.run([str(a.published.resolve()/'Ofdrw.Cli'),*map(str,args)],cwd=w/'clean',env=env,capture_output=True,text=True,timeout=180);r['calls'].append(dict(args=list(map(str,args)),exit=v.returncode,expected=expected,stderr=v.stderr));assert v.returncode==expected,(args,v.stdout,v.stderr)
@@ -37,7 +37,9 @@ def document(label,actual,control,dimensions):
  for page_no in range(1,len(dimensions)+1):
   for suffix,backend in [('.png','Native'),('-svg.png','RSVG'),('-cairo.png','Cairo')]:r['pairs'].append(diff(image(w/f'{label}-actual-{page_no}{suffix}'),image(w/f'{label}-control-{page_no}{suffix}'),f'{label}/{page_no}/{backend}'))
 try:
- rows=json.loads((fixtures/'cases.json').read_text());files=[fixtures/(row['name']+'.bmp')for row in rows];j=subprocess.run(['/usr/bin/java',str(root/'tests/reference/BmpCodecOracle.java'),str(w/'java'),*map(str,files)],capture_output=True,text=True,timeout=180);r['java']=dict(exit=j.returncode,stdout=j.stdout,stderr=j.stderr);assert j.returncode==0,(j.stdout,j.stderr)
+ java=shutil.which('java')
+ if not java:raise RuntimeError('Independent RLE probe requires an installed Java runtime with source-file launch support')
+ rows=json.loads((fixtures/'cases.json').read_text());files=[fixtures/(row['name']+'.bmp')for row in rows];j=subprocess.run([java,str(root/'tests/reference/BmpCodecOracle.java'),str(w/'java'),*map(str,files)],capture_output=True,text=True,timeout=180);r['java']=dict(exit=j.returncode,stdout=j.stdout,stderr=j.stderr);assert j.returncode==0,(j.stdout,j.stderr)
  for no,row in enumerate(rows,1):
   name=row['name'];f=fixtures/(name+'.bmp');expected=image(fixtures/(name+'.png'));out=w/(name+'.png');run(['decode-bmp',f,out]);assert image(out).tobytes()==expected.tobytes()and image(out).size==expected.size
   try:pil=diff(image(f),expected,name+' Pillow')

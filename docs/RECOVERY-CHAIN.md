@@ -1,5 +1,8 @@
 # Persistent baseline and increment recovery
 
+> **Historical workflow:** new development follows [current handoff recovery](handoff/RECOVERY.md). This document is not a fresh-clone prerequisite; some historical local payloads were deliberately retired and are no longer replayable. Do not recreate cumulative copies each iteration.
+
+
 The user approved this layout on2026-10-30. The immutable full baseline is commit `3feceed51be9526031d99e0e33b8c1b4617b471a`, tar SHA256 `e60f5f3913349588df7bb6b77bee07d45c6b779f6ded1341fea6e7be183ca8c8` (196010758 bytes). Existing baseline bundle/sourceZIP/samplesZIP/tar, all prior data and old directories remain unchanged. `artifacts/checkpoints/baseline-57.json` pins its five members and13337 evidence entries.
 
 Each new checkpoint directory persists a full source Git bundle, only its new evidence ZIP, an immutable preparation descriptor and final checkpoint.json. The descriptor records the exact parent path/size/SHA256, commit/tree/tracked count, both component sizes/SHA256s and every new evidence entry path/size/hash. Namespace prefixes isolate increments; old entries cannot be overwritten. This is a complete recovery **chain**, not a new self-contained full tar for every round. All required components must remain persistent together. A missing/corrupt parent, bundle, ZIP or entry is an explicit failure. A branch is an explicitly different chain: subsequent production rounds must parent the last verified production checkpoint, not silently restart from57.

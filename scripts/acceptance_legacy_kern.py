@@ -12,7 +12,7 @@ from pypdf import PdfReader
 p=argparse.ArgumentParser()
 for key in ['published','assets','work-dir','dotnet-root']:p.add_argument('--'+key,type=Path,required=True)
 a=p.parse_args();root=Path(__file__).resolve().parents[1];w=a.work_dir.resolve();w.mkdir(exist_ok=False);(w/'empty').mkdir();(w/'clean').mkdir();assets=a.assets.resolve()/'legacy-kern';fixtures=root/'tests/Ofdrw.Tests/Fixtures/LegacyKern';sys.path.insert(0,str(root/'tests/reference'));from svg_rasterizer import render,validate
-assert os.environ['DOTNET_GENERATE_ASPNET_CERTIFICATE']=='false' and os.environ['DOTNET_CLI_HOME']=='/tmp/ofdrw-dotnet-home'
+if os.environ.get('DOTNET_GENERATE_ASPNET_CERTIFICATE')!='false' or not os.environ.get('DOTNET_CLI_HOME') or not Path(os.environ['DOTNET_CLI_HOME']).is_absolute():raise RuntimeError('Source scripts/dev-env.sh; certificate generation must be false and CLI Home absolute')
 env=dict(os.environ,DOTNET_ROOT=str(a.dotnet_root.resolve()),PATH=str(w/'empty'));r=dict(passed=False,functionalPassed=False,shapes=[],pairs=[],calls=[],pdfPages=0,wholeLibraryVisualPassed=False,fontToolsVersion=importlib.metadata.version('fonttools'))
 h=C.CDLL(ctypes.util.find_library('harfbuzz'))
 class Info(C.Structure):_fields_=[(x,C.c_uint32)for x in ['codepoint','mask','cluster','var1','var2']]

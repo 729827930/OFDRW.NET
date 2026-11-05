@@ -1,5 +1,8 @@
 # Bounded exact-container providers
 
+> **Historical workflow:** new development follows [current handoff recovery](handoff/RECOVERY.md). This document is not a fresh-clone prerequisite; some historical local payloads were deliberately retired and are no longer replayable. Do not recreate cumulative copies each iteration.
+
+
 Increment89 introduces an explicit storage adapter for the existing recovery data. It does not change the frozen v1/v2 files or any OFD runtime behavior. Hashes provide integrity, not authenticity. Large-point acceptance and final delivery are recorded separately in the local handoff; the small tests alone do not establish full recovery.
 
 Two counts must remain distinct: physical provider ZIP files (cap128), and exact historical ZIP identities inside them (cap128, currently120). The latter identities and their original whole-container bytes/SHA, inner directory/CRC/reference/slice checks and raw-byte domains remain. Combining storage into approximately3 physical providers is not a claim that only3 historical ZIP identities exist or that historical validation work disappears.

@@ -1,5 +1,7 @@
 # Current migration status
 
+> 新会话以[交接入口](../HANDOFF.md)及[最新能力清单](handoff/STATUS.md)为先；本页后部保留历史快照，不能将旧统计当当前状态。
+
 ## Increment215: compressed palette BMP
 
 共享解码补齐完整行 RLE4/RLE8 编码与原始索引段，贯通中文 OFD 显示、PDF/SVG、导入及编辑合并；跳位、缺行和未支持头部仍拒绝。保留既有失败和预算，见 [BMP-RLE.md](BMP-RLE.md)。

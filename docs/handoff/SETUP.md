@@ -1,0 +1,75 @@
+# 新环境启动、构建和测试
+
+以下是从仓库根目录执行的 Linux/Bash 路线。已验证的具体冷克隆结果在 [cold-start.json](cold-start.json)；Windows/macOS尚无本次实测，不能把CI配置矩阵当平台通过。
+
+## 所需环境
+
+- Git；**.NET SDK 10.0.403**。`global.json` 禁止版本滚动，`Directory.Build.props` 为 `net10.0`、警告视为错误、确定性构建。运行发布程序需.NET10运行时；当前实测10.0.14。SDK的获取/安装由新环境按正常权限处理，本仓库不内置SDK。
+- 产品项目仅使用 .NET 库和仓库项目引用，没有 `PackageReference`。`NuGet.Config` 清空包源，restore不会使用用户订阅源。SDK本身须包含目标框架包，不能因错误便删除NuGet限制或访问私人feed。
+- 核心构建/测试不要求Python、Java、浏览器或上游Java工作树。字体和小型测试输入已经跟踪；不必下载系统字体。
+- 独立参考验收额外用 Python3、FontTools4.61.1、Pillow12.3.0；最新BMP/字距探针还用 pypdf6.10.0、Java21.0.12.1（BMP）、HarfBuzz10.2.0（字距）、Poppler `pdftocairo`、librsvg/Cairo等系统库。它们是**可选测试工具，不是产品运行依赖**。新版本需单独记录差异，不能默认等价或把缺工具记成通过。普通 `scripts/acceptance.py` 只要求上述固定FontTools/Pillow，不需要这些额外渲染器。
+
+## 冷启动
+
+先以用户正常仓库权限取得代码；不在命令里写令牌：
+
+```bash
+git clone https://github.com/729827930/OFDRW.NET.git
+cd OFDRW.NET
+git status --short
+git log -1 --oneline
+source scripts/dev-env.sh
+dotnet --version                    # 必须是10.0.403
+dotnet build OFDRW.NET.sln -c Release --nologo
+dotnet run --project tests/Ofdrw.Tests -c Release --no-build -- artifacts/test-results.xml
+```
+
+`dev-env.sh` 不安装工具、不操作证书、不调用SDK；设置 `DOTNET_GENERATE_ASPNET_CERTIFICATE=false` 和关闭遥测，默认将 CLI Home、XDG 数据、测试资产放在本克隆的忽略目录 `artifacts/`。已经明确设置的 Home/XDG/测试目录会保留，不会被脚本替换。不得使用 `DOTNET_SKIP_FIRST_TIME_EXPERIENCE` 代替禁用证书生成。原管理工作树仍沿原env42及既有Home运行；新克隆不用复制 `/tmp/ofdrw-env42.sh` 或任何旧证书、凭据、SDK缓存。
+
+如果继承了失效的旧路径，应在**新克隆的独立shell**中明确选择新的本地目录；不要在原环境中清空或替换正在使用的Home：
+
+```bash
+export DOTNET_CLI_HOME="$PWD/artifacts/dotnet-home"
+export XDG_DATA_HOME="$PWD/artifacts/xdg-data"
+export OFDRW_TEST_ASSET_DIR="$PWD/artifacts/test-assets"
+source scripts/dev-env.sh
+```
+
+测试入口是独立可执行程序，**`dotnet test` 不是本仓库套件入口**。小范围迭代可筛选确切类名，最终仍跑受影响回归；不改阈值：
+
+```bash
+dotnet run --project tests/Ofdrw.Tests -c Release -- artifacts/rle-tests.xml --class RleBmpTests
+dotnet run --project tests/Ofdrw.Tests -c Release -- artifacts/kern-tests.xml --class LegacyKernTests
+```
+
+## 发布CLI与独立验收
+
+本地publish只是产生测试文件，不是部署或发包：
+
+```bash
+dotnet publish samples/Ofdrw.Cli -c Release --no-restore --self-contained false -o artifacts/published
+# 在克隆根目录运行以下CLI时，输出必须尚不存在：
+dotnet artifacts/published/Ofdrw.Cli.dll inspect samples/documents/rle-bmp/source.ofd
+dotnet artifacts/published/Ofdrw.Cli.dll convert-pdf samples/documents/rle-bmp/source.ofd artifacts/rle.pdf
+dotnet artifacts/published/Ofdrw.Cli.dll render samples/documents/rle-bmp/source.ofd 1 160 120 artifacts/rle.png
+```
+
+普通本地验收会自己构建、跑全套、publish，再在空PATH中运行CLI。`--work-dir` 必须是新目录；不要重复覆盖旧证据：
+
+```bash
+python3 scripts/acceptance.py --work-dir "$PWD/artifacts/acceptance-new"
+# DOTNET_ROOT应是实际安装目录，例如包含dotnet可执行文件及shared子目录的根。
+# 设置为新机器的真实安装目录，不抄旧云机路径。
+python3 scripts/acceptance_rle_bmp.py \
+  --published "$PWD/artifacts/acceptance-new/published" \
+  --assets "$PWD/artifacts/acceptance-new/assets" \
+  --work-dir "$PWD/artifacts/rle-probe-new" --dotnet-root "$DOTNET_ROOT"
+python3 scripts/acceptance_legacy_kern.py \
+  --published "$PWD/artifacts/acceptance-new/published" \
+  --assets "$PWD/artifacts/acceptance-new/assets" \
+  --work-dir "$PWD/artifacts/kern-probe-new" --dotnet-root "$DOTNET_ROOT"
+```
+
+两个当前探针已解除旧CLI Home路径绑定，仍强制禁生成证书和绝对Home。其严格独立判定在已测参考版本下预期退出1；必须读取JSON区分产品流程完成与参考差异，不能将exit1自动忽略。更早的历史脚本可能仍含旧路径或依赖本地材料，先读脚本参数和对应文档，不批量运行整个 scripts 目录。
+
+固定工具版本是记录实测条件，不是用户必须获得某种订阅；新机器缺工具时先做BCL构建/测试并明确剩余未验。安装或网络被拒就停止相应动作，不提权或更换接口绕过。
