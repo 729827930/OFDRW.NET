@@ -4,11 +4,16 @@ using Ofdrw.Core;
 
 namespace Ofdrw.Layout;
 
-/// <summary>Unshaped inline text. Null font/size/color inherits paragraph defaults.
+/// <summary>Inline text without general shaping. Null font/size/color inherits paragraph defaults.
 /// LetterSpacing is nonnegative millimetres after each scalar, including the final scalar;
 /// this follows the selected upstream Span/TxtGlyph advance convention.</summary>
 public sealed record FlowSpan(string Text,int? Font=null,double? Size=null,Rgba? Color=null,double LetterSpacing=0)
 {
+    /// <summary>Explicit declared base+variation-selector clusters, indivisible inside this span.
+    /// LetterSpacing applies once per output cluster, including the last. Sequences cannot cross
+    /// style/span boundaries. No GSUB/GPOS, complex shaping or fallback. Default remains unshaped.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UnicodeVariations {get;init;}
     /// <summary>Explicit non-rendering inline placeholder, finite0.001..5000mm. Text must be empty;
     /// LetterSpacing/Underline are refused. Atomic width participates in wrapping and
     /// alignment without adding source Unicode, output glyphs or text objects. The
@@ -29,10 +34,14 @@ public sealed record FlowUnderline(double Offset=1.2,double Width=0);
 
 public sealed partial class FlowDocument
 {
-    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline,bool Integrity,double? PlaceholderWidth);
+    private sealed record SpanStyle(int Font,double Size,Rgba? Color,double Spacing,FlowUnderline? Underline,bool Integrity,double? PlaceholderWidth,bool UnicodeVariations);
     private sealed record RichSpan(string Text,SpanStyle Style);
     private sealed record RichParagraph(RichSpan[] Spans,ParagraphStyle Style):Block;
-    private sealed record RichRun(string Text,SpanStyle Style,double Offset,double Width,IReadOnlyList<double> Advances);
+    private sealed record RichRun(string Text,SpanStyle Style,double Offset,double Width,IReadOnlyList<double> Advances)
+    {
+        internal VariationLine? Variation {get;init;}
+        internal IReadOnlyList<ushort>? GlyphIds {get;init;}
+    }
     private int spanCount;
 
     /// <summary>One paragraph across all spans: wrapping/punctuation and shared baselines cross
@@ -55,7 +64,7 @@ public sealed partial class FlowDocument
             var resolved=style with{Font=span.Font??style.Font,Size=span.Size??style.Size};Style(resolved);
             if(!double.IsFinite(span.LetterSpacing)||span.LetterSpacing is <0 or >100)throw new ArgumentOutOfRangeException(nameof(spans),"Flow letter spacing must be finite0..100mm.");
             if(span.Underline is{}u&&(!double.IsFinite(u.Offset)||!double.IsFinite(u.Width)||u.Offset is <-100 or >100||u.Width<0||u.Width>100||u.Width!=0&&u.Width<.001))throw new ArgumentOutOfRangeException(nameof(spans),"Flow underline offset must be finite-100..100mm; width must be0(auto) or0.001..100mm.");
-            if(span.PlaceholderWidth is{}hold&&(!double.IsFinite(hold)||hold<.001||hold>5000||span.Text.Length!=0||span.LetterSpacing!=0||span.Underline!=null))throw new ArgumentException("Flow placeholder requires finite width0.001..5000mm, empty Text, zero LetterSpacing and no Underline.",nameof(spans));
+            if(span.PlaceholderWidth is{}hold&&(!double.IsFinite(hold)||hold<.001||hold>5000||span.Text.Length!=0||span.LetterSpacing!=0||span.Underline!=null||span.UnicodeVariations))throw new ArgumentException("Flow placeholder requires finite width0.001..5000mm, empty Text, zero LetterSpacing and no Underline/UnicodeVariations.",nameof(spans));
             if(span.Text.Length>2L*limits.MaxScalars-nextText)throw new InvalidDataException("Flow source text budget exceeded.");nextText+=span.Text.Length;
             // Normalize CRLF even across two styled spans. The CR's style owns the break.
             var text=new StringBuilder(span.Text.Length);
@@ -64,7 +73,7 @@ public sealed partial class FlowDocument
                 if(ch=='\n'&&previousCr){previousCr=false;continue;}
                 text.Append(ch=='\r'?'\n':ch);previousCr=ch=='\r';
             }
-            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline,span.Integrity,span.PlaceholderWidth));
+            copied[i]=new(text.ToString(),new(resolved.Font,resolved.Size,span.Color??style.Color,span.LetterSpacing,span.Underline,span.Integrity,span.PlaceholderWidth,span.UnicodeVariations));
         }
         nextSpans+=copied.Length;return copied;
     }
@@ -124,6 +133,7 @@ public sealed partial class FlowDocument
                 if(run.Style.PlaceholderWidth!=null){Charge(1);continue;}
                 Charge(1);TextObjectBudget();current.AddText(run.Text,boundary,fontIds[run.Style.Font-1],run.Style.Size,
                     x:origin+run.Offset,y:line.Baseline,advances:run.Advances,style:ColorStyle(run.Style.Color));
+                if(run.Variation is{}variation)current.SetLastTextGlyphTransforms(variation.Maps);
                 if(run.Style.Underline is{}u&&run.Width>0)
                 {
                     var startX=UnderlineStart(run,boundary,origin,decorationFrame);
@@ -149,7 +159,7 @@ public sealed partial class FlowDocument
                     glyphs.Add((new(-1,offset,0,hold,0,0,0,0),i));continue;
                 }
                 // A span must contain complete Unicode scalars. Combining scripts remain Unsupported.
-                foreach(var g in Parse(span.Text,style))glyphs.Add((g with{Start=g.Start+offset,Advance=g.Cp==10?0:g.Advance+span.Style.Spacing},i));
+                foreach(var g in Parse(span.Text,style,span.Style.UnicodeVariations))glyphs.Add((g with{Start=g.Start+offset,Advance=g.Cp==10?0:g.Advance+span.Style.Spacing},i));
                 text.Append(span.Text);
             }
             if(glyphs.Count==0)return Wrap("",paragraph.Style with{Font=paragraph.Spans[0].Style.Font,Size=paragraph.Spans[0].Style.Size},availableWidth,indent);
@@ -195,7 +205,21 @@ public sealed partial class FlowDocument
                         if(g.Cp>=0)emittedGlyphs++;
                         if(i>runAt)deltas.Add(glyphs[i-1].Glyph.Advance);i++;
                     }
-                    Metrics(s,advance>offset);var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;runs.Add(new(source[runStart..(last.Start+last.Length)],s,offset,advance-offset,deltas.AsReadOnly()));
+                    Metrics(s,advance>offset);var runStart=glyphs[runAt].Glyph.Start;var last=glyphs[i-1].Glyph;
+                    var run=new RichRun(source[runStart..(last.Start+last.Length)],s,offset,advance-offset,deltas.AsReadOnly());
+                    if(s.UnicodeVariations)
+                    {
+                        Charge(i-runAt);var gs=glyphs.GetRange(runAt,i-runAt).Select(g=>g.Glyph).ToList();
+                        var part=new Line(run.Text,runStart,run.Text.Length,false,0,0,0,0,gs.Count);
+                        var variation=PrepareVariationLine(part,gs,0,gs.Count);
+                        if(variation!=null)
+                        {
+                            var font=owner.fonts[s.Font-1].Metrics;Charge(gs.Count);
+                            var ids=gs.Select(g=>g.VariationGlyph??font.GetGlyphId(g.Cp)).ToArray();
+                            run=run with{Advances=variation.Deltas,Variation=variation,GlyphIds=Array.AsReadOnly(ids)};
+                        }
+                    }
+                    runs.Add(run);
                 }
                 var h=Math.Max(minimum,up+down+gap);lines.Add(new(source[startUtf..stopUtf],startUtf,stopUtf-startUtf,hard,Math.Max(max,advance)-min,-min,h,up+(h-up-down)/2,emittedGlyphs,runs.AsReadOnly()));
                 first=false;if(end==glyphs.Count)break;at=hard?end+1:end;

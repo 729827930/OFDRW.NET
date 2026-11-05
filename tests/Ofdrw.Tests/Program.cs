@@ -134,6 +134,7 @@ tests=tests.Concat(VariationCmapTests.Cases).ToArray();
 tests=tests.Concat(VariationFlowTests.Cases).ToArray();
 tests=tests.Concat(TiffDocumentTests.Cases).ToArray();
 tests=tests.Concat(AttachmentMergeTests.Cases).ToArray();
+tests=tests.Concat(RichVariationTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
 tests=tests.Concat(SvgContextTests.Cases).ToArray();

@@ -79,13 +79,13 @@ public sealed partial class FlowDocument
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
             var width=PositionedNumber(room);var baseline=PositionedNumber(line.Baseline);var height=PositionedNumber(line.Height);
             if(baseline<0||baseline>height)throw new NotSupportedException("Positioned serialized baseline exceeds its line box.");
-            void Run(string text,int fontIndex,double size,double origin,IReadOnlyList<double>? advances)
+            void Run(string text,int fontIndex,double size,double origin,IReadOnlyList<double>? advances,IReadOnlyList<ushort>? selected=null)
             {
                 var font=owner.fonts[fontIndex-1].Metrics;var sizeFixed=PositionFixed(PositionedNumber(size));var units=font.UnitsPerEm;var pen=PositionedNumber(origin);
                 Charge(text.Length);var runes=text.EnumerateRunes().ToArray();
-                for(var i=0;i<runes.Length;i++)
+                for(var i=0;i<(selected?.Count??runes.Length);i++)
                 {
-                    Charge(16);var id=font.GetGlyphId(runes[i].Value);var b=bounds[(fontIndex,id)];
+                    Charge(16);var id=selected?[i]??font.GetGlyphId(runes[i].Value);var b=bounds[(fontIndex,id)];
                     // Boundary, TextCode anchor, DeltaX and Size are serialized separately.
                     // Use those spellings plus original unscaled outline control hulls;
                     // do not merely recheck the float FlowLine trace's combined sums.
@@ -95,9 +95,10 @@ public sealed partial class FlowDocument
                         baselineFixed-PositionFixed(PositionedNumber(b.Up))*sizeFixed<0||
                         baselineFixed+PositionFixed(PositionedNumber(b.Down))*sizeFixed>PositionFixed(height)*units*PositionScale)
                         throw new NotSupportedException("Positioned glyph control hull exceeds its serialized line boundary.");
-                    // DeltaX has n-1 entries. No final advance/caret is emitted;
+                    // Only output-glyph prefix deltas are used after a variation map.
+                    // No final advance/caret is emitted;
                     // testing an invented last delta would reject valid right alignment.
-                    if(i+1<runes.Length)
+                    if(i+1<(selected?.Count??runes.Length))
                     {
                         var advance=advances!=null?advances[i]:font.GetGlyphMetrics(id).AdvanceWidth/(double)font.UnitsPerEm*size;
                         pen=PositionAdd(pen,PositionedNumber(advance));
@@ -108,7 +109,7 @@ public sealed partial class FlowDocument
             if(line.Runs is{}runs)
             {
                 foreach(var run in runs)if(run.Style.PlaceholderWidth==null)
-                    Run(run.Text,run.Style.Font,run.Style.Size,offset+line.Shift+run.Offset,run.Advances);
+                    Run(run.Text,run.Style.Font,run.Style.Size,offset+line.Shift+run.Offset,run.Advances,run.GlyphIds);
             }
             else Run(line.Text,style.Font,style.Size,offset+line.Shift,null);
             if(line.Runs is{}decorated)

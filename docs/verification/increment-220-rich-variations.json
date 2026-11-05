@@ -1,0 +1,1736 @@
+{
+  "date": "2026-11-05",
+  "baseCommit": "436bbdc3087fa0d2f8518fddbe4aa228f8e7eb01",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "scope": "Explicit cmap14 clusters across styled paragraphs, table spans/content, boxed and exactly positioned rich text",
+  "upstream": "Pinned Span/ParagraphRender supply existing style/spacing semantics; CmapSubtable.processSubtype14 logs unsupported/ignored. Explicit .NET extension, not complete Java layout parity.",
+  "tests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1627",
+    "failures": "0",
+    "time": "71.415697"
+  },
+  "targeted": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "1.950934"
+  },
+  "ordinaryAcceptance": {
+    "passed": true,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    },
+    "checks": 23
+  },
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "layout-rich",
+          "$ASSETS/rich-variation/plan.json",
+          "$PROBE/cli.ofd",
+          "$REPO/tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/cli.ofd",
+          "$PROBE/cli-actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/cli.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/cli-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/cli.ofd",
+          "1",
+          "2",
+          "$PROBE/cli-actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/cli-control.ofd",
+          "$PROBE/cli-control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/cli-control.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/cli-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/cli-control.ofd",
+          "1",
+          "2",
+          "$PROBE/cli-control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "layout-rich",
+          "$PROBE/no-optin.json",
+          "$PROBE/sentinel.ofd",
+          "$REPO/tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.\n"
+      },
+      {
+        "args": [
+          "layout-rich",
+          "$PROBE/unknown.json",
+          "$PROBE/sentinel.ofd",
+          "$REPO/tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Flow font does not declare variation sequence U+4E00 U+E0102.\n"
+      },
+      {
+        "args": [
+          "layout-rich",
+          "$PROBE/lone.json",
+          "$PROBE/sentinel.ofd",
+          "$REPO/tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Flow supports unshaped Latin/Han only; no controls, marks, BiDi, Kana/Hangul composition or emoji.\n"
+      },
+      {
+        "args": [
+          "layout-rich",
+          "$PROBE/wrong-type.json",
+          "$PROBE/sentinel.ofd",
+          "$REPO/tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The JSON value could not be converted to System.Boolean. Path: $.paragraphs[0].spans[0].unicodeVariations | LineNumber: 0 | BytePositionInLine: 336.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$ASSETS/rich-variation/source.ofd",
+          "$PROBE/source-actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/source.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/source-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/source.ofd",
+          "1",
+          "2",
+          "$PROBE/source-actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/source.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/source-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/source.ofd",
+          "2",
+          "2",
+          "$PROBE/source-actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/source.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/source-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/source.ofd",
+          "3",
+          "2",
+          "$PROBE/source-actual-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/source.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/source-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/source.ofd",
+          "4",
+          "2",
+          "$PROBE/source-actual-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/source.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/source-actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/source.ofd",
+          "5",
+          "2",
+          "$PROBE/source-actual-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/source-control.ofd",
+          "$PROBE/source-control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/source-control.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/source-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/source-control.ofd",
+          "1",
+          "2",
+          "$PROBE/source-control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/source-control.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/source-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/source-control.ofd",
+          "2",
+          "2",
+          "$PROBE/source-control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/source-control.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/source-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/source-control.ofd",
+          "3",
+          "2",
+          "$PROBE/source-control-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/source-control.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/source-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/source-control.ofd",
+          "4",
+          "2",
+          "$PROBE/source-control-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/source-control.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/source-control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/source-control.ofd",
+          "5",
+          "2",
+          "$PROBE/source-control-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$ASSETS/rich-variation/edited.ofd",
+          "$PROBE/edited-actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/edited.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/edited-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/edited.ofd",
+          "1",
+          "2",
+          "$PROBE/edited-actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/edited.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/edited-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/edited.ofd",
+          "2",
+          "2",
+          "$PROBE/edited-actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/edited.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/edited-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/edited.ofd",
+          "3",
+          "2",
+          "$PROBE/edited-actual-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/edited.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/edited-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/edited.ofd",
+          "4",
+          "2",
+          "$PROBE/edited-actual-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/edited.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/edited-actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/edited.ofd",
+          "5",
+          "2",
+          "$PROBE/edited-actual-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/edited-control.ofd",
+          "$PROBE/edited-control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited-control.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/edited-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/edited-control.ofd",
+          "1",
+          "2",
+          "$PROBE/edited-control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited-control.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/edited-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/edited-control.ofd",
+          "2",
+          "2",
+          "$PROBE/edited-control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited-control.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/edited-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/edited-control.ofd",
+          "3",
+          "2",
+          "$PROBE/edited-control-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited-control.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/edited-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/edited-control.ofd",
+          "4",
+          "2",
+          "$PROBE/edited-control-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited-control.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/edited-control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/edited-control.ofd",
+          "5",
+          "2",
+          "$PROBE/edited-control-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$ASSETS/rich-variation/merged.ofd",
+          "$PROBE/merged-actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/merged-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "1",
+          "2",
+          "$PROBE/merged-actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/merged-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "2",
+          "2",
+          "$PROBE/merged-actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/merged-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "3",
+          "2",
+          "$PROBE/merged-actual-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/merged-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "4",
+          "2",
+          "$PROBE/merged-actual-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/merged-actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "5",
+          "2",
+          "$PROBE/merged-actual-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "6",
+          "140",
+          "120",
+          "$PROBE/merged-actual-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "6",
+          "2",
+          "$PROBE/merged-actual-6.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "7",
+          "140",
+          "120",
+          "$PROBE/merged-actual-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "7",
+          "2",
+          "$PROBE/merged-actual-7.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "8",
+          "140",
+          "120",
+          "$PROBE/merged-actual-8.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "8",
+          "2",
+          "$PROBE/merged-actual-8.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "9",
+          "140",
+          "120",
+          "$PROBE/merged-actual-9.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "9",
+          "2",
+          "$PROBE/merged-actual-9.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/rich-variation/merged.ofd",
+          "10",
+          "140",
+          "120",
+          "$PROBE/merged-actual-10.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$ASSETS/rich-variation/merged.ofd",
+          "10",
+          "2",
+          "$PROBE/merged-actual-10.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/merged-control.ofd",
+          "$PROBE/merged-control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "1",
+          "140",
+          "120",
+          "$PROBE/merged-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "1",
+          "2",
+          "$PROBE/merged-control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "2",
+          "140",
+          "120",
+          "$PROBE/merged-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "2",
+          "2",
+          "$PROBE/merged-control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "3",
+          "140",
+          "120",
+          "$PROBE/merged-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "3",
+          "2",
+          "$PROBE/merged-control-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "4",
+          "140",
+          "120",
+          "$PROBE/merged-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "4",
+          "2",
+          "$PROBE/merged-control-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "5",
+          "140",
+          "120",
+          "$PROBE/merged-control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "5",
+          "2",
+          "$PROBE/merged-control-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "6",
+          "140",
+          "120",
+          "$PROBE/merged-control-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "6",
+          "2",
+          "$PROBE/merged-control-6.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "7",
+          "140",
+          "120",
+          "$PROBE/merged-control-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "7",
+          "2",
+          "$PROBE/merged-control-7.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "8",
+          "140",
+          "120",
+          "$PROBE/merged-control-8.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "8",
+          "2",
+          "$PROBE/merged-control-8.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "9",
+          "140",
+          "120",
+          "$PROBE/merged-control-9.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "9",
+          "2",
+          "$PROBE/merged-control-9.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged-control.ofd",
+          "10",
+          "140",
+          "120",
+          "$PROBE/merged-control-10.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "$PROBE/merged-control.ofd",
+          "10",
+          "2",
+          "$PROBE/merged-control-10.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pairs": [
+      {
+        "label": "cli/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "cli/1/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "cli/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/4/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/5/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/5/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/5/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/5/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/5/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/5/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/8/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/8/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/8/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/9/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/9/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/9/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/10/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/10/RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/10/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "mappedObjects": 150,
+    "mappedClusters": 236,
+    "pdfPages": 42,
+    "wholeLibraryVisualPassed": false,
+    "versions": {
+      "fonttools": "4.61.1",
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "fontToolsWrapping": {
+      "passed": true,
+      "lines": 5,
+      "pages": 2,
+      "sourceUtf16": 144
+    }
+  },
+  "review": {
+    "type": "Main-session source, budget and exact-position review plus independent FontTools/XML/PDF/raster tools; not a second AI review",
+    "checks": [
+      "Explicit default-false property and existing constructors preserved",
+      "Unicode clusters stay inside one span; split/lone/unknown selectors refuse",
+      "Spacing charged once per output cluster, including final; source UTF16 retained",
+      "Per-TextObject maps use local UTF16 offsets; output-glyph delta prefix and zero source surplus",
+      "Positioned exact wire-domain check uses selected glyph hulls and output count",
+      "Original source scalar, font parser work, glyph/outline/line/page/output/decoration limits retained",
+      "Prepared lists bounded before retention; immutable span snapshots and no original-source changes",
+      "Ordinary no-selector opt-in retains original package bytes; empty/CRLF handling remains"
+    ]
+  },
+  "initialFailures": [
+    {
+      "kind": "Test compilation",
+      "detail": "New test tried assigning readonly Box.Width with expression; replaced by explicit Box constructor."
+    },
+    {
+      "kind": "Test fixture extent",
+      "detail": "8 repeated patterns fit one page; initial intended multipage assertion failed. New fixture uses12 patterns and actual5 lines/two pages independently verified; product/threshold unchanged.",
+      "record": {
+        "name": "Ofdrw.Foundation",
+        "tests": "5",
+        "failures": "1",
+        "time": "2.030386"
+      }
+    },
+    {
+      "kind": "Test comparison",
+      "detail": "New selector-prefix guard used culture-sensitive StartsWith, which ignores variation selectors; changed to StringComparison.Ordinal. Product unchanged. Initial full run also retained this test failure.",
+      "record": {
+        "name": "Ofdrw.Foundation",
+        "tests": "1626",
+        "failures": "1",
+        "time": "71.208362"
+      }
+    }
+  ],
+  "inheritedNotRerun": [
+    "219 attachment and218 TIFF independent probes (C# cases rerun)",
+    "214 HarfBuzz four legacy kern differences and215 Pillow five RLE exceptions",
+    "Earlier strict visual/reference failures; cold-clone EROFS, blocked HTML, CI UNKNOWN and untested platforms unchanged"
+  ],
+  "independentLimits": "FontTools independently derives cmap14/hmtx and five-line wrapping. Single-glyph XML controls independently map glyph IDs but reuse serialized object coordinates/deltas, so page controls prove mapping/emission propagation, not a second full layout implementation.",
+  "files": [
+    {
+      "path": "samples/documents/rich-variations/COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "samples/documents/rich-variations/OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "samples/documents/rich-variations/README.md",
+      "bytes": 1169,
+      "sha256": "3738ce832b8024dc3b76084889027f691385fed0744a1d7d50d2b3bead18af71"
+    },
+    {
+      "path": "samples/documents/rich-variations/lines.json",
+      "bytes": 7827,
+      "sha256": "b59f0be31e815db7d9875ad94f7342e73c3a6a378ea2db633efccc2212505852"
+    },
+    {
+      "path": "samples/documents/rich-variations/plan.json",
+      "bytes": 637,
+      "sha256": "d10b0970954f06c411e8fe26c0a5382fe6a7484299ddffc802783adc171ce446"
+    },
+    {
+      "path": "samples/documents/rich-variations/preview.png",
+      "bytes": 2152,
+      "sha256": "724a2528ded990630ebc18ec1885cc5091bad6419dbc33a1123872efbfac324e"
+    },
+    {
+      "path": "samples/documents/rich-variations/source.ofd",
+      "bytes": 102943,
+      "sha256": "9bf151525225a83490cad8dd41b919c41189effcca4fe2cf7fa52e8b40c102b8"
+    },
+    {
+      "path": "samples/documents/rich-variations/source.pdf",
+      "bytes": 34645,
+      "sha256": "267053de3afa6b3db27ad2ca7246a797681c95327aaa915f1f912ec9767661ec"
+    },
+    {
+      "path": "samples/documents/rich-variations/wrapping.json",
+      "bytes": 2732,
+      "sha256": "d90eeae5e473f371386e46db8a282caf35bc0c537c66b1ebad4636c9aa07b4fb"
+    },
+    {
+      "path": "scripts/acceptance_rich_variations.py",
+      "bytes": 9115,
+      "sha256": "f2b554684b4ead0e408c29a1ff2f495be608611475b646c2bbe54a89d248a38e"
+    },
+    {
+      "path": "src/Ofdrw.Layout/PositionedParagraphs.cs",
+      "bytes": 10920,
+      "sha256": "4510aa3df2707ac9e891ad67da91d38175a2bdde49e2182ffeec05c9da6040eb"
+    },
+    {
+      "path": "src/Ofdrw.Layout/RichFlow.cs",
+      "bytes": 18812,
+      "sha256": "398bbfd06f4f3c492a99cac8c7da6f9819e3daa88dd8d725da1c8bfa07ba7095"
+    },
+    {
+      "path": "tests/Ofdrw.Tests/Fixtures/VariationCmap/variation.ttf",
+      "bytes": 1344,
+      "sha256": "a1176a5cbb15dc0157ad161f86430886d1384e468d11e7b736ae1cb7a7ea02d7"
+    },
+    {
+      "path": "tests/Ofdrw.Tests/RichVariationTests.cs",
+      "bytes": 9369,
+      "sha256": "b1c7c18417cf0e38f5a7fd0475d123929b48a13108de1a83e14d767f2c82e5a3"
+    }
+  ]
+}

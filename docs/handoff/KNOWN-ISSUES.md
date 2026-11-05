@@ -12,7 +12,7 @@
 | SVG文字裁剪/渐变 | [SVG-TEXT-CLIPS](../SVG-TEXT-CLIPS.md)、[SVG-DIAGONAL-EXTENTS](../SVG-DIAGONAL-EXTENTS.md) | 独立SVG对照与跨Native/PDF比较不同；既有2070/2152等及小通道差异只按各自输入/版本解释 |
 | JPEG/PNG/TIFF/GIF参考差异 | [JPEG-EXPORT](../JPEG-EXPORT.md)、[PNG16](../PNG16.md)、[PNG-NORMALIZATION](../PNG-NORMALIZATION.md)、[TIFF-PALETTE](../TIFF-PALETTE.md)、[INCREMENT-69](../INCREMENT-69.md)、[INCREMENT-73](../INCREMENT-73.md) | 保留IDCT、色键/量化、Java交错和灰度等限定结论；例如211的Java调色板139通道/max1仍失败。部分更早原始载荷已删除，不能承诺每条都能复放 |
 
-当前216显式UVS和217显式启用的普通段落UVS自动换行/分页通过；富文本/表格UVS、完整IVD注册表/复杂文字整形仍未实现。该局部通过不重分类上表历史失败。
+当前216显式UVS和217显式启用的普通段落UVS自动换行/分页通过；220已显式接入富文本/表格UVS；完整IVD注册表/复杂文字整形及跨span选择仍未实现。该局部通过不重分类上表历史失败。
 
 ## 不可写成已验收
 
@@ -30,3 +30,5 @@
 218显式多页TIFF扫描件通过所列独立页链/像素控制；默认单图API仍拒绝多页，SubIFDs/共享范围/BigTIFF/tiles/ICC/alpha仍未覆盖。多页归档标签不保证完整原始扫描文档，转换不做OCR。此前参考版本差异未重跑或重分类。
 
 219显式附件命名空间合并通过有界验收；`merge-ofd`/编辑器未自动启用该政策，同名书签冲突和附件内部业务引用仍需调用方明确处理。新样例首轮因字体子集缺“二”失败，已改用其支持的数字标签且保留初始记录，不是放宽字体缺字或视觉门槛。旧严格失败与平台/CI/冷启动未知状态不变。
+
+220新增测试曾有分页构造不足及文化敏感StartsWith误判选择符的问题，已保留失败并针对性修正测试，未改产品阈值或冻结参考。当前6专项和独立控制通过，但单字形控制复用输出位置，不能替代所有布局的独立证明；同后端零差不消除旧跨后端差异。
