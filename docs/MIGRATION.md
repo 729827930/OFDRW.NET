@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment212: nonpainting source text conversion
+
+PDF/SVG 接受 `Fill=false Stroke=false` 的既有源文字，画面不增加字形，PDF 保留可提取文字、SVG 保留源 Unicode 元数据。1588/0 功能、77 次 CLI 预期状态、16 张四方向空白页和30组同后端页面零差控制通过；非法输入仍拒绝。不是 OCR、脱敏或可选择 SVG 文字，不扩展注释/裁剪文字解析，旧视觉失败和平台未验保持。见 [UNPAINTED-TEXT.md](UNPAINTED-TEXT.md)。
+
 ## Increment211: palette TIFF document resources
 
 共享解码补齐1/2/4/8位调色板TIFF、多条带及现有raw/PackBits/LZW/Deflate，贯通导入、显示、PDF/SVG与编辑合并。1584/0功能、121CLI预期状态及30组页面控制通过；Pillow44组零差，Java43组零差、1组139通道/max1仍失败，原probe exit1保留。16位色表采用高字节RGBA8策略，不代表完整色彩管理、TIFF或Java等价。见[TIFF-PALETTE.md](TIFF-PALETTE.md)。

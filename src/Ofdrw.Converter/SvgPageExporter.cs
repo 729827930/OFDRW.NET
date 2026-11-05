@@ -348,9 +348,10 @@ public static partial class SvgPageExporter
                 }
                 case "TextObject":
                     var textStroke=Bool(x,"Stroke",false);var textFill=Bool(x,"Fill",true);
-                    if(!textStroke&&!textFill)throw new NotSupportedException("SVG text with neither fill nor stroke is outside the visible text subset.");
                     TextOffsets(x);
                     var run=fonts.Layout(source.Resources,x);var text=string.Concat(run.Glyphs.Select(g=>g.Text));if(text.Length>1024*1024-unicodeUnits)throw new InvalidDataException("SVG source Unicode metadata budget exceeded.");unicodeUnits+=text.Length;placed.Add(A("data-ofd-source-text",text));
+                    // Keep validated source metadata, but do not create visible glyph paths.
+                    if(!textStroke&&!textFill)break;
                     foreach(var glyph in run.Glyphs)
                     {
                         if(textStroke)

@@ -270,7 +270,6 @@ public static class PdfExporter
                     else output.AppendLine(fill?stroke?(evenOdd?"B*":"B"):(evenOdd?"f*":"f"):stroke?"S":"n");break;
                 case "TextObject":
                     var textStroke=Bool(xml,"Stroke",false);var textFill=Bool(xml,"Fill",true);
-                    if(!textStroke&&!textFill)throw new NotSupportedException("PDF text with neither fill nor stroke is outside the visible text subset.");
                     var run=fonts.Layout(source.Resources,xml);
                     var sourceGlyphDots=textStroke&&roundDots==PdfRoundDotMode.SourceCircles&&style.DashPattern.Any(v=>v==0);
                     if(sourceGlyphDots)RequireSourceDotPen(style);
@@ -297,8 +296,10 @@ public static class PdfExporter
                             else{AppendPath(output,glyphData,glyphMatrix);output.AppendLine("S");}
                             if(textFill){AppendPath(output,glyphData,glyphMatrix);output.AppendLine("f");}
                         }
-                        else if(fonts.OutlineForm(run.Font,glyph,fillAlpha==OpacityMath.ProductScale)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
+                        else if(textFill&&fonts.OutlineForm(run.Font,glyph,fillAlpha==OpacityMath.ProductScale)is{}form)output.AppendLine($"q {Matrix(glyphMatrix)} cm /{form} Do Q");
                     }
+                    // Both paint flags may be disabled: retain source text in the existing 3 Tr
+                    // layer without invoking a visible glyph Form. This is not redaction.
                     var tokens=new StringBuilder();string? currentFont=null;double cursor=0,baseline=0;var initialized=false;var openRun=false;
                     void Flush()
                     {

@@ -47,7 +47,7 @@ internal static class NinetyFifthTests
     {
         foreach(var type in new[]{typeof(FixedPageBuilder),typeof(FixedBlockBuilder),typeof(FixedCompositeBuilder)})Yes(type.GetMethods().Single(m=>m.Name=="AddText").GetParameters().Length==9);
         Yes(typeof(FixedPageBuilder).GetMethods().Single(m=>m.Name=="AddOrientedText").GetParameters().Length==10);
-        var d=new FixedDocumentBuilder(defaultPageBox:new(0,0,20,10));var f=d.AddEmbeddedFont("Owned OFL",Font);d.AddPage().AddPaintedText("中",new(0,0,20,10),f,5,stroke:false,fill:false);using var r=Open(d.BuildPackage());Yes(PageRasterizer.Render(r,1,40,20).All(b=>b==255));Refuse(()=>PdfExporter.Build(r));Refuse(()=>Svg(r));
+        var d=new FixedDocumentBuilder(defaultPageBox:new(0,0,20,10));var f=d.AddEmbeddedFont("Owned OFL",Font);d.AddPage().AddPaintedText("中",new(0,0,20,10),f,5,stroke:false,fill:false);using var r=Open(d.BuildPackage());Yes(PageRasterizer.Render(r,1,40,20).All(b=>b==255));Yes(PdfExporter.Build(r).Length>1000);var svg=Svg(r);Yes(svg.Descendants().Any(e=>(string?)e.Attribute("data-ofd-source-text")=="中"));Yes(!svg.Descendants(S+"use").Any());
     }
     private static void Paint()
     {
