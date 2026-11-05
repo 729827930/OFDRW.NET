@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment196: PNG16 surface diagnosis and complete merged-page controls
+
+保留195原6项Pillow12.3.0零差失败及exit1；两种整数模式穷举控制和无PNG色键控制证明默认表面转换不能充当当前高字节/全16位色键语义的参考，没有据此修改运行时代码。新增独立核验全部5页合并像素、页序和中文文字，20组同后端零差控制通过；专项7/0、全套1485/0、普通23检查通过。完整视觉验收仍未通过，见[PNG16.md](PNG16.md)。
+
 ## Increment195: bounded Gray16/RGB16 PNG input
 
 共享解码器支持16位灰度/真彩及Adam7，原16位色键先比较再取高字节RGB8。连续16位Alpha仍拒绝；原raw/decoded数组上限和旧低位深路径保持。全套1485/0、专项7/0；8个FFmpeg原始16位参考和9组同后端控制通过，Pillow表面6项零差失败及probe exit1保留。见[PNG16.md](PNG16.md)，不宣称完整16位输出或全视觉通过。

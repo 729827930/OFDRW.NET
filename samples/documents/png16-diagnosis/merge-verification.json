@@ -1,0 +1,690 @@
+{
+  "functionalPassed": true,
+  "calls": [
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-0-0-0.png",
+        "/tmp/ofdrw-png16-196-probe/png16-0-0-0-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-0-0-1.png",
+        "/tmp/ofdrw-png16-196-probe/png16-0-0-1-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-0-1-0.png",
+        "/tmp/ofdrw-png16-196-probe/png16-0-1-0-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-0-1-1.png",
+        "/tmp/ofdrw-png16-196-probe/png16-0-1-1-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-2-0-0.png",
+        "/tmp/ofdrw-png16-196-probe/png16-2-0-0-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-2-0-1.png",
+        "/tmp/ofdrw-png16-196-probe/png16-2-0-1-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-2-1-0.png",
+        "/tmp/ofdrw-png16-196-probe/png16-2-1-0-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "decode-png",
+        "/workspace/OFDRW.NET/samples/documents/png16/png16-2-1-1.png",
+        "/tmp/ofdrw-png16-196-probe/png16-2-1-1-current.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/png16/edit.json",
+        "/tmp/ofdrw-png16-196-probe/edited-actual.ofd",
+        "/workspace/OFDRW.NET/samples/documents/png16/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/workspace/OFDRW.NET/samples/documents/png16/edit.json",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "/tmp/ofdrw-png16-196-probe/edited-actual.ofd",
+        "/workspace/OFDRW.NET/samples/documents/png16/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "/tmp/ofdrw-png16-196-probe/merged-current.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "/tmp/ofdrw-png16-196-probe/edited-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd",
+        "/tmp/ofdrw-png16-196-probe/unmerged-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-png16-196-probe/page-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-png16-196-probe/page-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-1-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-1-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-2-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-2-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-png16-196-probe/page-3-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-png16-196-probe/page-3-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-3-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/edited-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-3-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "4",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-4-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-4-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-4-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-4-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "5",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-5-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-png16-196-probe/page-5-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-png16-196-probe/merged-current.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-5-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-png16-196-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/workspace/OFDRW.NET/samples/documents/png16/rgba8-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-png16-196-probe/page-5-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    }
+  ],
+  "decoderReferences": [
+    {
+      "label": "png16-0-0-0",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "f384156f9f37fe796edf5f2bd8b566adf2a958d7d4b8db9c3f777178e466f5d0"
+    },
+    {
+      "label": "png16-0-0-1",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "131b6ed2f0cd17e801b6cff0c9bbd7d27f630a486da6b3a0610d92f246c37425"
+    },
+    {
+      "label": "png16-0-1-0",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "f384156f9f37fe796edf5f2bd8b566adf2a958d7d4b8db9c3f777178e466f5d0"
+    },
+    {
+      "label": "png16-0-1-1",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "131b6ed2f0cd17e801b6cff0c9bbd7d27f630a486da6b3a0610d92f246c37425"
+    },
+    {
+      "label": "png16-2-0-0",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "2204560ce606c133fa0b58789e1cba115d07da34bf937ff67b192398988ba6ff"
+    },
+    {
+      "label": "png16-2-0-1",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "e9f3730bc03902b995fc1464b8856ad37c29bb8486db6d578c0fd3346ab27031"
+    },
+    {
+      "label": "png16-2-1-0",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "2204560ce606c133fa0b58789e1cba115d07da34bf937ff67b192398988ba6ff"
+    },
+    {
+      "label": "png16-2-1-1",
+      "exactCapturedRaw16Reduction": true,
+      "originalRawSHA256": "e9f3730bc03902b995fc1464b8856ad37c29bb8486db6d578c0fd3346ab27031"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "merged1 Native vs unmerged8-bit edited1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged1 Cairo vs unmerged8-bit edited1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen195 merged1 Cairo vs unmerged8-bit edited1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged1 RSVG vs unmerged8-bit edited1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged2 Native vs unmerged8-bit edited2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged2 Cairo vs unmerged8-bit edited2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen195 merged2 Cairo vs unmerged8-bit edited2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged2 RSVG vs unmerged8-bit edited2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged3 Native vs unmerged8-bit edited3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged3 Cairo vs unmerged8-bit edited3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen195 merged3 Cairo vs unmerged8-bit edited3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged3 RSVG vs unmerged8-bit edited3",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged4 Native vs unmerged8-bit original1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged4 Cairo vs unmerged8-bit original1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen195 merged4 Cairo vs unmerged8-bit original1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged4 RSVG vs unmerged8-bit original1",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged5 Native vs unmerged8-bit original2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged5 Cairo vs unmerged8-bit original2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "frozen195 merged5 Cairo vs unmerged8-bit original2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged5 RSVG vs unmerged8-bit original2",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pages": [
+    {
+      "sequence": 1,
+      "expectedSource": "edited",
+      "expectedPage": 1,
+      "physicalMM": [
+        60,
+        80
+      ],
+      "currentUnicode": "中文表单",
+      "frozen195Unicode": "中文表单",
+      "allTextMatched": true
+    },
+    {
+      "sequence": 2,
+      "expectedSource": "edited",
+      "expectedPage": 2,
+      "physicalMM": [
+        80,
+        60
+      ],
+      "currentUnicode": "中文表单",
+      "frozen195Unicode": "中文表单",
+      "allTextMatched": true
+    },
+    {
+      "sequence": 3,
+      "expectedSource": "edited",
+      "expectedPage": 3,
+      "physicalMM": [
+        60,
+        80
+      ],
+      "currentUnicode": "中文表单",
+      "frozen195Unicode": "中文表单",
+      "allTextMatched": true
+    },
+    {
+      "sequence": 4,
+      "expectedSource": "original",
+      "expectedPage": 1,
+      "physicalMM": [
+        80,
+        60
+      ],
+      "currentUnicode": "中文表单",
+      "frozen195Unicode": "中文表单",
+      "allTextMatched": true
+    },
+    {
+      "sequence": 5,
+      "expectedSource": "original",
+      "expectedPage": 2,
+      "physicalMM": [
+        80,
+        60
+      ],
+      "currentUnicode": "中文表单",
+      "frozen195Unicode": "中文表单",
+      "allTextMatched": true
+    }
+  ],
+  "wholeLibraryVisualPassed": false,
+  "browserCalls": 0,
+  "push": false,
+  "deployment": false,
+  "diagnosisSHA256": "5b30b4f62e60902c894984960974c283e0206c104c6f1cb36407c44d79790cff",
+  "mergedImagePayloads": {
+    "count": 4,
+    "original16BitPNGBytesPreserved": true,
+    "sha256": [
+      "7ce1b94dfb900df71107ac5bd27ad231619b5d42ca869730153c28e67cb7d4f3"
+    ]
+  },
+  "mergedAllPagesTextPassed": true,
+  "mergedPixelControlsPassed": true,
+  "currentRaw16DecoderPassed": true,
+  "originalStrictPillowSurfacePassed": false,
+  "originalSixFailuresUnchanged": true,
+  "acceptancePassed": false,
+  "scope": "All5 current/frozen merged PDF pages checked against literal pre-merge8-bit source mapping; Native/Cairo/RSVG20zero gates. Original6Pillow surface gates remain false and exit1, not a runtime pixel fix. No all-library visual/platform/signature/HTML guarantee."
+}

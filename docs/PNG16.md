@@ -72,3 +72,52 @@ Evidence: artifacts/local-increment-195; user-viewable files:
 [samples/documents/png16](../samples/documents/png16/README.md). Old JPEG/EXIF/GIF/TIFF/
 Cairo/Splash failures, admin-blocked HTML, Windows/macOS/GUI/PDFUA/interop unverified
 status and cryptographic NOT_VERIFIED remain. No whole-module or whole-visual pass.
+
+## Follow-up196: conversion diagnosis and all-page merge checks
+
+The preceding195 results remain frozen. The original eight ordinary Pillow12.3.0
+surface comparisons were replayed with the same inputs, references and zero tolerance:
+**six still fail with exactly the original channel counts and maxima**. No runtime
+decoder change was justified by this investigation, and the combined strict probe
+still exits1. These failures have not been relabelled as passes.
+
+Two PNG-free controls exhaust all65,536 unsigned values in Pillow `I;16` and `I;16B`:
+ordinary RGBA conversion produces `min(word,255)` RGB for every value, whereas the
+declared display policy uses `word >> 8`. Thus the gray mismatch can arise without a
+PNG decoder. Four separately labelled gray raw-word references first compare the full
+original tRNS key, then reduce RGB; they match the captured FFmpeg raw16 references.
+They do not replace the original ordinary-surface comparisons.
+
+For RGB16 transparent keys, two distinct source words can become identical RGB8 pixels.
+A PNG-free two-pixel control demonstrates that retaining a16-bit key on that RGB8
+surface yields alpha `[255,255]`, while merely shifting that key yields `[0,0]`;
+the original full-word result must be `[0,255]`. Both naive comparison methods lose
+necessary low-byte information. The original two RGB-key surface failures remain.
+These are bounded observations of Pillow12.3.0 and this tested conversion path, not
+a claim about every Pillow version, PNG file or compiled C dispatch route.
+
+The official Pillow12.3.0 HTML source view returned an `I16_RGB` clamp body consistent
+with the integer control. The subsequent official Raw link was restricted; that
+fetch was stopped and no alternate route was attempted. Complete C dispatch and
+transparency implementation correspondence remain unverified. The primary format
+basis remains [PNG3 sample-depth rescaling](https://www.w3.org/TR/png-3/#13Sample-depth-rescaling),
+including full-word tRNS comparison before precision reduction.
+
+The follow-up also closes the earlier **merge validation gap**, without changing
+merging code. All five freshly merged pages and all five frozen195 PDF pages have
+their complete extracted Unicode compared to literal pre-merge8-bit-control page
+mapping (edited1,edited2,edited3,original1,original2); Chinese form text, dimensions
+and rotation are checked. Twenty pixel pairs are zero at the unchanged zero threshold:
+five each for current Native, current Cairo PDF, frozen195 Cairo PDF and current RSVG
+against the corresponding unmerged8-bit control in the same backend. This does not
+assert Native/Cairo/RSVG equality to one another. Declared merged image resource roles
+are followed and their original16-bit PNG bytes are checked unchanged. The C# pipeline
+test additionally compares all five native pages to their pre-merge source pages.
+
+Actual reruns: targeted7/0, full suite1485/0, ordinary acceptance23 checks and34 published
+CLI calls. The diagnosis passes; the strict whole-visual predicate remains false because
+the original six surface failures remain. No browser, push, deployment, fresh full-tree
+restore or binary-reproducibility run is claimed for this diagnostic-only follow-up.
+See [diagnosis and merged samples](../samples/documents/png16-diagnosis/README.md),
+`tests/reference/png16_surface_diagnosis.py`, `scripts/acceptance_png16_merge.py` and
+`artifacts/local-increment-196`. Earlier visual/platform/signature limits still apply.
