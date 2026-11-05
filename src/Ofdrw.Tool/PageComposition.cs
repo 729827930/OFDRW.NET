@@ -129,10 +129,10 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         // Every annotation drawing is already clipped to its full Boundary by
         // the renderers. After scaling, do not add a second equivalent viewport
         // (PDF represents it as a soft mask, which can quantize glyph coverage).
-        // Preserve legacy single-primitive unit-transform output. The new multi-code
-        // appearance has no legacy unit-transform contract; avoid redundant masks
+        // Preserve legacy single-primitive unit-transform output. The new multi-code/multi-path
+        // appearances have no legacy unit-transform contract; avoid redundant masks
         // there at every scale. All genuinely smaller clips remain mandatory.
-        if((scale!=1||GroupedAnnotation.Unwrap(original)is MultiCodeTextAnnotation)&&clip is{}full&&full.X<=boundary.X&&full.Y<=boundary.Y&&full.X+full.Width>=boundary.X+boundary.Width&&full.Y+full.Height>=boundary.Y+boundary.Height)clip=null;
+        if((scale!=1||GroupedAnnotation.Unwrap(original)is MultiCodeTextAnnotation or PathCollectionAnnotation)&&clip is{}full&&full.X<=boundary.X&&full.Y<=boundary.Y&&full.X+full.Width>=boundary.X+boundary.Width&&full.Y+full.Height>=boundary.Y+boundary.Height)clip=null;
         return (boundary,clip,visible);
     }
     internal void ValidateAnnotations(MergeLimits limits)
@@ -257,7 +257,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                 var templateObjectMaps=new Dictionary<int,IReadOnlyDictionary<OfdId,OfdId>>();
                 var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
                 var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&piece.ImageReplacements==null&&piece.RemovedObjects==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
-                var notes=reader.GetPageAnnotationAppearances(number);var visibleNotes=notes.Count(a=>a.Metadata.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+visibleNotes;if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
+                var notes=reader.GetPageAnnotationAppearances(number);var visibleNotes=notes.Count(a=>a.Metadata.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+notes.Where(a=>a.Metadata.Visible).Sum(a=>(long)a.DrawingObjectCount);if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
                 foreach(var source in sequence)
                 {
                     // Fixed common Type preserves whole-source scene order after Reader's Type sort.

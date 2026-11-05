@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+244多路径批注：2–64条同框实色路径保留全部笔画、顺序和逐路径透明度/隐藏状态，支持读取/绘制/PDF/SVG及移动、裁剪、精确缩放旋转、复制合并；不含混合/分组多路径或高层自由手写API。1770全套、23发布检查通过；独立70CLI、26PDF页、8路径几何和39严格比较（33通过/6失败max2）；旧批注适配回归62CLI/22PDF页/33零差通过。颜色资源重分配的探针假设已纠正并保留原失败；旧参考解码/视觉/77 PDF字节失败和未验边界不变。 [范围](docs/MULTI-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-244-multi-path-annotations.json)
+
 243产品提交 `10ea2b3ea7cf81c7257ccffeb8684dabecaff33e`；27发布文件同提交/SDK10.0.403/Linux原字节复现、25入库文件Git回读和5份提交后PDF检查完成（4字节一致、旧77仍失败）。11个本轮关闭临时目录守卫回收52,097,024 B，仅/tmp毛释放；源码、样例和原失败输入保留。 [追加交付记录](docs/verification/increment-243-completion.json)。
 
 243显式沿阅读方向替换文字：保留基线/字形方向，支持变长Latin/Han及16种方向组合，字体宽度或字号生成新DeltaX/Y；不是竖排整形/自动换行/脱敏。6专项、1764全套、23发布检查通过；独立16Java/FontTools字距、47CLI、8PDF页与24同后端零差通过；旧保留字位回归53CLI/9PDF页/27零差通过。原窄框越界输入仍拒绝，初始探针模板计数和CTM假设修正记录保留；旧参考解码和77 PDF字节失败不变。 [范围](docs/READING-DIRECTION-REPLACEMENT.md) · [证据](docs/verification/increment-243-reading-replacement.json) · [样例](samples/documents/reading-replacement/README.md)

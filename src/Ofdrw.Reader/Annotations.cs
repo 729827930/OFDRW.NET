@@ -8,7 +8,7 @@ public sealed partial class OfdReader
 {
     private readonly Dictionary<OfdDocument,IReadOnlyList<AnnotationAppearancePage>> canonicalAppearances=[];
     private readonly Dictionary<OfdDocument,System.Runtime.ExceptionServices.ExceptionDispatchInfo> appearanceFailures=[];
-    private long appearanceInputBytes,appearanceNodes,appearanceCharacters;private int appearanceDefinitions;
+    private long appearanceInputBytes,appearanceNodes,appearanceCharacters;private int appearanceDefinitions,appearanceGraphicDefinitions;
     public (int Scopes,int FailedScopes,int Definitions,long Nodes,long Characters) AnnotationUsage=>
         (canonicalAppearances.Count,appearanceFailures.Count,appearanceDefinitions,appearanceNodes,appearanceCharacters);
     private readonly Dictionary<int,IReadOnlyList<AnnotationAppearancePage>> appearances=[];
@@ -104,11 +104,12 @@ public sealed partial class OfdReader
                     if(group.Primitive is ImageAnnotation gi)_=ValidateAnnotationImage(gi.ResourceId,catalog);
                     annotation=group;
                 }
-                else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=e.RequireElement("Appearance").Elements().Skip(1).Any()?PathCollectionAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing):PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase))annotation=HighlightAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
                 {annotation=MultiCodeTextAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);ValidateAnnotationTextAppearance(annotation,catalog);}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}
+                if(annotation.DrawingObjectCount>4096-appearanceGraphicDefinitions)throw new InvalidDataException("Reader aggregate annotation graphic definitions exceeds4096.");appearanceGraphicDefinitions+=annotation.DrawingObjectCount;
                 metadata+=annotation.Metadata.Creator.Length+(annotation.Metadata.Remark?.Length??0);if(metadata>1024*1024)throw new InvalidDataException("Annotation metadata budget exceeded.");
                 foreach(var definition in annotation.DefinitionIds)if(!ids.Add(definition))throw new InvalidDataException("Annotation/group IDs collide with document/annotation definitions.");list.Add(annotation);
             }

@@ -1,5 +1,7 @@
 最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
 
+244多路径批注：2–64条同框实色路径保留全部笔画、顺序和逐路径透明度/隐藏状态，支持读取/绘制/PDF/SVG及移动、裁剪、精确缩放旋转、复制合并；不含混合/分组多路径或高层自由手写API。1770全套、23发布检查通过；独立70CLI、26PDF页、8路径几何和39严格比较（33通过/6失败max2）；旧批注适配回归62CLI/22PDF页/33零差通过。颜色资源重分配的探针假设已纠正并保留原失败；旧参考解码/视觉/77 PDF字节失败和未验边界不变。 [范围](docs/MULTI-PATH-ANNOTATIONS.md) · [证据](docs/verification/increment-244-multi-path-annotations.json)
+
 此前242：[无符号Gray16 TIFF](docs/TIFF-GRAY16.md)支持扫描件导入/显示/转换，参考工具失败如实保留；[交接](HANDOFF.md)优先于以下历史摘要，非完整迁移。
 
 此前241：[多段定位文字批注](docs/MULTI-CODE-TEXT-ANNOTATIONS.md)已贯通读取、显示、编辑合并；[交接](HANDOFF.md)优先于以下历史摘要。旧失败保持，非完整迁移。

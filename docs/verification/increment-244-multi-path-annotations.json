@@ -1,0 +1,3788 @@
+{
+  "round": 244,
+  "baseCommit": "331489b5ed6bffd7a808eb611f15c184a03c322e",
+  "feature": "Bounded ordered multi-path Path annotation appearances",
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary-agent source audit plus independent XML/pypdf/Cairo/RSVG checks, not second-AI review",
+    "files": {
+      "src/Ofdrw.Core/PathCollectionAnnotation.cs": "dbb7c726eb8e3515594130141f4f6ade33ac4d446f265e5d9570732b298062da",
+      "src/Ofdrw.Core/AnnotationAppearances.cs": "ac01e08ab51b43def609f2d924b23dbe7ffd059ac44ef9f2f686be23f931d288",
+      "src/Ofdrw.Reader/Annotations.cs": "28641249424379b0f9e1bb5bd210107d9d4ad55266a5bf2b1bf1b6071d4d811c",
+      "src/Ofdrw.Reader/OfdReader.cs": "90aeac42ecb56b26dd6f6796b6b8fd05d7be9e8ee209a2423e2b13de11f51bff",
+      "src/Ofdrw.Tool/PageComposition.cs": "20c70b4e643005f6056bc5bda5656ed2dfe7e1ba12f137bdaeaacf802d612a20",
+      "samples/Ofdrw.Cli/AnnotationCommands.cs": "a9112ab778758e5100fbda2874cbdcd85811207faa749ecdd559467dae2000ac",
+      "tests/Ofdrw.Tests/PathCollectionAnnotationTests.cs": "53f49f3bc92d8a954e3cc8d58acad45020c86b86b1c6d61171d90b77241fd1c2",
+      "scripts/acceptance_multi_path_annotations.py": "5e0f64285f62926a900b4e63232b77b5023da2cabcbeb4fb7ac1effb4792fa63"
+    },
+    "checks": [
+      "Pinned Appearance extends CT_PageBlock; getPageBlocks preserves XML order. Multiple leaves allowed upstream; bounded subset explicitly stated",
+      "All leaves parsed before visibility filtering; duplicate definitions, unknown/mixed/grouped content and unsupported styles fail closed",
+      "Common full local frame and viewport; colors, path order, per-leaf visibility and metadata preserved",
+      "Reader aggregate graphic definition and scene budgets count every leaf; composition expanded-object admission likewise",
+      "Single DrawingObject refuses collections; CLI inspection uses explicit PathCollection plus PathCount",
+      "Reframe/clone imports all IDs via allocator; no first-path omission, old single unit-transform bytes preserved",
+      "No new runtime native/Java dependency, no certificate/auth/Home change or rejected access retry"
+    ]
+  },
+  "fullSuite": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1770",
+    "failures": "0",
+    "time": "86.482283"
+  },
+  "publish": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "workDirectory": "/tmp/ofdrw-244-acceptance",
+    "checks": [
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "build",
+          "OFDRW.NET.sln",
+          "-c",
+          "Release",
+          "--nologo"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "run",
+          "--project",
+          "tests/Ofdrw.Tests",
+          "-c",
+          "Release",
+          "--no-build",
+          "--",
+          "/tmp/ofdrw-244-acceptance/tests.xml"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--self-contained",
+          "false",
+          "-o",
+          "/tmp/ofdrw-244-acceptance/published",
+          "--nologo"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "create",
+          "simple.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "simple.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "create-graphics",
+          "mixed.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "mixed.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "create-measured",
+          "/tmp/ofdrw-244-acceptance/assets/synthetic.ttf",
+          "measured.ofd",
+          "AB中😀"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "measured.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "/tmp/ofdrw-244-acceptance/assets/polygons.ofd",
+          "1",
+          "4",
+          "4",
+          "polygons.png"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "create",
+          "simple.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "The file '/tmp/ofdrw-244-acceptance/clean/simple.ofd' already exists.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "simple.ofd",
+          "1",
+          "4",
+          "4",
+          "unsupported.png"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "convert-pdf",
+          "simple.ofd",
+          "unsupported.pdf"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "malformed.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Missing ZIP end-of-central-directory record.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "/tmp/ofdrw-244-acceptance/assets/polygons.ofd",
+          "1",
+          "999999999999999999999",
+          "4",
+          "overflow.png"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Value was either too large or too small for an Int32.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "hostile.ofd",
+          "--legacy-namespace"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "deep.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "XML nesting depth limit exceeded.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "create-measured",
+          "oversized.ttf",
+          "oversized.ofd",
+          "A"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Font byte limit exceeded.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "legacy.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "legacy.ofd",
+          "--legacy-namespace"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "nonpadded.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-244-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "nonpadded.ofd",
+          "--strict-dates"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported OFD date: 2023-7-12.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "--list-runtimes"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      }
+    ],
+    "windowsTested": false,
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    },
+    "mixedImage": {
+      "dimensions": [
+        2,
+        1
+      ],
+      "chunkCrcs": "passed",
+      "pixelComparison": "passed"
+    },
+    "independentFont": {
+      "glyphIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "advancesMmAtSize10": [
+        6.0,
+        7.0,
+        10.0,
+        9.0
+      ],
+      "embeddedBytesIdentical": true
+    },
+    "polygonImage": {
+      "dimensions": [
+        4,
+        4
+      ],
+      "chunkCrcs": "passed",
+      "pixelComparison": "passed"
+    },
+    "testTools": {
+      "fonttools": "4.61.1",
+      "Pillow": "12.3.0"
+    },
+    "publishedFiles": [
+      "Licenses",
+      "Ofdrw.Cli",
+      "Ofdrw.Cli.deps.json",
+      "Ofdrw.Cli.dll",
+      "Ofdrw.Cli.pdb",
+      "Ofdrw.Cli.runtimeconfig.json",
+      "Ofdrw.Converter.dll",
+      "Ofdrw.Converter.pdb",
+      "Ofdrw.Core.dll",
+      "Ofdrw.Core.pdb",
+      "Ofdrw.Font.dll",
+      "Ofdrw.Font.pdb",
+      "Ofdrw.Graphics.dll",
+      "Ofdrw.Graphics.pdb",
+      "Ofdrw.Imaging.dll",
+      "Ofdrw.Imaging.pdb",
+      "Ofdrw.Layout.dll",
+      "Ofdrw.Layout.pdb",
+      "Ofdrw.Packaging.dll",
+      "Ofdrw.Packaging.pdb",
+      "Ofdrw.Reader.dll",
+      "Ofdrw.Reader.pdb",
+      "Ofdrw.Tool.dll",
+      "Ofdrw.Tool.pdb",
+      "Ofdrw.Writer.dll",
+      "Ofdrw.Writer.pdb"
+    ],
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "passed": true
+  },
+  "independent": {
+    "passed": false,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "/tmp/ofdrw-244-reference-final/source-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/source-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/source-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/source-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/source-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/body.ofd",
+          "/tmp/ofdrw-244-reference-final/source-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/body.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/source-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/source-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/source-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/source-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference-final/edited.json",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference-final/edited-body.json",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "/tmp/ofdrw-244-reference-final/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "/tmp/ofdrw-244-reference-final/edited-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/edited-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/edited-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/edited-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/edited-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "/tmp/ofdrw-244-reference-final/edited-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/edited-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/edited-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/edited-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/edited-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference-final/crop.json",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference-final/crop-body.json",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "/tmp/ofdrw-244-reference-final/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "/tmp/ofdrw-244-reference-final/crop-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "1",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference-final/crop-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/crop-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "3",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference-final/crop-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "/tmp/ofdrw-244-reference-final/crop-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "1",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference-final/crop-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/crop-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "3",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference-final/crop-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/crop-body.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference-final/crop-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "/tmp/ofdrw-244-reference-final/edited-body.ofd",
+          "/tmp/ofdrw-244-reference-final/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "/tmp/ofdrw-244-reference-final/merged-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/merged-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "3",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-actual.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-actual-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "/tmp/ofdrw-244-reference-final/merged-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/merged-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "3",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/merged-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/merged-control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-reference-final/merged-control-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference-final/baked-body.ofd",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/baked-body.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/baked-body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference-final/baked-body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference-final/baked-body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference-final/baked-geometry-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "inspect-annots",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "/tmp/ofdrw-244-reference-final/unconsented.pdf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+      }
+    ],
+    "pairs": [
+      {
+        "label": "source/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Native",
+        "differentChannels": 20,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "RSVG",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Cairo",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Native",
+        "differentChannels": 20,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "RSVG",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Cairo",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "baked-geometry/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 26,
+    "geometryChecks": 8,
+    "wholeLibraryVisualPassed": false,
+    "semanticPassed": true,
+    "scope": "Same-backend explicit XML body controls, no claim of cross-backend equivalence or full annotation support"
+  },
+  "affectedAnnotationFitRegression": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd",
+          "/tmp/ofdrw-244-fit-regression/source-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/source-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/source-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/source-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/source-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd",
+          "/tmp/ofdrw-244-fit-regression/source-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/source-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/source-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/source-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/source-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted.json",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.json",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "1",
+          "400",
+          "320",
+          "/tmp/ofdrw-244-fit-regression/fitted-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/fitted-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "2",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/fitted-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/fitted-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "1",
+          "400",
+          "320",
+          "/tmp/ofdrw-244-fit-regression/fitted-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/fitted-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "2",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/fitted-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/fitted-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/crop.json",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/crop-control.json",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "/tmp/ofdrw-244-fit-regression/crop-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "1",
+          "70",
+          "60",
+          "/tmp/ofdrw-244-fit-regression/crop-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/crop-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "2",
+          "100",
+          "80",
+          "/tmp/ofdrw-244-fit-regression/crop-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/crop.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/crop-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "/tmp/ofdrw-244-fit-regression/crop-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "1",
+          "70",
+          "60",
+          "/tmp/ofdrw-244-fit-regression/crop-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/crop-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "2",
+          "100",
+          "80",
+          "/tmp/ofdrw-244-fit-regression/crop-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/crop-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/crop-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/duplicate-actual.json",
+          "/tmp/ofdrw-244-fit-regression/duplicate-actual.ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "/tmp/ofdrw-244-fit-regression/duplicate-actual.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/duplicate-control.json",
+          "/tmp/ofdrw-244-fit-regression/duplicate-control.ofd",
+          "/tmp/ofdrw-244-fit-regression/fitted-control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "/tmp/ofdrw-244-fit-regression/duplicate-control.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "1",
+          "400",
+          "320",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "2",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "3",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "5",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-actual.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-actual-5.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "/tmp/ofdrw-244-fit-regression/merged-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "1",
+          "400",
+          "320",
+          "/tmp/ofdrw-244-fit-regression/merged-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "2",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/merged-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "3",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-fit-regression/merged-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/merged-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-control-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "5",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-fit-regression/merged-control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-fit-regression/merged-control.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-244-fit-regression/merged-control-5.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-fit-regression/fitted.ofd",
+          "/tmp/ofdrw-244-fit-regression/no-consent.pdf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-fit-regression/lossy.json",
+          "/tmp/ofdrw-244-fit-regression/lossy.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/annotation-fit/source.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Path annotation transformed full Boundary must be exactly representable.\n"
+      }
+    ],
+    "pairs": [
+      {
+        "label": "source/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "fitted/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 22,
+    "geometryChecks": 10,
+    "wholeLibraryVisualPassed": false
+  },
+  "samples": {
+    "README.md": "d7218bd228d7a22de5dd13479d4c49573fd088dea4ee65510f3b6fdc93377ddc",
+    "merged.pdf": "4c6669b1a1cf70b85ee6d35273d5ebc089e5fe3017d60c81ea4f4c1343b65dab",
+    "control.ofd": "c044e8b323b7a25741b183ad550b75d78a23006b6dc49b5e9ed80d2557493bd6",
+    "edited.ofd": "1016bc607078d0193153f19a30dcc995e0fae6ff63156dc22ef8b20085ae9338",
+    "merged.ofd": "efdab5f9d7d7e68ebeb3bd04bfff070a3782ddaa992d8252e248fc0e178deed8",
+    "source.pdf": "e1eb5c361fc41e487672db2b51f3ccea3c6c35afe3e786b13854d3de3b32d0d3",
+    "source.ofd": "d8e29e760520588afa7c72b0e04e867a6f78bd0dec03fef247762917b41f7d03"
+  },
+  "initialFailures": [
+    {
+      "stage": "compile",
+      "log": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/PathCollectionAnnotationTests.cs(42,104): error CS0411: The type arguments for method 'Enumerable.ToDictionary<TSource, TKey>(IEnumerable<TSource>, Func<TSource, TKey>, IEqualityComparer<TKey>?)' cannot be inferred from the usage. Try specifying the type arguments explicitly. [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/PathCollectionAnnotationTests.cs(48,571): error CS1061: 'OfdReader' does not contain a definition for 'GetPageLayers' and no accessible extension method 'GetPageLayers' accepting a first argument of type 'OfdReader' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/PathCollectionAnnotationTests.cs(52,742): error CS0117: 'PathAnnotation' does not contain a definition for 'ViewportClip' [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n",
+      "resolution": "Test-only method-group overload/API names/private helper replaced with public equivalents"
+    },
+    {
+      "stage": "independent color identity",
+      "report": {
+        "passed": false,
+        "calls": [
+          {
+            "args": [
+              "convert-pdf",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+              "/tmp/ofdrw-244-independent/source-actual.pdf",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "render",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+              "1",
+              "200",
+              "160",
+              "/tmp/ofdrw-244-independent/source-actual-1.png"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-svg",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+              "1",
+              "2",
+              "/tmp/ofdrw-244-independent/source-actual-1.svg",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "render",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+              "2",
+              "200",
+              "160",
+              "/tmp/ofdrw-244-independent/source-actual-2.png"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-svg",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+              "2",
+              "2",
+              "/tmp/ofdrw-244-independent/source-actual-2.svg",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "convert-pdf",
+              "/tmp/ofdrw-244-independent/body.ofd",
+              "/tmp/ofdrw-244-independent/source-control.pdf",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "render",
+              "/tmp/ofdrw-244-independent/body.ofd",
+              "1",
+              "200",
+              "160",
+              "/tmp/ofdrw-244-independent/source-control-1.png"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-svg",
+              "/tmp/ofdrw-244-independent/body.ofd",
+              "1",
+              "2",
+              "/tmp/ofdrw-244-independent/source-control-1.svg",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "render",
+              "/tmp/ofdrw-244-independent/body.ofd",
+              "2",
+              "200",
+              "160",
+              "/tmp/ofdrw-244-independent/source-control-2.png"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "export-svg",
+              "/tmp/ofdrw-244-independent/body.ofd",
+              "2",
+              "2",
+              "/tmp/ofdrw-244-independent/source-control-2.svg",
+              "--flatten-annotations"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "edit-ofd",
+              "/tmp/ofdrw-244-independent/edited.json",
+              "/tmp/ofdrw-244-independent/edited.ofd",
+              "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          },
+          {
+            "args": [
+              "edit-ofd",
+              "/tmp/ofdrw-244-independent/edited-body.json",
+              "/tmp/ofdrw-244-independent/edited-body.ofd",
+              "/tmp/ofdrw-244-independent/body.ofd"
+            ],
+            "exit": 0,
+            "expected": 0,
+            "stderr": ""
+          }
+        ],
+        "pairs": [
+          {
+            "label": "source/1",
+            "backend": "Native",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          },
+          {
+            "label": "source/1",
+            "backend": "RSVG",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          },
+          {
+            "label": "source/1",
+            "backend": "Cairo",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          },
+          {
+            "label": "source/2",
+            "backend": "Native",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          },
+          {
+            "label": "source/2",
+            "backend": "RSVG",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          },
+          {
+            "label": "source/2",
+            "backend": "Cairo",
+            "differentChannels": 0,
+            "maxChannelError": 0,
+            "tolerance": 0
+          }
+        ],
+        "pdfPages": 4,
+        "geometryChecks": 0,
+        "wholeLibraryVisualPassed": false
+      },
+      "resolution": "Resource imports reallocate numeric ColorSpace IDs; compare each resolved RGB8 definition and original value/alpha, not raw IDs. Product and zero tolerance unchanged"
+    }
+  ],
+  "newVisualFailures": {
+    "passed": false,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "/tmp/ofdrw-244-reference/source-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/source-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/source-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/source-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/source-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/body.ofd",
+          "/tmp/ofdrw-244-reference/source-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/body.ofd",
+          "1",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/source-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/source-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/source-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/source-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference/edited.json",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference/edited-body.json",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "/tmp/ofdrw-244-reference/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "/tmp/ofdrw-244-reference/edited-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference/edited-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/edited-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/edited-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/edited-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "/tmp/ofdrw-244-reference/edited-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference/edited-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/edited-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/edited-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/edited-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference/crop.json",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-244-reference/crop-body.json",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "/tmp/ofdrw-244-reference/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "/tmp/ofdrw-244-reference/crop-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "1",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference/crop-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/crop-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "3",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference/crop-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "/tmp/ofdrw-244-reference/crop-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "1",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference/crop-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/crop-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "3",
+          "90",
+          "70",
+          "/tmp/ofdrw-244-reference/crop-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/crop-body.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference/crop-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "/tmp/ofdrw-244-reference/edited.ofd",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "/tmp/ofdrw-244-reference/edited-body.ofd",
+          "/tmp/ofdrw-244-reference/body.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "/tmp/ofdrw-244-reference/merged-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference/merged-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "3",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-actual.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-actual-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "/tmp/ofdrw-244-reference/merged-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "1",
+          "320",
+          "400",
+          "/tmp/ofdrw-244-reference/merged-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "2",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "3",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "4",
+          "200",
+          "160",
+          "/tmp/ofdrw-244-reference/merged-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-244-reference/merged-control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-244-reference/merged-control-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "inspect-annots",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-244-acceptance/assets/multi-path-annotations/source.ofd",
+          "/tmp/ofdrw-244-reference/unconsented.pdf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+      }
+    ],
+    "pairs": [
+      {
+        "label": "source/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Native",
+        "differentChannels": 20,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "RSVG",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Cairo",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "crop/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Native",
+        "differentChannels": 20,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "RSVG",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Cairo",
+        "differentChannels": 24,
+        "maxChannelError": 2,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 22,
+    "geometryChecks": 8,
+    "wholeLibraryVisualPassed": false,
+    "scope": "Same-backend explicit XML body controls, no claim of cross-backend equivalence or full annotation support"
+  },
+  "inherited": "All previous strict reference decode/visual/old77 PDF-byte failures and cold/HTML/CI/platform/NOT_VERIFIED boundaries retained; not rerun except full suite and affected annotation-fit reference",
+  "wholeLibraryVisualPassed": false,
+  "pinnedUpstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "review": "Source inspected; not a Java execution or full parity claim",
+    "sha256": {
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java": "ff4643a8768a7f7a57f5f5742a08f10acb6a9a4edd6b0ee2401f85e72f30de5d",
+      "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/CT_PageBlock.java": "d53b2c9f8721ef6eb7335b7770d4a3b6aca1d6470ff88af92670f419438c87ae"
+    }
+  }
+}

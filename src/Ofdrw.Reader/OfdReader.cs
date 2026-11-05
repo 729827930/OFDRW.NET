@@ -245,9 +245,10 @@ public sealed partial class OfdReader : IDisposable
         foreach(var page in GetAnnotationAppearances(documentIndex).Where(p=>p.PageId==pageId))
             foreach(var annotation in page.Annotations.Where(a=>a.Metadata.Visible))
             {
-                if(++layerCount>4096||++objectCount>100000)throw new InvalidDataException("Expanded annotation scene limit exceeded.");
-                if(sceneOccurrences>=1000000)throw new InvalidDataException("Reader annotation scene occurrence budget exceeded before allocation.");sceneOccurrences++;
-                result.Add(new(page.PartPath,false,new(annotation.Id,LayerType.Foreground,null,Array.AsReadOnly(new[]{annotation.DrawingObject})),GetResources(documentIndex),GetDocument(documentIndex).DefaultColorSpace,true));
+                var count=annotation.DrawingObjectCount;
+                if(++layerCount>4096||count>100000-objectCount)throw new InvalidDataException("Expanded annotation scene limit exceeded.");objectCount+=count;
+                if(count>1000000-sceneOccurrences)throw new InvalidDataException("Reader annotation scene occurrence budget exceeded before allocation.");sceneOccurrences+=count;
+                result.Add(new(page.PartPath,false,new(annotation.Id,LayerType.Foreground,null,annotation.DrawingObjects),GetResources(documentIndex),GetDocument(documentIndex).DefaultColorSpace,true));
             }
         return result.AsReadOnly();
     }

@@ -42,6 +42,9 @@ public abstract class AnnotationAppearance
     /// <summary>Source UTF16 units across all text codes, for aggregate admission budgets; not visible glyph count.</summary>
     public virtual int TextCharacterCount=>0;
     public abstract GraphicObject DrawingObject { get; }
+    public virtual int DrawingObjectCount=>1;
+    /// <summary>Ordered drawable leaves; single-object callers must not truncate collections.</summary>
+    public virtual IReadOnlyList<GraphicObject> DrawingObjects=>Array.AsReadOnly(new[]{DrawingObject});
     public abstract XElement ToXml();
     public abstract AnnotationAppearance WithLastModificationDate(DateOnly date);
     public abstract AnnotationAppearance ReframePage(OfdId id,OfdId graphicId,Box boundary,Box? viewport,bool appearanceVisible,AffineMatrix pageTransform);
