@@ -132,6 +132,7 @@ tests=tests.Concat(LegacyKernTests.Cases).ToArray();
 tests=tests.Concat(RleBmpTests.Cases).ToArray();
 tests=tests.Concat(VariationCmapTests.Cases).ToArray();
 tests=tests.Concat(VariationFlowTests.Cases).ToArray();
+tests=tests.Concat(TiffDocumentTests.Cases).ToArray();
 tests=tests.Concat(AnnotationContextTests.Cases).ToArray();
 tests=tests.Concat(CanvasRasterTests.Cases).ToArray();
 tests=tests.Concat(SvgContextTests.Cases).ToArray();

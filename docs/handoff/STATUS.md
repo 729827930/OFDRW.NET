@@ -1,6 +1,6 @@
 # 当前能力与明确缺口
 
-当前产品：217显式UVS段落流，`4fab2499bc26653db42b022013ddab902d48ec9f`，日期2026-11-05。
+当前产品：218完整多页TIFF扫描件导入，日期2026-11-05；准确提交见HANDOFF。
 14上游模块：0完整、9部分、5待做。570主Java源码映射：0完整、212部分、358待做。**这些不是功能数量或完成率**，不能据此估计“还差百分之几”。源码清单以固定上游完整清单为分母；未开始模块不能漏计。
 
 ## 仓库结构
@@ -36,7 +36,7 @@
 | sign / Partial | 签名声明/引用读取、明确SHA256或SM3的未认证摘要比较 | 密码学签名/验签、CMS/SES/信任链/时间/印章；始终NOT_VERIFIED |
 | gv / Pending | .NET已有自身0.1.0程序集配置 | 上游GlobalVar全局版本语义未等价；上游Maven/GlobalVar历史版本不一致，不混称 |
 | gm / Pending | Tool中的有限SM3摘要不代表本模块完成 | 完整SM2/SM3/SM4提供器、证书/ASN.1/SES接口及已知答案/互操作验收 |
-| converter / Partial | 可搜索PDF、静态SVG、原生预览、指定页序/导航、图像导入、图片快照、有限HTML | PDF输入转换、任意ICC/字体/绘制格式、完整HTML显示、PDF/UA与完整外观/交互保真；多项严格视觉差异未关 |
+| converter / Partial | 可搜索PDF、静态SVG、原生预览、指定页序/导航、图像导入（含显式多页TIFF页链）、图片快照、有限HTML | PDF输入转换、任意ICC/字体/绘制格式、完整HTML显示、PDF/UA与完整外观/交互保真；多项严格视觉差异未关 |
 | crypto / Pending | 无文档级加解密完整实现 | 文档保护/加解密、提供器与密码学封装；ZIP安全解析不等于加密能力 |
 | tool / Partial | unsigned页选择/复制/移动/删除/旋转/裁剪/叠加、对象编辑、替换、元数据/导航/附件等 | 通用复杂内容编辑、全部上下文/图引用保真与任意变换；带签/受限/歧义情况保持明确拒绝 |
 | graphics2d / Pending | .NET已有有界Canvas，不等于Java AWT模块 | 完整Graphics2D录制、字体测量、compositing、任意paint/stroke和平台行为 |
@@ -44,6 +44,8 @@
 
 “未实现”与“未验证”不同：上述缺口需要代码/设计；Windows/macOS、GUI/受限HTML显示、PDF/UA、广泛厂商互操作和远端CI状态等缺少实际验收证据，不能仅补文档便称支持。已有实现的严格比较失败另见 [KNOWN-ISSUES.md](KNOWN-ISSUES.md)。
 
-最新工作补齐显式Unicode异体字序列及SVG整TextCode单字形簇，见 [UNICODE-VARIATIONS.md](../UNICODE-VARIATIONS.md)。固定Java格式14为忽略，因此这是明确的.NET规范扩展。此前legacy kern和完整行BMP RLE保持；不提升任何模块为Complete。详见 [LEGACY-KERN.md](../LEGACY-KERN.md)、[BMP-RLE.md](../BMP-RLE.md)。原生/PDF/SVG共享图片解码，但“同后端控制通过”不证明各后端输出像素互相一致。
+此前216补齐显式Unicode异体字序列及SVG整TextCode单字形簇，见 [UNICODE-VARIATIONS.md](../UNICODE-VARIATIONS.md)。固定Java格式14为忽略，因此这是明确的.NET规范扩展。此前legacy kern和完整行BMP RLE保持；不提升任何模块为Complete。详见 [LEGACY-KERN.md](../LEGACY-KERN.md)、[BMP-RLE.md](../BMP-RLE.md)。原生/PDF/SVG共享图片解码，但“同后端控制通过”不证明各后端输出像素互相一致。
 
-最新217：[显式UVS段落流](../VARIATION-FLOW.md)通过1611全套、4专项、23发布检查；独立FontTools8行两页、49CLI、16PDF页及24同后端零差对照。按选中字形度量，基础字与选择符不拆行，原文保留；普通无选择符路径字节不变。复杂整形、富文本/表格UVS与完整Java布局仍待做。旧216/215/214独立参考结果继承，本轮未重跑；未改冷启动/平台/视觉失败判定。
+此前217：[显式UVS段落流](../VARIATION-FLOW.md)通过1611全套、4专项、23发布检查；独立FontTools8行两页、49CLI、16PDF页及24同后端零差对照。按选中字形度量，基础字与选择符不拆行，原文保留；普通无选择符路径字节不变。复杂整形、富文本/表格UVS与完整Java布局仍待做。旧216/215/214独立参考结果继承，本轮未重跑；未改冷启动/平台/视觉失败判定。
+
+最新218：[完整多页TIFF导入](../MULTIPAGE-TIFF.md)连接扫描件解码、OFD写出、PDF/SVG/原生预览和编辑合并。1616全套、5专项、23发布检查通过；Pillow12页、78CLI、40PDF页实际RGB流、42同后端零差。默认单页API不变，支持链中逐页已有条带codec和方向；SubIFDs、共享重叠数据、BigTIFF/tiles/ICC/alpha仍拒绝，非OCR或完整Java等价。旧独立视觉失败继承，本轮未重跑；不改变平台/冷启动/CI未知边界。

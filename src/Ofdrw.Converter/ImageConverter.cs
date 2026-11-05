@@ -22,12 +22,18 @@ public sealed record ImageConversionOptions(double PageWidth=210,double PageHeig
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool NormalizePng {get;init;}
     /// <summary>Explicitly permute JPEG pixels by a single EXIF IFD0 Orientation1..8. Non1 outputs PNG. Default false.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool ApplyJpegExifOrientation {get;init;}
+    /// <summary>Explicitly import every supported TIFF next-IFD page, in physical chain order. Default false.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool ExpandTiffPages {get;init;}
 }
 public sealed record ImagePlacement(int PageNumber,OfdId ResourceId,string Format,int PixelWidth,int PixelHeight,Box Boundary,string EncodedSHA256)
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? InputFormat {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? InputEncodedSHA256 {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? AppliedExifOrientation {get;init;}
+    /// <summary>Zero-based caller input index, reported for explicit expanded conversion.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? SourceInputIndex {get;init;}
+    /// <summary>One-based physical TIFF IFD order, not the optional zero-based PageNumber tag.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? TiffPageNumber {get;init;}
 }
 public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyList<ImagePlacement> Pages,long InputBytes,long InputPixels,long DecodeWork)
 {
@@ -36,10 +42,11 @@ public sealed record ImageConversionResult(OfdPackageBuilder Package,IReadOnlyLi
 
 /// <summary>Full decoding before output, original PNG/JPEG bytes by default and selected static BMP/GIF/TIFF to RGBA8 PNG.
 /// NormalizePng explicitly selects RGBA8 PNG resources; it is not color management or a reference-decoder repair.
-/// One centered image per page. Transcoded resources retain decoded pixels, not source encoding or metadata.
+/// One centered image per page. Explicit ExpandTiffPages imports the full supported TIFF page chain.
+/// Transcoded resources retain decoded pixels, not source encoding or metadata.
 /// Natural pixel/ppm extent only shrinks to fit both axes; explicit Width/Height must both fit.
 /// TIFF Orientation1..8 is normalized by its shared decoder. JPEG encoded orientation by default; explicit ApplyJpegExifOrientation only. No metadata-DPI, OCR or Java mutable API parity.</summary>
-public static class ImageConverter
+public static partial class ImageConverter
 {
     private sealed record Asset(byte[] InputBytes,byte[] Bytes,string Format,int Width,int Height,string StoredSHA256,string? InputFormat,int? AppliedOrientation);
     public static byte[] ReadInput(Stream source,int maxBytes=16*1024*1024)
@@ -52,6 +59,7 @@ public static class ImageConverter
         ArgumentNullException.ThrowIfNull(inputs);var o=options??new();var l=o.Limits??new();var n=inputs.Count;
         if(l.MaxImages is<1 or>64||l.MaxInputBytes is<1 or>32*1024*1024||l.MaxPixels is<1 or>16*1024*1024||l.MaxDecodeWork is<1 or>512L*1024*1024||l.MaxTranscodedBytes is<1 or>32*1024*1024||n<1||n>l.MaxImages)throw new ArgumentException("Invalid image conversion count/limits.");
         if(!double.IsFinite(o.PageWidth)||!double.IsFinite(o.PageHeight)||o.PageWidth is<1 or>5000||o.PageHeight is<1 or>5000||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.01 or>1000)throw new ArgumentException("Invalid image page geometry or PPM0.01..1000.");
+        if(o.ExpandTiffPages)return BuildExpandedTiffs(inputs,o,info);
         var assets=new Dictionary<string,Asset>(StringComparer.Ordinal);var plan=new List<(string Key,Box Box)>();long bytes=0,pixels=0,work=0,transcoded=0;
         using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);hash.AppendData(JsonSerializer.SerializeToUtf8Bytes(new{o.PageWidth,o.PageHeight,o.PixelsPerMillimeter}));
         if(o.NormalizePng)hash.AppendData("NormalizePng:RGBA8:v1"u8);

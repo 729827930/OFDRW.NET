@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "name": "mixed",
+      "pages": [
+        {
+          "png": "mixed-1.png",
+          "width": 96,
+          "height": 64,
+          "declaredPage": 2,
+          "codec": "raw",
+          "orientation": 1
+        },
+        {
+          "png": "mixed-2.png",
+          "width": 68,
+          "height": 104,
+          "declaredPage": 0,
+          "codec": "packbits",
+          "orientation": 6
+        },
+        {
+          "png": "mixed-3.png",
+          "width": 112,
+          "height": 72,
+          "declaredPage": 1,
+          "codec": "tiff_lzw",
+          "orientation": 1
+        }
+      ]
+    },
+    {
+      "name": "deflate",
+      "pages": [
+        {
+          "png": "deflate-1.png",
+          "width": 96,
+          "height": 64,
+          "declaredPage": 2,
+          "codec": "tiff_adobe_deflate",
+          "orientation": 1
+        },
+        {
+          "png": "deflate-2.png",
+          "width": 104,
+          "height": 68,
+          "declaredPage": 0,
+          "codec": "tiff_adobe_deflate",
+          "orientation": 1
+        },
+        {
+          "png": "deflate-3.png",
+          "width": 112,
+          "height": 72,
+          "declaredPage": 1,
+          "codec": "tiff_adobe_deflate",
+          "orientation": 1
+        }
+      ]
+    },
+    {
+      "name": "fax",
+      "pages": [
+        {
+          "png": "fax-1.png",
+          "width": 96,
+          "height": 64,
+          "declaredPage": 2,
+          "codec": "group4",
+          "orientation": 1
+        },
+        {
+          "png": "fax-2.png",
+          "width": 104,
+          "height": 68,
+          "declaredPage": 0,
+          "codec": "group4",
+          "orientation": 1
+        },
+        {
+          "png": "fax-3.png",
+          "width": 112,
+          "height": 72,
+          "declaredPage": 1,
+          "codec": "group4",
+          "orientation": 1
+        }
+      ]
+    },
+    {
+      "name": "big-endian",
+      "pages": [
+        {
+          "png": "big-endian-1.png",
+          "width": 96,
+          "height": 64,
+          "declaredPage": 2,
+          "codec": "raw",
+          "orientation": 1
+        },
+        {
+          "png": "big-endian-2.png",
+          "width": 104,
+          "height": 68,
+          "declaredPage": 0,
+          "codec": "raw",
+          "orientation": 1
+        },
+        {
+          "png": "big-endian-3.png",
+          "width": 112,
+          "height": 72,
+          "declaredPage": 1,
+          "codec": "raw",
+          "orientation": 1
+        }
+      ]
+    }
+  ]
+}

@@ -101,3 +101,14 @@ python3 scripts/acceptance_variation_flow.py \
 ```
 
 记录环境下exit0，检查FontTools度量、中文两页、原文、旋转合并和同后端像素。该脚本不调用SDK、不绑定旧CLI Home路径；需要已有可用发布文件及显式禁证书生成。原环境通过不代替冷构建。
+
+多页扫描件的独立验收使用同一构建产物和参数：
+
+```bash
+python3 scripts/acceptance_tiff_documents.py \
+  --published "$PWD/artifacts/acceptance-new/published" \
+  --assets "$PWD/artifacts/acceptance-new/assets" \
+  --work-dir "$PWD/artifacts/tiff-documents-probe-new" --dotnet-root "$DOTNET_ROOT"
+```
+
+本轮记录组合exit0；Pillow/libTIFF、pypdf、RSVG和Poppler仅用于独立检查，产品不依赖它们。不因此改判历史Pillow/HarfBuzz失败或冷启动阻塞。

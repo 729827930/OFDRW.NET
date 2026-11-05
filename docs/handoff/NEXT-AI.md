@@ -27,3 +27,5 @@
 216已完成显式cmap14 UVS（GetGlyphId双参数/ShapeSimpleHorizontal/AddShapedText），SVG整TextCode单字形簇缺Delta的误拒绝已修复；216的8组独立对照保留，不为重复成功结果再开一轮。
 
 217已补齐显式AddVariationParagraph及layout-text --unicode-variations，使用选中字形度量和不可拆簇换行。下一轮先核对真实文档及14模块缺口，避免只重复拓展相近字体探针；富文本/表格UVS、复杂整形及其他核心模块仍是候选，不把此有界功能扩称普通全自动整形。
+
+218已补齐扫描件的完整多页TIFF显式导入（--expand-tiff-pages），覆盖现有解码、转换、旋转复制合并的闭环。下一轮优先核对其他高影响模块缺口或真实输入，不重复相同12页codec对照。页链不等于SubIFD/缩略图/BigTIFF/任意TIFF支持；仍无PDF输入转换、完整复杂字体和密码学签章。
