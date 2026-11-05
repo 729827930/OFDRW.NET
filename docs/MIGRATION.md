@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment195: bounded Gray16/RGB16 PNG input
+
+共享解码器支持16位灰度/真彩及Adam7，原16位色键先比较再取高字节RGB8。连续16位Alpha仍拒绝；原raw/decoded数组上限和旧低位深路径保持。全套1485/0、专项7/0；8个FFmpeg原始16位参考和9组同后端控制通过，Pillow表面6项零差失败及probe exit1保留。见[PNG16.md](PNG16.md)，不宣称完整16位输出或全视觉通过。
+
 ## Increment194: explicit legacy Chinese ZIP names
 
 新增GBK未标记文件名读取与受保护UTF8重包完整流程，EFS始终UTF8；中央/局部名称一致性、路径碰撞、7075拒绝和原载荷预算保留。真实中文模板/字体/图片/附件、Python独立ZIP、编辑页序合并与Native/Cairo控制通过；默认API/JSON保持。旧失败、签名和平台未验边界不变。见[LEGACY-ZIP-NAMES.md](LEGACY-ZIP-NAMES.md)。

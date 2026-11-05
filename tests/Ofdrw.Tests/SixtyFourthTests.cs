@@ -78,7 +78,9 @@ internal static class SixtyFourthTests
         var valid=Make(3,2,3,1,[0,1,2],Palette,[0]);
         Throws(()=>Png.Decode(Make(3,1,1,1,[0],Palette)));Throws(()=>Png.Decode(Make(3,2,1,1,[3],Palette)));Throws(()=>Png.Decode(Make(3,2,1,1,[0])));Throws(()=>Png.Decode(Make(0,1,1,1,[0],Palette)));Throws(()=>Png.Decode(Make(3,2,1,1,[0],Palette,[0,1,2,3])));
         var list=Chunks(valid);(list[1],list[2])=(list[2],list[1]);Throws(()=>Png.Decode(Encode(list)));list=Chunks(valid);list.Insert(3,("PLTE",Palette));Throws(()=>Png.Decode(Encode(list)));
-        foreach(var(type,depth)in new[]{(0,16),(3,16),(2,4),(4,2),(6,1)})Throws(()=>Png.Decode(Make(type,depth,1,1,new int[type==2?3:type==4?2:type==6?4:1],type==3?Palette:null)));
+        // Original valid Gray16 black fixture is now supported; retain it with an exact pixel assertion.
+        Exact(new byte[]{0,0,0,255},Png.Decode(Make(0,16,1,1,[0])).Rgba);
+        foreach(var(type,depth)in new[]{(3,16),(2,4),(4,2),(6,1)})Throws(()=>Png.Decode(Make(type,depth,1,1,new int[type==2?3:type==4?2:type==6?4:1],type==3?Palette:null)));
         var corrupt=valid.ToArray();corrupt[^1]^=1;Throws(()=>Png.Decode(corrupt));Throws(()=>Png.Decode(valid[..^1]));
         list=Chunks(valid);var idat=list.FindIndex(x=>x.Item1=="IDAT");list[idat]=("IDAT",[0,0,0]);Throws(()=>Png.Decode(Encode(list)));list=Chunks(valid);list[0].Item2[12]=1;Throws(()=>Png.Decode(Encode(list)));
     }

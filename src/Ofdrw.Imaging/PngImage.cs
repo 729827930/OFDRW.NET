@@ -3,7 +3,7 @@ using System.IO.Compression;
 
 namespace Ofdrw.Imaging;
 
-/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed and 8-bit RGB/RGBA/gray-alpha; no color management.</summary>
+/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed,8-bit RGB/RGBA/gray-alpha and16-bit Gray/RGB reduced by high byte; no color management.</summary>
 public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
 {
     public static PngImage Decode(ReadOnlySpan<byte> bytes,int maxPixels=4*1024*1024)
@@ -25,7 +25,7 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
                     var w=BinaryPrimitives.ReadUInt32BigEndian(data);var h=BinaryPrimitives.ReadUInt32BigEndian(data[4..]);if(w==0||h==0||w>4*1024*1024||h>4*1024*1024||(long)w*h>maxPixels)throw new InvalidDataException("PNG pixel limit exceeded.");width=(int)w;height=(int)h;type=data[9];
                     depth=data[8];interlace=data[12];if(data[10]!=0||data[11]!=0||interlace>1)throw new NotSupportedException("PNG requires standard compression/filter and interlace0 or Adam7.");
                     channels=type switch{0=>1,2=>3,3=>1,4=>2,6=>4,_=>throw new NotSupportedException("Unsupported PNG color type.")};
-                    if(type is 0 or 3 ? depth is not(1 or 2 or 4 or 8) : depth!=8)throw new NotSupportedException("PNG sample depth is unsupported for this color type.");break;
+                    if(type==0?depth is not(1 or 2 or 4 or 8 or 16):type==3?depth is not(1 or 2 or 4 or 8):type==2?depth is not(8 or 16):depth!=8)throw new NotSupportedException("PNG sample depth is unsupported for this color type.");break;
                 case "PLTE":if(palette!=null||transparency!=null||dataStarted||type is 0 or 4||length==0||length%3!=0||length>768||type==3&&length/3>1<<depth)throw new InvalidDataException("Invalid PNG palette.");palette=data.ToArray();break;
                 case "tRNS":
                     if(transparency!=null||dataStarted||type is 4 or 6||type==3&&palette==null)throw new InvalidDataException("Invalid PNG transparency order/type.");
@@ -43,7 +43,7 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
         if(type==3 && (palette==null||transparency?.Length>palette.Length/3))throw new InvalidDataException("Invalid PNG indexed palette/transparency.");
         if(transparency!=null && (type==0?transparency.Length!=2:type==2?transparency.Length!=6:type!=3))throw new InvalidDataException("Invalid PNG tRNS.");
         if(interlace==1)return DecodeAdam7(compressed,width,height,channels,depth,type,palette,transparency);
-        var stride=checked((int)(((long)width*channels*depth+7)/8));var filterBytes=Math.Max(1,(channels*depth+7)/8);var raw=new byte[checked((stride+1)*height)];compressed.Position=0;
+        var stride=checked((int)(((long)width*channels*depth+7)/8));var filterBytes=Math.Max(1,(channels*depth+7)/8);if(depth==16)AdmitWideScanlines((long)(stride+1)*height,(long)stride*height);var raw=new byte[checked((stride+1)*height)];compressed.Position=0;
         using(var z=new ZLibStream(compressed,CompressionMode.Decompress,true)){z.ReadExactly(raw);if(z.ReadByte()!=-1)throw new InvalidDataException("PNG decompressed byte limit exceeded.");}
         var decoded=new byte[stride*height];
         for(var y=0;y<height;y++)
@@ -58,7 +58,9 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
         var rgba=new byte[width*height*4];
         for(var i=0;i<width*height;i++)
         {
-            var s=i*channels;var d=i*4;var mask=(1<<depth)-1;var sample=depth==8?decoded[s]:(decoded[(i/width)*stride+((i%width)*depth/8)]>>(8-depth-((i%width)*depth&7)))&mask;byte r,g,b,a=255;
+            var s=i*channels;var d=i*4;
+            if(depth==16){WidePixel(decoded.AsSpan(s*2,channels*2),type,transparency,rgba.AsSpan(d,4));continue;}
+            var mask=(1<<depth)-1;var sample=depth==8?decoded[s]:(decoded[(i/width)*stride+((i%width)*depth/8)]>>(8-depth-((i%width)*depth&7)))&mask;byte r,g,b,a=255;
             if(type==3){var index=sample;if(index>=palette!.Length/3)throw new InvalidDataException("PNG palette index out of range.");r=palette[index*3];g=palette[index*3+1];b=palette[index*3+2];if(transparency!=null&&index<transparency.Length)a=transparency[index];}
             else if(type is 0 or 4){r=g=b=(byte)(sample*255/mask);if(type==4)a=decoded[s+1];else if(transparency!=null&&(BinaryPrimitives.ReadUInt16BigEndian(transparency)&mask)==sample)a=0;}
             else{r=decoded[s];g=decoded[s+1];b=decoded[s+2];if(type==6)a=decoded[s+3];else if(transparency!=null&&(BinaryPrimitives.ReadUInt16BigEndian(transparency)&255)==r&&(BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(2))&255)==g&&(BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(4))&255)==b)a=0;}

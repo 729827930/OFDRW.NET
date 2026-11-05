@@ -1,0 +1,171 @@
+{
+  "pillowVersion": "12.3.0",
+  "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "rawReferences": [
+    {
+      "label": "png16-0-0-0",
+      "rawRGBA64Sha256": "f384156f9f37fe796edf5f2bd8b566adf2a958d7d4b8db9c3f777178e466f5d0",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": false,
+      "grayRawPillowAlsoMatched": true
+    },
+    {
+      "label": "png16-0-0-1",
+      "rawRGBA64Sha256": "131b6ed2f0cd17e801b6cff0c9bbd7d27f630a486da6b3a0610d92f246c37425",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": true,
+      "grayRawPillowAlsoMatched": true
+    },
+    {
+      "label": "png16-0-1-0",
+      "rawRGBA64Sha256": "f384156f9f37fe796edf5f2bd8b566adf2a958d7d4b8db9c3f777178e466f5d0",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": false,
+      "grayRawPillowAlsoMatched": true
+    },
+    {
+      "label": "png16-0-1-1",
+      "rawRGBA64Sha256": "131b6ed2f0cd17e801b6cff0c9bbd7d27f630a486da6b3a0610d92f246c37425",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": true,
+      "grayRawPillowAlsoMatched": true
+    },
+    {
+      "label": "png16-2-0-0",
+      "rawRGBA64Sha256": "2204560ce606c133fa0b58789e1cba115d07da34bf937ff67b192398988ba6ff",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": false,
+      "grayRawPillowAlsoMatched": false
+    },
+    {
+      "label": "png16-2-0-1",
+      "rawRGBA64Sha256": "e9f3730bc03902b995fc1464b8856ad37c29bb8486db6d578c0fd3346ab27031",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": true,
+      "grayRawPillowAlsoMatched": false
+    },
+    {
+      "label": "png16-2-1-0",
+      "rawRGBA64Sha256": "2204560ce606c133fa0b58789e1cba115d07da34bf937ff67b192398988ba6ff",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": false,
+      "grayRawPillowAlsoMatched": false
+    },
+    {
+      "label": "png16-2-1-1",
+      "rawRGBA64Sha256": "e9f3730bc03902b995fc1464b8856ad37c29bb8486db6d578c0fd3346ab27031",
+      "exactHighByteRGBA8": true,
+      "fullWordTrns": true,
+      "grayRawPillowAlsoMatched": false
+    }
+  ],
+  "pairs": [
+    {
+      "label": "original Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "original Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "original RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "cropped Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "cropped Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "cropped RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pillowSurfaceObservations": [
+    {
+      "label": "png16-0-0-0 Pillow convertRGBA",
+      "differentChannels": 174,
+      "maxChannelError": 241,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-0-0-1 Pillow convertRGBA",
+      "differentChannels": 186,
+      "maxChannelError": 255,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-0-1-0 Pillow convertRGBA",
+      "differentChannels": 174,
+      "maxChannelError": 241,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-0-1-1 Pillow convertRGBA",
+      "differentChannels": 186,
+      "maxChannelError": 255,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-2-0-0 Pillow convertRGBA",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-2-0-1 Pillow convertRGBA",
+      "differentChannels": 12,
+      "maxChannelError": 255,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-2-1-0 Pillow convertRGBA",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "png16-2-1-1 Pillow convertRGBA",
+      "differentChannels": 12,
+      "maxChannelError": 255,
+      "tolerance": 0
+    }
+  ],
+  "functionalPassed": true,
+  "strictPillowSurfacePassed": false,
+  "scope": "Gray16/RGB16 network-order samples, original16-bit tRNS match then declared upper-byte RGB8 display policy, no continuous16-bit alpha/profile/gamma/APNG. FFmpeg raw16 and gray Pillow raw words independently exact; ordinary Pillow8 surface is a separate zero gate retained even when its16-bit conversion differs. No whole-library visual/platform/API/crypto parity."
+}

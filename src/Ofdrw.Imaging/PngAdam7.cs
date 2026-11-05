@@ -18,11 +18,12 @@ public sealed partial record PngImage
             var stride=checked((int)(((long)w*channels*depth+7)/8));passes[pass]=(w,h,stride);
             checked{pixels+=(long)w*h;decodedBytes+=(long)stride*h;rawBytes+=(long)(stride+1)*h;}
         }
-        // Each pixel occurs once. Row rounding is bounded by one byte per sample,
+        // Each pixel occurs once. Packed-row rounding is bounded by the stored bytes per sample,
         // and each nonempty row owns at least one pixel. Even all pass buffers held
         // simultaneously stay inside the original PNG raw+decoded+RGBA envelope.
         var total=(long)width*height;
-        if(pixels!=total||decodedBytes>total*channels||rawBytes>total*(channels+1))throw new InvalidDataException("PNG Adam7 scanline admission disagrees with pixel bound.");
+        if(pixels!=total||decodedBytes>total*channels*(depth==16?2:1)||rawBytes>total*(channels*(depth==16?2:1)+1))throw new InvalidDataException("PNG Adam7 scanline admission disagrees with pixel bound.");
+        if(depth==16)AdmitWideScanlines(rawBytes,decodedBytes);
         var raw=new byte[checked((int)rawBytes)];compressed.Position=0;
         using(var z=new ZLibStream(compressed,CompressionMode.Decompress,true))
         {z.ReadExactly(raw);if(z.ReadByte()!=-1)throw new InvalidDataException("PNG decompressed byte limit exceeded.");}
@@ -43,6 +44,8 @@ public sealed partial record PngImage
                 var row=decoded.AsSpan(y*stride,stride);
                 for(var x=0;x<w;x++)
                 {
+                    var wideDestination=((p.Y+y*p.Dy)*width+p.X+x*p.Dx)*4;
+                    if(depth==16){WidePixel(row.Slice(x*channels*2,channels*2),type,transparency,rgba.AsSpan(wideDestination,4));continue;}
                     var sample=depth==8?row[x*channels]:(row[x*depth/8]>>(8-depth-(x*depth&7)))&((1<<depth)-1);
                     var s=x*channels;byte r,g,b,a=255;var mask=(1<<depth)-1;
                     if(type==3){if(sample>=palette!.Length/3)throw new InvalidDataException("PNG palette index out of range.");r=palette[sample*3];g=palette[sample*3+1];b=palette[sample*3+2];if(transparency!=null&&sample<transparency.Length)a=transparency[sample];}
