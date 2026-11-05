@@ -9,12 +9,13 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能是多文档PDF的显式书签命名空间，产品提交 `1c134a73df87ec605a6d8c2f168f2a82923f669c`；[223完成记录](docs/verification/increment-223-completion.json)已保存。以 `git rev-parse HEAD` 核实当前版本；冷启动结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能是224画布四向文字及字距；[范围](docs/CANVAS-TEXT-DIRECTIONS.md)、[验证](docs/verification/increment-224-canvas-directions.json)已保存。以 `git rev-parse HEAD` 核实当前版本；冷启动结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1644通过、0失败**；本轮6项专项、23项普通发布检查通过。
-- 本轮多文档PDF导航：同名书签显式按源文档命名，目录标题及来源跳转保留，默认冲突仍拒绝。6专项、18真实CLI、35PDF页和19同Cairo后端零差通过。[范围](docs/PDF-SCOPED-NAVIGATION.md)、[证据](docs/verification/increment-223-pdf-scoped-navigation.json)、[中文样例](samples/documents/pdf-scoped-navigation/README.md)。不是完整Java/PDF交互等价。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1649通过、0失败**；本轮5项专项、23项普通发布检查通过。
+- 本轮画布方向：16种阅读/字形方向组合、阅读轴对齐及相邻字距；80组固定Java测量一致、32中文对象FontTools/Java位置一致、9PDF页及14同后端零差通过。[样例](samples/documents/canvas-directions/README.md)。非竖排GSUB、BiDi或复杂整形，旧水平样例字节保留。
+- 继承223多文档PDF导航（独立参考本轮未重跑）：同名书签显式按源文档命名，目录标题及来源跳转保留，默认冲突仍拒绝。6专项、18真实CLI、35PDF页和19同Cairo后端零差通过。[范围](docs/PDF-SCOPED-NAVIGATION.md)、[证据](docs/verification/increment-223-pdf-scoped-navigation.json)、[中文样例](samples/documents/pdf-scoped-navigation/README.md)。不是完整Java/PDF交互等价。
 - 继承222活XML缓存（独立参考本轮未重跑）：同路径对象身份、未变部件原字节保留、单部件/整批刷新、源替换冲突和Dispose丢弃待提交变更。6专项、25真实CLI、14PDF页及16同后端零差通过。[范围](docs/LIVE-XML-CACHE.md)、[证据](docs/verification/increment-222-xml-cache.json)、[中文样例](samples/documents/xml-cache/README.md)。只刷新草稿内存，不自动修复OFD引用或排版。
 - 继承221书签命名空间合并（独立参考本轮未重跑）：同名书签/目录/页内链接按来源保持跳转，可显式与附件命名空间组合。5专项、23真实CLI、16PDF页导航及12同后端零差通过。[范围](docs/BOOKMARK-MERGE.md)、[证据](docs/verification/increment-221-bookmark-merge.json)、[中文样例](samples/documents/bookmark-merge/README.md)。
 - 继承220异体字富文本（独立参考本轮未重跑）：显式 `FlowSpan.UnicodeVariations` 覆盖普通/盒式/定位富文本及表格 spans/content，保留字形、原文、样式、字距和分页。6专项、97CLI调用、FontTools5行/2页独立布局、150对象236簇、42PDF页及63同后端零差通过。[范围](docs/RICH-VARIATIONS.md)、[验证](docs/verification/increment-220-rich-variations.json)、[中文样例](samples/documents/rich-variations/README.md)。不支持跨span选择符、GSUB/GPOS或复杂整形。

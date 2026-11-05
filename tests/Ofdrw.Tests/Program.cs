@@ -72,6 +72,7 @@ tests=tests.Concat(CanvasTextTests.Cases).ToArray();
 tests=tests.Concat(PdfGlyphIsolationTests.Cases).ToArray();
 tests=tests.Concat(PdfRedundantClipTests.Cases).ToArray();
 tests=tests.Concat(CanvasTextAlignmentTests.Cases).ToArray();
+tests=tests.Concat(CanvasDirectionTests.Cases).ToArray();
 tests=tests.Concat(PngAdam7Tests.Cases).ToArray();
 tests=tests.Concat(PngNormalizationTests.Cases).ToArray();
 tests=tests.Concat(PositionedUnderlineTests.Cases).ToArray();

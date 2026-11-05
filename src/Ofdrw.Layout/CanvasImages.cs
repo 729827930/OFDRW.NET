@@ -147,7 +147,7 @@ public sealed partial class VectorCanvas
                 {
                     var p=textPaints[entry.Index];
                     if(!fontIds.TryGetValue(p.Font,out var id)){id=block.RegisterEmbeddedFont(p.Font.Name,p.Font.Bytes);fontIds.Add(p.Font,id);}
-                    block.AddPositionedText(p.Value,p.Boundary,id,p.Size,p.Origin,p.DeltaX,p.DeltaY,style:p.Style);
+                    block.AddPositionedText(p.Value,p.Boundary,id,p.Size,p.Origin,p.DeltaX,p.DeltaY,readDirection:p.ReadDirection,charDirection:p.CharDirection,style:p.Style);
                 }
                 else{var p=paints[entry.Index];block.AddPath(p.Path,p.Boundary,p.Stroke,p.Fill,p.StrokeColor,p.FillColor,p.Style,p.EvenOdd);}
         });return this;

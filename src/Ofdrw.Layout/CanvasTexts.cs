@@ -37,18 +37,20 @@ public sealed class CanvasTextPaint
     public CanvasFontAsset Font {get;}
     public double Size {get;}
     public Point Origin {get;}
-    /// <summary>Sum of horizontal font advances, including the final glyph; not visible ink bounds.</summary>
+    /// <summary>Positive extent along the reading axis, including inter-character spacing; not visible ink bounds.</summary>
     public double Advance {get;}
+    public int ReadDirection {get;}
+    public int CharDirection {get;}
     public Box Boundary {get;}
     public GraphicStyle Style {get;}
     public IReadOnlyList<double> DeltaX {get;}
     public IReadOnlyList<double> DeltaY {get;}
     internal readonly PathData? ClipPath;
     internal CanvasTextPaint(string value,CanvasFontAsset font,double size,Point origin,double advance,
-        Box boundary,GraphicStyle style,double[] dx,PathData? clip)
+        Box boundary,GraphicStyle style,double[] dx,double[] dy,int readDirection,int charDirection,PathData? clip)
     {
         Value=value;Font=font;Size=size;Origin=origin;Advance=advance;Boundary=boundary;Style=style;
-        DeltaX=Array.AsReadOnly(dx);DeltaY=Array.AsReadOnly(new double[dx.Length]);ClipPath=clip;
+        DeltaX=Array.AsReadOnly(dx);DeltaY=Array.AsReadOnly(dy);ReadDirection=readDirection;CharDirection=charDirection;ClipPath=clip;
     }
 }
 
@@ -61,10 +63,24 @@ public sealed partial class VectorCanvas
     private long textFontBytes,textWork;
     public CanvasTextUsage TextUsage=>new(textAttempts,textPaints.Count,textInput,textScalars,textFonts.Count,textFontBytes,textWork);
     public CanvasTextAlignment TextAlignment=>state.TextAlignment;
-    /// <summary>Anchor horizontal advance at x: Start/Left0, Center-width/2, End/Right-width.
-    /// Captured by Save/Restore; applied in local space before the current CTM. Baseline y is unchanged.</summary>
+    /// <summary>Anchor extent along the reading axis: Start/Left0, Center-half extent, End/Right-full extent,
+    /// with sign reversed for reading180/270. Captured by Save/Restore; applied locally before CTM.</summary>
     public VectorCanvas SetTextAlign(CanvasTextAlignment value)
     {Begin();if(!Enum.IsDefined(value))throw new ArgumentOutOfRangeException(nameof(value));state.TextAlignment=value;return this;}
+    public int TextReadDirection=>state.ReadDirection;
+    public int TextCharDirection=>state.CharDirection;
+    public double TextLetterSpacing=>state.LetterSpacing;
+    /// <summary>Reading and glyph directions in clockwise quarter turns; no BiDi or vertical substitutions.</summary>
+    public VectorCanvas SetTextDirection(int readDirection,int charDirection=0)
+    {
+        Begin();
+        if(readDirection is not(0 or 90 or 180 or 270))throw new ArgumentOutOfRangeException(nameof(readDirection));
+        if(charDirection is not(0 or 90 or 180 or 270))throw new ArgumentOutOfRangeException(nameof(charDirection));
+        state.ReadDirection=readDirection;state.CharDirection=charDirection;return this;
+    }
+    /// <summary>Millimetres between scalars. Like upstream FontSetting, finite negative values clamp to zero.</summary>
+    public VectorCanvas SetTextLetterSpacing(double value)
+    {Begin();Coordinate(value);state.LetterSpacing=Math.Max(0,value);return this;}
     /// <summary>Explicit fourth argument preserves the old three-argument image-limit constructor,
     /// including its null-call source compatibility.</summary>
     public VectorCanvas(Box viewport,VectorCanvasLimits? limits,CanvasImageLimits imageLimits,CanvasTextLimits textLimits):this(viewport,limits,imageLimits)
@@ -76,9 +92,9 @@ public sealed partial class VectorCanvas
     }
     private void TextCharge(long count)
     {if(count<0||count>textLimits.MaxWork-textWork)throw new InvalidDataException("Canvas text work budget exceeded.");textWork+=count;}
-    /// <summary>Horizontal unshaped printable Latin/Han at an explicit baseline and current advance alignment.
+    /// <summary>Unshaped printable Latin/Han at an explicit baseline and current advance alignment.
     /// Font advances are measured, with no kerning, ligatures, wrapping, maximum-width scaling,
-    /// vertical directions or synthesized face. Capture current Fill/Alpha/CTM/Clip; leave path
+    /// vertical glyph substitutions or synthesized face. Capture current Fill/Alpha/CTM/Clip; leave path
     /// construction unchanged. All Java-trim-empty text is a charged no-op.</summary>
     public VectorCanvas FillText(string text,CanvasFontAsset font,double size,double x,double y)
     {
@@ -94,6 +110,7 @@ public sealed partial class VectorCanvas
         var newFont=!textFonts.Contains(font);
         if(newFont&&(textFonts.Count>=textLimits.MaxFonts||font.ByteLength>textLimits.MaxStoredFontBytes-textFontBytes))throw new InvalidDataException("Canvas distinct font storage budget exceeded.");
         var remaining=text.AsSpan();var advances=new List<double>();var width=0d;var pen=x;
+        var directed=state.ReadDirection!=0||state.CharDirection!=0||state.LetterSpacing!=0;
         var shifted=state.TextAlignment is CanvasTextAlignment.Center or CanvasTextAlignment.End or CanvasTextAlignment.Right;
         while(!remaining.IsEmpty)
         {
@@ -106,11 +123,11 @@ public sealed partial class VectorCanvas
             if(textScalars>=textLimits.MaxScalars)throw new InvalidDataException("Canvas text scalar budget exceeded.");textScalars++;
             var glyph=font.Metrics.GetGlyphId(cp);if(glyph==0)throw new NotSupportedException($"Canvas font has no glyph for U+{cp:X}.");
             var advance=font.Metrics.GetGlyphMetrics(glyph).AdvanceWidth/(double)font.Metrics.UnitsPerEm*size;
-            if(!shifted){Coordinate(pen);var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);}
-            width+=advance;pen+=advance;Coordinate(width);if(!shifted)Coordinate(pen);advances.Add(advance);
+            if(!shifted&&!directed){Coordinate(pen);var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);}
+            width+=advance;pen+=advance;Coordinate(width);if(!shifted&&!directed)Coordinate(pen);advances.Add(advance);
         }
         var originX=x;
-        if(shifted)
+        if(shifted&&!directed)
         {
             // Width includes the final glyph advance. Never shift a world-space point or
             // estimate alignment from a glyph/ink bounding box. Precharge this extra pass.
@@ -120,10 +137,46 @@ public sealed partial class VectorCanvas
             foreach(var advance in advances)
             {var transformed=state.Transform.Transform(new(pen,y));Coordinate(transformed.X);Coordinate(transformed.Y);pen+=advance;Coordinate(pen);}
         }
+        var originY=y;var dx=advances.Take(advances.Count-1).ToArray();var dy=new double[dx.Length];
+        if(directed)
+        {
+            TextCharge(2L*advances.Count+1);
+            var read=state.ReadDirection;var character=state.CharDirection;
+            var vertical=read is 90 or 270;var negative=read is 180 or 270;
+            var widths=(read%180)==(character%180);
+            var following=widths&&read!=character;
+            var offsets=new double[dx.Length];
+            for(var i=0;i<offsets.Length;i++)offsets[i]=(negative?-1:1)*((widths?advances[i+(following?1:0)]:size)+state.LetterSpacing);
+            width=offsets.Sum(Math.Abs)+(widths?advances[following?0:advances.Count-1]:size);
+            // Fixed upstream TextMeasureTool first-character baseline correction.
+            var first=advances[0];var ox=0d;var oy=0d;
+            switch((read,character))
+            {
+                case (0,180):ox=first;oy=-size;break;
+                case (0,90):oy=-size;break;case (0,270):ox=size;break;
+                case (180,0):ox=-first;break;case (180,180):oy=-size;break;
+                case (180,90):ox=-size;oy=-size;break;
+                case (90,0):oy=size;break;case (90,180):ox=size;break;
+                case (90,270):ox=size;oy=first;break;
+                case (270,180):ox=size;oy=-size;break;
+                case (270,90):oy=-first;break;case (270,270):ox=size;break;
+            }
+            var shift=state.TextAlignment is CanvasTextAlignment.End or CanvasTextAlignment.Right?-width:
+                state.TextAlignment==CanvasTextAlignment.Center?-width/2:0;
+            if(negative)shift=-shift;
+            originX=x+ox+(vertical?0:shift);originY=y+oy+(vertical?shift:0);
+            dx=vertical?new double[offsets.Length]:offsets;dy=vertical?offsets:new double[offsets.Length];
+            var px=originX;var py=originY;Coordinate(width);
+            for(var i=0;i<advances.Count;i++)
+            {
+                Coordinate(px);Coordinate(py);var q=state.Transform.Transform(new(px,py));Coordinate(q.X);Coordinate(q.Y);
+                if(i<dx.Length){px+=dx[i];py+=dy[i];}
+            }
+        }
         Charge(2L*clips+1);TextCharge(advances.Count);
         var style=new GraphicStyle(Transform:state.Transform,LineWidth:0,Alpha:state.Alpha,Clips:state.Clip,
             FillColor:new OfdColor([state.Fill.Red,state.Fill.Green,state.Fill.Blue],alpha:state.Fill.Alpha));
-        var paint=new CanvasTextPaint(text,font,size,new(originX,y),width,viewport,style,advances.Take(advances.Count-1).ToArray(),state.ClipPath);
+        var paint=new CanvasTextPaint(text,font,size,new(originX,originY),width,viewport,style,dx,dy,state.ReadDirection,state.CharDirection,state.ClipPath);
         drawingOrder.Add((PaintKind.Text,textPaints.Count));textPaints.Add(paint);storedCommands+=clips;
         if(newFont){textFonts.Add(font);textFontBytes+=font.ByteLength;}return this;
     }
@@ -135,7 +188,7 @@ public sealed partial class VectorCanvas
             long characters=1536+text.Value.Length*6L;var m=text.Style.Transform!.Value;
             foreach(var n in new[]{viewport.X,viewport.Y,viewport.Width,viewport.Height,m.A,m.B,m.C,m.D,m.E,m.F,text.Size,text.Origin.X,text.Origin.Y})ReserveNumberSpelling(n,ref characters);
             foreach(var n in text.DeltaX)ReserveNumberSpelling(n,ref characters);
-            characters+=2L*text.DeltaY.Count;
+            foreach(var n in text.DeltaY)ReserveNumberSpelling(n,ref characters);
             if(text.ClipPath is{}clip){characters+=512;ReservePathSpelling(clip,ref characters);}
             Charge(8*characters);TextCharge(text.Value.Length+text.DeltaX.Count);
             // Writer parses one owned copy and stores a second binary copy.

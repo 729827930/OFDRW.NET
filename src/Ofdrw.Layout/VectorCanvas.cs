@@ -22,7 +22,7 @@ public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool
 /// Fill/Stroke retain it. This is not HTML Canvas path semantics or the full Java API.
 /// Every paint has the fixed viewport Boundary; content/stroke outside it is clipped.
 /// Clip captures a filled NonZero M/L/Q/B/C path in canvas coordinates and replaces the
-/// previous clip. PNG images and explicit-font horizontal text have separate bounded APIs;
+/// previous clip. PNG images and explicit-font cardinal-direction text have separate bounded APIs;
 /// no automatic font fallback, complex shaping, arc clips, gradients, patterns or hairlines.</summary>
 public sealed partial class VectorCanvas
 {
@@ -37,13 +37,15 @@ public sealed partial class VectorCanvas
         internal CanvasLineCap Cap=CanvasLineCap.Butt;
         internal CanvasLineJoin Join=CanvasLineJoin.Miter;
         internal CanvasTextAlignment TextAlignment=CanvasTextAlignment.Start;
+        internal int ReadDirection,CharDirection;
+        internal double LetterSpacing;
         internal double MiterLimit=3.528,DashOffset;
         internal IReadOnlyList<double> Dash=Array.Empty<double>();
         internal PathData? ClipPath;
         internal ClipSet? Clip;
         // Both clip values are immutable; path under construction needs a copy.
         internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip,
-            Cap=Cap,Join=Join,TextAlignment=TextAlignment,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
+            Cap=Cap,Join=Join,TextAlignment=TextAlignment,ReadDirection=ReadDirection,CharDirection=CharDirection,LetterSpacing=LetterSpacing,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
     }
     private readonly Box viewport;
     private readonly VectorCanvasLimits limits;

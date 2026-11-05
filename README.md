@@ -1,3 +1,5 @@
+最新224：画布四向文字与字距，见[交接入口](HANDOFF.md)及[范围](docs/CANVAS-TEXT-DIRECTIONS.md)。历史统计不代表当前完整度。
+
 # OFDRW.NET
 
 最新220：[异体字富文本与表格](docs/RICH-VARIATIONS.md)补齐显式cmap14在样式化中文表单中的传递，默认与复杂整形拒绝边界保持。实际当前验收以交接入口为准。

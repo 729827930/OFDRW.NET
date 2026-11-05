@@ -1,3 +1,5 @@
+最新224：Canvas四向文字及字距，见[交接入口](../HANDOFF.md)和[实际范围](CANVAS-TEXT-DIRECTIONS.md)。历史统计不代表完整度。
+
 # Current migration status
 
 最新220：[异体字富文本与表格](RICH-VARIATIONS.md)补齐显式cmap14在样式化中文表单中的传递，默认与复杂整形拒绝边界保持。实际当前验收以交接入口为准。
