@@ -1,0 +1,832 @@
+{
+  "round": 233,
+  "baseCommit": "1988ce0bb3e5ec5a8d8adf9fcd6e2959c140f78b",
+  "scope": "Explicit per-host-object image replacement in existing page-composition editor; isolated new PNG/JPEG binding, other shared uses untouched. Not redaction/full Java tool parity.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "files": [
+      {
+        "path": "ofdrw-core/src/main/java/org/ofdrw/core/image/CT_Image.java",
+        "sha256": "9b04ea7e8430555a5a4fc89cf2634e91c8018d3ea06a5c17db33d01339395dfc"
+      },
+      {
+        "path": "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/res/CT_MultiMedia.java",
+        "sha256": "a2d42e3d71581b477d779c4d506e5c6b1417741c8fb6f3d4a195d5f78920af5d"
+      }
+    ],
+    "basis": "ResourceID shared declaration; ImageMask explicitly same dimensions and binary, therefore new API refuses explicit mask rather than silently mismatch; no Java automatic editor parity claim"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    }
+  },
+  "targetTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "0.685494"
+  },
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1704",
+    "failures": "0",
+    "time": "95.576412"
+  },
+  "ordinaryPublishedChecks": [
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "run",
+        "--project",
+        "tests/Ofdrw.Tests",
+        "-c",
+        "Release",
+        "--no-build",
+        "--",
+        "/tmp/ofdrw-object-image-233-acceptance/tests.xml"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "publish",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--self-contained",
+        "false",
+        "-o",
+        "/tmp/ofdrw-object-image-233-acceptance/published",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "create-graphics",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "/tmp/ofdrw-object-image-233-acceptance/assets/synthetic.ttf",
+        "measured.ofd",
+        "AB中😀"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "measured.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-object-image-233-acceptance/assets/polygons.ofd",
+        "1",
+        "4",
+        "4",
+        "polygons.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/tmp/ofdrw-object-image-233-acceptance/clean/simple.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "simple.ofd",
+        "1",
+        "4",
+        "4",
+        "unsupported.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "simple.ofd",
+        "unsupported.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "malformed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-object-image-233-acceptance/assets/polygons.ofd",
+        "1",
+        "999999999999999999999",
+        "4",
+        "overflow.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Value was either too large or too small for an Int32.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "hostile.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "deep.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "XML nesting depth limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "oversized.ttf",
+        "oversized.ofd",
+        "A"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Font byte limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-object-image-233-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd",
+        "--strict-dates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported OFD date: 2023-7-12.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "--list-runtimes"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/updated.ofd",
+          "/tmp/ofdrw-object-image-233-independent2/actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/updated.ofd",
+          "1",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/updated.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/updated.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/updated.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-object-image-233-independent2/control.ofd",
+          "/tmp/ofdrw-object-image-233-independent2/control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-independent2/control.ofd",
+          "1",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-independent2/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-independent2/control.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-independent2/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/edited.ofd",
+          "/tmp/ofdrw-object-image-233-independent2/edited.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/edited.ofd",
+          "1",
+          "120",
+          "160",
+          "/tmp/ofdrw-object-image-233-independent2/edited-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/edited-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/edited.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/edited-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/edited-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/merged.ofd",
+          "/tmp/ofdrw-object-image-233-independent2/merged.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/merged.ofd",
+          "1",
+          "120",
+          "160",
+          "/tmp/ofdrw-object-image-233-independent2/merged-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/merged-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/merged.ofd",
+          "2",
+          "160",
+          "120",
+          "/tmp/ofdrw-object-image-233-independent2/merged-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-object-image-233-independent2/merged-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "inspect-objects",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd",
+          "1"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/plan.json",
+          "/tmp/ofdrw-object-image-233-independent2/cli.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/plan.json",
+          "/tmp/ofdrw-object-image-233-independent2/sentinel.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The file '/tmp/ofdrw-object-image-233-independent2/sentinel.ofd' already exists.\n"
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-independent2/wrong.json",
+          "/tmp/ofdrw-object-image-233-independent2/wrong.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Object ID must identify exactly one original direct host object; inspect a materialized page for templates/mixed pieces.\n"
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-independent2/unknown.json",
+          "/tmp/ofdrw-object-image-233-independent2/unknown.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unknown/duplicate edit property: unknown\n"
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-independent2/nonimage.json",
+          "/tmp/ofdrw-object-image-233-independent2/nonimage.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Image replacement requires a direct ImageObject.\n"
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-object-image-233-independent2/jpeg-plan.json",
+          "/tmp/ofdrw-object-image-233-independent2/jpeg.ofd",
+          "/tmp/ofdrw-object-image-233-acceptance/assets/object-image/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-object-image-233-independent2/jpeg.ofd",
+          "/tmp/ofdrw-object-image-233-independent2/jpeg.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pairs": [
+      {
+        "label": "actual-control1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "actual-control2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 10,
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "wholeLibraryVisualPassed": false,
+    "independentPatch": {
+      "scope": "Exactly first direct host object; other direct uses, template and second page retain old bytes",
+      "newResourceId": "16",
+      "sourcePayloadUnmodified": true,
+      "rgbaPixelsVerified": 4
+    },
+    "jpegOriginalPayloadPreservedInPdf": true,
+    "functionalPassed": true
+  },
+  "review": {
+    "actor": "Main-session source/budget/scope review plus independent raw XML patch, Pillow, pypdf, RSVG/Cairo; no second AI reviewer",
+    "checks": [
+      "Original host ordinal maps through merge ID rebinding; templates are not targeted",
+      "Dictionary snapshots isolate duplicates; removed objects prune proposed images",
+      "Input bytes decoded before snapshot commit; failed target consumes attempts and failed decode consumes input budget",
+      "New resources/IDs/payload use existing composition count/node/byte/binary limits, default empty edits remain unchanged",
+      "Explicit ImageMask is rejected before decode; inherited geometry/no aspect-ratio fitting stated",
+      "CLI relative path resolves against caller plan, output existing sentinel unchanged; only explicit local file read"
+    ]
+  },
+  "initialFailures": [
+    {
+      "log": "target.log",
+      "contents": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/ObjectImageTests.cs(45,58): error CS1503: Argument 2: cannot convert from 'uint' to 'Ofdrw.Core.OfdId' [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n",
+      "classification": "Test harness TextObject ID used uint instead of OfdId; fixed before product run"
+    },
+    {
+      "log": "independent.log",
+      "contents": "{\"passed\": false, \"pdfPages\": 0}\nTraceback (most recent call last):\n  File \"/workspace/OFDRW.NET/scripts/acceptance_object_image.py\", line 37, in <module>\n    old=image_payloads(source,1)[0];assert image_payloads(actual,1)==[old,replacement,old];assert image_payloads(actual,2)==[old,old,old]\n                                           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/OFDRW.NET/scripts/acceptance_object_image.py\", line 35, in image_payloads\n    f=m.find(q+'MediaFile').text;path=f[1:]if f.startswith('/')else posixpath.normpath(posixpath.join(base,f));declarations[m.get('ID')]=parts[path]\n                                                                                                                                         ~~~~~^^^^^^\nKeyError: '/Doc_0/Res/binary-96cce448b2d508f55dc0b00b8860d0ce32e9effcf7e11c2e62b3bf0269bb89f7.png'\n",
+      "classification": "Independent raw package parser failed to strip absolute BaseLoc root slash; corrected package path handling, no product or tolerance change"
+    }
+  ],
+  "sampleFiles": [
+    {
+      "path": "samples/documents/object-image/README.md",
+      "bytes": 1009,
+      "sha256": "352c0fafdaf72bf909cdcb9a5de5949bea28e86a8a9fe656dd55cc97d4f66cb1"
+    },
+    {
+      "path": "samples/documents/object-image/edited.ofd",
+      "bytes": 98811,
+      "sha256": "623a99910b6f17319dad3f2cbbbe255cc2e1c6dcd31340d14cf83a4b21d727b3"
+    },
+    {
+      "path": "samples/documents/object-image/merged.ofd",
+      "bytes": 99261,
+      "sha256": "15aa54ec71f8ee2df3038f936c2f228df0337d7ba30a33e473f56006f7439e3c"
+    },
+    {
+      "path": "samples/documents/object-image/merged.pdf",
+      "bytes": 27018,
+      "sha256": "a11eac888006f894a2d5ee564257fd861d35900d75fa8da5a89198275783565d"
+    },
+    {
+      "path": "samples/documents/object-image/plan.json",
+      "bytes": 120,
+      "sha256": "0da75de6369f865b5cc60f385bdeb66c2b044329d71210f5c24ff9c80a37923e"
+    },
+    {
+      "path": "samples/documents/object-image/preview.png",
+      "bytes": 958,
+      "sha256": "df10267d0f00341f46ce23d48965b9a394de26a9e2c4699a470bba5133576d31"
+    },
+    {
+      "path": "samples/documents/object-image/replacement.png",
+      "bytes": 84,
+      "sha256": "5b9d59e7327ad6465ebedb49b1d8699729fa523c33eec0eade45db06a314f768"
+    },
+    {
+      "path": "samples/documents/object-image/source.ofd",
+      "bytes": 98490,
+      "sha256": "2e44c805e5409f68cd20f0ea81a08a46567e35b12685e8ca48bdce457a4739c4"
+    },
+    {
+      "path": "samples/documents/object-image/updated.ofd",
+      "bytes": 98962,
+      "sha256": "10c64378418b154c789796af672019bfc351199265479dc1aa46c18f1f0f9a26"
+    },
+    {
+      "path": "samples/documents/object-image/updated.pdf",
+      "bytes": 27171,
+      "sha256": "c4f9b1f33b2ef2b64d50176e37c07e3787604bba36f126c1cff037ecfe856cc5"
+    }
+  ],
+  "inherited": "Earlier independent probes, visual/reference failures, NOT_VERIFIED and cold start/HTML/Actions/platform limits inherited, not rerun",
+  "fullMigrationComplete": false,
+  "wholeLibraryVisualPassed": false
+}

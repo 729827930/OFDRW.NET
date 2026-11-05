@@ -9,7 +9,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null,IReadOnlyList<AnnotationAppearance>? Annotations=null,IReadOnlySet<int>? RemovedObjects=null);
+internal sealed record PagePiece(OfdReader Reader,int Document,int Number,AffineMatrix Transform,IReadOnlyList<Box> Viewports,IReadOnlyDictionary<int,AffineMatrix>? ObjectTransforms=null,IReadOnlyDictionary<int,ObjectAppearance>? ObjectAppearances=null,IReadOnlyDictionary<int,TextReplacement>? TextReplacements=null,IReadOnlyList<AnnotationAppearance>? Annotations=null,IReadOnlySet<int>? RemovedObjects=null,IReadOnlyDictionary<int,ObjectImageReplacement>? ImageReplacements=null);
 internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pieces)
 {
     internal static PageComposition Source(OfdReader reader,int document,int page)
@@ -93,6 +93,12 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(Pieces.Count!=1)throw new NotSupportedException("Text selection on mixed page pieces requires Build/reopen/inspect first.");
         var piece=Pieces[0];var edits=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value)??[];edits[ordinal]=replacement;return this with{Pieces=[piece with{TextReplacements=edits}]};
     }
+    internal PageComposition ReplaceImage(int ordinal,ObjectImageReplacement image)
+    {
+        if(Pieces.Count!=1)throw new NotSupportedException("Image selection on mixed pieces requires Build/reopen first.");
+        var piece=Pieces[0];var changes=piece.ImageReplacements?.ToDictionary(v=>v.Key,v=>v.Value)??[];changes[ordinal]=image;
+        return this with{Pieces=[piece with{ImageReplacements=changes}]};
+    }
     internal PageComposition RemoveObject(int ordinal)
     {
         if(Pieces.Count!=1)throw new NotSupportedException("Object selection on mixed page pieces requires Build/reopen/inspect first.");
@@ -101,7 +107,8 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         var transforms=piece.ObjectTransforms?.ToDictionary(v=>v.Key,v=>v.Value);transforms?.Remove(ordinal);
         var appearances=piece.ObjectAppearances?.ToDictionary(v=>v.Key,v=>v.Value);appearances?.Remove(ordinal);
         var replacements=piece.TextReplacements?.ToDictionary(v=>v.Key,v=>v.Value);replacements?.Remove(ordinal);
-        return this with{Pieces=[piece with{RemovedObjects=removed,ObjectTransforms=transforms,ObjectAppearances=appearances,TextReplacements=replacements}]};
+        var images=piece.ImageReplacements?.ToDictionary(v=>v.Key,v=>v.Value);images?.Remove(ordinal);
+        return this with{Pieces=[piece with{ImageReplacements=images,RemovedObjects=removed,ObjectTransforms=transforms,ObjectAppearances=appearances,TextReplacements=replacements}]};
     }
     internal long TextValidationWork=>Pieces.Sum(p=>p.TextReplacements?.Values.Sum(v=>(long)v.SourceHull.Count)??0);
     internal long AnnotationValidationWork=>Pieces.Sum(p=>(long)(p.Annotations?.Count??0)*(p.Viewports.Count+6));
@@ -219,6 +226,22 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
             if(reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)>=limits.MaxResources)throw new InvalidDataException("Appearance RGB resource count limit exceeded.");
             rgb=Next();AddXml(rgbPath,OfdXml.Document(OfdXml.Element("Res",OfdXml.Element("ColorSpaces",new ColorSpaceDefinition().ToXml(rgb.Value)))));
         }
+        const string imagePath="Doc_0/Resources/EditedImages.xml";
+        var imageIds=new Dictionary<ObjectImageReplacement,OfdId>();
+        var imageValues=pages.SelectMany(p=>p.Pieces).SelectMany(p=>p.ImageReplacements?.Values??Enumerable.Empty<ObjectImageReplacement>()).Distinct().ToArray();
+        if(imageValues.Length>0)
+        {
+            if(imageValues.Length>edit.MaxReplacementImageAttempts||reader.GetResourcePaths().Sum(p=>ResourceDocument.Parse(reader.ReadXmlPart(p)).Resources.Count)+(rgb==null?0:1)+imageValues.Length>limits.MaxResources)throw new InvalidDataException("Edited image resource count limit exceeded.");
+            var binary=reader.Parts.Where(p=>p.StartsWith("Doc_0/Res/",StringComparison.Ordinal)).Sum(reader.GetPartLength);
+            var media=OfdXml.Element("MultiMedias");
+            foreach(var image in imageValues)
+            {
+                if(image.Bytes.LongLength>limits.MaxBinaryBytes-binary)throw new InvalidDataException("Edited image aggregate binary limit exceeded.");binary+=image.Bytes.LongLength;
+                var next=Next();imageIds.Add(image,next);var path="Doc_0/Res/EditedImage_"+next+"."+(image.Format=="PNG"?"png":"jpg");Add(path,image.Bytes);
+                media.Add(OfdXml.Element("MultiMedia",new XAttribute("ID",next),new XAttribute("Type","Image"),new XAttribute("Format",image.Format),OfdXml.Element("MediaFile","/"+path)));
+            }
+            AddXml(imagePath,OfdXml.Document(OfdXml.Element("Res",media)));
+        }
         var anyPageBlocks=false;var anyPatterns=false;var outputPages=new List<PageReference>();var annotationIndex=new List<XElement>();
         var navigation=new NavigationCollector();var links=new ObjectLinkCollector(navigation);var linkedPages=new List<(string Path,XDocument Page,long Reservation)>();if(attachmentDocuments!=null)foreach(var source in attachmentDocuments)navigation.Register(source.Reader,source.DocumentIndex);
         foreach(var source in imports)navigation.Register(source.Reader,source.Document);
@@ -231,7 +254,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                 var number=keys[(piece.Reader,piece.Document,piece.Number)];var originalHost=piece.Reader.GetPage(piece.Number,piece.Document);var stagedHost=reader.GetPage(number);
                 var templateObjectMaps=new Dictionary<int,IReadOnlyDictionary<OfdId,OfdId>>();
                 var sequence=reader.GetDrawingSequence(number).Where(s=>!s.IsAnnotation).ToArray();
-                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&piece.RemovedObjects==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
+                var ordinals=piece.ObjectTransforms==null&&piece.ObjectAppearances==null&&piece.TextReplacements==null&&piece.ImageReplacements==null&&piece.RemovedObjects==null&&originalLinks.Count==0?null:reader.GetPage(number).Objects.Select((o,i)=>(Id:o.Id!.Value,Ordinal:i)).ToDictionary(v=>v.Id,v=>v.Ordinal);
                 var notes=reader.GetPageAnnotationAppearances(number);var visibleNotes=notes.Count(a=>a.Metadata.Visible);var count=sequence.Sum(s=>(long)s.Layer.Objects.Count)+visibleNotes;if(count>edit.MaxExpandedObjects-objects||sequence.Length+visibleNotes>4096-layers)throw new InvalidDataException("Composition expanded object/layer limit exceeded.");objects+=count;layers+=sequence.Length+visibleNotes;
                 foreach(var source in sequence)
                 {
@@ -249,6 +272,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
                             link=originalLinks.FirstOrDefault(l=>!l.IsTemplate&&l.ObjectId==originalObjects[ordinal].Id);
                             if(piece.ObjectTransforms?.TryGetValue(ordinal,out var edited)==true)world=edited;
                             if(piece.ObjectAppearances?.TryGetValue(ordinal,out var appearance)==true)appearance.Apply(xml,rgb);
+                            if(piece.ImageReplacements?.TryGetValue(ordinal,out var image)==true)xml.SetAttributeValue("ResourceID",imageIds[image]);
                             if(piece.TextReplacements?.TryGetValue(ordinal,out var replacement)==true)replacement.Apply(xml);
                         }
                         if(source.IsTemplate&&originalLinks.Any(l=>l.TemplateInstance==source.TemplateInstance))
@@ -316,7 +340,7 @@ internal sealed record PageComposition(PageArea Area,IReadOnlyList<PagePiece> Pi
         if(attachmentIndex!=null)AddXml("Doc_0/"+attachmentIndex,reader.ReadXmlPart("Doc_0/"+attachmentIndex));
         links.Finish();foreach(var pending in linkedPages){deferredParts--;deferredBytes-=pending.Reservation;AddXml(pending.Path,pending.Page);}
         var nav=navigation.Build(preserveNavigation);
-        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]),annotations:annotations,attachments:attachmentIndex,navigation:nav){Permissions=document.Permissions,ViewPreferences=document.ViewPreferences}.ToXml());
+        AddXml("Doc_0/Document.xml",new OfdDocument(id,Box.A4,outputPages,publicResources:reader.GetResourcePaths().Select(p=>"/"+p).Concat(rgb==null?[]:["/"+rgbPath]).Concat(imageIds.Count==0?[]:["/"+imagePath]),annotations:annotations,attachments:attachmentIndex,navigation:nav){Permissions=document.Permissions,ViewPreferences=document.ViewPreferences}.ToXml());
         var info=metadata with{DocId="composed-metadata"};hash.AppendData("OFDRW.NET composed document v1"u8);hash.AppendData(OfdXml.Serialize(new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml()));
         var digest=hash.GetHashAndReset();digest[6]=(byte)((digest[6]&15)|128);digest[8]=(byte)((digest[8]&63)|128);info=metadata with{DocId=Convert.ToHexString(digest.AsSpan(0,16)).ToLowerInvariant()};
         AddXml("OFD.xml",new OfdRoot([new(info,"Doc_0/Document.xml")]).ToXml());if(annotationIndex.Count>0||attachmentIndex!=null||nav.HasContent||links.HasContent)OfdMerger.ValidateAnnotationOutput(result);if(anyPatterns||reader.GetResources().Resources.Any(r=>r.Descriptor.Kind==ResourceKind.CompositeGraphicUnit))OfdMerger.ValidateCompositeOutput(result);if(anyPageBlocks)OfdMerger.ValidateStructureOutput(result);return result;

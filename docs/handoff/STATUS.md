@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+233单对象图片替换：ReplaceImage/edit-ofd replace-image为选中host图片创建独立PNG/JPEG资源，其他对象/页/模板保留原图，支持既有复制/旋转/裁剪/叠加流水线。6专项、1704全套、23发布检查通过；独立28CLI、10PDF页、12同后端零差和JPEG原流保留通过。显式ImageMask、模板/Composite内部直接选择仍拒绝，非脱敏或完整tool等价。 [范围](../OBJECT-IMAGE-REPLACEMENT.md)、[证据](../verification/increment-233-object-image.json)。
+
 232产品提交 `b85ce15f28af08de45a3a5f5f2c7bbc304700b16`；[追加记录](../verification/increment-232-completion.json)含最终1698全套、6专项、45独立CLI、23PDF页和27同后端零差；同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、25文件Git回读、5次提交后CLI字节检查。已回收14个本轮关闭临时目录81,780,736B，持久源码/证据保留；非冷启动或全模块验收。
 
 232超高文本表格行分段：显式模式支持普通/富文本、UVS和列跨度，长行跨页、短行保持整体、重复完整表头；默认Whole原字节保持。6专项、1698全套、23发布检查通过；独立7页48行15片段79网格、45CLI、23PDF页和27同后端零差通过。跨行合并/图片/Content/MinimumHeight拆分仍拒绝，非完整Java表格等价。 [范围](../SPLIT-TEXT-TABLES.md)、[验证](../verification/increment-232-split-table.json)。

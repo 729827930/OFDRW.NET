@@ -6,7 +6,13 @@ using Ofdrw.Font;
 
 namespace Ofdrw.Tool;
 
-public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000,int MaxTextCharacters=4096,int MaxFontBytes=64*1024*1024,int MaxFonts=32,int MaxTextCodes=256);
+public sealed record EditLimits(int MaxOperations=10000,int MaxOperationWork=1000000,int MaxMetadataCharacters=32768,MergeLimits? Merge=null,int MaxComponentInstances=10000,int MaxExpandedObjects=100000,int MaxTextCharacters=4096,int MaxFontBytes=64*1024*1024,int MaxFonts=32,int MaxTextCodes=256)
+{
+    public int MaxReplacementImageBytes {get;init;}=8*1024*1024;
+    public int MaxReplacementImagePixels {get;init;}=4*1024*1024;
+    public int MaxReplacementImageAttempts {get;init;}=16;
+    public long MaxReplacementImageBytesTotal {get;init;}=32L*1024*1024;
+}
 /// <summary>Supported page editing into a new single-document package. Pages are1-based;
 /// readers remain caller-owned. Cropping is a viewport change, never redaction.
 /// Declared signatures and unported document semantics reject instead of being silently lost.</summary>
@@ -30,6 +36,7 @@ public sealed partial class OfdEditor
         ArgumentNullException.ThrowIfNull(source);this.limits=limits??new();merge=this.limits.Merge??new();
         if(this.limits.MaxOperations<=0||this.limits.MaxOperationWork<=0||this.limits.MaxMetadataCharacters<=0||this.limits.MaxComponentInstances<=0||this.limits.MaxExpandedObjects<=0||merge.MaxPages<=0)throw new ArgumentOutOfRangeException(nameof(limits));
         if(this.limits.MaxTextCharacters is <1 or >16384||this.limits.MaxFonts is <1 or >128||this.limits.MaxFontBytes is <1 or >256*1024*1024||this.limits.MaxTextCodes is <1 or >1024)throw new ArgumentOutOfRangeException(nameof(limits));
+        ValidateImageLimits(this.limits);
         Signed(source);source.RequireUnrestrictedPermissions(documentIndex,"Page editing");var count=source.GetPageCount(documentIndex);if(count<1||count>merge.MaxPages)throw new InvalidDataException("Editor initial page count outside limits.");
         modified=modificationDate??DateOnly.FromDateTime(DateTime.UtcNow);metadata=source.Root.Documents[documentIndex].Info with{ModificationDate=modified,OriginalModificationDate=null};ValidateMetadata(metadata);
         CheckAttachmentDocument(source,documentIndex);RegisterAttachmentDocument(source,documentIndex);

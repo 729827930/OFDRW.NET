@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+233已实现单host图片ReplaceImage/edit-ofd replace-image，勿重复231共享声明替换或本接口。下一项核查真实文档核心缺口；显式ImageMask替换、模板/Composite内部目标、复杂绘制与完整Java等价仍需设计。[范围](../OBJECT-IMAGE-REPLACEMENT.md)。
+
 232已补齐显式SplitOversizedText长文本行分页，不重复此入口。下一项重新审视影响实际文档的核心转换/容器/布局缺口；图片/Content跨页、任意RowSpan、复杂整形需要完整设计，不能扩大现有支持。[范围](../SPLIT-TEXT-TABLES.md)。
 
 231已补齐共享Image资源显式替换及inspect-image-bindings/replace-images，不重复此入口。下一项继续核对真实文档的核心转换、布局或容器缺口；单对象替换、全部格式/复杂外观和完整Java模块仍未完成。[范围](../IMAGE-RESOURCE-REPLACEMENT.md)。

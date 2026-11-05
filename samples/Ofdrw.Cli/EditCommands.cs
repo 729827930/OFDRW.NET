@@ -72,6 +72,15 @@ internal static class EditCommands
                             var channels=value.EnumerateArray().Select(c=>c.GetByte()).ToArray();return new(channels[0],channels[1],channels[2],channels.Length==4?channels[3]:(byte)255);
                         }
                         editor.SetObjectAppearance(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),new(Color("fill"),Color("stroke"),operation.TryGetProperty("lineWidth",out var width)?width.GetDouble():null,operation.TryGetProperty("alpha",out var opacity)?opacity.GetByte():null,operation.TryGetProperty("visible",out var visibility)?visibility.GetBoolean():null));break;
+                    case"replace-image":
+                        Fields(operation,"action page object file");var imageFile=operation.GetProperty("file").GetString()??throw new JsonException("Image file path required.");
+                        using(var imageInput=File.OpenRead(Path.GetFullPath(imageFile,Path.GetDirectoryName(Path.GetFullPath(args[1]))!)))
+                        {
+                            if(imageInput.Length is<1 or>8*1024*1024)throw new InvalidDataException("Image replacement input exceeds8MiB.");
+                            var imageBytes=new byte[(int)imageInput.Length];imageInput.ReadExactly(imageBytes);if(imageInput.ReadByte()!=-1)throw new InvalidDataException("Image replacement input grew during read.");
+                            editor.ReplaceImage(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),imageBytes);
+                        }
+                        break;
                     case"replace-text":
                         Fields(operation,"action page object text");var replacement=operation.GetProperty("text");if(replacement.ValueKind!=JsonValueKind.String)throw new JsonException("Replacement text must be a string.");editor.ReplaceText(Number(operation,"page"),new OfdId(operation.GetProperty("object").GetUInt32()),replacement.GetString()!);break;
                     case"replace-positioned-text":
