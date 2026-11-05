@@ -1,8 +1,6 @@
 # OFDRW.NET 项目交接入口
 
-229产品提交 `96124947547c40abd0c8ec494b261936e5b3c8a7`；[追加交付记录](docs/verification/increment-229-completion.json)含同提交/SDK/Linux两次非增量构建27文件原字节一致、23文件Git回读、4次新旧CLI字节回归及本轮临时回收；非冷启动或全模块验收。
-
-**当前：229新增按目录原子刷新 XML 缓存。可先提交一个文档的页面/资源子树，隔离目录外待修改、冲突和非法模型；保持全局预算及原始未变字节。** [范围](docs/DIRECTORY-XML-FLUSH.md) · [证据](docs/verification/increment-229-directory-flush.json) · [中文双文档样例](samples/documents/directory-flush/README.md)。不是完整Java文件系统容器。
+**当前：230显式简单整形段落：按实际liga/GPOS/legacy kern字形换行、逐行重新整形并分页，保留簇、源文字及预算。6专项、1686全套、23发布检查通过；独立16行、38CLI、15PDF页及18同后端零差通过。复杂整形、富文本/表格整形仍未实现。** [范围](docs/SHAPED-PARAGRAPHS.md) · [证据](docs/verification/increment-230-shaped-flow.json) · [中文样例](samples/documents/shaped-flow/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。
 
@@ -13,12 +11,13 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能为229目录XML刷新，[范围](docs/DIRECTORY-XML-FLUSH.md)、[验证](docs/verification/increment-229-directory-flush.json)。此前228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[228追加记录](docs/verification/increment-228-completion.json)含27发布文件字节复现、37文件Git回读、4次新旧CLI字节检查及临时回收。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
+4. 当前230简单整形段落见上方；此前229目录XML刷新，[范围](docs/DIRECTORY-XML-FLUSH.md)、[验证](docs/verification/increment-229-directory-flush.json)。此前228批注纸幅适配，[范围](docs/ANNOTATION-PAGE-FIT.md)、[验证](docs/verification/increment-228-annotation-fit.json)。产品提交`4a532a7bc219374e71647b1e3674e14a07842f5b`；[228追加记录](docs/verification/increment-228-completion.json)含27发布文件字节复现、37文件Git回读、4次新旧CLI字节检查及临时回收。此前227静态SVG对象链接省略，[范围](docs/SVG-OBJECT-LINK-OMISSION.md)、[验证](docs/verification/increment-227-svg-object-links.json)。产品提交`f642850cc3c80f5dd39a39a15765761a11ed2d5f`；[追加交付记录](docs/verification/increment-227-completion.json)含27发布文件字节复现、27文件Git回读和4次新旧样例CLI字节检查。此前226等完成记录为继承证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1680通过、0失败**；本轮6项专项、23项普通发布检查通过。
-- 本轮目录XML刷新：6专项、23独立CLI、18PDF页及20同后端零差通过。首轮3个测试辅助代码失败已修复并保留日志；未改变产品拒绝语义或阈值。
+- 本轮简单整形段落：6专项、16行独立字形/坐标度量、38CLI、15PDF页和18同后端零差；两处初始测试预期错误保留，预算审查修正后全套重跑。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1686通过、0失败**；本轮6项专项、23项普通发布检查通过。
+- 继承229目录XML刷新（独立参考本轮未重跑）：6专项、23独立CLI、18PDF页及20同后端零差通过。首轮3个测试辅助代码失败已修复并保留日志；未改变产品拒绝语义或阈值。
 - 继承228批注纸幅适配（独立参考本轮未重跑）：62CLI、22PDF页、10份注释几何独立检查及33同后端零差；初始12项差异及修复证据保留。路径不精确缩放明确拒绝。
 - 继承227静态SVG对象链接省略（独立参考本轮未重跑）：58CLI、10SVG页和20PDF页；30同后端零差，普通PDF仍保留原链接。[范围](docs/SVG-OBJECT-LINK-OMISSION.md)。226的RSVG145/max2等旧失败保持。
 - 继承225GPOS单字形定位（独立参考本轮未重跑）：补齐SinglePos格式1/2、扩展封装、末字形/单字符及与成对定位组合；原4项失败已修复。30组FontTools/HarfBuzz一致、80CLI、20PDF页及30同后端零差通过。[中文样例](samples/documents/single-position/README.md)。非复杂整形或完整OpenType。

@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+230显式简单整形段落：按实际liga/GPOS/legacy kern字形换行、逐行重新整形并分页，保留簇、源文字及预算。6专项、1686全套、23发布检查通过；独立16行、38CLI、15PDF页及18同后端零差通过。复杂整形、富文本/表格整形仍未实现。 [范围](../SHAPED-PARAGRAPHS.md)、[证据](../verification/increment-230-shaped-flow.json)。
+
 229产品提交 `96124947547c40abd0c8ec494b261936e5b3c8a7`；[追加交付记录](../verification/increment-229-completion.json)含同提交/SDK/Linux两次非增量构建27文件原字节一致、23文件Git回读、4次新旧CLI字节回归及本轮临时回收；非冷启动或全模块验收。
 
 229目录XML原子刷新：按规范目录选择缓存子树，未选文档/根元数据保持原字节与待提交状态；选中条目异常则整批不提交，全局预算不重置。6专项、1680全套、23普通发布检查通过；独立23CLI、18PDF页、20同后端零差。非完整文件系统容器等价。 [范围](../DIRECTORY-XML-FLUSH.md)、[证据](../verification/increment-229-directory-flush.json)。

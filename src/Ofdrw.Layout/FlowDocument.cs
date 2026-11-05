@@ -199,7 +199,7 @@ public sealed partial class FlowDocument
     private sealed record Glyph(int Cp,int Start,int Length,double Advance,double MinX,double MaxX,double Up,double Down)
     {internal ushort? VariationGlyph {get;init;}}
     private sealed record Line(string Text,int Start,int Length,bool HardBreak,double Width,double Shift,double Height,double Baseline,int Glyphs,IReadOnlyList<RichRun>? Runs=null)
-    {internal VariationLine? Variation {get;init;}}
+    {internal VariationLine? Variation {get;init;}internal ShapedLine? Shaped {get;init;}}
     private sealed partial class Engine
     {
         private readonly FlowDocument owner;
@@ -253,15 +253,20 @@ public sealed partial class FlowDocument
                     used+=selectorLength;variationGlyph=id;
                 }
                 if(id==0)throw new NotSupportedException($"Flow font has no glyph for U+{cp:X}.");
-                if(!bounds.TryGetValue((style.Font,id),out var b))
-                {
-                    if(bounds.Count>=owner.limits.MaxGlyphs)throw new InvalidDataException("Flow distinct glyph limit exceeded.");var outline=font.GetOutline(id);Charge(outline.DecodingWork+outline.Commands.Count*8L);commands+=outline.Commands.Count;if(commands>owner.limits.MaxOutlineCommands)throw new InvalidDataException("Flow outline command limit exceeded.");
-                    var min=0d;var max=0d;var up=0d;var down=0d;foreach(var command in outline.Commands)for(var j=0;j<command.Values.Count;j+=2){min=Math.Min(min,command.Values[j]);max=Math.Max(max,command.Values[j]);up=Math.Max(up,command.Values[j+1]);down=Math.Max(down,-command.Values[j+1]);}
-                    b=(min,max,up,down);bounds.Add((style.Font,id),b);
-                }
+                var b=FlowOutline(style.Font,id);
                 glyphs.Add(new(cp,at,used,font.GetGlyphMetrics(id).AdvanceWidth*scale,b.MinX*scale,b.MaxX*scale,b.Up*scale,b.Down*scale){VariationGlyph=variationGlyph});at+=used;
             }
             return glyphs;
+        }
+        private (double MinX,double MaxX,double Up,double Down) FlowOutline(int font,ushort id)
+        {
+            if(bounds.TryGetValue((font,id),out var b))return b;
+            if(bounds.Count>=owner.limits.MaxGlyphs)throw new InvalidDataException("Flow distinct glyph limit exceeded.");
+            var outline=owner.fonts[font-1].Metrics.GetOutline(id);Charge(outline.DecodingWork+outline.Commands.Count*8L);commands+=outline.Commands.Count;
+            if(commands>owner.limits.MaxOutlineCommands)throw new InvalidDataException("Flow outline command limit exceeded.");
+            var min=0d;var max=0d;var up=0d;var down=0d;
+            foreach(var command in outline.Commands)for(var j=0;j<command.Values.Count;j+=2){min=Math.Min(min,command.Values[j]);max=Math.Max(max,command.Values[j]);up=Math.Max(up,command.Values[j+1]);down=Math.Max(down,-command.Values[j+1]);}
+            b=(min,max,up,down);bounds.Add((font,id),b);return b;
         }
         private const string Opening="([{（【《「『〔〈［｛｟";
         private const string Closing=",.;:!?)]}，。．！？；：、）】》」』〕〉］｝｠％‰";
@@ -305,6 +310,11 @@ public sealed partial class FlowDocument
             if(++emittedLines>owner.limits.MaxLines||line.Glyphs>owner.limits.MaxOutputGlyphs-outputGlyphs)throw new InvalidDataException("Flow emitted line/glyph budget exceeded.");outputGlyphs+=line.Glyphs;Charge(line.Glyphs+1);
             var offset=style.Alignment switch{FlowAlignment.Center=>(room-line.Width)/2,FlowAlignment.Right=>room-line.Width,_=>0};
             if(line.Runs is{}runs)DrawRuns(runs,line,new Box(x,top,room,line.Height),offset+line.Shift,decorationFrame);
+            else if(line.Shaped is{}shaped&&line.Text.Length>0)
+            {
+                TextObjectBudget();ChargeShapedSource(line.Text,style.Font,true);Charge(shaped.LookupWork+line.Glyphs);
+                current.AddShapedText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,style:ColorStyle(style.Color),script:shaped.Script);
+            }
             else if(line.Text.Length>0)
             {
                 TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,advances:line.Variation?.Deltas,style:ColorStyle(style.Color));
@@ -428,6 +438,7 @@ public sealed partial class FlowDocument
                     case Paragraph p:
                         DrawParagraph(p,index);break;
                     case VariationParagraph p:Paginate(Wrap(p.Text,p.Style,width,true,true),p.Style,index);break;
+                    case ShapedParagraph p:Paginate(WrapShaped(p),p.Style,index);break;
                     case RichParagraph rich:Paginate(WrapRich(rich),rich.Style,index);break;
                     case BoxedParagraph boxed:DrawBoxedParagraph(boxed,index);break;
                     case PositionedParagraph placed:DrawPositionedParagraph(placed,index);break;

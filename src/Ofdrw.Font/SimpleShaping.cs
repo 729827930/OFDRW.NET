@@ -12,7 +12,15 @@ public sealed partial class SfntFont
     /// or TrueType version-zero horizontal format-zero kern when GPOS is absent.
     /// No normalization, ccmp/locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
     public ShapedRun ShapeSimpleHorizontal(string text, double size, string script = "latn")
+        =>ShapeSimpleHorizontal(text,size,script,1000000,out _);
+
+    /// <summary>Same shaping semantics with a caller-bounded OpenType/legacy-kern lookup allowance
+    /// (0..1000000). Reports successful lookup work; input decoding, glyph outlines and output
+    /// allocation require separate caller budgets. The default overload retains its original limit.</summary>
+    public ShapedRun ShapeSimpleHorizontal(string text,double size,string script,int maxLayoutWork,out int layoutWork)
     {
+        layoutWork=0;
+        if(maxLayoutWork is <0 or >1000000)throw new ArgumentOutOfRangeException(nameof(maxLayoutWork));
         ArgumentNullException.ThrowIfNull(text);
         if (!double.IsFinite(size) || size <= 0) throw new ArgumentOutOfRangeException(nameof(size));
         if (text.Length > 16384) throw new InvalidDataException("Shaping text limit exceeded.");
@@ -36,7 +44,7 @@ public sealed partial class SfntFont
             if (id == 0) throw new NotSupportedException($"Font has no glyph for U+{cp:X}.");
             glyphs.Add(new(id, position, consumed, 0, 0, 0)); position += consumed;
         }
-        var budget = 0;
+        var initialBudget=1000000-maxLayoutWork;var budget = initialBudget;
         if (tables.TryGetValue("GSUB", out var gsub))
             foreach (var lookup in FeatureLookups(gsub, script, "liga", ref budget))
                 for (var i = 0; i < glyphs.Count; i++) ApplySubstitution(gsub, lookup, glyphs, i, ref budget);
@@ -52,7 +60,7 @@ public sealed partial class SfntFont
         var result = glyphs.Select(g => g with { Advance = g.Advance * scale, OffsetX = g.OffsetX * scale, OffsetY = g.OffsetY * scale }).ToArray();
         var total = result.Sum(g => g.Advance);
         if (!double.IsFinite(total) || result.Any(g => !double.IsFinite(g.Advance) || !double.IsFinite(g.OffsetX) || !double.IsFinite(g.OffsetY))) throw new ArgumentOutOfRangeException(nameof(size));
-        return new(Array.AsReadOnly(result), total);
+        layoutWork=budget-initialBudget;return new(Array.AsReadOnly(result), total);
     }
     private int At((int Offset, int Length) table, int relative, int length)
     { Range(relative, length, table.Length); return checked(table.Offset + relative); }

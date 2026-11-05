@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+230已补齐显式AddShapedParagraph和layout-text --shape-simple，勿重复此入口。下一项优先其他重要转换/布局/容器缺口；复杂脚本、marks/BiDi、rich/table整形仍需要完整设计。 [实际范围](../SHAPED-PARAGRAPHS.md)。
+
 229已实现缓存目录级原子刷新，不要重复该入口。下一项应重新审视真实文档的高价值转换/布局/容器缺口；完整Java文件系统容器和复杂整形仍未完成。 [范围](../DIRECTORY-XML-FLUSH.md)、[证据](../verification/increment-229-directory-flush.json)。
 
 228已补齐现有注释外观的等比纸幅适配；不得重复实现。非精确Path/Highlight缩放、复杂外观和NoZoom/NoRotate仍拒绝。本轮冗余裁剪导致的新12项差异已修，旧226等失败不受此结论覆盖。下一轮应核查其他核心转换、布局或完整容器缺口。
