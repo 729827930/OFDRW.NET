@@ -17,7 +17,7 @@ public sealed record MergeLimits(int MaxSources=128,int MaxPages=1000,int MaxTem
 /// <summary>Copies a strict page/resource/template subset into a new single-document OFD.
 /// All IDs/locations are rebound by reader/document/resource scope. Signed or unported semantic content rejects.
 /// No input reader is disposed, source edited, signature preserved as valid or system path extracted.</summary>
-public static class OfdMerger
+public static partial class OfdMerger
 {
     // Source-wise limits are insufficient after page repetition/resource aggregation. Validate the
     // completed bounded package before returning it, including shared font/glyph/image decoder quotas.
@@ -59,7 +59,7 @@ public static class OfdMerger
         internal bool AttachmentsCopied;
     }
     private sealed record Scope(string Path,IReadOnlyDictionary<OfdId,OfdId> Map);
-    private sealed class Merge(MergeLimits limits)
+    private sealed class Merge(MergeLimits limits,bool namespaceAttachments=false)
     {
         private readonly OfdPackageBuilder output=new();
         private readonly Dictionary<(OfdReader,int),Context> contexts=[];
@@ -76,6 +76,7 @@ public static class OfdMerger
         private readonly List<(string Path,XDocument Page,long Reservation)> linkedPages=[];
         private long deferredBytes;private int deferredParts,linkInstances;private bool copyLinks=true;
         private readonly List<OfdAttachment> attachments=[];
+        internal readonly List<MergedAttachmentIdentity> AttachmentIdentities=[];
         private readonly HashSet<string> attachmentIds=new(StringComparer.Ordinal),attachmentPaths=new(StringComparer.Ordinal);
         private long attachmentBytes,attachmentMetadata,attachmentInputBytes;
         private bool hasComposites,hasPageBlocks;
@@ -133,7 +134,7 @@ public static class OfdMerger
                     var sourceInfo=source.Reader.Root.Documents[source.DocumentIndex].Info;
                     if(numbers.Count>0&&info==null&&editedMetadata==null&&!internalCompositionMetadata&&DocumentMetadata.HasExtended(sourceInfo))
                         throw new NotSupportedException("Merging extended document metadata requires an explicit output DocumentInfo or BuildWithMetadata policy.");
-                    if(numbers.Count>0)CopyAttachments(context);
+                    if(numbers.Count>0)CopyAttachments(context,count-1);
                     foreach(var number in numbers)
                     {
                         if(pages.Count>=limits.MaxPages)throw new InvalidDataException("Merge page count limit exceeded.");
@@ -239,14 +240,23 @@ public static class OfdMerger
             var pageRoot=root.RequireElement("Pages");Check(pageRoot,"","Page");foreach(var page in pageRoot.Elements())Check(page,"ID BaseLoc","");
             foreach(var path in c.Reader.GetResourcePaths(c.Index))PreflightResource(c.Reader,path);
         }
-        private void CopyAttachments(Context c)
+        private void CopyAttachments(Context c,int sourceIndex=-1)
         {
             if(c.AttachmentsCopied)return;c.AttachmentsCopied=true;navigation.Register(c.Reader,c.Index);
+            var attachmentIndex=0;
             foreach(var entry in c.Reader.GetAttachments(c.Index))
             {
                 if(attachments.Count>=128)throw new InvalidDataException("Merged attachment count exceeds128.");
-                if(!attachmentIds.Add(entry.Metadata.Id))throw new NotSupportedException("Cross-document attachment ID collision; explicitly change source attachment IDs before merging. ID: "+entry.Metadata.Id);
                 var metadata=entry.Metadata;
+                if(namespaceAttachments)
+                {
+                    // Every ID is scoped, including initially unique IDs. This prevents a later
+                    // original ID from colliding with an earlier generated one, without lookahead.
+                    var outputId=FormattableString.Invariant($"attachment-{sourceIndex+1}-{++attachmentIndex}");
+                    metadata=metadata with{Id=outputId};
+                    AttachmentIdentities.Add(new(sourceIndex,c.Index,entry.Metadata.Id,outputId));
+                }
+                if(!attachmentIds.Add(metadata.Id))throw new NotSupportedException("Cross-document attachment ID collision; explicitly use BuildWithAttachmentNamespaces or change source attachment IDs before merging. ID: "+metadata.Id);
                 if(entry.PartPath is{}path)
                 {
                     if(!binaries.ContainsKey((c.Reader,path))){if(entry.ByteLength!.Value>128*1024*1024-attachmentInputBytes)throw new InvalidDataException("Merge cumulative attachment input-work exceeds128MiB.");attachmentInputBytes+=entry.ByteLength.Value;}

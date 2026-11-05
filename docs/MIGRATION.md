@@ -1,5 +1,7 @@
 # Current migration status
 
+最新219：[显式附件ID命名空间合并](ATTACHMENT-MERGE.md)支持相同ID的独立业务附件，保留默认严格拒绝。当前验收和剩余缺口以交接入口为准；旧批次统计不是当前完整度。
+
 > 新会话以[交接入口](../HANDOFF.md)及[最新能力清单](handoff/STATUS.md)为先；本页后部保留历史快照，不能将旧统计当当前状态。
 
 ## Increment216: explicit Unicode variation sequences

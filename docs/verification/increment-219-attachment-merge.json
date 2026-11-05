@@ -1,0 +1,637 @@
+{
+  "date": "2026-11-05",
+  "baseCommit": "42e0d0763881d922dfc37891d969755fbf97ed20",
+  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+  "scope": "Explicit scoped attachment-ID merge with detached provenance; existing strict collision refusal unchanged",
+  "upstreamBoundary": "CT_Attachment IDs are String; pinned OFDMerger.doMerge migrates pages/templates/resources/annotations and has no equivalent attachment namespace policy. Explicit .NET adaptation, not Java full parity.",
+  "tests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1621",
+    "failures": "0",
+    "time": "74.756140"
+  },
+  "targeted": {
+    "name": "Ofdrw.Foundation",
+    "tests": "5",
+    "failures": "0",
+    "time": "0.843578"
+  },
+  "ordinaryAcceptance": {
+    "passed": true,
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    },
+    "checks": 23
+  },
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "merge-pages",
+          "$ASSETS/attachment-merge/merge.json",
+          "$PROBE/merged.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "extract-attachment",
+          "$PROBE/merged.ofd",
+          "attachment-1-1",
+          "$PROBE/payload-0.bin"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "extract-attachment",
+          "$PROBE/merged.ofd",
+          "attachment-2-1",
+          "$PROBE/payload-1.bin"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-pages",
+          "$ASSETS/attachment-merge/merge.json",
+          "$PROBE/duplicate.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-pages",
+          "$PROBE/bad.json",
+          "$PROBE/sentinel.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Cross-document attachment ID collision; explicitly use BuildWithAttachmentNamespaces or change source attachment IDs before merging. ID: 1\n"
+      },
+      {
+        "args": [
+          "merge-pages",
+          "$PROBE/bad.json",
+          "$PROBE/sentinel.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "namespaceAttachments must be a Boolean.\n"
+      },
+      {
+        "args": [
+          "merge-pages",
+          "$PROBE/bad.json",
+          "$PROBE/sentinel.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "namespaceAttachments must be a Boolean.\n"
+      },
+      {
+        "args": [
+          "merge-pages",
+          "$PROBE/bad.json",
+          "$PROBE/sentinel.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unknown or duplicate merge plan property: namespaceAttachments\n"
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "$PROBE/sentinel.ofd",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$ASSETS/attachment-merge/b.ofd"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Cross-document attachment ID collision; explicitly use BuildWithAttachmentNamespaces or change source attachment IDs before merging. ID: 1\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/merged.ofd",
+          "$PROBE/without-consent.pdf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/merged.ofd",
+          "$PROBE/merged.pdf",
+          "--embed-attachments"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "$PROBE/edit.json",
+          "$PROBE/edited.ofd",
+          "$PROBE/merged.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$PROBE/edited.ofd",
+          "$PROBE/edited.pdf",
+          "--embed-attachments"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/attachment-merge/a.ofd",
+          "1",
+          "120",
+          "80",
+          "$PROBE/source-0.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$ASSETS/attachment-merge/a.ofd",
+          "$PROBE/source-0.pdf",
+          "--embed-attachments"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$ASSETS/attachment-merge/b.ofd",
+          "1",
+          "120",
+          "80",
+          "$PROBE/source-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "$ASSETS/attachment-merge/b.ofd",
+          "$PROBE/source-1.pdf",
+          "--embed-attachments"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged.ofd",
+          "1",
+          "120",
+          "80",
+          "$PROBE/merged-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged.ofd",
+          "2",
+          "120",
+          "80",
+          "$PROBE/merged-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/merged.ofd",
+          "3",
+          "120",
+          "80",
+          "$PROBE/merged-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited.ofd",
+          "1",
+          "120",
+          "80",
+          "$PROBE/edited-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited.ofd",
+          "2",
+          "120",
+          "80",
+          "$PROBE/edited-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited.ofd",
+          "3",
+          "120",
+          "80",
+          "$PROBE/edited-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "$PROBE/edited.ofd",
+          "4",
+          "120",
+          "80",
+          "$PROBE/edited-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "catalogs": [
+      {
+        "file": "a.ofd",
+        "entries": [
+          {
+            "metadata": {
+              "ID": "1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "b89a496df6755a56b3cc1d7d367602e5db843a91b84e47df00cc09071c8eb624"
+          }
+        ]
+      },
+      {
+        "file": "b.ofd",
+        "entries": [
+          {
+            "metadata": {
+              "ID": "1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "103308d9ec7b316472c5c768fadacaf03b2cebf611edb518bb1ff227c7ebf27f"
+          }
+        ]
+      },
+      {
+        "file": "merged.ofd",
+        "entries": [
+          {
+            "metadata": {
+              "ID": "attachment-1-1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "b89a496df6755a56b3cc1d7d367602e5db843a91b84e47df00cc09071c8eb624"
+          },
+          {
+            "metadata": {
+              "ID": "attachment-2-1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "103308d9ec7b316472c5c768fadacaf03b2cebf611edb518bb1ff227c7ebf27f"
+          }
+        ]
+      },
+      {
+        "file": "edited.ofd",
+        "entries": [
+          {
+            "metadata": {
+              "ID": "attachment-1-1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "b89a496df6755a56b3cc1d7d367602e5db843a91b84e47df00cc09071c8eb624"
+          },
+          {
+            "metadata": {
+              "ID": "attachment-2-1",
+              "Name": "../中文附件.txt",
+              "Format": "text/plain",
+              "CreationDate": "2026-11-05",
+              "Size": "0.015625",
+              "Visible": "false",
+              "Usage": "invoice"
+            },
+            "sha256": "103308d9ec7b316472c5c768fadacaf03b2cebf611edb518bb1ff227c7ebf27f"
+          }
+        ]
+      }
+    ],
+    "pdfPages": 9,
+    "pairs": [
+      {
+        "label": "merged/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4/Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4/Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "wholeLibraryVisualPassed": false,
+    "versions": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    }
+  },
+  "review": {
+    "type": "Main-session source/exception/budget review plus independently implemented ZIP/XML/PDF/pixel tools; not a second AI review",
+    "checks": [
+      "Default public signatures preserved; explicit opt-in required",
+      "Every output ID scoped to avoid future-original/generated collision",
+      "Reader identity plus document scope; first contributing selection; repeated selections copied once",
+      "Read-only detached mapping stores no readers; max128 bounded output identities",
+      "Payloads opaque and never rewritten; names never extraction paths",
+      "Unknown actions and signatures retain strict refusal; all existing merge budgets retained",
+      "Completed output validated before return; file failure sentinel unchanged; no transactional Stream claim"
+    ]
+  },
+  "initialFailures": [
+    {
+      "kind": "Test build",
+      "result": "CS1503 test called metadata-only AddFont with bytes; corrected test to AddEmbeddedFont; product compilation unchanged"
+    },
+    {
+      "kind": "New authored sample",
+      "result": "4/5 initial target: U+4E8C missing from test-only font subset. Sample body now uses supported Chinese prefix + ASCII1/2; no font fallback/threshold change. Initial target XML/log retained locally.",
+      "originalTestResult": {
+        "name": "Ofdrw.Foundation",
+        "tests": "5",
+        "failures": "1",
+        "time": "0.644264"
+      }
+    }
+  ],
+  "inheritedNotRerun": [
+    "214 HarfBuzz10.2.0 legacy kern four strict failures",
+    "215 Pillow12.3.0 RLE five exceptions",
+    "216/217 UVS and218 TIFF independent probes (ordinary C# tests rerun)",
+    "Other frozen strict visual failures and NOT_VERIFIED; no platform/HTML/CI/cold-start reclassification"
+  ],
+  "limits": {
+    "attachments": 128,
+    "onePayloadBytes": 16777216,
+    "outputDistinctPayloadBytes": 33554432,
+    "cumulativeAttachmentInputWorkBytes": 134217728,
+    "metadataCharacters": 262144,
+    "sourceIdUtf16Length": 128,
+    "reservePerVolumeBytes": 134217728
+  },
+  "files": [
+    {
+      "path": "samples/Ofdrw.Cli/PageMergeCommands.cs",
+      "bytes": 6207,
+      "sha256": "03ff208aa1c9defc6065d063245f6c60a773eb06d4469c00384d672aa8709dbd"
+    },
+    {
+      "path": "samples/documents/attachment-merge/COPYRIGHT.txt",
+      "bytes": 142,
+      "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+    },
+    {
+      "path": "samples/documents/attachment-merge/OFL.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "samples/documents/attachment-merge/README.md",
+      "bytes": 1098,
+      "sha256": "c729af85c2964b50b4134836ca721e50ec2abaf274bdfe0f8c2c903c60d775d8"
+    },
+    {
+      "path": "samples/documents/attachment-merge/edited.ofd",
+      "bytes": 99633,
+      "sha256": "730b41ece96e034288b1cad52ac857ba7da5126190d58c42e972d57957c900b0"
+    },
+    {
+      "path": "samples/documents/attachment-merge/edited.pdf",
+      "bytes": 32557,
+      "sha256": "3b1fae52039345fb9679d8db8ccaf211449d51025c4ea90e0f406d7eac6f0410"
+    },
+    {
+      "path": "samples/documents/attachment-merge/first.ofd",
+      "bytes": 97725,
+      "sha256": "c273ab32d15f512a55291fbc1e51187e82aef43bff69c97003d4ab4e19b028c9"
+    },
+    {
+      "path": "samples/documents/attachment-merge/merge.json",
+      "bytes": 84,
+      "sha256": "4b8c4d2db2f23aa4b4f665e04e711c4b4f7215709e3f3625bc0c617f4e90d91c"
+    },
+    {
+      "path": "samples/documents/attachment-merge/merged.ofd",
+      "bytes": 99557,
+      "sha256": "264c3c0b171edbbfb670d9142eda7b823c10e207ba6cb7335047450bd52cf1a5"
+    },
+    {
+      "path": "samples/documents/attachment-merge/merged.pdf",
+      "bytes": 31512,
+      "sha256": "5c6628d47e260588a24b37fa3d1b909728e1ced105937202c4a4647d10a40235"
+    },
+    {
+      "path": "samples/documents/attachment-merge/preview.png",
+      "bytes": 704,
+      "sha256": "83b341977b3df65f999974da5e306ac1afad3c2e832a801924d17464cce00564"
+    },
+    {
+      "path": "samples/documents/attachment-merge/second.ofd",
+      "bytes": 97725,
+      "sha256": "8fc8d59cb4678ae310eb299ffd2f13f3efb805ce62d78ed9d7b941a9d1cfa2d6"
+    },
+    {
+      "path": "scripts/acceptance_attachment_merge.py",
+      "bytes": 7017,
+      "sha256": "e14aad6f5a4520a4e8b67af942cdde8670e34e4807b7a632cf254976a1c43699"
+    },
+    {
+      "path": "src/Ofdrw.Tool/AttachmentMerge.cs",
+      "bytes": 1664,
+      "sha256": "b6a363d9cf16f2f5a0cfbdfa909ed26ff248d9dddd711525efa7773d9de82791"
+    },
+    {
+      "path": "src/Ofdrw.Tool/OfdMerger.cs",
+      "bytes": 44222,
+      "sha256": "899fa7dc403fd8cc0be3fae41452b9e633ee62dfb096059e3806a4a569a90b2c"
+    },
+    {
+      "path": "tests/Ofdrw.Tests/AttachmentMergeTests.cs",
+      "bytes": 9107,
+      "sha256": "b21619c0368a7c7b5bd380d50693d7a1eb861a2f612b14cde09ae5ea2b05b6a4"
+    }
+  ]
+}

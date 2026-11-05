@@ -23,7 +23,10 @@ internal static class PageMergeCommands
         {
             if(!fields.TryGetValue("source",out var source))throw new ArgumentException("Merge source index required.");var index=Positive(source)-1;if(index>=names.Length)throw new ArgumentException("Merge source index exceeds explicit inputs.");var doc=fields.TryGetValue("document",out var document)?Positive(document)-1:0;return(index,doc);
         }
-        var root=Object(json.RootElement,"selections","metadataSource");if(!root.TryGetValue("selections",out var rows)||rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength() is<1 or>128)throw new ArgumentException("Merge plan requires1..128 selections.");
+        var root=Object(json.RootElement,"selections","metadataSource","namespaceAttachments");if(!root.TryGetValue("selections",out var rows)||rows.ValueKind!=JsonValueKind.Array||rows.GetArrayLength() is<1 or>128)throw new ArgumentException("Merge plan requires1..128 selections.");
+        var namespaceAttachments=false;
+        if(root.TryGetValue("namespaceAttachments",out var ns))
+        {if(ns.ValueKind is not(JsonValueKind.True or JsonValueKind.False))throw new ArgumentException("namespaceAttachments must be a Boolean.");namespaceAttachments=ns.GetBoolean();}
         var selections=new List<Selection>();var explicitPages=0;
         foreach(var row in rows.EnumerateArray())
         {
@@ -46,7 +49,13 @@ internal static class PageMergeCommands
             {
                 var reader=readers[selection.Source];var count=reader.GetPageCount(selection.Document);if(selection.Pages?.Any(p=>p>count)==true)throw new ArgumentOutOfRangeException(nameof(args),"Selected page exceeds its document.");occurrences+=selection.Pages?.Length??count;if(occurrences>1000)throw new InvalidDataException("Resolved merge plan exceeds1000 page occurrences.");sources.Add(new(reader,selection.Document,selection.Pages));
             }
-            var output=metadata is{}chosen?OfdMerger.BuildWithMetadata(sources,readers[chosen.Source].Root.Documents[chosen.Document].Info):OfdMerger.Build(sources);output.Write(args[2]);Console.WriteLine(JsonSerializer.Serialize(new{PageCount=occurrences,Selections=selections.Count,ExplicitInputs=names.Length,Scope="Ordered one-based page selection; no signature authentication or redaction"}));return 0;
+            var info=metadata is{}chosen?readers[chosen.Source].Root.Documents[chosen.Document].Info:null;
+            var namespaced=namespaceAttachments?OfdMerger.BuildWithAttachmentNamespaces(sources,info):null;
+            var output=namespaced?.Package??(info!=null?OfdMerger.BuildWithMetadata(sources,info):OfdMerger.Build(sources));
+            output.Write(args[2]);
+            Console.WriteLine(JsonSerializer.Serialize(new{PageCount=occurrences,Selections=selections.Count,ExplicitInputs=names.Length,
+                AttachmentIdentities=namespaced?.Attachments.Select(a=>new{Selection=a.SourceIndex+1,Source=selections[a.SourceIndex].Source+1,Document=a.DocumentIndex+1,a.OriginalId,a.OutputId}),
+                Scope="Ordered one-based page selection; explicit attachment namespaces do not rewrite opaque payload contents; no signature authentication or redaction"}));return 0;
         }
         finally{foreach(var reader in readers)reader.Dispose();}
     }
