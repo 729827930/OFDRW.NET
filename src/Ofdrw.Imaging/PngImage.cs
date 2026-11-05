@@ -3,7 +3,7 @@ using System.IO.Compression;
 
 namespace Ofdrw.Imaging;
 
-/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed,8-bit RGB/RGBA/gray-alpha and16-bit Gray/RGB reduced by high byte; no color management.</summary>
+/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed and8/16-bit gray/RGB with optional alpha.16-bit samples reduce by high byte; no color management.</summary>
 public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
 {
     public static PngImage Decode(ReadOnlySpan<byte> bytes,int maxPixels=4*1024*1024)
@@ -25,7 +25,7 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
                     var w=BinaryPrimitives.ReadUInt32BigEndian(data);var h=BinaryPrimitives.ReadUInt32BigEndian(data[4..]);if(w==0||h==0||w>4*1024*1024||h>4*1024*1024||(long)w*h>maxPixels)throw new InvalidDataException("PNG pixel limit exceeded.");width=(int)w;height=(int)h;type=data[9];
                     depth=data[8];interlace=data[12];if(data[10]!=0||data[11]!=0||interlace>1)throw new NotSupportedException("PNG requires standard compression/filter and interlace0 or Adam7.");
                     channels=type switch{0=>1,2=>3,3=>1,4=>2,6=>4,_=>throw new NotSupportedException("Unsupported PNG color type.")};
-                    if(type==0?depth is not(1 or 2 or 4 or 8 or 16):type==3?depth is not(1 or 2 or 4 or 8):type==2?depth is not(8 or 16):depth!=8)throw new NotSupportedException("PNG sample depth is unsupported for this color type.");break;
+                    if(type==0?depth is not(1 or 2 or 4 or 8 or 16):type==3?depth is not(1 or 2 or 4 or 8):depth is not(8 or 16))throw new NotSupportedException("PNG sample depth is unsupported for this color type.");break;
                 case "PLTE":if(palette!=null||transparency!=null||dataStarted||type is 0 or 4||length==0||length%3!=0||length>768||type==3&&length/3>1<<depth)throw new InvalidDataException("Invalid PNG palette.");palette=data.ToArray();break;
                 case "tRNS":
                     if(transparency!=null||dataStarted||type is 4 or 6||type==3&&palette==null)throw new InvalidDataException("Invalid PNG transparency order/type.");

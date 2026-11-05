@@ -16,7 +16,7 @@ internal static class PngWideTests
     internal static readonly(string,Action)[] Cases=[
         ("PNG16 Gray RGB full-word keys high-byte reduction all filters and Adam7 preserve hidden RGB",Pixels),
         ("PNG16 one-pixel and thin Adam7 passes have exact scanline extents",Tiny),
-        ("PNG16 continuous alpha indexed depth color metadata and malformed bytes refuse",Malformed),
+        ("PNG16 invalid indexed depth color metadata and malformed bytes refuse; former valid alpha input exact",Malformed),
         ("PNG16 existing raw decoded byte envelopes reject before inflate and admit maximum integral pixel boundary",Bounds),
         ("PNG16 image import retains source and explicit normalization budget identity",Import),
         ("PNG16 Chinese template annotation clip native PDF and page editmerge match explicit RGBA8 controls",Pipeline),
@@ -59,7 +59,7 @@ internal static class PngWideTests
     static void Tiny()
     {foreach(var(w,h)in new[]{(1,1),(1,9),(9,1),(3,2)})foreach(var type in new[]{0,2}){var s=Create(type,w,h,true);Same(s.Rgba,PngImage.Decode(s.Bytes).Rgba);}}
     static void Malformed()
-    {foreach(var type in new[]{3,4,6})Refuse(()=>PngImage.Decode(Encode(1,1,type,16,false,new byte[9])));foreach(var extra in new[]{"gAMA","iCCP","acTL"})Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0,0],extra:extra)));Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0])));Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0,0,0])));var bad=Create().Bytes;bad[bad.Length-1]^=1;Refuse(()=>PngImage.Decode(bad));Refuse(()=>PngImage.Decode(Create(2,2,2).Bytes,3));}
+    {foreach(var type in new[]{3,4})Refuse(()=>PngImage.Decode(Encode(1,1,type,16,false,new byte[9])));Same(new byte[4],PngImage.Decode(Encode(1,1,6,16,false,new byte[9])).Rgba);foreach(var extra in new[]{"gAMA","iCCP","acTL"})Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0,0],extra:extra)));Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0])));Refuse(()=>PngImage.Decode(Encode(1,1,0,16,false,[0,0,0,0])));var bad=Create().Bytes;bad[bad.Length-1]^=1;Refuse(()=>PngImage.Decode(bad));Refuse(()=>PngImage.Decode(Create(2,2,2).Bytes,3));}
     static void Bounds()
     {
         const int width=16*1024*1024/6;var bad=Encode(width+1,1,2,16,false,[]);var start=GC.GetAllocatedBytesForCurrentThread();for(var i=0;i<8;i++){try{_=PngImage.Decode(bad);}catch(InvalidDataException e)when(e.Message.Contains("envelope",StringComparison.Ordinal)){continue;}throw new Exception("Must refuse scanline bytes before inflate");}var allocated=GC.GetAllocatedBytesForCurrentThread()-start;if(allocated>512*1024)throw new Exception($"PNG16 rejection allocated {allocated}");

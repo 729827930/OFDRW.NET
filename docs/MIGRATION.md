@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment207: static16-bit alpha PNG images
+
+共享PNG解码补齐GrayAlpha16/RGBA16，普通/Adam7及5种字节滤波沿原预算，完整样本高字节缩减为straight RGBA8，保留隐藏RGB和默认原始PNG。完整功能1561/0；4份FFmpeg原始16位参考、8份旧无Alpha参考和30组全页Native/RSVG/Cairo控制通过。原JPEG17项严格像素失败及其他旧失败不改判；这不是完整16位输出、色彩管理、全ImageIO或模块等价。见[PNG16-ALPHA.md](PNG16-ALPHA.md)。
+
 ## Increment199: static Highlight annotation appearances
 
 Core/Reader新增有界Highlight类型，复用严格单路径外观并保留原类型字面值、文档资源及独立Alpha；支持已测显示、显式PDF/SVG扁平化、分组移动和页面编辑合并。专项6/0、全套1501/0，21组同后端控制通过；不推断选中文字、特殊混合或交互式PDF高亮。旧失败和模块未完成状态保留，见[HIGHLIGHT-ANNOTATIONS.md](HIGHLIGHT-ANNOTATIONS.md)。

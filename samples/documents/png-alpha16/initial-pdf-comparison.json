@@ -1,0 +1,12 @@
+{
+  "differingPDFObjects": [
+    30
+  ],
+  "infoObject": 30,
+  "differentMetadataKeys": [
+    "/OfdDocumentInfo0"
+  ],
+  "sourceDocInfo": "<ofd:DocInfo xmlns:ofd=\"http://www.ofdspec.org/2016\"><ofd:DocID>e9d8a96757662319a58731a8b173c851</ofd:DocID><ofd:Title>\u4e2d\u6587\u900f\u660e\u56fe\u7247\u8868\u5355</ofd:Title><ofd:CreationDate>2026-11-05</ofd:CreationDate><ofd:ModDate>2026-11-05</ofd:ModDate></ofd:DocInfo>",
+  "controlDocInfo": "<ofd:DocInfo xmlns:ofd=\"http://www.ofdspec.org/2016\"><ofd:DocID>a151e3c147796d085a4f3cc23df11eb1</ofd:DocID><ofd:Title>\u4e2d\u6587\u900f\u660e\u56fe\u7247\u8868\u5355</ofd:Title><ofd:CreationDate>2026-11-05</ofd:CreationDate><ofd:ModDate>2026-11-05</ofd:ModDate></ofd:DocInfo>",
+  "scope": "Initial unrelated document IDs differ because annotation editor produces new identities; no rendering threshold modified"
+}

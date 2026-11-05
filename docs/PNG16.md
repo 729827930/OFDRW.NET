@@ -1,5 +1,9 @@
 # Bounded Gray16/RGB16 PNG input
 
+Current extension: [static GrayAlpha16/RGBA16](PNG16-ALPHA.md) adds an explicit
+high-byte alpha display policy. The text below records the original195/196 scope;
+its former continuous-alpha refusal is superseded only by that bounded extension.
+
 The shared managed PNG decoder now accepts color types0(gray) and2(truecolor) with
 16-bit network-order samples, both noninterlaced and Adam7, using all five byte filters.
 This closes the image-codec dependency for raw image resources, image-page import,
