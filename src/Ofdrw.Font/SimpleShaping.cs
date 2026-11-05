@@ -8,7 +8,7 @@ public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance
 
 public sealed partial class SfntFont
 {
-    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap including declared variation sequences, optional GSUB liga and GPOS kern,
+    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap including declared variation sequences, optional GSUB liga and GPOS kern single/pair positioning,
     /// or TrueType version-zero horizontal format-zero kern when GPOS is absent.
     /// No normalization, ccmp/locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
     public ShapedRun ShapeSimpleHorizontal(string text, double size, string script = "latn")
@@ -44,7 +44,7 @@ public sealed partial class SfntFont
         if (tables.TryGetValue("GPOS", out var gpos))
         {
             foreach (var lookup in FeatureLookups(gpos, script, "kern", ref budget))
-                for (var i = 0; i+1 < glyphs.Count; i++) if (ApplyPair(gpos, lookup, glyphs, i, ref budget)) i++;
+                for (var i = 0; i < glyphs.Count; i++) if (ApplyPositioning(gpos, lookup, glyphs, i, ref budget)) i++;
         }
         else if (tables.TryGetValue("kern", out var kern))
             ApplyLegacyKerning(kern, glyphs, ref budget);
@@ -84,18 +84,21 @@ public sealed partial class SfntFont
         }
         return result.Select(i=>lookups+Word(t,lookups+2+i*2)).ToArray();
     }
-    private int Coverage((int Offset, int Length) t, int at, ushort glyph, ref int budget)
+    private int Coverage((int Offset, int Length) t, int at, ushort glyph, ref int budget, int? requiredCount=null)
     {
         var format=Word(t,at); var count=Word(t,at+2); budget+=count; if(budget>1000000)throw new InvalidDataException("Shaping coverage work limit exceeded.");
         if(format==1)
         {
+            if(requiredCount is{}required&&count!=required)throw new InvalidDataException("Single positioning coverage/value count mismatch.");
             At(t,at+4,count*2); var previous=-1; var found=-1;
             for(var i=0;i<count;i++) { var g=Word(t,at+4+i*2); if(g<=previous || g>=GlyphCount)throw new InvalidDataException("Invalid coverage glyphs."); if(g==glyph)found=i; previous=g; } return found;
         }
         if(format==2)
         {
             At(t,at+4,count*6); var previous=-1; var expected=0; var found=-1;
-            for(var i=0;i<count;i++) { var r=at+4+i*6; var first=Word(t,r); var last=Word(t,r+2); var index=Word(t,r+4); if(first<=previous || last<first || last>=GlyphCount || index!=expected)throw new InvalidDataException("Invalid coverage ranges."); if(glyph>=first && glyph<=last)found=index+glyph-first; previous=last; expected+=last-first+1; } return found;
+            for(var i=0;i<count;i++) { var r=at+4+i*6; var first=Word(t,r); var last=Word(t,r+2); var index=Word(t,r+4); if(first<=previous || last<first || last>=GlyphCount || index!=expected)throw new InvalidDataException("Invalid coverage ranges."); if(glyph>=first && glyph<=last)found=index+glyph-first; previous=last; expected+=last-first+1; }
+            if(requiredCount is{}required&&expected!=required)throw new InvalidDataException("Single positioning coverage/value count mismatch.");
+            return found;
         }
         throw new NotSupportedException("Unsupported OpenType coverage format.");
     }
@@ -150,12 +153,28 @@ public sealed partial class SfntFont
     {
         var v=g[index]; for(var bit=1;bit<=8;bit*=2)if((format&bit)!=0){var n=I16(At(t,at,2));at+=2;v=bit switch{1=>v with{OffsetX=v.OffsetX+n},2=>v with{OffsetY=v.OffsetY+n},4=>v with{Advance=v.Advance+n},_=>throw new NotSupportedException("Vertical advance adjustments are unsupported.")};}g[index]=v;
     }
-    private bool ApplyPair((int Offset,int Length)t,int lookup,List<ShapedGlyph>g,int index,ref int budget)
+    private bool ApplyPositioning((int Offset,int Length)t,int lookup,List<ShapedGlyph>g,int index,ref int budget)
     {
         foreach(var(type,sub)in Subtables(t,lookup,9))
         {
-            if(++budget>1000000)throw new InvalidDataException("Shaping work limit exceeded."); if(type!=2)throw new NotSupportedException("Simple kern requires pair GPOS.");
-            var format=Word(t,sub); var coverage=Coverage(t,sub+Word(t,sub+2),g[index].GlyphId,ref budget); if(coverage<0)continue;
+            if(++budget>1000000)throw new InvalidDataException("Shaping work limit exceeded.");
+            if(type is not(1 or 2))throw new NotSupportedException("Simple kern requires single/pair GPOS.");
+            if(type==2&&index+1>=g.Count)return false;
+            var format=Word(t,sub);
+            if(type==1)
+            {
+                if(format is not(1 or 2))throw new NotSupportedException("Unsupported single GPOS format.");
+                var valueFormat=Word(t,sub+4);var size=ValueSize(valueFormat);
+                var count=format==2?Word(t,sub+6):1;
+                var values=sub+(format==2?8:6);At(t,values,count*size);
+                var covered=Coverage(t,sub+Word(t,sub+2),g[index].GlyphId,ref budget,format==2?count:null);
+                if(covered<0)continue;
+                Value(t,values+(format==2?covered*size:0),valueFormat,g,index);
+                // A matching zero-format record also consumes this glyph in this
+                // lookup. Never apply a second overlapping single subtable.
+                return false;
+            }
+            var coverage=Coverage(t,sub+Word(t,sub+2),g[index].GlyphId,ref budget); if(coverage<0)continue;
             var f1=Word(t,sub+4);var f2=Word(t,sub+6);var size1=ValueSize(f1);var size2=ValueSize(f2); int value=-1;
             if(format==1)
             {

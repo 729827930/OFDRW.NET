@@ -16,6 +16,8 @@
 
 224新增画布四向定位与字距已验证；无竖排GSUB/vmtx、复杂整形或BiDi。独立Java参考隔离了字体宽度来源，不能扩称AWT/font加载等价。旧全视觉失败不重分类。
 
+225的30组GPOS single/pair新样例与HarfBuzz一致，不改变214旧legacy-kern四项失败。新增范围只在显式简单整形入口；Flow/Canvas普通文字不自动整形，上下文、marks及通用特性选择仍缺。
+
 ## 不可写成已验收
 
 - 本次新克隆的首次SDK构建因NuGet-Migrations命名互斥锁目录EROFS失败，未完成冷测试/publish；不得以原环境1602项通过代替。见 [冷启动记录](cold-start.json)。

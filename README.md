@@ -1,3 +1,5 @@
+最新225：[GPOS单字形定位](docs/GPOS-SINGLE-POSITION.md)，完整移植仍未完成，以交接入口为准。
+
 最新224：画布四向文字与字距，见[交接入口](HANDOFF.md)及[范围](docs/CANVAS-TEXT-DIRECTIONS.md)。历史统计不代表当前完整度。
 
 # OFDRW.NET

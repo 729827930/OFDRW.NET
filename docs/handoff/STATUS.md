@@ -1,6 +1,6 @@
 # 当前能力与明确缺口
 
-当前产品：224画布四向文字/字距，日期2026-11-05；产品提交 `54ccc5d2ab859c26bc5d4172e5cc2a47ac73f986`，[完成记录](../verification/increment-224-completion.json)；[范围](../CANVAS-TEXT-DIRECTIONS.md)、[实际验证](../verification/increment-224-canvas-directions.json)。1649全套通过，5专项；固定Java80组一致，非完整竖排整形。
+当前产品：225显式简单整形GPOS单字形定位；[范围](../GPOS-SINGLE-POSITION.md)、[验证](../verification/increment-225-single-position.json)。1654全套、5专项通过；30组FontTools/HarfBuzz一致。
 14上游模块：0完整、9部分、5待做。570主Java源码映射：0完整、212部分、358待做。**这些不是功能数量或完成率**，不能据此估计“还差百分之几”。源码清单以固定上游完整清单为分母；未开始模块不能漏计。
 
 ## 仓库结构
@@ -30,7 +30,7 @@
 | core / Partial | 文档页区、文字/路径/图片、资源、模板/Composite、裁剪/样式、部分注释/导航/附件/权限声明 | 完整schema/API、全部动作和注释类型、任意颜色/绘制/扩展语义；声明权限不是DRM |
 | pkg / Partial | 安全ZIP、目录查看、原始部件导入导出、可变草稿、显式活XML缓存/局部内存刷新及整体Flush | Java父子目录对象身份/修改、文件系统dirty flush等完整容器行为；仍有内存缓存，流I/O可能部分写出 |
 | layout / Partial | 单列段落、显式UVS普通/富文本/表格、图片、表格内容与有界跨行跨列、重复表头、分页控制、页眉页脚/总页数、Canvas | 复杂排版/复杂整形、浮动多栏、通用事件/回调及任意表格等价；表格为显式.NET适配，不能虚称上游完整Table |
-| font / Partial | SFNT/TTC选面、精确名称、cmap4/6/10/12/13及显式cmap14 UVS、glyf/CFF1、显式liga/GPOS和legacy kern | ccmp/locl/marks/双向/复杂脚本、跨span序列、变量字体、真正彩色字形、通用子集化和系统发现等；不能静默换字体 |
+| font / Partial | SFNT/TTC选面、精确名称、cmap4/6/10/12/13及显式cmap14 UVS、glyf/CFF1、显式liga/GPOS single+pair及legacy kern | ccmp/locl/marks/双向/复杂脚本、跨span序列、变量字体、真正彩色字形、通用子集化和系统发现等；不能静默换字体 |
 | full / Pending | 无完整聚合模块等价 | 依赖齐备后的.NET聚合分发设计；不要发布空壳包冒充完成 |
 | reader / Partial | 元数据、多文档、资源作用域、模板/Composite、源文字/区域/关键词、部分注释附件 | 完整阅读器/资源与外观组合、印章文档、所有编码/交互语义；源文字不是OCR、可见字形或脱敏 |
 | sign / Partial | 签名声明/引用读取、明确SHA256或SM3的未认证摘要比较 | 密码学签名/验签、CMS/SES/信任链/时间/印章；始终NOT_VERIFIED |
@@ -58,4 +58,6 @@
 
 此前222：[活XML缓存](../LIVE-XML-CACHE.md)提供同部件活对象身份、保留未变XML原字节、显式局部/整批提交与源替换冲突检测。1638全套、6专项、23普通发布检查通过；25CLI、14PDF页和16同后端零差通过。不是自动OFD图修复或重新排版，不自动Flush/Dispose写入；原快照API保持，完整Java容器仍未等价。
 
-最新223：[多文档PDF导航](../PDF-SCOPED-NAVIGATION.md)使同包多文档的同名书签可显式导出，名字前缀使用原文档序号，嵌套目录/页内链接仍按来源解析。1644全套、6专项、23普通发布检查通过；独立18CLI、35PDF页和19同Cairo后端零差。默认冲突与缺失目标拒绝保持；不是任意交互、Java等价或跨后端视觉通过。
+此前223：[多文档PDF导航](../PDF-SCOPED-NAVIGATION.md)使同包多文档的同名书签可显式导出，名字前缀使用原文档序号，嵌套目录/页内链接仍按来源解析。1644全套、6专项、23普通发布检查通过；独立18CLI、35PDF页和19同Cairo后端零差。默认冲突与缺失目标拒绝保持；不是任意交互、Java等价或跨后端视觉通过。
+
+225支持所选kern特性SinglePos1/2及type9扩展，处理sole/final glyph，保持零值匹配和pair推进语义。不是上下文/marks或通用字体引擎。实际验收及未验边界见当前交接。

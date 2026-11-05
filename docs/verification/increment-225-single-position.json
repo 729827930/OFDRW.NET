@@ -1,0 +1,5167 @@
+{
+  "passed": true,
+  "functionalPassed": true,
+  "shapes": [
+    {
+      "font": "single1",
+      "text": "A",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "A",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          }
+        ],
+        "advance": 640
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          }
+        ],
+        "advance": 640
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single1",
+      "text": "V",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "V",
+        "glyphs": [
+          {
+            "GlyphId": 3,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          }
+        ],
+        "advance": 640
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 20,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          }
+        ],
+        "advance": 640
+      },
+      "expected": [
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single1",
+      "text": "AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "AVA",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          }
+        ],
+        "advance": 1920
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 660,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 2,
+            "cluster": 2,
+            "originX": 1300,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          }
+        ],
+        "advance": 1920
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 660,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 2,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1300,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single1",
+      "text": "office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "office",
+        "glyphs": [
+          {
+            "GlyphId": 5,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 1,
+            "Utf16Length": 3,
+            "Advance": 1000,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 2800
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 5,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 8,
+            "cluster": 4,
+            "originX": 1600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 5,
+            "originX": 2200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 2800
+      },
+      "expected": [
+        {
+          "glyph": 5,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 1,
+          "length": 3,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 1000
+        },
+        {
+          "glyph": 8,
+          "cluster": 4,
+          "length": 1,
+          "originX": 1600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "single1",
+      "text": "AV office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "AV office",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 4,
+            "Utf16Length": 3,
+            "Advance": 1000,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 8,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4330
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 660,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1280,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1530,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 4,
+            "originX": 2130,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 8,
+            "cluster": 7,
+            "originX": 3130,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 8,
+            "originX": 3730,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4330
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 660,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 1,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1280,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1530,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 4,
+          "length": 3,
+          "originX": 2130,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 1000
+        },
+        {
+          "glyph": 8,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3130,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 8,
+          "length": 1,
+          "originX": 3730,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "single1",
+      "text": "Toto AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single1",
+        "text": "Toto AVA",
+        "glyphs": [
+          {
+            "GlyphId": 4,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 10,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 6,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": -30
+          }
+        ],
+        "advance": 4570
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 4,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 10,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 4,
+            "originX": 2400,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 5,
+            "originX": 2670,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 3,
+            "cluster": 6,
+            "originX": 3310,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          },
+          {
+            "glyph": 2,
+            "cluster": 7,
+            "originX": 3950,
+            "originY": -30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": -30
+          }
+        ],
+        "advance": 4570
+      },
+      "expected": [
+        {
+          "glyph": 4,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 1,
+          "length": 1,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 10,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 1,
+          "cluster": 4,
+          "length": 1,
+          "originX": 2400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 2,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2670,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "length": 1,
+          "originX": 3310,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        },
+        {
+          "glyph": 2,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3950,
+          "originY": -30,
+          "offsetX": 20,
+          "offsetY": -30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "A",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "A",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "V",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "V",
+        "glyphs": [
+          {
+            "GlyphId": 3,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": -10,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "expected": [
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "length": 1,
+          "originX": -10,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "AVA",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 1830
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 630,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 2,
+            "originX": 1210,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 1830
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 630,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1210,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "office",
+        "glyphs": [
+          {
+            "GlyphId": 5,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 1,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 5,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 1,
+            "originX": 605,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 4,
+            "originX": 1625,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 5,
+            "originX": 2225,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "expected": [
+        {
+          "glyph": 5,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 1,
+          "length": 3,
+          "originX": 605,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 4,
+          "length": 1,
+          "originX": 1625,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2225,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "AV office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "AV office",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 4,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 8,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4265
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 630,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1190,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1440,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 4,
+            "originX": 2045,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 7,
+            "originX": 3065,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 8,
+            "originX": 3665,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4265
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 630,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 1,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1190,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1440,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 4,
+          "length": 3,
+          "originX": 2045,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3065,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 8,
+          "length": 1,
+          "originX": 3665,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "single2",
+      "text": "Toto AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "single2",
+        "text": "Toto AVA",
+        "glyphs": [
+          {
+            "GlyphId": 4,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 10,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 6,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 4480
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 4,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 10,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 4,
+            "originX": 2400,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 5,
+            "originX": 2670,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 6,
+            "originX": 3280,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 7,
+            "originX": 3860,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 4480
+      },
+      "expected": [
+        {
+          "glyph": 4,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 1,
+          "length": 1,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 10,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 1,
+          "cluster": 4,
+          "length": 1,
+          "originX": 2400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 2,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2670,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "length": 1,
+          "originX": 3280,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3860,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "A",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "A",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "V",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "V",
+        "glyphs": [
+          {
+            "GlyphId": 3,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": -10,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "expected": [
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "length": 1,
+          "originX": -10,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "AVA",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 1830
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 630,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 2,
+            "originX": 1210,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 1830
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 630,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1210,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "office",
+        "glyphs": [
+          {
+            "GlyphId": 5,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 1,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 5,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 1,
+            "originX": 605,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 4,
+            "originX": 1625,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 5,
+            "originX": 2225,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "expected": [
+        {
+          "glyph": 5,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 1,
+          "length": 3,
+          "originX": 605,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 4,
+          "length": 1,
+          "originX": 1625,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2225,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "AV office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "AV office",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 4,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 8,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4265
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 630,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1190,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1440,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 4,
+            "originX": 2045,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 7,
+            "originX": 3065,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 8,
+            "originX": 3665,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4265
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 630,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 1,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1190,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1440,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 4,
+          "length": 3,
+          "originX": 2045,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3065,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 8,
+          "length": 1,
+          "originX": 3665,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "extension",
+      "text": "Toto AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "extension",
+        "text": "Toto AVA",
+        "glyphs": [
+          {
+            "GlyphId": 4,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 10,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 6,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 4480
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 4,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 10,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 4,
+            "originX": 2400,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 5,
+            "originX": 2670,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 6,
+            "originX": 3280,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 7,
+            "originX": 3860,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 4480
+      },
+      "expected": [
+        {
+          "glyph": 4,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 1,
+          "length": 1,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 10,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 1,
+          "cluster": 4,
+          "length": 1,
+          "originX": 2400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 2,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2670,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "length": 1,
+          "originX": 3280,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3860,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "A",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "A",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 640
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "V",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "V",
+        "glyphs": [
+          {
+            "GlyphId": 3,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": -10,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "expected": [
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "length": 1,
+          "originX": -10,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "AVA",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 560,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 490,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 1690
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 560,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 550,
+            "originY": -20,
+            "advanceX": 490,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 2,
+            "originX": 1070,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 1690
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 560
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 550,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 490
+        },
+        {
+          "glyph": 2,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1070,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "office",
+        "glyphs": [
+          {
+            "GlyphId": 5,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 1,
+            "Utf16Length": 3,
+            "Advance": 985,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 2785
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 5,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 1,
+            "originX": 605,
+            "originY": 15,
+            "advanceX": 985,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 4,
+            "originX": 1585,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 5,
+            "originX": 2185,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 2785
+      },
+      "expected": [
+        {
+          "glyph": 5,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 1,
+          "length": 3,
+          "originX": 605,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 985
+        },
+        {
+          "glyph": 8,
+          "cluster": 4,
+          "length": 1,
+          "originX": 1585,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2185,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "AV office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "AV office",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 560,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 4,
+            "Utf16Length": 3,
+            "Advance": 985,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 8,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4145
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 20,
+            "originY": 30,
+            "advanceX": 560,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 550,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1110,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1360,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 4,
+            "originX": 1965,
+            "originY": 15,
+            "advanceX": 985,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 7,
+            "originX": 2945,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 8,
+            "originX": 3545,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4145
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 20,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 560
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 550,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 1,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1110,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1360,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 4,
+          "length": 3,
+          "originX": 1965,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 985
+        },
+        {
+          "glyph": 8,
+          "cluster": 7,
+          "length": 1,
+          "originX": 2945,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 8,
+          "length": 1,
+          "originX": 3545,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "mixed",
+      "text": "Toto AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "mixed",
+        "text": "Toto AVA",
+        "glyphs": [
+          {
+            "GlyphId": 4,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 10,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 560,
+            "OffsetX": 20,
+            "OffsetY": 30
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 6,
+            "Utf16Length": 1,
+            "Advance": 490,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 640,
+            "OffsetX": 20,
+            "OffsetY": 30
+          }
+        ],
+        "advance": 4340
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 4,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 10,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 4,
+            "originX": 2400,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 5,
+            "originX": 2670,
+            "originY": 30,
+            "advanceX": 560,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          },
+          {
+            "glyph": 3,
+            "cluster": 6,
+            "originX": 3200,
+            "originY": -20,
+            "advanceX": 490,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 7,
+            "originX": 3720,
+            "originY": 30,
+            "advanceX": 640,
+            "advanceY": 0,
+            "offsetX": 20,
+            "offsetY": 30
+          }
+        ],
+        "advance": 4340
+      },
+      "expected": [
+        {
+          "glyph": 4,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 1,
+          "length": 1,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 10,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 1,
+          "cluster": 4,
+          "length": 1,
+          "originX": 2400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 2,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2670,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 560
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "length": 1,
+          "originX": 3200,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 490
+        },
+        {
+          "glyph": 2,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3720,
+          "originY": 30,
+          "offsetX": 20,
+          "offsetY": 30,
+          "advance": 640
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "A",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "A",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 600
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 600
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "V",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "V",
+        "glyphs": [
+          {
+            "GlyphId": 3,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": -10,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          }
+        ],
+        "advance": 550
+      },
+      "expected": [
+        {
+          "glyph": 3,
+          "cluster": 0,
+          "length": 1,
+          "originX": -10,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "AVA",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 1750
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 590,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 2,
+            "originX": 1150,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 1750
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 590,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1150,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "office",
+        "glyphs": [
+          {
+            "GlyphId": 5,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 1,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 5,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 1,
+            "originX": 605,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 4,
+            "originX": 1625,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 5,
+            "originX": 2225,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 2825
+      },
+      "expected": [
+        {
+          "glyph": 5,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 1,
+          "length": 3,
+          "originX": 605,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 4,
+          "length": 1,
+          "originX": 1625,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2225,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "AV office",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "AV office",
+        "glyphs": [
+          {
+            "GlyphId": 2,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 11,
+            "Utf16Start": 4,
+            "Utf16Length": 3,
+            "Advance": 1025,
+            "OffsetX": 5,
+            "OffsetY": 15
+          },
+          {
+            "GlyphId": 8,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 9,
+            "Utf16Start": 8,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4225
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 590,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1150,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1400,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 4,
+            "originX": 2005,
+            "originY": 15,
+            "advanceX": 1025,
+            "advanceY": 0,
+            "offsetX": 5,
+            "offsetY": 15
+          },
+          {
+            "glyph": 8,
+            "cluster": 7,
+            "originX": 3025,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 9,
+            "cluster": 8,
+            "originX": 3625,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4225
+      },
+      "expected": [
+        {
+          "glyph": 2,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 3,
+          "cluster": 1,
+          "length": 1,
+          "originX": 590,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 1,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1150,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 11,
+          "cluster": 4,
+          "length": 3,
+          "originX": 2005,
+          "originY": 15,
+          "offsetX": 5,
+          "offsetY": 15,
+          "advance": 1025
+        },
+        {
+          "glyph": 8,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3025,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 9,
+          "cluster": 8,
+          "length": 1,
+          "originX": 3625,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    },
+    {
+      "font": "subtables",
+      "text": "Toto AVA",
+      "fontToolsSpecExact": true,
+      "harfBuzzExact": true,
+      "product": {
+        "name": "subtables",
+        "text": "Toto AVA",
+        "glyphs": [
+          {
+            "GlyphId": 4,
+            "Utf16Start": 0,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 1,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 10,
+            "Utf16Start": 2,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 5,
+            "Utf16Start": 3,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 1,
+            "Utf16Start": 4,
+            "Utf16Length": 1,
+            "Advance": 250,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 5,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          },
+          {
+            "GlyphId": 3,
+            "Utf16Start": 6,
+            "Utf16Length": 1,
+            "Advance": 550,
+            "OffsetX": -10,
+            "OffsetY": -20
+          },
+          {
+            "GlyphId": 2,
+            "Utf16Start": 7,
+            "Utf16Length": 1,
+            "Advance": 600,
+            "OffsetX": 0,
+            "OffsetY": 0
+          }
+        ],
+        "advance": 4400
+      },
+      "harfBuzz": {
+        "glyphs": [
+          {
+            "glyph": 4,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 10,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 5,
+            "cluster": 3,
+            "originX": 1800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 4,
+            "originX": 2400,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 5,
+            "originX": 2650,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 6,
+            "originX": 3240,
+            "originY": -20,
+            "advanceX": 550,
+            "advanceY": 0,
+            "offsetX": -10,
+            "offsetY": -20
+          },
+          {
+            "glyph": 2,
+            "cluster": 7,
+            "originX": 3800,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "advance": 4400
+      },
+      "expected": [
+        {
+          "glyph": 4,
+          "cluster": 0,
+          "length": 1,
+          "originX": 0,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 1,
+          "length": 1,
+          "originX": 600,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 10,
+          "cluster": 2,
+          "length": 1,
+          "originX": 1200,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 5,
+          "cluster": 3,
+          "length": 1,
+          "originX": 1800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 1,
+          "cluster": 4,
+          "length": 1,
+          "originX": 2400,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 250
+        },
+        {
+          "glyph": 2,
+          "cluster": 5,
+          "length": 1,
+          "originX": 2650,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        },
+        {
+          "glyph": 3,
+          "cluster": 6,
+          "length": 1,
+          "originX": 3240,
+          "originY": -20,
+          "offsetX": -10,
+          "offsetY": -20,
+          "advance": 550
+        },
+        {
+          "glyph": 2,
+          "cluster": 7,
+          "length": 1,
+          "originX": 3800,
+          "originY": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "advance": 600
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "calls": [
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "A",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "V",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "AV office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf",
+        "Toto AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "A",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "V",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "AV office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf",
+        "Toto AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "A",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "V",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "AV office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf",
+        "Toto AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "A",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "V",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "AV office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf",
+        "Toto AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "A",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "V",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "AV office",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "font-probe",
+        "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf",
+        "Toto AVA",
+        "--shape"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd",
+        "/tmp/ofdrw-single225-independent/source-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/source-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/source-actual-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/source-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/source-actual-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd",
+        "/tmp/ofdrw-single225-independent/source-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd",
+        "1",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/source-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/source-control-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/source-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/source-control-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-single225-independent/edit.json",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-single225-independent/edit.json",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "/tmp/ofdrw-single225-independent/edited-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/edited-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-actual-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/edited-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-actual-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/edited-actual-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-actual-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "/tmp/ofdrw-single225-independent/edited-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/edited-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-control-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/edited-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-control-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/edited-control-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-single225-independent/edited-control-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "/tmp/ofdrw-single225-independent/edited-actual.ofd",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "/tmp/ofdrw-single225-independent/edited-control.ofd",
+        "/tmp/ofdrw-single225-acceptance/assets/single-position/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "/tmp/ofdrw-single225-independent/merged-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/merged-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-actual-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-actual-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/merged-actual-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-actual-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "4",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-actual-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-actual-4.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "5",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-actual-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-actual.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-actual-5.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "/tmp/ofdrw-single225-independent/merged-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "1",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/merged-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-control-1.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "2",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-control-2.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "3",
+        "120",
+        "160",
+        "/tmp/ofdrw-single225-independent/merged-control-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-control-3.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "4",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-control-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-control-4.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "5",
+        "160",
+        "120",
+        "/tmp/ofdrw-single225-independent/merged-control-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-single225-independent/merged-control.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-single225-independent/merged-control-5.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    }
+  ],
+  "pdfPages": 20,
+  "wholeLibraryVisualPassed": false,
+  "fontToolsVersion": "4.61.1",
+  "harfBuzzVersion": "10.2.0",
+  "round": 225,
+  "fullSuite": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1654",
+    "failures": "0",
+    "time": "72.887305"
+  },
+  "targeted": {
+    "name": "Ofdrw.Foundation",
+    "tests": "5",
+    "failures": "0",
+    "time": "0.577567"
+  },
+  "ordinaryPublishedChecks": 23,
+  "before": {
+    "suite": {
+      "name": "Ofdrw.Foundation",
+      "tests": "5",
+      "failures": "4",
+      "time": "0.103148"
+    },
+    "cases": [
+      {
+        "name": "GPOS single positioning includes final and sole glyph with signed placement",
+        "failure": null
+      },
+      {
+        "name": "GPOS single extension and mixed pair lookups retain order and liga clusters",
+        "failure": null
+      },
+      {
+        "name": "GPOS single malformed coverage counts formats flags and truncated records refuse",
+        "failure": null
+      },
+      {
+        "name": "GPOS single declared unsupported vertical and device records refuse without writer append",
+        "failure": null
+      },
+      {
+        "name": "Shaped single-position Chinese form preserves glyph origins and original text",
+        "failure": null
+      }
+    ]
+  },
+  "originalFailuresResolved": 4,
+  "beforeLogSHA256": "52c2c6176687117913fbe020ce6b8f276931a7e0345c0a422eec71d04f432165",
+  "additionalTestCompileError": {
+    "error": "CS0136 duplicate local at, renamed test local field; no product-code change",
+    "logSHA256": "3054ed246a005b3e710144efd8c640d881fdec0a2cb5a6cff9070a7be5dc7210",
+    "correctedTargetPassed": true
+  },
+  "fixtureReplay": {
+    "passed": true,
+    "hashes": {
+      "tests/Ofdrw.Tests/Fixtures/SinglePosition/extension.ttf": "65b01dc45f278b818ac598cb9e1840405823d475b43b0d2b89243c8557105546",
+      "tests/Ofdrw.Tests/Fixtures/SinglePosition/mixed.ttf": "ee47a079edd6335b7d991defce972814fc39256d7c112720afa6943f94f3a3f0",
+      "tests/Ofdrw.Tests/Fixtures/SinglePosition/single1.ttf": "92fbc41e7cf6d6f6d7d1b65be9138c98c3cc88602ca2004bd7f51f0faebf2d96",
+      "tests/Ofdrw.Tests/Fixtures/SinglePosition/single2.ttf": "98c39936f7855265d5457b6f0ce43f7de5d3d303e56abd802953b5a6cdcba9f5",
+      "tests/Ofdrw.Tests/Fixtures/SinglePosition/subtables.ttf": "11d895108c2b14bbb711bd12fe1bdd1c9bdedcf6797b6304a4479cff65edc411"
+    }
+  },
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "sdk": "10.0.403",
+  "runtime": "10.0.14",
+  "tools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0"
+  },
+  "review": "Main-session source/bounds/order/side-effect review plus independent FontTools/HarfBuzz/pypdf/RSVG/Cairo; no second AI reviewer",
+  "reference": "https://learn.microsoft.com/en-us/typography/opentype/spec/gpos",
+  "inherited": "Historical strict visual and legacy-kern HarfBuzz failures not reclassified or rerun. Cold-clone EROFS, Actions UNKNOWN, HTML policy, NOT_VERIFIED, other platforms remain.",
+  "sampleHashes": {
+    "samples/documents/single-position/README.md": "8ba5e12c73d60cf3dd77a5a3c35b6bb7d51b6645b5232dbce31bbe58f2b5a2fc",
+    "samples/documents/single-position/control.ofd": "c26b77de4cbd6439dc32e9db4d9cc91791c55fce2fcd11cc409c8038e52d1298",
+    "samples/documents/single-position/preview.png": "92caa36c3e6d82ec764456a701e3113b584ef175699fc7e329ce1610b2463351",
+    "samples/documents/single-position/source.pdf": "29ee89233b803a49cf24f117437ea52884beed60b6cbd6ab54c36bbb4980add8",
+    "samples/documents/single-position/source.ofd": "ab24b3c0c1724e05dc40172b515b3b11b5241039942640929bd1c3871aebcf42"
+  }
+}
