@@ -472,3 +472,5 @@ Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与�
 [固定字位文字替换](docs/POSITION-PRESERVING-REPLACEMENT.md) 支持同scalar数的二维/定向正文文字，保留原X/Y/DeltaX/DeltaY及方向：[中文实测样例](samples/documents/positioned-replacement/README.md)。旧自动替换行为不变；不推断纵排、不重排、不当作脱敏。
 
 当前新增：[显式书签命名空间合并](docs/BOOKMARK-MERGE.md)支持同名目录的成套文档合并，默认冲突拒绝保持；完整移植仍未完成。
+
+当前新增：[显式活XML缓存及局部刷新](docs/LIVE-XML-CACHE.md)保持未变部件原字节，整批失败不部分写入草稿；不是完整Java容器或自动OFD修复。

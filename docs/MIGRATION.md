@@ -283,3 +283,5 @@ Increment217: [opt-in Unicode variation paragraph flow](VARIATION-FLOW.md) measu
 Increment218: [complete bounded TIFF scan-page import](MULTIPAGE-TIFF.md), opt-in next-IFD traversal, cycle/global-range and aggregate budgets, existing codecs/orientation and real OFD/PDF/editmerge controls. Pinned Java ImageConverter remains oneimage-per-call; explicit .NET extension, no module/file promotion or full TIFF/visual claim.
 
 当前新增：[显式书签命名空间合并](BOOKMARK-MERGE.md)支持同名目录的成套文档合并，默认冲突拒绝保持；完整移植仍未完成。
+
+当前新增：[显式活XML缓存及局部刷新](LIVE-XML-CACHE.md)保持未变部件原字节，整批失败不部分写入草稿；不是完整Java容器或自动OFD修复。

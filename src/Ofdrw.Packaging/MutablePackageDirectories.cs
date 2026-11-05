@@ -46,19 +46,7 @@ public sealed partial class OfdPackageBuilder
         public MutableDirectory PutXml(string name,XDocument document)
         {
             owner.EnsureDraftMutable();_=Current();var path=Child(name);ArgumentNullException.ThrowIfNull(document);
-            var nodes=0;long characters=0;
-            using(var reader=document.CreateReader())while(reader.Read())
-            {
-                if(reader.NodeType==XmlNodeType.DocumentType)throw new XmlException("Draft XML DTD is forbidden.");
-                if(reader.Depth>256||reader.AttributeCount>100000-nodes-1)throw new InvalidDataException("Draft XML node/depth budget exceeded.");
-                nodes+=1+reader.AttributeCount;if(nodes>100000)throw new InvalidDataException("Draft XML node budget exceeded.");
-                Charge(reader.Name);Charge(reader.Value);
-                if(reader.MoveToFirstAttribute()){do{Charge(reader.Name);Charge(reader.Value);}while(reader.MoveToNextAttribute());reader.MoveToElement();}
-            }
-            void Charge(string value){if(value.Length>4*1024*1024-characters)throw new InvalidDataException("Draft XML character budget exceeded.");characters+=value.Length;}
-            using var bytes=new MemoryStream();using var bounded=new DraftOutput(bytes,DraftPartBytes);
-            using(var writer=XmlWriter.Create(bounded,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),Indent=false,NewLineHandling=NewLineHandling.Entitize,CloseOutput=false}))document.Save(writer);
-            var data=bytes.ToArray();using(var input=new MemoryStream(data,false))_=OfdXml.Load(input,4*1024*1024,256);
+            var data=SerializeDraftXml(document);
             _=owner.DraftIndex(path,data.Length);owner.parts[path]=data;return this;
         }
         public byte[] ReadPart(string name)
@@ -74,6 +62,24 @@ public sealed partial class OfdPackageBuilder
             if(name.Contains('/')||name is "."or".."||name.Length>4096)throw new InvalidDataException("A direct child name is required.");
             _=PackagePath.ValidateEntryName(name);return Location.Length==0?name:Location+"/"+name;
         }
+    }
+    private static byte[] SerializeDraftXml(XDocument document,long maxBytes=DraftPartBytes)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        var nodes=0;long characters=0;
+        using(var reader=document.CreateReader())while(reader.Read())
+        {
+            if(reader.NodeType==XmlNodeType.DocumentType)throw new XmlException("Draft XML DTD is forbidden.");
+            if(reader.Depth>256||reader.AttributeCount>100000-nodes-1)throw new InvalidDataException("Draft XML node/depth budget exceeded.");
+            nodes+=1+reader.AttributeCount;if(nodes>100000)throw new InvalidDataException("Draft XML node budget exceeded.");
+            Charge(reader.Name);Charge(reader.Value);
+            if(reader.MoveToFirstAttribute()){do{Charge(reader.Name);Charge(reader.Value);}while(reader.MoveToNextAttribute());reader.MoveToElement();}
+        }
+        void Charge(string value){if(value.Length>4*1024*1024-characters)throw new InvalidDataException("Draft XML character budget exceeded.");characters+=value.Length;}
+        using var bytes=new MemoryStream();using var bounded=new DraftOutput(bytes,maxBytes);
+        using(var writer=XmlWriter.Create(bounded,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),Indent=false,NewLineHandling=NewLineHandling.Entitize,CloseOutput=false}))document.Save(writer);
+        var data=bytes.ToArray();using(var input=new MemoryStream(data,false))_=OfdXml.Load(input,4*1024*1024,256);
+        return data;
     }
     private static string DraftLocation(string basis,string location)
     {
