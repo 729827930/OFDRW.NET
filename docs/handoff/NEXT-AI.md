@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+234已补PNG iCCP的相对色度RGB矩阵/TRC子集，勿重复。10例LittleCMS原零差失败已冻结，若继续诊断须有新假设，不改阈值。下一项优先复杂真实文档缺口；灰度/16位ICC和其他意图不支持，勿静默fallback。[范围](../PNG-ICC.md)。
+
 233已实现单host图片ReplaceImage/edit-ofd replace-image，勿重复231共享声明替换或本接口。下一项核查真实文档核心缺口；显式ImageMask替换、模板/Composite内部目标、复杂绘制与完整Java等价仍需设计。[范围](../OBJECT-IMAGE-REPLACEMENT.md)。
 
 232已补齐显式SplitOversizedText长文本行分页，不重复此入口。下一项重新审视影响实际文档的核心转换/容器/布局缺口；图片/Content跨页、任意RowSpan、复杂整形需要完整设计，不能扩大现有支持。[范围](../SPLIT-TEXT-TABLES.md)。

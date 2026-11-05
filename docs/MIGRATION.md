@@ -1,4 +1,6 @@
-当前233：[单对象图片替换](OBJECT-IMAGE-REPLACEMENT.md)已完成有界实现和独立控制；以交接为准，不代表完整移植。
+当前234：[PNG内嵌ICC](PNG-ICC.md)支持有界RGB转换；LittleCMS10例原零差失败保留，以交接为准，非完整移植。
+
+此前233：[单对象图片替换](OBJECT-IMAGE-REPLACEMENT.md)已完成有界实现和独立控制；以交接为准，不代表完整移植。
 
 此前232：[超高文本表格行分段](SPLIT-TEXT-TABLES.md)已完成有界实现与独立控制；以最新交接为准，不代表完整移植。
 

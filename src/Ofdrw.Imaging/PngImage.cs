@@ -3,14 +3,14 @@ using System.IO.Compression;
 
 namespace Ofdrw.Imaging;
 
-/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed and8/16-bit gray/RGB with optional alpha.16-bit samples reduce by high byte. Explicit sRGB with canonical companions is accepted without sample conversion; no general color management.</summary>
+/// <summary>Bounded non-interlaced/Adam7 PNG: 1/2/4/8-bit gray/indexed and8/16-bit gray/RGB with optional alpha.16-bit samples reduce by high byte. Explicit sRGB with canonical companions is accepted without sample conversion; bounded RGB matrix/TRC ICC conversion; no general color management.</summary>
 public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
 {
     public static PngImage Decode(ReadOnlySpan<byte> bytes,int maxPixels=4*1024*1024)
     {
         if(maxPixels is <1 or >4*1024*1024)throw new ArgumentOutOfRangeException(nameof(maxPixels));
         if(bytes.Length>32*1024*1024 || bytes.Length<8 || !bytes[..8].SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))throw new NotSupportedException("Only bounded PNG images are supported.");
-        var at=8;var width=0;var height=0;var channels=0;var depth=0;var type=-1;var interlace=0;var done=false;var dataStarted=false;var dataEnded=false;var srgb=false;var gamma=false;var chroma=false;byte[]? palette=null;byte[]? transparency=null;
+        var at=8;var width=0;var height=0;var channels=0;var depth=0;var type=-1;var interlace=0;var done=false;var dataStarted=false;var dataEnded=false;var srgb=false;var gamma=false;var chroma=false;var canonicalGamma=true;var canonicalChroma=true;IccRgbProfile? profile=null;byte[]? palette=null;byte[]? transparency=null;
         using var compressed=new MemoryStream();
         while(at<bytes.Length)
         {
@@ -32,27 +32,33 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
                     if(type==0&&length!=2||type==2&&length!=6||type==3&&length>palette!.Length/3)throw new InvalidDataException("Invalid PNG transparency extent.");
                     transparency=data.ToArray();break;
                 case "sRGB":
-                    if(srgb||palette!=null||dataStarted||length!=1||data[0]>3)throw new InvalidDataException("PNG sRGB requires one intent0..3 byte, once before PLTE/IDAT.");
+                    if(srgb||profile!=null||palette!=null||dataStarted||length!=1||data[0]>3)throw new InvalidDataException("PNG sRGB requires one intent0..3 byte, once before PLTE/IDAT.");
                     srgb=true;break;
                 case "gAMA":
                     if(gamma||palette!=null||dataStarted||length!=4)throw new InvalidDataException("PNG gAMA requires four bytes, once before PLTE/IDAT.");
-                    if(BinaryPrimitives.ReadUInt32BigEndian(data)!=45455)throw new NotSupportedException("PNG supports only the canonical sRGB gAMA companion45455.");
+                    if(BinaryPrimitives.ReadUInt32BigEndian(data)==0)throw new InvalidDataException("PNG gAMA must be positive.");
+                    canonicalGamma=BinaryPrimitives.ReadUInt32BigEndian(data)==45455;
                     gamma=true;break;
                 case "cHRM":
                     if(chroma||palette!=null||dataStarted||length!=32)throw new InvalidDataException("PNG cHRM requires32bytes, once before PLTE/IDAT.");
                     ReadOnlySpan<uint> canonical=[31270,32900,64000,33000,30000,60000,15000,6000];
-                    for(var i=0;i<canonical.Length;i++)if(BinaryPrimitives.ReadUInt32BigEndian(data[(i*4)..])!=canonical[i])throw new NotSupportedException("PNG supports only canonical sRGB cHRM companions.");
+                    for(var i=0;i<canonical.Length;i++)if(BinaryPrimitives.ReadUInt32BigEndian(data[(i*4)..])!=canonical[i])canonicalChroma=false;
                     chroma=true;break;
                 case "IDAT":
                     if(dataEnded||type==3&&palette==null)throw new InvalidDataException("PNG IDAT requires consecutive chunks and any indexed palette first.");
                     // All color declarations precede image data. Canonical gamma
                     // alone is not the exact sRGB transfer function: require the
                     // explicit higher-precedence declaration before copying IDAT.
-                    if((gamma||chroma)&&!srgb)throw new NotSupportedException("PNG gAMA/cHRM requires an explicit sRGB declaration; general color conversion is unsupported.");
+                    if(profile==null&&(!canonicalGamma||!canonicalChroma))throw new NotSupportedException("PNG supports only canonical sRGB companions without an accepted ICC profile.");
+                    if(profile==null&&(gamma||chroma)&&!srgb)throw new NotSupportedException("PNG gAMA/cHRM requires an explicit sRGB declaration; general color conversion is unsupported.");
                     dataStarted=true;compressed.Write(data);break;
                 case "IEND":if(length!=0||!dataStarted||at!=bytes.Length)throw new InvalidDataException("Invalid PNG end.");done=true;break;
                 // These chunks affect interpretation and cannot be silently ignored.
-                case "iCCP": case "cICP": case "mDCV": case "cLLI": case "acTL": case "fcTL": case "fdAT":throw new NotSupportedException($"PNG {name} processing is unsupported.");
+                case "iCCP":
+                    if(profile!=null||srgb||palette!=null||dataStarted)throw new InvalidDataException("PNG iCCP must occur once before PLTE/IDAT and without sRGB.");
+                    if(type is 0 or 4||depth==16)throw new NotSupportedException("PNG ICC conversion supports RGB/RGBA8 and indexed samples only.");
+                    profile=ReadIcc(data);break;
+                case "cICP": case "mDCV": case "cLLI": case "acTL": case "fcTL": case "fdAT":throw new NotSupportedException($"PNG {name} processing is unsupported.");
                 default:if((tag[0]&32)==0)throw new NotSupportedException($"Unknown critical PNG chunk {name}.");break;
             }
             if(done)break;
@@ -60,7 +66,7 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
         if(!done)throw new InvalidDataException("PNG lacks IEND.");
         if(type==3 && (palette==null||transparency?.Length>palette.Length/3))throw new InvalidDataException("Invalid PNG indexed palette/transparency.");
         if(transparency!=null && (type==0?transparency.Length!=2:type==2?transparency.Length!=6:type!=3))throw new InvalidDataException("Invalid PNG tRNS.");
-        if(interlace==1)return DecodeAdam7(compressed,width,height,channels,depth,type,palette,transparency);
+        if(interlace==1){var image=DecodeAdam7(compressed,width,height,channels,depth,type,palette,transparency);profile?.ConvertRgba(image.Rgba);return image;}
         var stride=checked((int)(((long)width*channels*depth+7)/8));var filterBytes=Math.Max(1,(channels*depth+7)/8);if(depth==16)AdmitWideScanlines((long)(stride+1)*height,(long)stride*height);var raw=new byte[checked((stride+1)*height)];compressed.Position=0;
         using(var z=new ZLibStream(compressed,CompressionMode.Decompress,true)){z.ReadExactly(raw);if(z.ReadByte()!=-1)throw new InvalidDataException("PNG decompressed byte limit exceeded.");}
         var decoded=new byte[stride*height];
@@ -84,6 +90,7 @@ public sealed partial record PngImage(int Width, int Height, byte[] Rgba)
             else{r=decoded[s];g=decoded[s+1];b=decoded[s+2];if(type==6)a=decoded[s+3];else if(transparency!=null&&(BinaryPrimitives.ReadUInt16BigEndian(transparency)&255)==r&&(BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(2))&255)==g&&(BinaryPrimitives.ReadUInt16BigEndian(transparency.AsSpan(4))&255)==b)a=0;}
             rgba[d]=r;rgba[d+1]=g;rgba[d+2]=b;rgba[d+3]=a;
         }
+        profile?.ConvertRgba(rgba);
         return new(width,height,rgba);
     }
     private static int Paeth(int a,int b,int c){var p=a+b-c;var x=Math.Abs(p-a);var y=Math.Abs(p-b);var z=Math.Abs(p-c);return x<=y&&x<=z?a:y<=z?b:c;}

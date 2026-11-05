@@ -126,6 +126,7 @@ tests=tests.Concat(LegacyZipNamesTests.Cases).ToArray();
 tests=tests.Concat(PngWideTests.Cases).ToArray();
 tests=tests.Concat(PngAlpha16Tests.Cases).ToArray();
 tests=tests.Concat(PngSrgbTests.Cases).ToArray();
+tests=tests.Concat(PngIccTests.Cases).ToArray();
 tests=tests.Concat(PaletteTiffTests.Cases).ToArray();
 tests=tests.Concat(UnpaintedTextTests.Cases).ToArray();
 tests=tests.Concat(OrientedTiffTests.Cases).ToArray();

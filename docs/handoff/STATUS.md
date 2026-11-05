@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+234 PNG内嵌ICC：支持相对色度RGB矩阵/TRC、RGB/RGBA8和索引/Adam7，保留alpha，贯通导入/归一化/中文模板批注/编辑合并。6专项、1710全套、23发布检查通过；独立85CLI、20PDF页、30同后端零差。LittleCMS2.19原严格比较13通过、10失败（max1），探针exit1保留；非完整ICC/Java色彩等价。 [范围](../PNG-ICC.md)、[证据](../verification/increment-234-png-icc.json)。
+
 233产品提交 `8adffa5979dbeb4c0471d8e9758f1809eca607ce`；[追加记录](../verification/increment-233-completion.json)含1704全套、6专项、28独立CLI、10PDF页和12同后端零差；同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、27文件Git回读、5次提交后新旧CLI原字节检查。8个本轮关闭临时目录回收44,601,344B；非冷启动或全模块验收。
 
 233单对象图片替换：ReplaceImage/edit-ofd replace-image为选中host图片创建独立PNG/JPEG资源，其他对象/页/模板保留原图，支持既有复制/旋转/裁剪/叠加流水线。6专项、1704全套、23发布检查通过；独立28CLI、10PDF页、12同后端零差和JPEG原流保留通过。显式ImageMask、模板/Composite内部直接选择仍拒绝，非脱敏或完整tool等价。 [范围](../OBJECT-IMAGE-REPLACEMENT.md)、[证据](../verification/increment-233-object-image.json)。
