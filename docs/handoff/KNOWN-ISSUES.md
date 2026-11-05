@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+243功能/同后端对照通过，不代表跨后端/全库视觉通过。原38mm窄框/X18反向字形越界仍拒绝，初始模板计数/单位CTM探针错误有记录。旧242Gray16参考解码、LittleCMS/HarfBuzz、旧77 PDF字节差异及所有旧失败、NOT_VERIFIED、平台/冷启动/HTML/CI未验保持。 [范围](../READING-DIRECTION-REPLACEMENT.md)。
+
 242参考探针明确exit1：Pillow12.3.0有8份MM/MinIsWhite解码错误、36份直接RGBA零差失败max255；36份输出精确符合公开整数夹值0..255模型，非全16位线性转移。Java Debian21.0.12.1有22份16位Predictor2明确拒绝，另22份严格显示一致。独立libTIFF44样本/65536公式及12同后端控制通过，不抹去上述失败或扩大到所有版本。旧77 PDF字节不等及其他旧失败/NOT_VERIFIED/冷启动/CI/平台边界保持。 [范围](../TIFF-GRAY16.md)。
 
 241新输入最初Cairo678/max116、RSVG2/max1已冻结；只省略新多段外观完全覆盖Boundary的冗余视口，24最终同后端零差通过，实际小裁剪与旧单段单位变换保持。不是通用Cairo问题全部解决。旧77 PDF字节不等、其他旧严格视觉失败、NOT_VERIFIED、HTML/冷启动/CI及平台未验边界不变。 [范围](../MULTI-CODE-TEXT-ANNOTATIONS.md)。

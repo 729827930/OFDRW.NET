@@ -1,4 +1,6 @@
-最新242：[无符号Gray16 TIFF](docs/TIFF-GRAY16.md)支持扫描件导入/显示/转换，参考工具失败如实保留；[交接](HANDOFF.md)优先于以下历史摘要，非完整迁移。
+最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
+
+此前242：[无符号Gray16 TIFF](docs/TIFF-GRAY16.md)支持扫描件导入/显示/转换，参考工具失败如实保留；[交接](HANDOFF.md)优先于以下历史摘要，非完整迁移。
 
 此前241：[多段定位文字批注](docs/MULTI-CODE-TEXT-ANNOTATIONS.md)已贯通读取、显示、编辑合并；[交接](HANDOFF.md)优先于以下历史摘要。旧失败保持，非完整迁移。
 

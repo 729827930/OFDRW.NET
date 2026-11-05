@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+243显式沿阅读方向替换文字：保留基线/字形方向，支持变长Latin/Han及16种方向组合，字体宽度或字号生成新DeltaX/Y；不是竖排整形/自动换行/脱敏。6专项、1764全套、23发布检查通过；独立16Java/FontTools字距、47CLI、8PDF页与24同后端零差通过；旧保留字位回归53CLI/9PDF页/27零差通过。原窄框越界输入仍拒绝，初始探针模板计数和CTM假设修正记录保留；旧参考解码和77 PDF字节失败不变。 [范围](docs/READING-DIRECTION-REPLACEMENT.md) · [证据](docs/verification/increment-243-reading-replacement.json) · [样例](samples/documents/reading-replacement/README.md)
+
 242产品提交 `f1bfe79f63a4c17809c0e06554745c4a0b077b7e`；追加记录含27发布文件同提交/SDK/Linux字节复现、126产品文件Git回读及5份提交后PDF检查（4字节相等、旧77仍失败）。10个本轮关闭临时目录守卫回收49,733,632 B，仅/tmp毛释放；参考探针exit1及所有旧未验边界保持。 [追加交付记录](docs/verification/increment-242-completion.json)。
 
 242无符号Gray16 TIFF：完整16位线性强度转sRGB8，支持大小端/条带压缩/16位水平预测/方向/显式多页，贯通中文OFD导入显示、PDF/SVG和编辑合并；非16位无损转码，signed/float/RGB16/alpha/ICC仍拒绝。6专项、1758全套、23发布检查通过；44libTIFF样本及65536灰阶公式精确，76CLI/8PDF页/12同后端零差。Pillow8解码错误及36直接RGBA严格失败、Java22预测拒绝保留，参考探针exit1；旧RGBA回归77CLI/8PDF/12零差通过。旧77 PDF字节差异及其他旧失败不变。 [范围](docs/TIFF-GRAY16.md) · [证据](docs/verification/increment-242-gray16-tiff.json) · [中文样例](samples/documents/gray16-tiff/README.md)
@@ -51,7 +53,7 @@
 - 继承233单对象图片替换（独立参考本轮未重跑）：28CLI、10PDF页、12同后端零差、Pillow像素及JPEG/PDF原流检查通过。
 - 继承234 PNG ICC（独立参考本轮未重跑）：23例LittleCMS严格比较13通过/10失败max1，23例独立线性sRGB公式一致；20PDF页原始RGB/alpha和30同后端控制通过，未证明所有色彩差异原因。
 - 本轮图片替代资源：60CLI、16PDF页原始RGB/alpha及中文文字、24同后端零差通过；普通默认无替代声明文件行为保持。
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1758通过、0失败**；本轮6项专项、23项普通发布检查通过。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1764通过、0失败**；本轮6项专项、23项普通发布检查通过。
 - 继承229目录XML刷新（独立参考本轮未重跑）：6专项、23独立CLI、18PDF页及20同后端零差通过。首轮3个测试辅助代码失败已修复并保留日志；未改变产品拒绝语义或阈值。
 - 继承228批注纸幅适配（独立参考本轮未重跑）：62CLI、22PDF页、10份注释几何独立检查及33同后端零差；初始12项差异及修复证据保留。路径不精确缩放明确拒绝。
 - 继承227静态SVG对象链接省略（独立参考本轮未重跑）：58CLI、10SVG页和20PDF页；30同后端零差，普通PDF仍保留原链接。[范围](docs/SVG-OBJECT-LINK-OMISSION.md)。226的RSVG145/max2等旧失败保持。

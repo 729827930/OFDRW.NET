@@ -11,7 +11,8 @@ namespace Ofdrw.Tool;
 internal sealed record MeasuredTextCode(string Text,double? X,double? Y,string? DeltaX,bool Replace=true)
 {
     internal bool KeepPositions {get;init;}
-    internal XElement ToXml()=>OfdXml.Element("TextCode",X is{}x?new XAttribute("X",OfdXml.Number(x)):null,Y is{}y?new XAttribute("Y",OfdXml.Number(y)):null,DeltaX==null?null:new XAttribute("DeltaX",DeltaX),Text);
+    internal string? DeltaY {get;init;}
+    internal XElement ToXml()=>OfdXml.Element("TextCode",X is{}x?new XAttribute("X",OfdXml.Number(x)):null,Y is{}y?new XAttribute("Y",OfdXml.Number(y)):null,DeltaX==null?null:new XAttribute("DeltaX",DeltaX),DeltaY==null?null:new XAttribute("DeltaY",DeltaY),Text);
 }
 internal sealed partial record TextReplacement(IReadOnlyList<MeasuredTextCode> Codes,IReadOnlyList<Point> SourceHull)
 {
