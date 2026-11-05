@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
+/// <summary>Selected classic TIFF bilevel1/Gray8/RGB8 and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
 /// chunky or RGB component-plane top-left strips, either byte order. Unsupported tags refuse.
 /// Not complete Baseline TIFF; other compression, tiles, multipage, ICC and alpha refuse.</summary>
 public static class TiffDecoder
@@ -16,8 +16,9 @@ public static class TiffDecoder
     private ref struct Parser
     {
         private readonly ReadOnlySpan<byte> bytes;private readonly TiffDecodeLimits limits;private bool little;private long work;
+        private uint[]? colorMap;private int paletteBits,paletteWidth;
         private readonly Dictionary<ushort,Field> fields;private readonly List<(int Start,int End)> ranges;
-        public Parser(ReadOnlySpan<byte>b,TiffDecodeLimits l){bytes=b;limits=l;little=false;work=0;fields=[];ranges=[];}
+        public Parser(ReadOnlySpan<byte>b,TiffDecodeLimits l){bytes=b;limits=l;little=false;work=0;colorMap=null;paletteBits=paletteWidth=0;fields=[];ranges=[];}
         private void Charge(long n){if(n<0||n>limits.MaxWork-work)throw new InvalidDataException("TIFF decoding work budget exceeded.");work+=n;}
         private int Range(uint at,long count)
         {if(at>int.MaxValue||count<0||count>bytes.Length||(long)at+count>bytes.Length)throw new InvalidDataException("TIFF range is truncated or outside input.");return(int)at;}
@@ -52,7 +53,7 @@ public static class TiffDecoder
             }
             foreach(var (tag,f)in fields)
             {
-                if(tag is 254 or 255 or 256 or 257 or 258 or 259 or 262 or 266 or 273 or 274 or 277 or 278 or 279 or 280 or 281 or 284 or 292 or 293 or 296 or 317 or 339)continue;
+                if(tag is 254 or 255 or 256 or 257 or 258 or 259 or 262 or 266 or 273 or 274 or 277 or 278 or 279 or 280 or 281 or 284 or 292 or 293 or 296 or 317 or 320 or 339)continue;
                 if(tag is 269 or 270 or 271 or 272 or 285 or 305 or 306 or 315 or 316 or 33432)
                 {if(f.Type!=2||bytes[f.At+(int)f.Count-1]!=0)throw new InvalidDataException("Invalid TIFF descriptive ASCII field.");continue;}
                 if(tag is 282 or 283)
@@ -73,17 +74,25 @@ public static class TiffDecoder
             if(fields.TryGetValue(293,out var t6)&&(compression!=4||t6.Type!=4||t6.Count!=1||One(293)!=0))throw new NotSupportedException("TIFF T6Options must be LONG zero on Group4 only.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
-            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/RGB8 is supported.");
+            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples==3||photo==3&&samples==1))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/RGB8 or bounded palette RGB is supported.");
             if(planar==2&&photo!=2)throw new NotSupportedException("Only RGB8 component-plane TIFF is supported.");
-            var bits=Numbers(258,1,3,true);var bilevel=samples==1&&bits.Length==1&&bits[0]==1;
-            if(bits.Length!=samples||!bilevel&&bits.Any(v=>v!=8))throw new NotSupportedException("Only TIFF bilevel1 or 8-bit components are supported.");
+            var bits=Numbers(258,1,3,true);var bilevel=photo!=3&&samples==1&&bits.Length==1&&bits[0]==1;
+            if(bits.Length!=samples||(photo==3?bits[0] is not(1 or 2 or 4 or 8):!bilevel&&bits.Any(v=>v!=8)))throw new NotSupportedException("Only TIFF bilevel1,8-bit components or1/2/4/8-bit palette indices are supported.");
             if(fax&&!bilevel)throw new NotSupportedException("TIFF CCITT requires bilevel components.");
-            if(bilevel&&predictor!=1)throw new NotSupportedException("Bilevel TIFF horizontal prediction is unsupported.");
+            if((bilevel||photo==3&&bits[0]<8)&&predictor!=1)throw new NotSupportedException("Packed TIFF horizontal prediction is unsupported.");
+            if(photo==3)
+            {
+                paletteBits=(int)bits[0];paletteWidth=(int)x;
+                var entriesInMap=3*(1<<paletteBits);
+                colorMap=Numbers(320,null,entriesInMap,true);
+                if(colorMap.Length!=entriesInMap)throw new InvalidDataException("TIFF ColorMap requires exactly three full SHORT planes.");
+            }
+            else if(fields.ContainsKey(320))throw new NotSupportedException("TIFF ColorMap is supported only for palette photometric interpretation.");
             var format=Numbers(339,1,3,true);if((fields.ContainsKey(339)?format.Length!=samples:format.Length!=1)||format.Any(v=>v!=1))throw new NotSupportedException("Only TIFF unsigned integer samples are supported.");
-            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,bilevel?1u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
+            foreach(var(tag,expected)in new[]{((ushort)280,0u),((ushort)281,photo==3?(1u<<paletteBits)-1:bilevel?1u:255u)})if(fields.ContainsKey(tag)){var values=Numbers(tag,null,3,true);if(values.Length!=samples||values.Any(v=>v!=expected))throw new NotSupportedException("Selected TIFF requires full-range sample statistics.");}
             // Every scanline begins at a byte boundary, independently of its strip.
             // Byte order does not reverse pixel bits for FillOrder=1.
-            var scanlineBytes=checked((int)(bilevel?((long)x+7)/8:(long)x*(planar==2?1:samples)));
+            var scanlineBytes=checked((int)(photo==3?((long)x*paletteBits+7)/8:bilevel?((long)x+7)/8:(long)x*(planar==2?1:samples)));
             var rows=One(278,uint.MaxValue);if(rows==0)throw new InvalidDataException("TIFF RowsPerStrip must be positive.");
             var stripsPerPlane=((long)y+rows-1)/rows;var stripCount=stripsPerPlane*(planar==2?3:1);if(stripCount>limits.MaxStrips)throw new InvalidDataException("TIFF aggregate strip count budget exceeded.");
             var offsets=Numbers(273,null,limits.MaxStrips);var counts=Numbers(279,null,limits.MaxStrips);if(offsets.Length!=stripCount||counts.Length!=stripCount)throw new InvalidDataException("TIFF strip count disagrees with image geometry.");
@@ -97,7 +106,7 @@ public static class TiffDecoder
             Charge(ranges.Count*16L);ranges.Sort((a,b)=>a.Start.CompareTo(b.Start));for(var i=1;i<ranges.Count;i++)if(ranges[i].Start<ranges[i-1].End)throw new NotSupportedException("TIFF overlapping/shared structural, metadata or strip ranges are unsupported.");
             // Reserve all output writes, including the separate alpha traversal,
             // before allocating/scattering any new planar output.
-            Charge((long)x*y*(bilevel?6:planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
+            Charge((long)x*y*(bilevel||photo==3?6:planar==2?5:4));var pixels=new byte[checked((int)((long)x*y*4))];var output=0;
             if(fax)
             {
                 var hasReference=compression==4||compression==3&&(t4Options&1)!=0;
@@ -160,7 +169,7 @@ public static class TiffDecoder
             }
             if(compression==32773)
             {
-                if(bilevel)Charge(scanlineBytes);var row=new byte[scanlineBytes];
+                if(bilevel||photo==3)Charge(scanlineBytes);var row=new byte[scanlineBytes];
                 for(var i=0;i<offsets.Length;i++)
                 {
                     var stripRows=(int)Math.Min((long)rows,(long)y-i*(long)rows);
@@ -168,7 +177,7 @@ public static class TiffDecoder
                 }
                 return new((int)x,(int)y,pixels,work);
             }
-            if(bilevel)
+            if(bilevel||photo==3)
             {
                 for(var i=0;i<offsets.Length;i++)for(var source=(int)offsets[i];source<(long)offsets[i]+counts[i];source+=scanlineBytes)
                     WriteRow(bytes.Slice(source,scanlineBytes),1,photo,pixels,ref output,false,(int)x);
@@ -225,8 +234,23 @@ public static class TiffDecoder
             }
             WriteRow(row,samples,photo,pixels,ref output,plane,packedWidth);column=0;rowsDone++;
         }
-        private static void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane,int packedWidth=0)
+        private void WriteRow(ReadOnlySpan<byte> row,int samples,uint photo,byte[] pixels,ref int output,bool plane,int packedWidth=0)
         {
+            if(colorMap!=null)
+            {
+                var count=1<<paletteBits;var mask=count-1;
+                for(var x=0;x<paletteWidth;x++)
+                {
+                    var index=(row[x*paletteBits/8]>>(8-paletteBits-(x*paletteBits%8)))&mask;
+                    // ColorMap stores three 16-bit RGB planes, not grayscale
+                    // intensities. Match the existing RGBA8 high-byte policy.
+                    pixels[output++]=(byte)(colorMap[index]>>8);
+                    pixels[output++]=(byte)(colorMap[count+index]>>8);
+                    pixels[output++]=(byte)(colorMap[2*count+index]>>8);
+                    pixels[output++]=255;
+                }
+                return;
+            }
             if(packedWidth>0)
             {
                 for(var x=0;x<packedWidth;x++)

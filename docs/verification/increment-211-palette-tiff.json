@@ -1,0 +1,218 @@
+{
+  "functionalPassed": true,
+  "strictIndependentPassed": false,
+  "fullSuite": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1584",
+    "failures": "0",
+    "time": "72.722667"
+  },
+  "targetedCases": 5,
+  "cliCalls": 121,
+  "cliSuccess": 95,
+  "expectedRejections": 26,
+  "pillowExact": 44,
+  "javaExact": 43,
+  "javaFailures": [
+    {
+      "name": "precision16",
+      "productAuthoredPixelsExact": true,
+      "pillow": {
+        "label": "precision16 Pillow authored palette pixels",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      "javaDifferentChannels": 139,
+      "javaMaxError": 1
+    }
+  ],
+  "pagePairs": [
+    {
+      "label": "source/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pdfPages": 20,
+  "actualImageUses": 32,
+  "originalProbeExit": 1,
+  "wholeLibraryVisualPassed": false,
+  "independentVerification": "Python authored indices and16bit ColorMap; Pillow; JDK ImageIO; pypdf image Do streams and Chinese extraction; Native/RSVG/Cairo same-backend full-page controls",
+  "separateModelReviewer": false
+}

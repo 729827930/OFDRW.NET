@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment211: palette TIFF document resources
+
+共享解码补齐1/2/4/8位调色板TIFF、多条带及现有raw/PackBits/LZW/Deflate，贯通导入、显示、PDF/SVG与编辑合并。1584/0功能、121CLI预期状态及30组页面控制通过；Pillow44组零差，Java43组零差、1组139通道/max1仍失败，原probe exit1保留。16位色表采用高字节RGBA8策略，不代表完整色彩管理、TIFF或Java等价。见[TIFF-PALETTE.md](TIFF-PALETTE.md)。
+
 ## Increment210: declared-sRGB PNG input
 
 共享解码接受显式sRGB及标准gAMA/cHRM配套块，补齐图片导入/显示/转换，并修复非法sRGB块静默忽略。1579/0功能、90CLI预期状态、20种独立元数据像素对及30组实际页面对照通过。仍不支持任意伽马/ICC/HDR或设备意图映射，旧视觉失败不改判。见[PNG-SRGB.md](PNG-SRGB.md)。
