@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment210: declared-sRGB PNG input
+
+共享解码接受显式sRGB及标准gAMA/cHRM配套块，补齐图片导入/显示/转换，并修复非法sRGB块静默忽略。1579/0功能、90CLI预期状态、20种独立元数据像素对及30组实际页面对照通过。仍不支持任意伽马/ICC/HDR或设备意图映射，旧视觉失败不改判。见[PNG-SRGB.md](PNG-SRGB.md)。
+
 ## Increment209: diagonal axial SVG extent clipping
 
 SVG补齐已有Direct轴向渐变的本地斜轴Extend0/1/2转换，精确有理数半平面交集后单次binary64舍入，保留独立描边、Alpha及模板/Composite裁剪。见[SVG-DIAGONAL-EXTENTS.md](SVG-DIAGONAL-EXTENTS.md)。1573/0功能通过，30组独立精确几何通过；有限参考6组简单零差通过、10组中文组合仍1或4通道/max1失败。原16组超长参考失败与无产品控制证据保留。旧视觉失败、签名与平台未验边界保持，不代表全模块等价。

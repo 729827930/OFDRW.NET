@@ -1,5 +1,9 @@
 # Static 16-bit PNG alpha input
 
+Current update210 accepts explicit sRGB with canonical gAMA/cHRM companions;
+the historical207 metadata-refusal scope below is superseded only by that bounded
+addition. See [PNG-SRGB.md](PNG-SRGB.md). Existing pixel and failure evidence stays.
+
 The shared managed decoder now accepts PNG color types4(gray plus alpha) and6
 (RGBA) at16bits/sample, in ordinary and Adam7 images with all five byte filters.
 This fills the remaining static PNG pixel-type gap for existing image resources,
