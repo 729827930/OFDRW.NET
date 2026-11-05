@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+229产品提交 `96124947547c40abd0c8ec494b261936e5b3c8a7`；[追加交付记录](docs/verification/increment-229-completion.json)含同提交/SDK/Linux两次非增量构建27文件原字节一致、23文件Git回读、4次新旧CLI字节回归及本轮临时回收；非冷启动或全模块验收。
+
 **当前：229新增按目录原子刷新 XML 缓存。可先提交一个文档的页面/资源子树，隔离目录外待修改、冲突和非法模型；保持全局预算及原始未变字节。** [范围](docs/DIRECTORY-XML-FLUSH.md) · [证据](docs/verification/increment-229-directory-flush.json) · [中文双文档样例](samples/documents/directory-flush/README.md)。不是完整Java文件系统容器。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。
