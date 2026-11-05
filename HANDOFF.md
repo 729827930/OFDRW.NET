@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+230产品提交 `1991e192d346d8eab7ce730231036d43606fd7ba`；[追加交付记录](docs/verification/increment-230-completion.json)记录同提交/SDK10.0.403/Linux两次非增量构建27文件字节一致、27文件Git回读、4份新旧PDF原字节回归、新CLI结构/PDF原文检查及11个已关闭临时目录回收。CLI随机DocID使原整包字节比较失败，原失败保留；不改产品ID语义或视觉阈值。非冷启动/跨平台验收。
+
 **当前：230显式简单整形段落：按实际liga/GPOS/legacy kern字形换行、逐行重新整形并分页，保留簇、源文字及预算。6专项、1686全套、23发布检查通过；独立16行、38CLI、15PDF页及18同后端零差通过。复杂整形、富文本/表格整形仍未实现。** [范围](docs/SHAPED-PARAGRAPHS.md) · [证据](docs/verification/increment-230-shaped-flow.json) · [中文样例](samples/documents/shaped-flow/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。

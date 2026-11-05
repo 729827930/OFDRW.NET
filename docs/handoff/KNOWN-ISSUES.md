@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+230提交后额外原始ZIP比较失败：layout-text默认元数据生成随机DocID。逐部件检查证明仅OFD.xml的DocID不同，其余字节相同；4份固定输入PDF仍逐字节通过。原失败与独立结构/PDF核验分别保留在[追加记录](../verification/increment-230-completion.json)，不声称该CLI随机输出整包可复现。
+
 230：新控制18同后端零差；初始V负偏移宽度和CLI默认字号分页预期错误保留于[证据](../verification/increment-230-shaped-flow.json)。不是跨后端视觉或复杂整形通过。贪心簇断行可保守拒绝，硬段16384UTF16、行1024映射及共享预算限制保持。旧失败和未验范围不变。
 
 229本轮严格控制20项零差，无新增视觉失败；首轮测试辅助代码3失败的原日志保存在紧凑证据中。此处范围是缓存XML的内存子树提交，不是全容器、自动引用/排版修复或磁盘事务。旧失败及冷启动/HTML/Actions限制保持。 [范围](../DIRECTORY-XML-FLUSH.md)、[证据](../verification/increment-229-directory-flush.json)。
