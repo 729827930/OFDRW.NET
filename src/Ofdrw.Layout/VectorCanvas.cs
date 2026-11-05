@@ -21,9 +21,9 @@ public sealed record CanvasPathPaint(PathData Path,Box Boundary,bool Stroke,bool
 /// Save includes the current path. Paint applies the current CTM to the whole path;
 /// Fill/Stroke retain it. This is not HTML Canvas path semantics or the full Java API.
 /// Every paint has the fixed viewport Boundary; content/stroke outside it is clipped.
-/// Clip captures a straight NonZero polygon in canvas coordinates and replaces the
+/// Clip captures a filled NonZero M/L/Q/B/C path in canvas coordinates and replaces the
 /// previous clip. PNG images and explicit-font horizontal text have separate bounded APIs;
-/// no automatic font fallback, complex shaping, curved clips, gradients, patterns or hairlines.</summary>
+/// no automatic font fallback, complex shaping, arc clips, gradients, patterns or hairlines.</summary>
 public sealed partial class VectorCanvas
 {
     private sealed class State
@@ -145,10 +145,12 @@ public sealed partial class VectorCanvas
     public VectorCanvas Save()
     {Begin();if(saved.Count>=limits.MaxSavedStates)throw new InvalidDataException("Canvas saved-state stack bound exceeded.");Charge((state.Path?.Count??0)+(state.ClipPath?.Commands.Count??0)+state.Dash.Count);saved.Push(state.Copy());return this;}
     public VectorCanvas Restore(){Begin();if(saved.Count!=0)state=saved.Pop();return this;}
-    /// <summary>Capture the current M/L/C polygon under the current transform.
-    /// NonZero fill; each contour needs three noncollinear vertices (implicit closure).
+    /// <summary>Capture the current M/L/Q/B/C filled path under the current transform.
+    /// NonZero fill; each contour needs three noncollinear endpoint/control witnesses (implicit closure).
     /// Replaces, rather than intersects, the previous clip, as in pinned DrawContext.
-    /// A null path does nothing; empty/curved/underspecified paths refuse atomically.</summary>
+    /// Every curve control point is transformed with existing binary64 arithmetic; no flattening is stored.
+    /// A null path does nothing; empty/collinear/underspecified paths refuse atomically.
+    /// Lightweight ClipSet.Compile remains a polygon-only evaluator.</summary>
     public VectorCanvas Clip()
     {
         Begin();if(state.Path==null)return this;
@@ -156,7 +158,7 @@ public sealed partial class VectorCanvas
         Point? first=null,second=null;var noncollinear=false;
         void EndContour()
         {
-            if(vertices<3||!noncollinear)throw new NotSupportedException("Canvas clip contours need three distinct noncollinear vertices.");
+            if(vertices<3||!noncollinear)throw new NotSupportedException("Canvas clip contours need three distinct noncollinear endpoint/control witnesses.");
             vertices=0;first=null;second=null;noncollinear=false;
         }
         foreach(var command in state.Path)
@@ -164,12 +166,17 @@ public sealed partial class VectorCanvas
             Charge(1+command.Operands.Count);
             if(command.Operator=="M") {if(vertices!=0)EndContour();}
             else if(command.Operator=="C") {EndContour();commands.Add(new("C"));continue;}
-            else if(command.Operator!="L")throw new NotSupportedException("Canvas clip supports only straight M/L/C polygons, not curves.");
-            var p=state.Transform.Transform(new(command.Operands[0],command.Operands[1]));Coordinate(p.X);Coordinate(p.Y);
-            if(first is not{}a)first=p;
-            else if(second is not{}b){if(p!=a)second=p;}
-            else if((b.X-a.X)*(p.Y-a.Y)-(b.Y-a.Y)*(p.X-a.X)!=0)noncollinear=true;
-            commands.Add(new(command.Operator,p.X,p.Y));vertices++;
+            else if(command.Operator is not("L" or "Q" or "B"))throw new NotSupportedException("Canvas clip supports M/L/Q/B/C paths only.");
+            var values=new double[command.Operands.Count];
+            for(var i=0;i<values.Length;i+=2)
+            {
+                var p=state.Transform.Transform(new(command.Operands[i],command.Operands[i+1]));Coordinate(p.X);Coordinate(p.Y);
+                if(first is not{}a)first=p;
+                else if(second is not{}b){if(p!=a)second=p;}
+                else if((b.X-a.X)*(p.Y-a.Y)-(b.Y-a.Y)*(p.X-a.X)!=0)noncollinear=true;
+                values[i]=p.X;values[i+1]=p.Y;vertices++;
+            }
+            commands.Add(new(command.Operator,values));
         }
         if(vertices!=0)EndContour();
         if(commands.Count==0)throw new NotSupportedException("Canvas clip cannot be empty.");

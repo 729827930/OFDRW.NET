@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment197: Canvas quadratic/cubic curve clipping
+
+Canvas捕获当前Q/B曲线的全部控制点和端点变换，保留曲线XML及替换/Save/Restore/预算语义，供已有Native/PDF/SVG后端使用。多边形轻量预览仍拒绝曲线，非共线控制点准入不证明非零面积；既有视觉失败和未验范围保留。见[CANVAS-CURVE-CLIPS.md](CANVAS-CURVE-CLIPS.md)。
+
 ## Increment196: PNG16 surface diagnosis and complete merged-page controls
 
 保留195原6项Pillow12.3.0零差失败及exit1；两种整数模式穷举控制和无PNG色键控制证明默认表面转换不能充当当前高字节/全16位色键语义的参考，没有据此修改运行时代码。新增独立核验全部5页合并像素、页序和中文文字，20组同后端零差控制通过；专项7/0、全套1485/0、普通23检查通过。完整视觉验收仍未通过，见[PNG16.md](PNG16.md)。

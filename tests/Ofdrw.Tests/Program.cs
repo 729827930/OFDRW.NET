@@ -53,6 +53,7 @@ var tests = new (string Name, Action Run)[]
 tests=tests.Concat(DocumentInfoEditorTests.Cases).ToArray();
 tests=tests.Concat(VectorCanvasTests.Cases).ToArray();
 tests=tests.Concat(CanvasClipTests.Cases).ToArray();
+tests=tests.Concat(CanvasCurveClipTests.Cases).ToArray();
 tests=tests.Concat(ImageMaskTests.Cases).ToArray();
 tests=tests.Concat(PositionedParagraphTests.Cases).ToArray();
 tests=tests.Concat(PositionedImageTests.Cases).ToArray();

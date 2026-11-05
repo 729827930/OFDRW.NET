@@ -11,7 +11,7 @@ internal static class CanvasClipTests
     internal static readonly(string,Action)[] Cases=[
         ("Canvas clip captures affine polygon independently of later paint CTM and immutable snapshots",Capture),
         ("Canvas clip replaces rather than intersects and Save Restore restores clip path and null state",State),
-        ("Canvas curved empty short and overflowing clip attempts refuse without replacing prior region",Refusals),
+        ("Canvas empty short collinear and overflowing clip attempts refuse without replacing prior region",Refusals),
         ("Canvas clipping counts failed calls stored clip commands saved states and repeated writer work",Budgets),
         ("Canvas polygon holes and template clips survive native PDF rotation duplication and merge",Output)
     ];
@@ -41,7 +41,8 @@ internal static class CanvasClipTests
         c.MoveTo(1,1).LineTo(2,2);Refuse<NotSupportedException>(()=>c.Clip());
         c.BeginPath().MoveTo(1,1).LineTo(1,1).LineTo(2,2);Refuse<NotSupportedException>(()=>c.Clip());
         c.BeginPath().MoveTo(1,1).LineTo(2,2).LineTo(3,3);Refuse<NotSupportedException>(()=>c.Clip());
-        c.BeginPath().MoveTo(0,0).QuadraticTo(5,0,5,5).LineTo(0,5);Refuse<NotSupportedException>(()=>c.Clip());
+        // The former curved-path Unsupported assertion is superseded by the same-input
+        // positive geometry/pixel checks in CanvasCurveClipTests; invalid paths still refuse.
         c.BeginPath().Rect(0,0,10,10).MoveTo(2,2).LineTo(3,3);Refuse<NotSupportedException>(()=>c.Clip());
         c.SetTransform(new(10000,0,0,1,0,0)).BeginPath().Rect(200,0,10,10);Refuse<ArgumentOutOfRangeException>(()=>c.Clip());
         c.SetTransform(AffineMatrix.Identity).FillRect(0,0,80,60);var p=c.Build().Single();Eq(true,Region(p).Contains(new(5,5)));Eq(false,Region(p).Contains(new(20,20)));
