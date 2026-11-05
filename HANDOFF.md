@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+232产品提交 `b85ce15f28af08de45a3a5f5f2c7bbc304700b16`；[追加记录](docs/verification/increment-232-completion.json)含最终1698全套、6专项、45独立CLI、23PDF页和27同后端零差；同提交/SDK10.0.403/Linux两次非增量构建27发布文件原字节一致、25文件Git回读、5次提交后CLI字节检查。已回收14个本轮关闭临时目录81,780,736B，持久源码/证据保留；非冷启动或全模块验收。
+
 **当前：232超高文本表格行分段：显式模式支持普通/富文本、UVS和列跨度，长行跨页、短行保持整体、重复完整表头；默认Whole原字节保持。6专项、1698全套、23发布检查通过；独立7页48行15片段79网格、45CLI、23PDF页和27同后端零差通过。跨行合并/图片/Content/MinimumHeight拆分仍拒绝，非完整Java表格等价。** [范围](docs/SPLIT-TEXT-TABLES.md) · [证据](docs/verification/increment-232-split-table.json) · [中文样例](samples/documents/split-table/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。
