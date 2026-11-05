@@ -192,7 +192,6 @@ public static class SvgPageExporter
         }
         private string Radial(ResolvedRadialShading paint,AffineMatrix matrix)
         {
-            if((paint.Extend&1)==0&&paint.StartRadius>0)throw new NotSupportedException("SVG radial fills with an unextended positive inner radius require annular clipping and are unsupported.");
             var determinant=matrix.A*matrix.D-matrix.B*matrix.C;
             if(!double.IsFinite(determinant)||Math.Abs(determinant)<1e-12)throw new NotSupportedException("SVG radial paint requires a stable invertible object CTM.");
             foreach(var x in new[]{paint.Center.X-paint.EndRadius,paint.Center.X+paint.EndRadius})foreach(var y in new[]{paint.Center.Y-paint.EndRadius,paint.Center.Y+paint.EndRadius}){var p=matrix.Transform(new(x,y));_=N(p.X);_=N(p.Y);}
@@ -209,12 +208,42 @@ public static class SvgPageExporter
             }
             defs.Add(gradient);return "url(#"+id+")";
         }
-        private string RadialExtentClip(ResolvedRadialShading paint)
+        private string RadialExtentClip(ResolvedRadialShading paint,PathData data,AffineMatrix matrix)
         {
-            // The selected subset has no inner hole. A local circle bounds only
-            // the fill; the enclosing object CTM maps both gradient and extent.
+            // Preserve the existing circle bytes when only the outer end is bounded.
             var id=Id();defs.Add(E("clipPath",A("id",id),A("clipPathUnits","userSpaceOnUse"),
-                E("circle",A("cx",N(paint.Center.X)),A("cy",N(paint.Center.Y)),A("r",N(paint.EndRadius)))));return id;
+                (paint.Extend&1)!=0||paint.StartRadius==0
+                ? E("circle",A("cx",N(paint.Center.X)),A("cy",N(paint.Center.Y)),A("r",N(paint.EndRadius)))
+                : InnerHole()));return id;
+            XElement InnerHole()
+            {
+                var b=new StringBuilder();var count=0;
+                void Circle(double radius)
+                {
+                    // Center at zero before translation, avoiding cancellation of
+                    // tiny radii in center +/- radius endpoint arithmetic.
+                    var r=N(radius);var minus=N(-radius);
+                    b.Append($"M {r} 0 A {r} {r} 0 1 0 {minus} 0 A {r} {r} 0 1 0 {r} 0 Z ");count+=4;
+                }
+                if((paint.Extend&2)==0)Circle(paint.EndRadius);
+                else
+                {
+                    var left=double.PositiveInfinity;var top=left;var right=double.NegativeInfinity;var bottom=right;
+                    foreach(var c in data.Commands)for(var i=0;i<c.Operands.Count;i+=2)
+                    {Charge(1);left=Math.Min(left,c.Operands[i]);right=Math.Max(right,c.Operands[i]);top=Math.Min(top,c.Operands[i+1]);bottom=Math.Max(bottom,c.Operands[i+1]);}
+                    if(!double.IsFinite(left))return E("path",A("d",""),A("clip-rule","evenodd"));
+                    // Cubic control hull plus one encloses fill ink. The outer
+                    // rectangle is never a substitute for the source viewport.
+                    left-=1;right+=1;top-=1;bottom+=1;
+                    foreach(var corner in new[]{new Point(left,top),new Point(right,top),new Point(right,bottom),new Point(left,bottom)})
+                    {_=N(corner.X);_=N(corner.Y);var world=matrix.Transform(corner);_=N(world.X);_=N(world.Y);}Charge(4);
+                    left-=paint.Center.X;right-=paint.Center.X;top-=paint.Center.Y;bottom-=paint.Center.Y;
+                    b.Append($"M {N(left)} {N(top)} L {N(right)} {N(top)} L {N(right)} {N(bottom)} L {N(left)} {N(bottom)} Z ");count+=5;
+                }
+                Circle(paint.StartRadius);
+                if(count>500000-commands)throw new InvalidDataException("SVG path/outline command budget exceeded.");commands+=count;Charge(count*8L+b.Length);
+                return E("path",A("d",b.ToString().TrimEnd()),A("transform",Matrix(new(1,0,0,1,paint.Center.X,paint.Center.Y))),A("clip-rule","evenodd"));
+            }
         }
         private GlyphDefinition Glyph(SfntFont font,ushort glyph)
         {
@@ -292,7 +321,7 @@ public static class SvgPageExporter
                     if(Bool(x,"Fill",false))
                     {
                         if(paint.AxialFill is{}limited&&limited.Extend!=3)extentClip=AxialExtentClip(limited,data,matrix);
-                        else if(paint.RadialFill is{}circular&&(circular.Extend&2)==0)extentClip=RadialExtentClip(circular);
+                        else if(paint.RadialFill is{}circular&&((circular.Extend&2)==0||(circular.Extend&1)==0&&circular.StartRadius>0))extentClip=RadialExtentClip(circular,data,matrix);
                     }
                     if(extentClip!=null)
                     {

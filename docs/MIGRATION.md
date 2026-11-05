@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment198: SVG radial inner holes
+
+补齐Direct同心圆径向渐变正起始半径的Extend0/2 SVG转换，采用独立于描边的evenodd圆弧几何裁剪；旧circle/pad字节路线、原生/PDF算法与预算上限保持。仍不支持任意渐变或完整Batik等价，旧视觉失败不改判。见[SVG-RADIAL-HOLES.md](SVG-RADIAL-HOLES.md)。
+
 ## Increment197: Canvas quadratic/cubic curve clipping
 
 Canvas捕获当前Q/B曲线的全部控制点和端点变换，保留曲线XML及替换/Save/Restore/预算语义，供已有Native/PDF/SVG后端使用。多边形轻量预览仍拒绝曲线，非共线控制点准入不证明非零面积；既有视觉失败和未验范围保留。见[CANVAS-CURVE-CLIPS.md](CANVAS-CURVE-CLIPS.md)。

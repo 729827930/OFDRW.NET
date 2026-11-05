@@ -101,6 +101,7 @@ tests=tests.Concat(BmpIndexedTests.Cases).ToArray();
 tests=tests.Concat(BmpBitfieldTests.Cases).ToArray();
 tests=tests.Concat(ImageInheritedRadialTests.Cases).ToArray();
 tests=tests.Concat(SvgRadialExtentTests.Cases).ToArray();
+tests=tests.Concat(SvgRadialHoleTests.Cases).ToArray();
 tests=tests.Concat(PaintMetadataCacheTests.Cases).ToArray();
 tests=tests.Concat(ParagraphMarginTests.Cases).ToArray();
 tests=tests.Concat(CanvasRotationTests.Cases).ToArray();

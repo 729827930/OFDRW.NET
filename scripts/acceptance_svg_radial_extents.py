@@ -51,10 +51,10 @@ try:
    if n.endswith('.xml'):
     x=E.fromstring(raw)
     for axis in x.iter(q+'RadialShd'):
-     axis.set('Extend','0');axis.set('StartRadius','1')
+     axis.set('Extend','0');axis.set('StartRadius','1');axis.set('Eccentricity','0.5')
     raw=E.tostring(x,encoding='utf-8')
    out.writestr(n,raw)
- run(['export-svg',w/'unsupported.ofd',1,2,w/'refused.svg'],1);assert not(w/'refused.svg').exists()and 'annular clipping' in r['calls'][-1]['stderr']
+ run(['export-svg',w/'unsupported.ofd',1,2,w/'refused.svg'],1);assert not(w/'refused.svg').exists()and 'concentric circular' in r['calls'][-1]['stderr']
  r['functionalPassed']=True;r['strictIndependentSvgPairsPassed']=all(x['passed']for x in r['pairs'])
 finally:
  (w/'report.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')

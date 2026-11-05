@@ -14,7 +14,7 @@ internal static class SvgRadialExtentTests
         ("SVG radial outer extent clips only fill and preserves independent alpha stroke and affine frame",Structure),
         ("SVG default Extend0 matches omitted0 while zero-radius Extend2 matches exact existing pad bytes",Defaults),
         ("SVG radial extent does not bound strokes when fill is disabled or circle misses path",Outside),
-        ("SVG radial inner holes unsupported geometry singular frames and output limits refuse atomically",Failures),
+        ("SVG radial inner-hole admission preserves unsupported geometry singular frame and output refusals",Failures),
         ("SVG radial extents resolve reusable parameters and nested template edit merge frames",Composition),
         ("Chinese two-page circular extent files and unchanged native PDF controls are generated",Fixture)
     ];
@@ -42,7 +42,7 @@ internal static class SvgRadialExtentTests
     static void Failures()
     {
         using var output=new MemoryStream();output.Write([7,8]);output.Position=1;
-        foreach(var e in new[]{0,2})foreach(var inner in new[]{1e-10,2d})foreach(var visible in new[]{false,true}){using var r=Open(Single(e,inner,visible:visible));Refuse(()=>SvgPageExporter.Write(r,1,output));}
+        foreach(var e in new[]{0,2})foreach(var inner in new[]{1e-10,2d})foreach(var visible in new[]{false,true}){using var r=Open(Single(e,inner,visible:visible));Yes(Svg(r).Descendants(S+"path").Count(v=>(string?)v.Attribute("clip-rule")=="evenodd")== (visible?1:0));} //198: same inner-hole inputs now have exact positive structure checks.
         Refuse(()=>Single(0,matrix:new(0,0,0,0,0,0)));using(var original=Open(Single(0)))using(var singular=Open(Copy(original,x=>{foreach(var p in x.Descendants(O+"PathObject"))p.SetAttributeValue("CTM","0 0 0 0 0 0");})))Refuse(()=>SvgPageExporter.Write(singular,1,output));
         using var valid=Open(Single(0));Refuse(()=>SvgPageExporter.Write(valid,1,output,new(MaxOutputBytes:128)));
         foreach(var attr in new[]{"Eccentricity","Angle","MapType","EndPoint"}){using var bad=Open(Copy(valid,x=>{foreach(var v in x.Descendants(O+"RadialShd"))v.SetAttributeValue(attr,attr switch{"Eccentricity"=>"0.5","Angle"=>"90","MapType"=>"Repeat",_=>"11 10"});}));Refuse(()=>SvgPageExporter.Write(bad,1,output));}Yes(output.Position==1);Same(new byte[]{7,8},output.ToArray());
