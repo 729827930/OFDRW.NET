@@ -227,3 +227,5 @@ Increment192 adds bounded ordinary solid polygon/polyline/Bezier Path annotation
 Increment192 strict rotated controls remain false: Cairo4/max1 and headlessSVG200/max1, tolerance0 unchanged; functional tests do not establish full visual acceptance. Environment resume preserved records, outer probe exit remains unknown and uncertain working roots are retained.
 
 Increment200 adds bounded Unicode cmap10 compatibility to the existing font/consumer flows; [scope and independent mapping/render controls](UNICODE-CMAP10.md). No status promotion or completion percentage; 14 modules remain0Complete/9Partial/5Pending and570 main-file mappings0Complete/212Partial/358Pending.
+
+[Document binary ImageMask](DOCUMENT-IMAGE-MASKS.md) connects body/template/nested vector references to native/PDF/SVG and typed merge, with explicit writer reference generation. PNG/JPEG source plus exact same-size opaque bilevel PNG only; no general mask/Substitution or Java renderer parity. Existing module/source mapping status is unchanged.

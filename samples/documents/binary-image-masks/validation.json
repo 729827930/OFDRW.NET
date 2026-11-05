@@ -1,0 +1,913 @@
+{
+  "semanticPassed": true,
+  "strictPairsPassed": true,
+  "calls": [
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-image-mask-201-probe/edit.json",
+        "/tmp/ofdrw-image-mask-201-probe/edited-actual.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/edited-actual.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-image-mask-201-probe/edit.json",
+        "/tmp/ofdrw-image-mask-201-probe/edited-control.ofd",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/edited-control.ofd",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/source.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-final-assets/masked.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/original.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/source-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/source-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/source-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/source-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/source-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/bilevel.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/source-2-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/source-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/source-2-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-final-assets/masked.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/original-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-final-assets/masked.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/original-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/original-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-final-assets/rgba-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/original-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "1",
+        "160",
+        "200",
+        "/tmp/ofdrw-image-mask-201-probe/merged-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-1-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "1",
+        "160",
+        "200",
+        "/tmp/ofdrw-image-mask-201-probe/merged-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-1-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-2-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-2-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "3",
+        "160",
+        "200",
+        "/tmp/ofdrw-image-mask-201-probe/merged-3-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-3-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "3",
+        "160",
+        "200",
+        "/tmp/ofdrw-image-mask-201-probe/merged-3-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-3-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-4-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-4-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-4-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-4-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-5-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-actual.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-5-actual.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/merged-5-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/merged-control.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/merged-5-control.svg"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/dimension.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/refused-dimension-pdf.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "ImageMask dimensions must exactly match the source; no resampling.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/dimension.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/refused-dimension-svg.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "ImageMask dimensions must exactly match the source; no resampling.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/dimension.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/refused-dimension-native.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "ImageMask dimensions must exactly match the source; no resampling.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/soft.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/refused-soft-pdf.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: ImageMask must contain only opaque exact black/white pixels.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/soft.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/refused-soft-svg.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: ImageMask must contain only opaque exact black/white pixels.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/soft.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/refused-soft-native.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: ImageMask must contain only opaque exact black/white pixels.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-image-mask-201-probe/substitution.ofd",
+        "/tmp/ofdrw-image-mask-201-probe/refused-substitution-pdf.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-image-mask-201-probe/substitution.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-image-mask-201-probe/refused-substitution-svg.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-image-mask-201-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-image-mask-201-probe/substitution.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-image-mask-201-probe/refused-substitution-native.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "original-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "original-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "original-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pages": [
+    {
+      "label": "source-1",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    },
+    {
+      "label": "source-2",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    },
+    {
+      "label": "original-1",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    },
+    {
+      "label": "merged-1",
+      "unicode": "中文表单",
+      "physicalMM": [
+        80,
+        100
+      ]
+    },
+    {
+      "label": "merged-2",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    },
+    {
+      "label": "merged-3",
+      "unicode": "中文表单",
+      "physicalMM": [
+        80,
+        100
+      ]
+    },
+    {
+      "label": "merged-4",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    },
+    {
+      "label": "merged-5",
+      "unicode": "中文表单",
+      "physicalMM": [
+        100,
+        80
+      ]
+    }
+  ],
+  "browserCalls": 0,
+  "wholeLibraryVisualPassed": false,
+  "independentPngExpectedPassed": true,
+  "originalReferences": {
+    "references": 10,
+    "uniquePairs": 3,
+    "maskBitDepths": [
+      8
+    ],
+    "allMaskTargetsDeclared": true
+  },
+  "bilevelReferences": {
+    "references": 10,
+    "uniquePairs": 3,
+    "maskBitDepths": [
+      1
+    ],
+    "allMaskTargetsDeclared": true
+  },
+  "variantReplacedOnlyTwoMaskEncodings": [
+    "Doc_0/Res/image-4.png",
+    "Doc_0/Res/image-5.png"
+  ],
+  "mergedReferences": {
+    "references": 26,
+    "uniquePairs": 6,
+    "maskBitDepths": [
+      1
+    ],
+    "allMaskTargetsDeclared": true
+  },
+  "rawPdfRGBAndSMaskChecks": 3,
+  "independentNativeAlphaPixel": {
+    "actual": [
+      23,
+      45,
+      87
+    ],
+    "expected": [
+      23,
+      45,
+      87
+    ],
+    "blackMaskBackgroundUnchanged": true
+  },
+  "scope": "Explicit body/template/nestedComposite ImageMask only; PNG/JPEG plus same-size exact opaque bilevel PNG. Original RGBA8 and independent grayscale1 inputs;24 same-backend pairs at2ppm. No Java renderer parity, soft mask/Substitution/JBIG2/annotation mask support or whole-library visual pass. Structural merge preserves mask bytes/typed references, not full codec validation."
+}

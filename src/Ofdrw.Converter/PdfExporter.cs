@@ -85,6 +85,7 @@ public static class PdfExporter
         private readonly PdfObjectLinks links;
         private readonly Dictionary<(int Fill,int Stroke),(string Name,int Id)> alphas=[];
         private readonly Dictionary<string,(string Name,int Id,bool Isolated,string Format)> images=new(StringComparer.Ordinal);
+        private readonly Dictionary<(string Source,string Mask),(string Name,int Id,string Format)> maskedImages=[];
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
@@ -171,7 +172,7 @@ public static class PdfExporter
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
-            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(maskedImages.Values.Select(v=>(v.Name,v.Id))).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
@@ -226,7 +227,7 @@ public static class PdfExporter
             {
                 case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
                 case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
-                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
+                case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
             foreach(var id in new[]{graphic.Style.DrawParameter,source.Layer.DrawParameter}.OfType<OfdId>())ValidateParameters(source.Resources,id);
@@ -340,7 +341,7 @@ public static class PdfExporter
                     Flush();textLayer.AppendLine("0 Tr ET Q");
                     break;
                 case "ImageObject":
-                    var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
+                    var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),imageMask):Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("PDF image lacks ResourceID."),graphic.Style.Clips!=null&&fillAlpha<OpacityMath.ProductScale);output.AppendLine($"1 0 0 -1 0 1 cm /{image} Do");break;
             }
             output.AppendLine("Q");
         }
@@ -601,6 +602,25 @@ public static class PdfExporter
         private int MaskForm(string content,string resources)
         {
             var b=currentPageBox;return file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [{N(b.X)} {N(b.Y)} {N(b.X+b.Width)} {N(b.Y+b.Height)}] /Group << /S /Transparency /CS /DeviceGray /I true /K false >> /Resources << {resources} >>",content);
+        }
+        private string MaskedImage(ResourceCatalog resources,OfdId id,OfdId mask)
+        {
+            var media=resources.GetMedia(id);var mm=resources.GetMedia(mask);
+            if(!media.Type.Equals("Image",StringComparison.OrdinalIgnoreCase)||!mm.Type.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("PDF ImageMask requires two image resources.");
+            var format=Ofdrw.Imaging.EncodedImageFormat.Normalize(media.Format);var mf=Ofdrw.Imaging.EncodedImageFormat.Normalize(mm.Format);Ofdrw.Imaging.EncodedImageFormat.Validate(mf,"PNG");
+            var key=(resources.Get(id).DataPath??throw new InvalidDataException("PDF masked image has no data."),resources.Get(mask).DataPath??throw new InvalidDataException("PDF ImageMask has no data."));
+            if(maskedImages.TryGetValue(key,out var old)){Ofdrw.Imaging.EncodedImageFormat.Validate(format,old.Format);return old.Name;}
+            if(maskedImages.Count>=256)throw new InvalidDataException("PDF masked-image pair limit exceeded.");
+            var remaining=(int)Math.Min(4*1024*1024,(16*1024*1024-imagePixels)/3);if(remaining<=0)throw new InvalidDataException("PDF masked-image pixel budget exhausted.");
+            var sourceLength=reader.GetPartLength(key.Item1);var maskLength=reader.GetPartLength(key.Item2);
+            if(sourceLength>16*1024*1024||maskLength>16*1024*1024)throw new InvalidDataException("PDF ImageMask encoded part limit exceeded before read.");
+            if(8*(sourceLength+maskLength)>128*1024*1024-work)throw new InvalidDataException("PDF ImageMask input work exceeded before read.");
+            var value=Ofdrw.Imaging.BinaryImageMaskDecoder.Decode(reader.ReadPart(key.Item1,16*1024*1024),reader.ReadPart(key.Item2,16*1024*1024),new(MaxPixels:remaining,MaxWork:128*1024*1024-work));
+            Ofdrw.Imaging.EncodedImageFormat.Validate(format,value.SourceFormat);Charge(value.WorkUnits);imagePixels+=value.DecodedPixels;var png=value.Image;var count=png.Width*png.Height;
+            var rgb=new byte[count*3];var alpha=new byte[count];for(var i=0;i<count;i++){png.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=png.Rgba[i*4+3];}
+            var soft=file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceGray /BitsPerComponent 8",alpha);
+            var image=file.Stream($"/Type /XObject /Subtype /Image /Width {png.Width} /Height {png.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask {soft} 0 R",rgb);
+            var name="ImMask"+(maskedImages.Count+1);maskedImages.Add(key,(name,IsolatedImage(image),value.SourceFormat));return name;
         }
         private string Image(ResourceCatalog resources,OfdId id,bool isolate)
         {

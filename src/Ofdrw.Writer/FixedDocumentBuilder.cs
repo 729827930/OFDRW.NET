@@ -410,6 +410,17 @@ public sealed partial class FixedPageBuilder
         return this;
     }
 
+    /// <summary>Write an explicit same-document image/mask reference pair. Pixel format,
+    /// binary opacity and equal dimensions are checked by the selected renderers.</summary>
+    public FixedPageBuilder AddMaskedImage(OfdId image,OfdId mask,Box boundary,GraphicStyle? style=null)
+    {
+        if(!document.HasImage(image)||!document.HasImage(mask))throw new ArgumentException("Image and mask must belong to this document.");
+        document.ValidateStyle(style);
+        var effective=(style??new GraphicStyle())with{Transform=style?.Transform??new AffineMatrix(boundary.Width,0,0,boundary.Height,0,0)};
+        var xml=new ImageObject(document.PreviewNextId(),boundary,image,effective,ImageMask:mask).ToXml();
+        _=document.NextId();objects.Add(xml);return this;
+    }
+
     /// <summary>Register bytes in this page's own document, then append one image. Same codec
     /// registration rules as document.AddEncodedImage; not full PNG/JPEG validation. No caller ID alias.
     /// Predictable leaf/style/ID failures precede registration; catastrophic allocation failure is not transactional.</summary>
@@ -467,6 +478,7 @@ public sealed partial class FixedBlockBuilder
     public FixedBlockBuilder AddOrientedText(string text,Box boundary,OfdId font,double size,int charDirection,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);return this;}
     public FixedBlockBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null){page.AddImage(image,boundary,style);return this;}
+    public FixedBlockBuilder AddMaskedImage(OfdId image,OfdId mask,Box boundary,GraphicStyle? style=null){page.AddMaskedImage(image,mask,boundary,style);return this;}
     public FixedBlockBuilder AddEncodedImage(ReadOnlySpan<byte> data,string format,Box boundary,GraphicStyle? style=null)
     {page.AddEncodedImage(data,format,boundary,style);return this;}
     public FixedBlockBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null){page.AddComposite(resourceId,boundary,style);return this;}
@@ -497,6 +509,8 @@ public sealed partial class FixedCompositeBuilder
     {Check();page.AddOrientedText(text,boundary,font,size,charDirection,x,y,advances,style,horizontalScale);count++;return this;}
     public FixedCompositeBuilder AddImage(OfdId image,Box boundary,GraphicStyle? style=null)
     {Check();page.AddImage(image,boundary,style);count++;return this;}
+    public FixedCompositeBuilder AddMaskedImage(OfdId image,OfdId mask,Box boundary,GraphicStyle? style=null)
+    {Check();page.AddMaskedImage(image,mask,boundary,style);count++;return this;}
     /// <summary>Reference an already defined resource; the writer admits only backward, acyclic references.</summary>
     public FixedCompositeBuilder AddComposite(OfdId resourceId,Box boundary,GraphicStyle? style=null)
     {Check();page.AddComposite(resourceId,boundary,style);count++;return this;}

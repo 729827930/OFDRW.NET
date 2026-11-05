@@ -97,6 +97,7 @@ public static class PageRasterizer
     private sealed record ClipPlan(List<List<MaskShape>> Groups);
     private sealed class PageState
     {
+        internal readonly OfdReader Reader;
         internal readonly Box Box;
         internal readonly Box? ApplicationBox;
         internal readonly IReadOnlyList<SceneLayer> Sources;
@@ -110,6 +111,7 @@ public static class PageRasterizer
         internal readonly HashSet<SfntFont> Fonts=[];
         internal readonly Dictionary<(SfntFont,ushort),GlyphOutline> Outlines=[];
         internal readonly Dictionary<string,(PngImage Image,string Format)> Images=new(StringComparer.Ordinal);
+        internal readonly Dictionary<(string Source,string Mask),(PngImage Image,string Format)> MaskedImages=[];
         internal readonly Dictionary<GraphicObject,ExactStrokeScan> Strokes=[];
         internal readonly Dictionary<GraphicObject,List<List<Point>>> FillPaths=[];
         internal readonly Dictionary<GraphicObject,PathData> Paths=[];
@@ -122,7 +124,7 @@ public static class PageRasterizer
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
         internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances)
         {
-            StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;
+            Reader=reader;StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;
             if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
@@ -216,8 +218,8 @@ public static class PageRasterizer
                             break;
                         case "TextObject":Text(source,graphic,xml,matrix,boundary,clip,style);break;
                         case "ImageObject":
-                            Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");
-                            Image(LoadImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("Image has no ResourceID.")),matrix,boundary,clip,style.Alpha);break;
+                            Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");
+                            Image(LoadObjectImage(source.Resources,graphic),matrix,boundary,clip,style.Alpha);break;
                         default:throw new NotSupportedException($"Page drawing does not support {graphic.Name}.");
                     }
                 }
@@ -515,6 +517,23 @@ public static class PageRasterizer
         {
             if(product==0)return;var at=(y*w+x)*3;var alpha=OpacityMath.Normalize(product);
             pixels[at]+=(red-pixels[at])*alpha;pixels[at+1]+=(green-pixels[at+1])*alpha;pixels[at+2]+=(blue-pixels[at+2])*alpha;
+        }
+        private PngImage LoadObjectImage(ResourceCatalog resources,GraphicObject graphic)
+        {
+            var id=graphic.ResourceId??throw new InvalidDataException("Image has no ResourceID.");
+            if(graphic.ImageMask is not{}mask)return LoadImage(resources,id);
+            var media=resources.GetMedia(id);var mm=resources.GetMedia(mask);
+            if(!media.Type.Equals("Image",StringComparison.OrdinalIgnoreCase)||!mm.Type.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("ImageMask requires two image resources.");
+            var format=Ofdrw.Imaging.EncodedImageFormat.Normalize(media.Format);var mf=Ofdrw.Imaging.EncodedImageFormat.Normalize(mm.Format);Ofdrw.Imaging.EncodedImageFormat.Validate(mf,"PNG");
+            var key=(resources.Get(id).DataPath??throw new InvalidDataException("Masked image has no data."),resources.Get(mask).DataPath??throw new InvalidDataException("ImageMask has no data."));
+            if(state.MaskedImages.TryGetValue(key,out var old)){Ofdrw.Imaging.EncodedImageFormat.Validate(format,old.Format);return old.Image;}
+            if(state.MaskedImages.Count>=256)throw new InvalidDataException("Native masked-image pair limit exceeded.");
+            var remaining=(int)Math.Min(4*1024*1024,(8*1024*1024-state.ImagePixels)/3);if(remaining<=0)throw new InvalidDataException("Native masked-image pixel budget exhausted.");
+            var sourceLength=state.Reader.GetPartLength(key.Item1);var maskLength=state.Reader.GetPartLength(key.Item2);
+            if(sourceLength>16*1024*1024||maskLength>16*1024*1024)throw new InvalidDataException("Native ImageMask encoded part limit exceeded before read.");
+            if(8*(sourceLength+maskLength)>64*1024*1024-state.Work)throw new InvalidDataException("Native ImageMask input work exceeded before read.");
+            var value=Ofdrw.Imaging.BinaryImageMaskDecoder.Decode(state.Reader.ReadPart(key.Item1,16*1024*1024),state.Reader.ReadPart(key.Item2,16*1024*1024),new(MaxPixels:remaining,MaxWork:64*1024*1024-state.Work));
+            Ofdrw.Imaging.EncodedImageFormat.Validate(format,value.SourceFormat);Charge(value.WorkUnits);state.ImagePixels+=value.DecodedPixels;var result=new PngImage(value.Image.Width,value.Image.Height,value.Image.Rgba);state.MaskedImages.Add(key,(result,value.SourceFormat));return result;
         }
         private PngImage LoadImage(ResourceCatalog resources,OfdId id)
         {

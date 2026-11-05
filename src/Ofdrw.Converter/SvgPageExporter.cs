@@ -18,6 +18,8 @@ namespace Ofdrw.Converter;
 public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimeter=15,bool FlattenAnnotations=false,int MaxOutputBytes=16*1024*1024)
 {
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
+    /// <summary>Per-page processing allowance,1..64Mi work units; no CPU/RSS guarantee.</summary>
+    public long MaxWork {get;init;}=64L*1024*1024;
     /// <summary>Explicitly discard validated document bookmarks/outlines from this static page; no interactive navigation is exported.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitNavigation {get;init;}
     /// <summary>Explicitly discard the bounded passive attachment index/payload references. Payloads are not embedded or validated as content.</summary>
@@ -50,9 +52,10 @@ public static class SvgPageExporter
         private sealed record GlyphDefinition(string Id,double Left,double Top,double Right,double Bottom);
         private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
         private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
+        private readonly Dictionary<(string Source,string Mask),(string Id,string Format)> maskedImages=[];
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId,strokeClipPoints;
-        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(!Enum.IsDefined(options.TextAdvances))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
-        private void Charge(long n){if(n<0||n>64L*1024*1024-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
+        internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(options.MaxWork<=0||options.MaxWork>64L*1024*1024||!Enum.IsDefined(options.TextAdvances))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
+        private void Charge(long n){if(n<0||n>options.MaxWork-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
         private XElement E(string name,params object[] content)
         {if(++nodes>200000)throw new InvalidDataException("SVG element budget exceeded.");Charge(1);return new(Ns+name,content);}
         private string Id()=>"ofd"+(++nextId).ToString(CultureInfo.InvariantCulture);
@@ -304,7 +307,7 @@ public static class SvgPageExporter
             {
                 case "PathObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
                 case "TextObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
-                case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");break;
+                case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");break;
                 default:throw new NotSupportedException("SVG primitive unsupported: "+graphic.Kind);
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
@@ -354,7 +357,7 @@ public static class SvgPageExporter
                         placed.Add(E("use",new XAttribute(Xlink+"href","#"+definition.Id),A("transform",Matrix(gm)),A("fill",Color(s.Fill)),A("fill-opacity",N(fill))));
                     }
                     break;
-                case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
+                case "ImageObject":foreach(var p in new[]{new Point(0,0),new Point(1,0),new Point(1,1),new Point(0,1)}){var v=matrix.Transform(p);_=N(v.X);_=N(v.Y);}var image=graphic.ImageMask is{}imageMask?MaskedImage(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."),imageMask):Image(source.Resources,graphic.ResourceId??throw new InvalidDataException("SVG image lacks ResourceID."));placed.Add(E("use",new XAttribute(Xlink+"href","#"+image),A("opacity",N(s.Alpha/255d))));break;
             }
         }
         private XElement Clip(XElement parent,ResourceCatalog resources,ClipSet? set,Box boundary,AffineMatrix? transform,bool geometric=false)
@@ -421,15 +424,37 @@ public static class SvgPageExporter
             }
             return parent;
         }
+        private string MaskedImage(ResourceCatalog resources,OfdId id,OfdId mask)
+        {
+            var media=resources.GetMedia(id);var mm=resources.GetMedia(mask);
+            if(!media.Type.Equals("Image",StringComparison.OrdinalIgnoreCase)||!mm.Type.Equals("Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("SVG ImageMask requires two image resources.");
+            var format=EncodedImageFormat.Normalize(media.Format);var mf=EncodedImageFormat.Normalize(mm.Format);EncodedImageFormat.Validate(mf,"PNG");
+            var key=(resources.Get(id).DataPath??throw new InvalidDataException("SVG masked image has no data."),resources.Get(mask).DataPath??throw new InvalidDataException("SVG ImageMask has no data."));
+            if(maskedImages.TryGetValue(key,out var old)){EncodedImageFormat.Validate(format,old.Format);return old.Id;}
+            if(maskedImages.Count>=256)throw new InvalidDataException("SVG masked-image pair limit exceeded.");
+            var remaining=(int)Math.Min(4*1024*1024,(8*1024*1024-imagePixels)/3);if(remaining<=0)throw new InvalidDataException("SVG masked-image pixel budget exhausted.");
+            var sourceLength=reader.GetPartLength(key.Item1);var maskLength=reader.GetPartLength(key.Item2);
+            if(sourceLength>16*1024*1024||maskLength>16*1024*1024)throw new InvalidDataException("SVG ImageMask encoded part limit exceeded before read.");
+            if(sourceLength+maskLength>32*1024*1024-imageBytes)throw new InvalidDataException("SVG masked-image byte budget exceeded before read.");
+            if(8*(sourceLength+maskLength)>options.MaxWork-work)throw new InvalidDataException("SVG ImageMask input work exceeded before read.");
+            var source=reader.ReadPart(key.Item1,16*1024*1024);var maskData=reader.ReadPart(key.Item2,16*1024*1024);imageBytes+=source.Length+maskData.Length;
+            var value=BinaryImageMaskDecoder.Decode(source,maskData,new(MaxPixels:remaining,MaxWork:options.MaxWork-work));EncodedImageFormat.Validate(format,value.SourceFormat);Charge(value.WorkUnits);imagePixels+=value.DecodedPixels;
+            var image=value.Image;
+            // Same conservative PNG encoding reservation as ImageConverter.Normalize;
+            // base64/string copies are charged separately before constructing the URL.
+            Charge((long)image.Width*image.Height*40+image.Height*16L+4096);
+            var png=PngEncoder.EncodeRgba(image.Width,image.Height,image.Rgba);var encodedLength=4L*((png.Length+2)/3);if(encodedLength>options.MaxOutputBytes)throw new InvalidDataException("SVG masked image exceeds output reservation.");Charge(encodedLength*2+64);
+            var name=Id();defs.Add(E("image",A("id",name),A("x","0"),A("y","0"),A("width","1"),A("height","1"),A("preserveAspectRatio","none"),new XAttribute(Xlink+"href","data:image/png;base64,"+Convert.ToBase64String(png))));maskedImages.Add(key,(name,value.SourceFormat));return name;
+        }
         private string Image(ResourceCatalog resources,OfdId id)
         {
             var media=resources.GetMedia(id);if(!string.Equals(media.Type,"Image",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("SVG resource is not an image.");var path=resources.Get(id).DataPath??throw new InvalidDataException("SVG image lacks data.");var format=EncodedImageFormat.Normalize(media.Format);
             if(images.TryGetValue(path,out var cached)){EncodedImageFormat.Validate(format,cached.Format);return cached.Id;}
             var data=resources.ReadImageData(id);if(data.Length>64*1024*1024-imageBytes)throw new InvalidDataException("SVG image byte budget exceeded.");imageBytes+=data.Length;Charge(data.Length*8L);var actual=EncodedImageFormat.Detect(data);EncodedImageFormat.Validate(format,actual);PngImage image;
-            if(actual=="JPEG"){var v=JpegDecoder.Decode(data,new(MaxPixels:4*1024*1024,MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
-            else if(actual=="BMP"){var v=BmpDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
-            else if(actual=="GIF"){var v=GifDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
-            else if(actual=="TIFF"){var v=TiffDecoder.Decode(data,new(MaxWork:64*1024*1024-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            if(actual=="JPEG"){var v=JpegDecoder.Decode(data,new(MaxPixels:4*1024*1024,MaxWork:options.MaxWork-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="BMP"){var v=BmpDecoder.Decode(data,new(MaxWork:options.MaxWork-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="GIF"){var v=GifDecoder.Decode(data,new(MaxWork:options.MaxWork-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
+            else if(actual=="TIFF"){var v=TiffDecoder.Decode(data,new(MaxWork:options.MaxWork-work));Charge(v.WorkUnits);image=new(v.Width,v.Height,v.Rgba);}
             else image=PngImage.Decode(data);imagePixels+=(long)image.Width*image.Height;if(imagePixels>8*1024*1024)throw new InvalidDataException("SVG image pixel budget exceeded.");Charge((long)image.Width*image.Height*4);var png=PngEncoder.EncodeRgba(image.Width,image.Height,image.Rgba);var encodedLength=4L*((png.Length+2)/3);if(encodedLength>options.MaxOutputBytes)throw new InvalidDataException("SVG embedded image exceeds output reservation.");var name=Id();defs.Add(E("image",A("id",name),A("x","0"),A("y","0"),A("width","1"),A("height","1"),A("preserveAspectRatio","none"),new XAttribute(Xlink+"href","data:image/png;base64,"+Convert.ToBase64String(png))));images.Add(path,(name,actual));return name;
         }
     }

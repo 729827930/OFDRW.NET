@@ -112,6 +112,7 @@ tests=tests.Concat(RasterAnnotationTests.Cases).ToArray();
 tests=tests.Concat(PathAppearanceTests.Cases).ToArray();
 tests=tests.Concat(HighlightAnnotationTests.Cases).ToArray();
 tests=tests.Concat(Cmap10Tests.Cases).ToArray();
+tests=tests.Concat(DocumentImageMaskTests.Cases).ToArray();
 tests=tests.Concat(ExifOrientationTests.Cases).ToArray();
 tests=tests.Concat(LegacyZipNamesTests.Cases).ToArray();
 tests=tests.Concat(PngWideTests.Cases).ToArray();

@@ -459,3 +459,5 @@ Attachment lifecycle editing now preserves validated supported document navigati
 Navigation replacement/clear now preserves supported passive business XML and attachments; [scope and validation](docs/INCREMENT-123.md). Page rebinding of business XML remains unsupported.
 
 Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与分页流程；[边界与证据](docs/UNICODE-CMAP10.md)、[实际样例](samples/documents/unicode-cmap10/README.md)。保留现有映射选择优先级，不拼表、不猜编码，不扩称 Windows 或 Java 完整等价。
+
+[二值图像蒙版](docs/DOCUMENT-IMAGE-MASKS.md) 已接入原生、PDF、SVG及模板/嵌套Composite/编辑合并：[中文OFD/PDF样例](samples/documents/binary-image-masks/README.md)。支持同尺寸黑白PNG蒙版与PNG/JPEG原图，不支持软蒙版或Substitution；原视觉失败保留。

@@ -132,6 +132,7 @@ public sealed class GraphicObject
     public GraphicStyle Style => GraphicStyle.Parse(xml);
     public OfdObjectLink? Link => OfdObjectLink.ParseOwner(xml);
     public OfdId? ResourceId => xml.Attribute("ResourceID") is { } id ? OfdId.Parse(id.Value) : null;
+    public OfdId? ImageMask => xml.Attribute("ImageMask") is { } mask ? OfdId.Parse(mask.Value) : null;
     public PathData? Path => Kind == "PathObject" ? PathData.Parse(xml.RequiredText("AbbreviatedData")) : null;
     public XElement ToXml() => new(xml);
     /// <summary>Bounded XML snapshot cost, available before allocating a cloned snapshot.</summary>

@@ -1566,12 +1566,12 @@
     },
     "ofdrw-core/src/main/java/org/ofdrw/core/image/CT_Image.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Core/Graphics.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfExporter.cs",
+      "target": "src/Ofdrw.Core/Graphics.cs; src/Ofdrw.Graphics/PageRasterizer.cs; src/Ofdrw.Converter/PdfExporter.cs;src/Ofdrw.Imaging/BinaryImageMaskDecoder.cs",
       "target_symbols": [
         "ImageObject",
         "GraphicObject"
       ],
-      "notes": "Increment36: Preserve objectAlpha times intrinsic decoded bitmapAlpha without early product byte quantization. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Separate OFD ImageMask, substitution/border and additional bitmap formats remain outside slice; no pen colour multiplication. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: ResourceID/optional mask/substitution XML and common style. No image decoding, masks/border rendering.\nIncrement171: ImageObject inpaint-resolution context accepts an inherited supportedAxial pen fill after current-scope outer/stopRGB8 validation, without any fill shader, tint or fillAlpha multiplication. Pixels and objectAlpha remain authoritative; basicqueries/output unchanged,legacycomplexsolidquery/Text/inlineImage/radialpatternstroke stillrefuse. ActualRGBA/template/nestedComposite/PageRes/editmerge andbadpixels undercolorAlpha0 tested. Final1328/0+23ordinarychecks, firstpageNative/Cairo source/basiccontrol0, exactPDFRGB/SMaskbytes; not fullJava/codec/visualparity. See docs/IMAGE-INHERITED-FILL.md; oldstrictfailuresinherited.",
+      "notes": "Increment36: Preserve objectAlpha times intrinsic decoded bitmapAlpha without early product byte quantization. Exact two-factor alpha products and native sampled RGB source-over defer quantization to final output under a declared RGB numeric adaptation; PDF stores precise constant operands. Separate OFD ImageMask, substitution/border and additional bitmap formats remain outside slice; no pen colour multiplication. Independent backend strict0 gates still fail; no whole-source/API parity. Evidence: tests/Ofdrw.Tests/ThirtySixthTests.cs; scripts/acceptance_precision.py; docs/INCREMENT-36.md. Previous: ResourceID/optional mask/substitution XML and common style. No image decoding, masks/border rendering.\nIncrement171: ImageObject inpaint-resolution context accepts an inherited supportedAxial pen fill after current-scope outer/stopRGB8 validation, without any fill shader, tint or fillAlpha multiplication. Pixels and objectAlpha remain authoritative; basicqueries/output unchanged,legacycomplexsolidquery/Text/inlineImage/radialpatternstroke stillrefuse. ActualRGBA/template/nestedComposite/PageRes/editmerge andbadpixels undercolorAlpha0 tested. Final1328/0+23ordinarychecks, firstpageNative/Cairo source/basiccontrol0, exactPDFRGB/SMaskbytes; not fullJava/codec/visualparity. See docs/IMAGE-INHERITED-FILL.md; oldstrictfailuresinherited.\nIncrement201: body/template/nestedComposite ImageMask with PNG/JPEG source plus same-size opaque exact black/white PNG mask <=8bits. White retains source RGBA, black zeros; intrinsic/object alpha remain separate. Native/PDF/SVG, explicit writer reference method, scoped typed mask closure/merge rebind.16MiB pre-read each, PNG/JPEG input-work preflight,256 path pairs, three decoded buffers charged to existing8Mi/16Mi aggregate pixels; SVG encoding/string reserve and bounded MaxWork.11 target/1518 suite,23 ordinaryCLI,50 specialized41success9expected,24 zero same-backend pairs and independent rawPDF/Pillow/numeric alpha. OriginalJava converter does not consume getImageMask, so no Java renderer parity. Existing preprocessing threshold API unchanged; Substitution/soft/nonbinary/16bit/JBIG2/annotation masks, general codecs and full API remain. Typed merge copies bytes, not full image-content validation. See docs/DOCUMENT-IMAGE-MASKS.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
@@ -1595,18 +1595,37 @@
         },
         {
           "path": "docs/IMAGE-INHERITED-FILL.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/DocumentImageMaskTests.cs",
+          "test_functions": [
+            "Pixels",
+            "Codecs",
+            "Refusals",
+            "Writer",
+            "CacheIdentity",
+            "PairBudget",
+            "BeforeRead",
+            "SvgWork",
+            "ScopeFailures",
+            "Pipeline",
+            "Editing"
+          ]
+        },
+        {
+          "path": "samples/documents/binary-image-masks/validation.json"
         }
       ],
       "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."
     },
     "ofdrw-core/src/main/java/org/ofdrw/core/basicStructure/pageObj/layer/block/ImageObject.java": {
       "status": "Partial",
-      "target": "src/Ofdrw.Core/Graphics.cs;src/Ofdrw.Imaging/BmpDecoder.cs;src/Ofdrw.Imaging/EncodedImageFormat.cs",
+      "target": "src/Ofdrw.Core/Graphics.cs;src/Ofdrw.Imaging/BmpDecoder.cs;src/Ofdrw.Imaging/EncodedImageFormat.cs;src/Ofdrw.Imaging/BinaryImageMaskDecoder.cs",
       "target_symbols": [
         "ImageObject",
         "GraphicObject"
       ],
-      "notes": "Increment179: inherited bounded Direct concentric radial FillColor on ImageObject is validated in current scope but never compiled/tinted/multiplied into pixels or object Alpha, extending171 axial unused-fill policy. Existing2..16RGB8 stop/model/XML/style budgets, Relative cycles/failure caches and unsupported inlineImage/Text/stroke/pattern remain. Before-fix five valid flows reproduce common refusal;24alpha/Extend combinations, Chinese template/nestedComposite/PageRes/clips/editmerge and actual published Native/PDF/SVG basic controls. Original173 same-input image refusal superseded by positive exact controls; other failures and visual gates inherited. docs/IMAGE-INHERITED-RADIAL.md; no mapping promotion.\n\nIncrement61: actual ResourceManage.getImage ImageIO behavior adapted with managed bounded BMP BITMAPINFOHEADER40 BI_RGB24BGR/32BGRX opaque, row padding/orientation; real layout/native/PDF RGBFlate and edit/merge. Actual codec cache identity rejects conflicting shared-path Format per reference. No palette/CORE/V4/V5/masks/RLE/profile/alpha extension, no BMP annotation appearance or BMP output parity. Source evidence/docs INCREMENT-61; no whole-source/module completion.\nImage XML generation and ordered snapshot; no raster decoding/rendering. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.",
+      "notes": "Increment179: inherited bounded Direct concentric radial FillColor on ImageObject is validated in current scope but never compiled/tinted/multiplied into pixels or object Alpha, extending171 axial unused-fill policy. Existing2..16RGB8 stop/model/XML/style budgets, Relative cycles/failure caches and unsupported inlineImage/Text/stroke/pattern remain. Before-fix five valid flows reproduce common refusal;24alpha/Extend combinations, Chinese template/nestedComposite/PageRes/clips/editmerge and actual published Native/PDF/SVG basic controls. Original173 same-input image refusal superseded by positive exact controls; other failures and visual gates inherited. docs/IMAGE-INHERITED-RADIAL.md; no mapping promotion.\n\nIncrement61: actual ResourceManage.getImage ImageIO behavior adapted with managed bounded BMP BITMAPINFOHEADER40 BI_RGB24BGR/32BGRX opaque, row padding/orientation; real layout/native/PDF RGBFlate and edit/merge. Actual codec cache identity rejects conflicting shared-path Format per reference. No palette/CORE/V4/V5/masks/RLE/profile/alpha extension, no BMP annotation appearance or BMP output parity. Source evidence/docs INCREMENT-61; no whole-source/module completion.\nImage XML generation and ordered snapshot; no raster decoding/rendering. Increment22: strict single PNG ImageObject Watermark read/write/resource/decode/edit/display/explicit PDF flatten; canonical UV quarter turns and local rectangle viewport, mixed Path/Image page merge/composition with fresh IDs. Full appearance/JPEG/arbitrary transform/flags/Text/Stamp/signature parity pending. Native/Cairo buffer gates pass; Splash image-edge max128/160/192 remains false. See docs/INCREMENT-22.md.\nIncrement201: body/template/nestedComposite ImageMask with PNG/JPEG source plus same-size opaque exact black/white PNG mask <=8bits. White retains source RGBA, black zeros; intrinsic/object alpha remain separate. Native/PDF/SVG, explicit writer reference method, scoped typed mask closure/merge rebind.16MiB pre-read each, PNG/JPEG input-work preflight,256 path pairs, three decoded buffers charged to existing8Mi/16Mi aggregate pixels; SVG encoding/string reserve and bounded MaxWork.11 target/1518 suite,23 ordinaryCLI,50 specialized41success9expected,24 zero same-backend pairs and independent rawPDF/Pillow/numeric alpha. OriginalJava converter does not consume getImageMask, so no Java renderer parity. Existing preprocessing threshold API unchanged; Substitution/soft/nonbinary/16bit/JBIG2/annotation masks, general codecs and full API remain. Typed merge copies bytes, not full image-content validation. See docs/DOCUMENT-IMAGE-MASKS.md.",
       "evidence": [
         {
           "path": "tests/Ofdrw.Tests/IncrementTests.cs",
@@ -1650,6 +1669,25 @@
         },
         {
           "path": "docs/INCREMENT-61.md"
+        },
+        {
+          "path": "tests/Ofdrw.Tests/DocumentImageMaskTests.cs",
+          "test_functions": [
+            "Pixels",
+            "Codecs",
+            "Refusals",
+            "Writer",
+            "CacheIdentity",
+            "PairBudget",
+            "BeforeRead",
+            "SvgWork",
+            "ScopeFailures",
+            "Pipeline",
+            "Editing"
+          ]
+        },
+        {
+          "path": "samples/documents/binary-image-masks/validation.json"
         }
       ],
       "evidence_scope": "Bounded behavior exercised by named regressions; no Java API, rendering or full interoperability parity."

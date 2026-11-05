@@ -307,7 +307,7 @@ public static class OfdMerger
                 default:throw new NotSupportedException("Unsupported merge resource kind.");
             }
         }
-        private static ResourceKind ReferenceKind(XElement owner,string attr)=>attr switch{"Font"=>ResourceKind.Font,"ResourceID"=>owner.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"DrawParam"or"Relative"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>throw new InvalidDataException("Unknown merge reference.")};
+        private static ResourceKind ReferenceKind(XElement owner,string attr)=>attr switch{"Font"=>ResourceKind.Font,"ResourceID"=>owner.Name==OfdXml.Namespace+"CompositeObject"?ResourceKind.CompositeGraphicUnit:ResourceKind.MultiMedia,"ImageMask"=>ResourceKind.MultiMedia,"DrawParam"or"Relative"=>ResourceKind.DrawParam,"ColorSpace"=>ResourceKind.ColorSpace,_=>throw new InvalidDataException("Unknown merge reference.")};
         private OfdId Reference(ResourceCatalog catalog,Scope scope,XElement owner,string name,string value)
         {
             var old=OfdId.Parse(value);if(catalog.Get(old).Descriptor.Kind!=ReferenceKind(owner,name))throw new InvalidDataException($"Merge {name} has the wrong resource kind.");return scope.Map.TryGetValue(old,out var mapped)?mapped:throw new InvalidDataException("Missing merge resource mapping.");
@@ -318,7 +318,7 @@ public static class OfdMerger
             {
                 if(objects&&e.Attribute("ID")is{}own)own.Value=Next().ToString();
                 if(!e.HasElements&&(e.Name.LocalName is "FillColor"or"StrokeColor"||e.Name==OfdXml.Namespace+"Color"&&e.Parent?.Name==OfdXml.Namespace+"Segment")&&e.Attribute("ColorSpace")==null&&defaultCs is{}cs)e.SetAttributeValue("ColorSpace",cs);
-                foreach(var attr in e.Attributes().Where(a=>a.Name.Namespace==XNamespace.None&&a.Name.LocalName is "Font"or"ResourceID"or"DrawParam"or"Relative"or"ColorSpace").ToArray())attr.Value=Reference(catalog,scope,e,attr.Name.LocalName,attr.Value).ToString();
+                foreach(var attr in e.Attributes().Where(a=>a.Name.Namespace==XNamespace.None&&a.Name.LocalName is "Font"or"ResourceID"or"ImageMask"or"DrawParam"or"Relative"or"ColorSpace").ToArray())attr.Value=Reference(catalog,scope,e,attr.Name.LocalName,attr.Value).ToString();
             }
         }
         private Scope CopyScope(Context c,ResourceCatalog catalog)
@@ -413,7 +413,7 @@ public static class OfdMerger
                 {
                     _=OfdId.Parse(e.RequireAttribute("Font"));if(OfdXml.ParseNumber(e.RequireAttribute("Size"))<=0)throw new InvalidDataException("Merge text size must be positive.");
                 }
-                if(e.Name.LocalName=="ImageObject")_=OfdId.Parse(e.RequireAttribute("ResourceID"));
+                if(e.Name.LocalName=="ImageObject"){_=OfdId.Parse(e.RequireAttribute("ResourceID"));if(e.Attribute("ImageMask")is{}mask)_=OfdId.Parse(mask.Value);}
                 if(e.Name.LocalName is "Path"or"PathObject")_=e.RequiredText("AbbreviatedData");
                 switch(e.Name.LocalName)
                 {
@@ -422,7 +422,7 @@ public static class OfdMerger
                     case"TextObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");Unique(e,"FillColor","StrokeColor","Clips","Actions");_=TextOrientation.Parse((string?)e.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)e.Attribute("ReadDirection"));break;
                     case"PathObject":Check(e,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");Unique(e,"AbbreviatedData","FillColor","StrokeColor","Clips","Actions");break;
                     case"CompositeObject":_=CompositeObject.Parse(e);hasComposites=true;break;
-                    case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID","Clips Actions");Unique(e,"Clips","Actions");break;
+                    case"ImageObject":Check(e,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");Unique(e,"Clips","Actions");break;
                     case"Actions":_=OfdObjectLink.ParseOwner(e.Parent!);Check(e,"","Action");break;
                     case"Action":Check(e,"Event","Region Goto");break;
                     case"Goto":Check(e,"","Dest Bookmark");break;
