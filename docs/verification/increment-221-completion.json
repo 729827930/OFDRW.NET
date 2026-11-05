@@ -1,0 +1,354 @@
+{
+  "productCommit": "284b1f84c5d5a840393064d6a934ed9bdf26326a",
+  "testsAndIndependentEvidence": "increment-221-bookmark-merge.json",
+  "evidenceSha256": "5dbdd47d457ddf82a1c2f08c6058f072eed8af277e5bab098312784becc323d3",
+  "reproducibility": {
+    "commit": "284b1f84c5d5a840393064d6a934ed9bdf26326a",
+    "equal": true,
+    "fileCount": 27,
+    "files": {
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Packaging.pdb": "a880b9b19e0fe47e79fcfe306bfc0c4b3a147aa24ddb8172ae5c7edc86488a6a",
+      "Ofdrw.Graphics.pdb": "71ebdf48d401506ea52d26000e0912a355d99ef57dd88eabef2a3a41350f958f",
+      "Ofdrw.Imaging.pdb": "a4e44b682bffe90b9dc4561973e4be103b2bb42d4fe1bedc51b8c1b4b75989a5",
+      "Ofdrw.Font.pdb": "08926f1ad78cde963fc583ff1a11522813b5cfde9d31914302ec1324d4eea72e",
+      "Ofdrw.Core.pdb": "a5709410cdc0dfda6bba8560194fbd865f3a848c0b8f9f3299f005e057bd620c",
+      "Ofdrw.Writer.pdb": "6b425243792f104cd29a261607d58c43eb80b53f7faa11a53d9d0287465c5e2e",
+      "Ofdrw.Reader.pdb": "95f10f1d3e127819d592b17fd5eeaf3c862f56cfca9fe7a9062a31e90c00cd75",
+      "Ofdrw.Writer.dll": "692a278890bb84b23330b958d4b40f8f9e14ea65a626e959629e3b8793098a42",
+      "Ofdrw.Converter.pdb": "65bda751c199ba33f68454eefa81f2decb75b19d0aaf7b16da1313591bdbd6e6",
+      "Ofdrw.Layout.pdb": "09acab70ff6297a4c31d3e79e8fa0d3567da5e4a2d95d98a43de2d840237af91",
+      "Ofdrw.Tool.pdb": "9c9dfe4de61ae98e0a949ddbc9850c6afb2e2d0e847618c394949d33a75168ac",
+      "Ofdrw.Tool.dll": "7bf8057dd6875a7539abf5782ef935a74688ebf350182f110dbc51554fbc8ac7",
+      "Ofdrw.Reader.dll": "e20647bf7bdb1771fdcedd551d1edcc358b6b23327310bfd6fdece756189001e",
+      "Ofdrw.Packaging.dll": "7077fe12203fd3bec8ddac3aa2693203a821ec7eef1ed0488b5107e22ab16bd2",
+      "Ofdrw.Layout.dll": "2e53da428d44b8d2a8737b9f2681970164ca71ad13c579aec9ae11a919a1ba3e",
+      "Ofdrw.Imaging.dll": "22bfc21f7e4916bb0d0509521add6fff4ae4d553c63d438e96a5e985e829e9b3",
+      "Ofdrw.Graphics.dll": "4230a9401c271df658b7b059dd8cf7a529d57286230a36387c5df3f1fc1ccede",
+      "Ofdrw.Font.dll": "1ad637934dc76d42ac852635fcfb3ede0e45fa44e018baa5a4f80ead9b92afc7",
+      "Ofdrw.Core.dll": "0ee232a354a8669a00c62f79f4f3d087353d9ec8617daf3f17698b76bb571538",
+      "Ofdrw.Converter.dll": "1ffbbb9e9b600bc0df10232957301f81885cfd273bfad292f9fbd0acfde33f18",
+      "Ofdrw.Cli.pdb": "0f6ef8c440ea9a476dfb130ad5ade53000e9628a215195e1f907e494abf42053",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Cli.dll": "7d8164e367cee78dc0b9097dbdaf0d4bfe39de090420b9f4ccf6085d10d059c9",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d"
+    },
+    "scope": "Same commit, SDK10.0.403/Linux worktree, forced nonincremental builds; not cold-clone/cross-path/cross-platform proof"
+  },
+  "gitReadback": {
+    "commit": "284b1f84c5d5a840393064d6a934ed9bdf26326a",
+    "passed": true,
+    "files": [
+      {
+        "path": "src/Ofdrw.Tool/IdentityMerge.cs",
+        "sha256": "10920492469e40515e4efee417fa5fc6cd8815799d47404d06c2a5b8e3266ad9"
+      },
+      {
+        "path": "src/Ofdrw.Tool/NavigationCollector.cs",
+        "sha256": "91ca11a189bbf0bc477af82c7c79252d93d3ddad84d68b5ce9570dc48329933a"
+      },
+      {
+        "path": "src/Ofdrw.Tool/OfdMerger.cs",
+        "sha256": "625c89b00e6c715a0e517ce56807a26d2a0ae10172471da2a00d79561fb4ff41"
+      },
+      {
+        "path": "samples/Ofdrw.Cli/PageMergeCommands.cs",
+        "sha256": "13a22a682f4f937113add3715526da4dd2d6ae86b67735b5fd7f06f5a2be5063"
+      },
+      {
+        "path": "tests/Ofdrw.Tests/IdentityMergeTests.cs",
+        "sha256": "dd682922d2c8c5ab2a33e825d5374878e802887bfa768b195ee0d892269d0b11"
+      },
+      {
+        "path": "scripts/acceptance_bookmark_merge.py",
+        "sha256": "1e4400ad7ab713e237d7864ecb50477f7b6b2c1afb6c29dede33c768deb17991"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/COPYRIGHT.txt",
+        "sha256": "8c379a245ae891802b9885ca3a256f46f23a2bc94ae7b0fe49f2a05b3d1ea491"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/OFL.txt",
+        "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/README.md",
+        "sha256": "98820a188a7477b3619542a2018751e9648786f7fcaed0200340d43dfc470bcb"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/a.ofd",
+        "sha256": "7f2c6568b2647b098224ac12db7c367e87f25ba20c0702d280c437885a2215b3"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/b.ofd",
+        "sha256": "dcc5654917906c7d7e7f711445cdabba1285bd25e4a053fba147997e346c3149"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/merge.json",
+        "sha256": "53cb6e625aa14e7223bdf4168ffc66574c43f702edfe171f8edb850de3e802c3"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/merged.ofd",
+        "sha256": "bb7122d3c6bf97838d4bd1d968997dcc3c748dbdf96faf0981924b29d9f8fac5"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/merged.pdf",
+        "sha256": "4d5a9bbea420b45123d2ac337f336f1924eb02aecee55504679b45c0eace19f7"
+      },
+      {
+        "path": "samples/documents/bookmark-merge/preview.png",
+        "sha256": "0a4bdbd2f03357873e7ef78456d48d8167b14bb51a9d91d55a43ec35a33f1f0a"
+      }
+    ],
+    "scope": "Git object byte readback of necessary source/probe/samples; no duplicate clone or historical archive replay"
+  },
+  "postcommitCli": {
+    "commit": "284b1f84c5d5a840393064d6a934ed9bdf26326a",
+    "exit": 0,
+    "freshDirectory": true,
+    "emptyPath": true,
+    "dotnetRoot": "/workspace/.toolchains/dotnet",
+    "exactlyMatchesIndependentPrecommitOutput": true,
+    "outputSha256": "bb7122d3c6bf97838d4bd1d968997dcc3c748dbdf96faf0981924b29d9f8fac5",
+    "identities": {
+      "PageCount": 6,
+      "Selections": 3,
+      "ExplicitInputs": 2,
+      "AttachmentIdentities": [
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalId": "1",
+          "OutputId": "attachment-1-1"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalId": "1",
+          "OutputId": "attachment-2-1"
+        }
+      ],
+      "BookmarkIdentities": [
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalName": "首页",
+          "OutputName": "bookmark-1-1"
+        },
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalName": "明细",
+          "OutputName": "bookmark-1-2"
+        },
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalName": "横向",
+          "OutputName": "bookmark-1-3"
+        },
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalName": "纵向",
+          "OutputName": "bookmark-1-4"
+        },
+        {
+          "Selection": 1,
+          "Source": 2,
+          "Document": 1,
+          "OriginalName": "范围",
+          "OutputName": "bookmark-1-5"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalName": "首页",
+          "OutputName": "bookmark-2-1"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalName": "明细",
+          "OutputName": "bookmark-2-2"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalName": "横向",
+          "OutputName": "bookmark-2-3"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalName": "纵向",
+          "OutputName": "bookmark-2-4"
+        },
+        {
+          "Selection": 2,
+          "Source": 1,
+          "Document": 1,
+          "OriginalName": "范围",
+          "OutputName": "bookmark-2-5"
+        }
+      ],
+      "Scope": "Ordered one-based page selection; explicit bookmark namespaces retain source-scoped targets; explicit attachment namespaces do not rewrite opaque payload contents; no signature authentication or redaction"
+    },
+    "initialAttempt": {
+      "exit": 1,
+      "cause": "Postcommit harness omitted DOTNET_ROOT while emptying PATH; framework-dependent app host could not find installed runtime; no output created",
+      "correction": "Explicit existing /workspace/.toolchains/dotnet; no install, SDK Home change or product change"
+    }
+  },
+  "cleanup": {
+    "before": {
+      "/workspace": 15461163008,
+      "/tmp": 9378861056
+    },
+    "after": {
+      "/workspace": 15461158912,
+      "/tmp": 9417117696
+    },
+    "observedFreeChange": {
+      "/workspace": -4096,
+      "/tmp": 38256640
+    },
+    "removed": [
+      {
+        "path": "/tmp/ofdrw-bookmarks221-target",
+        "files": 8,
+        "allocatedBytes": 499712,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-bookmarks221-acceptance",
+        "files": 721,
+        "allocatedBytes": 30507008,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-bookmarks221-independent",
+        "files": 32,
+        "allocatedBytes": 663552,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-bookmarks221-repro-a",
+        "files": 27,
+        "allocatedBytes": 3293184,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-bookmarks221-repro-b",
+        "files": 27,
+        "allocatedBytes": 3293184,
+        "removed": true
+      }
+    ],
+    "persistentDeletedBytes": 0,
+    "allBindingsAndFDGuardsPassed": true
+  },
+  "guardTests": {
+    "passed": true,
+    "rejectedBeforeMutation": [
+      "wrong-hash",
+      "missing-proof",
+      "wrong-inode"
+    ],
+    "callbackInvocations": 0,
+    "allFiveSnapshotsPassed": true,
+    "planSha256": "6269646713af34ce0850c0f179aa6a3ac81717261eae3f0c7a98988ed0c24d2c"
+  },
+  "spaceAtCompletionMeasurement": {
+    "persistentFree": 15461154816,
+    "tmpFree": 9417117696,
+    "persistentNetOccupiedIncrease": 1679360,
+    "tmpNetOccupiedIncrease": 4096,
+    "tmpGrossFreeRecovery": 38256640,
+    "persistentDeletedBytes": 0
+  },
+  "timing": {
+    "elapsedSincePreflightSeconds": 928.1516609191895,
+    "includes": "Implementation, testing, independent tools, documentation and review through measurement; no invented timing allocation of unmeasured stages",
+    "twoBuildSteps": [
+      {
+        "command": [
+          "dotnet",
+          "build",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--no-incremental"
+        ],
+        "exit": 0,
+        "seconds": 4.5484002949960995
+      },
+      {
+        "command": [
+          "dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "-o",
+          "/tmp/ofdrw-bookmarks221-repro-a"
+        ],
+        "exit": 0,
+        "seconds": 1.0014274619752541
+      },
+      {
+        "command": [
+          "dotnet",
+          "build",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--no-incremental"
+        ],
+        "exit": 0,
+        "seconds": 4.9297993470099755
+      },
+      {
+        "command": [
+          "dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-build",
+          "--no-restore",
+          "-o",
+          "/tmp/ofdrw-bookmarks221-repro-b"
+        ],
+        "exit": 0,
+        "seconds": 1.106565711001167
+      }
+    ]
+  },
+  "scope": "Git plus tracked fixtures and samples. No duplicate restore clone or historical archive replay. Same-worktree SDK10.0.403/Linux repeatability only.",
+  "review": "Independent ZIP/XML, pypdf, Native and Cairo comparisons; main-session source review, not a second AI reviewer",
+  "remoteCI": "UNKNOWN; denied Actions read not retried",
+  "coldStart": "Previous NuGet named-mutex EROFS remains BLOCKED; original Home only",
+  "remaining": [
+    "Explicit namespace policy only; default APIs still reject name collisions. External/unknown actions and opaque payload references not migrated",
+    "Missing target pages remain refused, not dropped or redirected. Signed/protected sources retain prior refusal",
+    "Complete .NET migration, complex shaping, PDF input conversion, cryptographic verification and full OFD-A remain unfinished",
+    "Earlier strict reference/visual failures inherited; Windows/macOS/GUI/HTML/PDFUA/broad interoperability not accepted"
+  ]
+}

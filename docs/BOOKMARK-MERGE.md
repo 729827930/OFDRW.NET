@@ -40,6 +40,8 @@ Ofdrw.Cli convert-pdf merged.ofd merged.pdf --embed-attachments
 
 ```sh
 # 按 SETUP 配置环境；源工程中须先 source /tmp/ofdrw-env42.sh
+# DOTNET_ROOT 须显式设为实际安装根；env42只配置PATH，不保证设置该变量。
+# 当前原环境为 /workspace/.toolchains/dotnet；其他机器使用自己的真实安装目录。
 python3 scripts/acceptance.py --work-dir /tmp/ofdrw-bookmarks-check
 python3 scripts/acceptance_bookmark_merge.py \
   --published /tmp/ofdrw-bookmarks-check/published \
