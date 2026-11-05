@@ -1,0 +1,1162 @@
+{
+  "passed": true,
+  "calls": [
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-default.svg"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: SVG does not support Document property/child.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-navigation-only.svg",
+        "--omit-navigation"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: SVG interactive page links are unsupported; static omission requires explicit OmitObjectLinks.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-links-only-consent.svg",
+        "--omit-object-links"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: SVG does not support Document property/child.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-duplicate.svg",
+        "--omit-navigation",
+        "--omit-object-links",
+        "--omit-object-links"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Duplicate SVG option.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/links-only.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/links-only.svg",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/source-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/source-actual-1.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/source-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/source-actual-2.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/source-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/source-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/source-control-1.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/source-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/source-control-2.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd",
+        "2",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/source-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edit.json",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/source.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "edit-ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edit.json",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-1.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-2.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-3.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-1.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-2.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-3.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edited-actual.ofd",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/links-only.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-ofd",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/edited-control.ofd",
+        "/tmp/ofdrw-svg-links-227-target/assets/svg-object-links/links-only-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-1.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-2.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-3.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-4.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-5.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-actual-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "convert-pdf",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.pdf"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-1.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "1",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-1.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-2.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "2",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-2.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-3.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "3",
+        "320",
+        "400",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-3.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-4.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "4",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-4.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-5.svg",
+        "--omit-navigation"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "render",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control.ofd",
+        "5",
+        "200",
+        "160",
+        "/tmp/ofdrw-svg-links-227-independent/merged-control-5.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/bad-target.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-target.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Object-link destination is not a page of this document.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/bad-event.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-event.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Only one object CLICK Goto is supported; automatic/external actions are refused.\n"
+    },
+    {
+      "args": [
+        "export-svg",
+        "/tmp/ofdrw-svg-links-227-independent/bad-external.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-svg-links-227-independent/bad-external.svg",
+        "--omit-navigation",
+        "--omit-object-links"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Unsupported navigation XML property/child.\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "edited/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/1/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/2/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/3/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/4/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged/5/Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "svgPages": [
+    {
+      "label": "source",
+      "page": 1,
+      "omittedLinks": {
+        "Count": 5,
+        "HostCount": 3,
+        "TemplateInstanceCount": 2,
+        "ExplicitRegionCount": 1
+      },
+      "pdfLinksRetained": 5
+    },
+    {
+      "label": "source",
+      "page": 2,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 0,
+        "TemplateInstanceCount": 1,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    },
+    {
+      "label": "edited",
+      "page": 1,
+      "omittedLinks": {
+        "Count": 5,
+        "HostCount": 5,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 1
+      },
+      "pdfLinksRetained": 5
+    },
+    {
+      "label": "edited",
+      "page": 2,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 1,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    },
+    {
+      "label": "edited",
+      "page": 3,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 1,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    },
+    {
+      "label": "merged",
+      "page": 1,
+      "omittedLinks": {
+        "Count": 5,
+        "HostCount": 5,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 1
+      },
+      "pdfLinksRetained": 5
+    },
+    {
+      "label": "merged",
+      "page": 2,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 1,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    },
+    {
+      "label": "merged",
+      "page": 3,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 1,
+        "TemplateInstanceCount": 0,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    },
+    {
+      "label": "merged",
+      "page": 4,
+      "omittedLinks": {
+        "Count": 5,
+        "HostCount": 3,
+        "TemplateInstanceCount": 2,
+        "ExplicitRegionCount": 1
+      },
+      "pdfLinksRetained": 5
+    },
+    {
+      "label": "merged",
+      "page": 5,
+      "omittedLinks": {
+        "Count": 1,
+        "HostCount": 0,
+        "TemplateInstanceCount": 1,
+        "ExplicitRegionCount": 0
+      },
+      "pdfLinksRetained": 1
+    }
+  ],
+  "pdfPages": 20,
+  "wholeLibraryVisualPassed": false,
+  "round": 227,
+  "scope": "Explicit opt-in omission of validated internal object CLICK links for selected static SVG page; document navigation omission already existed. No external/unknown action execution or interactive SVG.",
+  "unitTests": {
+    "full": {
+      "name": "Ofdrw.Foundation",
+      "tests": "1668",
+      "failures": "0",
+      "time": "76.232584"
+    },
+    "targeted": {
+      "name": "Ofdrw.Foundation",
+      "tests": "7",
+      "failures": "0",
+      "time": "0.896452"
+    }
+  },
+  "ordinaryPublishedChecks": {
+    "count": 23,
+    "passed": true
+  },
+  "fullSuiteNote": "Full suite includes all seven test cases; subsequent test-only fixture addition emits an extra body-only OFD control and was rerun in the seven-case target. Product code unchanged.",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "SDK": "10.0.403",
+    "cliHome": "/tmp/ofdrw-dotnet-home",
+    "generateAspnetCertificate": false,
+    "librsvg": "2.60.0",
+    "Cairo": "1.18.4",
+    "Pillow": "12.3.0",
+    "pypdf": "6.10.0",
+    "pdftocairo": "pdftocairo version 25.03.0\nCopyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+  },
+  "review": {
+    "kind": "Main-session source review plus independent XML/pypdf/Pillow/librsvg/Cairo checks; not a second AI reviewer",
+    "checked": [
+      "GetPageLinks validates all selected host and template occurrences and resolves their scoped targets before omission",
+      "Per-render validated identity is exact source path, template occurrence and object ID, not ID alone",
+      "Composite/annotation-expanded actions cannot impersonate validated direct owners; unmatched and duplicate consumption refuse",
+      "Explicit Region validation, hidden/duplicate/foreign/automatic/external/missing-target refusals preserved",
+      "Counts omit target text and addresses; SVG has no active anchors/scripts/external hrefs",
+      "Work/output bounds and buffered stream/path failure semantics retained",
+      "Existing positional options/deconstruction and default JSON compatibility retained; context-free bytes exact",
+      "Input reader parts unchanged; normal PDF links and Chinese text survive fit/rotation/duplicate/merge"
+    ]
+  },
+  "initialTestCompileFailure": {
+    "sha256": "0fc0d204ea411338141405463efe056d6fab9fe8cc642aad3d8e7826edebe483",
+    "log": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/SvgObjectLinkTests.cs(74,59): error CS1061: 'OfdLinkEditor' does not contain a definition for 'SetDefaultRegion' and no accessible extension method 'SetDefaultRegion' accepting a first argument of type 'OfdLinkEditor' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SvgObjectLinkTests.cs(73,204): error CS8602: Dereference of a possibly null reference. [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n",
+    "classification": "Test integration: nonexistent SetDefaultRegion name corrected to SetDefaultBoundary with original target; nullable XML Root assertion added. No acceptance threshold changed."
+  },
+  "initialFreeAndBudget": {
+    "initialCommit": "8a31d3114e4494b6a603a28413584c4f2a9d5a08",
+    "initialFree": {
+      "persistent": 15451799552,
+      "temporary": 9417113600
+    },
+    "reservePerVolume": 134217728,
+    "plannedAdditionalPersistentLimit": 33554432,
+    "plannedTemporaryPeakLimit": 536870912,
+    "scope": "Explicit static SVG omission of validated object internal links; document navigation omission already exists. No full recovery copy."
+  },
+  "inheritedNotRerun": [
+    "226 RSVG crop145/max2 remains false; independent standalone SVG explanation limited to recorded versions",
+    "Prior strict visual/font/image failures; no broad renderer parity",
+    "Cold-clone EROFS, blocked HTML browser, Actions denied/CI unknown",
+    "Windows/macOS GUI PDFUA broad vendor interoperability, signatures NOT_VERIFIED"
+  ],
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "paths": [
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/export/SVGExporter.java",
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/SVGMaker.java"
+    ],
+    "finding": "SVGMaker.makePage selects PageInfo, sizes Batik SVG canvas and calls AWT writePage; evidence for static page appearance scope. Explicit omission/metadata policy is .NET adaptation, not complete Batik/Java parity."
+  },
+  "files": [
+    {
+      "path": "samples/documents/svg-object-links/control.ofd",
+      "bytes": 98729,
+      "sha256": "03c10dcdfe6375b9fe75ed8a9b54b5918d598719386d8f337a35be76d093cee3"
+    },
+    {
+      "path": "samples/documents/svg-object-links/links-only-control.ofd",
+      "bytes": 98623,
+      "sha256": "69e1248e7940770c064ec4d27e0619f90f991e975365f2146f759d3e2069f675"
+    },
+    {
+      "path": "samples/documents/svg-object-links/links-only.ofd",
+      "bytes": 98836,
+      "sha256": "f25ebf55b79cb393a18aad6fe4f8b5788b11d29a8ee729c3ef98c61fbda1e157"
+    },
+    {
+      "path": "samples/documents/svg-object-links/page-1.svg",
+      "bytes": 11877,
+      "sha256": "45260ab52b2173d2735da48285c0e5cf3022f3ef85df84b35b04752801abafb0"
+    },
+    {
+      "path": "samples/documents/svg-object-links/page-2.svg",
+      "bytes": 10511,
+      "sha256": "56bd05234dabb42adfc619a6b3c85b337d01cf94973d8864cd516aa28c704e48"
+    },
+    {
+      "path": "samples/documents/svg-object-links/preview.png",
+      "bytes": 2950,
+      "sha256": "bb0b3e9f9c2f13b9e2d8c4d5fb46b6828229a45eccce7ad2418179aeb421dea6"
+    },
+    {
+      "path": "samples/documents/svg-object-links/source.ofd",
+      "bytes": 99011,
+      "sha256": "a12e47c7ffe17a79e774bfc1acc495b0e3a2d605c696d76fef4bc67a4a2effe7"
+    },
+    {
+      "path": "samples/documents/svg-object-links/source.pdf",
+      "bytes": 30490,
+      "sha256": "ce8628a002eeea47ea8c39c62f08d1837e5ca649fd15f6a1e2eacaa7f60d438a"
+    }
+  ],
+  "resultSha256": "f96bd68088896f942e36ac4e49343878bfc7ee6c9758c86dea224188ec0adaf2",
+  "fullXmlSha256": "bc5bd92aee32ba2be0c8294945a0c27b7e79a1a891dc757b0109455376075971"
+}

@@ -22,6 +22,8 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
     public long MaxWork {get;init;}=64L*1024*1024;
     /// <summary>Explicitly discard validated document bookmarks/outlines from this static page; no interactive navigation is exported.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitNavigation {get;init;}
+    /// <summary>Explicitly discard validated internal object CLICK links from the selected static page. No actions or hit regions are exported or executed.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitObjectLinks {get;init;}
     /// <summary>Explicitly discard the bounded passive attachment index/payload references. Payloads are not embedded or validated as content.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitAttachments {get;init;}
 }
@@ -53,6 +55,7 @@ public static partial class SvgPageExporter
         private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
         private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<(string Source,string Mask),(string Id,string Format)> maskedImages=[];
+        private readonly HashSet<(string Path,int Instance,OfdId Id)> omittedLinks=[];
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId,strokeClipPoints;
         internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(options.MaxWork<=0||options.MaxWork>64L*1024*1024||!Enum.IsDefined(options.TextAdvances))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
         private void Charge(long n){if(n<0||n>options.MaxWork-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
@@ -105,7 +108,13 @@ public static partial class SvgPageExporter
                 // Only the passive bounded index/locations are validated here. No attachment
                 // content is decompressed solely for omission; body aliases still render normally.
             }
-            _=reader.GetAnnotationAppearances(o.DocumentIndex);if(reader.GetPageLinks(number,o.DocumentIndex).Count!=0)throw new NotSupportedException("SVG interactive page links are unsupported.");
+            _=reader.GetAnnotationAppearances(o.DocumentIndex);var pageLinks=reader.GetPageLinks(number,o.DocumentIndex);
+            if(pageLinks.Count!=0&&!o.OmitObjectLinks)throw new NotSupportedException("SVG interactive page links are unsupported; static omission requires explicit OmitObjectLinks.");
+            foreach(var link in pageLinks)
+            {
+                var path=link.SourcePath??throw new InvalidDataException("Validated SVG object link lacks source identity.");Charge(32L+path.Length);
+                if(!omittedLinks.Add((path,link.TemplateInstance,link.ObjectId)))throw new InvalidDataException("Ambiguous SVG omitted-link source identity.");
+            }
             var common=doc.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");
             var host=reader.GetPage(number,o.DocumentIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("SVG template count exceeded.");
             foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,o.DocumentIndex)).Append(reader.GetPagePath(number,o.DocumentIndex)).Distinct())
@@ -121,11 +130,13 @@ public static partial class SvgPageExporter
             svg.Add(E("desc","Static page appearance. Embedded outline glyphs; source Unicode metadata is not selectable SVG text. NOT_VERIFIED; no cryptographic validation."));
             var metadataFields=new Dictionary<string,object?>{{"DocumentIndex",o.DocumentIndex},{"PageNumber",number},{"PhysicalBox",pageBox.ToString()},{"ApplicationBox",areaModel.ApplicationBox?.ToString()},{"ContentBox",areaModel.ContentBox?.ToString()},{"BleedBox",areaModel.BleedBox?.ToString()},{"DocInfoXML",OfdXml.CompactText(body.Element(OfdXml.Namespace+"DocInfo")!)},{"PermissionsXML",document.Permissions is{}p?OfdXml.CompactText(p.ToXml()):null},{"ViewPreferencesXML",reader.GetViewPreferences(o.DocumentIndex)is{}v?OfdXml.CompactText(v.ToXml()):null}};
             if(navigationOmitted||attachmentsOmitted)metadataFields.Add("OmittedDocumentContext",new{NavigationOmitted=navigationOmitted,BookmarkCount=bookmarkCount,OutlineNodeCount=outlineNodes,AttachmentsOmitted=attachmentsOmitted,AttachmentEntries=attachmentEntries,PayloadReferences=payloadReferences});
+            if(pageLinks.Count!=0)metadataFields.Add("OmittedObjectLinks",new{Count=pageLinks.Count,HostCount=pageLinks.Count(l=>!l.IsTemplate),TemplateInstanceCount=pageLinks.Count(l=>l.IsTemplate),ExplicitRegionCount=pageLinks.Count(l=>l.HasExplicitRegion)});
             var metadata=JsonSerializer.Serialize(metadataFields);
             if(metadata.Length>1024*1024)throw new InvalidDataException("SVG source metadata exceeds1MiB.");svg.Add(E("metadata",metadata));svg.Add(defs);svg.Add(E("rect",A("x","0"),A("y","0"),A("width",N(width)),A("height",N(height)),A("fill","white")));
             var world=E("g",A("transform",Matrix(new(o.PixelsPerMillimeter,0,0,o.PixelsPerMillimeter,-pageBox.X*o.PixelsPerMillimeter,-pageBox.Y*o.PixelsPerMillimeter))));svg.Add(world);var canvas=Clipped(world,ClipBox(pageBox));if(areaModel.ApplicationBox is{}application)canvas=Clipped(canvas,ClipBox(application));
             var sources=reader.GetRenderableSequence(number,o.DocumentIndex);if(sources.Count>4096||sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("SVG layer/object budget exceeded.");
             foreach(var source in sources)foreach(var graphic in source.Layer.Objects)Draw(canvas,source,graphic);
+            if(omittedLinks.Count!=0)throw new InvalidDataException("Validated SVG links were not matched by rendered source objects.");
             var notices=new StringBuilder();foreach(var notice in fonts.Notices()){if(notice.Length>1024*1024-notices.Length)throw new InvalidDataException("SVG font notice budget exceeded.");notices.AppendLine(notice);}if(notices.Length!=0)svg.Add(E("metadata",A("id","ofd-font-notices"),notices.ToString()));
             using var buffer=new LimitedBuffer(o.MaxOutputBytes);using(var writer=XmlWriter.Create(buffer,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),CloseOutput=false,OmitXmlDeclaration=false,CheckCharacters=true}))new XDocument(new XDeclaration("1.0","utf-8",null),svg).WriteTo(writer);return buffer.Bytes();
         }
@@ -332,7 +343,13 @@ public static partial class SvgPageExporter
                 case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask","Clips Actions");break;
                 default:throw new NotSupportedException("SVG primitive unsupported: "+graphic.Kind);
             }
-            if(x.Element(OfdXml.Namespace+"Actions")!=null)throw new NotSupportedException("SVG actions and interactive regions are unsupported.");
+            if(x.Element(OfdXml.Namespace+"Actions")!=null)
+            {
+                // Never treat consent as permission to ignore arbitrary Actions.
+                // Match the exact validated physical source and template occurrence;
+                // Composite/annotation expansion cannot impersonate a direct owner.
+                if(!options.OmitObjectLinks||source.IsAnnotation||source.CompositeOwnerId!=null||graphic.Id is not{}id||!omittedLinks.Remove((source.PagePath,source.TemplateInstance,id)))throw new NotSupportedException("SVG action lacks a validated direct object-link instance.");
+            }
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
             var paint=source.ResolvePaintStyle(graphic);var s=paint.Style;if(!s.Visible&&paint.AxialFill==null&&paint.RadialFill==null&&paint.PatternFill==null)return;
             var box=graphic.Boundary??throw new InvalidDataException("SVG primitive needs Boundary.");var matrix=(graphic.Style.Transform??AffineMatrix.Identity).Then(new(1,0,0,1,box.X,box.Y));_=Matrix(matrix);var pattern=paint.PatternFill is{}tiles?PlanPattern(tiles,matrix,box):null;var fillPaint=paint.AxialFill is{}axis?Axial(axis,matrix):paint.RadialFill is{}radial?Radial(radial,matrix):Color(s.Fill);if(!s.Visible)return;

@@ -1,6 +1,8 @@
 # 真实失败与未验证事项
 
-226新增严格未通过：RSVG裁剪后适配纸张145通道/max2（原生/Cairo对应控制零差）。独立手写图片SVG在librsvg2.60.0/Cairo1.18.4复现相同带符号差值；原失败和exit1保留，不推导所有版本无产品问题。SVG导航/超PhysicalBox的PDF印刷提示仍拒绝。[记录](../verification/increment-226-page-fit.json)。
+227在明确选择后静态省略受支持对象链接，未新增视觉失败。不是可交互SVG或接受任意Actions；旧226的RSVG145/max2和既有独立失败继续保持，未重复改判。[范围](../SVG-OBJECT-LINK-OMISSION.md)。
+
+226新增严格未通过：RSVG裁剪后适配纸张145通道/max2（原生/Cairo对应控制零差）。独立手写图片SVG在librsvg2.60.0/Cairo1.18.4复现相同带符号差值；原失败和exit1保留，不推导所有版本无产品问题。SVG未指定省略选项的导航/链接及超PhysicalBox的PDF印刷提示仍拒绝。[记录](../verification/increment-226-page-fit.json)。
 
 本页是可执行的分流清单，不是所有历史断言的穷举。旧结果记录当时版本；没有新回放不能断言旧差异在当前二进制仍完全相同。不得修改阈值、输入或参考来“变绿”，也不能把预期exit1算作全视觉通过。
 
