@@ -59,7 +59,7 @@ public static partial class OfdMerger
         internal bool AttachmentsCopied;
     }
     private sealed record Scope(string Path,IReadOnlyDictionary<OfdId,OfdId> Map);
-    private sealed class Merge(MergeLimits limits,bool namespaceAttachments=false)
+    private sealed class Merge(MergeLimits limits,bool namespaceAttachments=false,bool namespaceBookmarks=false)
     {
         private readonly OfdPackageBuilder output=new();
         private readonly Dictionary<(OfdReader,int),Context> contexts=[];
@@ -71,7 +71,8 @@ public static partial class OfdMerger
         private readonly List<PageReference> pages=[];
         private readonly List<TemplateDefinition> templates=[];
         private readonly List<XElement> annotationIndex=[];
-        private readonly NavigationCollector navigation=new();
+        private readonly NavigationCollector navigation=new(namespaceBookmarks);
+        internal IReadOnlyList<MergedBookmarkIdentity> BookmarkIdentities=>navigation.BookmarkIdentities;
         private ObjectLinkCollector links=null!;
         private readonly List<(string Path,XDocument Page,long Reservation)> linkedPages=[];
         private long deferredBytes;private int deferredParts,linkInstances;private bool copyLinks=true;
@@ -242,7 +243,7 @@ public static partial class OfdMerger
         }
         private void CopyAttachments(Context c,int sourceIndex=-1)
         {
-            if(c.AttachmentsCopied)return;c.AttachmentsCopied=true;navigation.Register(c.Reader,c.Index);
+            if(c.AttachmentsCopied)return;c.AttachmentsCopied=true;navigation.Register(c.Reader,c.Index,sourceIndex);
             var attachmentIndex=0;
             foreach(var entry in c.Reader.GetAttachments(c.Index))
             {

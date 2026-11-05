@@ -5,16 +5,17 @@ using System.Xml.Linq;
 namespace Ofdrw.Tool;
 
 /// <summary>Document navigation is collected once. Repeated pages bind to their first surviving output occurrence.</summary>
-internal sealed class NavigationCollector
+internal sealed class NavigationCollector(bool namespaceBookmarks=false)
 {
-    private readonly List<(OfdReader Reader,int Document,OfdNavigation Navigation)> sources=[];
+    private readonly List<(OfdReader Reader,int Document,OfdNavigation Navigation,int SourceIndex)> sources=[];
     private readonly Dictionary<(OfdReader,int,OfdId),(OfdId Id,PageArea Area,AffineMatrix Matrix)> targets=[];
     internal static PageArea Area(XElement area)
     {Box? Read(string name)=>area.Element(OfdXml.Namespace+name)is{}value?Box.Parse(value.Value):null;return new(Read("PhysicalBox"),Read("ApplicationBox"),Read("ContentBox"),Read("BleedBox"));}
-    internal void Register(OfdReader reader,int document)
+    internal readonly List<MergedBookmarkIdentity> BookmarkIdentities=[];
+    internal void Register(OfdReader reader,int document,int sourceIndex=-1)
     {
         if(sources.Any(s=>ReferenceEquals(s.Reader,reader)&&s.Document==document))return;var nav=reader.GetNavigation(document);if(!nav.HasContent)return;
-        if(sources.Count>=128)throw new InvalidDataException("Navigation source document limit exceeded.");sources.Add((reader,document,nav));
+        if(sources.Count>=128)throw new InvalidDataException("Navigation source document limit exceeded.");sources.Add((reader,document,nav,sourceIndex));
     }
     internal void Target(OfdReader reader,int document,OfdId oldId,OfdId newId,PageArea area,AffineMatrix matrix)=>targets.TryAdd((reader,document,oldId),(newId,area,matrix));
     internal OfdDestination MapDestination(OfdReader reader,int document,OfdDestination d)
@@ -48,7 +49,21 @@ internal sealed class NavigationCollector
         foreach(var source in sources)
         {
             OfdDestination Map(OfdDestination d)=>MapDestination(source.Reader,source.Document,d);
-            var mapped=source.Navigation.Map(Map);foreach(var bookmark in mapped.Bookmarks){if(!names.Add(bookmark.Name))throw new NotSupportedException("Cross-document bookmark Name collision; explicitly rename source bookmarks before merging.");bookmarks.Add(bookmark);}outlines.AddRange(mapped.Outlines);
+            var mapped=source.Navigation.Map(Map);
+            if(namespaceBookmarks)
+            {
+                if(source.SourceIndex<0)throw new InvalidDataException("Bookmark namespace requires a contributing source identity.");
+                if(mapped.Bookmarks.Count>256-bookmarks.Count)throw new InvalidDataException("Merged bookmark count exceeds256.");
+                var rename=new Dictionary<string,string>(StringComparer.Ordinal);var ordinal=0;
+                foreach(var bookmark in mapped.Bookmarks)
+                {
+                    var name=FormattableString.Invariant($"bookmark-{source.SourceIndex+1}-{++ordinal}");
+                    rename.Add(bookmark.Name,name);BookmarkIdentities.Add(new(source.SourceIndex,source.Document,bookmark.Name,name));
+                }
+                OfdOutline Copy(OfdOutline node)=>new(node.Title,node.Target?.Bookmark is{}name?new(Bookmark:rename[name]):node.Target,node.Children.Select(Copy),node.Expanded,node.AdvisoryCount);
+                mapped=new(mapped.Bookmarks.Select(b=>b with{Name=rename[b.Name]}),mapped.Outlines.Select(Copy));
+            }
+            foreach(var bookmark in mapped.Bookmarks){if(!names.Add(bookmark.Name))throw new NotSupportedException("Cross-document bookmark Name collision; explicitly rename source bookmarks before merging.");bookmarks.Add(bookmark);}outlines.AddRange(mapped.Outlines);
             // Bound aggregate occurrences/text while adding documents, not only after an unbounded copy.
             _=new OfdNavigation(bookmarks,outlines);
         }

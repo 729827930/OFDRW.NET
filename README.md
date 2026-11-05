@@ -470,3 +470,5 @@ Unicode `cmap10` 字体兼容现已进入内嵌中文 OFD、原生/PDF/SVG 与�
 [二值图像蒙版](docs/DOCUMENT-IMAGE-MASKS.md) 已接入原生、PDF、SVG及模板/嵌套Composite/编辑合并：[中文OFD/PDF样例](samples/documents/binary-image-masks/README.md)。支持同尺寸黑白PNG蒙版与PNG/JPEG原图，不支持软蒙版或Substitution；原视觉失败保留。
 
 [固定字位文字替换](docs/POSITION-PRESERVING-REPLACEMENT.md) 支持同scalar数的二维/定向正文文字，保留原X/Y/DeltaX/DeltaY及方向：[中文实测样例](samples/documents/positioned-replacement/README.md)。旧自动替换行为不变；不推断纵排、不重排、不当作脱敏。
+
+当前新增：[显式书签命名空间合并](docs/BOOKMARK-MERGE.md)支持同名目录的成套文档合并，默认冲突拒绝保持；完整移植仍未完成。

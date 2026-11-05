@@ -281,3 +281,5 @@ Increment200 adds bounded Unicode cmap10 compatibility to the existing font/cons
 Increment217: [opt-in Unicode variation paragraph flow](VARIATION-FLOW.md) measures declared variants, preserves indivisible source clusters and uses existing wrapping/alignment/pagination. Plain Latin/Han only; no GSUB/GPOS/kern/rich/table equivalence. Fixed Java TxtGlyph is char-based; explicit .NET extension, no module/file promotion. Independent FontTools and real published native/PDF/SVG/editmerge controls passed; older visual failures remain.
 
 Increment218: [complete bounded TIFF scan-page import](MULTIPAGE-TIFF.md), opt-in next-IFD traversal, cycle/global-range and aggregate budgets, existing codecs/orientation and real OFD/PDF/editmerge controls. Pinned Java ImageConverter remains oneimage-per-call; explicit .NET extension, no module/file promotion or full TIFF/visual claim.
+
+当前新增：[显式书签命名空间合并](BOOKMARK-MERGE.md)支持同名目录的成套文档合并，默认冲突拒绝保持；完整移植仍未完成。

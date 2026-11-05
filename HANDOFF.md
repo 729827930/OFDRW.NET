@@ -9,12 +9,13 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能是显式异体字富文本与表格排版，产品提交 `f21e48447bcd971daea5945dbf7af38f3791fca9`。以 `git rev-parse HEAD` 得到实际检出版本。冷启动验证结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能是显式书签命名空间合并，产品提交和追加验证记录随本轮保存。以 `git rev-parse HEAD` 得到实际检出版本。冷启动结果仍见 [cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
-- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1627通过、0失败**；本轮6项专项、23项普通发布检查通过。
-- 本轮异体字富文本：显式 `FlowSpan.UnicodeVariations` 覆盖普通/盒式/定位富文本及表格 spans/content，保留字形、原文、样式、字距和分页。6专项、97CLI调用、FontTools5行/2页独立布局、150对象236簇、42PDF页及63同后端零差通过。[范围](docs/RICH-VARIATIONS.md)、[验证](docs/verification/increment-220-rich-variations.json)、[中文样例](samples/documents/rich-variations/README.md)。不支持跨span选择符、GSUB/GPOS或复杂整形。
+- Linux/.NET SDK **10.0.403**：最新产品全套独立测试程序 **1632通过、0失败**；本轮5项专项、23项普通发布检查通过。
+- 本轮书签命名空间合并：同名书签/目录/页内链接按来源保持跳转，可显式与附件命名空间组合。5专项、23真实CLI、16PDF页导航及12同后端零差通过。[范围](docs/BOOKMARK-MERGE.md)、[证据](docs/verification/increment-221-bookmark-merge.json)、[中文样例](samples/documents/bookmark-merge/README.md)。
+- 继承220异体字富文本（独立参考本轮未重跑）：显式 `FlowSpan.UnicodeVariations` 覆盖普通/盒式/定位富文本及表格 spans/content，保留字形、原文、样式、字距和分页。6专项、97CLI调用、FontTools5行/2页独立布局、150对象236簇、42PDF页及63同后端零差通过。[范围](docs/RICH-VARIATIONS.md)、[验证](docs/verification/increment-220-rich-variations.json)、[中文样例](samples/documents/rich-variations/README.md)。不支持跨span选择符、GSUB/GPOS或复杂整形。
 - 继承219附件合并（独立参考本轮未重跑）：独立文档的重复附件 ID 可显式分配命名空间，原字节和元数据保留，返回可追溯映射；默认冲突拒绝不变。5专项、24CLI调用、9页PDF正文与附件原流、14组同后端零差通过。[范围](docs/ATTACHMENT-MERGE.md)、[验证](docs/verification/increment-219-attachment-merge.json)、[中文样例](samples/documents/attachment-merge/README.md)。载荷内部引用不重写，不扩大为任意图引用或完整Java合并等价。
 - 继承218多页TIFF（独立参考本轮未重跑）：显式导入完整页链，坏尾页整份拒绝，原PNG／JPEG等输入可混合；独立Pillow12页、78次CLI、40页PDF实际RGB流及42组同后端零差对照通过。[范围](docs/MULTIPAGE-TIFF.md)、[验证](docs/verification/increment-218-tiff-documents.json)、[中文扫描样例](samples/documents/tiff-documents/README.md)已入库。不是完整TIFF/OCR/Java模块等价。
 - 继承217段落UVS（独立参考本轮未重跑）：FontTools独立核对8行两页的簇边界/度量/位置；49次CLI、16页PDF原文和24组同后端零差对照通过。[范围](docs/VARIATION-FLOW.md)、[验证](docs/verification/increment-217-variation-flow.json)、[中文样例](samples/documents/variation-flow/README.md)已入库。普通段落显式启用，非复杂整形或通用表格UVS。

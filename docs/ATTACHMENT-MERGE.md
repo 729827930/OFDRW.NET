@@ -54,7 +54,7 @@ python3 scripts/acceptance_attachment_merge.py --published /path/to/published \
 - 原合并白名单保持，GotoA/执行/URI 等不支持动作、签名声明、受限权限、CustomTags 等未知语义仍拒绝；不保证签章有效，也不是脱敏。
 - 最多128个输出附件、单文件16 MiB、输出不同载荷32 MiB、累计附件输入工作128 MiB；原合并页数/来源/节点/部件/资源等预算不变。所有输出构建完并验证后才返回；目标 Stream I/O 仍可能部分输出，不是事务流。
 - 元数据-only 附件可以合并；PDF 嵌附件仍拒绝无字节附件，不能凭空造空文件。PDF需显式嵌入许可，名字树采用安全显示名而原元数据保存在 Filespec 中。
-- 显式新方法仅开放给 `OfdMerger`/`merge-pages`，普通 `merge-ofd` 和编辑器插页等未自动切换此政策。书签同名冲突、一般图引用及全部 Java merger 行为尚未等价。
+- 显式新方法仅开放给 `OfdMerger`/`merge-pages`，普通 `merge-ofd` 和编辑器插页等未自动切换此政策。书签同名可另用[显式书签命名空间](BOOKMARK-MERGE.md)；本附件专用API仍拒绝书签冲突，一般图引用及全部 Java merger 行为尚未等价。
 
 ## 上游和验证口径
 
