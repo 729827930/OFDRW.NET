@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+243产品提交 `10ea2b3ea7cf81c7257ccffeb8684dabecaff33e`；27发布文件同提交/SDK10.0.403/Linux原字节复现、25入库文件Git回读和5份提交后PDF检查完成（4字节一致、旧77仍失败）。11个本轮关闭临时目录守卫回收52,097,024 B，仅/tmp毛释放；源码、样例和原失败输入保留。 [追加交付记录](../verification/increment-243-completion.json)。
+
 243显式沿阅读方向替换文字：保留基线/字形方向，支持变长Latin/Han及16种方向组合，字体宽度或字号生成新DeltaX/Y；不是竖排整形/自动换行/脱敏。6专项、1764全套、23发布检查通过；独立16Java/FontTools字距、47CLI、8PDF页与24同后端零差通过；旧保留字位回归53CLI/9PDF页/27零差通过。原窄框越界输入仍拒绝，初始探针模板计数和CTM假设修正记录保留；旧参考解码和77 PDF字节失败不变。 [范围](../READING-DIRECTION-REPLACEMENT.md) · [证据](../verification/increment-243-reading-replacement.json)
 
 242产品提交 `f1bfe79f63a4c17809c0e06554745c4a0b077b7e`；追加记录含27发布文件同提交/SDK/Linux字节复现、126产品文件Git回读及5份提交后PDF检查（4字节相等、旧77仍失败）。10个本轮关闭临时目录守卫回收49,733,632 B，仅/tmp毛释放；参考探针exit1及所有旧未验边界保持。 [追加交付记录](../verification/increment-242-completion.json)。
