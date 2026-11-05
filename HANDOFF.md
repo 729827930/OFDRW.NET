@@ -11,7 +11,7 @@
 1. 阅读 [AGENTS.md](AGENTS.md) 和 [构建、测试与可移植环境](docs/handoff/SETUP.md)。先核对 `git status`，保护未提交内容，不重置、不另建重复项目。
 2. 阅读 [当前能力与14模块缺口](docs/handoff/STATUS.md)、[失败和未验证边界](docs/handoff/KNOWN-ISSUES.md)。`Partial` 不是完成；`NOT_VERIFIED` 不是验签。
 3. 查看 [下一位 AI 的执行说明](docs/handoff/NEXT-AI.md) 和 [Git、证据、恢复及容量](docs/handoff/RECOVERY.md)。只选一项有真实用户价值、能验收的工作。
-4. 最新功能为226页面等比适配纸张，[范围](docs/PAGE-FIT.md)、[验证](docs/verification/increment-226-page-fit.json)。以Git HEAD核实提交；此前225完成记录保留为历史证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
+4. 最新功能为226页面等比适配纸张，[范围](docs/PAGE-FIT.md)、[验证](docs/verification/increment-226-page-fit.json)。产品提交 `efe42f6e6caec4c250d438f0e81fbd401b2c207c`；[226完成记录](docs/verification/increment-226-completion.json)包含27文件字节复现、31文件Git回读和守卫清理。以Git HEAD核实最新文档提交；此前225完成记录保留为历史证据，冷启动仍见[cold-start.json](docs/handoff/cold-start.json)。
 
 ## 已保存的成果和当前判定
 
