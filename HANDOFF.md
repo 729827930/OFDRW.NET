@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+234产品提交 `255e84a4984147fdb81a58badbfd97144992f22d`；[追加记录](docs/verification/increment-234-completion.json)含27发布文件同提交/SDK10.0.403/Linux字节复现、116文件Git回读及5次新旧CLI原字节检查；本轮6个已结束临时目录回收46,092,288B，未复制完整恢复树。LittleCMS原10项失败继续保留。
+
 **当前：234 PNG内嵌ICC：支持相对色度RGB矩阵/TRC、RGB/RGBA8和索引/Adam7，保留alpha，贯通导入/归一化/中文模板批注/编辑合并。6专项、1710全套、23发布检查通过；独立85CLI、20PDF页、30同后端零差。LittleCMS2.19原严格比较13通过、10失败（max1），探针exit1保留；非完整ICC/Java色彩等价。** [范围](docs/PNG-ICC.md) · [证据](docs/verification/increment-234-png-icc.json) · [中文样例](samples/documents/png-icc/README.md)。
 
 本文件是新会话、新机器、Plus 或其他 AI 的首读入口，优先于 README 中的历史批次摘要及旧恢复操作说明。项目不依赖 Dot、旧聊天记录或某个模型。用户目标是：**把固定上游 OFDRW 完整移植为纯 C#/.NET，并做到实际能读、生成、显示、转换和编辑文档**。目前远未达到全模块等价，不能因测试数增加就宣布完成。
