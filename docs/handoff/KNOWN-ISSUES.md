@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+236没有新增已知视觉失败；21新混合表格及27旧文本表格同后端控制零差，不代表跨后端通过。初次测试辅助代码nullable Box编译错误已修正，原日志保留。RowSpan/MinimumHeight拆分、嵌套/行内图片/复杂整形未实现；LittleCMS原10项严格失败及其他旧失败继承未放宽。
+
 235无新增已知产品/视觉失败；24同后端控制通过，不是全库视觉通过。默认Substitution拒绝仍在，需显式选择；图片批注和HTML等入口未开放选项。ImageMask尺寸必须匹配所选图；单host ReplaceImage遇替代声明拒绝。LittleCMS234十项strict失败及其限定证据继承，未重跑。
 
 234新增LittleCMS2.19/Pillow12.3.0原零差10失败max1、13通过；NOOPTIMIZE仍10失败，独立线性sRGB公式23例一致，目标colorants量化值有差异，但不是全部根因证明或产品全面无缺陷证明。30同后端控制零差。拒绝灰度/16位ICC、非意图1、LUT/HDR/CMYK；原失败及冷启动/HTML/Actions边界不变。

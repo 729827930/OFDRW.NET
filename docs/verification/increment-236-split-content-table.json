@@ -1,0 +1,1792 @@
+{
+  "round": 236,
+  "baseCommit": "b955a75987b4d07cac9d807c2a3cdfe7d24683c4",
+  "scope": "Explicit SplitOversizedContent for complete text/rich lines and atomic images in cell block streams, ColumnSpan, repeated whole headers, block-local source tracking; no RowSpan/minimum-height split or Java Table parity",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "files": [
+      {
+        "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Img.java",
+        "sha256": "9cd4d3dec90fac8ae2c3b819b40baaf0e1bb329666de8080a61fdea8c5469042"
+      },
+      {
+        "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Paragraph.java",
+        "sha256": "177913f456f9ea90101d5f57cfb92a98b7b66e7d8618890327b464bcc7e23fd7"
+      },
+      {
+        "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Div.java",
+        "sha256": "4103622ff87fd84216a58206a603b3f02d6609caefd2ec1fb696733f81f960ee"
+      },
+      {
+        "path": "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/Cell.java",
+        "sha256": "bdd13c5e708b92da6d00e6d674bce0ef5fd73dead38e37913592c1fb103b8349"
+      }
+    ],
+    "basis": "Img.split rejects image splitting; Paragraph.contentSplitAdjust consumes complete lines; Div edges differ from explicit .NET table adaptation"
+  },
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    }
+  },
+  "targetTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "6",
+    "failures": "0",
+    "time": "0.658182"
+  },
+  "fullTests": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1722",
+    "failures": "0",
+    "time": "86.792874"
+  },
+  "ordinaryPublishedChecks": [
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "run",
+        "--project",
+        "tests/Ofdrw.Tests",
+        "-c",
+        "Release",
+        "--no-build",
+        "--",
+        "/tmp/ofdrw-236-acceptance/tests.xml"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "publish",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--self-contained",
+        "false",
+        "-o",
+        "/tmp/ofdrw-236-acceptance/published",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "create-graphics",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "/tmp/ofdrw-236-acceptance/assets/synthetic.ttf",
+        "measured.ofd",
+        "AB中😀"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "measured.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-236-acceptance/assets/polygons.ofd",
+        "1",
+        "4",
+        "4",
+        "polygons.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "The file '/tmp/ofdrw-236-acceptance/clean/simple.ofd' already exists.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "simple.ofd",
+        "1",
+        "4",
+        "4",
+        "unsupported.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "simple.ofd",
+        "unsupported.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "malformed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "render-polygons",
+        "/tmp/ofdrw-236-acceptance/assets/polygons.ofd",
+        "1",
+        "999999999999999999999",
+        "4",
+        "overflow.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Value was either too large or too small for an Int32.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "hostile.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "deep.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "XML nesting depth limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "create-measured",
+        "oversized.ttf",
+        "oversized.ofd",
+        "A"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Font byte limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "legacy.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-236-acceptance/published/Ofdrw.Cli",
+        "inspect",
+        "nonpadded.ofd",
+        "--strict-dates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported OFD date: 2023-7-12.",
+      "passed": true
+    },
+    {
+      "command": [
+        "/workspace/.toolchains/dotnet/dotnet",
+        "--list-runtimes"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/plan.json",
+          "/tmp/ofdrw-236-independent/cli.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/plan.json",
+          "/tmp/ofdrw-236-independent/sentinel.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The file '/tmp/ofdrw-236-independent/sentinel.ofd' already exists.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/oversizeImage.json",
+          "/tmp/ofdrw-236-independent/oversizeImage.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: A complete cell line/image with trailing block spacing plus padding/header cannot fit a fresh page.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/oversizeAfter.json",
+          "/tmp/ofdrw-236-independent/oversizeAfter.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: A complete cell line/image with trailing block spacing plus padding/header cannot fit a fresh page.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/default.json",
+          "/tmp/ofdrw-236-independent/default.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Flow table header plus unsplit row exceeds a fresh page.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/textMode.json",
+          "/tmp/ofdrw-236-independent/textMode.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/unknown.json",
+          "/tmp/ofdrw-236-independent/unknown.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The JSON value could not be converted to TableCommands+Input. Path: $.rowFlow | LineNumber: 0 | BytePositionInLine: 1234.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/numeric.json",
+          "/tmp/ofdrw-236-independent/numeric.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The JSON value could not be converted to TableCommands+Input. Path: $.rowFlow | LineNumber: 0 | BytePositionInLine: 1226.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/rowspan.json",
+          "/tmp/ofdrw-236-independent/rowspan.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Split content tables refuse RowSpan and nonzero MinimumHeight.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-independent/minimum.json",
+          "/tmp/ofdrw-236-independent/minimum.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
+          "--image",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/image.png"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Split content tables refuse RowSpan and nonzero MinimumHeight.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "/tmp/ofdrw-236-independent/actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "1",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-independent/actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-independent/actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "3",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-236-independent/actual-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "4",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-236-independent/actual-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "5",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/source.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-236-independent/actual-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "/tmp/ofdrw-236-independent/control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "1",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-independent/control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-independent/control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "3",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-236-independent/control-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "4",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-236-independent/control-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "5",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-independent/control.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-236-independent/control-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/edited.ofd",
+          "/tmp/ofdrw-236-independent/edited.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/edited.ofd",
+          "1",
+          "120",
+          "140",
+          "/tmp/ofdrw-236-independent/edited-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-independent/edited-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/merged.ofd",
+          "/tmp/ofdrw-236-independent/merged.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/merged.ofd",
+          "1",
+          "120",
+          "140",
+          "/tmp/ofdrw-236-independent/merged-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-independent/merged-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/merged.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-independent/merged-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-content-table/merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-independent/merged-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pairs": [
+      {
+        "label": "control1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 17,
+    "versions": {
+      "fonttools": "4.61.1",
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "wholeLibraryVisualPassed": false,
+    "independentGeometry": {
+      "pages": 5,
+      "bodyLines": 28,
+      "rowFragments": 11,
+      "gridRectangles": 59,
+      "images": 7,
+      "reference": "FontTools hhea/hmtx/control bounds and independent linear mixed-unit planner; atomic images and trailing spacing; not Java Table equivalence"
+    },
+    "functionalPassed": true
+  },
+  "affectedTextRegression": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/plan.json",
+          "/tmp/ofdrw-236-text-regression/cli.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/plan.json",
+          "/tmp/ofdrw-236-text-regression/sentinel.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The file '/tmp/ofdrw-236-text-regression/sentinel.ofd' already exists.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-text-regression/default.json",
+          "/tmp/ofdrw-236-text-regression/default.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Flow table header plus unsplit row exceeds a fresh page.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-text-regression/unknown.json",
+          "/tmp/ofdrw-236-text-regression/unknown.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The JSON value could not be converted to TableCommands+Input. Path: $.rowFlow | LineNumber: 0 | BytePositionInLine: 1521.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-text-regression/numeric.json",
+          "/tmp/ofdrw-236-text-regression/numeric.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "The JSON value could not be converted to TableCommands+Input. Path: $.rowFlow | LineNumber: 0 | BytePositionInLine: 1513.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-text-regression/rowspan.json",
+          "/tmp/ofdrw-236-text-regression/rowspan.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.\n"
+      },
+      {
+        "args": [
+          "layout-table",
+          "/tmp/ofdrw-236-text-regression/minimum.json",
+          "/tmp/ofdrw-236-text-regression/minimum.ofd",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "/tmp/ofdrw-236-text-regression/actual.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "1",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "3",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "4",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "5",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "6",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "6",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-6.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "7",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/actual-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/source.ofd",
+          "7",
+          "2",
+          "/tmp/ofdrw-236-text-regression/actual-7.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "/tmp/ofdrw-236-text-regression/control.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "1",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "3",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-3.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "4",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-4.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "5",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-5.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "6",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "6",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-6.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "7",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/control-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-text-regression/control.ofd",
+          "7",
+          "2",
+          "/tmp/ofdrw-236-text-regression/control-7.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/edited.ofd",
+          "/tmp/ofdrw-236-text-regression/edited.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/edited.ofd",
+          "1",
+          "120",
+          "140",
+          "/tmp/ofdrw-236-text-regression/edited-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-text-regression/edited-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/merged.ofd",
+          "/tmp/ofdrw-236-text-regression/merged.pdf"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/merged.ofd",
+          "1",
+          "120",
+          "140",
+          "/tmp/ofdrw-236-text-regression/merged-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-236-text-regression/merged-1.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/merged.ofd",
+          "2",
+          "140",
+          "120",
+          "/tmp/ofdrw-236-text-regression/merged-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-236-acceptance/assets/split-table/merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-236-text-regression/merged-2.svg"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pairs": [
+      {
+        "label": "control1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control3-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control4-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control5-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control6.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control6-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control6-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control7.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control7-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "control7-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge1-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-svg.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merge2-cairo.png",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 23,
+    "versions": {
+      "fonttools": "4.61.1",
+      "Pillow": "12.3.0",
+      "pypdf": "6.10.0"
+    },
+    "wholeLibraryVisualPassed": false,
+    "independentGeometry": {
+      "pages": 7,
+      "bodyLines": 48,
+      "rowFragments": 15,
+      "gridRectangles": 79,
+      "reference": "FontTools hhea/hmtx/control bounds and independent linear hard-line planner; no automatic Java Table equivalence"
+    },
+    "functionalPassed": true
+  },
+  "review": {
+    "actor": "Main-session source/budget review plus independent FontTools linear planner, raw XML, Pillow/pypdf/RSVG/Cairo; no second AI reviewer",
+    "checks": [
+      "Old overloads/default Whole and text-mode image refusal preserved; small mixed rows and text-only split output byte-identical",
+      "Each content block keeps resolved style, source-local UTF16 indices and ContentIndex; images have no fake line trace",
+      "Trailing After belongs to final line/image, included in prefix/minimum/fresh-page admission, cannot create spacing-only fragments",
+      "RowSpan/nonzero MinimumHeight rejected before Add commits; failed input does not consume block/image/text budgets",
+      "Image dimensions validated without fit/clipping; repeated header images charge output-image/pixel/work limits and reuse asset resource",
+      "Prepared line and source-image limits bound unit/prefix arrays; greedy complete-unit progress and fragment/page/work limits prevent endless pagination",
+      "Full header and at least one next unit per active column admitted; shorter columns remain empty on later fragments",
+      "Read-only fixed upstream comparison documents adaptation instead of claiming Java Table equivalence"
+    ]
+  },
+  "initialFailures": [
+    {
+      "kind": "Test helper compile failure; nullable Box boundary accessed without Value; fixed test only, no product semantic/threshold change",
+      "log": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(36,259): error CS1061: 'Box?' does not contain a definition for 'Width' and no accessible extension method 'Width' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(36,280): error CS1061: 'Box?' does not contain a definition for 'Height' and no accessible extension method 'Height' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(36,326): error CS1061: 'Box?' does not contain a definition for 'Width' and no accessible extension method 'Width' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(36,347): error CS1061: 'Box?' does not contain a definition for 'Height' and no accessible extension method 'Height' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(37,56): error CS1061: 'Box?' does not contain a definition for 'Y' and no accessible extension method 'Y' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(37,77): error CS1061: 'Box?' does not contain a definition for 'Y' and no accessible extension method 'Y' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n/workspace/OFDRW.NET/tests/Ofdrw.Tests/SplitContentTableTests.cs(37,94): error CS1061: 'Box?' does not contain a definition for 'Height' and no accessible extension method 'Height' accepting a first argument of type 'Box?' could be found (are you missing a using directive or an assembly reference?) [/workspace/OFDRW.NET/tests/Ofdrw.Tests/Ofdrw.Tests.csproj]\n\nThe build failed. Fix the build errors and run again.\n"
+    }
+  ],
+  "sampleFiles": [
+    {
+      "path": "samples/documents/split-content-table/README.md",
+      "bytes": 1166,
+      "sha256": "ffde59e1316494891ba62f350a40392cdaa44506933f8c6302ac8695d2112530"
+    },
+    {
+      "path": "samples/documents/split-content-table/edited.ofd",
+      "bytes": 102331,
+      "sha256": "57f7ce8430211552fd5e69a570b50353c4253c63df053cb70557b8bed9a23c42"
+    },
+    {
+      "path": "samples/documents/split-content-table/flow.json",
+      "bytes": 9288,
+      "sha256": "c8bc31ff6c0208757bfcd4ea619463a71a5eabe5f34f7ceee5e92229648a3013"
+    },
+    {
+      "path": "samples/documents/split-content-table/image.png",
+      "bytes": 77,
+      "sha256": "f78324a3d1694c16d07b199eeae7738382a488185cebfd4633a5929aba9da24f"
+    },
+    {
+      "path": "samples/documents/split-content-table/merged.ofd",
+      "bytes": 100270,
+      "sha256": "766c8824fa4fbb9b744b6998330bb681288ec39b32c76ee0864140ab268be6cc"
+    },
+    {
+      "path": "samples/documents/split-content-table/merged.pdf",
+      "bytes": 35508,
+      "sha256": "9716277033f475feb4dbf2ab4919371d03305af3178ef31cb181320a5312ed39"
+    },
+    {
+      "path": "samples/documents/split-content-table/plan.json",
+      "bytes": 1392,
+      "sha256": "ff2a06e150eec9ba04053a031ad426f12a89a47cd15b4a16c3268bdc30365eaf"
+    },
+    {
+      "path": "samples/documents/split-content-table/preview.png",
+      "bytes": 2967,
+      "sha256": "64413998d434f82de98501f81ce70fc078bbda6bdbe021344a0a94e2aab66917"
+    },
+    {
+      "path": "samples/documents/split-content-table/source.ofd",
+      "bytes": 103890,
+      "sha256": "b06bdc7af132534f9eacccbceca25e2e6b73901a9ea6095304f896a8e03ee240"
+    },
+    {
+      "path": "samples/documents/split-content-table/source.pdf",
+      "bytes": 42310,
+      "sha256": "0ad750bd7d230362955ae7b43dd9d507797635deb28edc34d811eaeac7db9d19"
+    }
+  ],
+  "inherited": [
+    "234 LittleCMS2.19/Pillow12.3.0 13 strict pass/10 fail max1; diagnostic scope unchanged, not rerun",
+    "Other old visual/Java failures and tolerances unchanged; full unit suite rerun but independent historical visual probes inherited unless listed",
+    "Cold clone/new Home EROFS, original HTML administrator refusal, Actions access denial; no retries or alternate access, remote CI unknown",
+    "NOT_VERIFIED is not cryptographic verification; Windows/macOS/GUI/PDFUA/broad interoperability unverified"
+  ],
+  "fullMigrationComplete": false,
+  "wholeLibraryVisualPassed": false
+}

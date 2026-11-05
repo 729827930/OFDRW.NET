@@ -10,7 +10,7 @@ using Ofdrw.Writer;
 namespace Ofdrw.Layout;
 
 public enum FlowAlignment { Left, Center, Right }
-public enum TableRowFlow { Whole, SplitOversizedText }
+public enum TableRowFlow { Whole, SplitOversizedText, SplitOversizedContent }
 public enum FlowVerticalAlignment { Top, Center, Bottom }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
@@ -143,8 +143,8 @@ public sealed partial class FlowDocument
     /// RowSpan connects unsplit row groups. No inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,TableRowFlow.Whole);
-    /// <summary>Opt-in oversized text-row splitting. Plain/rich cells and ColumnSpan only; no RowSpan,
-    /// images, Content streams or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
+    /// <summary>Opt-in oversized row splitting: text mode accepts plain/rich cells; content mode also
+    /// accepts block streams and atomic images. No RowSpan or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
     /// cell alignment locally; short rows stay whole. Not the pinned Java Div splitting behavior.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,TableRowFlow rowFlow)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,rowFlow);
@@ -183,6 +183,7 @@ public sealed partial class FlowDocument
             {
                 var(cell,spans,content)=resolve(row[j],paragraph);var text=cell.Text;ArgumentNullException.ThrowIfNull(text);
                 if(rowFlow==TableRowFlow.SplitOversizedText&&(cell.RowSpan!=1||cell.Image!=null||content!=null||cell.MinimumHeight!=0))throw new NotSupportedException("Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.");
+                if(rowFlow==TableRowFlow.SplitOversizedContent&&(cell.RowSpan!=1||cell.MinimumHeight!=0))throw new NotSupportedException("Split content tables refuse RowSpan and nonzero MinimumHeight.");
                 while(covered<columnWeights.Count&&occupied[i,covered])covered++;
                 if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered||cell.RowSpan<1||cell.RowSpan>rows.Count-i)throw new ArgumentException("Table spans exceed their logical grid.");
                 if(repeatHeader&&i==0&&cell.RowSpan!=1)throw new NotSupportedException("A repeated table header cannot span body rows.");
@@ -339,7 +340,7 @@ public sealed partial class FlowDocument
             =>current.AddPath(PathData.Parse($"M 0 0 L {OfdXml.Number(w)} 0 L {OfdXml.Number(w)} {OfdXml.Number(h)} L 0 {OfdXml.Number(h)} C"),new Box(x,top,w,h),stroke:false,fill:true,fillColor:color);
         private void DrawTable(Table table,int block)
         {
-            if(table.RowFlow==TableRowFlow.SplitOversizedText){DrawSplitTextTable(table,block);return;}
+            if(table.RowFlow!=TableRowFlow.Whole){DrawSplitTextTable(table,block);return;}
             if(table.Rows.Any(row=>row.Any(cell=>cell.RowSpan>1))){DrawSpanningTable(table,block);return;}
             var weights=table.Weights;var widths=weights.Select(v=>width*(v/weights.Sum())).ToArray();
             var starts=table.Rows.Select(row=>{var at=0;return row.Select(cell=>{var start=at;at+=cell.ColumnSpan;return start;}).ToArray();}).ToArray();

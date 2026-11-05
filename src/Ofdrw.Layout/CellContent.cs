@@ -4,7 +4,7 @@ namespace Ofdrw.Layout;
 
 /// <summary>One item in an explicit table-cell block stream. Exactly one of Text, Spans or Image
 /// is required. Style is a complete text override; null inherits the cell. After is trailing mm,
-/// including the final block. No nested containers, inline images, floats, spanning or row splitting.</summary>
+/// including the final block. No nested containers, inline images or floats. Row splitting requires SplitOversizedContent.</summary>
 public sealed record FlowCellBlock(string? Text=null,IReadOnlyList<FlowSpan>? Spans=null,FlowCellImage? Image=null,TableTextStyle? Style=null,double After=0);
 
 public sealed partial class FlowDocument
@@ -57,6 +57,12 @@ public sealed partial class FlowDocument
                 return new PreparedCellBlock(item,lines,lines.Sum(line=>line.Height)+item.After);
             }).ToArray();
         }
+        private void DrawCellImage(FlowCellImage image,double x,double top,double room)
+        {
+            EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
+            if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
+            var space=room-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+dx,top,image.Width,image.Height));
+        }
         private void DrawContent(PreparedCellBlock[] blocks,double x,double top,double room,int block,int row,int column,bool header)
         {
             for(var i=0;i<blocks.Length;i++)
@@ -64,9 +70,7 @@ public sealed partial class FlowDocument
                 Charge(1);var part=blocks[i];var yy=top;
                 if(part.Source.Image is{}image)
                 {
-                    EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
-                    if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
-                    var space=room-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+dx,top,image.Width,image.Height));
+                    DrawCellImage(image,x,top,room);
                 }
                 else foreach(var line in part.Lines){DrawLine(line,part.Source.Style,x,yy,room,block,row,column,header,i);yy+=line.Height;}
                 top+=part.Height;
