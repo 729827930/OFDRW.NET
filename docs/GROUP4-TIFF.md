@@ -66,3 +66,6 @@ parity remain unverified. Local Git source/payload readbacks replace another
 full restore copy; no new full-workspace or binary reproducibility claim is made.
 No push or deployment is included.14modules remain9Partial/5Pending;570Java
 source mappings are not a feature completion rate.
+
+Follow-up: [RLE/Group3 and LSB support](T4-TIFF.md) adds separately verified
+CCITT compatibility; the remaining limitations and results above describe204.

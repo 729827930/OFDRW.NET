@@ -1,0 +1,1146 @@
+{
+  "testedVersion": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+  "strictPass": false,
+  "exact": 84,
+  "exceptions": 141,
+  "decodedPixelMismatches": 0,
+  "originalInputsAndThresholdUnchanged": true,
+  "exceptionsAreNotPasses": true,
+  "strictProbeExit": 1,
+  "exceptionClasses": {
+    "javax.imageio.IIOException": 141
+  },
+  "observedPattern": "140errors in matrix RLE/T4 with maximum alternating first black row (20variants for eachwidth1/7/8/9/17/65/257), plus main final alternating row. Stack index is width+1 andarray length width+1. G4matrixcases pass. Empirical correlation, noJDK sourcecausalproof.",
+  "sourceInspection": "Known installed src.zip did not exist; noaccessdenial oralternative/source retry",
+  "PillowAndMagick": "Both225exact; tools may share libTIFF, so not two independentcodec implementations. Independent packed expectedvalues and ownexplicitT4words retained.",
+  "failures": [
+    {
+      "file": "c2-o0-f1-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w1.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w7.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w8.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 9 out of bounds for length 9\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w9.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 10 out of bounds for length 10\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w17.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w65.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 66 out of bounds for length 66\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f1-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c2-o0-f2-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRLE(TIFFFaxDecompressor.java:665)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:651)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f1-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o0-f2-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f1-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o1-f2-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f1-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o4-f2-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f1-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p0-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "c3-o5-f2-p1-w257.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 258 out of bounds for length 258\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    },
+    {
+      "file": "main.tif",
+      "decoded": false,
+      "exact": false,
+      "tolerance": 0,
+      "error": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18",
+      "trace": "javax.imageio.IIOException: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1468)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1315)\n\tat TiffIsolatedImageIOReference.main(TiffIsolatedImageIOReference.java:13)\nCaused by: java.lang.ArrayIndexOutOfBoundsException: Index 18 out of bounds for length 18\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeNextScanline(TIFFFaxDecompressor.java:846)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeT4(TIFFFaxDecompressor.java:886)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFFaxDecompressor.decodeRaw(TIFFFaxDecompressor.java:653)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFDecompressor.decode(TIFFDecompressor.java:2530)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.decodeTile(TIFFImageReader.java:1142)\n\tat java.desktop/com.sun.imageio.plugins.tiff.TIFFImageReader.read(TIFFImageReader.java:1361)\n\tat java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1466)\n\t... 2 more\n"
+    }
+  ]
+}

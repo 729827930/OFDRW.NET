@@ -1,6 +1,6 @@
 namespace Ofdrw.Imaging;
 
-/// <summary>Internal TIFF T.6 basic two-dimensional strip decoder. No transport, T.4 or uncompressed extension.</summary>
+/// <summary>Internal TIFF CCITT RLE, T.4 and basic T.6 strips. No transport or uncompressed extension.</summary>
 internal static class CcittGroup4Decoder
 {
     // Functional codeword/run mappings from TIFF6 Tables1/2 (printed45-47), also T.6 Tables2/3.
@@ -22,14 +22,33 @@ internal static class CcittGroup4Decoder
         for(var i=0;i<c.Length;i++)Add(c[i],1792+64*i);
         return d;
     }
-    internal static int DecodeStrip(ReadOnlySpan<byte> source,int width,int rows,uint photo,byte[] pixels,int output,int[] first,int[] second,ref long work,long maxWork)
+    internal static int DecodeStrip(ReadOnlySpan<byte> source,int width,int rows,uint photo,byte[] pixels,int output,int[] first,int[] second,ref long work,long maxWork,uint compression=4,uint t4Options=0,uint fillOrder=1)
     {
-        var input=new Bits(source,ref work,maxWork);var reference=first;var current=second;var referenceCount=2;
-        reference[0]=reference[1]=width; // Every strip starts from an imaginary white reference row.
+        var input=new Bits(source,ref work,maxWork,fillOrder==2);var reference=first;var current=second;var referenceCount=2;
+        var hasReference=compression==4||(compression==3&&(t4Options&1)!=0);
+        if(hasReference)reference[0]=reference[1]=width; // Every strip starts independently.
         for(var y=0;y<rows;y++)
         {
             var at=0;var black=false;var initial=true;var refIndex=0;var changes=0;
-            while(at<width)
+            var oneDimensional=compression==2;
+            if(compression==3)
+            {
+                input.Eol((t4Options&4)!=0);
+                oneDimensional=(t4Options&1)==0||input.Tag()!=0;
+                if(y==0&&!oneDimensional)throw new InvalidDataException("Each T.4 strip must begin with a one-dimensional row.");
+            }
+            if(oneDimensional)
+            {
+                while(at<width)
+                {
+                    var run=input.Run(black,width-at);
+                    if(run==0&&!initial)throw new InvalidDataException("CCITT zero run is allowed only for the initial white run.");
+                    at+=run;if(hasReference)Append(current,ref changes,at,width,ref input);
+                    Fill(pixels,ref output,run,black,photo);black=!black;initial=false;
+                }
+                if(compression==2)input.Align(false); // TIFF RLE ignores unused row-tail bits.
+            }
+            else while(at<width)
             {
                 input.Charge(1);var mode=input.Mode();
                 while(refIndex<referenceCount&& (reference[refIndex]<at||!initial&&reference[refIndex]==at)){input.Charge(1);refIndex++;}
@@ -54,12 +73,15 @@ internal static class CcittGroup4Decoder
                 }
                 initial=false;
             }
-            current[changes++]=width;current[changes++]=width;
-            (reference,current)=(current,reference);referenceCount=changes;
+            if(hasReference)
+            {
+                current[changes++]=width;current[changes++]=width;
+                (reference,current)=(current,reference);referenceCount=changes;
+            }
         }
         // Deliberately strict TIFF subset: full row count, EOFB, then only the
         // minimum zero bits to the byte boundary. No early-white reconstruction.
-        input.End();return output;
+        if(compression==4)input.End();else input.PlainEnd();return output;
     }
     private static void Append(int[] changes,ref int count,int position,int width,ref Bits input)
     {
@@ -73,17 +95,36 @@ internal static class CcittGroup4Decoder
         var v=(byte)((black==(photo==0))?0:255);
         for(var i=0;i<count;i++){pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;pixels[output++]=255;}
     }
-    private ref struct Bits(ReadOnlySpan<byte> data,ref long work,long limit)
+    private ref struct Bits(ReadOnlySpan<byte> data,ref long work,long limit,bool leastSignificantFirst)
     {
         private readonly ReadOnlySpan<byte> data=data;
         private ref long work=ref work;
         private readonly long limit=limit;
+        private readonly bool leastSignificantFirst=leastSignificantFirst;
         private int position;
         internal void Charge(long n){if(n>limit-work)throw new InvalidDataException("TIFF decoding work budget exceeded.");work+=n;}
         private int Bit()
         {
             Charge(1);if(position/8>=data.Length)throw new InvalidDataException("CCITT strip is truncated.");
-            var value=(data[position>>3]>>(7-(position&7)))&1;position++;return value;
+            var shift=leastSignificantFirst?position&7:7-(position&7);
+            var value=(data[position>>3]>>shift)&1;position++;return value;
+        }
+        internal int Tag()=>Bit();
+        internal void Eol(bool aligned)
+        {
+            if(aligned)
+            {
+                var fill=(8-((position+12)&7))&7;
+                for(var i=0;i<fill;i++)if(Bit()!=0)throw new InvalidDataException("T.4 EOL fill bits must be zero.");
+            }
+            for(var i=0;i<12;i++)if(Bit()!=(i==11?1:0))throw new InvalidDataException("T.4 EOL is missing or malformed.");
+        }
+        internal void Align(bool requireZero)
+        {while((position&7)!=0){var bit=Bit();if(requireZero&&bit!=0)throw new InvalidDataException("CCITT nonzero final padding is unsupported.");}}
+        internal void PlainEnd()
+        {
+            Align(true);
+            if(position/8!=data.Length)throw new InvalidDataException("CCITT surplus bytes or transport RTC are unsupported.");
         }
         internal int Mode()
         {
