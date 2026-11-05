@@ -45,7 +45,7 @@ public sealed partial class OfdReader
         if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent general-path/grouped/image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
         var result=Array.AsReadOnly(full.Select(p=>new AnnotationPage(p.PageId,p.PartPath,Array.AsReadOnly(p.Annotations.Cast<PathAnnotation>().ToArray()))).ToArray());annotations.Add(documentIndex,result);return result;
     }
-    /// <summary>Every supported Path/PNG/JPEG/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
+    /// <summary>Every supported Path/static Highlight/selected-raster/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
     public IReadOnlyList<AnnotationAppearancePage> GetAnnotationAppearances(int documentIndex=0)
     {
         EnsureOpen();if(appearances.TryGetValue(documentIndex,out var fast))return fast;var document=GetDocument(documentIndex);
@@ -105,6 +105,7 @@ public sealed partial class OfdReader
                     annotation=group;
                 }
                 else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                else if(e.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase))annotation=HighlightAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
                 {var text=TextAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);_=ValidateAnnotationText(text.Text,text.Advances,catalog);annotation=text;}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}

@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace Ofdrw.Core;
 
 /// <summary>Transparent ID-bearing PageBlocks around exactly one previously supported
-/// rectangle/selected-raster/plain-text appearance. This is not a mixed or general appearance renderer.</summary>
+/// rectangle/solid-path/static-highlight/selected-raster/plain-text appearance. This is not a mixed or general appearance renderer.</summary>
 public sealed class GroupedAnnotation : AnnotationAppearance
 {
     private readonly XElement xml;
@@ -31,6 +31,7 @@ public sealed class GroupedAnnotation : AnnotationAppearance
         var appearance=source.RequireElement("Appearance");var statistics=Validate(appearance);
         var flat=new XElement(source);var target=flat.RequireElement("Appearance");target.RemoveNodes();target.Add(new XElement(FindLeaf(appearance)));
         AnnotationAppearance primitive=flat.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase)?PathAnnotation.ParseAppearance(flat,colorSpace,defaultColorSpace,options):
+            flat.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase)?HighlightAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):
             FindLeaf(appearance).Name==OfdXml.Namespace+"TextObject"?TextAnnotation.Parse(flat,colorSpace,defaultColorSpace,options):ImageAnnotation.Parse(flat,options);
         return new(new XElement(source),primitive,statistics);
     }

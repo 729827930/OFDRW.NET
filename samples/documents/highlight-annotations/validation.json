@@ -1,0 +1,824 @@
+{
+  "semanticWorkflowsPassed": true,
+  "strictPairsPassed": true,
+  "calls": [
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "edit-annots",
+        "/tmp/ofdrw-highlight-199-probe/move.json",
+        "/tmp/ofdrw-highlight-199-probe/moved.ofd",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/tmp/ofdrw-highlight-199-probe/moved.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-highlight-199-probe/edit.json",
+        "/tmp/ofdrw-highlight-199-probe/edited-actual.ofd",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "edit-ofd",
+        "/tmp/ofdrw-highlight-199-probe/edit.json",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "merge-ofd",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "/tmp/ofdrw-highlight-199-probe/edited-actual.ofd",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "inspect-annots",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "/tmp/ofdrw-highlight-199-probe/source.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "/tmp/ofdrw-highlight-199-probe/control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "/tmp/ofdrw-highlight-199-probe/merged.pdf",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "1",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/source-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/source-1-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "1",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/source-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/source-1-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "2",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/source-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/source-2-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "2",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/source-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/source-2-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "1",
+        "140",
+        "160",
+        "/tmp/ofdrw-highlight-199-probe/merged-1-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-1-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "1",
+        "140",
+        "160",
+        "/tmp/ofdrw-highlight-199-probe/merged-1-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-1-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "2",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-2-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-2-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "2",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-2-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-2-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "3",
+        "140",
+        "160",
+        "/tmp/ofdrw-highlight-199-probe/merged-3-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-3-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "3",
+        "140",
+        "160",
+        "/tmp/ofdrw-highlight-199-probe/merged-3-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/edited-control.ofd",
+        "3",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-3-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "4",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-4-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "4",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-4-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "1",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-4-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-4-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "5",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-5-actual.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/merged.ofd",
+        "5",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-5-actual.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "render",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "2",
+        "160",
+        "140",
+        "/tmp/ofdrw-highlight-199-probe/merged-5-control.png"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-target-assets/highlight-control.ofd",
+        "2",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/merged-5-control.svg",
+        "--flatten-annotations"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "/tmp/ofdrw-highlight-199-probe/refused-pdf-consent-False.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "convert-pdf",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "/tmp/ofdrw-highlight-199-probe/refused-pdf-consent-True.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "PDF target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/refused-svg-consent-False.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: SVG does not support Document property/child.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/highlight-scoped.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/refused-svg-consent-True.bin"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/unsupported.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/refused-unsupported-False.bin",
+        "--flatten-annotations"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "Unsupported: Unsupported annotation XML on {http://www.ofdspec.org/2016}Annot.\n"
+    },
+    {
+      "command": [
+        "/tmp/ofdrw-highlight-199-acceptance/published/Ofdrw.Cli",
+        "export-svg",
+        "/tmp/ofdrw-highlight-199-probe/unsupported.ofd",
+        "1",
+        "2",
+        "/tmp/ofdrw-highlight-199-probe/refused-unsupported-True.bin",
+        "--flatten-annotations"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "stderr": "SVG target already exists.\n"
+    }
+  ],
+  "pairs": [
+    {
+      "label": "source-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "source-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-1 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-2 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-3 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-4 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Native",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 Cairo",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    },
+    {
+      "label": "merged-5 RSVG",
+      "differentChannels": 0,
+      "maxChannelError": 0,
+      "tolerance": 0
+    }
+  ],
+  "pages": [
+    {
+      "label": "source-1",
+      "reference": "control",
+      "referencePage": 1,
+      "physicalMM": [
+        80,
+        70
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "source-2",
+      "reference": "control",
+      "referencePage": 2,
+      "physicalMM": [
+        80,
+        70
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "merged-1",
+      "reference": "edited-control",
+      "referencePage": 1,
+      "physicalMM": [
+        70,
+        80
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "merged-2",
+      "reference": "edited-control",
+      "referencePage": 2,
+      "physicalMM": [
+        80,
+        70
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "merged-3",
+      "reference": "edited-control",
+      "referencePage": 3,
+      "physicalMM": [
+        70,
+        80
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "merged-4",
+      "reference": "control",
+      "referencePage": 1,
+      "physicalMM": [
+        80,
+        70
+      ],
+      "unicode": "中文表单"
+    },
+    {
+      "label": "merged-5",
+      "reference": "control",
+      "referencePage": 2,
+      "physicalMM": [
+        80,
+        70
+      ],
+      "unicode": "中文表单"
+    }
+  ],
+  "browserCalls": 0,
+  "push": false,
+  "deployment": false,
+  "wholeLibraryVisualPassed": false,
+  "originalSourceSHA256": "141e5876121b3c09ff71186fe316bd425faaee13554f73f63ff409f6ed67808d",
+  "sourceSHA256": "d49daa89a4aae57c484438928c6d4a14e07911bea49cd95b3a7d11c5bd12b32e",
+  "controlSHA256": "01e1acef790bf09b2bda71142c24590fcedaf81f557d3d59c957c6cbdbd8a8ea",
+  "movedTypeDateGroupsPassed": true,
+  "independentAlphaPixel": {
+    "expected": [
+      64,
+      30,
+      8
+    ],
+    "actual": [
+      64,
+      30,
+      8
+    ],
+    "prequantizedRedWouldBe": 63
+  },
+  "allPageUnicodePassed": true,
+  "typeResourceAlphaPreserved": true,
+  "scope": "Static single strict Path Highlight appearance only.21 Native/Cairo/RSVG same-backend body controls over2source+5merged pages; source type spellings and independent Alpha fields retained; no selection semantics/special blend/interactive PDF annotation/full parity. Existing visual failures remain."
+}

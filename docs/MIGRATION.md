@@ -1,5 +1,9 @@
 # Current migration status
 
+## Increment199: static Highlight annotation appearances
+
+Core/Reader新增有界Highlight类型，复用严格单路径外观并保留原类型字面值、文档资源及独立Alpha；支持已测显示、显式PDF/SVG扁平化、分组移动和页面编辑合并。专项6/0、全套1501/0，21组同后端控制通过；不推断选中文字、特殊混合或交互式PDF高亮。旧失败和模块未完成状态保留，见[HIGHLIGHT-ANNOTATIONS.md](HIGHLIGHT-ANNOTATIONS.md)。
+
 ## Increment198: SVG radial inner holes
 
 补齐Direct同心圆径向渐变正起始半径的Extend0/2 SVG转换，采用独立于描边的evenodd圆弧几何裁剪；旧circle/pad字节路线、原生/PDF算法与预算上限保持。仍不支持任意渐变或完整Batik等价，旧视觉失败不改判。见[SVG-RADIAL-HOLES.md](SVG-RADIAL-HOLES.md)。
