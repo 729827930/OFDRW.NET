@@ -1,0 +1,229 @@
+{
+  "productCommit": "90ef5bae409a35552af76454a94d6459ef0a161b",
+  "evidence": {
+    "path": "docs/verification/increment-240-directory-removal.json",
+    "sha256": "5f19d83a1b9f27cdca979eaa3f9887de5179a65571f30f3f59b98d9157fe3455"
+  },
+  "repro": {
+    "commit": "90ef5bae409a35552af76454a94d6459ef0a161b",
+    "passed": true,
+    "count": 27,
+    "sha256": {
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Ofdrw.Cli": "24f9c7b00664ea5695d79ebe83cf3c81951a5756152226127e0e08a96ce2a15e",
+      "Ofdrw.Cli.deps.json": "469d8b3088f0920aacad1afce7d2674f6807190da6629d99d63ad01c6832b7c1",
+      "Ofdrw.Cli.dll": "5d2b325a07d5031b07a63bb7f80a6ce2ca8b81a739dd9dd99b93399f1f2e5332",
+      "Ofdrw.Cli.pdb": "386d028cb80860980911e60a3d611a95a8165798210109d4bd24efcea04f0461",
+      "Ofdrw.Cli.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "Ofdrw.Converter.dll": "45fe539342dc93a608f29083213c6307cdad7df47823253218e690588780372b",
+      "Ofdrw.Converter.pdb": "3d85040d85e67da355beb2887f9b529e56d8d8891075c770ac96afd9081fe66a",
+      "Ofdrw.Core.dll": "2d485064694bc0616f743076e319cff6c04495d199eff015e7242722210553f6",
+      "Ofdrw.Core.pdb": "f465f8c311ed704d88caa08f11f7b049bbd03400910db8703865480630335d0b",
+      "Ofdrw.Font.dll": "470c88593bfda9cf25390ba0430ff1292d4066a5600dfa74fc577cdaf63f01ab",
+      "Ofdrw.Font.pdb": "b0446792b87cf1df0e6905f7bd8bd7323c8c07d3c5c19a03ad216dea6346f865",
+      "Ofdrw.Graphics.dll": "01a3b9b0eaced1e30693263f4173679823f0c01ebf1f5697119c0450a740f234",
+      "Ofdrw.Graphics.pdb": "daa289d094dbc08407867553ab6c986be09ff3ec3d08ac5d48d95164d2e958ad",
+      "Ofdrw.Imaging.dll": "6ff3a9b258f418dfb1f980fb31cb569b0ddf79b239d0baa0da1d18710cc03671",
+      "Ofdrw.Imaging.pdb": "818ade55564c1eb5f2ea64c9e43e3bc927c0cf56dfa1a83118c97a817961deb2",
+      "Ofdrw.Layout.dll": "629b01f2f1905c5b5bf7d61dac002a66f0892c6470cecdb4f552ea9e79408f50",
+      "Ofdrw.Layout.pdb": "3435c5d02a4ede5e6b69251b7556ac6c5585962445bbbed387c4cffb8f5dcb60",
+      "Ofdrw.Packaging.dll": "da80f28b07d3a8e418fcec38fe554ba5860c4723a06f0189ea52d65ae19ca3d7",
+      "Ofdrw.Packaging.pdb": "77192a278bfcec041b024e038c28eea40443e667982545cd652f2d1f42759afa",
+      "Ofdrw.Reader.dll": "9866df62dbcf082af3ddb5f69302199aae46285569e18406645f54a442b9eaa1",
+      "Ofdrw.Reader.pdb": "fc5fbd8be30508dd41d553a8340e2181b9a826d6732a4fca7753bfab4b12e528",
+      "Ofdrw.Tool.dll": "a9ad6c0b63e77e7b0e1ca6df23bc45c8ae672b762ee6ec993fe0843a2917daff",
+      "Ofdrw.Tool.pdb": "511d8d6a23f04f712c076e60e692beffeb7dd6ce897a612540c35aac2f4f84b4",
+      "Ofdrw.Writer.dll": "bce1050ee3161f42b876d5e1fd1979c6d678d131ef6f91500eb6a1ad4d35c921",
+      "Ofdrw.Writer.pdb": "176280ef96ffd4ac4d4fa00dd254a54bdba9c73b593ee7a30b86cc92c4860d92"
+    },
+    "seconds": 13.26703625000664,
+    "scope": "Same commit SDK10.0.403 Linux existing worktree two forced nonincremental builds; not cold start/cross-platform"
+  },
+  "gitReadback": {
+    "commit": "90ef5bae409a35552af76454a94d6459ef0a161b",
+    "passed": true,
+    "files": 25,
+    "checked": "All product files byte-compared against committed Git objects; no recovery clone"
+  },
+  "postcommit": {
+    "functionalPassed": true,
+    "allFrozenByteComparisonsPassed": false,
+    "calls": [
+      {
+        "args": [
+          "remove-draft-directory",
+          "/workspace/OFDRW.NET/samples/documents/directory-removal/source.ofd",
+          "",
+          "废弃资源",
+          "/tmp/ofdrw-240-postcommit/rebuilt.ofd"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/directory-removal/updated.ofd",
+          "/tmp/ofdrw-240-postcommit/directory-removal-updated.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/directory-removal/merged.ofd",
+          "/tmp/ofdrw-240-postcommit/directory-removal-merged.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/rgba-tiff/source.ofd",
+          "/tmp/ofdrw-240-postcommit/rgba-tiff-source.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/masked-image-replacement/updated.ofd",
+          "/tmp/ofdrw-240-postcommit/masked-image-replacement-updated.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": true
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/workspace/OFDRW.NET/samples/documents/planar-tiff/source.ofd",
+          "/tmp/ofdrw-240-postcommit/old77.pdf"
+        ],
+        "exit": 0,
+        "bytesEqual": false,
+        "actualBytes": 37684,
+        "frozenBytes": 36878,
+        "actualSha256": "b008588a66e8be3808a0583514c63f81b9aac470ef3ded0b1d75aa7d48a0e00e",
+        "frozenSha256": "2805e8a134d19c344ad304782613e5efbf500ce354612e2dd4c53a3f58e9a494",
+        "scope": "Original strict frozen byte comparison; inherited first-difference explanation in239 does not prove all-byte/raster equivalence"
+      }
+    ],
+    "legacyFailure": {
+      "bytesEqual": false,
+      "actualBytes": 37684,
+      "frozenBytes": 36878,
+      "actualSha256": "b008588a66e8be3808a0583514c63f81b9aac470ef3ded0b1d75aa7d48a0e00e",
+      "frozenSha256": "2805e8a134d19c344ad304782613e5efbf500ce354612e2dd4c53a3f58e9a494",
+      "scope": "Original strict frozen byte comparison; inherited first-difference explanation in239 does not prove all-byte/raster equivalence"
+    }
+  },
+  "cleanup": {
+    "before": {
+      "/workspace": 15513145344,
+      "/tmp": 9368313856
+    },
+    "after": {
+      "/workspace": 15513141248,
+      "/tmp": 9416892416
+    },
+    "observedFreeChange": {
+      "/workspace": -4096,
+      "/tmp": 48578560
+    },
+    "removed": [
+      {
+        "path": "/tmp/ofdrw-240-target-assets",
+        "files": 8,
+        "allocatedBytes": 565248,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-acceptance",
+        "files": 916,
+        "allocatedBytes": 39628800,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-independent",
+        "files": 35,
+        "allocatedBytes": 659456,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-cache-regression",
+        "files": 61,
+        "allocatedBytes": 659456,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-repro-a",
+        "files": 27,
+        "allocatedBytes": 3403776,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-repro-b",
+        "files": 27,
+        "allocatedBytes": 3403776,
+        "removed": true
+      },
+      {
+        "path": "/tmp/ofdrw-240-postcommit",
+        "files": 6,
+        "allocatedBytes": 258048,
+        "removed": true
+      }
+    ],
+    "persistentDeletedBytes": 0,
+    "allBindingsAndFDGuardsPassed": true
+  },
+  "cleanupGuards": {
+    "passed": true,
+    "tests": [
+      {
+        "test": "Proof mismatch prevents mutation callback",
+        "rejected": true
+      },
+      {
+        "test": "Root inode mismatch stops",
+        "rejected": true
+      },
+      {
+        "test": "Root metadata mismatch stops",
+        "rejected": true
+      }
+    ],
+    "validRoots": 7,
+    "planSha256": "8c9d519053020e3764f2c107b75275c0007fd8469468b9026e7a3bbf6d7a0453",
+    "helperSha256": "3e6792cec9688bbaa03d438cb75037f7b349a5e677ed9bab63b840767eee007e"
+  },
+  "space": {
+    "startFree": {
+      "/workspace": 15515308032,
+      "/tmp": 9416912896
+    },
+    "endBeforeDeliveryCommit": {
+      "/workspace": 15513133056,
+      "/tmp": 9416892416
+    },
+    "netFreeChange": {
+      "/workspace": -2174976,
+      "/tmp": -20480
+    },
+    "note": "Negative net free change means increased occupancy. Gross current-owned temporary reclamation is separate; no persistent recovery clone."
+  },
+  "scope": "Targeted source/tool review, Git readback and same-commit existing-worktree Linux reproduction. Not cold-start/cross-platform/global visual or all-old-PDF byte acceptance.",
+  "remote": "Will fast-forward private main after this append-only completion commit, then fetch and compare HEAD/origin/main/FETCH_HEAD; Actions read remains denied.",
+  "allSdkCallers": "Main session only, env42 plus DOTNET_GENERATE_ASPNET_CERTIFICATE=false and existing CLI Home; no independent SDK executor or second AI reviewer",
+  "timing": {
+    "start": "2026-11-05T19:22:39.479194+00:00",
+    "beforeCompletionCommit": "2026-11-05T19:30:23.762489+00:00",
+    "fullSuiteSeconds": "84.989764",
+    "reproSeconds": 13.26703625000664,
+    "note": "Timestamps bound this recorded iteration; no inferred breakdown for unmeasured implementation/review/wait time"
+  }
+}
