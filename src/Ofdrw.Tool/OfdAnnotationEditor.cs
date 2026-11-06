@@ -108,12 +108,30 @@ public sealed class OfdAnnotationEditor
     /// <summary>Replace the complete text appearance, preserving annotation and graphic IDs. Does not reflow text or change its kind.</summary>
     public OfdAnnotationEditor UpdateText(int pageNumber,OfdId id,TextAnnotationDefinition definition)
     {_=EditText(pageNumber,id,definition);return this;}
+    /// <summary>Add2..32 explicitly positioned same-style text codes as one appearance. No automatic reflow or shaping.</summary>
+    public OfdId AddTextCodes(int pageNumber,IReadOnlyList<TextAnnotationDefinition> codes)=>EditTextCodes(pageNumber,null,codes).Id;
+    /// <summary>Update an existing multi-code appearance, preserving its annotation/graphic IDs and transparent groups.</summary>
+    public OfdAnnotationEditor UpdateTextCodes(int pageNumber,OfdId id,IReadOnlyList<TextAnnotationDefinition> codes)
+    {_=EditTextCodes(pageNumber,id,codes);return this;}
     private TextAnnotation EditText(int pageNumber,OfdId? id,TextAnnotationDefinition definition)
+    {ArgumentNullException.ThrowIfNull(definition);return (TextAnnotation)EditTextCore(pageNumber,id,[definition]);}
+    private AnnotationAppearance EditTextCodes(int pageNumber,OfdId? id,IReadOnlyList<TextAnnotationDefinition> definitions)
     {
-        ArgumentNullException.ThrowIfNull(definition);definition.Validate();var page=Page(pageNumber);var found=id is{}old?Find(pageNumber,old):default;
-        if(id!=null&&GroupedAnnotation.Unwrap(found.Item) is not TextAnnotation)throw new NotSupportedException("UpdateText requires an existing text annotation.");
+        ArgumentNullException.ThrowIfNull(definitions);var codes=definitions.Take(33).ToArray();
+        if(codes.Length is <2 or >32||codes.Any(c=>c is null))throw new ArgumentException("Expected2..32 nonnull text code definitions.");
+        return EditTextCore(pageNumber,id,codes);
+    }
+    private AnnotationAppearance EditTextCore(int pageNumber,OfdId? id,TextAnnotationDefinition[] codes)
+    {
+        foreach(var code in codes)code.Validate();
+        if(codes.Sum(c=>(long)c.Text.Length)>4096)throw new InvalidDataException("Multi-code annotation text exceeds4096 UTF16 units.");
+        var definition=codes[0];var shared=definition with{Text="",X=0,Y=0};
+        if(codes.Any(c=>(c with{Text="",X=0,Y=0})!=shared))throw new NotSupportedException("Text codes require identical frame, style, font and metadata.");
+        var page=Page(pageNumber);var found=id is{}old?Find(pageNumber,old):default;
+        if(id!=null&&(codes.Length==1?GroupedAnnotation.Unwrap(found.Item) is not TextAnnotation:GroupedAnnotation.Unwrap(found.Item) is not MultiCodeTextAnnotation))throw new NotSupportedException("Text update must preserve single-code or multi-code kind.");
         Budget(page,new(definition.Creator,definition.LastModificationDate,definition.Remark,definition.Visible,definition.ReadOnly),found.Item,adds:id==null);Charge();
-        var advances=reader.MeasureAnnotationText(definition);var next=maximum;var cs=rgbId??new OfdId(checked(++next));var aid=id??new OfdId(checked(++next));var gid=id!=null?found.Item!.GraphicId:new OfdId(checked(++next));var annotation=TextAnnotation.Create(aid,gid,cs,definition,advances);
+        var measured=codes.Select(c=>reader.MeasureAnnotationText(c)).ToArray();var next=maximum;var cs=rgbId??new OfdId(checked(++next));var aid=id??new OfdId(checked(++next));var gid=id!=null?found.Item!.GraphicId:new OfdId(checked(++next));
+        var singles=codes.Select((c,i)=>TextAnnotation.Create(aid,gid,cs,c,measured[i])).ToArray();AnnotationAppearance annotation=codes.Length==1?singles[0]:MultiCodeTextAnnotation.Create(singles);
         var active=pages.Values.Count(v=>v.Count>0)+(id==null&&(!pages.TryGetValue(page,out var current)||current.Count==0)?1:0);
         var outputParts=reader.Parts.Count-originalAnnotationParts.Count+(active>0?active+1:0)+1+(imageAssets.Count>0?imageAssets.Count+1:0);
         if(outputParts>limits.MaxParts)throw new InvalidDataException("Text annotation output part budget exceeded.");

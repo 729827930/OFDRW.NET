@@ -8,10 +8,11 @@ using Ofdrw.Tool;
 internal static class AnnotationCommands
 {
     private sealed record Plan(string ModificationDate,Operation[] Operations);
+    private sealed record Code(string Text,double? X,double? Y);
     private sealed record Operation(string Action,int Page,uint? Id=null,int? Destination=null,double[]? Boundary=null,int[]? Color=null,
         string? Creator=null,string? LastModDate=null,string? Remark=null,bool? Visible=null,bool? ReadOnly=null,
         int? Image=null,byte? Alpha=null,int? Rotation=null,double[]? Viewport=null,bool? AppearanceVisible=null,
-        string? Text=null,uint? Font=null,double? Size=null,double? X=null,double? Y=null,int? Depth=null);
+        string? Text=null,uint? Font=null,double? Size=null,double? X=null,double? Y=null,int? Depth=null,Code[]? Codes=null);
     public static int Run(string[] args)
     {
         if(args[0]=="inspect-annots")
@@ -44,6 +45,7 @@ internal static class AnnotationCommands
         foreach(var op in plan.Operations)
         {
             if(op==null)throw new ArgumentException("Null annotation operation.");
+            if(op.Codes!=null&&op.Action is not("add-text-codes"or"update-text-codes"))throw new ArgumentException("Codes applies only to multi-code text operations.");
             if(op.Depth!=null&&op.Action!="wrap-blocks")throw new ArgumentException("Depth applies only to wrap-blocks.");
             if(op.Action is "add" or "update")
             {
@@ -58,11 +60,12 @@ internal static class AnnotationCommands
                 if(op.Action=="add-image")added.Add(editor.AddImage(op.Page,definition,ImageData(op.Image!.Value)).Value);
                 else if(op.Image is{}number)editor.UpdateImage(op.Page,new(op.Id!.Value),definition,ImageData(number));else editor.UpdateImage(op.Page,new(op.Id!.Value),definition);
             }
-            else if(op.Action is "add-text"or"update-text")
+            else if(op.Action is "add-text"or"update-text"or"add-text-codes"or"update-text-codes")
             {
-                if(op.Image!=null||op.Alpha!=null||op.Destination!=null||op.Action=="add-text"&&op.Id!=null||op.Action=="update-text"&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null||op.Text==null||op.Font==null||op.Size==null||op.X==null||op.Y==null)throw new ArgumentException("Incomplete/invalid text annotation operation.");
-                var b=op.Boundary;var c=op.Color;var definition=new TextAnnotationDefinition(new(b[0],b[1],b[2],b[3]),new(op.Font.Value),op.Text,op.Size.Value,op.X.Value,op.Y.Value,new((byte)c[0],(byte)c[1],(byte)c[2],(byte)c[3]),op.Creator,Date(op.LastModDate),op.Remark,op.Visible??true,op.ReadOnly??true,View(op),op.AppearanceVisible??true,op.Rotation??0);
-                if(op.Action=="add-text")added.Add(editor.AddText(op.Page,definition).Value);else editor.UpdateText(op.Page,new(op.Id!.Value),definition);
+                if(op.Image!=null||op.Alpha!=null||op.Destination!=null||op.Action.StartsWith("add-text",StringComparison.Ordinal)&&op.Id!=null||op.Action.StartsWith("update-text",StringComparison.Ordinal)&&op.Id==null||op.Boundary?.Length!=4||op.Color?.Length!=4||op.Color.Any(c=>c is <0 or >255)||op.Creator==null||op.LastModDate==null||(op.Codes==null?op.Text==null:op.Text!=null||op.Codes.Length is <2 or >32||op.Codes.Any(c=>c==null||c.X==null||c.Y==null))||op.Action.EndsWith("-codes",StringComparison.Ordinal)!=(op.Codes!=null)||op.Font==null||op.Size==null||(op.Codes==null?op.X==null||op.Y==null:op.X!=null||op.Y!=null))throw new ArgumentException("Incomplete/invalid text annotation operation.");
+                var b=op.Boundary;var c=op.Color;var definition=new TextAnnotationDefinition(new(b[0],b[1],b[2],b[3]),new(op.Font.Value),op.Text??"",op.Size.Value,op.X??0,op.Y??0,new((byte)c[0],(byte)c[1],(byte)c[2],(byte)c[3]),op.Creator,Date(op.LastModDate),op.Remark,op.Visible??true,op.ReadOnly??true,View(op),op.AppearanceVisible??true,op.Rotation??0);
+                if(op.Codes is{}codes){var definitions=codes.Select(c=>definition with{Text=c.Text,X=c.X!.Value,Y=c.Y!.Value}).ToArray();if(op.Action=="add-text-codes")added.Add(editor.AddTextCodes(op.Page,definitions).Value);else editor.UpdateTextCodes(op.Page,new(op.Id!.Value),definitions);}
+                else if(op.Action=="add-text")added.Add(editor.AddText(op.Page,definition).Value);else editor.UpdateText(op.Page,new(op.Id!.Value),definition);
             }
             else
             {

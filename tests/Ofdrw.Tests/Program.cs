@@ -161,6 +161,7 @@ tests=tests.Concat(ObjectImageTests.Cases).ToArray();
 tests=tests.Concat(MaskedImageReplacementTests.Cases).ToArray();
 tests=tests.Concat(RgbaTiffTests.Cases).ToArray();
 tests=tests.Concat(GrayAlphaTiffTests.Cases).ToArray();
+tests=tests.Concat(TextCodeEditorTests.Cases).ToArray();
 tests=tests.Concat(Gray16TiffTests.Cases).ToArray();
 tests=tests.Concat(ReadingDirectionReplacementTests.Cases).ToArray();
 tests=tests.Concat(PathCollectionAnnotationTests.Cases).ToArray();
