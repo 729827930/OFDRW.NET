@@ -1,5 +1,7 @@
 # 多行重复表头
 
+后续251已推进字体层一对多簇与分解重组；最终多字形簇的OFD表示仍未完成，见[新边界](DECOMPOSITION-CLUSTERS.md)。
+
 `FlowDocument.AddTableWithHeaders(rows, weights, style, headerRows, padding)`和`AddStyledTableWithHeaders(rows, weights, style, headerRows, padding, rowFlow)`支持0–16个前导表头行，且不能超过源行数。0表示不重复表头；旧AddTable/AddStyledTable的repeatHeader布尔入口保留，继续对应0/1行，原签名保留；字符串AddTable的0/1行字节对照测试通过，其他旧表格由全套回归覆盖。
 
 表头按源顺序整组绘制，在每个表格续页的正文或正文分片前完整重复。整行模式预留整个表头加首个正文行；正文RowSpan模式预留表头加首个连接行组；SplitOversizedText/Content模式预留表头加完整行/图片单元。表头不会拆分，整组过高或无法与一个必要正文单元同页时明确拒绝，不裁剪或丢弃内容。仅表头的表格允许一页输出；不会反复生成空续页。
@@ -24,4 +26,4 @@ python3 scripts/acceptance_multi_header_table.py --published /tmp/ofdrw-header-a
  --dotnet-root /absolute/path/to/dotnet-sdk
 ```
 
-本轮未实现ccmp一对多分解：当前GlyphSubstitutionPlan拒绝count-changing多字形映射，直接加入会重复源文或破坏搜索/换行，须先设计端到端簇模型。旧严格视觉/参考解码/77PDF字节失败，以及NOT_VERIFIED、冷启动、HTML、CI和跨平台未验边界保留。[中文样例](../samples/documents/multi-header-table/README.md) · [实际验证](verification/increment-250-multi-row-headers.json)。
+本轮未实现ccmp一对多分解：当前TextGlyphMappings拒绝count-changing多字形映射，直接加入会重复源文或破坏搜索/换行，须先设计端到端簇模型。旧严格视觉/参考解码/77PDF字节失败，以及NOT_VERIFIED、冷启动、HTML、CI和跨平台未验边界保留。[中文样例](../samples/documents/multi-header-table/README.md) · [实际验证](verification/increment-250-multi-row-headers.json)。

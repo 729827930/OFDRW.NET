@@ -44,6 +44,7 @@ public sealed partial class FlowDocument
             ChargeShapedSource(text,style.Font);
             var font=owner.fonts[style.Font-1].Metrics;var scale=style.Size/font.UnitsPerEm;
             var run=font.ShapeSimpleHorizontal(text,style.Size,script,(int)Math.Min(1000000,owner.limits.MaxWork-work),out var used);Charge(used);
+            if(run.Clusters.Any(c=>c.GlyphCount>1))throw new NotSupportedException("Shaped flow cannot emit a count-changing multi-glyph cluster yet.");
             var glyphs=new List<Glyph>();
             foreach(var g in run.Glyphs)
             {

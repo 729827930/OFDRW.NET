@@ -164,6 +164,7 @@ tests=tests.Concat(GrayAlphaTiffTests.Cases).ToArray();
 tests=tests.Concat(TextCodeEditorTests.Cases).ToArray();
 tests=tests.Concat(CompositionShapingTests.Cases).ToArray();
 tests=tests.Concat(MultiHeaderTableTests.Cases).ToArray();
+tests=tests.Concat(DecompositionClusterTests.Cases).ToArray();
 tests=tests.Concat(Gray16TiffTests.Cases).ToArray();
 tests=tests.Concat(ReadingDirectionReplacementTests.Cases).ToArray();
 tests=tests.Concat(PathCollectionAnnotationTests.Cases).ToArray();

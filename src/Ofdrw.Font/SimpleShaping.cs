@@ -4,7 +4,24 @@ using System.Text;
 namespace Ofdrw.Font;
 
 public sealed record ShapedGlyph(ushort GlyphId, int Utf16Start, int Utf16Length, double Advance, double OffsetX, double OffsetY);
-public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance);
+public sealed record ShapedCluster(int Utf16Start,int Utf16Length,int GlyphStart,int GlyphCount,double Advance);
+public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance)
+{
+    /// <summary>Ordered nonoverlapping source clusters; several glyphs may share one complete source range.</summary>
+    public IReadOnlyList<ShapedCluster> Clusters {get;}=Group(Glyphs);
+    private static IReadOnlyList<ShapedCluster> Group(IReadOnlyList<ShapedGlyph> glyphs)
+    {
+        ArgumentNullException.ThrowIfNull(glyphs);var result=new List<ShapedCluster>();var previous=0;
+        for(var i=0;i<glyphs.Count;)
+        {
+            var first=glyphs[i];if(first.Utf16Start<previous||first.Utf16Length<1||first.Utf16Start>int.MaxValue-first.Utf16Length)throw new InvalidDataException("Invalid ordered source cluster.");
+            var end=i+1;var advance=first.Advance;
+            while(end<glyphs.Count&&glyphs[end].Utf16Start==first.Utf16Start&&glyphs[end].Utf16Length==first.Utf16Length){advance+=glyphs[end].Advance;end++;}
+            result.Add(new(first.Utf16Start,first.Utf16Length,i,end-i,advance));previous=first.Utf16Start+first.Utf16Length;i=end;
+        }
+        return result.AsReadOnly();
+    }
+}
 
 public sealed partial class SfntFont
 {
@@ -45,10 +62,14 @@ public sealed partial class SfntFont
             glyphs.Add(new(id, position, consumed, 0, 0, 0)); position += consumed;
         }
         var initialBudget=1000000-maxLayoutWork;var budget = initialBudget;
+        var expanded=false;
         if (tables.TryGetValue("GSUB", out var gsub))
             foreach(var feature in new[]{"ccmp","liga"})
             foreach (var lookup in FeatureLookups(gsub, script, feature, ref budget))
-                for (var i = 0; i < glyphs.Count; i++) ApplySubstitution(gsub, lookup, glyphs, i, ref budget);
+            {
+                for(var i=0;i<glyphs.Count;)i+=ApplySubstitution(gsub,lookup,glyphs,i,ref budget,ref expanded);
+                if(expanded)NormalizeSourceClusters(glyphs,ref budget);
+            }
         for (var i = 0; i < glyphs.Count; i++) glyphs[i] = glyphs[i] with { Advance = GetGlyphMetrics(glyphs[i].GlyphId).AdvanceWidth };
         if (tables.TryGetValue("GPOS", out var gpos))
         {
@@ -121,12 +142,23 @@ public sealed partial class SfntFont
             yield return(actual,sub);
         }
     }
-    private void ApplySubstitution((int Offset,int Length)t,int lookup,List<ShapedGlyph>g,int index,ref int budget)
+    private static void NormalizeSourceClusters(List<ShapedGlyph> g,ref int budget)
+    {
+        budget+=2*g.Count;if(budget>1000000)throw new InvalidDataException("Shaping cluster work limit exceeded.");
+        for(var i=0;i<g.Count;)
+        {
+            var end=g[i].Utf16Start+g[i].Utf16Length;var j=i+1;
+            while(j<g.Count&&g[j].Utf16Start<end){end=Math.Max(end,g[j].Utf16Start+g[j].Utf16Length);j++;}
+            for(var k=i;k<j;k++)if(g[k].Utf16Start!=g[i].Utf16Start||g[k].Utf16Length!=end-g[i].Utf16Start)g[k]=g[k]with{Utf16Start=g[i].Utf16Start,Utf16Length=end-g[i].Utf16Start};
+            i=j;
+        }
+    }
+    private int ApplySubstitution((int Offset,int Length)t,int lookup,List<ShapedGlyph>g,int index,ref int budget,ref bool expanded)
     {
         foreach(var(type,sub)in Subtables(t,lookup,7))
         {
             if(++budget>1000000)throw new InvalidDataException("Shaping work limit exceeded.");
-            if(type is not(1 or 4))throw new NotSupportedException($"Simple ccmp/liga requires single/ligature GSUB; encountered type {type}.");
+            if(type is not(1 or 2 or 4))throw new NotSupportedException($"Simple ccmp/liga requires single/multiple/ligature GSUB; encountered type {type}.");
             var format=Word(t,sub); var coverage=Coverage(t,sub+Word(t,sub+2),g[index].GlyphId,ref budget); if(coverage<0)continue;
             if(type==1)
             {
@@ -134,9 +166,19 @@ public sealed partial class SfntFont
                 if(format==1)id=unchecked((ushort)(g[index].GlyphId+I16(At(t,sub+4,2))));
                 else if(format==2) { var count=Word(t,sub+4); if(coverage>=count)throw new InvalidDataException("Single substitution coverage exceeds count."); At(t,sub+6,count*2); id=Word(t,sub+6+coverage*2); }
                 else throw new NotSupportedException("Unsupported single substitution format.");
-                if(id>=GlyphCount)throw new InvalidDataException("Substitution glyph exceeds maxp."); g[index]=g[index] with {GlyphId=(ushort)id}; return;
+                if(id>=GlyphCount)throw new InvalidDataException("Substitution glyph exceeds maxp."); g[index]=g[index] with {GlyphId=(ushort)id}; return 1;
             }
-            if(type!=4 || format!=1)throw new NotSupportedException($"Simple ccmp/liga requires single/ligature GSUB; encountered type {type}.");
+            if(type==2)
+            {
+                if(format!=1)throw new NotSupportedException("Unsupported multiple substitution format.");
+                var sequences=Word(t,sub+4);if(coverage>=sequences)throw new InvalidDataException("Multiple substitution coverage exceeds sequence count.");At(t,sub+6,sequences*2);var sequence=sub+Word(t,sub+6+coverage*2);var count=Word(t,sequence);
+                if(count is <1 or >256)throw new NotSupportedException("Multiple substitution requires1..256 glyphs; deletion is unsupported.");
+                if(g.Count+count-1>16384)throw new InvalidDataException("Shaping output glyph limit exceeds16384.");
+                budget+=2*count+g.Count-index;if(budget>1000000)throw new InvalidDataException("Shaping expansion/shift work limit exceeded.");At(t,sequence+2,count*2);
+                var replacements=new ShapedGlyph[count];for(var k=0;k<count;k++){var id=Word(t,sequence+2+k*2);if(id>=GlyphCount)throw new InvalidDataException("Substitution glyph exceeds maxp.");replacements[k]=g[index]with{GlyphId=(ushort)id};}
+                g[index]=replacements[0];if(count>1)g.InsertRange(index+1,replacements[1..]);expanded=true;return count;
+            }
+            if(type!=4 || format!=1)throw new NotSupportedException($"Simple ccmp/liga requires single/multiple/ligature GSUB; encountered type {type}.");
             var sets=Word(t,sub+4); if(coverage>=sets)throw new InvalidDataException("Ligature coverage exceeds set count."); At(t,sub+6,sets*2); var set=sub+Word(t,sub+6+coverage*2); var count2=Word(t,set); At(t,set+2,count2*2);
             for(var j=0;j<count2;j++)
             {
@@ -146,9 +188,11 @@ public sealed partial class SfntFont
                 if(index+amount>g.Count)continue; var matches=true;
                 for(var k=1;k<amount;k++) { if(++budget>1000000)throw new InvalidDataException("Shaping work limit exceeded."); if(g[index+k].GlyphId!=Word(t,lig+2+k*2))matches=false; }
                 if(!matches)continue;
-                g[index]=g[index] with {GlyphId=(ushort)id,Utf16Length=g.Skip(index).Take(amount).Sum(a=>a.Utf16Length)}; g.RemoveRange(index+1,amount-1); return;
+                if(expanded){budget+=g.Count-index+amount;if(budget>1000000)throw new InvalidDataException("Shaping recomposition/shift work limit exceeded.");}
+                g[index]=g[index] with {GlyphId=(ushort)id,Utf16Length=g.Skip(index).Take(amount).Max(a=>a.Utf16Start+a.Utf16Length)-g[index].Utf16Start}; g.RemoveRange(index+1,amount-1); return 1;
             }
         }
+            return 1;
     }
     private int Class((int Offset,int Length)t,int at,ushort glyph,ref int budget)
     {

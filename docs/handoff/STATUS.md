@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。最终多字形簇仍拒绝Writer/Flow；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](../DECOMPOSITION-CLUSTERS.md) · [证据](../verification/increment-251-decomposition-clusters.json)
+
 250产品提交`fab4b8a81099532d9ea1cb7bc5880f1af058360b`；27发布文件同提交/SDK/Linux字节复现、25Git文件回读、6份新旧PDF一致，旧77PDF仍失败；8个关闭目录守卫回收52,682,752 B，仅/tmp毛释放。 [追加记录](../verification/increment-250-completion.json)。
 
 250多行重复表头API支持0–16前导行，统一整行/正文跨行组/超高文字图文分片，保留原逻辑索引和旧字符串0/1入口字节；6专项、1795全套和23发布检查通过。独立FontTools/四页计划核对40文字行及108网格边界，74CLI/32PDF页/48同后端零差通过。表头RowSpan和ccmp分解仍缺，旧失败及未验边界保持。 [范围](../MULTI-ROW-HEADERS.md) · [证据](../verification/increment-250-multi-row-headers.json)

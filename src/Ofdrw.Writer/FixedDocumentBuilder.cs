@@ -358,6 +358,7 @@ public sealed partial class FixedPageBuilder
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
         ValidateHScale(horizontalScale);TextOrientation.Validate(charDirection);
         var run = document.Shape(font, text, size, script);
+        if(run.Clusters.Any(c=>c.GlyphCount>1))throw new NotSupportedException("Count-changing multi-glyph clusters are not yet writable as OFD text; source text is not duplicated.");
         var codes = new List<TextCode>(); double cursor = x;
         foreach (var glyph in run.Glyphs)
         {

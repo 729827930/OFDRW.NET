@@ -73,7 +73,7 @@ try:
     end=hb[j+1]['cluster']if j+1<len(hb)else len(text);expected.append((g['glyph'],g['cluster'],end-g['cluster'],g['advanceX'],g['offsetX'],g['offsetY']))
    got=[(g['GlyphId'],g['Utf16Start'],g['Utf16Length'],g['Advance'],g['OffsetX'],g['OffsetY'])for g in actual['Glyphs']];assert got==expected and actual['Advance']==total
    assert all(ft['hmtx'][ft.getGlyphName(g['GlyphId'])][0]==g['Advance']for g in actual['Glyphs']);r['shapes'].append(dict(font=name,text=text,product=actual,harfBuzz=hb,fontToolsMetricsExact=True))
- run(['font-probe',fixtures/'multiple.ttf','A','--shape'],1)
+ expanded=json.loads(run(['font-probe',fixtures/'multiple.ttf','A','--shape']))['shaped'];assert len(expanded['Glyphs'])==2 and expanded['Clusters'][0]['GlyphCount']==2 and expanded['Clusters'][0]['Utf16Length']==1
  source=assets/'source.ofd'
  with zipfile.ZipFile(source)as z:blobs={n:z.read(n)for n in z.namelist()}
  fontdata=blobs['Doc_0/Res/font-1.ttf'];ft=TTFont(io.BytesIO(fontdata));units=ft['head'].unitsPerEm;r['textObjects']=0
