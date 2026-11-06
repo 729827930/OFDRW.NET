@@ -1,5 +1,7 @@
 # 16位无符号灰度 TIFF
 
+后续247已支持chunky GrayAlpha8，见[最新范围](TIFF-GRAY-ALPHA.md)；下述历史记录和原失败保留，Gray16透明仍不支持。
+
 纯.NET解码器现在接受经典TIFF的 `PhotometricInterpretation=0/1`、`SamplesPerPixel=1`、`BitsPerSample=16`、无符号全量程样本。用于灰度扫描件的图片导入、OFD内图片显示、PDF/SVG转换及编辑合并。不是完整TIFF或完整上游模块等价。
 
 ## 实际语义

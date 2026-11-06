@@ -3,7 +3,7 @@ namespace Ofdrw.Imaging;
 
 public sealed record TiffDecodeLimits(int MaxBytes=32*1024*1024,int MaxPixels=4*1024*1024,long MaxWork=64*1024*1024,int MaxEntries=128,int MaxStrips=4096);
 public sealed record TiffDecodedImage(int Width,int Height,byte[] Rgba,long WorkUnits);
-/// <summary>Selected classic TIFF bilevel1/Gray8/Gray16/RGB8/RGBA8(straight alpha) and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
+/// <summary>Selected classic TIFF bilevel1/Gray8/Gray16/GrayAlpha8/RGB8/RGBA8(straight alpha) and1/2/4/8-bit palette RGB: one IFD, raw, row-separated PackBits, modern MSB/early-change LZW, zlib Deflate or bilevel CCITT,
 /// chunky or RGB/RGBA component-plane strips, either byte order. Orientation1..8 is normalized to top-left pixels. Unsupported tags refuse.
 /// Decode admits one IFD; DecodeDocument explicitly traverses a bounded page chain.
 /// Not complete Baseline TIFF; other compression, tiles, ICC, associated alpha and other extra channels refuse.</summary>
@@ -90,10 +90,10 @@ public static partial class TiffDecoder
             if(fields.TryGetValue(293,out var t6)&&(compression!=4||t6.Type!=4||t6.Count!=1||One(293)!=0))throw new NotSupportedException("TIFF T6Options must be LONG zero on Group4 only.");
             var units=One(296,2,true);if(units is <1 or >3)throw new InvalidDataException("Invalid TIFF resolution unit.");
             var x=One(256);var y=One(257);if(x==0||y==0||x>limits.MaxPixels||y>limits.MaxPixels||(long)x*y>limits.MaxPixels)throw new InvalidDataException("TIFF pixel/dimension budget exceeded.");
-            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples==1||photo==2&&samples is 3 or 4||photo==3&&samples==1))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/Gray16/RGB8/RGBA8 or bounded palette RGB is supported.");
+            var photo=One(262,null,true);var samples=One(277,1,true);if(!(photo is 0 or 1&&samples is 1 or 2||photo==2&&samples is 3 or 4||photo==3&&samples==1))throw new NotSupportedException("Only TIFF unsigned bilevel/Gray8/Gray16/RGB8/RGBA8 or bounded palette RGB is supported.");
             if(planar==2&&photo!=2)throw new NotSupportedException("Only RGB8/RGBA8 component-plane TIFF is supported.");
-            var alpha=photo==2&&samples==4;
-            if(alpha){if(One(338,null,true)!=2)throw new NotSupportedException("RGBA TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.");}
+            var alpha=photo==2&&samples==4||photo is 0 or 1&&samples==2;
+            if(alpha){if(One(338,null,true)!=2)throw new NotSupportedException("Alpha TIFF requires one unassociated alpha ExtraSamples=2; no premultiplication guessing.");}
             else if(fields.ContainsKey(338))throw new NotSupportedException("ExtraSamples requires supported RGBA TIFF; no extra channel is discarded.");
             var bits=Numbers(258,1,4,true);var bilevel=photo!=3&&samples==1&&bits.Length==1&&bits[0]==1;
             gray16=photo is 0 or 1&&samples==1&&bits.Length==1&&bits[0]==16;
@@ -210,7 +210,7 @@ public static partial class TiffDecoder
             {
                 if(samples>=3){pixels[output++]=bytes[source];pixels[output++]=bytes[source+1];pixels[output++]=bytes[source+2];}
                 else{var raw=photo==0?(byte)(255-bytes[source]):bytes[source];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
-                pixels[output++]=alpha?bytes[source+3]:(byte)255;
+                pixels[output++]=alpha?bytes[source+(int)samples-1]:(byte)255;
             }
             return Oriented((int)x,(int)y,pixels,orientation);
         }
@@ -319,7 +319,7 @@ public static partial class TiffDecoder
             {
                 if(samples>=3){pixels[output++]=row[x];pixels[output++]=row[x+1];pixels[output++]=row[x+2];}
                 else{var raw=photo==0?(byte)(255-row[x]):row[x];var v=LinearGrayToSrgb[raw];pixels[output++]=v;pixels[output++]=v;pixels[output++]=v;}
-                pixels[output++]=samples==4?row[x+3]:(byte)255;
+                pixels[output++]=samples is 2 or 4?row[x+samples-1]:(byte)255;
             }
         }
         private void PackBitsStrip(int start,int count,int rowCount,byte[] row,int samples,uint photo,byte[] pixels,ref int output,bool componentPlane=false,int packedWidth=0)

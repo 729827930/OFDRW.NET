@@ -1,5 +1,7 @@
 # 透明 RGB TIFF
 
+后续247已支持chunky GrayAlpha8，见[最新范围](TIFF-GRAY-ALPHA.md)；下述历史记录和原失败保留，Gray16透明仍不支持。
+
 现有纯.NET TIFF 管线支持经典 TIFF 的 **RGB8＋一个非预乘 alpha**：`PhotometricInterpretation=2`、`SamplesPerPixel=4`、四个 `BitsPerSample=8`、一个 SHORT `ExtraSamples=2`。颜色码值和 alpha 原样保留，包括 alpha=0 时的隐藏 RGB；不猜测预乘关系，不做除 alpha 的舍入。
 
 适用于 `TiffDecoder.Decode`、显式 `DecodeDocument`、Writer/Flow/Canvas 的现有 TIFF 图片入口、`convert-images`，以及 OFD 内 TIFF 的原生预览、SVG/PDF、编辑合并。没有新引入平台图像库或产品NuGet依赖。

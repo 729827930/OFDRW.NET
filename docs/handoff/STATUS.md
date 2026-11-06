@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+247补齐chunky GrayAlpha8 TIFF，明确非关联alpha，贯通中文OFD导入显示/PDF/SVG/旋转合并；4专项、1781全套和23发布检查通过。39libTIFF原始样本+独立公式一致，65CLI/8PDF页/12同后端零差；Pillow16异常+23直接RGBA严格差异保留，探针exit1。非完整TIFF、非全库视觉通过。 [范围](../TIFF-GRAY-ALPHA.md) · [证据](../verification/increment-247-gray-alpha-tiff.json)
+
 246产品提交 `3d6ec47ccdde6c9168b41c64b68e42e8e9d4fe2b`；27发布文件同提交/SDK/Linux原字节复现、25文件Git回读、6份新旧PDF原字节一致，旧77PDF仍失败。8个关闭临时目录通过守卫回收90,169,344 B，仅/tmp毛释放，持久删除0。 [追加交付记录](../verification/increment-246-completion.json)。
 
 246透明嵌套页块中的2–64笔路径批注，保留分支/空组/绘制顺序/隐藏笔画和全部ID，支持编辑转换合并。6专项、10旧分组、1777全套及23发布检查通过；独立75CLI/26PDF页/39同后端零差、8路径几何和99身份核对通过。仅透明组去除对照；244原6项默认失败、旧77PDF字节及其他旧失败未清除。 [能力与限制](../GROUPED-PATH-ANNOTATIONS.md) · [证据](../verification/increment-246-grouped-path-annotations.json)

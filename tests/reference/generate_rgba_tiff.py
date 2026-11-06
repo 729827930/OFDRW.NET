@@ -6,7 +6,7 @@ import argparse,struct,zlib,json,hashlib,io
 from PIL import Image,TiffImagePlugin,features
 from make_lzw_tiff_fixtures import literal,predicted
 
-def make(raw,w,h,*,endian='II',planes=False,compression=1,predictor=1,orientation=1,extra=2,extra_type=3,extra_values=None,spp=4):
+def make(raw,w,h,*,endian='II',planes=False,compression=1,predictor=1,orientation=1,extra=2,extra_type=3,extra_values=None,spp=4,photo=2):
  en='<'if endian=='II'else'>';rows=2;streams=[]
  for component in(range(spp)if planes else[None]):
   data=raw[component::spp]if planes else raw;stride=1 if planes else spp;rowbytes=w*stride
@@ -22,7 +22,7 @@ def make(raw,w,h,*,endian='II',planes=False,compression=1,predictor=1,orientatio
    elif compression==5:part=literal(part)
    elif compression in(8,32946):part=zlib.compress(part)
    streams.append(part)
- tags={256:(4,[w]),257:(4,[h]),258:(3,[8]*spp),259:(3,[compression]),262:(3,[2]),273:(4,[0]*len(streams)),274:(3,[orientation]),277:(3,[spp]),278:(4,[rows]),279:(4,list(map(len,streams))),284:(3,[2 if planes else 1]),317:(3,[predictor]),339:(3,[1]*spp)}
+ tags={256:(4,[w]),257:(4,[h]),258:(3,[8]*spp),259:(3,[compression]),262:(3,[photo]),273:(4,[0]*len(streams)),274:(3,[orientation]),277:(3,[spp]),278:(4,[rows]),279:(4,list(map(len,streams))),284:(3,[2 if planes else 1]),317:(3,[predictor]),339:(3,[1]*spp)}
  if extra is not None:tags[338]=(extra_type,extra_values if extra_values is not None else[extra])
  start=8+2+12*len(tags)+4;tail=bytearray();locations={}
  for tag,(typ,values)in sorted(tags.items()):
