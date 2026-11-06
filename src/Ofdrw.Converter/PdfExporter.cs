@@ -317,6 +317,7 @@ public static class PdfExporter
                     textLayer.AppendLine($"BT 3 Tr {N(run.HorizontalScale*100)} Tz");
                     foreach(var glyph in run.Glyphs)
                     {
+                        if(glyph.Text.Length==0)continue;
                         var encoded=fonts.RegisterOriented(run.Font,glyph,run.CharDirection,run.HorizontalScale);
                         if(currentFont!=encoded.Font||!initialized||baseline!=glyph.Y)
                         {
@@ -327,7 +328,7 @@ public static class PdfExporter
                         }
                         if(!openRun){textLayer.Append('[');openRun=true;}
                         var adjustment=(cursor-glyph.X)*1000/(run.Size*run.HorizontalScale);if(Math.Abs(adjustment)>1e-10)tokens.Append(N(adjustment)).Append(' ');
-                        tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth*(run.Size/run.Font.UnitsPerEm)*run.HorizontalScale;
+                        tokens.Append($"<{encoded.Code:X2}> ");cursor=glyph.X+(glyph.SearchWidth??run.Font.GetGlyphMetrics(glyph.Id).AdvanceWidth)*(run.Size/run.Font.UnitsPerEm)*run.HorizontalScale;
                     }
                     }
                     else
@@ -337,6 +338,7 @@ public static class PdfExporter
                         textLayer.AppendLine($"{N(frame.A)} {N(frame.B)} {N(frame.C)} {N(frame.D)} {N(origin.X)} {N(origin.Y)} Tm");cursor=0;
                         foreach(var glyph in run.Glyphs)
                         {
+                            if(glyph.Text.Length==0)continue;
                             var encoded=fonts.RegisterReading(run.Font,glyph,reading,run.CharDirection,run.HorizontalScale);
                             if(currentFont!=encoded.Font){Flush();textLayer.AppendLine($"/{encoded.Font} {N(run.Size)} Tf");currentFont=encoded.Font;}
                             if(!openRun){textLayer.Append('[');openRun=true;}

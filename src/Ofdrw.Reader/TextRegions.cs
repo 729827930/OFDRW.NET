@@ -74,8 +74,13 @@ public sealed partial class OfdReader
         {
             Object();var ordinal=instance++;var graphic=source.Graphic;if(graphic.Kind!="TextObject")continue;
             var cost=graphic.SnapshotCost;if(cost.Characters>l.MaxSnapshotCharacters-snapshots||cost.Characters>64*1024*1024-regionSnapshots)throw new InvalidDataException("Region text XML snapshot budget exceeded before cloning.");snapshots+=cost.Characters;regionSnapshots+=cost.Characters;Charge(cost.Nodes);
-            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode FillColor StrokeColor Clips Actions");
+            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform FillColor StrokeColor Clips Actions");
             _=TextOrientation.Parse((string?)xml.Attribute("CharDirection"));_=TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"));
+            if(xml.Elements(OfdXml.Namespace+"CGTransform").Any())
+            {
+                var mappings=TextGlyphMappings.Read(xml,65535,Charge);if(!mappings.Values.Any(m=>m.Expansion!=null)||TextOrientation.Parse((string?)xml.Attribute("CharDirection"))!=0||TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))!=0)throw new NotSupportedException("Mapped source regions require explicit horizontal scalar expansions.");
+                var at=0;foreach(var code in xml.Elements(OfdXml.Namespace+"TextCode")){Charge(1+code.Value.Length);if(code.Value.EnumerateRunes().Count()!=1||code.Attribute("X")==null||code.Attribute("Y")==null||!mappings.TryGetValue(at,out var mapping)||mapping.Length!=code.Value.Length)throw new NotSupportedException("Mapped source regions require whole single-scalar TextCodes with explicit origins.");at+=code.Value.Length;}
+            }
             var box=graphic.Boundary??throw new InvalidDataException("Region text object lacks Boundary.");var m=graphic.Style.Transform??AffineMatrix.Identity;
             if(new[]{m.A,m.B,m.C,m.D,m.E,m.F}.Any(v=>Math.Abs(v)>1e6))throw new NotSupportedException("Region text matrix coefficients exceed1000000.");
             var codeIndex=0;double? originX=null,originY=null;

@@ -358,21 +358,27 @@ public sealed partial class FixedPageBuilder
         if (!double.IsFinite(x) || !double.IsFinite(y ?? size)) throw new ArgumentOutOfRangeException(nameof(x));
         ValidateHScale(horizontalScale);TextOrientation.Validate(charDirection);
         var run = document.Shape(font, text, size, script);
-        if(run.Clusters.Any(c=>c.GlyphCount>1))throw new NotSupportedException("Count-changing multi-glyph clusters are not yet writable as OFD text; source text is not duplicated.");
+        if(run.Clusters.Any(c=>c.GlyphCount>1)&&(charDirection!=0||run.Clusters.Count>1024))throw new NotSupportedException("Expanded scalar writer requires horizontal text and at most1024 clusters.");
         var codes = new List<TextCode>(); double cursor = x;
-        foreach (var glyph in run.Glyphs)
+        foreach(var cluster in run.Clusters)
         {
-            codes.Add(new(text.Substring(glyph.Utf16Start, glyph.Utf16Length), cursor + glyph.OffsetX*horizontalScale, (y ?? size) - glyph.OffsetY));
-            cursor += glyph.Advance*horizontalScale;
-            if (!double.IsFinite(cursor)) throw new ArgumentOutOfRangeException(nameof(size));
+            var firstGlyph=run.Glyphs[cluster.GlyphStart];var source=text.Substring(cluster.Utf16Start,cluster.Utf16Length);
+            if(cluster.GlyphCount==1)codes.Add(new(source,cursor+firstGlyph.OffsetX*horizontalScale,(y??size)-firstGlyph.OffsetY));
+            else
+            {
+                if(cluster.GlyphCount>256||source.EnumerateRunes().Count()!=1)throw new NotSupportedException("Multiple-output writer clusters require one complete Unicode scalar.");
+                var steps=new List<string>();for(var i=0;i<cluster.GlyphCount;i++){var g=run.Glyphs[cluster.GlyphStart+i];var nominal=document.PositionedFont(font).GetGlyphMetrics(g.GlyphId).AdvanceWidth*(size/document.PositionedFont(font).UnitsPerEm);if(g.OffsetX!=0||g.OffsetY!=0||g.Advance!=nominal)throw new NotSupportedException("Expanded scalar writer requires zero offsets and nominal advances.");if(i+1<cluster.GlyphCount)steps.Add(OfdXml.Number(g.Advance*horizontalScale));}
+                if(cluster.Advance<=0)throw new NotSupportedException("Expanded scalar requires positive advance.");codes.Add(new(source,cursor,y??size,string.Join(' ',steps)));
+            }
+            for(var i=0;i<cluster.GlyphCount;i++)cursor+=run.Glyphs[cluster.GlyphStart+i].Advance*horizontalScale;
+            if(!double.IsFinite(cursor))throw new ArgumentOutOfRangeException(nameof(size));
         }
-        var item = new TextObject(document.NextId(), boundary, font, size, codes.AsReadOnly(), style, horizontalScale){CharDirection=charDirection};
-        var xml = OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml();
-        var first = xml.Element(OfdXml.Namespace + "TextCode");
-        foreach (var glyph in run.Glyphs)
-            first!.AddBeforeSelf(OfdXml.Element("CGTransform", new XAttribute("CodePosition", glyph.Utf16Start),
-                new XAttribute("CodeCount", glyph.Utf16Length), new XAttribute("GlyphCount", 1), OfdXml.Element("Glyphs", glyph.GlyphId)));
-        objects.Add(xml); return this;
+        var item = new TextObject(new OfdId(1), boundary, font, size, codes.AsReadOnly(), style, horizontalScale){CharDirection=charDirection};
+        var xml = OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml();var first=xml.Element(OfdXml.Namespace+"TextCode");
+        foreach(var cluster in run.Clusters)first!.AddBeforeSelf(new OfdGlyphTransform(cluster.Utf16Start,run.Glyphs.Skip(cluster.GlyphStart).Take(cluster.GlyphCount).Select(g=>g.GlyphId),cluster.Utf16Length).ToXml());
+        var validation=TextGlyphMappings.Read(xml,document.PositionedFont(font).GlyphCount);
+        foreach(var map in validation.Values)if(map.Expansion!=null)map.ExpansionAdvance(id=>document.PositionedFont(font).GetGlyphMetrics(id).AdvanceWidth*(size/document.PositionedFont(font).UnitsPerEm)*horizontalScale);
+        xml.SetAttributeValue("ID",document.NextId());objects.Add(xml); return this;
     }
 
     private static void ValidateHScale(double scale)

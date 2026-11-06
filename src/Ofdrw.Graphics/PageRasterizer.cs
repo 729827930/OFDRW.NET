@@ -389,6 +389,22 @@ public static class PageRasterizer
                 for(var i=0;i<runes.Length;i++){glyphs.Add((runes[i],offset,runes[i].Utf16SequenceLength,x,y,codeStart,automaticX));offset+=runes[i].Utf16SequenceLength;if(i+1<runes.Length){x+=dx[i];y+=dy[i];}}
             }
             var maps=TextGlyphMappings.Read(xml,font.GlyphCount,Charge);
+            var outputs=0;
+            void PaintGlyph(ushort gid,double x,double y)
+            {
+                if(++outputs>16384)throw new InvalidDataException("Expanded text output glyph limit exceeded.");
+                Charge();
+                if(!state.Outlines.TryGetValue((font,gid),out var outline))
+                {
+                    if(state.Outlines.Count>=4096)throw new InvalidDataException("Page unique glyph limit exceeded.");
+                    outline=font.GetOutline(gid);Charge(outline.DecodingWork);state.OutlineCommands+=outline.Commands.Count;
+                    if(state.OutlineCommands>200000)throw new InvalidDataException("Page cached outline limit exceeded.");state.Outlines.Add((font,gid),outline);
+                }
+                if(outline.Commands.Count==0)return;
+                var scale=size/font.UnitsPerEm;
+                if(direction==0)paint(outline,p=>new(x+p.X*scale*horizontal,y-p.Y*scale));
+                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(x,y));paint(outline,glyphMatrix.Transform);}
+            }
             var used=new HashSet<int>();var previousCode=-1;var outputOrdinal=0;var automaticPosition=0d;ushort previousGlyph=0;
             for(var i=0;i<glyphs.Count;i++)
             {
@@ -398,6 +414,12 @@ public static class PageRasterizer
                     used.Add(g.Start);var end=g.Start+map.Length;gid=map.Glyph;
                     while(i+1<glyphs.Count&&glyphs[i+1].Start<end){if(maps.ContainsKey(glyphs[i+1].Start))throw new InvalidDataException("Overlapping CGTransforms.");i++;}
                     if(glyphs[i].Start+glyphs[i].Length!=end)throw new InvalidDataException("CGTransform splits a Unicode scalar.");
+                    if(map.Expansion is{}expansion)
+                    {
+                        if(direction!=0||TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))!=0)throw new NotSupportedException("Expanded scalar requires horizontal directions.");
+                        map.ExpansionAdvance(id=>font.GetGlyphMetrics(id).AdvanceWidth*(size/font.UnitsPerEm)*horizontal,Charge);
+                        for(var k=0;k<expansion.Count;k++){var clusterOffset=map.ExpansionOffsets![k];var px=g.X+clusterOffset.X;var py=g.Y+clusterOffset.Y;if(!double.IsFinite(px)||!double.IsFinite(py)||Math.Abs(px)>1e9||Math.Abs(py)>1e9)throw new InvalidDataException("Expanded glyph coordinate exceeds budget.");PaintGlyph(expansion[k],px,py);}continue;
+                    }
                 }
                 else if(gid==0)throw new NotSupportedException($"Embedded font has no glyph for U+{g.Rune.Value:X}.");
                 if(g.CodeStart!=previousCode){previousCode=g.CodeStart;outputOrdinal=0;automaticPosition=g.X;}
@@ -411,17 +433,7 @@ public static class PageRasterizer
                 // Empty outlines still consume an output position.
                 var position=glyphs[g.CodeStart+outputOrdinal++];
                 var placedX=g.AutomaticX?automaticPosition:position.X;previousGlyph=gid;
-                Charge();
-                if(!state.Outlines.TryGetValue((font,gid),out var outline))
-                {
-                    if(state.Outlines.Count>=4096)throw new InvalidDataException("Page unique glyph limit exceeded.");
-                    outline=font.GetOutline(gid);Charge(outline.DecodingWork);state.OutlineCommands+=outline.Commands.Count;
-                    if(state.OutlineCommands>200000)throw new InvalidDataException("Page cached outline limit exceeded.");state.Outlines.Add((font,gid),outline);
-                }
-                if(outline.Commands.Count==0)continue;
-                var scale=size/font.UnitsPerEm;
-                if(direction==0)paint(outline,p=>new(placedX+p.X*scale*horizontal,position.Y-p.Y*scale));
-                else {var glyphMatrix=TextOrientation.GlyphMatrix(direction,scale,horizontal,new(placedX,position.Y));paint(outline,glyphMatrix.Transform);}
+                PaintGlyph(gid,placedX,position.Y);
             }
             if(used.Count!=maps.Count)throw new InvalidDataException("CGTransform position is not a scalar boundary.");
         }

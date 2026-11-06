@@ -7,7 +7,7 @@ namespace Ofdrw.Layout;
 public sealed partial class FlowDocument
 {
     private sealed record ShapedParagraph(string Text,ParagraphStyle Style,string Script):Block;
-    private sealed record ShapedLine(string Script,int LookupWork);
+    private sealed record ShapedLine(string Script,int LookupWork,int OutputGlyphs);
 
     /// <summary>Explicit measured Latin/Han liga+kern paragraph flow. Greedy cluster-safe wrapping
     /// reshapes each final line so positioning does not cross a line break. Existing alignment,
@@ -44,17 +44,21 @@ public sealed partial class FlowDocument
             ChargeShapedSource(text,style.Font);
             var font=owner.fonts[style.Font-1].Metrics;var scale=style.Size/font.UnitsPerEm;
             var run=font.ShapeSimpleHorizontal(text,style.Size,script,(int)Math.Min(1000000,owner.limits.MaxWork-work),out var used);Charge(used);
-            if(run.Clusters.Any(c=>c.GlyphCount>1))throw new NotSupportedException("Shaped flow cannot emit a count-changing multi-glyph cluster yet.");
             var glyphs=new List<Glyph>();
-            foreach(var g in run.Glyphs)
+            foreach(var cluster in run.Clusters)
             {
-                Charge(1);
-                if(g.Advance<0)throw new NotSupportedException("Shaped flow requires nonnegative glyph advances.");
-                var b=FlowOutline(style.Font,g.GlyphId);
-                glyphs.Add(new(0,g.Utf16Start,g.Utf16Length,g.Advance,b.MinX*scale+g.OffsetX,b.MaxX*scale+g.OffsetX,
-                    b.Up*scale+g.OffsetY,b.Down*scale-g.OffsetY));
+                if(cluster.GlyphCount>1&&text.Substring(cluster.Utf16Start,cluster.Utf16Length).EnumerateRunes().Count()!=1)throw new NotSupportedException("Expanded flow cluster requires one Unicode scalar.");
+                double advance=0,min=0,max=0,up=0,down=0;
+                for(var i=0;i<cluster.GlyphCount;i++)
+                {
+                    Charge(1);var g=run.Glyphs[cluster.GlyphStart+i];if(g.Advance<0)throw new NotSupportedException("Shaped flow requires nonnegative glyph advances.");
+                    if(cluster.GlyphCount>1&&(g.OffsetX!=0||g.OffsetY!=0||g.Advance!=font.GetGlyphMetrics(g.GlyphId).AdvanceWidth*scale))throw new NotSupportedException("Expanded flow requires nominal advances and zero offsets.");
+                    var bounds=FlowOutline(style.Font,g.GlyphId);min=Math.Min(min,advance+bounds.MinX*scale+g.OffsetX);max=Math.Max(max,advance+bounds.MaxX*scale+g.OffsetX);up=Math.Max(up,bounds.Up*scale+g.OffsetY);down=Math.Max(down,bounds.Down*scale-g.OffsetY);advance+=g.Advance;
+                }
+                if(cluster.GlyphCount>1&&advance<=0)throw new NotSupportedException("Expanded flow requires positive cluster advance.");
+                glyphs.Add(new(0,cluster.Utf16Start,cluster.Utf16Length,advance,min,max,up,down));
             }
-            return(new(script,used),glyphs);
+            return(new(script,used,run.Glyphs.Count),glyphs);
         }
         private List<Line> WrapTableText(string text,ParagraphStyle style,double room)
         {
@@ -104,9 +108,9 @@ public sealed partial class FlowDocument
                         foreach(var g in chosen.Glyphs){Charge(1);min=Math.Min(min,advance+g.MinX);max=Math.Max(max,advance+g.MaxX);advance+=g.Advance;up=Math.Max(up,g.Up);down=Math.Max(down,g.Down);}
                         var h=Math.Max(style.Size*style.LineSpacing,up+down+Math.Max(0d,font.LineGap)*scale);
                         var measured=Math.Max(max,advance)-min;
-                        if(measured<=room+1e-9&&chosen.Glyphs.Count<=1024)
+                        if(measured<=room+1e-9&&chosen.Shape.OutputGlyphs<=1024)
                         {
-                            line=new(text[at..end],at,end-at,end==stop&&newline>=0,measured,-min,h,up+(h-up-down)/2,chosen.Glyphs.Count){Shaped=chosen.Shape};
+                            line=new(text[at..end],at,end-at,end==stop&&newline>=0,measured,-min,h,up+(h-up-down)/2,chosen.Shape.OutputGlyphs){Shaped=chosen.Shape};
                             at=end;break;
                         }
                         // Removing the next glyph can change pair positioning at the right edge.

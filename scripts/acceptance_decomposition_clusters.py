@@ -86,7 +86,7 @@ try:
   for cluster in runshape['Clusters']:
    assert cluster['Utf16Start']==previous and cluster['GlyphStart']==glyph;selected=runshape['Glyphs'][glyph:glyph+cluster['GlyphCount']];assert len(selected)==cluster['GlyphCount']and all(g['Utf16Start']==cluster['Utf16Start']and g['Utf16Length']==cluster['Utf16Length']for g in selected);assert sum(g['Advance']for g in selected)==cluster['Advance'];previous+=cluster['Utf16Length'];glyph+=cluster['GlyphCount']
   assert previous==len(text)//2 and glyph==len(runshape['Glyphs'])
- textfile=w/'expanded.txt';textfile.write_text('A');out=w/'refused.ofd';run(['layout-text',fixtures/'multiple.ttf',textfile,out,55,42,'--shape-simple','latn'],1);assert not out.exists();out.write_bytes(b'caller sentinel');run(['layout-text',fixtures/'multiple.ttf',textfile,out,55,42,'--shape-simple','latn'],1);assert out.read_bytes()==b'caller sentinel'
+ textfile=w/'expanded.txt';textfile.write_text('AV');out=w/'refused.ofd';run(['layout-text',fixtures/'overlap.ttf',textfile,out,55,42,'--shape-simple','latn'],1);assert not out.exists();out.write_bytes(b'caller sentinel');run(['layout-text',fixtures/'overlap.ttf',textfile,out,55,42,'--shape-simple','latn'],1);assert out.read_bytes()==b'caller sentinel'
  source=assets/'source.ofd'
  with zipfile.ZipFile(source)as z:blobs={n:z.read(n)for n in z.namelist()}
  fontdata=blobs['Doc_0/Res/font-1.ttf'];ft=TTFont(io.BytesIO(fontdata));units=ft['head'].unitsPerEm;r['textObjects']=0
@@ -112,6 +112,6 @@ try:
  edited=transformed('edited',ops,source);editedcontrol=transformed('edited-control',ops,control);compare('edited',edited,editedcontrol)
  for name,file,donor in [('actual',edited,source),('control',editedcontrol,control)]:run(['merge-ofd',w/(name+'-merged.ofd'),file,donor])
  compare('merged',w/'actual-merged.ofd',w/'control-merged.ofd')
- r['passed']=all(p['differentChannels']==0 for p in r['pairs']);r['scope']='GSUB2 shared UTF16 source clusters, skipped inserted glyphs, partial/full recomposition;23HB/FontTools comparisons including nonBMP. Only final-single-output clusters render; expanded writer/flow refuse atomically. Older failures inherited.'
+ r['passed']=all(p['differentChannels']==0 for p in r['pairs']);r['scope']='GSUB2 shared UTF16 source clusters, skipped inserted glyphs, partial/full recomposition;23HB/FontTools comparisons including nonBMP. Final-single-output clusters render; overlapping multi-scalar expansion still refuses atomically. Single-scalar nominal expansion added in252. Older failures inherited.'
 finally:(w/'result.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(dict(passed=r['passed'],shapes=len(r.get('shapes',[])),textObjects=r.get('textObjects'),calls=len(r['calls']),pdfPages=r['pdfPages'],pairs=len(r['pairs']))));sys.exit(0 if r['passed']else 1)

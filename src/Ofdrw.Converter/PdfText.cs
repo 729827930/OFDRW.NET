@@ -6,7 +6,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Converter;
 
-internal sealed record PdfPlacedGlyph(ushort Id,string Text,double X,double Y);
+internal sealed record PdfPlacedGlyph(ushort Id,string Text,double X,double Y,double? SearchWidth=null);
 internal sealed record PdfTextRun(SfntFont Font,double Size,double HorizontalScale,IReadOnlyList<PdfPlacedGlyph> Glyphs,int CharDirection=0)
 {internal int ReadDirection{get;init;}};
 
@@ -87,6 +87,12 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
                 used.Add(scalar.Start);gid=map.Glyph;length=map.Length;var end=scalar.Start+length;
                 while(i+1<scalars.Count&&scalars[i+1].Start<end){if(maps.ContainsKey(scalars[i+1].Start))throw new InvalidDataException("Overlapping PDF CGTransforms.");i++;}
                 if(scalars[i].Start+scalars[i].Length!=end)throw new InvalidDataException("PDF CGTransform splits a Unicode scalar.");
+                if(map.Expansion is{}expansion)
+                {
+                    if(direction!=0||TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))!=0)throw new NotSupportedException("Expanded scalar requires horizontal directions.");
+                    map.ExpansionAdvance(id=>font.GetGlyphMetrics(id).AdvanceWidth*(size/font.UnitsPerEm)*horizontal,charge);var width=expansion.Sum(id=>(double)font.GetGlyphMetrics(id).AdvanceWidth);
+                    for(var k=0;k<expansion.Count;k++){charge(1);if(++glyphInstances>100000)throw new InvalidDataException("PDF document glyph-instance limit exceeded.");var offset=map.ExpansionOffsets![k];var px=scalar.X+offset.X;var py=scalar.Y+offset.Y;if(!double.IsFinite(px)||!double.IsFinite(py)||Math.Abs(px)>1e9||Math.Abs(py)>1e9)throw new InvalidDataException("Expanded glyph coordinate exceeds budget.");glyphs.Add(new(expansion[k],k==0?text.Substring(scalar.Start,length):"",px,py,k==0?width:null));}continue;
+                }
             }
             else if(gid==0)throw new NotSupportedException($"PDF embedded font has no glyph for U+{scalar.Rune.Value:X}.");
             if(scalar.CodeStart!=previousCode){previousCode=scalar.CodeStart;outputOrdinal=0;automaticPosition=scalar.X;}
@@ -109,23 +115,38 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
         if(outlines.Count>=4096)throw new InvalidDataException("PDF unique glyph limit exceeded.");outline=font.GetOutline(id);charge(outline.DecodingWork);outlineCommands+=outline.Commands.Count;
         if(outlineCommands>500000)throw new InvalidDataException("PDF cached outline limit exceeded.");outlines.Add((font,id),outline);return outline;
     }
-    internal (string Font,int Code) Register(SfntFont font,PdfPlacedGlyph glyph)
+    private GlyphProgram Program(SfntFont font,ushort id)
     {
-        if(codes.TryGetValue((font,glyph.Id,glyph.Text),out var existing))return(existing.Group.Name,existing.Code);
-        if(glyph.Text.Length>256)throw new NotSupportedException("PDF Unicode clusters longer than256 UTF16 code units are unsupported.");
-        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
-        var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Direction==0&&g.Chars.Count<255);
-        if(group==null){if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
-        if(!programs.TryGetValue((font,glyph.Id),out var program))
+        if(!programs.TryGetValue((font,id),out var program))
         {
-            var outline=Outline(font,glyph.Id);var builder=new StringBuilder();var width=font.GetGlyphMetrics(glyph.Id).AdvanceWidth;
+            var outline=Outline(font,id);var builder=new StringBuilder();var width=font.GetGlyphMetrics(id).AdvanceWidth;
             var values=outline.Commands.SelectMany(c=>c.Values.Select((v,i)=>(Value:v,X:i%2==0))).ToArray();charge(values.Length);
             var xmin=values.Where(v=>v.X).Select(v=>v.Value).DefaultIfEmpty(0).Min();var xmax=values.Where(v=>v.X).Select(v=>v.Value).DefaultIfEmpty(0).Max();
             var ymin=values.Where(v=>!v.X).Select(v=>v.Value).DefaultIfEmpty(0).Min();var ymax=values.Where(v=>!v.X).Select(v=>v.Value).DefaultIfEmpty(0).Max();
             builder.AppendLine($"{PdfFile.Number(width)} 0 d0");
             if(outline.Commands.Count>0){PdfExporter.AppendPath(builder,new PathData(outline.Commands.Select(c=>new PathCommand(c.Operator.ToString(),c.Values.ToArray()))));builder.AppendLine("f");}
-            charge(builder.Length);program=new(file.Stream("",builder.ToString()),width,xmin,ymin,xmax,ymax);programs.Add((font,glyph.Id),program);
+            charge(builder.Length);program=new(file.Stream("",builder.ToString()),width,xmin,ymin,xmax,ymax);programs.Add((font,id),program);
         }
+        return program;
+    }
+    private readonly Dictionary<(SfntFont,ushort,string,double),(FontGroup Group,int Code)> clusterCodes=[];
+    private (string Font,int Code) RegisterCluster(SfntFont font,PdfPlacedGlyph glyph,double width)
+    {
+        var key=(font,glyph.Id,glyph.Text,width);if(clusterCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
+        if(!double.IsFinite(width)||width<=0||width>1e9||glyph.Text.EnumerateRunes().Count()!=1)throw new NotSupportedException("Invalid expanded scalar search metrics.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count+clusterCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Direction==0&&g.Chars.Count<255);if(group==null){if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
+        var body=$"{PdfFile.Number(width)} 0 d0\n";charge(body.Length);var id=file.Stream("",body);group.Chars.Add((id,glyph.Text,width));var code=group.Chars.Count;clusterCodes.Add(key,(group,code));return(group.Name,code);
+    }
+    internal (string Font,int Code) Register(SfntFont font,PdfPlacedGlyph glyph)
+    {
+        if(glyph.SearchWidth is{}width)return RegisterCluster(font,glyph,width);
+        if(codes.TryGetValue((font,glyph.Id,glyph.Text),out var existing))return(existing.Group.Name,existing.Code);
+        if(glyph.Text.Length>256)throw new NotSupportedException("PDF Unicode clusters longer than256 UTF16 code units are unsupported.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count+clusterCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Direction==0&&g.Chars.Count<255);
+        if(group==null){if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
+        var program=Program(font,glyph.Id);
         group.Chars.Add((program.Id,glyph.Text,program.Width));group.XMin=Math.Min(group.XMin,program.XMin);group.XMax=Math.Max(group.XMax,program.XMax);group.YMin=Math.Min(group.YMin,program.YMin);group.YMax=Math.Max(group.YMax,program.YMax);
         var code=group.Chars.Count;codes.Add((font,glyph.Id,glyph.Text),(group,code));return(group.Name,code);
     }
@@ -137,7 +158,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
         var key=(font,glyph.Id,glyph.Text,direction,horizontal);
         if(orientedCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
         _=Register(font,glyph); // Shared bounded original outline, width and Unicode validation.
-        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count+clusterCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
         var groupKey=(font,direction,horizontal);
         if(!orientedGroups.TryGetValue(groupKey,out var group)||group.Chars.Count==255)
         {
@@ -185,7 +206,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
         if(reading==0||!double.IsFinite(horizontal)||horizontal<1e-6||horizontal>100)throw new InvalidDataException("Invalid PDF reading font frame.");
         var key=(font,glyph.Id,glyph.Text,reading,character,horizontal);if(readingCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
         _=Register(font,glyph);
-        if(codes.Count+orientedCodes.Count+readingCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
+        if(codes.Count+orientedCodes.Count+readingCodes.Count+clusterCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
         var groupKey=(font,reading,character,horizontal);
         if(!readingGroups.TryGetValue(groupKey,out var group)||group.Chars.Count==255)
         {if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve(),1000+reading);groups.Add(group);readingGroups[groupKey]=group;}
@@ -212,7 +233,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
     internal string? OutlineForm(SfntFont font,PdfPlacedGlyph glyph,bool opaque)
     {
         // Register first: shared metrics/Unicode font and conservative per-glyph bounds.
-        _=Register(font,glyph);var outline=Outline(font,glyph.Id);if(outline.Commands.Count==0)return null;
+        if(glyph.SearchWidth==null&&glyph.Text.Length>0)_=Register(font,glyph);else _=Program(font,glyph.Id);var outline=Outline(font,glyph.Id);if(outline.Commands.Count==0)return null;
         if(outlineForms.TryGetValue((font,glyph.Id,opaque),out var old))return old.Name;
         if(outlineForms.Count>=4096)throw new InvalidDataException("PDF visible glyph form-variant limit4096 exceeded.");
         var p=programs[(font,glyph.Id)];var body=new StringBuilder();

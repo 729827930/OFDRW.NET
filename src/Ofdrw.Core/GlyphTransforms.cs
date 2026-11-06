@@ -74,11 +74,23 @@ public sealed class OfdGlyphTransform
     }
 }
 
-public sealed record GlyphSubstitution(int Length,ushort Glyph);
+public sealed record GlyphSubstitution(int Length,ushort Glyph)
+{
+    public IReadOnlyList<ushort>? Expansion {get;init;}
+    public IReadOnlyList<Point>? ExpansionOffsets {get;init;}
+    /// <summary>Validate explicit nominal-metric horizontal placement; no guessed gaps or offsets.</summary>
+    public double ExpansionAdvance(Func<ushort,double> advance,Action<long>? charge=null)
+    {
+        if(Expansion==null||ExpansionOffsets==null||Expansion.Count!=ExpansionOffsets.Count)throw new InvalidOperationException("No explicit cluster expansion.");
+        var x=0d;for(var i=0;i<Expansion.Count;i++){charge?.Invoke(1);if(ExpansionOffsets[i]!=new Point(x,0))throw new NotSupportedException("Expanded scalar requires exact nominal-metric DeltaX and zero DeltaY.");var step=advance(Expansion[i]);if(!double.IsFinite(step)||step<0)throw new NotSupportedException("Expanded scalar requires nonnegative nominal advances.");x+=step;if(!double.IsFinite(x)||x>1e9)throw new InvalidDataException("Expanded scalar advance exceeds coordinate budget.");}
+        if(x<=0)throw new NotSupportedException("Expanded scalar requires positive total advance.");return x;
+    }
+}
 
 /// <summary>Rendering-only bounded plan. Keeps raw wire declarations unchanged. Existing
-/// one-glyph clusters are retained; new batches are BMP one-to-one within one TextCode,
-/// with explicit DeltaX and no CR/LF or count-changing maps in that TextObject.</summary>
+/// one-glyph clusters and BMP one-to-one batches retain their original contract.
+/// A whole single-scalar code may expand with explicit literal output gaps; consumers
+/// must validate nominal placement via ExpansionAdvance before drawing.</summary>
 public static class TextGlyphMappings
 {
     public static IReadOnlyDictionary<int,GlyphSubstitution> Read(XElement owner,int fontGlyphCount,Action<long>? charge=null)
@@ -118,7 +130,10 @@ public static class TextGlyphMappings
             }
         }
         var transforms=raw.Select(e=>OfdGlyphTransform.Parse(e,Bill)).ToArray();
-        if(batch&&(text.IndexOfAny(['\r','\n'])>=0||transforms.Any(t=>t.CodeCount!=t.GlyphCount)))throw new NotSupportedException("Batch glyph maps require no CR/LF or count-changing clusters in the TextObject.");
+        if(batch&&text.IndexOfAny(['\r','\n'])>=0)throw new NotSupportedException("Batch glyph maps require no CR/LF.");
+        static bool Scalar(string value)=>value.Length==1||value.Length==2&&char.IsHighSurrogate(value[0])&&char.IsLowSurrogate(value[1]);
+        var hasExpandedScalar=false;
+        if(batch)foreach(var t in transforms){Bill(1);if(t.CodePosition>=owners.Length||t.CodePosition+t.CodeCount>text.Length)continue;var span=spans[owners[t.CodePosition]];if(t.GlyphCount>1&&t.CodePosition==span.Start&&t.CodePosition+t.CodeCount==span.End&&Scalar(span.Text))hasExpandedScalar=true;}
         var occupied=new bool[text.Length];var checkedCodes=new HashSet<XElement>();
         foreach(var t in transforms)
         {
@@ -128,6 +143,22 @@ public static class TextGlyphMappings
             if(end>ownerSpan.End)throw new NotSupportedException("A glyph cluster must stay within one TextCode.");
             foreach(var glyph in t.Glyphs){Bill(1);if(glyph>=fontGlyphCount)throw new InvalidDataException("CGTransform glyph exceeds font glyph count.");}
             for(var at=t.CodePosition;at<end;at++){Bill(1);if(occupied[at])throw new InvalidDataException("Duplicate/overlapping CGTransform ranges.");occupied[at]=true;}
+            if(t.GlyphCount>1&&t.CodePosition==ownerSpan.Start&&end==ownerSpan.End&&Scalar(ownerSpan.Text))
+            {
+                if(ownerSpan.Code.Attribute("X")==null||ownerSpan.Code.Attribute("Y")==null)throw new NotSupportedException("Expanded scalar requires explicit X/Y.");
+                foreach(var axis in new[]{"X","Y"})if(Math.Abs(OfdXml.ParseNumber(ownerSpan.Code.RequireAttribute(axis)))>1e9)throw new InvalidDataException("Expanded scalar origin exceeds budget.");
+                double[] Steps(string name,bool required)
+                {
+                    var raw=(string?)ownerSpan.Code.Attribute(name);if(raw==null){if(required)throw new NotSupportedException("Expanded scalar requires explicit DeltaX.");return new double[t.GlyphCount-1];}
+                    Bill(raw.Length);var tokens=raw.Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);if(tokens.Length!=t.GlyphCount-1)throw new NotSupportedException("Expanded scalar requires one literal delta per output glyph gap.");
+                    var values=new double[tokens.Length];for(var i=0;i<tokens.Length;i++){Bill(1);values[i]=OfdXml.ParseNumber(tokens[i]);if(Math.Abs(values[i])>1e9)throw new InvalidDataException("Expanded scalar delta exceeds budget.");}return values;
+                }
+                var dx=Steps("DeltaX",true);var dy=Steps("DeltaY",false);var points=new Point[t.GlyphCount];double x=0,y=0;
+                for(var i=0;i<points.Length;i++){Bill(1);points[i]=new(x,y);if(i<dx.Length){x+=dx[i];y+=dy[i];if(!double.IsFinite(x)||!double.IsFinite(y)||Math.Abs(x)>1e9||Math.Abs(y)>1e9)throw new InvalidDataException("Expanded scalar prefix exceeds budget.");}}
+                result.Add(t.CodePosition,new(t.CodeCount,t.Glyphs[0]){Expansion=Array.AsReadOnly(t.Glyphs.ToArray()),ExpansionOffsets=Array.AsReadOnly(points)});continue;
+            }
+            if(batch&&t.GlyphCount==1&&t.CodeCount!=1&&!hasExpandedScalar)throw new NotSupportedException("Legacy batch mappings cannot mix count-changing clusters.");
+            if(t.GlyphCount>1&&t.CodeCount!=t.GlyphCount)throw new NotSupportedException("Count-changing mappings require a whole single-scalar TextCode with explicit placement.");
             if(t.GlyphCount>1)
             {
                 var s=ownerSpan;

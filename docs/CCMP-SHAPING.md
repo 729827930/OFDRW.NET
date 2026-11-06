@@ -1,5 +1,7 @@
 # 简单整形的前置 ccmp 阶段
 
+252更新：[单标量多字形输出](EXPANDED-SCALAR-TEXT.md)已接通Writer/Flow/PDF及保守源查询；下文是原阶段历史范围，不能覆盖最新支持。
+
 后续251已加入字体层GSUB2及显式簇模型，最终多字形簇仍拒绝OFD输出，见[新边界](DECOMPOSITION-CLUSTERS.md)。以下249原测试与限制是历史记录。
 
 显式`SfntFont.ShapeSimpleHorizontal`现在先执行所选脚本的`ccmp`，再执行`liga`和既有位置调整。支持既有GSUB单字形替换类型1（格式1/2）、连字类型4及类型7扩展封装；保留原文UTF16簇位置/长度，替换后才读取目标字形度量。固定位置写入、显式整形段落及已有整形表格共享这一入口，普通AddText/AddParagraph不启用整形。
