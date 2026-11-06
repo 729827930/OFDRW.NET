@@ -1,5 +1,7 @@
 # 超高文本表格行分段
 
+后续250已加入多行重复表头，见[统一范围](MULTI-ROW-HEADERS.md)；旧默认0/1行入口和失败边界保留。
+
 图文块流另见显式 [SplitOversizedContent](SPLIT-CONTENT-TABLES.md)；本页旧文本模式的拒绝范围不变。
 
 显式 `TableRowFlow.SplitOversizedText` 使长说明、清单等文本单元格跨页；默认 `Whole` 仍要求整行放入一页。原有 `AddStyledTable` 签名不变，新重载在原有 padding、repeatHeader 之后加必填 rowFlow，以免旧代码传入整数0时重载歧义：

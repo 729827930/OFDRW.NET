@@ -1,5 +1,7 @@
 # 超高图文表格行分页
 
+后续250已加入多行重复表头，见[统一范围](MULTI-ROW-HEADERS.md)；旧默认0/1行入口和失败边界保留。
+
 `TableRowFlow.SplitOversizedContent` 让真实表单里的长说明、富文本段落和图片在同一单元格中跨页。CLI `layout-table` 使用 JSON `"rowFlow":"splitOversizedContent"`，图片仍由明确的 `--image` 参数提供，不访问外部资源。
 
 ```csharp

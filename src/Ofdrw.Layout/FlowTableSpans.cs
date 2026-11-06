@@ -50,18 +50,19 @@ public sealed partial class FlowDocument
                 var end=ends[r];var h=0d;for(var rr=r;rr<end;rr++){Charge(1);end=Math.Max(end,ends[rr]);h+=heights[rr];}
                 groups.Add((r,end,h));r=end;
             }
-            var header=table.RepeatHeader?heights[0]:0;
+            var header=heights.Take(table.HeaderRows).Sum();
+            if(header>height+1e-9)throw new NotSupportedException("Repeated header band exceeds a fresh page.");
             foreach(var group in groups)
-                if(!double.IsFinite(group.Height)||group.Height+(table.RepeatHeader&&group.Start>0?header:0)>height+1e-9)
+                if(!double.IsFinite(group.Height)||group.Height+(table.RepeatHeader&&group.Start>=table.HeaderRows?header:0)>height+1e-9)
                     throw new NotSupportedException("Flow table header plus connected spanning rows exceeds a fresh page; no row splitting or clipping.");
-            var requiredFirst=groups[0].Height+(table.RepeatHeader&&groups.Count>1?groups[1].Height:0);Ensure(requiredFirst);
+            var requiredFirst=header+(table.HeaderRows<groups.Count?groups[table.HeaderRows].Height:0);Ensure(requiredFirst);
             // Index each origin once: scanning all cells per group would amplify a long table.
             var byRow=cells.GroupBy(item=>item.Row).ToDictionary(g=>g.Key,g=>g.ToArray());
             void Group((int Start,int End,double Height) group)
             {
                 var tops=new double[group.End-group.Start+1];tops[0]=y;
                 for(var rr=group.Start;rr<group.End;rr++){Charge(1);tops[rr-group.Start+1]=tops[rr-group.Start]+heights[rr];}
-                if(table.RepeatHeader&&group.Start==0)Rect(owner.page.Left,y,width,heights[0],new(235,240,248));
+                if(group.Start<table.HeaderRows)Rect(owner.page.Left,y,width,heights[group.Start],new(235,240,248));
                 // Every origin paints only its perimeter; no horizontal rule crosses a spanning cell.
                 for(var rr=group.Start;rr<group.End;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
                 {
@@ -77,21 +78,22 @@ public sealed partial class FlowDocument
                     var cell=item.Cell;var contentHeight=item.Parts?.Sum(part=>part.Height)??cell.Image?.Height??item.Lines.Sum(line=>line.Height);
                     var free=Math.Max(0,h-2*table.Padding-contentHeight);var offset=cell.VerticalAlignment switch{FlowVerticalAlignment.Center=>free/2,FlowVerticalAlignment.Bottom=>free,_=>0};
                     var x=xs[item.Column]+table.Padding;var yy=tops[rr-group.Start]+table.Padding+offset;var inner=item.Width-2*table.Padding;
-                    if(item.Parts is{}parts)DrawContent(parts,x,yy,inner,block,rr,item.Column,table.RepeatHeader&&rr==0);
+                    if(item.Parts is{}parts)DrawContent(parts,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);
                     else if(cell.Image is{}image)
                     {
                         EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
                         if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
                         var space=inner-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+dx,yy,image.Width,image.Height));
                     }
-                    else foreach(var line in item.Lines){DrawLine(line,cell.Style,x,yy,inner,block,rr,item.Column,table.RepeatHeader&&rr==0);yy+=line.Height;}
+                    else foreach(var line in item.Lines){DrawLine(line,cell.Style,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);yy+=line.Height;}
                 }
                 y+=group.Height;
             }
-            Group(groups[0]);
-            for(var g=1;g<groups.Count;g++)
+            void Header(){for(var h=0;h<table.HeaderRows;h++)Group(groups[h]);}
+            Header();
+            for(var g=table.HeaderRows;g<groups.Count;g++)
             {
-                if(y+groups[g].Height>bottom+1e-9){NewPage();if(table.RepeatHeader)Group(groups[0]);}
+                if(y+groups[g].Height>bottom+1e-9){NewPage();Header();}
                 Group(groups[g]);
             }
         }

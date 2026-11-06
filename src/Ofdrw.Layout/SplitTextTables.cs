@@ -49,9 +49,9 @@ public sealed partial class FlowDocument
             var lines=table.Rows.Select((row,r)=>row.Select((cell,c)=>PrepareSplitCell(cell,cellWidths[r][c]-2*table.Padding)).ToArray()).ToArray();
             var prefix=lines.Select(row=>row.Select(cell=>
             {var sums=new double[cell.Count+1];for(var i=0;i<cell.Count;i++){Charge(1);sums[i+1]=sums[i]+cell[i].Height;}return sums;}).ToArray()).ToArray();
-            var heights=prefix.Select(row=>row.Max(c=>c[^1])+2*table.Padding).ToArray();var header=table.RepeatHeader?heights[0]:0;var room=height-header;
+            var heights=prefix.Select(row=>row.Max(c=>c[^1])+2*table.Padding).ToArray();var header=heights.Take(table.HeaderRows).Sum();var room=height-header;
             if(!double.IsFinite(header)||header>height+1e-9)throw new NotSupportedException("Repeated table header exceeds a fresh page.");
-            var first=table.RepeatHeader?1:0;
+            var first=table.HeaderRows;
             for(var row=first;row<lines.Length;row++)foreach(var cell in lines[row])foreach(var line in cell)
             {Charge(1);if(line.Height+2*table.Padding>room+1e-9)throw new NotSupportedException("A complete cell line/image with trailing block spacing plus padding/header cannot fit a fresh page.");}
             double Minimum(int row,int[] at)
@@ -59,7 +59,7 @@ public sealed partial class FlowDocument
             void Paint(int row,int[] at,int[] end,double h,bool continuation,bool more)
             {
                 if(tableFragments.Count>=owner.limits.MaxLines)throw new InvalidDataException("Table fragment limit exceeded.");
-                var top=y;var isHeader=table.RepeatHeader&&row==0;
+                var top=y;var isHeader=row<table.HeaderRows;
                 // Charge generated grid commands before allocating any fragment paths.
                 Charge(16L*(at.Length+3+(isHeader?1:0)));
                 if(isHeader)Rect(owner.page.Left,top,width,h,new(235,240,248));
@@ -75,7 +75,7 @@ public sealed partial class FlowDocument
                 tableFragments.Add(new(pages,block,row,isHeader,continuation,more,new(owner.page.Left,top,width,h)));y+=h;
             }
             void Header()
-            {if(table.RepeatHeader)Paint(0,new int[lines[0].Length],lines[0].Select(c=>c.Count).ToArray(),header,false,false);}
+            {for(var h=0;h<table.HeaderRows;h++)Paint(h,new int[lines[h].Length],lines[h].Select(c=>c.Count).ToArray(),heights[h],false,false);}
             var required=first<lines.Length?(heights[first]<=room+1e-9?heights[first]:Minimum(first,new int[lines[first].Length])):0;
             Ensure(header+required);Header();
             for(var row=first;row<lines.Length;row++)
