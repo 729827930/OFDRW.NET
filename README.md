@@ -1,5 +1,7 @@
 最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
 
+247产品提交`25c7a33e827613c6f4699e379c1ff66106a925f1`；27发布文件同提交/SDK/Linux原字节复现、69Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个本轮关闭目录守卫回收50,790,400 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-247-completion.json)。
+
 247补齐chunky GrayAlpha8 TIFF，明确非关联alpha，贯通中文OFD导入显示/PDF/SVG/旋转合并；4专项、1781全套和23发布检查通过。39libTIFF原始样本+独立公式一致，65CLI/8PDF页/12同后端零差；Pillow16异常+23直接RGBA严格差异保留，探针exit1。非完整TIFF、非全库视觉通过。 [范围](docs/TIFF-GRAY-ALPHA.md) · [证据](docs/verification/increment-247-gray-alpha-tiff.json)
 
 246产品提交 `3d6ec47ccdde6c9168b41c64b68e42e8e9d4fe2b`；27发布文件同提交/SDK/Linux原字节复现、25文件Git回读、6份新旧PDF原字节一致，旧77PDF仍失败。8个关闭临时目录通过守卫回收90,169,344 B，仅/tmp毛释放，持久删除0。 [追加交付记录](docs/verification/increment-246-completion.json)。
