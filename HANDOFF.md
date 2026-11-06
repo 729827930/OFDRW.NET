@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+253验证提交`d074e5b3106c26f7d3a097acea7ae97798ba92ac`；27发布文件同提交/SDK10.0.403/Linux字节复现、35本轮Git文件回读、8份新旧PDF一致，旧77PDF仍失败。8个本轮关闭临时目录守卫回收54,706,176 B，仅/tmp实测释放，持久删除0；纠正8份交接/清单中的过时整形限制，冻结证据不改。 [追加记录](docs/verification/increment-253-completion.json)。
+
 253接通不等计数的完整多源字符簇：Writer/Flow原子换行、原文一次及PDF搜索，支持有界多码到多/较少字形；等计数歧义和非名义定位仍拒绝。1811全套、23发布检查通过；独立5HB/19映射、77CLI/22PDF页/33同后端零差及双提取器原文一次核验通过。旧失败和未验边界保持。 [范围](docs/OVERLAP-CLUSTER-TEXT.md) · [证据](docs/verification/increment-253-overlap-cluster-text.json)
 
 252产品提交`f56c9a5a9d9e4fef1f89b72a3e04a5e39972533b`；27发布文件同提交/SDK10.0.403/Linux字节复现，37Git文件回读及6份新旧PDF一致；旧77PDF仍字节失败。8个本轮关闭目录守卫回收94,949,376 B，仅/tmp实测释放，持久删除0。 [追加记录](docs/verification/increment-252-completion.json)。
