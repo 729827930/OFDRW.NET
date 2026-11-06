@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+248产品提交`d99129e78b55ec03e58d23c283e857f22c6acb8d`；27发布文件同提交/SDK/Linux字节复现、21Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个关闭目录守卫回收51,785,728 B，仅/tmp毛释放。 [追加记录](../verification/increment-248-completion.json)。
+
 248高层API/CLI创建与更新2–32段显式文字批注，独立位置、同样式，保留ID和透明页块；4专项、1785全套、23发布检查通过，独立60CLI/20PDF页/30同后端零差与FontTools字距核对通过。初始资源后缀分类探针错误已记录纠正；旧严格失败及未验边界不变。 [范围](../TEXT-CODE-EDITING.md) · [证据](../verification/increment-248-text-code-editing.json)
 
 247产品提交`25c7a33e827613c6f4699e379c1ff66106a925f1`；27发布文件同提交/SDK/Linux原字节复现、69Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个本轮关闭目录守卫回收50,790,400 B，仅/tmp毛释放。 [追加记录](../verification/increment-247-completion.json)。
