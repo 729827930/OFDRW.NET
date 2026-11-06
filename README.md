@@ -1,5 +1,7 @@
 最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
 
+251产品提交`4b25dabf641f5a94da1d9e7d2c78a4765abb9d0f`；27发布文件同提交/SDK/Linux字节复现、32Git文件回读、6份新旧PDF一致，旧77PDF仍失败；6个关闭目录守卫回收52,523,008 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-251-completion.json)。
+
 251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。最终多字形簇仍拒绝Writer/Flow；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](docs/DECOMPOSITION-CLUSTERS.md) · [证据](docs/verification/increment-251-decomposition-clusters.json)
 
 250产品提交`fab4b8a81099532d9ea1cb7bc5880f1af058360b`；27发布文件同提交/SDK/Linux字节复现、25Git文件回读、6份新旧PDF一致，旧77PDF仍失败；8个关闭目录守卫回收52,682,752 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-250-completion.json)。
