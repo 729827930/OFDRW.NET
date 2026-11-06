@@ -1,5 +1,7 @@
 # 当前能力与明确缺口
 
+253接通不等计数的完整多源字符簇：Writer/Flow原子换行、原文一次及PDF搜索，支持有界多码到多/较少字形；等计数歧义和非名义定位仍拒绝。1811全套、23发布检查通过；独立5HB/19映射、77CLI/22PDF页/33同后端零差及双提取器原文一次核验通过。旧失败和未验边界保持。 [范围](../OVERLAP-CLUSTER-TEXT.md) · [证据](../verification/increment-253-overlap-cluster-text.json)
+
 252产品提交`f56c9a5a9d9e4fef1f89b72a3e04a5e39972533b`；27发布文件同提交/SDK10.0.403/Linux字节复现，37Git文件回读及6份新旧PDF一致；旧77PDF仍字节失败。8个本轮关闭目录守卫回收94,949,376 B，仅/tmp实测释放，持久删除0。 [追加记录](../verification/increment-252-completion.json)。
 
 252补齐单个Unicode标量到2–256名义横向字形的Writer/Flow输出、原文查询和PDF可搜索性，原文只保留一次；一般多字符重叠/非名义定位仍拒绝。6专项、8批量回归、1806全套、23发布检查通过；独立66CLI/20PDF页/30同后端零差与双提取器原文一次核对，旧簇23HB/42零差回归通过。旧严格失败及未验边界保持。 [范围](../EXPANDED-SCALAR-TEXT.md) · [证据](../verification/increment-252-expanded-scalar-text.json)

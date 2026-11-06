@@ -366,7 +366,7 @@ public sealed partial class FixedPageBuilder
             if(cluster.GlyphCount==1)codes.Add(new(source,cursor+firstGlyph.OffsetX*horizontalScale,(y??size)-firstGlyph.OffsetY));
             else
             {
-                if(cluster.GlyphCount>256||source.EnumerateRunes().Count()!=1)throw new NotSupportedException("Multiple-output writer clusters require one complete Unicode scalar.");
+                if(cluster.GlyphCount>256||source.Length>256||source.EnumerateRunes().Count()!=1&&cluster.Utf16Length==cluster.GlyphCount)throw new NotSupportedException("Multiple-output writer clusters require one scalar or an unequal-count whole source range<=256UTF16.");
                 var steps=new List<string>();for(var i=0;i<cluster.GlyphCount;i++){var g=run.Glyphs[cluster.GlyphStart+i];var nominal=document.PositionedFont(font).GetGlyphMetrics(g.GlyphId).AdvanceWidth*(size/document.PositionedFont(font).UnitsPerEm);if(g.OffsetX!=0||g.OffsetY!=0||g.Advance!=nominal)throw new NotSupportedException("Expanded scalar writer requires zero offsets and nominal advances.");if(i+1<cluster.GlyphCount)steps.Add(OfdXml.Number(g.Advance*horizontalScale));}
                 if(cluster.Advance<=0)throw new NotSupportedException("Expanded scalar requires positive advance.");codes.Add(new(source,cursor,y??size,string.Join(' ',steps)));
             }

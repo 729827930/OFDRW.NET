@@ -133,7 +133,7 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
     private (string Font,int Code) RegisterCluster(SfntFont font,PdfPlacedGlyph glyph,double width)
     {
         var key=(font,glyph.Id,glyph.Text,width);if(clusterCodes.TryGetValue(key,out var old))return(old.Group.Name,old.Code);
-        if(!double.IsFinite(width)||width<=0||width>1e9||glyph.Text.EnumerateRunes().Count()!=1)throw new NotSupportedException("Invalid expanded scalar search metrics.");
+        if(!double.IsFinite(width)||width<=0||width>1e9||glyph.Text.Length is<1 or>256)throw new NotSupportedException("Invalid expanded scalar search metrics.");
         if(codes.Count+orientedCodes.Count+readingCodes.Count+clusterCodes.Count>=8192)throw new InvalidDataException("PDF encoded glyph limit exceeded.");
         var group=groups.LastOrDefault(g=>ReferenceEquals(g.Font,font)&&g.Direction==0&&g.Chars.Count<255);if(group==null){if(groups.Count>=MaxFontGroups)throw new InvalidDataException("PDF font-group limit exceeded.");group=new(font,"F"+(groups.Count+1),file.Reserve());groups.Add(group);}
         var body=$"{PdfFile.Number(width)} 0 d0\n";charge(body.Length);var id=file.Stream("",body);group.Chars.Add((id,glyph.Text,width));var code=group.Chars.Count;clusterCodes.Add(key,(group,code));return(group.Name,code);

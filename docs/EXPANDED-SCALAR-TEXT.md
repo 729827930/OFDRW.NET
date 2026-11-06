@@ -1,5 +1,7 @@
 # 单字符多字形：Writer、Flow、源查询与PDF
 
+253更新：[不等计数多源簇输出](OVERLAP-CLUSTER-TEXT.md)已贯通；等计数歧义及非名义定位守卫保持。下文保留原阶段范围。
+
 一个完整Unicode标量（BMP或非BMP）可由一个完整TextCode映射为2–256个字形，保留原文一次。CGTransform的CodePosition/CodeCount仍为UTF16索引；GlyphCount是输出字形数。TextCode必须显式X/Y，DeltaX为每两个输出字形间的字面量间隔；可省略的DeltaY等于零。横向CharDirection/ReadDirection=0，DeltaX必须逐项精确等于该嵌入字体名义字宽×字号×HScale；无猜测或容差。全对象最多1024声明/代码、16384输出字形，原工作、坐标和字形缓存预算保持。无定位、非名义GPOS、非零offset、竖向、多源字符重叠簇仍明确拒绝。
 
 固定Writer根据源簇发出一次原文及完整字形列表，全部验证后才分配图形ID。Flow把整个簇作为不可分割换行单位，合并所有字形的墨迹边界、宽度和实际输出字形计费；超窄行/输出预算不足拒绝。原单输出与一对一批量映射保持旧契约；旧混合多码单字形＋一对一批量的歧义输入仍拒绝。原生、SVG与PDF绘出所有字形。PDF使用已有轮廓外观，另以一次源标量ToUnicode编码及合计名义宽度提供不可见可搜索文字；额外字形不产生假字符或额外文字。不是ActualText或PDF/UA保证。

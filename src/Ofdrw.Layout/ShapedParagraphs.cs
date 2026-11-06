@@ -47,7 +47,7 @@ public sealed partial class FlowDocument
             var glyphs=new List<Glyph>();
             foreach(var cluster in run.Clusters)
             {
-                if(cluster.GlyphCount>1&&text.Substring(cluster.Utf16Start,cluster.Utf16Length).EnumerateRunes().Count()!=1)throw new NotSupportedException("Expanded flow cluster requires one Unicode scalar.");
+                if(cluster.GlyphCount>1&&(cluster.Utf16Length>256||cluster.Utf16Length==cluster.GlyphCount&&text.Substring(cluster.Utf16Start,cluster.Utf16Length).EnumerateRunes().Count()!=1))throw new NotSupportedException("Expanded flow cluster requires one scalar or unequal source/output counts within256UTF16.");
                 double advance=0,min=0,max=0,up=0,down=0;
                 for(var i=0;i<cluster.GlyphCount;i++)
                 {
