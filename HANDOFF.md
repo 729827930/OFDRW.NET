@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+249产品提交`291ea00468440c3196ba763ba7191ddad206dc99`；27发布文件同提交/SDK/Linux字节复现、28Git文件回读、6份新旧PDF一致，旧77PDF仍失败；6个关闭目录守卫回收51,687,424 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-249-completion.json)。
+
 249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。类型2分解、附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](docs/CCMP-SHAPING.md) · [证据](docs/verification/increment-249-ccmp-shaping.json)
 
 248产品提交`d99129e78b55ec03e58d23c283e857f22c6acb8d`；27发布文件同提交/SDK/Linux字节复现、21Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个关闭目录守卫回收51,785,728 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-248-completion.json)。
