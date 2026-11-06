@@ -1,10 +1,12 @@
 # 真实失败与未验证事项
 
-251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。最终多字形簇仍拒绝Writer/Flow；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](../DECOMPOSITION-CLUSTERS.md) · [证据](../verification/increment-251-decomposition-clusters.json)
+当前253：ccmp已实现有界GSUB1/2/4/extension7；Writer/Flow支持单标量及UTF16源长度≠输出字形数的完整多源码簇，均要求名义横向定位。等计数歧义、非名义GPOS/offset、复杂脚本及多源簇逐字符区域坐标仍未支持。[当前边界](../OVERLAP-CLUSTER-TEXT.md)。以下按轮次列出的数字为历史验收记录，不能作为当前功能缺失判断；原始冻结证据不改写。
 
-250多行重复表头API支持0–16前导行，统一整行/正文跨行组/超高文字图文分片，保留原逻辑索引和旧字符串0/1入口字节；6专项、1795全套和23发布检查通过。独立FontTools/四页计划核对40文字行及108网格边界，74CLI/32PDF页/48同后端零差通过。表头RowSpan和ccmp分解仍缺，旧失败及未验边界保持。 [范围](../MULTI-ROW-HEADERS.md) · [证据](../verification/increment-250-multi-row-headers.json)
+251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。251当时Writer/Flow尚拒绝最终多字形簇；该限制已由252单标量及253不等计数多源簇子集部分替代，等计数歧义和非名义定位仍拒绝；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](../DECOMPOSITION-CLUSTERS.md) · [证据](../verification/increment-251-decomposition-clusters.json)
 
-249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。类型2分解、附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](../CCMP-SHAPING.md) · [证据](../verification/increment-249-ccmp-shaping.json)
+250多行重复表头API支持0–16前导行，统一整行/正文跨行组/超高文字图文分片，保留原逻辑索引和旧字符串0/1入口字节；6专项、1795全套和23发布检查通过。独立FontTools/四页计划核对40文字行及108网格边界，74CLI/32PDF页/48同后端零差通过。表头RowSpan仍缺；250阶段的ccmp分解缺口已由251–253部分补齐，旧失败及未验边界保持。 [范围](../MULTI-ROW-HEADERS.md) · [证据](../verification/increment-250-multi-row-headers.json)
+
+249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。249当时类型2分解尚拒绝，现已由251–253覆盖有界子集；附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](../CCMP-SHAPING.md) · [证据](../verification/increment-249-ccmp-shaping.json)
 
 248高层API/CLI创建与更新2–32段显式文字批注，独立位置、同样式，保留ID和透明页块；4专项、1785全套、23发布检查通过，独立60CLI/20PDF页/30同后端零差与FontTools字距核对通过。初始资源后缀分类探针错误已记录纠正；旧严格失败及未验边界不变。 [范围](../TEXT-CODE-EDITING.md) · [证据](../verification/increment-248-text-code-editing.json)
 

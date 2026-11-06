@@ -4,19 +4,19 @@
 
 252产品提交`f56c9a5a9d9e4fef1f89b72a3e04a5e39972533b`；27发布文件同提交/SDK10.0.403/Linux字节复现，37Git文件回读及6份新旧PDF一致；旧77PDF仍字节失败。8个本轮关闭目录守卫回收94,949,376 B，仅/tmp实测释放，持久删除0。 [追加记录](docs/verification/increment-252-completion.json)。
 
-252补齐单个Unicode标量到2–256名义横向字形的Writer/Flow输出、原文查询和PDF可搜索性，原文只保留一次；一般多字符重叠/非名义定位仍拒绝。6专项、8批量回归、1806全套、23发布检查通过；独立66CLI/20PDF页/30同后端零差与双提取器原文一次核对，旧簇23HB/42零差回归通过。旧严格失败及未验边界保持。 [范围](docs/EXPANDED-SCALAR-TEXT.md) · [证据](docs/verification/increment-252-expanded-scalar-text.json)
+252补齐单个Unicode标量到2–256名义横向字形的Writer/Flow输出、原文查询和PDF可搜索性，原文只保留一次；252当时多字符重叠簇仍拒绝，253已支持不等计数子集；等计数歧义及非名义定位仍拒绝。6专项、8批量回归、1806全套、23发布检查通过；独立66CLI/20PDF页/30同后端零差与双提取器原文一次核对，旧簇23HB/42零差回归通过。旧严格失败及未验边界保持。 [范围](docs/EXPANDED-SCALAR-TEXT.md) · [证据](docs/verification/increment-252-expanded-scalar-text.json)
 
 251产品提交`4b25dabf641f5a94da1d9e7d2c78a4765abb9d0f`；27发布文件同提交/SDK/Linux字节复现、32Git文件回读、6份新旧PDF一致，旧77PDF仍失败；6个关闭目录守卫回收52,523,008 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-251-completion.json)。
 
-251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。最终多字形簇仍拒绝Writer/Flow；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](docs/DECOMPOSITION-CLUSTERS.md) · [证据](docs/verification/increment-251-decomposition-clusters.json)
+251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。251当时Writer/Flow尚拒绝最终多字形簇；该限制已由252单标量及253不等计数多源簇子集部分替代，等计数歧义和非名义定位仍拒绝；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](docs/DECOMPOSITION-CLUSTERS.md) · [证据](docs/verification/increment-251-decomposition-clusters.json)
 
 250产品提交`fab4b8a81099532d9ea1cb7bc5880f1af058360b`；27发布文件同提交/SDK/Linux字节复现、25Git文件回读、6份新旧PDF一致，旧77PDF仍失败；8个关闭目录守卫回收52,682,752 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-250-completion.json)。
 
-250多行重复表头API支持0–16前导行，统一整行/正文跨行组/超高文字图文分片，保留原逻辑索引和旧字符串0/1入口字节；6专项、1795全套和23发布检查通过。独立FontTools/四页计划核对40文字行及108网格边界，74CLI/32PDF页/48同后端零差通过。表头RowSpan和ccmp分解仍缺，旧失败及未验边界保持。 [范围](docs/MULTI-ROW-HEADERS.md) · [证据](docs/verification/increment-250-multi-row-headers.json)
+250多行重复表头API支持0–16前导行，统一整行/正文跨行组/超高文字图文分片，保留原逻辑索引和旧字符串0/1入口字节；6专项、1795全套和23发布检查通过。独立FontTools/四页计划核对40文字行及108网格边界，74CLI/32PDF页/48同后端零差通过。表头RowSpan仍缺；250阶段的ccmp分解缺口已由251–253部分补齐，旧失败及未验边界保持。 [范围](docs/MULTI-ROW-HEADERS.md) · [证据](docs/verification/increment-250-multi-row-headers.json)
 
 249产品提交`291ea00468440c3196ba763ba7191ddad206dc99`；27发布文件同提交/SDK/Linux字节复现、28Git文件回读、6份新旧PDF一致，旧77PDF仍失败；6个关闭目录守卫回收51,687,424 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-249-completion.json)。
 
-249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。类型2分解、附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](docs/CCMP-SHAPING.md) · [证据](docs/verification/increment-249-ccmp-shaping.json)
+249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。249当时类型2分解尚拒绝，现已由251–253覆盖有界子集；附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](docs/CCMP-SHAPING.md) · [证据](docs/verification/increment-249-ccmp-shaping.json)
 
 248产品提交`d99129e78b55ec03e58d23c283e857f22c6acb8d`；27发布文件同提交/SDK/Linux字节复现、21Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个关闭目录守卫回收51,785,728 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-248-completion.json)。
 
