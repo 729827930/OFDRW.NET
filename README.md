@@ -1,5 +1,7 @@
 最新243：[按阅读方向替换文字](docs/READING-DIRECTION-REPLACEMENT.md)补齐变长竖排/反向字段编辑；[交接](HANDOFF.md)优先于历史摘要，旧失败保持，完整迁移未完成。
 
+249显式简单整形新增有界ccmp前置阶段（GSUB1/4/extension7），保留原文簇并接入固定文字/段落/表格；4专项、1789全套及23发布检查通过。独立20HarfBuzz/FontTools字形度量、8OFD对象、87CLI/28PDF页/42同后端零差通过。类型2分解、附标/上下文/复杂整形仍拒绝，旧严格失败及未验范围保留。 [范围](docs/CCMP-SHAPING.md) · [证据](docs/verification/increment-249-ccmp-shaping.json)
+
 248产品提交`d99129e78b55ec03e58d23c283e857f22c6acb8d`；27发布文件同提交/SDK/Linux字节复现、21Git文件回读、6份新旧PDF一致，旧77PDF仍失败；7个关闭目录守卫回收51,785,728 B，仅/tmp毛释放。 [追加记录](docs/verification/increment-248-completion.json)。
 
 248高层API/CLI创建与更新2–32段显式文字批注，独立位置、同样式，保留ID和透明页块；4专项、1785全套、23发布检查通过，独立60CLI/20PDF页/30同后端零差与FontTools字距核对通过。初始资源后缀分类探针错误已记录纠正；旧严格失败及未验边界不变。 [范围](docs/TEXT-CODE-EDITING.md) · [证据](docs/verification/increment-248-text-code-editing.json)

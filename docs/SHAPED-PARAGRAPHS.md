@@ -1,5 +1,7 @@
 # 简单整形段落的自动换行与分页
 
+后续249已加入有界ccmp前置阶段，见[真实支持范围](CCMP-SHAPING.md)；旧参考失败与复杂整形限制保留。
+
 表格纯文字与Content文字块现有显式 [ShapingScript](SHAPED-TABLES.md)；以下原段落入口和复杂整形限制不变。
 
 `FlowDocument.AddShapedParagraph(text, style, script: "latn")` 显式把现有纯托管简单水平整形接入段落流。过去只能用固定页面 `AddShapedText` 自行定位；现在按实际 GSUB liga、GPOS single/pair 或已有 legacy kern 结果测量，保留整簇换行，逐行重新整形，避免行末仍带下一行字形的字距调整。默认 `AddParagraph` 不变。

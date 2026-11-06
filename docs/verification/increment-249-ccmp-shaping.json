@@ -1,0 +1,3015 @@
+{
+  "round": 249,
+  "baseCommit": "9919e6c55b70f9a83b35d59455bd0976ec3de4f5",
+  "scope": "Bounded ccmp1/4/extension stage before liga in explicit simple shaping. Not fullccmp/decomposition/complex scripts/Java parity.",
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary-agent source audit plus independent FontTools/HarfBuzz/pypdf/renderer verification; no secondAI review",
+    "files": {
+      "src/Ofdrw.Font/SimpleShaping.cs": "47287630226af7825dce73630d784b8448616f1a8594f33f0194b220dc23ed32",
+      "tests/Ofdrw.Tests/CompositionShapingTests.cs": "f9eaa228716fbbf6f52103817dc6c3904045fa1e2147e2b1e0a5c0b667fb99e3",
+      "tests/reference/generate_composition_fonts.py": "9cca82e34d04bd13044ed3b0c02ba7c46371474046a675ddec2b0239306816db",
+      "scripts/acceptance_ccmp.py": "86470c6aed2d0c3bc90f04d5498204624b2bb9e01d5dd9582efd2621015187fc"
+    },
+    "checks": [
+      "ccmp and liga executed in distinct ordered stages; all selected lookup indices remain sorted/deduplicated within each stage, same script/DFLT selection",
+      "Only existing GSUB1 formats1/2 and4 format1 through optional7 used; selected other types refuse before applying wrong subtable schema; type2 decomposition explicitly tested as refusal",
+      "Substitution glyph bounds, sourceUTF16 cluster retention, no Unicode normalization and plain Latin/Han admission unchanged; target metrics read after both stages",
+      "Feature/coverage/substitution work charged for both stages, default1million and exact caller allowance unchanged; additional feature traversal may raise work usage",
+      "Shared shaping method feeds fixed writer, paragraph and explicit shaped tables; ordinary nominal layout does not call this path; cluster-preserving wrap/line-edge reshape retained",
+      "All20owned-font HB glyph/cluster/advance/offset comparisons and independent FontTools advance metrics exact;8source OFD objects checked against HB origins/maps",
+      "No runtime native dependency, systemfont discovery or silent fallback; no changed frozen assertions or original pixel thresholds"
+    ]
+  },
+  "primarySpec": "https://learn.microsoft.com/en-us/typography/opentype/spec/features_ae#tag-ccmp",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "basis": "Existing .NET simple shaping backend extension; pinned Java font/layout modules rely on Java font facilities, no Java parity claim or runtime dependency",
+    "javaExecuted": false
+  },
+  "fixtures": {
+    "README.md": "dd1ef4ac4130277212b90c704c698511f24303d7b13cf5d502f0c52bd1a606c5",
+    "extension.ttf": "45ba9a413a47b1354dbb7bc01bd18c6a60d44ce77695a3e4b378b1408619b126",
+    "ligature.ttf": "ed6052b6f767eb59fa5226fb31ef402d6c3937a3d4496f24fe2fe19af2097315",
+    "multiple.ttf": "aec50346a78d30651a57ff911b24db39fd01c4720a618c71aff9b4f6e60a32cb",
+    "order.ttf": "04c9d59c63586d9ae3ad9ba874c8459b51e11e6da845292e5bc11345dcf10c0d",
+    "single.ttf": "5481f867402097787e4f88127e160d3a63d399034ee561ca993b2bd81de93c27"
+  },
+  "target": {
+    "name": "Ofdrw.Foundation",
+    "tests": "4",
+    "failures": "0",
+    "time": "0.448953"
+  },
+  "fullSuite": {
+    "name": "Ofdrw.Foundation",
+    "tests": "1789",
+    "failures": "0",
+    "time": "90.032853"
+  },
+  "publish": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "workDirectory": "/tmp/ofdrw-249-acceptance",
+    "checks": [
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "build",
+          "OFDRW.NET.sln",
+          "-c",
+          "Release",
+          "--nologo"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "run",
+          "--project",
+          "tests/Ofdrw.Tests",
+          "-c",
+          "Release",
+          "--no-build",
+          "--",
+          "/tmp/ofdrw-249-acceptance/tests.xml"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "publish",
+          "samples/Ofdrw.Cli",
+          "-c",
+          "Release",
+          "--no-restore",
+          "--self-contained",
+          "false",
+          "-o",
+          "/tmp/ofdrw-249-acceptance/published",
+          "--nologo"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "create",
+          "simple.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "simple.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "create-graphics",
+          "mixed.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "mixed.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "create-measured",
+          "/tmp/ofdrw-249-acceptance/assets/synthetic.ttf",
+          "measured.ofd",
+          "AB中😀"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "measured.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "/tmp/ofdrw-249-acceptance/assets/polygons.ofd",
+          "1",
+          "4",
+          "4",
+          "polygons.png"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "create",
+          "simple.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "The file '/tmp/ofdrw-249-acceptance/clean/simple.ofd' already exists.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "simple.ofd",
+          "1",
+          "4",
+          "4",
+          "unsupported.png"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "convert-pdf",
+          "simple.ofd",
+          "unsupported.pdf"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "malformed.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Missing ZIP end-of-central-directory record.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "render-polygons",
+          "/tmp/ofdrw-249-acceptance/assets/polygons.ofd",
+          "1",
+          "999999999999999999999",
+          "4",
+          "overflow.png"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Value was either too large or too small for an Int32.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "hostile.ofd",
+          "--legacy-namespace"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "deep.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "XML nesting depth limit exceeded.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "create-measured",
+          "oversized.ttf",
+          "oversized.ofd",
+          "A"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Font byte limit exceeded.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "legacy.ofd"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "legacy.ofd",
+          "--legacy-namespace"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "nonpadded.ofd"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      },
+      {
+        "command": [
+          "/tmp/ofdrw-249-acceptance/published/Ofdrw.Cli",
+          "inspect",
+          "nonpadded.ofd",
+          "--strict-dates"
+        ],
+        "exitCode": 1,
+        "expectedExitCode": 1,
+        "stderr": "Unsupported OFD date: 2023-7-12.",
+        "passed": true
+      },
+      {
+        "command": [
+          "/workspace/.toolchains/dotnet/dotnet",
+          "--list-runtimes"
+        ],
+        "exitCode": 0,
+        "expectedExitCode": 0,
+        "stderr": "",
+        "passed": true
+      }
+    ],
+    "windowsTested": false,
+    "sdkEnvironment": {
+      "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+      "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+      "DOTNET_CLI_HOME": "/tmp/ofdrw-dotnet-home",
+      "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+    },
+    "mixedImage": {
+      "dimensions": [
+        2,
+        1
+      ],
+      "chunkCrcs": "passed",
+      "pixelComparison": "passed"
+    },
+    "independentFont": {
+      "glyphIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "advancesMmAtSize10": [
+        6.0,
+        7.0,
+        10.0,
+        9.0
+      ],
+      "embeddedBytesIdentical": true
+    },
+    "polygonImage": {
+      "dimensions": [
+        4,
+        4
+      ],
+      "chunkCrcs": "passed",
+      "pixelComparison": "passed"
+    },
+    "testTools": {
+      "fonttools": "4.61.1",
+      "Pillow": "12.3.0"
+    },
+    "publishedFiles": [
+      "Licenses",
+      "Ofdrw.Cli",
+      "Ofdrw.Cli.deps.json",
+      "Ofdrw.Cli.dll",
+      "Ofdrw.Cli.pdb",
+      "Ofdrw.Cli.runtimeconfig.json",
+      "Ofdrw.Converter.dll",
+      "Ofdrw.Converter.pdb",
+      "Ofdrw.Core.dll",
+      "Ofdrw.Core.pdb",
+      "Ofdrw.Font.dll",
+      "Ofdrw.Font.pdb",
+      "Ofdrw.Graphics.dll",
+      "Ofdrw.Graphics.pdb",
+      "Ofdrw.Imaging.dll",
+      "Ofdrw.Imaging.pdb",
+      "Ofdrw.Layout.dll",
+      "Ofdrw.Layout.pdb",
+      "Ofdrw.Packaging.dll",
+      "Ofdrw.Packaging.pdb",
+      "Ofdrw.Reader.dll",
+      "Ofdrw.Reader.pdb",
+      "Ofdrw.Tool.dll",
+      "Ofdrw.Tool.pdb",
+      "Ofdrw.Writer.dll",
+      "Ofdrw.Writer.pdb"
+    ],
+    "runtime": [
+      "Microsoft.AspNetCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 10.0.14 [/workspace/.toolchains/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "passed": true
+  },
+  "independent": {
+    "passed": true,
+    "calls": [
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/single.ttf",
+          "A",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/single.ttf",
+          "AA",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/single.ttf",
+          "AV",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/single.ttf",
+          "fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/single.ttf",
+          "AA AV fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/order.ttf",
+          "A",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/order.ttf",
+          "AA",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/order.ttf",
+          "AV",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/order.ttf",
+          "fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/order.ttf",
+          "AA AV fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/ligature.ttf",
+          "A",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/ligature.ttf",
+          "AA",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/ligature.ttf",
+          "AV",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/ligature.ttf",
+          "fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/ligature.ttf",
+          "AA AV fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/extension.ttf",
+          "A",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/extension.ttf",
+          "AA",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/extension.ttf",
+          "AV",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/extension.ttf",
+          "fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/extension.ttf",
+          "AA AV fi",
+          "--shape"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "font-probe",
+          "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/Composition/multiple.ttf",
+          "A",
+          "--shape"
+        ],
+        "exit": 1,
+        "expected": 1,
+        "stderr": "Unsupported: Simple ccmp/liga requires single/ligature GSUB; encountered type 2.\n"
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "/tmp/ofdrw-249-reference/source-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "1",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/source-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/source-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "3",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/source-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "/tmp/ofdrw-249-reference/source-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "1",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/source-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/source-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "3",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/source-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/source-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-249-reference/edited.json",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "edit-ofd",
+          "/tmp/ofdrw-249-reference/edited-control.json",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "/tmp/ofdrw-249-reference/control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "/tmp/ofdrw-249-reference/edited-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "1",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/edited-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/edited-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "3",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/edited-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "4",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/edited-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-actual-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "/tmp/ofdrw-249-reference/edited-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "1",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/edited-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/edited-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "3",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/edited-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "4",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/edited-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-249-reference/edited-control-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "/tmp/ofdrw-249-reference/edited.ofd",
+          "/tmp/ofdrw-249-acceptance/assets/composition-shaping/source.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-ofd",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "/tmp/ofdrw-249-reference/edited-control.ofd",
+          "/tmp/ofdrw-249-reference/control.ofd"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "/tmp/ofdrw-249-reference/merged-actual.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "1",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/merged-actual-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-actual-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "3",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/merged-actual-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "4",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-actual-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "5",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-actual-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-5.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "6",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-actual-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "6",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-6.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "7",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-actual-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/actual-merged.ofd",
+          "7",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-actual-7.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "convert-pdf",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "/tmp/ofdrw-249-reference/merged-control.pdf",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "1",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/merged-control-1.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "1",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-1.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "2",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-control-2.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "2",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-2.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "3",
+          "84",
+          "110",
+          "/tmp/ofdrw-249-reference/merged-control-3.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "3",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-3.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "4",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-control-4.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "4",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-4.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "5",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-control-5.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "5",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-5.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "6",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-control-6.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "6",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-6.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "render",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "7",
+          "110",
+          "84",
+          "/tmp/ofdrw-249-reference/merged-control-7.png"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      },
+      {
+        "args": [
+          "export-svg",
+          "/tmp/ofdrw-249-reference/control-merged.ofd",
+          "7",
+          "2",
+          "/tmp/ofdrw-249-reference/merged-control-7.svg",
+          "--flatten-annotations"
+        ],
+        "exit": 0,
+        "expected": 0,
+        "stderr": ""
+      }
+    ],
+    "pairs": [
+      {
+        "label": "source/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "source/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "edited/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/1",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/2",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/3",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/4",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/5",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/6",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7",
+        "backend": "Native",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7",
+        "backend": "RSVG",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      },
+      {
+        "label": "merged/7",
+        "backend": "Cairo",
+        "differentChannels": 0,
+        "maxChannelError": 0,
+        "tolerance": 0
+      }
+    ],
+    "pdfPages": 28,
+    "geometryChecks": 0,
+    "wholeLibraryVisualPassed": false,
+    "harfBuzzVersion": "10.2.0",
+    "shapes": [
+      {
+        "font": "single",
+        "text": "A",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 600
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "single",
+        "text": "AA",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "single",
+        "text": "AV",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 2,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "single",
+        "text": "fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 6,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 6,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "single",
+        "text": "AA AV fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 2,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 3,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 2,
+              "Utf16Start": 4,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 5,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 6,
+              "Utf16Start": 6,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 7,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 4100
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 3,
+            "originX": 1450,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 4,
+            "originX": 2050,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 5,
+            "originX": 2650,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 6,
+            "cluster": 6,
+            "originX": 2900,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 7,
+            "originX": 3500,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "order",
+        "text": "A",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 600
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "order",
+        "text": "AA",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 11,
+              "Utf16Start": 0,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1000
+        },
+        "harfBuzz": [
+          {
+            "glyph": 11,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "order",
+        "text": "AV",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 11,
+              "Utf16Start": 0,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1000
+        },
+        "harfBuzz": [
+          {
+            "glyph": 11,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "order",
+        "text": "fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 6,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 6,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "order",
+        "text": "AA AV fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 11,
+              "Utf16Start": 0,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 2,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 11,
+              "Utf16Start": 3,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 5,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 6,
+              "Utf16Start": 6,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 7,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 3700
+        },
+        "harfBuzz": [
+          {
+            "glyph": 11,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1000,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 3,
+            "originX": 1250,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 5,
+            "originX": 2250,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 6,
+            "cluster": 6,
+            "originX": 2500,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 7,
+            "originX": 3100,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "ligature",
+        "text": "A",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 2,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 600
+        },
+        "harfBuzz": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "ligature",
+        "text": "AA",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 2,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 2,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "ligature",
+        "text": "AV",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 2,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "ligature",
+        "text": "fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 11,
+              "Utf16Start": 0,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1000
+        },
+        "harfBuzz": [
+          {
+            "glyph": 11,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "ligature",
+        "text": "AA AV fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 2,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 2,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 2,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 2,
+              "Utf16Start": 3,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 4,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 5,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 11,
+              "Utf16Start": 6,
+              "Utf16Length": 2,
+              "Advance": 1000,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 3900
+        },
+        "harfBuzz": [
+          {
+            "glyph": 2,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 2,
+            "cluster": 3,
+            "originX": 1450,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 4,
+            "originX": 2050,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 5,
+            "originX": 2650,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 11,
+            "cluster": 6,
+            "originX": 2900,
+            "originY": 0,
+            "advanceX": 1000,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "extension",
+        "text": "A",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 600
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "extension",
+        "text": "AA",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "extension",
+        "text": "AV",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "extension",
+        "text": "fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 6,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 1200
+        },
+        "harfBuzz": [
+          {
+            "glyph": 6,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      },
+      {
+        "font": "extension",
+        "text": "AA AV fi",
+        "product": {
+          "Glyphs": [
+            {
+              "GlyphId": 3,
+              "Utf16Start": 0,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 1,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 2,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 3,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 3,
+              "Utf16Start": 4,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 1,
+              "Utf16Start": 5,
+              "Utf16Length": 1,
+              "Advance": 250,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 6,
+              "Utf16Start": 6,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            },
+            {
+              "GlyphId": 7,
+              "Utf16Start": 7,
+              "Utf16Length": 1,
+              "Advance": 600,
+              "OffsetX": 0,
+              "OffsetY": 0
+            }
+          ],
+          "Advance": 4100
+        },
+        "harfBuzz": [
+          {
+            "glyph": 3,
+            "cluster": 0,
+            "originX": 0,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 1,
+            "originX": 600,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 2,
+            "originX": 1200,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 3,
+            "originX": 1450,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 3,
+            "cluster": 4,
+            "originX": 2050,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 1,
+            "cluster": 5,
+            "originX": 2650,
+            "originY": 0,
+            "advanceX": 250,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 6,
+            "cluster": 6,
+            "originX": 2900,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "glyph": 7,
+            "cluster": 7,
+            "originX": 3500,
+            "originY": 0,
+            "advanceX": 600,
+            "advanceY": 0,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ],
+        "fontToolsMetricsExact": true
+      }
+    ],
+    "textObjects": 8,
+    "scope": "Owned fonts simple ccmp1/4/extensions, stage order, exact HB glyph/cluster/advance and FontTools metrics; independent HB source glyph/origin controls. Not all ccmp or complex shaping. Existing failures inherited."
+  },
+  "inherited": "All prior HBkern4,LittleCMS,reference decode,Cairo/Splash/default244six visuals,old77PDF-byte failures retained; unrelated independent probes inherited. Source/HB tests here do not clear other fonts/versions.",
+  "notVerified": "Cross-platform/cold-start/HTML/Actions/GUI/PDFUA/broadinterop; NOT_VERIFIED is not signature verification",
+  "wholeLibraryVisualPassed": false,
+  "notImplemented": "ccmp multiple/decomposition/marks/contextual/locl/complex scripts"
+}

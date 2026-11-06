@@ -8,9 +8,9 @@ public sealed record ShapedRun(IReadOnlyList<ShapedGlyph> Glyphs, double Advance
 
 public sealed partial class SfntFont
 {
-    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap including declared variation sequences, optional GSUB liga and GPOS kern single/pair positioning,
+    /// <summary>Explicit horizontal Latin/Han subset: Unicode cmap including declared variation sequences, GSUB ccmp then liga and GPOS kern single/pair positioning,
     /// or TrueType version-zero horizontal format-zero kern when GPOS is absent.
-    /// No normalization, ccmp/locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
+    /// No Unicode normalization, locl, marks, BiDi, contextual shaping or font fallback. Clusters use UTF-16 indices.</summary>
     public ShapedRun ShapeSimpleHorizontal(string text, double size, string script = "latn")
         =>ShapeSimpleHorizontal(text,size,script,1000000,out _);
 
@@ -46,7 +46,8 @@ public sealed partial class SfntFont
         }
         var initialBudget=1000000-maxLayoutWork;var budget = initialBudget;
         if (tables.TryGetValue("GSUB", out var gsub))
-            foreach (var lookup in FeatureLookups(gsub, script, "liga", ref budget))
+            foreach(var feature in new[]{"ccmp","liga"})
+            foreach (var lookup in FeatureLookups(gsub, script, feature, ref budget))
                 for (var i = 0; i < glyphs.Count; i++) ApplySubstitution(gsub, lookup, glyphs, i, ref budget);
         for (var i = 0; i < glyphs.Count; i++) glyphs[i] = glyphs[i] with { Advance = GetGlyphMetrics(glyphs[i].GlyphId).AdvanceWidth };
         if (tables.TryGetValue("GPOS", out var gpos))
@@ -125,6 +126,7 @@ public sealed partial class SfntFont
         foreach(var(type,sub)in Subtables(t,lookup,7))
         {
             if(++budget>1000000)throw new InvalidDataException("Shaping work limit exceeded.");
+            if(type is not(1 or 4))throw new NotSupportedException($"Simple ccmp/liga requires single/ligature GSUB; encountered type {type}.");
             var format=Word(t,sub); var coverage=Coverage(t,sub+Word(t,sub+2),g[index].GlyphId,ref budget); if(coverage<0)continue;
             if(type==1)
             {
@@ -134,7 +136,7 @@ public sealed partial class SfntFont
                 else throw new NotSupportedException("Unsupported single substitution format.");
                 if(id>=GlyphCount)throw new InvalidDataException("Substitution glyph exceeds maxp."); g[index]=g[index] with {GlyphId=(ushort)id}; return;
             }
-            if(type!=4 || format!=1)throw new NotSupportedException($"Simple liga requires single/ligature GSUB; encountered type {type}.");
+            if(type!=4 || format!=1)throw new NotSupportedException($"Simple ccmp/liga requires single/ligature GSUB; encountered type {type}.");
             var sets=Word(t,sub+4); if(coverage>=sets)throw new InvalidDataException("Ligature coverage exceeds set count."); At(t,sub+6,sets*2); var set=sub+Word(t,sub+6+coverage*2); var count2=Word(t,set); At(t,set+2,count2*2);
             for(var j=0;j<count2;j++)
             {
