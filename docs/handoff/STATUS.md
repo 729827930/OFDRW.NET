@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+277验证提交`22d70cb7115f190f9158fdfb6d93031941e87cfc`；3+10专项、全套1909/0、publish 27文件两增量一致、独立acceptance（CFF 118608等长、752未用填充、A/B不变、文本/PNG一致、CLI一致）与常规acceptance 23项通过；CFF样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-277-cff-subset.json) · [追加记录](../verification/increment-277-completion.json)
+
+277新增CFF等长CharStrings清空：包重写对CFF改用cull，未用endchar等长填充、used逐字节保留；CFF2/raw CFF/TTC/重编号拒绝。 [边界](../FONT-SUBSET-PACKAGE.md)
 276验证提交`f78e70834719aa68a392e8032f1610ddd6ed8760`；8+9专项、全套1905/0、publish 27文件两增量一致、独立acceptance（mixed仅改TTF、CFF不变、1替换1跳过、文本/PNG一致、CLI一致）与常规acceptance 23项通过；mixed样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-276-font-subset-mixed-skip.json) · [追加记录](../verification/increment-276-completion.json)
 
 276新增混合文档显式跳过不支持字体（opt-in）：默认仍严格拒绝；不是CFF子集支持。 [边界](../FONT-SUBSET-PACKAGE.md)

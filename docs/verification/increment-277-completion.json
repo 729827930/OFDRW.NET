@@ -1,0 +1,18 @@
+{
+  "round": 277,
+  "checkedUTC": "2026-11-08T17:13:39.201748+00:00",
+  "implementationCommit": "22d70cb7115f190f9158fdfb6d93031941e87cfc",
+  "baseCommit": "fd46dc46c106331d6ee237826e27fda6ff47625f",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Same-length CFF charstring cull first stage: parse CFF INDEX/Top DICT/CharStrings; unused glyphs become endchar(0x0E)+zero padding with unchanged length, used charstrings stay byte-exact, glyph IDs/offsets/CFF length unchanged; sfnt checksums and head adjustment rewritten; package subsetting now culls CFF instead of refusing (renumber/prune still refused for CFF). CFF2/raw CFF/TTC/malformed/out-of-range refuse.",
+  "verificationJson": {"path": "docs/verification/increment-277-cff-subset.json", "sha256": "97998a3e5326d87a2269e04d7d280f9cfd82ccb2aff0f4c5addf3648abd07041"},
+  "tests": {"classes": [{"path": "tests/Ofdrw.Tests/CffSubsetterTests.cs", "cases": 3, "failures": 0}, {"path": "tests/Ofdrw.Tests/OfdFontSubsetTests.cs", "cases": 10, "failures": 0}], "fullSuite": {"tests": 1909, "failures": 0, "time": "55.36", "resultXmlSha256": "95849053d34f5644f87bef2fb52ee2c036f009311d7da6940504cfbd35378819", "logSha256": "243d955f9ea52d117f8dafdbd4c26e22eb8f405684debabde8e222998f3b5be1"}},
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "packageAcceptance": {"passed": true, "reportSha256": "8c8633b8fcfefb3783f8a4a155551d5025ba9ff59d22ba97c9d09917b8e69f08", "checks": "CFF payload 118608 bytes unchanged; 752 unused charstrings endchar-padded; used A/B charstrings byte-identical; CLI subset-fonts output equals committed sample; export-text and 240x160 pixels equal; mixed prune+skip behavior retained; prior checks pass", "script": "scripts/acceptance_font_subset_package.py"},
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "863479e123943bd6bf485b9d58fe877eaaa1800ab4bfe9a95c85e1a48437631f"},
+  "samples": {"originalCffOfdSha256": "098929d1e4f5ff32aae9625ee5a010ed543cd4a3ac69ca112d5aead885b49ed4", "subsetCffOfdSha256": "a7314a358e3a0dc44643d24cefa4f74228e2fb2d689ca5f2fa0d4c52f3bca17d", "reportCffSha256": "a91b9acc42fa2e027dbac8b8595d9f0354696d8604d903eeaff73397d86fe8f6"},
+  "handoff": {"passed": true, "verifiedLinks": 576, "requiredTrackedFiles": 118, "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5}, "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358}, "inventory": "Status counts unchanged; CFF culling is same-length only. CFF2, CFF renumbering/subroutinization, variable fonts, PDF input and encryption remain unsupported.", "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-PACKAGE.md", "samples/documents/font-subset-package/README.md", "scripts/verify_handoff.py"]},
+  "limitations": ["Same-length culling does not shrink font payload bytes; package size benefit comes from zip compression of endchar padding.", "Only standalone OTTO CFF v1; CFF2/raw CFF/TTC/malformed refuse. Used charstrings are preserved byte-exactly but not semantically revalidated.", "Rewriting CFF offsets/renumbering and subroutinization are out of scope; not a PDF/A or OFD-A font-compliance conclusion.", "Earlier frozen failures and Linux-only renderers remain unverified; independent verification used Python/FontTools/Pillow and published CLI, not a second AI review."],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "note": "Follow-up record commit after implementation commit 22d70cb7115f190f9158fdfb6d93031941e87cfc"
+}
