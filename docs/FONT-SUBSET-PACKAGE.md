@@ -56,3 +56,9 @@ OfdFontSubsetResult OfdFontSubsetter.Build(OfdReader reader, int documentIndex =
 - 当被引用字体载荷为 TTC/OTC（`ttcf`）时，先用既有 `SfntFontCollection` 解析并 `ExtractFace(FaceIndex)` 得到独立 sfnt，再走 `TtfSubsetter`；包内将该部件替换为子集后的独立字体（资源声明/路径/ID 不变）。
 - 报告中的集合字体必须已有解析出的 face index，否则拒绝；CFF 集合解包后仍由 TrueType writer 拒绝；未匹配 face/损坏/超限显式拒绝。
 - 新增自有合成 `tests/Ofdrw.Tests/Fixtures/TrueTypeCollection/collection.ttc` 与 `original-collection.ofd`/`subset-collection.ofd`；独立验收：外层字体从 TTC（880 字节）变为独立 compact sfnt（772 字节、glyph 3），文本/240×160 PNG 与原始一致。
+
+## 277 追加：CFF 等长 CharStrings 清空
+
+- 新增 `CffSubsetter.Cull(font, usedGlyphs)`：仅接受独立 OTTO sfnt；解析 CFF header/INDEX/Top DICT 定位 CharStrings；未使用字形的 charstring 以**等长** `endchar`(0x0E)+0 padding 替换，已用字形逐字节保留，glyph ID/全部偏移/CFF 表长不变；重写 sfnt 表校验和与 head.checkSumAdjustment。
+- `OfdFontSubsetter` 对 CFF 字体改用 cull（重编号/cmap 裁剪选项对 CFF 显式拒绝）；包内替换同长度 CFF 载荷（zip 后 118608→约31KB 的实际包大小来自 deflate，不宣称字体字节变短）。
+- CFF2/raw CFF/TTC 载荷/损坏 INDEX/DICT/越界 glyph 拒绝；样例 `original-cff.ofd`/`subset-cff.ofd`；独立验收：752 个未用 charstring 被 endchar 填充、used A/B 逐字节不变、文本/240×160 PNG 一致。

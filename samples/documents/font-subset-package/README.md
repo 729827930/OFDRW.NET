@@ -11,6 +11,7 @@
 | `subset-compact.ofd` | 进一步 glyph 重编号（`--compact-glyphs`）：保留 glyph 紧凑为 3 个、cmap 重映射、hmtx/post 重写；`report-compact.json` 为其摘要 |
 | `original-composite.ofd` / `subset-composite.ofd` | 合成复合字形 fixture 的原始/闭包紧凑子集（组件引用重写）；`report-composite.json` 为摘要 |
 | `original-collection.ofd` / `subset-collection.ofd` | 合成单面 TTC 载荷的原始/提取 face 后紧凑子集；`report-collection.json` 为摘要 |
+| `original-cff.ofd` / `subset-cff.ofd` | CFF/OTF 等长 CharStrings 清空子集（未用 endchar 填充、used 不变）；`report-cff.json` 为摘要 |
 
 ## 独立核验
 

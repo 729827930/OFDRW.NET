@@ -282,11 +282,57 @@ try:
         if moi.tobytes() != mi.tobytes():
             raise AssertionError("Mixed rendered pixels changed")
     mixed_generated = clean / "mixed-generated.ofd"
-    run([executable, "subset-fonts", mixed_original, mixed_generated, "--skip-unsupported-fonts"])
+    run([executable, "subset-fonts", mixed_original, mixed_generated, "--prune-cmap", "--skip-unsupported-fonts"])
     with zipfile.ZipFile(mixed_generated) as mg, zipfile.ZipFile(mixed_subset) as ms2:
         if mg.testzip() is not None or any(mg.read(n) != ms2.read(n) for n in mg.namelist()):
             raise AssertionError("CLI mixed skip output differs from committed sample")
     report["mixed"] = {"changed": mixed_changed, "skipped": cff_parts}
+
+    # CFF same-length cull: used charstrings stay identical, unused ones become endchar padding.
+    cff_original = samples / "original-cff.ofd"
+    cff_subset = samples / "subset-cff.ofd"
+    with zipfile.ZipFile(cff_original) as cfo, zipfile.ZipFile(cff_subset) as cfs:
+        if cfo.testzip() is not None or cfs.testzip() is not None:
+            raise AssertionError("CFF ZIP CRC failure")
+        cff_changed = [n for n in cfo.namelist() if cfo.read(n) != cfs.read(n)]
+        cff_parts = [n for n in cff_changed if n.lower().endswith((".otf", ".ttf"))]
+        if len(cff_parts) != 1 or len(cff_changed) != 1:
+            raise AssertionError("CFF package changed unexpected parts")
+        cff_original_font = cfo.read(cff_parts[0])
+        cff_font = cfs.read(cff_parts[0])
+    if len(cff_font) != len(cff_original_font):
+        raise AssertionError("CFF cull changed the font payload length")
+    cff_before = TTFont(__import__("io").BytesIO(cff_original_font), lazy=False)
+    cff_after = TTFont(__import__("io").BytesIO(cff_font), lazy=False)
+    if cff_before.getGlyphOrder() != cff_after.getGlyphOrder():
+        raise AssertionError("CFF glyph order changed")
+    before_cs = cff_before["CFF "].cff[0].CharStrings
+    after_cs = cff_after["CFF "].cff[0].CharStrings
+    order = cff_before.getGlyphOrder()
+    cmap = cff_before.getBestCmap()
+    used_names = {cmap[ord("A")], cmap[ord("B")]}
+    for glyph in used_names:
+        if before_cs[glyph].bytecode != after_cs[glyph].bytecode:
+            raise AssertionError(f"Used CFF charstring changed: {glyph}")
+    changed_cs = [name for name in order if name not in used_names and before_cs[name].bytecode != after_cs[name].bytecode]
+    if not changed_cs or not all(after_cs[name].bytecode.startswith(b"\x0e") for name in changed_cs):
+        raise AssertionError("Unused CFF charstrings were not endchar-padded")
+    cff_before.close(); cff_after.close()
+    run([executable, "export-text", cff_original, clean / "cff-original.txt"])
+    run([executable, "export-text", cff_subset, clean / "cff.txt"])
+    if (clean / "cff.txt").read_bytes() != (clean / "cff-original.txt").read_bytes():
+        raise AssertionError("CFF exported text changed")
+    run([executable, "render", cff_original, 1, 240, 160, clean / "cff-original.png"])
+    run([executable, "render", cff_subset, 1, 240, 160, clean / "cff.png"])
+    with Image.open(clean / "cff-original.png") as co, Image.open(clean / "cff.png") as ci2:
+        if co.tobytes() != ci2.tobytes():
+            raise AssertionError("CFF rendered pixels changed")
+    cff_generated = clean / "cff-generated.ofd"
+    run([executable, "subset-fonts", cff_original, cff_generated])
+    with zipfile.ZipFile(cff_generated) as cg4, zipfile.ZipFile(cff_subset) as cfs2:
+        if cg4.testzip() is not None or any(cg4.read(n) != cfs2.read(n) for n in cg4.namelist()):
+            raise AssertionError("CLI CFF cull output differs from committed sample")
+    report["cff"] = {"originalBytes": len(cff_original_font), "subsetBytes": len(cff_font), "changedGlyphs": len(changed_cs)}
 
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])

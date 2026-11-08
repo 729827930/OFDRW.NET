@@ -19,6 +19,7 @@ internal static class OfdFontSubsetTests
         ("Composite glyph package keeps closure text and pixels",CompositePackage),
         ("Collection face is extracted before subsetting and keeps output",CollectionPackage),
         ("Unsupported fonts can be skipped explicitly while supported ones subset",MixedUnsupported),
+        ("CFF package culls unused glyphs with unchanged page output",CffPackage),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -62,7 +63,7 @@ internal static class OfdFontSubsetTests
     }
     static void Refusals()
     {
-        using var cff=Open(Package(Cff(),"AV"));Refuse(()=>OfdFontSubsetter.Build(cff));
+        using var cff=Open(Package(Cff(),"AV"));Refuse(()=>OfdFontSubsetter.Build(cff,limits:new(TtfOptions:new(RenumberGlyphs:true))));
         var d=new FixedDocumentBuilder(new("ofd-font-subset271-limits",CreationDate:Date),new(0,0,100,60));
         var a=d.AddEmbeddedFont("one",Ttf());var b=d.AddEmbeddedFont("two",Ttf());var page=d.AddPage();page.AddText("AV",new(2,2,40,20),a,4,y:2);page.AddText("AV",new(50,2,40,20),b,4,y:2);
         using var two=Open(d.BuildPackage());Refuse(()=>OfdFontSubsetter.Build(two,limits:new(MaxFonts:1)));
@@ -113,12 +114,20 @@ internal static class OfdFontSubsetTests
     }
     static void MixedUnsupported()
     {
-        using var reader=Open(MixedPackage());Refuse(()=>OfdFontSubsetter.Build(reader));
-        var result=OfdFontSubsetter.Build(reader,limits:new(SkipUnsupportedFonts:true));Eq(1,result.ReplacedFonts);Eq(1,result.SkippedFonts);
+        using var reader=Open(MixedPackage());Refuse(()=>OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(PruneCmap:true))));
+        var result=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(PruneCmap:true),SkipUnsupportedFonts:true));Eq(1,result.ReplacedFonts);Eq(1,result.SkippedFonts);
         var skipped=result.Parts.Single(p=>!p.Replaced);Yes(skipped.SkipReason is not null);
         using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
         foreach(var part in reader.Parts){var changed=reader.ReadPart(part).SequenceEqual(after.ReadPart(part))==false;if(changed)Eq(result.Parts.Single(p=>p.Replaced).PartPath,part);}
+    }
+    static void CffPackage()
+    {
+        using var reader=Open(Package(Cff(),"AB"));var report=reader.ReadFontSubsetReport();Yes(report.Fonts.Single().IsCff);
+        var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);Eq(0,result.SkippedFonts);
+        using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+        var part=result.Parts.Single();Eq(part.OriginalBytes,part.NewBytes);Eq(true,part.Replaced);
     }
     static void Samples()
     {
@@ -134,8 +143,10 @@ internal static class OfdFontSubsetTests
         var compact=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
         compact.Package.Write(Path.Combine(folder,"subset-compact.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report-compact.json"),JsonSerializer.Serialize(new{compact.DocumentIndex,compact.ReplacedFonts,compact.SkippedFonts,compact.OriginalFontBytes,compact.SubsetFontBytes,compact.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var cffPackage=Package(Cff(),"AB");cffPackage.Write(Path.Combine(folder,"original-cff.ofd"),true);
+        using(var cffReader=Open(cffPackage)){var cffResult=OfdFontSubsetter.Build(cffReader);cffResult.Package.Write(Path.Combine(folder,"subset-cff.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-cff.json"),JsonSerializer.Serialize(new{cffResult.DocumentIndex,cffResult.ReplacedFonts,cffResult.SkippedFonts,cffResult.OriginalFontBytes,cffResult.SubsetFontBytes,cffResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var mixedPackage=MixedPackage();mixedPackage.Write(Path.Combine(folder,"original-mixed.ofd"),true);
-        using(var mixedReader=Open(mixedPackage)){var mixedResult=OfdFontSubsetter.Build(mixedReader,limits:new(SkipUnsupportedFonts:true));mixedResult.Package.Write(Path.Combine(folder,"subset-mixed.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-mixed.json"),JsonSerializer.Serialize(new{mixedResult.DocumentIndex,mixedResult.ReplacedFonts,mixedResult.SkippedFonts,mixedResult.OriginalFontBytes,mixedResult.SubsetFontBytes,mixedResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
+        using(var mixedReader=Open(mixedPackage)){var mixedResult=OfdFontSubsetter.Build(mixedReader,limits:new(TtfOptions:new(PruneCmap:true),SkipUnsupportedFonts:true));mixedResult.Package.Write(Path.Combine(folder,"subset-mixed.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-mixed.json"),JsonSerializer.Serialize(new{mixedResult.DocumentIndex,mixedResult.ReplacedFonts,mixedResult.SkippedFonts,mixedResult.OriginalFontBytes,mixedResult.SubsetFontBytes,mixedResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var ttcPackage=CollectionPackageBuilder();ttcPackage.Write(Path.Combine(folder,"original-collection.ofd"),true);
         using(var ttcReader=Open(ttcPackage)){var ttcResult=OfdFontSubsetter.Build(ttcReader,limits:new(TtfOptions:new(RenumberGlyphs:true)));ttcResult.Package.Write(Path.Combine(folder,"subset-collection.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-collection.json"),JsonSerializer.Serialize(new{ttcResult.DocumentIndex,ttcResult.ReplacedFonts,ttcResult.SkippedFonts,ttcResult.OriginalFontBytes,ttcResult.SubsetFontBytes,ttcResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var compositePackage=Package(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/TrueTypeComposite/composite.ttf")),"B");
