@@ -37,7 +37,7 @@ public sealed record FlowTableCell(string Text,TableTextStyle? Style=null,FlowVe
     /// every table column exactly once. No placeholder cells.</summary>
     public int ColumnSpan {get;init;}=1;
     /// <summary>Consecutive logical rows occupied,1..16. Covered cells are omitted in subsequent
-    /// rows. Connected spanning rows stay together on one page; a repeated header cannot span.</summary>
+    /// rows. Connected spanning rows stay together on one page; a repeated header cell may span only within its header band.</summary>
     public int RowSpan {get;init;}=1;
     /// <summary>Image-only cell: Text must be empty; horizontal placement belongs to Image.
     /// The existing constructor/deconstruction remains unchanged.</summary>
@@ -142,7 +142,7 @@ public sealed partial class FlowDocument
     }
     public FlowDocument AddTable(IReadOnlyList<IReadOnlyList<string>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddTableCore(rows,columnWeights,style,padding,repeatHeader,(text,defaults)=>(new(text,defaults,FlowVerticalAlignment.Top,0),null,null));
-    /// <summary>Explicit0..16 leading header rows repeated together on each table page. Header cells cannot RowSpan.</summary>
+    /// <summary>Explicit0..16 leading header rows repeated together on each table page. Header cells may RowSpan only within the header band.</summary>
     public FlowDocument AddTableWithHeaders(IReadOnlyList<IReadOnlyList<string>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,int headerRows,double padding=1.5)
         =>AddTableCore(rows,columnWeights,style,padding,headerRows>0,(text,defaults)=>(new(text,defaults,FlowVerticalAlignment.Top,0),null,null),headerRows:headerRows);
     /// <summary>Same leading header band with styled/content cells and explicit whole/split row policy.</summary>
@@ -151,11 +151,11 @@ public sealed partial class FlowDocument
     /// <summary>Automatically wrapped plain cells with independent explicit styles and vertical
     /// placement of measured line boxes. Unsplittable rows and repeated headers use existing budgets.
     /// Explicit Content may stack paragraphs/images; ColumnSpan combines adjacent logical columns.
-    /// RowSpan connects unsplit row groups. No inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
+    /// RowSpan connects unsplit row groups; header-band vertical merges stay inside the repeated header. No inline image/text mixture, synthesized weight, row clipping or fixed-height truncation.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,TableRowFlow.Whole);
     /// <summary>Opt-in oversized row splitting: text mode accepts plain/rich cells; content mode also
-    /// accepts block streams and atomic images. No RowSpan or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
+    /// accepts block streams and atomic images. No RowSpan (including header merges) or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
     /// cell alignment locally; short rows stay whole. Not the pinned Java Div splitting behavior.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,TableRowFlow rowFlow)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,rowFlow);
@@ -200,7 +200,7 @@ public sealed partial class FlowDocument
                 if(rowFlow==TableRowFlow.SplitOversizedContent&&(cell.RowSpan!=1||cell.MinimumHeight!=0))throw new NotSupportedException("Split content tables refuse RowSpan and nonzero MinimumHeight.");
                 while(covered<columnWeights.Count&&occupied[i,covered])covered++;
                 if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered||cell.RowSpan<1||cell.RowSpan>rows.Count-i)throw new ArgumentException("Table spans exceed their logical grid.");
-                if(i<headers&&cell.RowSpan!=1)throw new NotSupportedException("A repeated table header cannot span body rows.");
+                if(i<headers&&i+cell.RowSpan>headers)throw new NotSupportedException("A repeated table header cell RowSpan must stay within the leading header band; crossing into body rows is unsupported.");
                 starts[i][j]=covered;
                 for(var rr=i;rr<i+cell.RowSpan;rr++)for(var cc=covered;cc<covered+cell.ColumnSpan;cc++)
                 {if(occupied[rr,cc])throw new ArgumentException("Table span overlaps another cell.");occupied[rr,cc]=true;}

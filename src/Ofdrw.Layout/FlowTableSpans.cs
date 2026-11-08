@@ -52,17 +52,20 @@ public sealed partial class FlowDocument
             }
             var header=heights.Take(table.HeaderRows).Sum();
             if(header>height+1e-9)throw new NotSupportedException("Repeated header band exceeds a fresh page.");
+            // Header-band RowSpan merges header rows into one group, so the repeated band is the first groups whose start is still a header row.
+            var headerGroups=0;while(headerGroups<groups.Count&&groups[headerGroups].Start<table.HeaderRows){Charge(1);headerGroups++;}
+            if(table.HeaderRows>0&&headerGroups==0)throw new InvalidDataException("Repeated header band has no row group.");
             foreach(var group in groups)
                 if(!double.IsFinite(group.Height)||group.Height+(table.RepeatHeader&&group.Start>=table.HeaderRows?header:0)>height+1e-9)
                     throw new NotSupportedException("Flow table header plus connected spanning rows exceeds a fresh page; no row splitting or clipping.");
-            var requiredFirst=header+(table.HeaderRows<groups.Count?groups[table.HeaderRows].Height:0);Ensure(requiredFirst);
+            var requiredFirst=header+(headerGroups<groups.Count?groups[headerGroups].Height:0);Ensure(requiredFirst);
             // Index each origin once: scanning all cells per group would amplify a long table.
             var byRow=cells.GroupBy(item=>item.Row).ToDictionary(g=>g.Key,g=>g.ToArray());
             void Group((int Start,int End,double Height) group)
             {
                 var tops=new double[group.End-group.Start+1];tops[0]=y;
                 for(var rr=group.Start;rr<group.End;rr++){Charge(1);tops[rr-group.Start+1]=tops[rr-group.Start]+heights[rr];}
-                if(group.Start<table.HeaderRows)Rect(owner.page.Left,y,width,heights[group.Start],new(235,240,248));
+                if(group.Start<table.HeaderRows)Rect(owner.page.Left,y,width,group.Height,new(235,240,248));
                 // Every origin paints only its perimeter; no horizontal rule crosses a spanning cell.
                 for(var rr=group.Start;rr<group.End;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
                 {
@@ -89,9 +92,9 @@ public sealed partial class FlowDocument
                 }
                 y+=group.Height;
             }
-            void Header(){for(var h=0;h<table.HeaderRows;h++)Group(groups[h]);}
+            void Header(){for(var h=0;h<headerGroups;h++)Group(groups[h]);}
             Header();
-            for(var g=table.HeaderRows;g<groups.Count;g++)
+            for(var g=headerGroups;g<groups.Count;g++)
             {
                 if(y+groups[g].Height>bottom+1e-9){NewPage();Header();}
                 Group(groups[g]);

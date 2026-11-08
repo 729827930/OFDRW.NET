@@ -1,0 +1,94 @@
+{
+  "round": 258,
+  "baseCommit": "e35679d0cdf683b9bdb0c5339d116838a4d09cbf",
+  "scope": "Header-band RowSpan for multi-row repeated tables: a leading header cell may merge vertically only inside the header band; merged header groups are drawn once per page, content/MinimumHeight/ColumnSpan/rich/image combinations are bounded, crossing into body rows or split modes still refuse. Body RowSpan and all existing output remain unchanged; no split-mode body RowSpan or full Java table parity.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-layout/src/main/java/org/ofdrw/layout/element/Div.java",
+      "ofdrw-layout/src/main/java/org/ofdrw/layout/element/canvas/Cell.java"
+    ],
+    "basis": "The pinned Java layout provides the table/cell model reference only; this port implements an explicit bounded .NET table adapter for fixed OFD pages. Full Java Div/Table pagination, arbitrary nesting and split-mode RowSpan are not claimed.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python OFD XML/PDF/SVG/PNG acceptance and the pinned project acceptance script; no second AI review",
+    "files": {
+      "src/Ofdrw.Layout/FlowDocument.cs": "06e4e2126ba3f4493e5fa831ae440a12f62b4b05373a60acd8d400fbfbdb9b2e",
+      "src/Ofdrw.Layout/FlowTableSpans.cs": "c9811efbed1284d83adc1b82a9db501c7cec5d8c64a8b1e3206b57db518a9256",
+      "tests/Ofdrw.Tests/HeaderRowSpanTests.cs": "282493cc660be3de0661a04ca416e05681a04fe2812a5a5494a82e20b14a0edf",
+      "tests/Ofdrw.Tests/MultiHeaderTableTests.cs": "5f296c1cbd9214137417e188a9e80a604576123b05514309500b25eb3e98443f",
+      "tests/Ofdrw.Tests/Program.cs": "e196d87685ac50e7a98a72caa158efab6a7fe7a1074744822c9140d1c118c47f",
+      "scripts/acceptance_header_rowspan.py": "44afc7c2c3cedb34149e7a89a9050b4b178ddaed70e450ef063b37824d1a60f3",
+      "docs/HEADER-ROWSPAN.md": "b832795baf4857c465422c360bf72d266cdc54ed01710ba1dc7c087264b2e071",
+      "samples/documents/header-rowspan/README.md": "b80a8090e02438104e3061c7358d6f51933996c58e7790a8528979e0d47d5883"
+    },
+    "checks": [
+      "Header validation now accepts RowSpan only when the cell stays entirely inside the leading header band; crossing into body rows or exceeding the row grid refuses.",
+      "Spanning-table layout derives the repeated header band from merged groups (not a fixed one-row-per-header assumption), draws each merged header group once per page, paints header background over the full merged height, and starts body pagination after the header groups.",
+      "Header spanning cells support text, rich spans, Content block streams, images, ColumnSpan, vertical alignment and MinimumHeight under the same unchanged budgets; a header band that cannot fit a fresh page refuses.",
+      "SplitOversizedText/Content still refuse RowSpan and nonzero MinimumHeight; body RowSpan keeps the existing whole-page connected-group placement.",
+      "Non-spanning header/legacy string table output stays deterministic; row/column/header flags retain original logical indices."
+    ]
+  },
+  "supersededAssertions": [
+    {"test": "MultiHeaderTableTests.Bounds", "old": "header cell RowSpan=2 with headerRows=2 must refuse", "new": "header row1 RowSpan=2 crossing into body must refuse", "reason": "header-band-internal merges are now supported; the probe was retargeted to the still-refused body crossing"}
+  ],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/HeaderRowSpanTests.cs", "cases": 7, "failures": 0},
+    "fullSuite": {
+      "tests": 1841,
+      "failures": 0,
+      "time": "53.921711",
+      "resultXmlSha256": "d1a7b4f8bc12be3b95e05e2734688586d16cdbbabd5106114c5de34b706b6cf7",
+      "logSha256": "4e1d4bb87314c3987a98930c8dc0e2b1c9487a40c2ef18672fd3f1c9db48bbec"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": true,
+    "notClaimed": "Windows assemblies/PDB/apphost/deps.json remain platform build outputs"
+  },
+  "headerAcceptance": {
+    "passed": true,
+    "reportSha256": "ed03ba4b0337bd7392e44ed43f75bd4b9f9450bdbd4657609279f9e183867090",
+    "checks": "Independent Python OFD XML: 6 page parts, all 6 repeat the merged header TextCode; flow.json header lines=12 and body rows start at 2; published inspect/convert-pdf/export-svg reproduce committed PDF/SVG bytes; PDF 6 pages; Pillow PNG 200x160/142 colours",
+    "script": "scripts/acceptance_header_rowspan.py"
+  },
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "b655d61306c84d30dddd7667f114b7bb6dcda69f82bf0dd8e55316dad9cf1b10",
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "windowsTested": true
+  },
+  "samples": {
+    "directory": "samples/documents/header-rowspan",
+    "deterministic": true,
+    "files": {
+      "source.ofd": "1dfff7d23052cfb76c3930d9e5c32b6ffc08f4f48776e88bdce531f90842dfab",
+      "source.pdf": "e1702c15dee353a4195c576280913c03935a746ee9649d0df2d002b40c822ecd",
+      "page-1.svg": "d9893e5151df83f975bf49732b6ee4d21521965dd056725f03165d54e2c5d180",
+      "page-1.png": "0cd5ef237189f7b39ee6f05573eefe79ea90cdeba6c82975a868af817a77a3ae",
+      "flow.json": "2bdee856774efaacce0e7747dceb9413ec8d54cb393ff9e80d2231b7ba03898e"
+    }
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged; layout remains Partial because split-mode row splitting, arbitrary nested tables, rich cross-span shaping and full Java Div parity stay unsupported",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/HEADER-ROWSPAN.md", "samples/documents/header-rowspan/README.md", "scripts/verify_handoff.py required-file list"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Split-mode (SplitOversizedText/Content) header or body RowSpan remains unsupported and explicitly refused",
+    "Body RowSpan still places connected row groups wholly on one page; cross-page splitting and row clipping are not implemented",
+    "Arbitrary nested tables, complex shaped cross-span cells and complete Java Div/Table parity remain unported",
+    "No Linux-only visual renderers were run on Windows; earlier cross-backend visual failures and thresholds are unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python OFD XML/PDF/SVG/PNG checks and pinned FontTools/Pillow; it is not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}
