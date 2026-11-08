@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+263验证提交`8dceda73b6e7a31a349a180c39ad9689cdac22e1`；全套1871/0、5项签名额外字段摘要专项、publish 27文件两增量一致、独立`acceptance_signature_diagnostics.py`（4字段摘要/自定义命名空间/无值或URL文本/committed extra-report/broken链退出1）与常规acceptance 23项通过；样例`samples/documents/signature-diagnostics`扩展入库。 [范围](../SIGNATURE-DIAGNOSTICS.md) · [证据](../verification/increment-263-signature-extra-summaries.json) · [追加记录](../verification/increment-263-completion.json)
+
+263新增签名SignedInfo未解释子树只读结构摘要；只出名称/命名空间/计数、不出值/URL，不解释不访问不验签。 [边界](../SIGNATURE-DIAGNOSTICS.md)
 262验证提交`3273a22eccabfabe24484bbacf9e4dfe127de82a`；全套1866/0、6项签名结构诊断专项、publish 27文件两增量一致、独立`acceptance_signature_diagnostics.py`（3项链/描述元数据/不透明载荷、CLI NOT_VERIFIED且无marker/无有效性声明、broken链退出1）与常规acceptance 23项通过；样例`samples/documents/signature-diagnostics`入库。 [范围](../SIGNATURE-DIAGNOSTICS.md) · [证据](../verification/increment-262-signature-diagnostics.json) · [追加记录](../verification/increment-262-completion.json)
 
 262新增签名索引只读结构诊断与Relative链解析；不打开SignedValue内容、不算摘要、不验签、不联网。 [边界](../SIGNATURE-DIAGNOSTICS.md)

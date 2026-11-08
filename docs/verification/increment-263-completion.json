@@ -1,0 +1,51 @@
+{
+  "round": 263,
+  "checkedUTC": "2026-11-08T15:20:44.247254+00:00",
+  "implementationCommit": "8dceda73b6e7a31a349a180c39ad9689cdac22e1",
+  "baseCommit": "2c29428d2f2103ed3beb120095923586d0e89480",
+  "platform": "Windows-11-10.0.26300-SP0 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Bounded read-only structural summaries for uninterpreted SignedInfo subtrees (Seal/StampAnnot/Parameters/Provider.ExtendData): names/namespaces/relative depth/attribute counts/direct-text lengths with pinned limits; no values, external targets, semantics or verification. Summaries join SignatureChainNode and both signature CLI inspections; existing metadata/digest/Relative behavior and NOT_VERIFIED status unchanged.",
+  "verificationJson": {"path": "docs/verification/increment-263-signature-extra-summaries.json", "sha256": "0512038d248fbf804ff040cf3b148d644a5ce856f2b0271a200b26e0a62b1e17"},
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/SignatureExtraSummaryTests.cs", "cases": 5, "failures": 0},
+    "fullSuite": {"tests": 1871, "failures": 0, "time": "56.020452", "resultXmlSha256": "73e924d608148ace85c02555e113b58851d698474bd3ffe0fdc5600668da3bad", "logSha256": "5633af0af9aeb5bdeefd3e7c82f84d86c4d7a30c779a1cb64c0500df1f959ff5"}
+  },
+  "capabilities": {
+    "api": "OfdSignatureDescription.ExtraSummaries exposes flattened SignatureExtraSummary(Field,Name,Namespace,Depth,Attributes,TextCharacters); SignatureChainNode carries the same list",
+    "bounds": "Per field <=256 nodes, depth <=8, <=64 attributes, <=4096 text chars, <=16Ki serialized chars; total <=512 nodes; comments/PIs and malformed content refuse explicitly",
+    "privacy": "Only names/namespaces/counts are emitted: no text values, URLs, external targets or attribute values; nothing is fetched or resolved",
+    "cli": "inspect-signature-chains and inspect-signatures expose ExtraSummaries additively; CryptographicSignatureStatus remains NOT_VERIFIED",
+    "unchanged": "Relative chain diagnostics, signature metadata limits, digest comparison (SHA256/SM3 subset) and unsigned-input behavior are untouched"
+  },
+  "supersededAssertions": [],
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "signatureAcceptance": {
+    "passed": true,
+    "reportSha256": "9b21828a76f367386637f4fc58d68c3d0b41233a8c695e8381e8f93747a7750c",
+    "checks": "Independent Python verifies 3-node Relative chain plus Seal/StampAnnot/Parameters/Provider.ExtendData with custom-namespace descendants in source-extra.ofd; published CLI reports four summary fields/10 bounded entries with no value/URL-text exposure and NOT_VERIFIED; inspect-signatures exposes ExtraSummaries; committed extra-report matches; broken Relative still exits1",
+    "script": "scripts/acceptance_signature_diagnostics.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "b9510cfb6d1b0de7d5f4e82e7d838c42f5ac01df2ba216f32baef509cd85faa8", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}, "windowsTested": true},
+  "samples": {"directory": "samples/documents/signature-diagnostics", "deterministic": true, "sourceExtraOfdSha256": "5ef7df073ba1e33204945906a6c2c3bcff4b255c4436c58b4e29477342a79261", "extraReportSha256": "d55fdc390a197c9eb51b92f85ed57b6bb7746872ab2b18867fe49f8a0375b093", "sourceOfdSha256": "625b2ed3be056c399884a3c1c5fbb002cee64ba677e17bed54e9e6cd7330097e", "reportSha256": "0d3b815273b6f5dc61ebdd37c092ef44458b5dec711e80860ce0cbb0ab4c55c3"},
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 425,
+    "requiredTrackedFiles": 118,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/SIGNATURE-DIAGNOSTICS.md", "samples/documents/signature-diagnostics/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; signature handling remains Partial because verification/certificate/trust/timestamp/payload/signing remain unsupported",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "Summaries are structural names/counts only; Seal/StampAnnot/Parameters/ExtendData remain opaque and semantically uninterpreted",
+    "No digest/signature/seal/timestamp/certificate/trust verification; status always NOT_VERIFIED",
+    "SignedValue content is still never opened; URLs/refs inside extra fields are never followed",
+    "No signing/editing of signature declarations and no network access",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used deterministic committed bytes, Python XML checks and published CLI outcomes; not a second AI review"
+  ],
+  "note": "Follow-up record commit after implementation commit 8dceda73b6e7a31a349a180c39ad9689cdac22e1"
+}
