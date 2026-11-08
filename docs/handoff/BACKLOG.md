@@ -19,6 +19,9 @@
 归档转换器 handler 子集；`gm` ASN.1/SES v1/v4/v5 + SM3/SHA 已知答案；`sign` 验证容器接口（不碰私钥）；`crypto` 文档加解密分阶段；PDF 输入转换（L）；字体子集化与系统发现（L，禁静默 fallback）；JBIG2/JPEG2000/CMYK JPEG 等有界编解码；真实电子签章外观 C6（L，需合法样例与格式/许可证据）；reader 关键词位置模型 API。
 
 ## P2（决策/环境）
+| N1 | 跨目录发布二进制位级可复现性调查（PathMap/PDB/编译器路径影响） | 待调查（267发现23/27不同） | [FRESH-CLONE.md](../FRESH-CLONE.md) |
+
+
 
 `pkg` Java 父子容器 API；`layout` 完整引擎策略；`graphics2d`/`gv`/`full` 聚合模块决策；`tool` 低层合并 API；平台与历史视觉失败（依赖 Linux 渲染器，`BLOCKED-BY-ENV`，不得无新假设重跑）；迁移清单/backlog 维护。
 
