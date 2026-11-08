@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+260验证提交`c7db7cfd094f6f70df19e92b819d09b0db0a1a87`；全套1854/0、7项引用闭包专项、publish 27文件两增量一致、独立`acceptance_reference_closure.py`（clean/broken/orphan三态与退出码）与常规acceptance 23项通过；样例`samples/documents/reference-closure`入库。 [范围](../REFERENCE-CLOSURE.md) · [证据](../verification/increment-260-reference-closure.json) · [追加记录](../verification/increment-260-completion.json)
+
+260新增第24条OFD-A预检规则：XML部件引用闭包/自包含深度；悬空=ERROR、不可达=WARN、深度/引用预算有界；不打开载荷、不修复、不签名。 [边界](../REFERENCE-CLOSURE.md)
 259验证提交`6b45ce7048775c80b0f9b45a314d51b8a389020c`；全套1847/0、6项簇区域专项、publish 27文件两增量一致、独立`acceptance_cluster_regions.py`与常规acceptance 23项通过；样例`samples/documents/cluster-regions`入库。 [范围](../CLUSTER-REGIONS.md) · [证据](../verification/increment-259-cluster-regions.json) · [追加记录](../verification/increment-259-completion.json)
 
 259新增多源字符簇整簇保守区域查询：只按源基线原点、整簇一次、无逐字符坐标；等计数歧义/非水平/缺显式X/Y/超长源拒绝。 [边界](../CLUSTER-REGIONS.md)
