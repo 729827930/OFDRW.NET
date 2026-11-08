@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+268验证提交`1977149c401ab9c4c13622d752dd7a217ff6a389`；全套1887/0、5项字体子集报告专项、publish 27文件两增量一致、独立`acceptance_font_subset_report.py`（FontTools字形数/CLI计数/无文本泄露/broken退出1）与常规acceptance 23项通过；样例`samples/documents/font-subset-report`入库。 [范围](../FONT-SUBSET-REPORT.md) · [证据](../verification/increment-268-font-subset-report.json) · [追加记录](../verification/increment-268-completion.json)
+
+268新增字体子集化只读使用报告：统计页面/模板字体字形使用与前置条件，不写字体、不裁剪、不改文档，SubsetWritingSupported=false。 [边界](../FONT-SUBSET-REPORT.md)
 267验证提交`457fa7df2229a07d72814c8d9f962e7642b27e6f`；全新克隆冷启动：构建0/0、全套1882/0、publish 27文件、平台矩阵58/58、常规acceptance 23项通过；文档输出字节一致。已知限制：SDK引导下载超时回退、跨目录二进制23/27不同（BACKLOG N1）。 [范围](../FRESH-CLONE.md) · [证据](../verification/increment-267-fresh-clone.json) · [追加记录](../verification/increment-267-completion.json)
 
 267完成推送树全新克隆冷启动验收（验证轮，无源码行为变化）；未解决跨目录二进制可复现性，不宣称任意平台/文档通过。 [边界](../FRESH-CLONE.md)
