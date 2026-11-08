@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+282验证提交`ef3d807dd8b6b45c732739a43f7112cdf3655aaa`；4专项、全套1918/0、publish 27文件两增量一致、独立acceptance（xref/页面树/zlib、report/CLI一致、加密/截断拒绝）与常规acceptance 23项通过；pdf-input样例入库。 [范围](../PDF-INPUT.md) · [证据](../verification/increment-282-pdf-input.json) · [追加记录](../verification/increment-282-completion.json)
+
+282新增PDF只读结构探测（不提取文本、不写OFD）；加密/xref流/截断/不支持过滤器拒绝。 [边界](../PDF-INPUT.md)
 281验证提交`c7b2299711f514d113e8d4e56099d37aea57e32c`；6+12专项、全套1914/0、publish 27文件两增量一致、独立acceptance（CID CFF 118608→40496、CFF集合216232→38592、non-CID 764→752、字体可加载/re-save、文本/PNG/CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-281-cid-cff-shortening.json) · [追加记录](../verification/increment-281-completion.json)
 
 281新增CID CFF真正缩短：FDArray/Private偏移重写、固定点布局、OTTO表重写；non-CID保持。 [边界](../FONT-SUBSET-PACKAGE.md)

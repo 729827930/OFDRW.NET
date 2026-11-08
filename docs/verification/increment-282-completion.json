@@ -1,0 +1,18 @@
+{
+  "round": 282,
+  "checkedUTC": "2026-11-08T18:13:28.567218+00:00",
+  "implementationCommit": "ef3d807dd8b6b45c732739a43f7112cdf3655aaa",
+  "baseCommit": "b20740137bb005620bf0f521ff83c5e4f3dd2309",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Bounded read-only PDF structural probe: classic xref/trailer, indirect objects, page tree/inherited MediaBox, Contents and FlateDecode page streams; reports page count/sizes/decoded content bytes/filters with TextExtractionSupported=false. CLI inspect-pdf. Encryption/xref streams/object streams/signatures/unsupported filters/malformed limits refuse. No text extraction or PDF→OFD conversion.",
+  "verificationJson": {"path": "docs/verification/increment-282-pdf-input.json", "sha256": "8e58df9d935772c58b8185f791ebbccce468838cac32a21abf4e5fca03f976d4"},
+  "tests": {"classes": [{"path": "tests/Ofdrw.Tests/PdfInputTests.cs", "cases": 4, "failures": 0}, {"path": "tests/Ofdrw.Tests/CffSubsetterTests.cs", "cases": 6, "failures": 0}, {"path": "tests/Ofdrw.Tests/OfdFontSubsetTests.cs", "cases": 12, "failures": 0}], "fullSuite": {"tests": 1918, "failures": 0, "time": "55.10", "resultXmlSha256": "346e1278be69e382541640d291251d23ddd2ae9270fa0198f75a46d76e7b0c44", "logSha256": "7129797a265b4d68372a6df198361d4c78802278216f9cf886868c0fef1a4a9c"}},
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "pdfAcceptance": {"passed": true, "reportSha256": "6fe762bda01fb99c6e89024be18c1f3249394064d1c9738b075874197487e0b2", "checks": "Independent Python parses xref/page tree and zlib-decodes content streams; report and CLI agree on version/page count/sizes/content bytes/filters; encrypted/truncated inputs exit nonzero", "script": "scripts/acceptance_pdf_input.py"},
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "9cd0adb90103754bd3fefe1fba9bfe263bbd21f1dc3d51473d706e7d02ba41bc"},
+  "samples": {"samplePdfSha256": "8a2da3805df4daae41150923646e481ef945fd73c8867e2dd9f416cd5978e8c1", "reportSha256": "80ae0830db4c2f0785f7912bd477504bcfcc74977039c6c46a6ddbf6b82699cc"},
+  "handoff": {"passed": true, "verifiedLinks": 612, "requiredTrackedFiles": 118, "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5}, "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358}, "inventory": "Status counts unchanged; PDF input is structural probe only. Text extraction, PDF→OFD conversion, encryption/signatures, xref/object streams, JPX/JBIG2 and other filters remain unsupported.", "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/PDF-INPUT.md", "samples/documents/pdf-input/README.md", "scripts/verify_handoff.py"]},
+  "limitations": ["No PDF text extraction or PDF→OFD conversion; TextExtractionSupported=false is pinned in the report.", "Only classic xref tables, single FlateDecode content filters and non-encrypted files. xref/object streams, encryption, signatures, multi-filter, JPX/JBIG2 refuse.", "Sample PDFs come from this project's own exporter; external PDF interoperability is not claimed.", "Earlier frozen failures and Linux-only renderers remain unverified; not PDF/A or OFD-A compliance.", "Independent verification used Python stdlib zlib and published CLI; not a second AI review."],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "note": "Follow-up record commit after implementation commit ef3d807dd8b6b45c732739a43f7112cdf3655aaa"
+}
