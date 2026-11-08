@@ -1,0 +1,35 @@
+{
+  "DocumentIndex": 0,
+  "PageCount": 1,
+  "TemplateCount": 1,
+  "SourceCount": 2,
+  "TextObjectCount": 4,
+  "UnicodeScalars": 8,
+  "FontCount": 1,
+  "ReadOnly": true,
+  "SubsetWritingSupported": false,
+  "Fonts": [
+    {
+      "FontId": {
+        "Value": 2
+      },
+      "FontDataPath": "Doc_0/Res/font-2.otf",
+      "FaceIndex": null,
+      "FontName": "EXT",
+      "FamilyName": null,
+      "IsCff": true,
+      "GlyphCount": 757,
+      "UsedGlyphCount": 4,
+      "UsedUnicodeScalars": 4,
+      "MissingGlyphScalars": 0,
+      "HasExplicitGlyphTransforms": false,
+      "CanEmbedOutlines": true
+    }
+  ],
+  "PageTextObjects": 1,
+  "TemplateTextObjects": 1,
+  "CompositeTextObjects": 1,
+  "AnnotationTextObjects": 1,
+  "CompositeInstanceCount": 1,
+  "AnnotationInstanceCount": 1
+}

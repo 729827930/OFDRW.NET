@@ -14,7 +14,15 @@ public sealed record FontSubsetUsage(OfdId FontId,string FontDataPath,int? FaceI
 /// <summary>Bounded read-only font-subset usage report. <see cref="SubsetWritingSupported"/> is false:
 /// this round only enumerates usage/preconditions and never writes a subset font or mutates the document.</summary>
 public sealed record FontSubsetReport(int DocumentIndex,int PageCount,int TemplateCount,int SourceCount,int TextObjectCount,
-    long UnicodeScalars,int FontCount,bool ReadOnly,bool SubsetWritingSupported,IReadOnlyList<FontSubsetUsage> Fonts);
+    long UnicodeScalars,int FontCount,bool ReadOnly,bool SubsetWritingSupported,IReadOnlyList<FontSubsetUsage> Fonts)
+{
+    public int PageTextObjects {get;init;}
+    public int TemplateTextObjects {get;init;}
+    public int CompositeTextObjects {get;init;}
+    public int AnnotationTextObjects {get;init;}
+    public int CompositeInstanceCount {get;init;}
+    public int AnnotationInstanceCount {get;init;}
+}
 
 public sealed partial class OfdReader
 {
@@ -44,37 +52,54 @@ public sealed partial class OfdReader
             }
             return builder;
         }
-        void Source(string part,ResourceCatalog catalog)
+        var pageText=0;var templateText=0;var compositeText=0;var annotationText=0;var compositeInstances=0;var annotationInstances=0;
+        void ProcessText(XElement text,ResourceCatalog catalog,string category)
         {
-            Charge(1);if(++sources>limits.MaxSources)throw new InvalidDataException("Font subset report source limit exceeded.");
-            var xml=ReadXmlPart(part);
-            foreach(var text in xml.Descendants(OfdXml.Namespace+"TextObject"))
+            Charge(1);if(++textObjects>limits.MaxTextObjects)throw new InvalidDataException("Font subset report TextObject limit exceeded.");
+            switch(category){case"page":pageText++;break;case"template":templateText++;break;case"composite":compositeText++;break;default:annotationText++;break;}
+            var fontId=OfdId.Parse(text.RequireAttribute("Font"));var builder=Font(fontId,catalog);
+            foreach(var mapping in TextGlyphMappings.Read(text,65535,Charge).Values)
             {
-                Charge(1);if(++textObjects>limits.MaxTextObjects)throw new InvalidDataException("Font subset report TextObject limit exceeded.");
-                var fontId=OfdId.Parse(text.RequireAttribute("Font"));var builder=Font(fontId,catalog);
-                foreach(var mapping in TextGlyphMappings.Read(text,65535,Charge).Values)
+                Charge(1);builder.HasExplicitGlyphTransforms=true;
+                if(mapping.Expansion is{}expanded){foreach(var glyph in expanded){Charge(1);builder.UsedGlyphs.Add(glyph);}}
+                else builder.UsedGlyphs.Add(mapping.Glyph);
+            }
+            foreach(var code in text.Elements(OfdXml.Namespace+"TextCode"))
+            {
+                foreach(var rune in code.Value.EnumerateRunes())
                 {
-                    Charge(1);builder.HasExplicitGlyphTransforms=true;
-                    if(mapping.Expansion is{}expanded){foreach(var glyph in expanded){Charge(1);builder.UsedGlyphs.Add(glyph);}}
-                    else builder.UsedGlyphs.Add(mapping.Glyph);
-                }
-                foreach(var code in text.Elements(OfdXml.Namespace+"TextCode"))
-                {
-                    foreach(var rune in code.Value.EnumerateRunes())
-                    {
-                        Charge(1);if(++scalars>limits.MaxScalars)throw new InvalidDataException("Font subset report Unicode scalar limit exceeded.");
-                        builder.UsedUnicode.Add(rune.Value);
-                        var glyph=builder.Font.GetGlyphId(rune.Value);if(glyph==0)builder.MissingGlyphs.Add(rune.Value);else builder.UsedGlyphs.Add(glyph);
-                    }
+                    Charge(1);if(++scalars>limits.MaxScalars)throw new InvalidDataException("Font subset report Unicode scalar limit exceeded.");
+                    builder.UsedUnicode.Add(rune.Value);
+                    var glyph=builder.Font.GetGlyphId(rune.Value);if(glyph==0)builder.MissingGlyphs.Add(rune.Value);else builder.UsedGlyphs.Add(glyph);
                 }
             }
         }
-        for(var page=1;page<=pages;page++)Source(GetPagePath(page,documentIndex),GetPageResources(page,documentIndex));
-        foreach(var template in templates)Source(GetTemplatePath(template.Id,documentIndex),GetTemplateResources(template.Id,documentIndex));
+        void Source(string part,ResourceCatalog catalog,string category)
+        {
+            Charge(1);if(++sources>limits.MaxSources)throw new InvalidDataException("Font subset report source limit exceeded.");
+            var xml=ReadXmlPart(part);
+            foreach(var text in xml.Descendants(OfdXml.Namespace+"TextObject"))ProcessText(text,catalog,category);
+        }
+        for(var page=1;page<=pages;page++)
+        {
+            var pageCatalog=GetPageResources(page,documentIndex);Source(GetPagePath(page,documentIndex),pageCatalog,"page");
+            foreach(var scene in GetRenderableSequence(page,documentIndex).Where(s=>!s.IsAnnotation&&s.CompositeOwnerId!=null))
+            {
+                Charge(1);if(++compositeInstances>limits.MaxSources)throw new InvalidDataException("Font subset report composite instance limit exceeded.");
+                foreach(var graphic in scene.Layer.Objects)if(graphic.Kind=="TextObject")ProcessText(graphic.ToXml(),scene.Resources,"composite");
+            }
+            foreach(var appearance in GetPageAnnotationAppearances(page,documentIndex))
+            {
+                Charge(1);if(++annotationInstances>limits.MaxSources)throw new InvalidDataException("Font subset report annotation instance limit exceeded.");
+                foreach(var graphic in appearance.DrawingObjects)if(graphic.Kind=="TextObject")ProcessText(graphic.ToXml(),pageCatalog,"annotation");
+            }
+        }
+        foreach(var template in templates)Source(GetTemplatePath(template.Id,documentIndex),GetTemplateResources(template.Id,documentIndex),"template");
         var usages=fonts.Values.OrderBy(f=>f.Path,StringComparer.Ordinal).ThenBy(f=>f.FaceIndex).Select(f=>new FontSubsetUsage(
             f.FontId,f.Path,f.FaceIndex,f.FontName,f.FamilyName,f.Font.IsCff,f.Font.GlyphCount,f.UsedGlyphs.Count,f.UsedUnicode.Count,
             f.MissingGlyphs.Count,f.HasExplicitGlyphTransforms,f.Font.CanEmbedOutlines)).ToArray();
-        return new(documentIndex,pages,templates.Count,sources,textObjects,scalars,usages.Length,true,false,Array.AsReadOnly(usages));
+        return new(documentIndex,pages,templates.Count,sources,textObjects,scalars,usages.Length,true,false,Array.AsReadOnly(usages))
+            {PageTextObjects=pageText,TemplateTextObjects=templateText,CompositeTextObjects=compositeText,AnnotationTextObjects=annotationText,CompositeInstanceCount=compositeInstances,AnnotationInstanceCount=annotationInstances};
     }
 
     private sealed class FontUsageBuilder

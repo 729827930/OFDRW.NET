@@ -41,5 +41,11 @@
       "HasExplicitGlyphTransforms": true,
       "CanEmbedOutlines": true
     }
-  ]
+  ],
+  "PageTextObjects": 2,
+  "TemplateTextObjects": 1,
+  "CompositeTextObjects": 0,
+  "AnnotationTextObjects": 0,
+  "CompositeInstanceCount": 0,
+  "AnnotationInstanceCount": 0
 }

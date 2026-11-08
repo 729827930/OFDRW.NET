@@ -4,6 +4,7 @@ using Ofdrw.Core;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Writer;
+using Ofdrw.Tool;
 
 internal static class FontSubsetReportTests
 {
@@ -12,6 +13,7 @@ internal static class FontSubsetReportTests
         ("Two embedded fonts and explicit shaped glyph transforms stay distinct",TwoFonts),
         ("Missing glyph scalars are diagnosed without rewriting fonts",MissingGlyph),
         ("Missing declarations and report limits refuse explicitly",Refusals),
+        ("Composite and annotation text are aggregated as separate bounded categories",CompositeAndAnnotation),
         ("Font subset samples keep report and independent counts deterministic",Samples)
     ];
     static byte[] LayoutFont()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));
@@ -51,6 +53,24 @@ internal static class FontSubsetReportTests
         Eq(4,cjk.UsedUnicodeScalars);Eq(4,cjk.UsedGlyphCount);Eq(true,shape.HasExplicitGlyphTransforms);Yes(shape.UsedGlyphCount>=2);
         Eq(3,report.TextObjectCount);Eq(6,report.UnicodeScalars);
     }
+    static OfdPackageBuilder ExtendedPackage()
+    {
+        var d=Document();var font=d.AddEmbeddedFont("EXT",LayoutFont());
+        var unit=d.AddComposite(30,20,c=>c.AddText("表单",new(0,0,30,20),font,4));
+        var header=d.AddTemplate("hdr");header.AddText("中文",new(2,2,90,10),font,3,y:4);
+        var page=d.AddPage().UseTemplate(header.Id);page.AddText("表单",new(5,5,90,20),font,4,y:3);page.AddComposite(unit,new(20,20,30,20));
+        using var basis=Open(d.BuildPackage());var editor=new OfdAnnotationEditor(basis,Date);
+        editor.AddText(1,new TextAnnotationDefinition(new Box(5,5,50,20),font,"表单",4,0,4,new(20,60,100,180),"owned",Date,ReadOnly:false));
+        return editor.Build();
+    }
+    static void CompositeAndAnnotation()
+    {
+        using var reader=Open(ExtendedPackage());var report=reader.ReadFontSubsetReport();
+        Eq(1,report.PageTextObjects);Eq(1,report.TemplateTextObjects);Eq(1,report.CompositeTextObjects);Eq(1,report.AnnotationTextObjects);
+        Eq(4,report.TextObjectCount);Eq(8,report.UnicodeScalars);Eq(1,report.CompositeInstanceCount);Eq(1,report.AnnotationInstanceCount);
+        Eq(1,report.FontCount);var usage=report.Fonts.Single();Eq(4,usage.UsedUnicodeScalars);Eq(4,usage.UsedGlyphCount);Eq(0,usage.MissingGlyphScalars);
+        Eq(true,report.ReadOnly);Eq(false,report.SubsetWritingSupported);
+    }
     static void MissingGlyph()
     {
         using var source=Open(PagesAndTemplatePackage());
@@ -78,5 +98,8 @@ internal static class FontSubsetReportTests
         using(var source=Open(package))Mutate(source,x=>x.Descendants(OfdXml.Namespace+"TextObject").First().SetAttributeValue("Font","9999")).Write(Path.Combine(folder,"broken-font.ofd"),true);
         using var reader=Open(package);var report=reader.ReadFontSubsetReport();
         File.WriteAllText(Path.Combine(folder,"report.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
+        var extended=ExtendedPackage();extended.Write(Path.Combine(folder,"extended.ofd"),true);
+        using var extendedReader=Open(extended);var extendedReport=extendedReader.ReadFontSubsetReport();
+        File.WriteAllText(Path.Combine(folder,"extended-report.json"),JsonSerializer.Serialize(extendedReport,new JsonSerializerOptions{WriteIndented=true}));
     }
 }
