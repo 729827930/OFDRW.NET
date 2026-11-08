@@ -45,7 +45,7 @@ public sealed partial class OfdReader
         if(full.SelectMany(p=>p.Annotations).Any(a=>a is not PathAnnotation))throw new NotSupportedException("Path-only annotation API cannot represent general-path/grouped/image/text appearances; use GetAnnotationAppearances/GetPageAnnotationAppearances.");
         var result=Array.AsReadOnly(full.Select(p=>new AnnotationPage(p.PageId,p.PartPath,Array.AsReadOnly(p.Annotations.Cast<PathAnnotation>().ToArray()))).ToArray());annotations.Add(documentIndex,result);return result;
     }
-    /// <summary>Every supported Path/static Highlight/selected-raster/plain text Watermark appearance in index/page order; validates hidden records too.</summary>
+    /// <summary>Every supported Path/static Highlight/selected-raster/plain text Watermark/Stamp appearance in index/page order; validates hidden records too.</summary>
     public IReadOnlyList<AnnotationAppearancePage> GetAnnotationAppearances(int documentIndex=0)
     {
         EnsureOpen();if(appearances.TryGetValue(documentIndex,out var fast))return fast;var document=GetDocument(documentIndex);
@@ -96,16 +96,25 @@ public sealed partial class OfdReader
             {
                 if(list.Count>=256||++total>4096)throw new InvalidDataException("Annotation count limit exceeded.");
                 if(appearanceDefinitions>=4096)throw new InvalidDataException("Reader aggregate annotation definitions exceeds4096.");appearanceDefinitions++;_=CompositeGraphicUnit.Measure(e);
-                AnnotationAppearance annotation;
-                if(e.Element(OfdXml.Namespace+"Appearance")?.Descendants(OfdXml.Namespace+"PageBlock").Any()==true)
+                AnnotationAppearance annotation;var type=e.RequireAttribute("Type");
+                if(type.Equals("Stamp",StringComparison.OrdinalIgnoreCase))
+                {
+                    // Upstream Stamp annotations use the same static PageBlock appearance pipeline as every
+                    // other annotation type; no signature/seal validity is inferred from this drawing subset.
+                    var stamp=GroupedAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                    ValidateAnnotationTextAppearance(stamp.Primitive,catalog);
+                    if(stamp.Primitive is ImageAnnotation si)_=ValidateAnnotationImage(si.ResourceId,catalog);
+                    annotation=stamp;
+                }
+                else if(e.Element(OfdXml.Namespace+"Appearance")?.Descendants(OfdXml.Namespace+"PageBlock").Any()==true)
                 {
                     var group=GroupedAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                     ValidateAnnotationTextAppearance(group.Primitive,catalog);
                     if(group.Primitive is ImageAnnotation gi)_=ValidateAnnotationImage(gi.ResourceId,catalog);
                     annotation=group;
                 }
-                else if(e.RequireAttribute("Type").Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=e.RequireElement("Appearance").Elements().Skip(1).Any()?PathCollectionAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing):PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
-                else if(e.RequireAttribute("Type").Equals("Highlight",StringComparison.OrdinalIgnoreCase))annotation=HighlightAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                else if(type.Equals("Path",StringComparison.OrdinalIgnoreCase))annotation=e.RequireElement("Appearance").Elements().Skip(1).Any()?PathCollectionAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing):PathAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
+                else if(type.Equals("Highlight",StringComparison.OrdinalIgnoreCase))annotation=HighlightAnnotation.Parse(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);
                 else if(e.Element(OfdXml.Namespace+"Appearance")?.Element(OfdXml.Namespace+"TextObject")!=null)
                 {annotation=MultiCodeTextAnnotation.ParseAppearance(e,catalog.GetColorSpace,document.DefaultColorSpace,parsing);ValidateAnnotationTextAppearance(annotation,catalog);}
                 else {var image=ImageAnnotation.Parse(e,parsing);_=ValidateAnnotationImage(image.ResourceId,catalog);annotation=image;}

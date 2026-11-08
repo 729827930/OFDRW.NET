@@ -128,6 +128,12 @@ public sealed class PathAnnotation : AnnotationAppearance
     public static void Check(XElement e,string attributes,string children,bool text=false)
     {
         var aa=attributes.Split(' ',StringSplitOptions.RemoveEmptyEntries);var cc=children.Split(' ',StringSplitOptions.RemoveEmptyEntries);
+        if(e.Name==OfdXml.Namespace+"Annot")
+        {
+            AnnotationExtras.Validate(e);
+            if(!aa.Contains("Subtype"))aa=[..aa,"Subtype"];
+            if(!cc.Contains("Parameters"))cc=[..cc,"Parameters"];
+        }
         if(e.Name.Namespace!=OfdXml.Namespace||e.Attributes().Any(a=>!a.IsNamespaceDeclaration&&(a.Name.Namespace!=XNamespace.None||!aa.Contains(a.Name.LocalName)))||e.Elements().Any(c=>c.Name.Namespace!=OfdXml.Namespace||!cc.Contains(c.Name.LocalName))||!text&&e.Nodes().OfType<XText>().Any(t=>!string.IsNullOrWhiteSpace(t.Value)))throw new NotSupportedException($"Unsupported annotation XML on {e.Name}.");
         foreach(var c in cc)if(e.Elements(OfdXml.Namespace+c).Skip(1).Any())throw new InvalidDataException($"Duplicate annotation {c}.");
     }

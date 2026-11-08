@@ -86,7 +86,7 @@ public sealed class OfdAnnotationEditor
     }
     /// <summary>Explicitly remove structural wrappers; unused IDs/resources may remain. Not redaction.</summary>
     public OfdAnnotationEditor UnwrapPageBlocks(int pageNumber,OfdId id)
-    {var found=Find(pageNumber,id);if(found.Item is not GroupedAnnotation group)throw new NotSupportedException("Annotation has no supported PageBlock wrappers.");Charge();found.List[found.Index]=group.Primitive;return this;}
+    {var found=Find(pageNumber,id);if(found.Item is not GroupedAnnotation group||group.Structure.Blocks==0)throw new NotSupportedException("Annotation has no supported PageBlock wrappers.");Charge();found.List[found.Index]=group.Primitive;return this;}
     private void Budget(OfdId page,AnnotationMetadata? replacement=null,AnnotationAppearance? removed=null,bool adds=false,bool needsRgb=true,int newImages=0)
     {
         if((long)inputResources+imageAssets.Count+newImages+(rgbId!=null||needsRgb?1:0)>limits.MaxResources)throw new InvalidDataException("New annotation resource exceeds output resource budget.");

@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+当前255：补齐上游 `AnnotType` 的 Stamp 静态外观与 `Annot.Subtype`/`Parameters` 有界保留：分组 PageBlock 或单个直叶子接入既有 Path/Text/Image 外观管线，读/渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留 `Type=Stamp` 与外观身份；混合叶子、超过预算的 extras、Link 类型继续明确拒绝。7专项与全套1822通过；Windows publish 27文件两构建一致；新增 `scripts/acceptance_stamp_annotations.py` 以独立 Python ZIP/XML/PDF/PNG 核对并通过，常规 acceptance 23项通过。三项旧探针（Stamp 拒绝/Subtype 拒绝）按新契约改为仍不支持的 Link/空 Subtype，原失败记录保留；**不存在任何电子签章/证书/验签/时间戳语义，真实带签章文档仍受签名输入整体拒绝限制**。[范围与位置](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json)
+
 当前254：Windows x64 首次完整实测（2026-11-08）：Release 构建 0 warning/0 error；全套 1815/1815 通过；27 个发布文件两次强制非增量 publish 逐字节一致；空 PATH 发布 CLI 的 inspect/create/convert-pdf/render 通过；`scripts/acceptance.py` 23 项检查通过（Python 3.12.10 + FontTools 4.61.1 + Pillow 12.3.0）。首轮 6 项 Windows 失败已定位为平台字节形式并修复为宿主无关序列化：PDF 内容流、SVG 序列化固定 LF，ZIP 中央目录固定提交参考中的 Unix 元数据；原失败记录保留、阈值未改。重新生成的确定输入文档中 322/328 与提交 Linux 参考逐字节一致；6 份 svg-diagonal 测试输入仅 OFD.xml 随机 DocID 不同（显式非确定输入）。Windows 程序集/PDB/apphost/deps.json 属平台构建产物，不作跨平台字节等价声明；macOS、GUI/受限 HTML 实际显示、PDF-UA、广泛厂商互操作及远端 CI 仍 NOT_VERIFIED。 [Windows 冷启动记录](../handoff/windows-cold-start.json) · [254 证据](../verification/increment-254-windows-portability.json)
 
 当前253：ccmp已实现有界GSUB1/2/4/extension7；Writer/Flow支持单标量及UTF16源长度≠输出字形数的完整多源码簇，均要求名义横向定位。等计数歧义、非名义GPOS/offset、复杂脚本及多源簇逐字符区域坐标仍未支持。[当前边界](../OVERLAP-CLUSTER-TEXT.md)。以下按轮次列出的数字为历史验收记录，不能作为当前功能缺失判断；原始冻结证据不改写。

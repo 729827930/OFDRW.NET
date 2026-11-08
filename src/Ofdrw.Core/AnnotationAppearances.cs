@@ -39,6 +39,11 @@ public abstract class AnnotationAppearance
     public abstract Box? Viewport { get; }
     public abstract bool AppearanceVisible { get; }
     public abstract string AnnotationType { get; }
+    /// <summary>Optional preserved Annot.Subtype lexical value; metadata only, never interpreted.</summary>
+    public string? Subtype{get{var attribute=ToXml().Attribute("Subtype");return attribute is null?null:attribute.Value;}}
+    /// <summary>Optional preserved Annot.Parameters entries in document order; metadata only, never interpreted.</summary>
+    public IReadOnlyList<AnnotationParameter> Parameters
+    {get{var parameters=ToXml().Element(OfdXml.Namespace+"Parameters");if(parameters is null)return Array.Empty<AnnotationParameter>();return Array.AsReadOnly(parameters.Elements(OfdXml.Namespace+"Parameter").Select(p=>new AnnotationParameter(p.RequireAttribute("Name"),p.Value)).ToArray());}}
     /// <summary>Source UTF16 units across all text codes, for aggregate admission budgets; not visible glyph count.</summary>
     public virtual int TextCharacterCount=>0;
     public abstract GraphicObject DrawingObject { get; }

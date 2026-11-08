@@ -1,0 +1,146 @@
+{
+  "round": 255,
+  "baseCommit": "a9b5d3632c57671bdbbc9da4d85ea77a0a654df8",
+  "scope": "Bounded Stamp annotation static appearance plus optional Annot Subtype/Parameters preservation. Stamp uses the existing Path/Highlight/Text/Image appearance pipeline for native display, PDF/SVG/HTML flatten and edit/merge preservation; Link, mixed appearance leaves and all signature/seal semantics remain unsupported. No AddStamp creation API, no crypto or verification claim.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/AnnotType.java",
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Annot.java",
+      "ofdrw-core/src/main/java/org/ofdrw/core/annotation/pageannot/Appearance.java",
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/ItextMaker.java"
+    ],
+    "basis": "AnnotType has exactly Link/Path/Highlight/Stamp/Watermark; Annot carries optional Subtype and Parameters/Parameter metadata; Appearance is described by a page-block tree; ItextMaker.writeAnnoAppearance skips only Link and statically draws every other annotation appearance through writePageBlock. Stamp therefore reuses the existing bounded appearance readers with no new drawing semantics.",
+    "javaExecuted": false,
+    "linkStillUnsupported": "Link is skipped by upstream PDF but drawn by AWTMaker, an inconsistent reference; it remains an explicit refusal and is a separate future increment."
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python ZIP/XML/PDF/PNG checks and the pinned project acceptance script; no second AI review",
+    "files": {
+      "src/Ofdrw.Core/AnnotationExtras.cs": "88d3a9e0035f60e709fe07578724f4a9ac47a8d16837c7880c7d0d76776bd373",
+      "src/Ofdrw.Core/Annotations.cs": "973e7a10288ec0fa1c3f8915c89df4cae309cf6ff65608c765f5b15c294bbffc",
+      "src/Ofdrw.Core/AnnotationAppearances.cs": "17a6e6644c4b0c277526dd32d65a04e3ae3fc0fbd12092bc880c56116aefd4f8",
+      "src/Ofdrw.Core/GroupedAnnotations.cs": "6ee53edc073d953bf6422a524ad59e62e079c6d5ae3c98e1874440c412c67d5d",
+      "src/Ofdrw.Reader/Annotations.cs": "900fa2b1fbaa5edf06e74f46eb96182dfced57968b85be5c4f52b91a719dd86d",
+      "src/Ofdrw.Tool/OfdAnnotationEditor.cs": "7fd73bcd5a8282b361e4be1fc07dab631cc6ffc3c9bd6a5498e68bc7734cb62a",
+      "tests/Ofdrw.Tests/StampAnnotationTests.cs": "cb203f67afe3362f25703c33e02829d8e1855b4f0f2dc7ee03ececf4f24e347e",
+      "tests/Ofdrw.Tests/Program.cs": "11f47c8040467ab718d4721231cea9908d41a2956a5e019ad21ed0b5fcb2e8ee",
+      "tests/Ofdrw.Tests/PathAppearanceTests.cs": "7fa5f2d903ba08acfd2ade52f0ff1990d4c6c688a77be3eec982c9040dc00034",
+      "tests/Ofdrw.Tests/HighlightAnnotationTests.cs": "879bb1f3ca61887b64969919e5b7ff62aee8cefea95a707930d8c6ba3127edfa",
+      "tests/Ofdrw.Tests/EighteenthTests.cs": "e3a48c1e0806b1cca56d4484d15aae3508cab2a73108e9eb17b21e0a6d1decbc",
+      "scripts/acceptance_stamp_annotations.py": "9bc5b3c5191f6c8ed6dcc8a9f7df8334e3d9b4a0a086a7d55ef2156b785cb569",
+      "docs/STAMP-ANNOTATIONS.md": "63ae2aed0674d0405128811ad70d54bfd404eb356fb93c3a12270ba4fb4ed900",
+      "samples/documents/stamp-annotations/README.md": "b09b699a609ea65275dc1f1820a53753c124a19e23510af8a43f97d9b1c5ff70"
+    },
+    "checks": [
+      "Reader dispatch recognises Type=Stamp case-insensitively before the generic grouped/text/image branches; hidden records and every existing annotation budget are validated before publication.",
+      "GroupedAnnotation now accepts a Stamp page-block tree or one direct supported leaf; primitive parsers receive a temporary conventional type only for parsing, while the source Type spelling, Subtype and Parameters stay on the annotation XML.",
+      "ReplacePrimitive and ReframePageWithIds preserve the source annotation Type and metadata during date updates, page rotation/duplicate, annotation wrap/unwrap and merge re-identification.",
+      "Subtype (1..256 UTF16) and Parameters (<=64 unique Name entries, Name 1..256, value <=4096, aggregate 8192/32768, no elements/direct text) are validated once through the shared Annot attribute/child check and preserved lexically.",
+      "Page transforms still require the existing uniform axis-preserving annotation frame; unsupported mixed leaves, CompositeObject, unknown flags and malformed extras refuse atomically.",
+      "No new public creation API was added; no signature, seal, certificate, trust-chain, timestamp or NOT_VERIFIED semantics is inferred from Type=Stamp."
+    ]
+  },
+  "supersededAssertions": {
+    "note": "Three old probes asserted that the now-supported Stamp/Subtype forms must reject. The original recordings are preserved in their test/commit history; probes were updated to a still-unsupported form, not relaxed to accept anything new.",
+    "items": [
+      {"test": "PathAppearanceTests.Malformed", "old": "Type=Stamp must reject", "new": "Type=Link must reject", "reason": "Stamp is now the supported bounded feature; Link remains unsupported"},
+      {"test": "HighlightAnnotationTests.Refusals", "old": "Highlight type changed to Stamp must reject", "new": "type changed to Link must reject", "reason": "same contract change"},
+      {"test": "EighteenthTests.Malformed", "old": "Subtype attribute must reject", "new": "empty Subtype must reject", "reason": "Subtype is now bounded-preserved metadata; empty remains invalid"}
+    ]
+  },
+  "initialTarget": {
+    "class": "StampAnnotationTests",
+    "tests": 7,
+    "failures": 0,
+    "time": "0.82s",
+    "cases": [
+      "Stamp grouped Path appearance reads draws and preserves Subtype Parameters",
+      "Stamp direct image leaf keeps bounded metadata through flatten and render",
+      "Stamp grouped text leaf retains UTF16 text appearance through PDF SVG and editing",
+      "Stamp annotation move rotate duplicate merge and crop preserve type metadata and appearance",
+      "Stamp unsupported mixed leaves malformed extras and flags refuse atomically",
+      "Stamp hidden records remain validated and unstamped controls keep identical native pixels",
+      "Chinese Stamp annotation samples emit actual OFD PDF SVG and native controls"
+    ]
+  },
+  "refusals": [
+    "Subtype longer than 256 UTF16 or invalid XML characters",
+    "more than 64 Parameters, duplicate/empty/overlong Name, value over 4096, aggregate name/value budgets",
+    "mixed Path/Text/Image leaves, CompositeObject or unknown leaf kinds, over-64 block/leaf trees",
+    "Print=false, NoZoom, NoRotate on the annotation; unsupported appearance pens/geometry/clips through the reused primitive parsers",
+    "missing Appearance, unknown annotation Type, ReadOnly annotation edits",
+    "malformed attempts and flatten/Writers leave caller streams and existing targets unchanged (existing coverage retained)"
+  ],
+  "fullSuite": {
+    "tests": 1822,
+    "failures": 0,
+    "time": "53.37",
+    "resultXml": "artifacts/runs/test-results-255-final.xml",
+    "resultSha256": "4a1966e0db1e90c6774a8cfc9a65e1cdef06fdd1355cdee03835d815cf9959c8",
+    "logSha256": "965420a614771a4efa93f6b9e712ce939af0f826c1ca00112b0e1cffffba57b1",
+    "note": "1815 previous cases + 7 Stamp cases; two earlier full runs correctly failed only the three superseded probes and the fixed sample-subtype/SVG-density test issues, whose intermediate states are not claimed as product failures"
+  },
+  "publish": {
+    "platform": "Windows-11-10.0.26300-SP0 x64",
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": true,
+    "notClaimed": "Windows assemblies/PDB/apphost/deps.json are platform build outputs"
+  },
+  "stampAcceptance": {
+    "command": "python scripts/acceptance_stamp_annotations.py --published artifacts/publish-win-255 --work-dir artifacts/acceptance-stamp-255 --dotnet-root artifacts/dotnet-sdk",
+    "exitCode": 0,
+    "passed": true,
+    "reportSha256": "f13f420d15239df8b983659643cb1af4ddc40bd316d05aba1f1126cfda998a2a",
+    "structuralChecks": "Independent Python zipfile/XML confirms 3 Type=Stamp annotations with distinct Subtype path-stamp/image-stamp/text-stamp, 3 PageBlock wrappers and preserved Parameters; PDF has 2 pages and 3 content streams; SVG parses with 6 paths; PNG is 200x160 with 79 distinct colours (Pillow decode, not blank)",
+    "cliReproduction": "Published convert-pdf --flatten-annotations reproduces samples/documents/stamp-annotations/flat.pdf byte for byte; export-svg page1 2ppm --flatten-annotations reproduces page-1.svg byte for byte",
+    "refusalChecks": "convert-pdf/export-svg without --flatten-annotations exit 1 and leave no output file"
+  },
+  "generalAcceptance": {
+    "command": "python scripts/acceptance.py --dotnet artifacts/dotnet-sdk/dotnet.exe --work-dir artifacts/acceptance-win255",
+    "passed": true,
+    "checks": 23,
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "windowsTested": true,
+    "reportSha256": "154bf08adaaee1cf0fe4f5453d9b378c1ce1aad6058ca32aefee6ae8d3ba5ef1"
+  },
+  "samples": {
+    "directory": "samples/documents/stamp-annotations",
+    "files": {
+      "source.ofd": "ee965b3a5ec03a1b7262f31c100d466b6178617ee452b67ab89c7a65b34aadf3",
+      "flat.pdf": "f3c8300d17f998d6c3b21862e941bdf9ba061dc947ff1198daee6fd0b938b980",
+      "page-1.svg": "ae12100af4bb582d2488c4893089e88a9578fdda02237748dcea24c0d958e4d7",
+      "page-2.svg": "83d60a74b5ed2f896cb5512c4a3f30314005b737d18706d78b771915dd08f982",
+      "page-1.png": "76e70236b2f4bd9db8969b3927f0ecb0f666d3c3d9f4223f4ae1254dd3fb53de"
+    },
+    "deterministic": "Two independent full-suite runs emitted identical source.ofd/flat.pdf/page-1.svg/page-2.svg/page-1.png bytes"
+  },
+  "platformReferenceReproduction": {
+    "method": "Full suite into a fresh assets root; every regenerated file with a tracked counterpart compared to the committed git blob through git hash-object --path",
+    "compared": 328,
+    "identical": 322,
+    "unequal": 6,
+    "unequalCause": "The six svg-diagonal/simple-* test inputs still differ only by their intentionally random DocID, exactly as recorded in round 254",
+    "scope": "No existing tracked sample output changed; the Stamp sample directory is additive and generated deterministically"
+  },
+  "handoff": {
+    "passed": true,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged: AnnotType/Annot/Appearance remain Partial because Link, interactive actions, arbitrary appearance leaves and all signature/verification behavior stay unsupported; only Stamp static appearance joined the supported subset",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/STAMP-ANNOTATIONS.md", "samples/documents/stamp-annotations/README.md", "scripts/verify_handoff.py required-file list"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds", "old rejected-probe recordings"]
+  },
+  "limitations": [
+    "Link annotation type remains unsupported; upstream PDF skips it while AWTMaker draws it, so it needs independent design",
+    "Arbitrary mixed appearance leaves, general graphics/Composite appearance rendering, AddStamp creation APIs and interactive PDF annotations stay unsupported",
+    "No electronic seal, certificate, signature validation, trust chain or timestamp semantics are implemented; all such status stays NOT_VERIFIED",
+    "Real documents carrying signatures remain blocked by the existing whole-signature input refusal in converters/editors, a separate larger increment",
+    "No Linux-only visual renderers were executed on Windows; earlier cross-backend visual failures and thresholds are unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes plus pinned FontTools/Pillow and Python ZIP/XML/PDF checks, not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home and test asset roots; no certificate, credential, deployment, package publication or force push; temporary outputs remain under git-ignored artifacts/"
+}

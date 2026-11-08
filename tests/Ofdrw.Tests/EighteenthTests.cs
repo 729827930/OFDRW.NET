@@ -76,7 +76,7 @@ internal static class EighteenthTests
             (p,x)=>{if(p==part)x.Root!.Elements().Single().SetAttributeValue("NoZoom",true);},
             (p,x)=>{if(p==part)x.Root!.Elements().Single().SetAttributeValue("NoRotate",true);},
             (p,x)=>{if(p==part)x.Root!.Elements().Single().SetAttributeValue("Type","Highlight");},
-            (p,x)=>{if(p==part)x.Root!.Elements().Single().SetAttributeValue("Subtype","Text");},
+            (p,x)=>{if(p==part)x.Root!.Elements().Single().SetAttributeValue("Subtype","");},
             (p,x)=>{if(p==part)x.Root!.Descendants(OfdXml.Namespace+"Appearance").Single().Add(OfdXml.Element("TextObject"));},
             (p,x)=>{if(p==part)x.Root!.Descendants(OfdXml.Namespace+"PathObject").Single().SetAttributeValue("Stroke",true);},
             (p,x)=>{if(p==part)x.Root!.Descendants(OfdXml.Namespace+"AbbreviatedData").Single().Value="M 0 0 L 1 1 C";},
