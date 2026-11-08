@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+281验证提交`c7b2299711f514d113e8d4e56099d37aea57e32c`；6+12专项、全套1914/0、publish 27文件两增量一致、独立acceptance（CID CFF 118608→40496、CFF集合216232→38592、non-CID 764→752、字体可加载/re-save、文本/PNG/CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-281-cid-cff-shortening.json) · [追加记录](../verification/increment-281-completion.json)
+
+281新增CID CFF真正缩短：FDArray/Private偏移重写、固定点布局、OTTO表重写；non-CID保持。 [边界](../FONT-SUBSET-PACKAGE.md)
 280验证提交`d53105ccbc170aa6a7455a38b31535588c7b8d79`；6+12专项、全套1914/0、publish 27文件两增量一致、独立acceptance（non-CID CFF 764→752、A/B不变、C=0E、文本/PNG一致、CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-280-cff-shortening.json) · [追加记录](../verification/increment-280-completion.json)
 
 280新增非CID CFF真正缩短（INDEX重建/偏移重写）；CID CFF仍等长cull，CFF INDEX缩短的CID部分待完成。 [边界](../FONT-SUBSET-PACKAGE.md)

@@ -1,0 +1,18 @@
+{
+  "round": 281,
+  "checkedUTC": "2026-11-08T18:01:04.094173+00:00",
+  "implementationCommit": "c7b2299711f514d113e8d4e56099d37aea57e32c",
+  "baseCommit": "6fd18775c2c02dad6f804d6f6d28aab04a215345",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "CID CFF true shortening: Top DICT ROS/FDArray/FDSelect offsets re-encoded, FDArray DICT Private absolute offsets patched, CharStrings INDEX rebuilt with unused endchar, fixed-point Top INDEX/FDArray lengths, OTTO sfnt tables rewritten. CID now shortens (LayoutFont 118608→40496; OTC face 216232→38592) instead of same-length fallback; non-CID remains 764→752.",
+  "verificationJson": {"path": "docs/verification/increment-281-cid-cff-shortening.json", "sha256": "cb5679f8fda14e8ea131e38e7e720333623a14d8214767dad858c1481060efec"},
+  "tests": {"classes": [{"path": "tests/Ofdrw.Tests/CffSubsetterTests.cs", "cases": 6, "failures": 0}, {"path": "tests/Ofdrw.Tests/OfdFontSubsetTests.cs", "cases": 12, "failures": 0}], "fullSuite": {"tests": 1914, "failures": 0, "time": "55.12", "resultXmlSha256": "218c5dbbb9d32add99f9ff102e5c6f5efd94255648eb2bb98f5af748753f1708", "logSha256": "1787d10fe370f712f1ad409dec377893e9d4d6a116291a0c1c5650957c02f721"}},
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "packageAcceptance": {"passed": true, "reportSha256": "470f23e1a958e2b598f23298cc48c9a8ed831a27441d466f1b3f6daba14d95b7", "checks": "CID CFF 118608→40496; OTC face 216232→38592 OTF; FontTools loads shortened CID font, used A/B charstrings non-empty, unused C=0E, re-save succeeds; export-text/240x160 pixels equal; CLI equals committed samples; non-CID/prior checks pass", "script": "scripts/acceptance_font_subset_package.py"},
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "45a5882cc568403f6194952a444c23347f37990e7c69f480e3d870d5d1bff18e"},
+  "samples": {"subsetCffOfdSha256": "9f5f983963e10df9c9ad55754695d076e20f1e7d267e7aef6d98f30a745e6a80", "subsetCffCollectionOfdSha256": "61bdcfe9e66b0f8b15278fb886977c8d1e1eb16cb310f4f345a4bc5f345cd84c"},
+  "handoff": {"passed": true, "verifiedLinks": 612, "requiredTrackedFiles": 118, "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5}, "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358}, "inventory": "Status counts unchanged; CID CFF v1 now shortens. CFF2, CFF glyph renumbering/Subr compaction, variable fonts, PDF input and encryption remain unsupported.", "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-PACKAGE.md", "samples/documents/font-subset-package/README.md", "scripts/verify_handoff.py"]},
+  "limitations": ["CID v1 layouts where FDArray follows CharStrings only; other layouts refuse. Subrs copied, not compacted; glyph IDs unchanged; CFF2/raw CFF/TTC refuse at Shorten entry.", "Savings are real but not compression-optimal; not PDF/A or OFD-A compliance.", "Earlier frozen failures and Linux-only renderers remain unverified.", "Independent verification used Python/FontTools/Pillow and published CLI; not a second AI review."],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "note": "Follow-up record commit after implementation commit c7b2299711f514d113e8d4e56099d37aea57e32c"
+}
