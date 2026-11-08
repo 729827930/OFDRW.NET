@@ -1,6 +1,8 @@
 # 给下一位AI的可执行接续说明
 
-255补齐上游 `AnnotType` 的 Stamp 静态外观：分组 PageBlock 或单个直叶子（Path/Text/Image）接入既有外观管线，渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留 `Type=Stamp` 与外观身份；`Annot.Subtype`/`Parameters` 按上限保留（不解释）。7专项、全套1822、publish 27文件两构建一致、`scripts/acceptance_stamp_annotations.py`（独立 ZIP/XML/PDF/PNG）与常规acceptance 23项通过；样例 `samples/documents/stamp-annotations`。Link、混合外观、AddStamp 与电子签章/验签仍未支持（真实带签章文档仍受签名输入整体拒绝限制，属独立大增量）。下一步优先 C1 CLICK URI 外部动作（S/M）或 C7 非Goto动作只读容错。 [范围与位置](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json)
+执行队列（自管理）：[BACKLOG.md](BACKLOG.md)（P0/P1/P2，每轮一项；253/255 已完成项已标注）。
+
+255补齐上游 `AnnotType` 的 Stamp 静态外观：分组 PageBlock 或单个直叶子（Path/Text/Image）接入既有外观管线，渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留 `Type=Stamp` 与外观身份；`Annot.Subtype`/`Parameters` 按上限保留（不解释）。7专项、全套1822、publish 27文件两构建一致、`scripts/acceptance_stamp_annotations.py`（独立 ZIP/XML/PDF/PNG）与常规acceptance 23项通过；样例 `samples/documents/stamp-annotations`。Link、混合外观、AddStamp 与电子签章/验签仍未支持（真实带签章文档仍受签名输入整体拒绝限制，属独立大增量）。下一步按队列做 C1 CLICK URI 外部动作或 C7 非Goto动作只读容错。 [范围与位置](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json)
 
 254完成 Windows x64 首次完整交接实测，并把序列化改为宿主无关：PDF 内容流与 SVG 固定 LF、ZIP 中央目录固定提交参考中的 Unix 元数据，`.gitattributes` 保证 SVG/许可证字节引用不被检出换行改写。Windows 上 Release 0警告0错误、全套 1815/1815、27发布文件两次非增量一致、空 PATH CLI 与 `scripts/acceptance.py` 23项通过；重新生成的确定输入文档 322/328 与提交 Linux 参考逐字节一致（其余 6 份仅随机 DocID）。Windows 程序集/PDB/apphost/deps 不作跨平台一致声明；macOS/HTML/GUI/PDF-UA/厂商互操作/远端CI 仍未验。**下一步不要再改跨平台字节约定**，从真实文档缺口继续。 [Windows 冷启动](windows-cold-start.json) · [范围与证据](../verification/increment-254-windows-portability.json)
 

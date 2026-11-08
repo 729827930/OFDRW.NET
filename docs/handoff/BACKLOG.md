@@ -1,0 +1,38 @@
+# 全量迁移执行队列（自管理）
+
+维护方式：每个自动轮次只做一个条目，按 P0→P2 顺序；开工前先做最小复现与上游语义核对，完成后更新交接/证据并推送。`Pending 358` 不是未实现计数（部分已由现有通用模型覆盖），禁止按文件数虚报进度；模块状态保持 `Partial/Pending` 直到真实行为与独立验收等价。
+
+## P0（下一批，真实文档高影响）
+
+| 编号 | 内容 | 状态 | 证据/入口 |
+|---|---|---|---|
+| C2 | Stamp 注释静态外观 + `Annot.Subtype/Parameters` 有界保留 | **完成（255）** | `docs/STAMP-ANNOTATIONS.md`、`docs/verification/increment-255-stamp-annotations.json` |
+| C1 | 直接宿主对象单个 CLICK `URI` 外部动作：读取/检查/PDF `/URI` 链接输出；GotoA/Sound/Movie/PO/DO/多动作仍拒绝；不执行不联网 | 下一轮(256) | `src/Ofdrw.Core/ObjectLinks.cs`、`docs/INCREMENT-27.md` |
+| C7 | 非 Goto 动作只读容错：GotoA/Sound/Movie/页面 PO/DO 至少不因页面加载整体抛错（只读报告，不执行不导出） | 待做 | `ObjectLinks.cs:12-23,55` |
+| C3 | 表格表头 RowSpan + split 模式正文 RowSpan/MinimumHeight（整组迁移，保持 Whole 字节） | 待做 | `src/Ofdrw.Layout/FlowDocument.cs:199-203`、`docs/MULTI-ROW-HEADERS.md` |
+| C4 | 253 多源簇的 region/逐字符坐标保守子集（只返回整簇命中，不把输出字形间距冒充源坐标） | 待做 | `src/Ofdrw.Reader/TextRegions.cs:81-82`、`docs/OVERLAP-CLUSTER-TEXT.md` |
+| C5 | OFD-A 预检引用闭包/自包含深度（23 规则保持，不 schema 全验、不修复） | 待做 | `src/Ofdrw.Tool/OfdArchivePreflight.cs`、`docs/INCREMENT-105.md` |
+| C8 | `Extensions`/`Versions` 有界读取与保留（不解释扩展业务） | 待做 | `docs/inventory`、`src/Ofdrw.Core` |
+
+## P1（核心能力缺口）
+
+归档转换器 handler 子集；`gm` ASN.1/SES v1/v4/v5 + SM3/SHA 已知答案；`sign` 验证容器接口（不碰私钥）；`crypto` 文档加解密分阶段；PDF 输入转换（L）；字体子集化与系统发现（L，禁静默 fallback）；JBIG2/JPEG2000/CMYK JPEG 等有界编解码；真实电子签章外观 C6（L，需合法样例与格式/许可证据）；reader 关键词位置模型 API。
+
+## P2（决策/环境）
+
+`pkg` Java 父子容器 API；`layout` 完整引擎策略；`graphics2d`/`gv`/`full` 聚合模块决策；`tool` 低层合并 API；平台与历史视觉失败（依赖 Linux 渲染器，`BLOCKED-BY-ENV`，不得无新假设重跑）；迁移清单/backlog 维护。
+
+## 每轮固定流程
+
+1. `git status`/`git log`/交接文档核对，保护未提交内容；
+2. 选一项，写最小复现并保留原始输入/失败判定（失败不许抹除或改阈值）；
+3. 实现真实行为 + 上限/原子拒绝；新测试（专项 4–8 项）+ 受影响回归；
+4. 全套独立测试程序 + `dotnet publish` + 空 PATH CLI + `scripts/acceptance.py`；必要时新增独立 Python 验收脚本；
+5. 更新 `HANDOFF.md`、`STATUS.md`、`KNOWN-ISSUES.md`、`NEXT-AI.md`、范围文档与验证 JSON；
+6. 提交、正常快进推送 `origin/main`，fetch/API 核对；失败保留本地提交并如实报告。
+
+## 约束
+
+- 不虚称完成、不改冻结失败/阈值、不强推、不部署/发包、不读真实私钥与无关业务数据；
+- Windows 本机可用的独立工具：Python 3.12 + FontTools 4.61.1 + Pillow 12.3.0、Java 21、PowerShell；Linux 专属渲染器（Poppler/RSVG/Cairo/HarfBuzz）本轮未验；
+- 生成文档跨平台字节约定见 `docs/handoff/windows-cold-start.json`，不要回改。
