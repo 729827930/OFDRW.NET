@@ -107,6 +107,46 @@ try:
         data = pdf.read_bytes()
         if not data.startswith(b"%PDF") or b"/Type /Pages" not in data:
             raise AssertionError(f"Invalid PDF {pdf}")
+    # Pruned-cmap variant: only the same font part changes, used A/V mappings remain, B mapping is removed.
+    pruned_path = samples / "subset-pruned.ofd"
+    with zipfile.ZipFile(pruned_path) as pr, zipfile.ZipFile(original) as og:
+        if pr.testzip() is not None:
+            raise AssertionError("Pruned OFD ZIP CRC failure")
+        if set(pr.namelist()) != set(og.namelist()):
+            raise AssertionError("Pruned package part names changed")
+        pruned_changed = [n for n in pr.namelist() if pr.read(n) != og.read(n)]
+        if pruned_changed != [font_part]:
+            raise AssertionError(f"Pruned package changed unexpected parts: {pruned_changed}")
+        pruned_font = pr.read(font_part)
+    if len(pruned_font) >= len(subset_font):
+        raise AssertionError("Pruned font is not smaller than the non-pruned subset")
+    pruned_before = TTFont(__import__("io").BytesIO(original_font), lazy=False)
+    pruned_after = TTFont(__import__("io").BytesIO(pruned_font), lazy=False)
+    if pruned_before.getGlyphOrder() != pruned_after.getGlyphOrder():
+        raise AssertionError("Pruned glyph order changed")
+    before_cmap, after_cmap = pruned_before.getBestCmap(), pruned_after.getBestCmap()
+    for ch in "AV":
+        if before_cmap.get(ord(ch)) != after_cmap.get(ord(ch)):
+            raise AssertionError(f"Pruned used mapping changed: {ch}")
+    if len(after_cmap) >= len(before_cmap):
+        raise AssertionError("Pruned cmap did not remove unused mappings")
+    pruned_before.close(); pruned_after.close()
+    run([executable, "export-text", pruned_path, clean / "pruned.txt"])
+    if (clean / "pruned.txt").read_bytes() != (clean / "original.txt").read_bytes():
+        raise AssertionError("Pruned exported text changed")
+    run([executable, "render", pruned_path, 1, 240, 160, clean / "pruned.png"])
+    with Image.open(clean / "pruned.png") as pruned_img:
+        if pruned_img.tobytes() != a_img.tobytes():
+            raise AssertionError("Pruned rendered pixels changed")
+    pruned_generated = clean / "pruned-generated.ofd"
+    run([executable, "subset-fonts", original, pruned_generated, "--prune-cmap"])
+    with zipfile.ZipFile(pruned_generated) as pg, zipfile.ZipFile(pruned_path) as ps:
+        if pg.testzip() is not None:
+            raise AssertionError("Pruned CLI OFD ZIP CRC failure")
+        if any(pg.read(n) != ps.read(n) for n in pg.namelist()):
+            raise AssertionError("CLI --prune-cmap output differs from committed pruned sample")
+    report["pruned"] = {"fontBytes": len(pruned_font), "cmapEntries": [len(before_cmap), len(after_cmap)]}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:

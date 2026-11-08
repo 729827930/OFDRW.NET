@@ -13,6 +13,7 @@ internal static class OfdFontSubsetTests
         ("Referenced TrueType payload is replaced and other parts stay byte exact",Roundtrip),
         ("Shared fonts templates and page rasters survive package subsetting",SharedRendering),
         ("CFF fonts and font limits refuse without partial packages",Refusals),
+        ("Pruned cmap package keeps text and pixels while shrinking",PrunePackage),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -63,6 +64,13 @@ internal static class OfdFontSubsetTests
         var empty=new FixedDocumentBuilder(new("ofd-font-subset271-empty",CreationDate:Date),new(0,0,80,60));empty.AddPage();
         using var none=Open(empty.BuildPackage());var result=OfdFontSubsetter.Build(none);Eq(0,result.ReplacedFonts);Eq(0,result.SkippedFonts);Eq(0,result.Parts.Count);
     }
+    static void PrunePackage()
+    {
+        using var reader=Open(Package(Ttf()));var plain=OfdFontSubsetter.Build(reader);var pruned=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(PruneCmap:true)));
+        Yes(pruned.SubsetFontBytes<plain.SubsetFontBytes);Eq(1,pruned.ReplacedFonts);
+        using var after=Open(pruned.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -71,5 +79,8 @@ internal static class OfdFontSubsetTests
         using var reader=Open(package);var result=OfdFontSubsetter.Build(reader);
         result.Package.Write(Path.Combine(folder,"subset.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report.json"),JsonSerializer.Serialize(new{result.DocumentIndex,result.ReplacedFonts,result.SkippedFonts,result.OriginalFontBytes,result.SubsetFontBytes,result.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var pruned=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(PruneCmap:true)));
+        pruned.Package.Write(Path.Combine(folder,"subset-pruned.ofd"),true);
+        File.WriteAllText(Path.Combine(folder,"report-pruned.json"),JsonSerializer.Serialize(new{pruned.DocumentIndex,pruned.ReplacedFonts,pruned.SkippedFonts,pruned.OriginalFontBytes,pruned.SubsetFontBytes,pruned.Parts},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

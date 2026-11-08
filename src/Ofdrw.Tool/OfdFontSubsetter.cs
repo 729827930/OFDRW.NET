@@ -4,7 +4,7 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-public sealed record OfdFontSubsetLimits(int MaxFonts=64,long MaxOutputBytes=64*1024*1024,TtfSubsetLimits? Ttf=null);
+public sealed record OfdFontSubsetLimits(int MaxFonts=64,long MaxOutputBytes=64*1024*1024,TtfSubsetLimits? Ttf=null,TtfSubsetOptions? TtfOptions=null);
 
 /// <summary>One font data part attempted by <see cref="OfdFontSubsetter"/>. Replaced=false means the
 /// TrueType subset was not smaller (or the font had no listed used glyphs), so original bytes were kept.</summary>
@@ -34,7 +34,7 @@ public static class OfdFontSubsetter
             if(ids.Count==0){skipped++;changed.Add(new(usage.FontDataPath,0,0,0,false));continue;}
             if(usage.IsCff)throw new NotSupportedException("Referenced CFF fonts cannot be subset by the TrueType-only writer: "+usage.FontDataPath);
             var originalData=reader.ReadPart(usage.FontDataPath);
-            var result=TtfSubsetter.Subset(originalData,ids,limits.Ttf);
+            var result=TtfSubsetter.Subset(originalData,ids,limits.Ttf,limits.TtfOptions);
             original+=originalData.Length;
             if(result.NewBytes>=originalData.Length){skipped++;subsetBytes+=originalData.Length;changed.Add(new(usage.FontDataPath,originalData.Length,originalData.Length,ids.Count,false));continue;}
             replacements.Add(usage.FontDataPath,result.FontBytes);replaced++;subsetBytes+=result.NewBytes;

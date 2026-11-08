@@ -7,6 +7,7 @@
 | `original.ofd` | 单页、嵌入 `Fixtures/Composition/overlap-wide.ttf`（TrueType），文本 `AV` |
 | `subset.ofd` | 仅将字体部件替换为保留 glyph ID 的子集：未用字形空轮廓，其余部件（XML/页面/资源声明等）逐字节不变 |
 | `report.json` | `OfdFontSubsetResult` 摘要（替换字体数、原/新字节数、部件路径） |
+| `subset-pruned.ofd` | 在 `subset.ofd` 基础上额外裁剪 cmap（`--prune-cmap`）：未用编码映射删除、used glyph 映射/glyph ID 不变；`report-pruned.json` 为其摘要 |
 
 ## 独立核验
 

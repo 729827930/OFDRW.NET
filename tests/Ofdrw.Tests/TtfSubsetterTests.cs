@@ -10,6 +10,7 @@ internal static class TtfSubsetterTests
         ("Cmap metrics and determinism survive outline subsetting",CmapMetricsDeterminism),
         ("CFF collections malformed bytes and composite retention refuse",Refusals),
         ("Keeping only glyph zero leaves a loadable bounded font",KeepGlyphZero),
+        ("Cmap pruning removes unused mappings while preserving used glyph IDs",CmapPruning),
         ("Subset samples are written for independent font verification",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -59,6 +60,16 @@ internal static class TtfSubsetterTests
     {
         var bytes=Ttf();var result=TtfSubsetter.Subset(bytes,new ushort[]{0});Eq(1,result.KeptGlyphs);Eq(11,result.RemovedGlyphs);
         var subset=SfntFont.Load(result.FontBytes);Eq(12,subset.GlyphCount);var original=SfntFont.Load(bytes);Eq(original.GetGlyphId('A'),subset.GetGlyphId('A'));Yes(result.NewBytes<bytes.Length);
+    }
+    static void CmapPruning()
+    {
+        var bytes=Ttf();var font=SfntFont.Load(bytes);var a=font.GetGlyphId('A');var v=font.GetGlyphId('V');var used=new ushort[]{0,a,v};
+        var pruned=TtfSubsetter.Subset(bytes,used,options:new(PruneCmap:true));var plain=TtfSubsetter.Subset(bytes,used);
+        var subset=SfntFont.Load(pruned.FontBytes);Eq(a,subset.GetGlyphId('A'));Eq(v,subset.GetGlyphId('V'));Eq(0,subset.GetGlyphId('B'));Eq(12,subset.GlyphCount);
+        Yes(pruned.NewBytes<plain.NewBytes);Eq(true,pruned.FontBytes.SequenceEqual(TtfSubsetter.Subset(bytes,used,options:new(PruneCmap:true)).FontBytes));
+        var variation=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/VariationCmap/variation.ttf"));
+        Refuse(()=>TtfSubsetter.Subset(variation,new ushort[]{0},options:new(PruneCmap:true)));
+        Refuse(()=>TtfSubsetter.Subset(bytes,new ushort[]{0},options:new(PruneCmap:true)));
     }
     static void Samples()
     {

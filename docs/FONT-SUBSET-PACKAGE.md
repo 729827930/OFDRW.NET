@@ -31,3 +31,10 @@ OfdFontSubsetResult OfdFontSubsetter.Build(OfdReader reader, int documentIndex =
 - `samples/documents/font-subset-package/`
 - `scripts/acceptance_font_subset_package.py`（ZIP 部件、FontTools、CLI 文本/像素/PDF/覆盖拒绝）
 - `docs/verification/increment-271-font-subset-package.json`
+
+## 272 追加：cmap 裁剪（保留 glyph ID）
+
+- `TtfSubsetter.Subset(..., options: new(PruneCmap: true))`：删除仅映射到被清空字形的编码条目，保留所有 retained glyph 的映射与 glyph ID；重建 format 4/12 子表并重写 cmap 长度/编码记录偏移。
+- 不支持格式（如 format 14）、损坏表、或其他子表被裁空 → 显式拒绝；默认 `PruneCmap=false` 保持旧行为。
+- `OfdFontSubsetLimits.TtfOptions` 与 CLI `subset-fonts ... --prune-cmap` 接入；仍只替换字体载荷，其他部件逐字节不变。
+- 样例 `subset-pruned.ofd`：1568→1188 字节字体、cmap 条目 12→3；`export-text`/240×160 PNG 与原始一致，used A/V 映射不变，未用 B 映射移除。
