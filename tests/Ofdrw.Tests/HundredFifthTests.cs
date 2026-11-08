@@ -44,7 +44,7 @@ internal static class HundredFifthTests
         var p=Package(res,E("Page",E("PageRes","/D/R/Res.xml"))).AddPart("assets/not-read.pfx",[255,0,13]);var r=Check(p);
         Eq(ArchiveRuleStatus.Violated,Result(r).Status); // ../ escapes the package-root BaseLoc.
         res.Element(OfdXml.Namespace+"ColorSpaces")!.Elements().First().SetAttributeValue("Profile","icc.bin");r=Check(Package(res,E("Page",E("PageRes","/D/R/Res.xml"))).AddPart("assets/not-read.pfx",[255]));
-        Eq(ArchiveRuleStatus.Passed,Result(r).Status);Eq(4,r.Usage.XmlParts);Eq(0,r.Usage.ImageParts);Eq(23,r.Rules.Count);Eq(0,r.NotImplementedRules.Count);
+        Eq(ArchiveRuleStatus.Passed,Result(r).Status);Eq(4,r.Usage.XmlParts);Eq(0,r.Usage.ImageParts);Eq(24,r.Rules.Count);Eq(0,r.NotImplementedRules.Count);
         Eq(ArchiveRuleStatus.Passed,Result(Check(Package(Font("literal%2e%2e.bin")))).Status);
     }
     static void External()

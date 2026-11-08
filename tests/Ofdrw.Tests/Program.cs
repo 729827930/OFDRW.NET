@@ -177,6 +177,7 @@ tests=tests.Concat(UriActionTests.Cases).ToArray();
 tests=tests.Concat(UnsupportedActionTests.Cases).ToArray();
 tests=tests.Concat(HeaderRowSpanTests.Cases).ToArray();
 tests=tests.Concat(ClusterRegionTests.Cases).ToArray();
+tests=tests.Concat(ReferenceClosureTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)
 {

@@ -33,7 +33,7 @@ internal static class HundredFourthTests
     static ArchiveRuleResult Rule(ArchivePreflightReport r,string id)=>r.Rules.Single(x=>x.Rule==id);
     static void Standard()
     {
-        var page=Content(E("PageBlock",Text(null,"2 0 0 1 20 -3"),E("ImageObject",new XAttribute("Interpolate","TRUE"))));var r=Check(Package(page));foreach(var id in Rules.Take(3))Eq(ArchiveRuleStatus.Warning,Rule(r,id).Status);Eq(ArchiveRuleStatus.Passed,Rule(r,Rules[3]).Status);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(false,r.FullConformanceChecked);Eq(23,r.Rules.Count);Eq(0,r.NotImplementedRules.Count);
+        var page=Content(E("PageBlock",Text(null,"2 0 0 1 20 -3"),E("ImageObject",new XAttribute("Interpolate","TRUE"))));var r=Check(Package(page));foreach(var id in Rules.Take(3))Eq(ArchiveRuleStatus.Warning,Rule(r,id).Status);Eq(ArchiveRuleStatus.Passed,Rule(r,Rules[3]).Status);Eq("NOT_VERIFIED",r.CryptographicSignatureStatus);Eq(false,r.FullConformanceChecked);Eq(24,r.Rules.Count);Eq(0,r.NotImplementedRules.Count);
         r=Check(Package(E("Page",Text(null,"2 0 0 1 20 -3"),E("ImageObject",new XAttribute("Interpolate","true")))));foreach(var id in Rules.Take(3))Eq(1,Rule(r,id).Issues.Count);
     }
     static void HScale()

@@ -11,7 +11,7 @@
 | C7 | 非 Goto 动作只读容错（下一轮 257）：GotoA/Sound/Movie/页面 PO/DO 至少不因页面加载整体抛错（只读报告，不执行不导出） | 待做 | [URI-ACTIONS.md](../URI-ACTIONS.md)、`ObjectLinks.cs:12-23,55` |
 | C3 | 表格表头 RowSpan（下一轮 258） + split 模式正文 RowSpan/MinimumHeight（整组迁移，保持 Whole 字节） | 待做 | `src/Ofdrw.Layout/FlowDocument.cs:199-203`、`docs/MULTI-ROW-HEADERS.md` |
 | C4 | 253 多源簇的 region（下一轮 259）/逐字符坐标保守子集（只返回整簇命中，不把输出字形间距冒充源坐标） | 待做 | `src/Ofdrw.Reader/TextRegions.cs:81-82`、`docs/OVERLAP-CLUSTER-TEXT.md` |
-| C5 | OFD-A 预检引用闭包/自包含深度（23 规则保持，不 schema 全验、不修复） | 待做 | `src/Ofdrw.Tool/OfdArchivePreflight.cs`、`docs/INCREMENT-105.md` |
+| C5 | OFD-A 预检引用闭包/自包含深度 | **完成（260，24规则）** | `src/Ofdrw.Tool/OfdArchivePreflight.cs`、`docs/INCREMENT-105.md` |
 | C8 | `Extensions`/`Versions` 有界读取与保留（不解释扩展业务） | 待做 | `docs/inventory`、`src/Ofdrw.Core` |
 
 ## P1（核心能力缺口）

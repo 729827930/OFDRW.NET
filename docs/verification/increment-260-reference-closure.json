@@ -1,0 +1,87 @@
+{
+  "round": 260,
+  "baseCommit": "ab0873b069a6179b42f6da6b0028769cddb45f8b",
+  "scope": "New bounded OFD-A archive preflight rule REFERENCE_CLOSURE: reachability from OFD.xml default DocBody/DocRoot through Document metadata pointers, pages/templates, PageRes/Res declarations and their FontFile/MediaFile/ICC payloads, annotation appearance parts and attachment payloads. Dangling targets / duplicate page or template IDs / undeclared template refs / annotation page mismatches = ERROR; unreachable XML parts = WARN; reference depth and XML/reference/issue budgets are enforced. No inline content, resource-ID cross resolution, payload semantics, schema validation, repair or signature verdict. The prior 23 rules are unchanged.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-archive/src/main/java/org/ofdrw/archive/rules/... (archive preflight rule model)"
+    ],
+    "basis": "Bounded metadata-only preflight extension; no Java archive execution, signing, repair or full GB/T 42133 claim.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python ZIP/XML fixture checks and published CLI inspect-archive outcomes; no second AI review",
+    "files": {
+      "src/Ofdrw.Tool/OfdArchivePreflight.cs": "544b634106c8bd7fba25a849ad85af0389b05744a08d1541a77ad08e2cacde24",
+      "src/Ofdrw.Tool/ArchiveReferenceClosure.cs": "8d57846adbb8b8b22debfff466b29b07647f3fa7576306fb62dc22668e070484",
+      "tests/Ofdrw.Tests/ReferenceClosureTests.cs": "83c1734a11373752fd8ec660f04731e6ca4eea577631b78c87fd410171d6fba0",
+      "tests/Ofdrw.Tests/Program.cs": "a84ce55b75f04d8e1cf37936aa94d321834dc0a382331b2bf8a0d64aed896e4e",
+      "scripts/acceptance_reference_closure.py": "4338c00a28cc85863259fc969cb5b2cd31ec7dba4d51922e1099dcaa79098879",
+      "docs/REFERENCE-CLOSURE.md": "180ffcc6f5bc0e032e9dd61cf26d244df78fde56d925d3e529c079d0c3c3514b",
+      "samples/documents/reference-closure/README.md": "1a8783425769a884194b82c3174041c4cda146eb095efc6b2c26e05c08e3ada4"
+    },
+    "checks": [
+      "Implemented list now has 24 rules; REFERENCE_CLOSURE dispatches in the bounded Run switch and preserves the existing signed-input restriction.",
+      "BFS reachability follows only documented part-reference fields; missing targets are errors, unreachable XML parts are warnings, and duplicate/undeclared declarations are errors.",
+      "ArchiveCheckLimits gains MaxReferenceDepth (default16, valid1..64) and the Context enforces it; XML/reference/issue/byte/node limits are reused.",
+      "All 12 older archive tests that selected broader rule sets were updated (rule-count/skip-count and explicit closure exclusion for the image/color and annotation-scope helpers); their original assertions were superseded, none silently deleted.",
+      "Report scope text now states bounded XML reference closure rather than claiming full self-containment."
+    ]
+  },
+  "supersededAssertions": [
+    {"tests": ["NinetySeventhTests.Clean", "NinetySeventhTests.Selection", "NinetyEighthTests.Boundaries", "NinetyNinthTests.Opaque", "HundredthTests.Direct", "HundredFirstTests.Placement", "HundredSecondTests.Selection", "HundredFourthTests.Standard", "HundredFifthTests.Local"], "old": "registered rule count 23 / skipped 22 / rules.count 23", "new": "24 registered rules / skipped 23 / rules.count 24", "reason": "new bounded REFERENCE_CLOSURE rule added; prior rule semantics untouched"},
+    {"tests": ["NinetyEighthTests", "NinetyNinthTests"], "old": "broad helper selected every supported rule except 8 legacy rules", "new": "helper additionally excludes REFERENCE_CLOSURE", "reason": "these fixtures intentionally declare never-opened dangling page/metadata targets to test other metadata rules; the new closure rule is covered by ReferenceClosureTests and the dedicated acceptance"}
+  ],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/ReferenceClosureTests.cs", "cases": 7, "failures": 0},
+    "fullSuite": {
+      "tests": 1854,
+      "failures": 0,
+      "time": "53.568224",
+      "resultXmlSha256": "ac1a2c288823d5c79f6e2d1e0fa4f72419cdebb78f29da26c793faf414e27e9f",
+      "logSha256": "6857a9989b5e03deabe422a7446a8f9d468827c1259ee61109d09e4a62722c68"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": true
+  },
+  "closureAcceptance": {
+    "passed": true,
+    "reportSha256": "2af5f95d16311cee6aca5126d6e7b901bba97c602bec9959d25a60b3442c9792",
+    "checks": "Independent Python ZIP/XML verifies the clean fixture's 9 declared parts all exist, broken fixture's declared page Doc/Pages/Missing.xml is absent, orphan fixture contains Doc/Unused.xml; published inspect-archive --rules REFERENCE_CLOSURE returns Passed/Violated/Warning respectively, 24 registered rules, Violated exit2 with the exact missing location, Warning still exit0; committed reports match the live statuses",
+    "script": "scripts/acceptance_reference_closure.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "8eaf8728a9c6931fa3713747a7ecce74b20a26f858f29658cf75a123f4510545", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}},
+  "samples": {
+    "directory": "samples/documents/reference-closure",
+    "deterministic": true,
+    "files": {
+      "clean.ofd": "1848df45fd13a970d7e908797bbd137bfaa7f0f36ed2de1519e66e96616d000b",
+      "broken.ofd": "4b40f829ae9b76d3b6b6e975118f4f43e4d2fd636868e65e8bdb9e9d98a24591",
+      "orphan.ofd": "528727068be63213b174e3fbb218ca66663e47df824befa82d5c2268e8cb31e0",
+      "clean-report.json": "866495e05c79cb0eb528ab79470718b4305d840e1e1a0f909639aa8079d29f92",
+      "broken-report.json": "fafa2db2ceb6cfdbbae5e285ac183f2fcc23facdd13036f2fb49bd2a9221668e"
+    }
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged; archive handling remains Partial because full GB/T42133 schema, inline content/resource-ID graph, payload semantics, repair and authentication stay unsupported",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/REFERENCE-CLOSURE.md", "samples/documents/reference-closure/README.md", "scripts/verify_handoff.py"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Closure is part-level only; inline Content objects, ResourceID/Font cross-resolution and composite expansion remain outside this rule",
+    "No payload content/CRC/font-subsetting/ICC validation; Attachments/MediaFile targets are existence-checked only",
+    "No schema validation, repair, conversion or signature verification; passing REFERENCE_CLOSURE is not an OFD-A certificate",
+    "Signed inputs keep the existing restriction: only explicit SIGNATURE-only diagnostics are admitted",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python ZIP/XML checks and published CLI JSON outcomes; not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}
