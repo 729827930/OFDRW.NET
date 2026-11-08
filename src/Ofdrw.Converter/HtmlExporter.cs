@@ -8,7 +8,11 @@ namespace Ofdrw.Converter;
 /// <summary>Bounded offline static preview. Zero-based order and repeats are retained;
 /// null/empty means all pages of DocumentIndex. Text remains outlined SVG, without
 /// an HTML selection layer, navigation, attachments, scripts or external resources.</summary>
-public sealed record HtmlExportOptions(int DocumentIndex=0,IReadOnlyList<int>? PageIndexes=null,int WidthPixels=1000,bool FlattenAnnotations=false,int MaxOutputBytes=32*1024*1024,int MaxTotalPixels=16*1024*1024);
+public sealed record HtmlExportOptions(int DocumentIndex=0,IReadOnlyList<int>? PageIndexes=null,int WidthPixels=1000,bool FlattenAnnotations=false,int MaxOutputBytes=32*1024*1024,int MaxTotalPixels=16*1024*1024)
+{
+    /// <summary>Explicitly tolerate and drop passive Document Extensions from the static preview; absent consent refuses.</summary>
+    public bool OmitDocumentExtensions {get;init;}
+}
 
 /// <summary>Static HTML adaptation of upstream HTMLExporter, with isolated SVG images.
 /// Existing SVG support/refusals apply. Does not own the reader or caller stream.</summary>
@@ -42,7 +46,7 @@ public static class HtmlExporter
             // Base64 costs four bytes per three SVG bytes. Reserve exact markup and
             // footer bytes, so an output budget equal to the final length succeeds.
             var remaining=o.MaxOutputBytes-encoded-Encoding.UTF8.GetByteCount(prefix+suffix+"</main></body></html>\n");if(remaining<4)throw new InvalidDataException("HTML output byte budget exceeded before SVG generation.");
-            var svg=SvgPageExporter.BuildWithinBudget(reader,item.Page+1,new(o.DocumentIndex,item.Density,o.FlattenAnnotations,Math.Min(16*1024*1024,remaining/4*3)),Charge);
+            var svg=SvgPageExporter.BuildWithinBudget(reader,item.Page+1,new(o.DocumentIndex,item.Density,o.FlattenAnnotations,Math.Min(16*1024*1024,remaining/4*3)){OmitDocumentExtensions=o.OmitDocumentExtensions},Charge);
             Add(prefix);Add(Convert.ToBase64String(svg));Add(suffix);
         }
         Add("</main></body></html>\n");return Encoding.UTF8.GetBytes(text.ToString());

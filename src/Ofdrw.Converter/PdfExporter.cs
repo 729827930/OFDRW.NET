@@ -21,6 +21,8 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     /// Resolves cross-document name collisions explicitly; source names and outline titles stay unchanged.</summary>
     public bool NamespaceBookmarks {get;init;}
     public ImageSourceMode ImageSources {get;init;}=ImageSourceMode.RejectSubstitution;
+    /// <summary>Explicitly tolerate a bounded passive Document/Extensions subtree and drop it from static PDF output. Absent consent refuses rather than silently discarding business XML.</summary>
+    public bool OmitDocumentExtensions {get;init;}
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
     public PdfRoundDotMode RoundDots {get;init;}=PdfRoundDotMode.PdfDashes;
     /// <summary>Explicit local-mm curve flattening for SourceCircles only.
@@ -36,7 +38,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -79,6 +81,7 @@ public static class PdfExporter
         private readonly bool flattenAnnotations;
         private readonly bool embedAttachments;
         private readonly bool embedCustomTags;
+        private readonly bool omitDocumentExtensions;
         private readonly int[]? selectedPages;
         private readonly PdfRoundDotMode roundDots;
         private readonly double? roundDotFlatness;
@@ -101,7 +104,7 @@ public static class PdfExporter
         private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false)
         {
             if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
@@ -110,7 +113,7 @@ public static class PdfExporter
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
             if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
-            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
         }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
@@ -195,7 +198,8 @@ public static class PdfExporter
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
             if(root.Element(OfdXml.Namespace+"CustomTags")!=null&&!embedCustomTags)throw new NotSupportedException("PDF custom XML requires explicit EmbedCustomTags consent; no business XML is silently discarded.");
-            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":"")+(embedCustomTags?" CustomTags":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
+            if(root.Element(OfdXml.Namespace+"Extensions")!=null&&!omitDocumentExtensions)throw new NotSupportedException("PDF export requires explicit OmitDocumentExtensions consent for passive Document Extensions; static PDF cannot carry extension XML.");
+            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":"")+(embedCustomTags?" CustomTags":"")+(omitDocumentExtensions?" Extensions":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
             if(embedCustomTags)attachments.AddCustomTags(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");

@@ -21,6 +21,7 @@ internal static class PdfPageCommands
                 case "--embed-attachments":options=options with{EmbedAttachments=true};break;
                 case "--namespace-bookmarks":options=options with{NamespaceBookmarks=true};break;
                 case "--embed-custom-tags":options=options with{EmbedCustomTags=true};break;
+                case "--omit-document-extensions":options=options with{OmitDocumentExtensions=true};break;
                 case "--image-source":options=options with{ImageSources=ImageSourceArguments.Parse(Value())};break;
                 case "--missing-deltax":options=options with{TextAdvances=TextAdvanceArguments.Parse(Value())};break;
                 case "--round-dots":options=options with{RoundDots=Value()switch{"pdf"=>PdfRoundDotMode.PdfDashes,"source"=>PdfRoundDotMode.SourceCircles,_=>throw new ArgumentException("Round dots mode must be pdf or source.")}};break;

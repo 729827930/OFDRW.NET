@@ -64,6 +64,8 @@ public sealed partial class OfdReader : IDisposable
         documentPaths.Add(documentIndex,path);return path;
     }
 
+    /// <summary>Bounded passive Document/Extensions subtree, or null when absent. Extension semantics are never interpreted or fetched.</summary>
+    public OfdExtensions? GetDocumentExtensions(int documentIndex = 0) => GetDocument(documentIndex).Extensions;
     public OfdDocument GetDocument(int documentIndex = 0)
     {
         var path = GetDocumentPath(documentIndex);

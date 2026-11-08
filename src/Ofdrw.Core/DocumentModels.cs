@@ -51,13 +51,26 @@ public sealed class OfdRoot
 
     public OfdRoot(IEnumerable<DocumentBody> documents, string version = "1.2", string docType = "OFD")
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(version);
-        ArgumentException.ThrowIfNullOrWhiteSpace(docType);
-        Version = version;
-        DocType = docType;
+        Version = ValidateVersion(version);
+        DocType = ValidateDocType(docType);
         Documents = Array.AsReadOnly(documents.ToArray());
         if (Documents.Count == 0) throw new InvalidDataException("OFD requires a DocBody.");
         foreach (var document in Documents) ArgumentException.ThrowIfNullOrWhiteSpace(document.DocumentRoot);
+    }
+
+    private static string ValidateVersion(string? version)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(version);
+        if(version.Length is <1 or >16||version[0]=='.'||version[^1]=='.'||version.Contains("..",StringComparison.Ordinal)||version.Any(c=>c!='.'&&(c<'0'||c>'9')))
+            throw new ArgumentException("OFD Version must be1..16 ASCII digits and dots with no empty segments.",nameof(version));
+        return version;
+    }
+
+    private static string ValidateDocType(string? docType)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(docType);
+        if(docType.Length is <1 or >32||docType.Any(c=>c is < ' ' or > '~'))throw new ArgumentException("OFD DocType must be1..32 printable ASCII characters.",nameof(docType));
+        return docType;
     }
 
     public XDocument ToXml() => OfdXml.Document(OfdXml.Element("OFD",
@@ -97,15 +110,17 @@ public sealed class OfdDocument
     public OfdPermissions? Permissions { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public OfdViewPreferences? ViewPreferences { get; init; }
+    public OfdExtensions? Extensions { get; }
 
     public OfdDocument(uint maxUnitId, Box? defaultPageBox, IEnumerable<PageReference> pages,
         IEnumerable<string>? publicResources = null, IEnumerable<string>? documentResources = null,
         IEnumerable<TemplateDefinition>? templates = null, PageArea? defaultArea = null, OfdId? defaultColorSpace = null,
-        string? annotations = null, string? attachments = null, OfdNavigation? navigation = null)
+        string? annotations = null, string? attachments = null, OfdNavigation? navigation = null, OfdExtensions? extensions = null)
     {
         MaxUnitId = maxUnitId;
         Annotations = annotations;
         Attachments = attachments;
+        Extensions = extensions;
         Navigation = navigation??OfdNavigation.Empty;
         defaultColorSpace?.Validate(); DefaultColorSpace = defaultColorSpace;
         DefaultArea = defaultArea ?? (defaultPageBox is null ? null : new PageArea(defaultPageBox));
@@ -144,7 +159,7 @@ public sealed class OfdDocument
         Navigation.ToElements(),
         Annotations is null ? null : OfdXml.Element("Annotations", Annotations),
         Attachments is null ? null : OfdXml.Element("Attachments", Attachments),
-        CustomTags is null ? null : OfdXml.Element("CustomTags", CustomTags)));
+        CustomTags is null ? null : OfdXml.Element("CustomTags", CustomTags), Extensions?.ToXml()));
 
     public static OfdDocument Parse(XDocument xml)
     {
@@ -162,7 +177,7 @@ public sealed class OfdDocument
             PageArea.Parse(common.Element(OfdXml.Namespace + "PageArea")),
             common.Element(OfdXml.Namespace + "DefaultCS") is { } cs ? OfdId.Parse(cs.Value.Trim()) : null,
             (string?)root.Element(OfdXml.Namespace + "Annotations"),
-            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml)){Permissions=OfdPermissions.ParseDocument(root),ViewPreferences=OfdViewPreferences.ParseDocument(root),CustomTags=CustomTagPointer(root)};
+            (string?)root.Element(OfdXml.Namespace + "Attachments"),OfdNavigation.ParseDocument(xml),OfdExtensions.FromDocument(root)){Permissions=OfdPermissions.ParseDocument(root),ViewPreferences=OfdViewPreferences.ParseDocument(root),CustomTags=CustomTagPointer(root)};
     }
     private static string? CustomTagPointer(XElement root)
     {

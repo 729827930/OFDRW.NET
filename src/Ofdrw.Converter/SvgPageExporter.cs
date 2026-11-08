@@ -27,6 +27,8 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitObjectLinks {get;init;}
     /// <summary>Explicitly discard the bounded passive attachment index/payload references. Payloads are not embedded or validated as content.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitAttachments {get;init;}
+    /// <summary>Explicitly tolerate a bounded passive Document/Extensions subtree and drop it from static SVG output; absent consent refuses rather than silently discarding business XML.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitDocumentExtensions {get;init;}
 }
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
@@ -92,7 +94,8 @@ public static partial class SvgPageExporter
             var doc=reader.ReadXmlPart(reader.GetDocumentPath(o.DocumentIndex)).Root!;
             // A static page is an explicit limited export, not an implicit loss of
             // interactive navigation, embedded payloads or business document XML.
-            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":"")+(o.OmitNavigation?" Bookmarks Outlines":"")+(o.OmitAttachments?" Attachments":""));
+            if(doc.Element(OfdXml.Namespace+"Extensions")!=null&&!o.OmitDocumentExtensions)throw new NotSupportedException("SVG export requires explicit OmitDocumentExtensions consent for passive Document Extensions; static SVG cannot carry extension XML.");
+            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":"")+(o.OmitNavigation?" Bookmarks Outlines":"")+(o.OmitAttachments?" Attachments":"")+(o.OmitDocumentExtensions?" Extensions":""));
             if(document.CustomTags!=null||document.Attachments!=null&&!o.OmitAttachments)throw new NotSupportedException("SVG pages do not preserve business XML or attachments without explicit omission.");
             var navigationOmitted=o.OmitNavigation&&doc.Elements().Any(e=>e.Name==OfdXml.Namespace+"Bookmarks"||e.Name==OfdXml.Namespace+"Outlines");
             var attachmentsOmitted=o.OmitAttachments&&document.Attachments!=null;var bookmarkCount=0;var outlineNodes=0;var attachmentEntries=0;var payloadReferences=0;

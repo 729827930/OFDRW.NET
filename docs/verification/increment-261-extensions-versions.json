@@ -1,0 +1,74 @@
+{
+  "round": 261,
+  "baseCommit": "8e8877051f20c919fe87775124c6102a5f677e8b",
+  "scope": "Bounded passive Document Extensions and OFD Version contract: OfdDocument/OfdReader expose a size-limited, read-only Extensions model (infoset preservation only, never executed/fetched/interpreted); Version and DocType are bounded at parse; static PDF/SVG/HTML converters require explicit OmitDocumentExtensions consent before dropping passive extension XML; document-rewriting editors/mergers keep refusing extensions. No extension semantics, schema, signature or full OFD-A claim.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": ["OFD.xml/Version and Document/Extensions declaration model of the pinned OFD 2016 source"],
+    "basis": "Passive declaration surface only; extension data is opaque and never interpreted. Prior editor/merger allowlists already refuse Document children outside the supported set.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python ZIP/XML infoset checks and published CLI consent/refusal outcomes; no second AI review",
+    "files": {
+      "src/Ofdrw.Core/DocumentExtensions.cs": "601198f8ffd32a23307d51134f4a1c9a62bcb5db92156662cf32607883e63fc2",
+      "src/Ofdrw.Core/DocumentModels.cs": "845f480bb8343337eb0d4c2c81876b4c3f1a04afcb1140eba518a11fc2c4a713",
+      "src/Ofdrw.Reader/OfdReader.cs": "9ffd56d28de1e07219a84b888c36c57b3a515ca806530d84f30f31a4eb49cffc",
+      "src/Ofdrw.Converter/PdfExporter.cs": "d9fef50f1b51c8dfa7c6ec746053ba53b534615be7d526abd170030eadc2ee5c",
+      "src/Ofdrw.Converter/SvgPageExporter.cs": "bc71f00f643ef1bcee7b62067bbf7aed3d773c9170aaf2d29f4d8e8848bc0f70",
+      "src/Ofdrw.Converter/HtmlExporter.cs": "2dde5ca65ea94c016f3dacf5348b7a110a1b049dca08228c4edf39e0ed73c107",
+      "tests/Ofdrw.Tests/ExtensionsVersionsTests.cs": "c92e22162965c983b26aed12df61d4afd3ac27a46dca6a0cceecad6b2eb53949",
+      "scripts/acceptance_extensions_versions.py": "957aeb72eb64aa9951f6dc248036c51aca30c4989002e9271512b6176dc38065",
+      "docs/EXTENSIONS-VERSIONS.md": "7e9cc23b5a4e118489cc409325689d1fcead9f140236d88ad3d13314a8e44bf9"
+    },
+    "checks": [
+      "OfdExtensions enforces pinned bounds 256 elements/1024 attributes/depth16/64Ki text/256Ki serialized per root; container attributes, comments/PI, non-whitespace direct text, empty and duplicate containers refuse.",
+      "OfdDocument.Parse reads Extensions and ToXml re-emits the preserved infoset; OfdReader exposes GetDocumentExtensions; readers/converters never interpret or fetch extension content.",
+      "OfdRoot validates Version (1..16 ASCII digits/dots, no empty segment) and DocType (1..32 printable ASCII) while all existing fixtures still parse.",
+      "PdfExportOptions/SvgPageOptions/HtmlExportOptions OmitDocumentExtensions are explicit consent switches: absent consent refuses, present consent drops the subtree and outputs remain free of extension markup; CLIs expose --omit-document-extensions.",
+      "Document-rewriting editors/mergers still refuse Extensions (no silent drop); only read/render/static conversion and model round-trip are tolerant."
+    ]
+  },
+  "supersededAssertions": [],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/ExtensionsVersionsTests.cs", "cases": 6, "failures": 0},
+    "fullSuite": {"tests": 1860, "failures": 0, "time": "54.847733", "resultXmlSha256": "3c8e8d4c7ba1d1e095d47b84da73f319057d37ba11f8ca1431fec3d3e1e2c9e1", "logSha256": "7818341b986f5d3fce55b5e7dbe606bbe62507dfbe4ae4042283ccb277d0427d"}
+  },
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "extensionsAcceptance": {
+    "passed": true,
+    "reportSha256": "1dc6be8655bbe197c77e84c1c3b2930f65ad2f80a884724c8580f3dbe99e16d7",
+    "checks": "Independent Python OFD XML verifies Version1.1, two custom-namespace extension roots (5 elements, expected namespaces/attributes/text) and the committed infoset semantic equality; static PDF/SVG contain no extension markers; published CLI refuses convert-pdf/export-svg without explicit consent (no output file) then reproduces the committed PDF/SVG bytes with --omit-document-extensions; export-html succeeds with consent; Pillow PNG 200x160/47 colours",
+    "script": "scripts/acceptance_extensions_versions.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "428b0eef8265f52841cf8852ce8d5e7c2489bbe433bac94caae31c9f30d42b6b", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}},
+  "samples": {
+    "directory": "samples/documents/extensions-versions",
+    "deterministic": true,
+    "files": {
+      "source.ofd": "9715a09ceb9a3d7d39d1f388abe592932f4e76e6368a0fb0e0d5f0dfcb18d647",
+      "source.pdf": "27b1a11f172a1318817622bd2eabf6fe35ae00dc51318cd1597019efc2871dd7",
+      "page-1.svg": "46cf83d561e71feae2bd402ee16758ab6d6535e881c6de760050e19c71a60164",
+      "page-1.png": "a39afb1d4fd02c2ec06e0c650c3683d29cd50fc2f34ba02dc0f18537f8605bc2",
+      "extensions.json": "04d8525660d3794934842ddc05409496636135e4e6ae8c584c1d28ec0632a387"
+    }
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged; extensions/version handling remains Partial because opaque extension semantics, external targets, schema, signature and complete OFD-A conformance stay unsupported",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/EXTENSIONS-VERSIONS.md", "samples/documents/extensions-versions/README.md", "scripts/verify_handoff.py"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Extensions are opaque passive metadata; no semantics, external references, URLs or payloads are followed or validated",
+    "Preserved is the XML infoset, not original bytes, whitespace or element sibling positions; no API writes new extensions",
+    "Document-rewriting editors/mergers refuse extension documents; no extension-preserving edit path exists",
+    "No schema validation, signature verification or full OFD-A certificate; Version acceptance is bounded format validation only",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python ZIP/XML infoset checks and published CLI outcomes; not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}
