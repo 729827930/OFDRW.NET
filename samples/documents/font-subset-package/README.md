@@ -9,6 +9,7 @@
 | `report.json` | `OfdFontSubsetResult` 摘要（替换字体数、原/新字节数、部件路径） |
 | `subset-pruned.ofd` | 在 `subset.ofd` 基础上额外裁剪 cmap（`--prune-cmap`）：未用编码映射删除、used glyph 映射/glyph ID 不变；`report-pruned.json` 为其摘要 |
 | `subset-compact.ofd` | 进一步 glyph 重编号（`--compact-glyphs`）：保留 glyph 紧凑为 3 个、cmap 重映射、hmtx/post 重写；`report-compact.json` 为其摘要 |
+| `original-composite.ofd` / `subset-composite.ofd` | 合成复合字形 fixture 的原始/闭包紧凑子集（组件引用重写）；`report-composite.json` 为摘要 |
 
 ## 独立核验
 

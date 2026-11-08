@@ -15,6 +15,7 @@ internal static class OfdFontSubsetTests
         ("CFF fonts and font limits refuse without partial packages",Refusals),
         ("Pruned cmap package keeps text and pixels while shrinking",PrunePackage),
         ("Renumbered glyph package keeps text and pixels while shrinking",CompactPackage),
+        ("Composite glyph package keeps closure text and pixels",CompositePackage),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -79,6 +80,13 @@ internal static class OfdFontSubsetTests
         using var after=Open(compact.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
     }
+    static void CompositePackage()
+    {
+        var font=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/TrueTypeComposite/composite.ttf"));
+        using var reader=Open(Package(font,"B"));var result=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));Eq(1,result.ReplacedFonts);
+        using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -93,5 +101,10 @@ internal static class OfdFontSubsetTests
         var compact=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
         compact.Package.Write(Path.Combine(folder,"subset-compact.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report-compact.json"),JsonSerializer.Serialize(new{compact.DocumentIndex,compact.ReplacedFonts,compact.SkippedFonts,compact.OriginalFontBytes,compact.SubsetFontBytes,compact.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var compositePackage=Package(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/TrueTypeComposite/composite.ttf")),"B");
+        compositePackage.Write(Path.Combine(folder,"original-composite.ofd"),true);
+        using var compositeReader=Open(compositePackage);var compositeResult=OfdFontSubsetter.Build(compositeReader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
+        compositeResult.Package.Write(Path.Combine(folder,"subset-composite.ofd"),true);
+        File.WriteAllText(Path.Combine(folder,"report-composite.json"),JsonSerializer.Serialize(new{compositeResult.DocumentIndex,compositeResult.ReplacedFonts,compositeResult.SkippedFonts,compositeResult.OriginalFontBytes,compositeResult.SubsetFontBytes,compositeResult.Parts},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

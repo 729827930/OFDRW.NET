@@ -62,20 +62,30 @@ public static class TtfSubsetter
         var used=new HashSet<ushort>();foreach(var glyph in usedGlyphs){if(glyph>=glyphCount)throw new InvalidDataException("Used glyph ID is outside the font glyph count.");used.Add(glyph);}
         if(used.Count>glyphCount)throw new InvalidDataException("Used glyph set exceeds the glyph count.");
         var keep=new bool[glyphCount];keep[0]=true;foreach(var glyph in used)keep[glyph]=true;
-        for(var i=0;i<glyphCount;i++)
+        // Composite closure: every component of a retained composite is retained too. Depth/cycles/components are bounded.
+        var depth=new int[glyphCount];var queue=new Queue<ushort>();for(var i=0;i<glyphCount;i++)if(keep[i]){depth[i]=1;queue.Enqueue((ushort)i);}
+        var componentsParsed=0;
+        while(queue.Count>0)
         {
-            var length=offsets[i+1]-offsets[i];if(!keep[i]||length==0)continue;
+            var glyph=queue.Dequeue();var length=offsets[glyph+1]-offsets[glyph];if(length==0)continue;
             if(length<10)throw new InvalidDataException("Retained TrueType glyph data is shorter than its header.");
-            var contours=BinaryPrimitives.ReadInt16BigEndian(font[(glyf.Offset+offsets[i])..]);
-            if(contours<0)throw new NotSupportedException("Retained composite TrueType glyphs are unsupported; component closure is not implemented.");
+            var contours=BinaryPrimitives.ReadInt16BigEndian(font[(glyf.Offset+offsets[glyph])..]);
+            if(contours>=0)continue;
+            foreach(var component in CompositeComponents(font,glyf.Offset+offsets[glyph],length))
+            {
+                if(++componentsParsed>100000)throw new InvalidDataException("Composite component closure limit exceeded.");
+                if(component>=glyphCount)throw new InvalidDataException("Composite component glyph ID is outside the font.");
+                if(!keep[component]){depth[component]=depth[glyph]+1;if(depth[component]>8)throw new InvalidDataException("Composite component nesting exceeds the depth limit.");keep[component]=true;queue.Enqueue(component);}
+                else if(depth[component]>=depth[glyph]+0&&component==glyph)throw new InvalidDataException("Composite glyph cycles are unsupported.");
+            }
         }
         var records=new List<(string Tag,byte[] Data)>();var extra=new Dictionary<string,byte[]>(StringComparer.Ordinal);var outputGlyphCount=(int)glyphCount;
         if(options.RenumberGlyphs)
         {
-            var newToOld=new List<ushort>{0};newToOld.AddRange(used.Where(g=>g!=0).Order());var oldToNew=new Dictionary<ushort,ushort>();for(var i=0;i<newToOld.Count;i++)oldToNew[newToOld[i]]=(ushort)i;
+            var newToOld=new List<ushort>();for(var i=0;i<glyphCount;i++)if(keep[i])newToOld.Add((ushort)i);var oldToNew=new Dictionary<ushort,ushort>();for(var i=0;i<newToOld.Count;i++)oldToNew[newToOld[i]]=(ushort)i;
             outputGlyphCount=newToOld.Count;
             using var glyfOut=new MemoryStream();var outOffsets=new int[outputGlyphCount+1];var glyphBuffer=new byte[4];
-            for(var i=0;i<outputGlyphCount;i++){outOffsets[i]=checked((int)glyfOut.Length);var old=newToOld[i];var length=offsets[old+1]-offsets[old];if(length==0)continue;glyfOut.Write(font.Slice(glyf.Offset+offsets[old],length));while((glyfOut.Length&3)!=0)glyfOut.WriteByte(0);}
+            for(var i=0;i<outputGlyphCount;i++){outOffsets[i]=checked((int)glyfOut.Length);var old=newToOld[i];var length=offsets[old+1]-offsets[old];if(length==0)continue;var glyphData=font.Slice(glyf.Offset+offsets[old],length).ToArray();if(BinaryPrimitives.ReadInt16BigEndian(glyphData)<0){var positions=new List<int>();var at=10;while(true){var flags=BinaryPrimitives.ReadUInt16BigEndian(glyphData.AsSpan(at));var glyphIndexAt=at+2;positions.Add(glyphIndexAt);var oldComponent=BinaryPrimitives.ReadUInt16BigEndian(glyphData.AsSpan(glyphIndexAt));if(!oldToNew.TryGetValue(oldComponent,out var newComponent))throw new InvalidDataException("Composite component is missing from the subset closure.");BinaryPrimitives.WriteUInt16BigEndian(glyphData.AsSpan(glyphIndexAt),newComponent);at+=4;if((flags&0x0001)!=0)at+=4;else at+=2;if((flags&0x0008)!=0)at+=2;if((flags&0x0040)!=0)at+=4;if((flags&0x0080)!=0)at+=8;if((flags&0x0020)==0)break;}}glyfOut.Write(glyphData);while((glyfOut.Length&3)!=0)glyfOut.WriteByte(0);}
             outOffsets[outputGlyphCount]=checked((int)glyfOut.Length);
             using var locaOut=new MemoryStream();foreach(var value in outOffsets){BinaryPrimitives.WriteUInt32BigEndian(glyphBuffer,(uint)value);locaOut.Write(glyphBuffer,0,4);}
             var maxpData=font.Slice(maxp.Offset,maxp.Length).ToArray();BinaryPrimitives.WriteUInt16BigEndian(maxpData.AsSpan(4),checked((ushort)outputGlyphCount));
@@ -163,6 +173,19 @@ public static class TtfSubsetter
     {
         var runs=new List<(int Start,int End,int Glyph)>();foreach(var pair in mappings){if(runs.Count>0&&pair.Key==runs[^1].End+1&&pair.Value==runs[^1].Glyph+(pair.Key-runs[^1].Start))runs[^1]=(runs[^1].Start,pair.Key,runs[^1].Glyph);else runs.Add((pair.Key,pair.Key,pair.Value));}
         var data=new byte[16+12*runs.Count];BinaryPrimitives.WriteUInt16BigEndian(data,12);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(4),(uint)data.Length);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(12),(uint)runs.Count);for(var i=0;i<runs.Count;i++){var at=16+12*i;BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at),(uint)runs[i].Start);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at+4),(uint)runs[i].End);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at+8),(uint)runs[i].Glyph);}return data;
+    }
+    private static List<ushort> CompositeComponents(ReadOnlySpan<byte> font,int offset,int length)
+    {
+        var result=new List<ushort>();var end=offset+length;var at=offset+10;
+        while(true)
+        {
+            if(at+4>end)throw new InvalidDataException("TrueType composite glyph components are truncated.");
+            var flags=BinaryPrimitives.ReadUInt16BigEndian(font[at..]);var glyph=BinaryPrimitives.ReadUInt16BigEndian(font[(at+2)..]);result.Add(glyph);at+=4;
+            at+=(flags&0x0001)!=0?4:2;if((flags&0x0008)!=0)at+=2;if((flags&0x0040)!=0)at+=4;if((flags&0x0080)!=0)at+=8;
+            if(at>end)throw new InvalidDataException("TrueType composite glyph transform bytes are truncated.");
+            if((flags&0x0020)==0)break;
+        }
+        return result;
     }
     private static byte[] PruneCmap(ReadOnlySpan<byte> font,Table cmap, bool[] keep)
     {

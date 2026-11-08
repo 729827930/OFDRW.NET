@@ -12,6 +12,7 @@ internal static class TtfSubsetterTests
         ("Keeping only glyph zero leaves a loadable bounded font",KeepGlyphZero),
         ("Cmap pruning removes unused mappings while preserving used glyph IDs",CmapPruning),
         ("Glyph renumbering compacts retained IDs and remaps cmap metrics",Renumbering),
+        ("Composite glyph closure retains components and rewrites compact IDs",CompositeClosure),
         ("Subset samples are written for independent font verification",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -80,6 +81,20 @@ internal static class TtfSubsetterTests
         Eq(font.GetGlyphMetrics(a).AdvanceWidth,subset.GetGlyphMetrics(1).AdvanceWidth);Eq(font.GetGlyphMetrics(a).LeftSideBearing,subset.GetGlyphMetrics(1).LeftSideBearing);Eq(font.GetGlyphMetrics(v).AdvanceWidth,subset.GetGlyphMetrics(2).AdvanceWidth);Eq(font.GetGlyphMetrics(v).LeftSideBearing,subset.GetGlyphMetrics(2).LeftSideBearing);
         Yes(result.NewBytes<TtfSubsetter.Subset(bytes,used).NewBytes);Eq(true,result.FontBytes.SequenceEqual(TtfSubsetter.Subset(bytes,used,options:new(RenumberGlyphs:true)).FontBytes));
         Refuse(()=>TtfSubsetter.Subset(CompositeGlyphZero(),new ushort[]{0},options:new(RenumberGlyphs:true)));
+    }
+    static byte[] CompositeFont()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/TrueTypeComposite/composite.ttf"));
+    static byte[] BrokenComponent()
+    {
+        var bytes=(byte[])CompositeFont().Clone();var(glyfOffset,_)=Table(bytes,"glyf");var(headOffset,_)=Table(bytes,"head");var(locaOffset,_)=Table(bytes,"loca");
+        var format=BinaryPrimitives.ReadInt16BigEndian(bytes.AsSpan(headOffset+50));var glyph4=format==0?BinaryPrimitives.ReadUInt16BigEndian(bytes.AsSpan(locaOffset+4*2))*2:(int)BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(locaOffset+4*4));
+        BinaryPrimitives.WriteUInt16BigEndian(bytes.AsSpan(glyfOffset+glyph4+12),9999);return bytes;
+    }
+    static void CompositeClosure()
+    {
+        var bytes=CompositeFont();var font=SfntFont.Load(bytes);var baseGlyph=font.GetGlyphId('A');var composite=font.GetGlyphId('B');Eq(2,baseGlyph);Eq(4,composite);
+        var plain=TtfSubsetter.Subset(bytes,new ushort[]{0,composite});Eq(3,plain.KeptGlyphs);Eq(5,plain.GlyphCount);var plainFont=SfntFont.Load(plain.FontBytes);Eq(5,plainFont.GlyphCount);
+        var compact=TtfSubsetter.Subset(bytes,new ushort[]{0,composite},options:new(RenumberGlyphs:true));Eq(3,compact.SubsetGlyphCount);var subset=SfntFont.Load(compact.FontBytes);Eq(3,subset.GlyphCount);Eq(2,subset.GetGlyphId('B'));Eq(1,subset.GetGlyphId('A'));
+        Refuse(()=>TtfSubsetter.Subset(BrokenComponent(),new ushort[]{0,4}));
     }
     static void Samples()
     {

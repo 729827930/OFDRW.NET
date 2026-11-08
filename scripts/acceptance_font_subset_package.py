@@ -179,6 +179,43 @@ try:
             raise AssertionError("CLI --compact-glyphs output differs from committed compact sample")
     report["compact"] = {"fontBytes": len(compact_font), "glyphCount": 3}
 
+    # Composite glyph package: closure keeps base glyph, compact IDs and component reference rewritten.
+    comp_original = samples / "original-composite.ofd"
+    comp_subset = samples / "subset-composite.ofd"
+    with zipfile.ZipFile(comp_original) as co, zipfile.ZipFile(comp_subset) as cs2:
+        if co.testzip() is not None or cs2.testzip() is not None:
+            raise AssertionError("Composite ZIP CRC failure")
+        comp_changed = [n for n in co.namelist() if co.read(n) != cs2.read(n)]
+        comp_font_parts = [n for n in comp_changed if n.lower().endswith(".ttf")]
+        if len(comp_font_parts) != 1 or len(comp_changed) != 1:
+            raise AssertionError("Composite package changed unexpected parts")
+        comp_font = cs2.read(comp_font_parts[0])
+    comp_after = TTFont(__import__("io").BytesIO(comp_font), lazy=False)
+    if comp_after["maxp"].numGlyphs != 3:
+        raise AssertionError("Composite compact glyph count is not 3")
+    comp_cmap = comp_after.getBestCmap()
+    composite_name = comp_cmap[ord("B")]
+    base_name = comp_cmap[ord("A")]
+    components = comp_after["glyf"][composite_name].components
+    if len(components) != 1 or components[0].glyphName != base_name:
+        raise AssertionError("Composite component reference was not rewritten to the compact base glyph")
+    comp_after.close()
+    run([executable, "export-text", comp_original, clean / "composite-original.txt"])
+    run([executable, "export-text", comp_subset, clean / "composite.txt"])
+    if (clean / "composite.txt").read_bytes() != (clean / "composite-original.txt").read_bytes():
+        raise AssertionError("Composite exported text changed")
+    run([executable, "render", comp_original, 1, 240, 160, clean / "composite-original.png"])
+    run([executable, "render", comp_subset, 1, 240, 160, clean / "composite.png"])
+    with Image.open(clean / "composite-original.png") as comp_original_img, Image.open(clean / "composite.png") as comp_img:
+        if comp_original_img.tobytes() != comp_img.tobytes():
+            raise AssertionError("Composite rendered pixels changed")
+    comp_generated = clean / "composite-generated.ofd"
+    run([executable, "subset-fonts", comp_original, comp_generated, "--compact-glyphs"])
+    with zipfile.ZipFile(comp_generated) as cg2, zipfile.ZipFile(comp_subset) as cs3:
+        if cg2.testzip() is not None or any(cg2.read(n) != cs3.read(n) for n in cg2.namelist()):
+            raise AssertionError("CLI compact composite output differs from committed sample")
+    report["composite"] = {"fontBytes": len(comp_font), "glyphCount": 3, "component": base_name}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:
