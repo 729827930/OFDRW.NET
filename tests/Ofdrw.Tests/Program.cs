@@ -173,6 +173,7 @@ tests=tests.Concat(GroupedPathCollectionTests.Cases).ToArray();
 tests=tests.Concat(PdfScopedNavigationTests.Cases).ToArray();
 tests=tests.Concat(PortableArchiveTests.Cases).ToArray();
 tests=tests.Concat(StampAnnotationTests.Cases).ToArray();
+tests=tests.Concat(UriActionTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)
 {

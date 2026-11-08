@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+256补齐直接宿主对象的`CLICK` `URI`外部链接：只读校验（http/https/mailto/相对引用，Base 限 http/https；拒绝 javascript/data/file/控制字符/组合动作）、Reader `GetPageExternalLinks`/`ExternalObjectLinkUsage`、PDF `/A /S /URI` 链接输出（无 Dest）、SVG 仍须显式 `--omit-object-links` 静态省略、模板/旋转/复制/裁剪/合并保留；页面不再因 URI 动作整体抛错。7专项、全套1829、publish 27文件两构建一致、独立`acceptance_uri_actions.py`与常规acceptance 23项通过；样例入库。不执行/不联网；GotoA/Sound/Movie/PO/DO/自动事件/多动作仍拒绝。下一步按队列做 C7 非Goto动作只读容错或 C3 表头/分片 RowSpan。 [范围与位置](../URI-ACTIONS.md) · [证据](../verification/increment-256-uri-actions.json)
+
 执行队列（自管理）：[BACKLOG.md](BACKLOG.md)（P0/P1/P2，每轮一项；253/255 已完成项已标注）。
 
 255补齐上游 `AnnotType` 的 Stamp 静态外观：分组 PageBlock 或单个直叶子（Path/Text/Image）接入既有外观管线，渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留 `Type=Stamp` 与外观身份；`Annot.Subtype`/`Parameters` 按上限保留（不解释）。7专项、全套1822、publish 27文件两构建一致、`scripts/acceptance_stamp_annotations.py`（独立 ZIP/XML/PDF/PNG）与常规acceptance 23项通过；样例 `samples/documents/stamp-annotations`。Link、混合外观、AddStamp 与电子签章/验签仍未支持（真实带签章文档仍受签名输入整体拒绝限制，属独立大增量）。下一步按队列做 C1 CLICK URI 外部动作或 C7 非Goto动作只读容错。 [范围与位置](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json)

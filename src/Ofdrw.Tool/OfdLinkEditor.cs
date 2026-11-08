@@ -42,6 +42,7 @@ public sealed class OfdLinkEditor
         if(xml.Root?.Name.Namespace!=OfdXml.Namespace)throw new NotSupportedException("Link editing requires canonical2016 page XML.");
         var page=OfdPage.Parse(xml);if(page.Objects.Count(o=>o.Id==objectId)!=1)throw new InvalidDataException("Link object ID must identify exactly one direct host object.");
         var graphic=xml.Descendants().Single(e=>e.Name.Namespace==OfdXml.Namespace&&e.Name.LocalName is "TextObject"or"PathObject"or"ImageObject"&&(string?)e.Attribute("ID")==objectId.ToString());
+        if(graphic.Element(OfdXml.Namespace+"Actions") is not null&&OfdObjectLink.ParseExternalOwner(graphic) is not null)throw new NotSupportedException("External URI object links cannot be edited by the internal Goto link editor; use the read-only external-link API.");
         if(target!=null){_=reader.ResolveLinkTarget(target);graphic.Elements(OfdXml.Namespace+"Actions").Remove();graphic.Add(OfdObjectLink.Actions(target,region??(defaultBoundary?null:page.Links.FirstOrDefault(l=>l.ObjectId==objectId)?.Region)));var link=OfdObjectLink.ParseOwner(graphic)!;if(pageNumber is{}n)OfdObjectLink.ValidateViewport(link.HitBox,reader.GetPageArea(n));}
         else {if(graphic.Element(OfdXml.Namespace+"Actions")==null)throw new KeyNotFoundException("Selected object has no link to remove.");graphic.Element(OfdXml.Namespace+"Actions")!.Remove();}
         var proposed=OfdPage.Parse(xml);ValidateProposed(path,proposed.Links);

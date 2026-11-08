@@ -11,6 +11,12 @@ public sealed record ResolvedObjectLink(OfdId ObjectId,Box Boundary,OfdDestinati
 }
 public sealed record ObjectLinkUsage(int PhysicalLinkedPages,int PhysicalLinks,int ValidatedScopes,int CachedFailures,int ResolvedLinks,long PageModelInputBytes,long TemplateReferenceWork=0,long TemplatePathWorkBytes=0);
 
+public sealed record ResolvedExternalObjectLink(OfdId ObjectId,Box Boundary,string Uri,string? Base,string? SourcePath=null,OfdId? TemplateId=null,int TemplateInstance=-1,bool HasExplicitRegion=false)
+    {
+    public bool IsTemplate=>TemplateId!=null;
+    /// <summary>Inclusive hit test in the validated page-world rectangle; the URI is never resolved or executed.</summary>
+    public bool HitTest(Point worldPoint)=>worldPoint.X>=Boundary.X&&worldPoint.Y>=Boundary.Y&&worldPoint.X<=Boundary.X+Boundary.Width&&worldPoint.Y<=Boundary.Y+Boundary.Height;
+}
 public sealed partial class OfdReader
 {
     private int physicalLinkedPages,physicalLinks,resolvedLinkInstances;private long pageModelInputBytes,templateLinkWork;
@@ -75,6 +81,53 @@ public sealed partial class OfdReader
         catch(Exception error)when(error is IOException or InvalidDataException or ArgumentException or NotSupportedException or FormatException or OverflowException or KeyNotFoundException or System.Xml.XmlException)
         {if(linkFailures.Count<4096)linkFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
     }
+
+    private readonly Dictionary<(string Document,string Page),IReadOnlyList<ResolvedExternalObjectLink>> resolvedExternalLinks=[];
+    private readonly Dictionary<string,IReadOnlyDictionary<OfdId,int>> externalLinkOwnerCounts=new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Document,string Page),ExceptionDispatchInfo> externalLinkFailures=[];
+    private int resolvedExternalLinkInstances;
+    public (int ValidatedScopes,int CachedFailures,int ResolvedLinks) ExternalObjectLinkUsage=>new(resolvedExternalLinks.Count,externalLinkFailures.Count,resolvedExternalLinkInstances);
+    /// <summary>Supported default-Boundary/explicit-rectangle CLICK URI instances in whole-source order. The URI and optional Base are validated bounded ASCII references and are never opened, resolved or executed.</summary>
+    public IReadOnlyList<ResolvedExternalObjectLink> GetPageExternalLinks(int pageNumber,int documentIndex=0)
+    {
+        var key=(GetDocumentPath(documentIndex),GetPagePath(pageNumber,documentIndex));if(resolvedExternalLinks.TryGetValue(key,out var cached))return cached;if(externalLinkFailures.TryGetValue(key,out var failure))failure.Throw();
+        if(resolvedExternalLinks.Count+externalLinkFailures.Count>=4096)throw new InvalidDataException("Reader validated external object-link scope budget exceeded.");
+        try
+        {
+            var page=GetPage(pageNumber,documentIndex);var area=GetPageArea(pageNumber,documentIndex);
+            if(page.Templates.Count>=4096)throw new InvalidDataException("External object-link template references exceed4095 per host.");
+            var sources=new List<(OfdPage Page,string Path,OfdId? Template,int Instance,LayerType Order)>();var expanded=page.ExternalLinks.Count;
+            for(var i=0;i<page.Templates.Count;i++)
+            {
+                if(templateLinkWork>=1000000)throw new InvalidDataException("Reader template-link reference work exceeds1000000.");templateLinkWork++;
+                var reference=page.Templates[i];var template=GetTemplate(reference.Id,documentIndex);expanded+=template.ExternalLinks.Count;
+                if(expanded>256)throw new InvalidDataException("Expanded page external object-link instances exceed256.");
+                if(template.ExternalLinks.Count>0)sources.Add((template,GetTemplatePath(reference.Id,documentIndex),reference.Id,i,reference.Order??LayerType.Body));
+            }
+            if(expanded>4096-resolvedExternalLinkInstances)throw new InvalidDataException("Reader aggregate resolved external object-link instances exceed4096.");
+            if(page.ExternalLinks.Count>0)sources.Add((page,key.Item2,null,-1,LayerType.Body));
+            if(expanded==0){cached=Array.Empty<ResolvedExternalObjectLink>();resolvedExternalLinks.Add(key,cached);return cached;}
+            var links=new List<ResolvedExternalObjectLink>();
+            foreach(var source in sources.OrderBy(s=>s.Order))
+            {
+                if(!externalLinkOwnerCounts.TryGetValue(source.Path,out var ids))
+                {
+                    if(source.Page.Objects.Count>100000)throw new InvalidDataException("External object-link source object lookup exceeds100000.");
+                    var wanted=source.Page.ExternalLinks.Select(l=>l.ObjectId).ToHashSet();var counts=new Dictionary<OfdId,int>();
+                    foreach(var graphic in source.Page.Objects)if(graphic.Id is{}id&&wanted.Contains(id))counts[id]=counts.GetValueOrDefault(id)+1;
+                    ids=counts;externalLinkOwnerCounts.Add(source.Path,ids);
+                }
+                foreach(var link in source.Page.ExternalLinks)
+                {
+                    if(ids.GetValueOrDefault(link.ObjectId)!=1)throw new InvalidDataException("External linked object ID is ambiguous in its physical page/template.");
+                    OfdObjectLink.ValidateViewport(link.HitBox,area);links.Add(new(link.ObjectId,link.HitBox,link.Uri,link.Base,source.Path,source.Template,source.Instance,link.Region!=null));
+                }
+            }
+            cached=links.AsReadOnly();resolvedExternalLinks.Add(key,cached);resolvedExternalLinkInstances+=links.Count;return cached;
+        }
+        catch(Exception error)when(error is IOException or InvalidDataException or ArgumentException or NotSupportedException or FormatException or OverflowException or KeyNotFoundException or System.Xml.XmlException)
+        {if(externalLinkFailures.Count<4096)externalLinkFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
+    }
     public void ValidateAllLinks(int documentIndex=0)
-    {var count=GetPageCount(documentIndex);if(count>1000)throw new InvalidDataException("Object-link document exceeds1000pages.");for(var i=1;i<=count;i++)_=GetPageLinks(i,documentIndex);}
+    {var count=GetPageCount(documentIndex);if(count>1000)throw new InvalidDataException("Object-link document exceeds1000pages.");for(var i=1;i<=count;i++){_=GetPageLinks(i,documentIndex);_=GetPageExternalLinks(i,documentIndex);}}
 }

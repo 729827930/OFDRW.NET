@@ -65,6 +65,14 @@ internal sealed class PdfFile
         if(value!=0&&Math.Abs(value)<1e-37)throw new NotSupportedException("PDF numbers smaller than1e-37 are outside this exporter range.");
         return OfdXml.Number(value);
     }
+    /// <summary>PDF literal string for already validated printable-ASCII URI/Base references.</summary>
+    internal static string Literal(string value)
+    {
+        if(value.Any(c=>c is <' ' or >'~'))throw new InvalidDataException("PDF literal strings require printable ASCII.");
+        var result=new StringBuilder(value.Length+2);result.Append('(');
+        foreach(var c in value){if(c is'\\'or'('or')')result.Append('\\');result.Append(c);}
+        result.Append(')');return result.ToString();
+    }
     internal static string Unicode(string value, bool bom = true)
     {
         if(value.Length>16383)throw new InvalidDataException("PDF string limit exceeded.");

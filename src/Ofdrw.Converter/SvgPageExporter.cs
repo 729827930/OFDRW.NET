@@ -109,12 +109,17 @@ public static partial class SvgPageExporter
                 // Only the passive bounded index/locations are validated here. No attachment
                 // content is decompressed solely for omission; body aliases still render normally.
             }
-            _=reader.GetAnnotationAppearances(o.DocumentIndex);var pageLinks=reader.GetPageLinks(number,o.DocumentIndex);
-            if(pageLinks.Count!=0&&!o.OmitObjectLinks)throw new NotSupportedException("SVG interactive page links are unsupported; static omission requires explicit OmitObjectLinks.");
+            _=reader.GetAnnotationAppearances(o.DocumentIndex);var pageLinks=reader.GetPageLinks(number,o.DocumentIndex);var externalLinks=reader.GetPageExternalLinks(number,o.DocumentIndex);
+            if((pageLinks.Count!=0||externalLinks.Count!=0)&&!o.OmitObjectLinks)throw new NotSupportedException("SVG interactive page links are unsupported; static omission requires explicit OmitObjectLinks.");
             foreach(var link in pageLinks)
             {
                 var path=link.SourcePath??throw new InvalidDataException("Validated SVG object link lacks source identity.");Charge(32L+path.Length);
                 if(!omittedLinks.Add((path,link.TemplateInstance,link.ObjectId)))throw new InvalidDataException("Ambiguous SVG omitted-link source identity.");
+            }
+            foreach(var externalLink in externalLinks)
+            {
+                var source=externalLink.SourcePath??throw new InvalidDataException("Validated SVG external link lacks source identity.");Charge(32L+source.Length+(long)externalLink.Uri.Length+(externalLink.Base?.Length??0));
+                if(!omittedLinks.Add((source,externalLink.TemplateInstance,externalLink.ObjectId)))throw new InvalidDataException("Ambiguous SVG omitted-link source identity.");
             }
             var common=doc.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");Check(common,"","MaxUnitID PageArea PublicRes DocumentRes TemplatePage DefaultCS");
             var host=reader.GetPage(number,o.DocumentIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("SVG template count exceeded.");
