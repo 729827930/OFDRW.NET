@@ -1,5 +1,9 @@
 # 当前能力与明确缺口
 
+257验证提交`cd2f7aee9fa7964f70aaad3da970e3375f1b5584`；全套1834/0、5项未支持动作专项、publish 27文件两增量一致、独立`acceptance_unsupported_actions.py`与常规acceptance 23项通过；样例`samples/documents/unsupported-actions`入库。 [范围](../UNSUPPORTED-ACTIONS.md) · [证据](../verification/increment-257-unsupported-actions.json) · [追加记录](../verification/increment-257-completion.json)
+
+257把非Goto/URI对象动作改为只读容错并报告（页面+首层模板实例）；不执行/不联网/不导航，PDF/SVG不输出交互，合并/编辑明确拒绝；5项旧Event=PO拒绝探针改为缺Event仍拒绝，原记录保留。 [边界](../UNSUPPORTED-ACTIONS.md)
+
 256验证提交`1e3f081fa16e582f1190a5dc96fa44f8e6021c55`；全套1829/0、7项URI专项、publish 27文件两次非增量一致、独立`acceptance_uri_actions.py`与常规acceptance 23项通过；样例`samples/documents/uri-actions`入库。 [范围](../URI-ACTIONS.md) · [证据](../verification/increment-256-uri-actions.json) · [追加记录](../verification/increment-256-completion.json)
 
 256补齐直接宿主对象的`CLICK` `URI`外部链接静态读取/检查与PDF URI链接输出；URI限http/https/mailto/相对引用，拒绝javascript/data/file与组合自动动作；GotoA/Sound/Movie/PO/DO与交互SVG/HTML仍拒绝。两项旧探针改为javascript:拒绝并保留原记录。 [边界](../URI-ACTIONS.md)

@@ -1,0 +1,83 @@
+{
+  "round": 257,
+  "checkedUTC": "2026-11-08T14:30:55.252736+00:00",
+  "implementationCommit": "cd2f7aee9fa7964f70aaad3da970e3375f1b5584",
+  "baseCommit": "e8d1b59024dfef47f6a5298952c414c7574eaf05",
+  "platform": "Windows-11-10.0.26300-SP0 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Bounded read-only tolerance for well-formed unsupported object actions (GotoA/Sound/Movie/PO/DO/automatic/unknown). Pages load/inspect/render/convert; actions are reported and never executed, resolved, networked, navigated or emitted as interactive output. Merge/page composition and link editing refuse explicitly. Structural malformed actions and URI/Goto semantics unchanged.",
+  "verificationJson": {
+    "path": "docs/verification/increment-257-unsupported-actions.json",
+    "sha256": "0de86d63c3bacb07802e0bdfc4bd4681b143abd6fff6a824a0564222cb2e935a"
+  },
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/UnsupportedActionTests.cs", "cases": 5, "failures": 0},
+    "fullSuite": {
+      "tests": 1834,
+      "failures": 0,
+      "time": "51.700442",
+      "resultXmlSha256": "1f7b6279f02159a7332ef42da7f0823ab20a4c4deb6b12a4b1b305a405b82f36",
+      "logSha256": "727d5aee7bef90a1fe03b0a6e3ad83cb4cb8063f0b901c51511544fa6c89e297"
+    }
+  },
+  "capabilities": {
+    "reader": "OfdPage.UnsupportedActions, OfdReader.GetPageUnsupportedActions/UnsupportedActionUsage covering pages and first-level templates; supported Goto/URI APIs unchanged",
+    "reporting": "Known kinds (GotoA/Sound/Movie/PO/DO), Event:<name> for non-CLICK events, Unknown(<localName>); CLI inspect-links emits UnsupportedActions per page",
+    "consumers": "native raster/vector rendering, convert-pdf, export-svg/export-html static output tolerate them; PDF never emits annotations for them; SVG static omission tolerance without anchors; merge/page composition and OfdLinkEditor refuse explicitly",
+    "refusals": "structural malformed (duplicate Actions, multiple action elements, missing Event, foreign namespace, non-direct/hidden host, duplicate host ID), URI scheme/Base limits, combined Goto/URI remain refused"
+  },
+  "supersededAssertions": [
+    {"tests": ["TwentySeventhTests.Malformed", "TwentyEighthTests.Malformed", "TwentyNinthTests.Snapshot", "SvgObjectLinkTests.Refusals"], "old": "Event=PO must reject", "new": "missing Event must reject", "kept": "original probe recording preserved; structural refusal still covered"},
+    {"test": "UriActionTests.Refusals", "old": "Event=AUTO/GotoA must reject", "new": "probes removed; missing Event/foreign/combined/unsafe scheme unchanged", "kept": "read-only tolerance recorded in this round"}
+  ],
+  "publish": {
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": true,
+    "notClaimed": "Windows assemblies/PDB/apphost/deps.json remain platform build outputs"
+  },
+  "unsupportedAcceptance": {
+    "passed": true,
+    "reportSha256": "d7017e3b86523712d4ce8344f8e7f7e99e42c1f80261a2dbe5b1a76aacffdfaa",
+    "checks": "Independent Python XML finds 8 actions incl GotoA/Sound/Movie/PO/DO/CustomAction/automatic; inspect succeeds; inspect-links reports 7 unsupported instances; convert-pdf reproduces committed bytes with 1 supported URI/0 Dest; static SVG reproduces committed bytes without anchors; merge-ofd refuses with no output; Pillow PNG 200x160/51 colours",
+    "script": "scripts/acceptance_unsupported_actions.py"
+  },
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "62e649b11891dd4e9d5b198b337a46ca9d6a5b53beb9a2827b99f7706849c37b",
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "windowsTested": true
+  },
+  "samples": {
+    "directory": "samples/documents/unsupported-actions",
+    "deterministicAcrossTwoSuiteRuns": true,
+    "sourceOfdSha256": "b90104c71481215db97080bb2f452906d787b4726333d9359cb928ac43cecaf8",
+    "flatPdfSha256": "1d9d81add26d2baadc1a9b00bc60f71bc70f01c1071712e0d06e0695b7db13b8",
+    "page1SvgSha256": "f90fe3b0c68d8fa50b8074fe12ae27afc9b0f349ddf8ad04d53117fd4222c939",
+    "page1PngSha256": "8e8dd5db28e1f5d1b70c4a1b2bd0e2d8491a9a43f57d6e58ac943e7851bb0023"
+  },
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 359,
+    "requiredTrackedFiles": 84,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/UNSUPPORTED-ACTIONS.md", "samples/documents/unsupported-actions/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; action handling remains Partial because unsupported execution semantics, media/attachment resolution, viewer behavior and interactive SVG/HTML stay unsupported",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "workspace": {
+    "temporaryOutput": "All build/test/acceptance output under git-ignored artifacts/; no cumulative recovery copies",
+    "persistentDeletion": "None"
+  },
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "Unsupported actions are never executed, resolved, downloaded or navigated; media/attachment/GotoA semantics are not implemented",
+    "PDF viewer/GUI behavior, media playback, page OpenAction/global actions, permission/signature interaction and interactive SVG/HTML remain NOT_VERIFIED",
+    "Merging/composing/link-editing documents with unsupported actions refuses explicitly; no rebinding is implemented",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds are unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python XML/PDF/PNG checks and pinned FontTools/Pillow; it is not a second AI review"
+  ],
+  "note": "Follow-up record commit after implementation commit cd2f7aee9fa7964f70aaad3da970e3375f1b5584"
+}
