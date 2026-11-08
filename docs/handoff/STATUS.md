@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+283验证提交`aa267f9ca434bafbc2981991423bb6ce9720dc66`；5专项、全套1923/0、publish 27文件两增量一致、独立acceptance（simple AB、type0 Hi、Type3拒绝、CLI一致）与常规acceptance 23项通过；pdf文本样例入库。 [范围](../PDF-INPUT.md) · [证据](../verification/increment-283-pdf-text.json) · [追加记录](../verification/increment-283-completion.json)
+
+283新增PDF简单字体文本提取（不重建版式、不写OFD）；Type3/无ToUnicode拒绝。 [边界](../PDF-INPUT.md)
 282验证提交`ef3d807dd8b6b45c732739a43f7112cdf3655aaa`；4专项、全套1918/0、publish 27文件两增量一致、独立acceptance（xref/页面树/zlib、report/CLI一致、加密/截断拒绝）与常规acceptance 23项通过；pdf-input样例入库。 [范围](../PDF-INPUT.md) · [证据](../verification/increment-282-pdf-input.json) · [追加记录](../verification/increment-282-completion.json)
 
 282新增PDF只读结构探测（不提取文本、不写OFD）；加密/xref流/截断/不支持过滤器拒绝。 [边界](../PDF-INPUT.md)
