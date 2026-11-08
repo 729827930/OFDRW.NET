@@ -300,8 +300,8 @@ try:
             raise AssertionError("CFF package changed unexpected parts")
         cff_original_font = cfo.read(cff_parts[0])
         cff_font = cfs.read(cff_parts[0])
-    if len(cff_font) != len(cff_original_font):
-        raise AssertionError("CFF cull changed the font payload length")
+    if len(cff_font) >= len(cff_original_font):
+        raise AssertionError("CFF shortening did not reduce the font payload bytes")
     cff_before = TTFont(__import__("io").BytesIO(cff_original_font), lazy=False)
     cff_after = TTFont(__import__("io").BytesIO(cff_font), lazy=False)
     if cff_before.getGlyphOrder() != cff_after.getGlyphOrder():

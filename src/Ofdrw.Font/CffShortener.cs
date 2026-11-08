@@ -25,22 +25,38 @@ public static class CffShortener
         int at=hdrSize;var nameStart=at;var name=ReadIndex(cffData,at,out at);var nameEnd=at;var topStart=at;var top=ReadIndex(cffData,at,out at);var topEnd=at;var strStart=at;var strings=ReadIndex(cffData,at,out at);var strEnd=at;var gStart=at;var global=ReadIndex(cffData,at,out at);var dataStart=at;
         if(top.Count!=1)throw new NotSupportedException("CFF shortening requires exactly one Top DICT.");
         var dict=cffData[top[0].Start..top[0].End];var offsets=new Dictionary<int,int>();ParseTopDict(dict,offsets);
-        if(offsets.ContainsKey(1230)||offsets.ContainsKey(1236)||offsets.ContainsKey(1237))throw new NotSupportedException("CID-keyed CFF shortening is not implemented.");
+        var cid=offsets.ContainsKey(1230)||offsets.ContainsKey(1236)||offsets.ContainsKey(1237);
+        var fdArrayOffset=0;var fdArrayEnd=0;List<(int Start,int End)>? fdDicts=null;
+        if(cid)
+        {
+            if(!offsets.TryGetValue(1236,out fdArrayOffset)||!offsets.TryGetValue(1237,out _))throw new NotSupportedException("CID CFF requires both FDArray and FDSelect offsets.");
+            fdDicts=ReadIndex(cffData,fdArrayOffset,out fdArrayEnd);if(fdDicts.Count<1)throw new InvalidDataException("CID CFF FDArray INDEX is empty.");
+        }
         if(!offsets.TryGetValue(17,out var csOffset))throw new InvalidDataException("CFF Top DICT has no CharStrings offset.");
         var entries=ReadIndex(cffData,csOffset,out var csEnd);if(entries.Count!=glyphCount)throw new InvalidDataException("CFF CharStrings count differs from maxp glyph count.");
+        if(cid&&fdArrayOffset<csEnd)throw new NotSupportedException("CID CFF layout with FDArray before CharStrings is unsupported.");
         var newCs=BuildIndex(Enumerable.Range(0,glyphCount).Select(i=>{if(!keep[i])return new byte[]{0x0e};var e=entries[i];return cffData[e.Start..e.End];}).ToList());
-        var oldCsLength=csEnd-csOffset;var csDelta=newCs.Length-oldCsLength;var oldTopLength=topEnd-topStart;var topDelta=0;byte[] newTopIndex=Array.Empty<byte>();
-        for(var iteration=0;iteration<6;iteration++)
+        var oldCsLength=csEnd-csOffset;var csDelta=newCs.Length-oldCsLength;var oldTopLength=topEnd-topStart;var topDelta=0;var fdDelta=0;byte[] newTopIndex=Array.Empty<byte>();var newFdArray=Array.Empty<byte>();
+        for(var iteration=0;iteration<8;iteration++)
         {
-            var delta=topDelta;int Map(int oldPos){if(oldPos<0)throw new InvalidDataException("CFF negative offset.");if(oldPos<dataStart)throw new InvalidDataException("CFF offset points before the data area.");if(oldPos>csOffset&&oldPos<csEnd)throw new InvalidDataException("CFF offset points inside CharStrings.");return oldPos+(oldPos>=csEnd?delta+csDelta:delta);}
-            var patched=PatchTopDict(dict,Map);var candidate=BuildIndex([patched]);
-            newTopIndex=candidate;var candidateDelta=candidate.Length-oldTopLength;
-            if(candidateDelta==topDelta)break;topDelta=candidateDelta;
+            var dt=topDelta;var df=fdDelta;
+            int Map(int oldPos){if(oldPos<0)throw new InvalidDataException("CFF negative offset.");if(oldPos<dataStart)throw new InvalidDataException("CFF offset points before the data area.");if(oldPos>csOffset&&oldPos<csEnd)throw new InvalidDataException("CFF offset points inside CharStrings.");return oldPos+dt+(oldPos>=csEnd?csDelta:0)+(cid&&oldPos>=fdArrayEnd?df:0);}
+            var patchedTop=PatchTopDict(dict,Map);var candidateTop=BuildIndex([patchedTop]);
+            var candidateTopDelta=candidateTop.Length-oldTopLength;var candidateFdDelta=0;
+            if(cid)
+            {
+                var patchedFds=new List<byte[]>(fdDicts!.Count);foreach(var entry in fdDicts)patchedFds.Add(PatchTopDict(cffData.AsSpan(entry.Start,entry.End-entry.Start).ToArray(),Map));
+                var candidateFd=BuildIndex(patchedFds);candidateFdDelta=candidateFd.Length-(fdArrayEnd-fdArrayOffset);newFdArray=candidateFd;
+            }
+            newTopIndex=candidateTop;
+            if(candidateTopDelta==topDelta&&candidateFdDelta==fdDelta)break;
+            topDelta=candidateTopDelta;fdDelta=candidateFdDelta;
         }
-        var finalDelta=topDelta;
         using var output=new MemoryStream();output.Write(cffData,0,hdrSize);output.Write(cffData,nameStart,nameEnd-nameStart);
         output.Write(newTopIndex);output.Write(cffData,strStart,strEnd-strStart);output.Write(cffData,gStart,globalEnd(cffData,gStart,global)-gStart);
-        output.Write(cffData,dataStart,csOffset-dataStart);output.Write(newCs);output.Write(cffData,csEnd,cffData.Length-csEnd);
+        output.Write(cffData,dataStart,csOffset-dataStart);output.Write(newCs);
+        if(cid){output.Write(cffData,csEnd,fdArrayOffset-csEnd);output.Write(newFdArray);output.Write(cffData,fdArrayEnd,cffData.Length-fdArrayEnd);}
+        else output.Write(cffData,csEnd,cffData.Length-csEnd);
         var shortened=output.ToArray();
         var result=RewriteSfnt(font,records,shortened);
         return new(result,glyphCount,keep.Count(v=>v),glyphCount-keep.Count(v=>v),font.Length,result.Length,true);
@@ -85,12 +101,12 @@ public static class CffShortener
                 else at+=5;
                 if(at>dict.Length)throw new InvalidDataException("CFF DICT operand is truncated.");operands.Add(dict[start..at].ToArray());continue;
             }
-            var op=b;at+=b==12?2:1;if(b==12&&at>dict.Length)throw new InvalidDataException("CFF DICT operator is truncated.");
-            if(op is 15 or 16 or 17 or 18)
+            int op=b;at+=b==12?2:1;if(b==12&&at>dict.Length)throw new InvalidDataException("CFF DICT operator is truncated.");if(b==12)op=1200+dict[at-1];
+            if(op is 15 or 16 or 17 or 18 or 1236 or 1237)
             {
                 var index=op==18?operands.Count-1:operands.Count-1;if(index>=0){var value=Decode(operands[index]);if(value is null)throw new NotSupportedException("CFF shortening requires integer offsets.");var mapped=(op==16&&value<=1)||((op==15||op==17)&&value.Value<=1)||(op==18&&value.Value<=1)?value.Value:map(value.Value);operands[index]=Encode(mapped);}
             }
-            foreach(var operand in operands)output.Write(operand);if(b==12)output.WriteByte(12);output.WriteByte((byte)op);operands.Clear();
+            foreach(var operand in operands)output.Write(operand);if(b==12)output.WriteByte(12);output.WriteByte(b==12?(byte)(op-1200):(byte)op);operands.Clear();
         }
         foreach(var operand in operands)output.Write(operand);return output.ToArray();
     }

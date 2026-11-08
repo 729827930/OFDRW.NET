@@ -56,7 +56,7 @@ internal static class CffSubsetterTests
         var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var font=SfntFont.Load(bytes);var a=font.GetGlyphId('A');var b=font.GetGlyphId('B');
         var result=CffShortener.Shorten(bytes,new ushort[]{0,a,b});Yes(result.NewBytes<result.OriginalBytes);var subset=SfntFont.Load(result.FontBytes);Eq(4,subset.GlyphCount);Eq(font.GetGlyphMetrics(a),subset.GetGlyphMetrics(a));Eq(font.GetGlyphMetrics(b),subset.GetGlyphMetrics(b));
         Eq(true,result.FontBytes.SequenceEqual(CffShortener.Shorten(bytes,new ushort[]{0,a,b}).FontBytes));
-        var cid=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));Refuse(()=>CffShortener.Shorten(cid,new ushort[]{0}));
+        var cid=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));var cidFont=SfntFont.Load(cid);var cidA=cidFont.GetGlyphId('A');var cidB=cidFont.GetGlyphId('B');var cidResult=CffShortener.Shorten(cid,new ushort[]{0,cidA,cidB});Yes(cidResult.NewBytes<cidResult.OriginalBytes);var cidSubset=SfntFont.Load(cidResult.FontBytes);Eq(757,cidSubset.GlyphCount);Eq(cidFont.GetGlyphMetrics(cidA),cidSubset.GetGlyphMetrics(cidA));
     }
     static void Samples()
     {
@@ -66,6 +66,7 @@ internal static class CffSubsetterTests
         var result=CffSubsetter.Cull(bytes,used);
         File.WriteAllBytes(Path.Combine(folder,"subset.otf"),result.FontBytes);
         var ncBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var ncFont=SfntFont.Load(ncBytes);var ncUsed=new List<ushort>{0,ncFont.GetGlyphId('A'),ncFont.GetGlyphId('B')};var shortened=CffShortener.Shorten(ncBytes,ncUsed);File.WriteAllBytes(Path.Combine(folder,"shortened.otf"),shortened.FontBytes);
+        var cidBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));var cidFont2=SfntFont.Load(cidBytes);var cidUsed=new List<ushort>{0,cidFont2.GetGlyphId('A'),cidFont2.GetGlyphId('B')};var cidShortened=CffShortener.Shorten(cidBytes,cidUsed);File.WriteAllBytes(Path.Combine(folder,"shortened-cid.otf"),cidShortened.FontBytes);
         File.WriteAllText(Path.Combine(folder,"report.json"),JsonSerializer.Serialize(new{result.GlyphCount,result.KeptGlyphs,result.RemovedGlyphs,result.OriginalBytes,result.NewBytes,result.Changed},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

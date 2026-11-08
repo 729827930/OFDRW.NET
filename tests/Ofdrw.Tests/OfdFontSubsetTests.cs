@@ -130,7 +130,7 @@ internal static class OfdFontSubsetTests
         var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);Eq(0,result.SkippedFonts);
         using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
-        var part=result.Parts.Single();Eq(part.OriginalBytes,part.NewBytes);Eq(true,part.Replaced);
+        var part=result.Parts.Single();Yes(part.NewBytes<part.OriginalBytes);Eq(true,part.Replaced);
     }
     static OfdPackageBuilder CffCollectionPackageBuilder()
     {
