@@ -46,7 +46,8 @@ try
     if(args.Length>0&&args[0] is "inspect-signatures"or"inspect-signature-chains"or"compare-reference-digests"or"compare-signature-reference-digests")return SignatureReferenceCommands.Run(args);
     if(args.Length>0&&args[0] is "inspect-view"or"edit-view")return ViewPreferenceCommands.Run(args);
     if(args.Length>0&&args[0] is "inspect-permissions"or"edit-permissions")return PermissionCommands.Run(args);
-    if(args.Length>0&&args[0]=="inspect-font-subset")return FontSubsetCommands.Run(args);
+    if(args.Length>0&&args[0]=="inspect-pdf")return PdfInputCommands.Run(args);
+if(args.Length>0&&args[0]=="inspect-font-subset")return FontSubsetCommands.Run(args);
 if(args.Length>0&&args[0]=="subset-fonts")return FontSubsetPackageCommands.Run(args);
 if(args.Length>0&&args[0] is "font-collection-info"or"font-extract-face"or"inspect-fonts"or"inspect-font-aliases")return FontCollectionCommands.Run(args);
     if(args.Length>0&&args[0]=="create-direction-sample")return DirectionCommands.Run(args);

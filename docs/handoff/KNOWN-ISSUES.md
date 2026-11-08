@@ -1,5 +1,6 @@
 # 真实失败与未验证事项
 
+当前282：PDF输入第一阶段（只读结构探测）：`inspect-pdf`解析经典xref/trailer/页面树/MediaBox/Contents，Flate解压统计内容字节；**不提取文本、不写OFD**；加密/xref流/损坏/截断/不支持过滤器拒绝。4专项、全套1918、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../PDF-INPUT.md) · [证据](../verification/increment-282-pdf-input.json)
 当前281：CID CFF真正缩短：FDArray/Private偏移重写、固定点布局、OTTO表重写；LayoutFont 118608→40496、CFF集合OTC 216232→38592、non-CID 764→752；FontTools加载/re-save通过。6+12专项、全套1914、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-281-cid-cff-shortening.json)
 当前280：非CID CFF INDEX重建缩短（首版，764→752字节）：未用charstring单字节endchar、重建INDEX、重编码Top DICT绝对偏移、重写OTTO表；Tool优先Shorten、CID回退等长cull；CID FDArray/FDSelect/Private偏移重写仍未做。6+12专项、全套1914、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-280-cff-shortening.json)
 当前279：Non-CID CFF覆盖（合成fixture + 等长cull/包重写验证）；**未交付CFF INDEX缩短**（task-27 pending）。5+12专项、全套1913、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-279-cff-noncid.json)
