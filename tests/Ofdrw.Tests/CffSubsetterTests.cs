@@ -7,6 +7,7 @@ internal static class CffSubsetterTests
     internal static readonly(string,Action)[] Cases=[
         ("CFF charstrings cull unused glyphs at unchanged length",Basic),
         ("CFF refusals reject collections raw fonts and out-of-range glyphs",Refusals),
+        ("CFF collection face extraction feeds the cull writer",CollectionFace),
         ("CFF subset samples are deterministic",Samples)
     ];
     static byte[] Cff()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));
@@ -34,6 +35,13 @@ internal static class CffSubsetterTests
         var count=BinaryPrimitives.ReadUInt16BigEndian(font.AsSpan(4));
         for(var i=0;i<count;i++){var at=12+16*i;if(System.Text.Encoding.ASCII.GetString(font,at,4)==tag)return((int)BinaryPrimitives.ReadUInt32BigEndian(font.AsSpan(at+8)),(int)BinaryPrimitives.ReadUInt32BigEndian(font.AsSpan(at+12)));}
         throw new InvalidDataException("Table missing.");
+    }
+    static void CollectionFace()
+    {
+        var otc=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CollectionMonoMetadata/OfdrwCollectionMono.otc"));
+        var collection=SfntFontCollection.Load(otc);Yes(collection.Count>=1);var face=collection.ExtractFace(0);
+        var font=SfntFont.Load(face);var used=new List<ushort>{0};for(var cp=32;cp<127;cp++){var g=font.GetGlyphId(cp);if(g!=0)used.Add(g);}
+        var result=CffSubsetter.Cull(face,used);Eq(true,result.Changed);Eq(face.Length,result.NewBytes);SfntFont.Load(result.FontBytes);
     }
     static void Samples()
     {

@@ -1,0 +1,17 @@
+{
+  "DocumentIndex": 0,
+  "ReplacedFonts": 1,
+  "SkippedFonts": 0,
+  "OriginalFontBytes": 216232,
+  "SubsetFontBytes": 116704,
+  "Parts": [
+    {
+      "PartPath": "Doc_0/Res/font-1.otf",
+      "OriginalBytes": 216232,
+      "NewBytes": 116704,
+      "UsedGlyphs": 3,
+      "Replaced": true,
+      "SkipReason": null
+    }
+  ]
+}

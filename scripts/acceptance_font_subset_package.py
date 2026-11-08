@@ -334,6 +334,41 @@ try:
             raise AssertionError("CLI CFF cull output differs from committed sample")
     report["cff"] = {"originalBytes": len(cff_original_font), "subsetBytes": len(cff_font), "changedGlyphs": len(changed_cs)}
 
+    # CFF collection: TTC payload is extracted to a standalone OTF face and culled.
+    ccff_original = samples / "original-cff-collection.ofd"
+    ccff_subset = samples / "subset-cff-collection.ofd"
+    with zipfile.ZipFile(ccff_original) as cco, zipfile.ZipFile(ccff_subset) as ccs:
+        if cco.testzip() is not None or ccs.testzip() is not None:
+            raise AssertionError("CFF collection ZIP CRC failure")
+        ccff_changed = [n for n in cco.namelist() if cco.read(n) != ccs.read(n)]
+        ccff_parts = [n for n in ccff_changed if n.lower().endswith((".otf", ".otc", ".ttc"))]
+        if len(ccff_parts) != 1 or len(ccff_changed) != 1:
+            raise AssertionError("CFF collection package changed unexpected parts")
+        ccff_original_font = cco.read(ccff_parts[0])
+        ccff_font = ccs.read(ccff_parts[0])
+    if struct.unpack(">I", ccff_original_font[:4])[0] != 0x74746366:
+        raise AssertionError("Committed CFF collection source is not a TTC payload")
+    if struct.unpack(">I", ccff_font[:4])[0] != 0x4F54544F:
+        raise AssertionError("CFF collection subset payload is not a standalone OTTO sfnt")
+    ccff_after = TTFont(__import__("io").BytesIO(ccff_font), lazy=False)
+    ccff_after["CFF "].cff[0].CharStrings
+    ccff_after.close()
+    run([executable, "export-text", ccff_original, clean / "ccff-original.txt"])
+    run([executable, "export-text", ccff_subset, clean / "ccff.txt"])
+    if (clean / "ccff.txt").read_bytes() != (clean / "ccff-original.txt").read_bytes():
+        raise AssertionError("CFF collection exported text changed")
+    run([executable, "render", ccff_original, 1, 240, 160, clean / "ccff-original.png"])
+    run([executable, "render", ccff_subset, 1, 240, 160, clean / "ccff.png"])
+    with Image.open(clean / "ccff-original.png") as ccoi, Image.open(clean / "ccff.png") as cci:
+        if ccoi.tobytes() != cci.tobytes():
+            raise AssertionError("CFF collection rendered pixels changed")
+    ccff_generated = clean / "ccff-generated.ofd"
+    run([executable, "subset-fonts", ccff_original, ccff_generated])
+    with zipfile.ZipFile(ccff_generated) as ccg, zipfile.ZipFile(ccff_subset) as ccs2:
+        if ccg.testzip() is not None or any(ccg.read(n) != ccs2.read(n) for n in ccg.namelist()):
+            raise AssertionError("CLI CFF collection output differs from committed sample")
+    report["cffCollection"] = {"originalBytes": len(ccff_original_font), "subsetBytes": len(ccff_font)}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:

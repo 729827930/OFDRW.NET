@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.Text.Json;
 using Ofdrw.Core;
 using Ofdrw.Converter;
+using Ofdrw.Font;
 using Ofdrw.Graphics;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
@@ -20,6 +21,7 @@ internal static class OfdFontSubsetTests
         ("Collection face is extracted before subsetting and keeps output",CollectionPackage),
         ("Unsupported fonts can be skipped explicitly while supported ones subset",MixedUnsupported),
         ("CFF package culls unused glyphs with unchanged page output",CffPackage),
+        ("CFF collection face is extracted and culled in the package",CffCollectionPackage),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -129,6 +131,21 @@ internal static class OfdFontSubsetTests
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
         var part=result.Parts.Single();Eq(part.OriginalBytes,part.NewBytes);Eq(true,part.Replaced);
     }
+    static OfdPackageBuilder CffCollectionPackageBuilder()
+    {
+        var otc=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CollectionMonoMetadata/OfdrwCollectionMono.otc"));
+        var collection=SfntFontCollection.Load(otc);var face=collection.ExtractFace(0);var name=SfntFont.Load(face).GetUnicodeName(6)??"OfdrwCollectionMono0-Regular";
+        using var basis=Open(Document(face,"ABC",name).BuildPackage());var fontPath=basis.ReadFontSubsetReport().Fonts.Single().FontDataPath;var builder=new OfdPackageBuilder();
+        foreach(var part in basis.Parts)builder.AddPart(part,part==fontPath?otc:basis.ReadPart(part));return builder;
+    }
+    static void CffCollectionPackage()
+    {
+        using var reader=Open(CffCollectionPackageBuilder());var report=reader.ReadFontSubsetReport();Yes(report.Fonts.Single().IsCff);Yes(report.Fonts.Single().FaceIndex is not null);
+        var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);using var after=Open(result.Package);
+        Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+        var replaced=after.ReadPart(result.Parts[0].PartPath);Eq(0x4f54544fu,System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(replaced));
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -143,6 +160,8 @@ internal static class OfdFontSubsetTests
         var compact=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
         compact.Package.Write(Path.Combine(folder,"subset-compact.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report-compact.json"),JsonSerializer.Serialize(new{compact.DocumentIndex,compact.ReplacedFonts,compact.SkippedFonts,compact.OriginalFontBytes,compact.SubsetFontBytes,compact.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var cffCollectionPackage=CffCollectionPackageBuilder();cffCollectionPackage.Write(Path.Combine(folder,"original-cff-collection.ofd"),true);
+        using(var cffCollectionReader=Open(cffCollectionPackage)){var cffCollectionResult=OfdFontSubsetter.Build(cffCollectionReader);cffCollectionResult.Package.Write(Path.Combine(folder,"subset-cff-collection.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-cff-collection.json"),JsonSerializer.Serialize(new{cffCollectionResult.DocumentIndex,cffCollectionResult.ReplacedFonts,cffCollectionResult.SkippedFonts,cffCollectionResult.OriginalFontBytes,cffCollectionResult.SubsetFontBytes,cffCollectionResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var cffPackage=Package(Cff(),"AB");cffPackage.Write(Path.Combine(folder,"original-cff.ofd"),true);
         using(var cffReader=Open(cffPackage)){var cffResult=OfdFontSubsetter.Build(cffReader);cffResult.Package.Write(Path.Combine(folder,"subset-cff.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-cff.json"),JsonSerializer.Serialize(new{cffResult.DocumentIndex,cffResult.ReplacedFonts,cffResult.SkippedFonts,cffResult.OriginalFontBytes,cffResult.SubsetFontBytes,cffResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var mixedPackage=MixedPackage();mixedPackage.Write(Path.Combine(folder,"original-mixed.ofd"),true);

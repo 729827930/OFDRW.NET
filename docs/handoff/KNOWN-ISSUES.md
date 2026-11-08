@@ -1,5 +1,6 @@
 # 真实失败与未验证事项
 
+当前278：CFF集合端到端覆盖（OTC→ExtractFace→等长cull→包替换）：CFF集合样例OTC216232→独立OTTO116704，文本/PNG/CLI一致；**未交付CFF INDEX缩短/偏移重写**。4+11专项、全套1911、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-278-cff-collection.json)
 当前277：CFF等长CharStrings清空子集（首版）：未用字形endchar等长填充、used逐字节保留、glyph ID/偏移/长度不变，重写sfnt校验和；包重写对CFF改用cull，CFF+重编号/cmap裁剪拒绝；CFF2/raw CFF/TTC/损坏拒绝。3+10专项、全套1909、publish 27文件两构建一致、独立acceptance（118608等长、752未用填充、A/B不变、文本/PNG一致）与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-277-cff-subset.json)
 当前276：混合文档不支持字体显式跳过（opt-in）：`SkipUnsupportedFonts`/CLI`--skip-unsupported-fonts`仅子集支持字体，CFF等保留原字节并记录SkipReason；默认仍严格拒绝；不是CFF子集支持。专项8+9、全套1905、publish 27文件两构建一致、独立acceptance（mixed仅改TTF、CFF不变、报告1替换1跳过、文本/PNG一致）与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-276-font-subset-mixed-skip.json)
 当前275：集合字体face提取与子集写回：TTC/OTC先ExtractFace独立sfnt再TrueType子集，包内替换独立子集字体，其余部件不变；缺失face/CFF集合/越界/损坏/超限拒绝。新增自有单面TTC fixture与collection样例；专项8+8、全套1904、publish 27文件两构建一致、独立acceptance（TTC880→772/glyph3、文本/PNG一致）与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-275-font-subset-collection.json)
