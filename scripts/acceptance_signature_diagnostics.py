@@ -53,7 +53,9 @@ executable = published / ("Ofdrw.Cli.exe" if os.name == "nt" else "Ofdrw.Cli")
 source = samples / "source.ofd"
 broken = samples / "broken-relative.ofd"
 committed_report = samples / "report.json"
-for required in (source, broken, committed_report):
+extra_source = samples / "source-extra.ofd"
+extra_report = samples / "extra-report.json"
+for required in (source, broken, committed_report, extra_source, extra_report):
     if not required.is_file():
         raise AssertionError(f"Missing tracked sample {required}")
 
@@ -141,6 +143,52 @@ try:
     report["checks"].append({"command": ["inspect-signature-chains broken-relative refusal"],
                              "exitCode": refusal.returncode, "expectedExitCode": "nonzero", "passed": True})
     report["refusal"] = {"exit": refusal.returncode}
+
+    # 4) Uninterpreted SignedInfo subtrees are summarized without values or external access.
+    with zipfile.ZipFile(extra_source) as archive:
+        extra_ofd = ET.fromstring(archive.read("OFD.xml"))
+        extra_pointer = extra_ofd.find("o:DocBody/o:Signatures", NS)
+        if extra_pointer is None:
+            raise AssertionError("Extra sample lacks Signatures pointer")
+        extra_index = ET.fromstring(archive.read(extra_pointer.text.strip()))
+        extra_entry = [entry for entry in extra_index if entry.tag == "{http://www.ofdspec.org/2016}Signature"][0]
+        extra_description = ET.fromstring(archive.read("Signs/Descriptions/" + extra_entry.get("BaseLoc").split("/")[-1]))
+        info = extra_description.find("o:SignedInfo", NS)
+        if info is None:
+            raise AssertionError("Extra sample lacks SignedInfo")
+        field_names = [child.tag.split("}")[-1] for child in info]
+        for expected_field in ("Seal", "StampAnnot", "Parameters"):
+            if expected_field not in field_names:
+                raise AssertionError(f"Extra sample lacks {expected_field}")
+        extend = info.find("o:Provider/o:ExtendData", NS)
+        if extend is None or not any("urn:ofdrw:provider:263" in str(element.tag) for element in extend.iter()):
+            raise AssertionError("Extra sample lacks custom-namespace ExtendData")
+        extra_xml = ET.tostring(extra_description, encoding="unicode")
+        if "NEVER-OPEN" not in extra_xml:
+            raise AssertionError("Extra sample lacks the non-opened URL marker text")
+    inspected_extra = run([executable, "inspect-signature-chains", extra_source])
+    extra_payload = json.loads(inspected_extra.stdout)
+    extra_nodes = extra_payload.get("Nodes") or []
+    if not extra_nodes or not extra_nodes[0].get("ExtraSummaries"):
+        raise AssertionError("CLI did not report bounded ExtraSummaries")
+    summary_fields = {summary.get("Field") for summary in extra_nodes[0]["ExtraSummaries"]}
+    if not {"Seal", "StampAnnot", "Parameters", "Provider.ExtendData"}.issubset(summary_fields):
+        raise AssertionError(f"Missing extra summary fields {summary_fields}")
+    for summary in extra_nodes[0]["ExtraSummaries"]:
+        if not summary.get("Name") or "Namespace" not in summary:
+            raise AssertionError("Extra summary lacks bounded name/namespace")
+    for secret in ("NEVER-OPEN", "URL-NOT-OPENED", "中文签章", "opaque"):
+        if secret in inspected_extra.stdout:
+            raise AssertionError(f"Diagnostics exposed uninterpreted field value {secret!r}")
+    inspected_metadata = run([executable, "inspect-signatures", extra_source])
+    if "ExtraSummaries" not in inspected_metadata.stdout:
+        raise AssertionError("inspect-signatures does not expose ExtraSummaries")
+    committed_extra = json.loads(extra_report.read_text(encoding="utf-8"))
+    if not (committed_extra.get("Nodes") or [{}])[0].get("ExtraSummaries"):
+        raise AssertionError("Committed extra report lacks ExtraSummaries")
+    report["extraSummaries"] = {"fields": sorted(summary_fields),
+                                "nodes": len(extra_nodes[0]["ExtraSummaries"]),
+                                "valuesExposed": False}
 
     report["independentTools"] = {"python": sys.version.split()[0]}
     report["passed"] = True

@@ -21,7 +21,8 @@
       "SignatureDateTime": "2026-11-08T10:00:00Z",
       "CheckMethod": "SM3",
       "ReferenceCount": 1,
-      "HasOpaqueSignedInfoFields": false
+      "HasOpaqueSignedInfoFields": false,
+      "ExtraSummaries": []
     },
     {
       "Id": "s2",
@@ -37,7 +38,8 @@
       "SignatureDateTime": "2026-11-08T10:00:00Z",
       "CheckMethod": "SM3",
       "ReferenceCount": 1,
-      "HasOpaqueSignedInfoFields": false
+      "HasOpaqueSignedInfoFields": false,
+      "ExtraSummaries": []
     },
     {
       "Id": "s3",
@@ -53,7 +55,8 @@
       "SignatureDateTime": "2026-11-08T10:00:00Z",
       "CheckMethod": "SM3",
       "ReferenceCount": 1,
-      "HasOpaqueSignedInfoFields": false
+      "HasOpaqueSignedInfoFields": false,
+      "ExtraSummaries": []
     }
   ],
   "Issues": []

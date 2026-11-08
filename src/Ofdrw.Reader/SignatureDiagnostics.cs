@@ -13,7 +13,11 @@ public sealed record SignatureDiagnosticIssue(SignatureDiagnosticSeverity Severi
 /// SignedValue payload is represented only by its declared byte length.</summary>
 public sealed record SignatureChainNode(string Id,OfdSignatureType Type,string? Relative,string? BaseId,int ChainDepth,
     string DescriptionPart,string SignedValuePart,long SignedValueDeclaredBytes,string ProviderName,string? SignatureMethod,
-    string? SignatureDateTime,string? CheckMethod,int ReferenceCount,bool HasOpaqueSignedInfoFields);
+    string? SignatureDateTime,string? CheckMethod,int ReferenceCount,bool HasOpaqueSignedInfoFields)
+{
+    /// <summary>Bounded names/namespaces/counts of uninterpreted SignedInfo fields; values and external targets are never exposed.</summary>
+    public IReadOnlyList<SignatureExtraSummary> ExtraSummaries {get;init;}=Array.Empty<SignatureExtraSummary>();
+}
 
 public sealed record SignatureChainLimits(int MaxChainDepth=16,int MaxIssues=128);
 
@@ -69,7 +73,7 @@ public sealed partial class OfdReader
             if(description.UninterpretedSignedInfoFields.Count>0)Issue(SignatureDiagnosticSeverity.Information,"SIGNED_INFO_OPAQUE_FIELDS","Declared SignedInfo has uninterpreted Seal/StampAnnot/Parameters/Provider.ExtendData fields.",id);
             nodes.Add(new(id,item.Entry.Type,relative,relative,depths[id],item.DescriptionPart,item.SignedValuePart,item.SignedValueDeclaredBytes,
                 description.ProviderName,description.SignatureMethod,description.SignatureDateTime,description.References.CheckMethod,description.References.References.Count,
-                description.UninterpretedSignedInfoFields.Count>0));
+                description.UninterpretedSignedInfoFields.Count>0){ExtraSummaries=description.ExtraSummaries});
         }
         var roots=nodes.Count(n=>n.Relative is null);var maxDepth=nodes.Max(n=>n.ChainDepth);
         return new("Structural signature declaration diagnostics only; no SignedValue payload, digest, signature, seal, timestamp, certificate, trust or signer verdict.",

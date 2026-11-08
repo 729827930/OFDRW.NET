@@ -59,6 +59,10 @@ public sealed class OfdSignatureIndex
     public XElement ToXml()=>new(snapshot);
 }
 
+/// <summary>Bounded structural summary of one element inside an uninterpreted SignedInfo field.
+/// Names, namespace, relative depth and counts only; no text values, external targets or semantics.</summary>
+public sealed record SignatureExtraSummary(string Field,string Name,string Namespace,int Depth,int Attributes,int TextCharacters);
+
 public sealed class OfdSignatureDescription
 {
     private readonly XElement snapshot;
@@ -68,6 +72,9 @@ public sealed class OfdSignatureDescription
     public string SignedValue {get;}
     public OfdSignatureReferences References {get;}
     public IReadOnlyList<string> UninterpretedSignedInfoFields {get;}
+    /// <summary>Flattened bounded summaries of Seal/StampAnnot/Parameters/Provider.ExtendData elements.
+    /// Never interpreted, fetched or verified; values are represented only by lengths.</summary>
+    public IReadOnlyList<SignatureExtraSummary> ExtraSummaries {get;}
     private OfdSignatureDescription(XElement root,int maxReferences)
     {
         SignatureXml.Bounds(root,25000,2*1024*1024,16);SignatureXml.Shape(root,"Signature","","SignedInfo SignedValue");var info=SignatureXml.One(root,"SignedInfo",true)!;SignatureXml.Shape(info,"SignedInfo","","Provider SignatureMethod SignatureDateTime References StampAnnot Seal Parameters");
@@ -76,6 +83,30 @@ public sealed class OfdSignatureDescription
         string? Text(string name){var n=SignatureXml.One(info,name,false);if(n==null)return null;SignatureXml.Shape(n,name,"","",true);if(n.Value.Length>256)throw new InvalidDataException("Signature scalar metadata too long.");return n.Value;}
         SignatureMethod=Text("SignatureMethod");SignatureDateTime=Text("SignatureDateTime");References=OfdSignatureReferences.Parse(SignatureXml.One(info,"References",true)!,maxReferences);
         var value=SignatureXml.One(root,"SignedValue",true)!;SignatureXml.Shape(value,"SignedValue","","",true);SignedValue=value.Value;
+        var extra=new List<SignatureExtraSummary>();var extraNodes=0;
+        void Extra(string field,XElement container)
+        {
+            if(container.ToString(SaveOptions.DisableFormatting).Length>16384)throw new InvalidDataException("Signature uninterpreted field serialized size exceeds16Ki characters.");
+            var nodes=0;var attributes=0;var text=0;
+            void Walk(XElement element,int depth)
+            {
+                if(++nodes>256)throw new InvalidDataException("Signature uninterpreted field node limit exceeded.");
+                if(depth>8)throw new InvalidDataException("Signature uninterpreted field depth limit exceeded.");
+                var count=element.Attributes().Count(a=>!a.IsNamespaceDeclaration);
+                attributes+=count;if(attributes>64)throw new InvalidDataException("Signature uninterpreted field attribute limit exceeded.");
+                var directText=element.Nodes().OfType<XText>().Sum(t=>t.Value.Length);
+                text+=directText;if(text>4096)throw new InvalidDataException("Signature uninterpreted field text limit exceeded.");
+                if(++extraNodes>512)throw new InvalidDataException("Signature uninterpreted aggregate node limit exceeded.");
+                extra.Add(new(field,element.Name.LocalName,element.Name.NamespaceName,depth,count,directText));
+                foreach(var node in element.Nodes())
+                    if(node is XComment or XProcessingInstruction)throw new NotSupportedException("Signature uninterpreted fields require element/text nodes only.");
+                foreach(var child in element.Elements())Walk(child,depth+1);
+            }
+            Walk(container,1);
+        }
+        foreach(var name in new[]{"Seal","StampAnnot","Parameters"})foreach(var field in info.Elements(OfdXml.Namespace+name))Extra(name,field);
+        if(provider.Element(OfdXml.Namespace+"ExtendData")is{} extend)Extra("Provider.ExtendData",extend);
+        ExtraSummaries=Array.AsReadOnly(extra.ToArray());
         UninterpretedSignedInfoFields=Array.AsReadOnly(info.Elements().Where(n=>n.Name.LocalName is "Seal"or"StampAnnot"or"Parameters").Select(n=>n.Name.LocalName).Concat(provider.HasElements?["Provider.ExtendData"]:Array.Empty<string>()).ToArray());snapshot=new(root);
     }
     public static OfdSignatureDescription Parse(XElement root,int maxReferences=4096)
