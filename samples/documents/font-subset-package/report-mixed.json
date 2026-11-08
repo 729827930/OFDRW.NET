@@ -1,0 +1,25 @@
+{
+  "DocumentIndex": 0,
+  "ReplacedFonts": 1,
+  "SkippedFonts": 1,
+  "OriginalFontBytes": 1568,
+  "SubsetFontBytes": 1364,
+  "Parts": [
+    {
+      "PartPath": "Doc_0/Res/font-1.otf",
+      "OriginalBytes": 0,
+      "NewBytes": 0,
+      "UsedGlyphs": 0,
+      "Replaced": false,
+      "SkipReason": "Referenced CFF fonts cannot be subset by the TrueType-only writer: Doc_0/Res/font-1.otf"
+    },
+    {
+      "PartPath": "Doc_0/Res/font-2.ttf",
+      "OriginalBytes": 1568,
+      "NewBytes": 1364,
+      "UsedGlyphs": 2,
+      "Replaced": true,
+      "SkipReason": null
+    }
+  ]
+}

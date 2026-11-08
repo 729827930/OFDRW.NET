@@ -5,11 +5,14 @@ using Ofdrw.Reader;
 
 namespace Ofdrw.Tool;
 
-public sealed record OfdFontSubsetLimits(int MaxFonts=64,long MaxOutputBytes=64*1024*1024,TtfSubsetLimits? Ttf=null,TtfSubsetOptions? TtfOptions=null);
+public sealed record OfdFontSubsetLimits(int MaxFonts=64,long MaxOutputBytes=64*1024*1024,TtfSubsetLimits? Ttf=null,TtfSubsetOptions? TtfOptions=null,bool SkipUnsupportedFonts=false);
 
 /// <summary>One font data part attempted by <see cref="OfdFontSubsetter"/>. Replaced=false means the
 /// TrueType subset was not smaller (or the font had no listed used glyphs), so original bytes were kept.</summary>
-public sealed record OfdFontSubsetPart(string PartPath,int OriginalBytes,int NewBytes,int UsedGlyphs,bool Replaced);
+public sealed record OfdFontSubsetPart(string PartPath,int OriginalBytes,int NewBytes,int UsedGlyphs,bool Replaced)
+{
+    public string? SkipReason {get;init;}
+}
 
 /// <summary>Atomic new package plus reported font-part changes. The source reader and files are not modified.</summary>
 public sealed record OfdFontSubsetResult(int DocumentIndex,int ReplacedFonts,int SkippedFonts,long OriginalFontBytes,long SubsetFontBytes,
@@ -33,6 +36,8 @@ public static class OfdFontSubsetter
         {
             var ids=usage.UsedGlyphIds;
             if(ids.Count==0){skipped++;changed.Add(new(usage.FontDataPath,0,0,0,false));continue;}
+            try
+            {
             if(usage.IsCff)throw new NotSupportedException("Referenced CFF fonts cannot be subset by the TrueType-only writer: "+usage.FontDataPath);
             var originalData=reader.ReadPart(usage.FontDataPath);var subsetSource=originalData;
             if(originalData.Length>=4&&BinaryPrimitives.ReadUInt32BigEndian(originalData)==0x74746366)
@@ -46,6 +51,11 @@ public static class OfdFontSubsetter
             if(result.NewBytes>=subsetSource.Length){skipped++;subsetBytes+=originalData.Length;changed.Add(new(usage.FontDataPath,originalData.Length,originalData.Length,ids.Count,false));continue;}
             replacements.Add(usage.FontDataPath,result.FontBytes);replaced++;subsetBytes+=result.NewBytes;
             changed.Add(new(usage.FontDataPath,originalData.Length,result.NewBytes,ids.Count,true));
+            }
+            catch(Exception error)when(limits.SkipUnsupportedFonts&&error is NotSupportedException or InvalidDataException)
+            {
+                skipped++;changed.Add(new(usage.FontDataPath,0,0,0,false){SkipReason=error.Message});
+            }
         }
         var builder=new OfdPackageBuilder();long outputBytes=0;
         foreach(var part in reader.Parts)

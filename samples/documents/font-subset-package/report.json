@@ -10,7 +10,8 @@
       "OriginalBytes": 1568,
       "NewBytes": 1364,
       "UsedGlyphs": 2,
-      "Replaced": true
+      "Replaced": true,
+      "SkipReason": null
     }
   ]
 }

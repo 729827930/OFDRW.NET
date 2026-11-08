@@ -18,6 +18,7 @@ internal static class OfdFontSubsetTests
         ("Renumbered glyph package keeps text and pixels while shrinking",CompactPackage),
         ("Composite glyph package keeps closure text and pixels",CompositePackage),
         ("Collection face is extracted before subsetting and keeps output",CollectionPackage),
+        ("Unsupported fonts can be skipped explicitly while supported ones subset",MixedUnsupported),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -106,6 +107,19 @@ internal static class OfdFontSubsetTests
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
         var replaced=after.ReadPart(result.Parts[0].PartPath);Yes(BinaryPrimitives.ReadUInt32BigEndian(replaced) is 0x00010000 or 0x74727565);
     }
+    static OfdPackageBuilder MixedPackage()
+    {
+        var d=new FixedDocumentBuilder(new("ofd-font-subset275-mixed",CreationDate:Date),new(0,0,100,60));var cff=d.AddEmbeddedFont("cff",Cff());var ttf=d.AddEmbeddedFont("ttf",Ttf());var page=d.AddPage();page.AddText("AV",new(5,2,90,20),cff,5,y:2);page.AddText("AV",new(5,30,90,20),ttf,5,y:2);return d.BuildPackage();
+    }
+    static void MixedUnsupported()
+    {
+        using var reader=Open(MixedPackage());Refuse(()=>OfdFontSubsetter.Build(reader));
+        var result=OfdFontSubsetter.Build(reader,limits:new(SkipUnsupportedFonts:true));Eq(1,result.ReplacedFonts);Eq(1,result.SkippedFonts);
+        var skipped=result.Parts.Single(p=>!p.Replaced);Yes(skipped.SkipReason is not null);
+        using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+        foreach(var part in reader.Parts){var changed=reader.ReadPart(part).SequenceEqual(after.ReadPart(part))==false;if(changed)Eq(result.Parts.Single(p=>p.Replaced).PartPath,part);}
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -120,6 +134,8 @@ internal static class OfdFontSubsetTests
         var compact=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
         compact.Package.Write(Path.Combine(folder,"subset-compact.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report-compact.json"),JsonSerializer.Serialize(new{compact.DocumentIndex,compact.ReplacedFonts,compact.SkippedFonts,compact.OriginalFontBytes,compact.SubsetFontBytes,compact.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var mixedPackage=MixedPackage();mixedPackage.Write(Path.Combine(folder,"original-mixed.ofd"),true);
+        using(var mixedReader=Open(mixedPackage)){var mixedResult=OfdFontSubsetter.Build(mixedReader,limits:new(SkipUnsupportedFonts:true));mixedResult.Package.Write(Path.Combine(folder,"subset-mixed.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-mixed.json"),JsonSerializer.Serialize(new{mixedResult.DocumentIndex,mixedResult.ReplacedFonts,mixedResult.SkippedFonts,mixedResult.OriginalFontBytes,mixedResult.SubsetFontBytes,mixedResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var ttcPackage=CollectionPackageBuilder();ttcPackage.Write(Path.Combine(folder,"original-collection.ofd"),true);
         using(var ttcReader=Open(ttcPackage)){var ttcResult=OfdFontSubsetter.Build(ttcReader,limits:new(TtfOptions:new(RenumberGlyphs:true)));ttcResult.Package.Write(Path.Combine(folder,"subset-collection.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-collection.json"),JsonSerializer.Serialize(new{ttcResult.DocumentIndex,ttcResult.ReplacedFonts,ttcResult.SkippedFonts,ttcResult.OriginalFontBytes,ttcResult.SubsetFontBytes,ttcResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var compositePackage=Package(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/TrueTypeComposite/composite.ttf")),"B");

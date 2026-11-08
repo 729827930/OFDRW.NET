@@ -253,6 +253,41 @@ try:
             raise AssertionError("CLI collection compact output differs from committed sample")
     report["collection"] = {"originalBytes": len(coll_original_font), "subsetBytes": len(coll_font), "glyphCount": 3}
 
+    # Mixed document: unsupported CFF is skipped explicitly while the TrueType part is subset.
+    mixed_original = samples / "original-mixed.ofd"
+    mixed_subset = samples / "subset-mixed.ofd"
+    with zipfile.ZipFile(mixed_original) as mo, zipfile.ZipFile(mixed_subset) as ms:
+        if mo.testzip() is not None or ms.testzip() is not None:
+            raise AssertionError("Mixed ZIP CRC failure")
+        mixed_changed = [n for n in mo.namelist() if mo.read(n) != ms.read(n)]
+        mixed_font_parts = [n for n in mixed_changed if n.lower().endswith((".ttf", ".otf", ".ttc"))]
+        if len(mixed_font_parts) != 1 or len(mixed_changed) != 1:
+            raise AssertionError("Mixed package changed unexpected parts")
+        mixed_font = ms.read(mixed_font_parts[0])
+        cff_parts = [n for n in mo.namelist() if n.lower().endswith((".otf", ".otc")) and n not in mixed_changed]
+        if not cff_parts:
+            raise AssertionError("Mixed package lost its skipped CFF font part")
+    mixed_report = json.loads((samples / "report-mixed.json").read_text(encoding="utf-8"))
+    if mixed_report["ReplacedFonts"] != 1 or mixed_report["SkippedFonts"] != 1:
+        raise AssertionError("Mixed report replace/skip counts differ")
+    if not any("CFF" in (part.get("SkipReason") or "") for part in mixed_report["Parts"]):
+        raise AssertionError("Mixed report does not explain the skipped CFF font")
+    run([executable, "export-text", mixed_original, clean / "mixed-original.txt"])
+    run([executable, "export-text", mixed_subset, clean / "mixed.txt"])
+    if (clean / "mixed.txt").read_bytes() != (clean / "mixed-original.txt").read_bytes():
+        raise AssertionError("Mixed exported text changed")
+    run([executable, "render", mixed_original, 1, 240, 160, clean / "mixed-original.png"])
+    run([executable, "render", mixed_subset, 1, 240, 160, clean / "mixed.png"])
+    with Image.open(clean / "mixed-original.png") as moi, Image.open(clean / "mixed.png") as mi:
+        if moi.tobytes() != mi.tobytes():
+            raise AssertionError("Mixed rendered pixels changed")
+    mixed_generated = clean / "mixed-generated.ofd"
+    run([executable, "subset-fonts", mixed_original, mixed_generated, "--skip-unsupported-fonts"])
+    with zipfile.ZipFile(mixed_generated) as mg, zipfile.ZipFile(mixed_subset) as ms2:
+        if mg.testzip() is not None or any(mg.read(n) != ms2.read(n) for n in mg.namelist()):
+            raise AssertionError("CLI mixed skip output differs from committed sample")
+    report["mixed"] = {"changed": mixed_changed, "skipped": cff_parts}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:
