@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+267验证提交`457fa7df2229a07d72814c8d9f962e7642b27e6f`；全新克隆冷启动：构建0/0、全套1882/0、publish 27文件、平台矩阵58/58、常规acceptance 23项通过；文档输出字节一致。已知限制：SDK引导下载超时回退、跨目录二进制23/27不同（BACKLOG N1）。 [范围](../FRESH-CLONE.md) · [证据](../verification/increment-267-fresh-clone.json) · [追加记录](../verification/increment-267-completion.json)
+
+267完成推送树全新克隆冷启动验收（验证轮，无源码行为变化）；未解决跨目录二进制可复现性，不宣称任意平台/文档通过。 [边界](../FRESH-CLONE.md)
 266验证提交`ce0feb9db3c78612118c4cc0e158b8387d0911df`；全套1882/0、平台矩阵29命令×2（58检查、25输出/次字节一致、19输入OFD独立校验）、常规acceptance 23项通过；`scripts/acceptance_matrix.py`与`docs/ACCEPTANCE-MATRIX.md`入库。 [范围](../ACCEPTANCE-MATRIX.md) · [证据](../verification/increment-266-acceptance-matrix.json) · [追加记录](../verification/increment-266-completion.json)
 
 266完成Windows空PATH发布产物平台验收矩阵（验证轮，无源码行为变化）；不代表任意文档/平台通过，模块/源码状态不变。 [边界](../ACCEPTANCE-MATRIX.md)

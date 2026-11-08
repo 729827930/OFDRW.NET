@@ -1,0 +1,49 @@
+{
+  "round": 267,
+  "checkedUTC": "2026-11-08T16:10:59.678894+00:00",
+  "implementationCommit": "457fa7df2229a07d72814c8d9f962e7642b27e6f",
+  "baseCommit": "027105f6d841064176f4d36e5d956fe4c2bcc9ec",
+  "platform": "Windows-11 x64 / NTFS; PowerShell; isolated .NET SDK 10.0.403 fallback",
+  "scope": "Verification-only fresh-clone cold-start acceptance: shallow clone of pushed origin/main commit 027105f into an empty directory, tracked scripts/dev-env.ps1 environment, cold build, full suite, publish, 58-check platform matrix and 23-check general acceptance. Recorded: official SDK bootstrap download stalled (existing isolated SDK reused) and cross-directory publish binaries are not bit-identical (23/27 differ, licenses identical) while CLI document outputs remain byte-identical to committed references. No source behavior changes; module/source status unchanged.",
+  "verificationJson": {"path": "docs/verification/increment-267-fresh-clone.json", "sha256": "bc8113c2c89bc5a52f9e7012524f78326aa4d45d35dc11fc4ebf662cffa458e1"},
+  "clone": {"remote": "https://github.com/729827930/OFDRW.NET.git", "commit": "027105f6d841064176f4d36e5d956fe4c2bcc9ec", "matchesOriginMain": true, "method": "git clone --depth 1 --branch main; no local artifacts/bin/obj/CLI Home copied"},
+  "coldResults": {
+    "build": {"exitCode": 0, "warnings": 0, "errors": 0, "seconds": 10.01},
+    "tests": {"tests": 1882, "failures": 0, "time": "53.717904"},
+    "publish": {"files": 27, "frameworkDependent": true, "licensesMatchLinux253Record": true},
+    "matrix": {"passed": true, "checks": 58, "runs": 2, "casesPerRun": 29, "distinctInputs": 19, "hashedOutputsPerRun": 25},
+    "generalAcceptance": {"passed": true, "checks": 23},
+    "documentOutputsByteIdenticalToCommittedReferences": true
+  },
+  "findings": {
+    "sdkBootstrap": "official dotnet-install.ps1 inside clone stalled >20 minutes and was cancelled; existing isolated SDK 10.0.403 at D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk was reused. Not an independent clone-local SDK bootstrap.",
+    "crossDirectoryBinaryReproducibility": {
+      "comparison": "clone publish vs main-tree publish-266 at same commit/SDK",
+      "totalFiles": 27,
+      "identical": 4,
+      "differing": 23,
+      "differingKinds": ["managed DLL", "PDB", "apphost exe"],
+      "identicalKinds": ["collection licenses"],
+      "claim": "NOT achieved; must not be claimed until investigated (PathMap/PDB/compiler path influence). CLI document outputs remain byte-identical."
+    }
+  },
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 470,
+    "requiredTrackedFiles": 118,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/FRESH-CLONE.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; verification-only round. New backlog item N1: cross-directory publish binary bit-reproducibility investigation.",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "environment": "Windows isolated SDK10.0.403 fallback; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; clone-local CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "SDK was not independently bootstrapped inside the clone (installer download stalled; fallback documented)",
+    "Cross-directory publish binaries differ (23/27); document outputs remain byte-identical",
+    "Windows x64 only; Linux/macOS, Linux-only renderers, GUI, PDF/UA and full signature verification remain NOT_VERIFIED",
+    "Verification-only: no new API and no module/source completion change",
+    "No network beyond clone/installer attempt, no deployment, NuGet publication or credentials written"
+  ],
+  "note": "Follow-up record commit after implementation commit 457fa7df2229a07d72814c8d9f962e7642b27e6f"
+}
