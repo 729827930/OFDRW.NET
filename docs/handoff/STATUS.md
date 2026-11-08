@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+278验证提交`ae7c9b950a22bd76c73a0ab8c62ce53f1abc1a2d`；4+11专项、全套1911/0、publish 27文件两增量一致、独立acceptance（CFF集合OTC216232→OTTO116704、文本/PNG一致、CLI一致）与常规acceptance 23项通过；CFF collection样例入库。**未交付CFF INDEX缩短**。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-278-cff-collection.json) · [追加记录](../verification/increment-278-completion.json)
+
+278新增CFF集合端到端覆盖（提取+CFF cull），不改变等长特性；CFF INDEX缩短仍待完成。 [边界](../FONT-SUBSET-PACKAGE.md)
 277验证提交`22d70cb7115f190f9158fdfb6d93031941e87cfc`；3+10专项、全套1909/0、publish 27文件两增量一致、独立acceptance（CFF 118608等长、752未用填充、A/B不变、文本/PNG一致、CLI一致）与常规acceptance 23项通过；CFF样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-277-cff-subset.json) · [追加记录](../verification/increment-277-completion.json)
 
 277新增CFF等长CharStrings清空：包重写对CFF改用cull，未用endchar等长填充、used逐字节保留；CFF2/raw CFF/TTC/重编号拒绝。 [边界](../FONT-SUBSET-PACKAGE.md)
