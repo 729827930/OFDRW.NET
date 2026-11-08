@@ -22,7 +22,7 @@
       "scripts/verify_handoff.py": "6858adf75ac0604d0e27ddb3960e570b3a5520c3e60d31d30cd25ec6ddfae112",
       "scripts/audit_migration_bindings.py": "5e07677a23b1426929c062f31afdade77207db83033de5c37abe66cbb9e6a35a",
       "scripts/acceptance.py": "12bc0139e41e21f2aeac0b30b095c5ce99785836bf6a13b62dc6284eb5817383",
-      ".gitattributes": "4bcf37ce50443a9bbb7ca0cdd24f142662e7dc77989f3b99deeecc78537c93fb"
+      ".gitattributes": "4693e05012dbb4b274cb619d47680768d495362731db5e5b0eca646a729821fb"
     },
     "checks": [
       "PDF strings produced by StringBuilder.AppendLine are normalized to LF before ASCII encoding; raw PDF skeleton, object order, stream compression and lengths remain unchanged on Linux (LF was already the emitted form)",

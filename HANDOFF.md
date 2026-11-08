@@ -1,5 +1,9 @@
 # OFDRW.NET 项目交接入口
 
+254提交`ee0ebaf26bd82612b2d9407a94fed0ecd22b947a`；Windows x64 冷启动：Release 0警告0错误、全套1815/1815、27发布文件两次非增量publish逐字节一致、空PATH发布CLI及`scripts/acceptance.py` 23项通过；首轮1811/6项平台字节失败记录保留。生成OFD/PDF/SVG/PNG/BMP/JPEG与提交Linux参考逐字节一致（重生成确定输入322/328；6份仅随机DocID）；Windows程序集/PDB/apphost/deps不作跨平台一致声明。 [Windows冷启动](docs/handoff/windows-cold-start.json) · [范围与证据](docs/verification/increment-254-windows-portability.json) · [追加记录](docs/verification/increment-254-completion.json)
+
+254把生成文档序列化改为宿主无关：PDF内容流与SVG序列化固定LF；ZIP中央目录固定提交参考的Unix元数据（`0x0314`、文件`0x81A40000`、目录`0x41ED0000`）；`.gitattributes` 把样例SVG与Font许可证保留为字节引用。4项新测试、Windows full suite、publish、CLI与pinned FontTools/Pillow验收通过；macOS/GUI/HTML显示/PDF-UA/厂商互操作/远端CI仍NOT_VERIFIED，旧失败与阈值未改。 [范围](docs/verification/increment-254-windows-portability.json)
+
 253验证提交`d074e5b3106c26f7d3a097acea7ae97798ba92ac`；27发布文件同提交/SDK10.0.403/Linux字节复现、35本轮Git文件回读、8份新旧PDF一致，旧77PDF仍失败。8个本轮关闭临时目录守卫回收54,706,176 B，仅/tmp实测释放，持久删除0；纠正8份交接/清单中的过时整形限制，冻结证据不改。 [追加记录](docs/verification/increment-253-completion.json)。
 
 253接通不等计数的完整多源字符簇：Writer/Flow原子换行、原文一次及PDF搜索，支持有界多码到多/较少字形；等计数歧义和非名义定位仍拒绝。1811全套、23发布检查通过；独立5HB/19映射、77CLI/22PDF页/33同后端零差及双提取器原文一次核验通过。旧失败和未验边界保持。 [范围](docs/OVERLAP-CLUSTER-TEXT.md) · [证据](docs/verification/increment-253-overlap-cluster-text.json)
@@ -115,7 +119,7 @@
 - 继承RLE BMP结果（本轮未重跑独立参考）：44份自生成图像与产品/JDK21.0.12.1像素一致；Pillow12.3.0为39通过、5异常。30组 Native/RSVG/Cairo **同后端**输入对照零差，20页PDF文字和原始图像流已核验。严格独立探针仍退出1，不能写成全视觉通过。
 - 继承legacy kern结果（本轮未重跑独立参考）：规范/FontTools18组一致；HarfBuzz10.2.0为14通过、4项覆盖字距不同，原失败保留。
 - [215完整紧凑验证记录](docs/verification/increment-215-rle-bmp.json)、[214记录](docs/verification/increment-214-legacy-kern.json)、[中文RLE样例](samples/documents/rle-bmp/README.md)、[字距样例](samples/documents/legacy-kern/README.md)均在Git中。原始输入、生成器、测试源码和必要许可也在Git中。
-- 新克隆/新CLI Home已实际尝试：SDK版本检查通过，首次构建在NuGet命名互斥锁初始化遇只读目录EROFS，已停止。**冷启动构建/测试/publish未完成**；使用已有发布文件的新Home应用探针通过功能检查，不能替代冷构建。详见 [启动限制和接续步骤](docs/handoff/SETUP.md)。
+- 新克隆/新CLI Home已实际尝试：SDK版本检查通过，首次构建在NuGet命名互斥锁初始化遇只读目录EROFS，已停止。**该 Linux 冷启动构建/测试/publish未完成**；使用已有发布文件的新Home应用探针通过功能检查，不能替代冷构建。详见 [启动限制和接续步骤](docs/handoff/SETUP.md)。Windows x64 后续已另行完成冷构建/全套/publish/CLI/acceptance 实测（[windows-cold-start.json](docs/handoff/windows-cold-start.json)）；上面那条 Linux 阻塞记录保持不变，二者不能互相替代。
 - Actions 读取曾被平台拒绝；**远端 CI 状态未知**。本地通过和成功推送不等于 CI 通过，不能换接口绕过拒绝。
 - 过去有18个独有历史载荷经明确授权删除，不能从当前克隆回放。旧 `artifacts/` 链不是本项目的构建前提，也不能承诺历史证据全部齐全。
 

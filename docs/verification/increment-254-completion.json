@@ -1,0 +1,96 @@
+{
+  "round": 254,
+  "checkedUTC": "2026-11-08T13:42:46.786008+00:00",
+  "implementationCommit": "ee0ebaf26bd82612b2d9407a94fed0ecd22b947a",
+  "baseCommit": "2d93f069a19f68e44c177b4455806dcbbce29ae0",
+  "platform": "Windows-11-10.0.26300-SP0 x64 / NTFS",
+  "sdk": "10.0.403 (official dotnet-install.ps1 into ignored artifacts\\dotnet-sdk; global.json unchanged); runtime Microsoft.NETCore.App 10.0.14",
+  "scope": "Windows x64 handoff validation plus host-independent generated-document serialization (PDF content streams and SVG serialization fixed to LF; ZIP central-directory metadata fixed to the committed Unix profile). No new document capability, no threshold change, no deleted failure record. Windows assemblies/PDB/apphost/deps.json are not claimed cross-platform identical.",
+  "verificationJson": {
+    "path": "docs/verification/increment-254-windows-portability.json",
+    "sha256": "37054229123f6245656c7375f45328fa0bede79f51a00668e0a43d334220c396"
+  },
+  "windowsColdStartJson": {
+    "path": "docs/handoff/windows-cold-start.json",
+    "sha256": "87f273acdd3d28d0a20d6e857a3f130b09c67af71f7da7ba9d5ca697bacabfc6"
+  },
+  "tests": {
+    "firstWindowsRun": {
+      "tests": 1811,
+      "failures": 6,
+      "time": "53.664612",
+      "resultXmlSha256": "2adaacdb3a144b2fc9efd023b0f0f5b95b3ed92a3a4a84868c8ef6c79083787c",
+      "kept": "Six platform-byte-form failures retained as first-run evidence; not reclassified"
+    },
+    "final": {
+      "tests": 1815,
+      "failures": 0,
+      "time": "57.071330",
+      "resultXmlSha256": "2f61fe3563cbe7956e20113c7d5046756d5f08ad2ce7a5bae40cd4a0516f2d1b",
+      "includesNewCases": 4,
+      "newClass": "PortableArchiveTests"
+    },
+    "acceptanceTestsXmlSha256": "83234a5f16c685bfdf070eafea4f78f679e609345cbca2e905ddb1ba642a2e58"
+  },
+  "nativeReferenceReproduction": {
+    "method": "Full suite run into a fresh OFDRW_TEST_ASSET_DIR; every regenerated file with a tracked counterpart compared to the committed git blob through git hash-object --path",
+    "compared": 328,
+    "identical": 322,
+    "unequal": 6,
+    "unequalCause": "svg-diagonal/simple-{0,1,2}-{False,True}.ofd are generated without an explicit DocID, so only OFD.xml DocID differs; those test inputs were never deterministic references",
+    "byType": {".ofd": [138, 144], ".pdf": [60, 60], ".png": [88, 88], ".svg": [10, 10], ".json": [18, 18], ".txt": [3, 3], ".words": [4, 4], ".icc": [1, 1]},
+    "note": "2920 further tracked samples were not emitted by this suite and are not claimed"
+  },
+  "publish": {
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": ["Licenses/Collection-NOTICE.txt", "Licenses/Collection-APACHE-LICENSE.txt"],
+    "notClaimed": "Windows Ofdrw.Cli.exe/apphost, assemblies, PDBs, deps.json and runtimeconfig.json are platform build outputs"
+  },
+  "cleanPathCli": {
+    "environment": "Published CLI in a fresh empty directory, PATH contains only an empty directory, DOTNET_ROOT points at the isolated SDK",
+    "passed": ["inspect", "convert-pdf", "render", "create", "inspect created", "existing-target refusal", "unsupported conversion refusal"],
+    "crossPlatformBytes": "convert-pdf and render outputs equal the committed Linux sample PDF and native PNG byte for byte"
+  },
+  "acceptance": {
+    "passed": true,
+    "checks": 23,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "windowsTested": true,
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "reportSha256": "cb5fa10dcecf36cfa1af59e54120b0c337d55cdc5b5960ca61f31912c32af7fb",
+    "trackedCopy": "docs/verification/increment-254-windows-acceptance.json"
+  },
+  "inventory": {
+    "mainFiles": 570,
+    "bindingAuditErrors": 0,
+    "partial": 212,
+    "pending": 358,
+    "complete": 0,
+    "correction": "The pinned OFDDoc.java partial row now declares src/Ofdrw.Layout/FlowDocument.cs as a target because FlowResult.PageTexts and FlowDocument.SetHeaderFooter live there; both inventory JSON files were synchronized. Status counts are unchanged."
+  },
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 321,
+    "requiredTrackedFiles": 65,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/SETUP.md", "docs/handoff/windows-cold-start.json", "docs/inventory/java-main-files.json", "docs/inventory/migration-status.json"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "workspace": {
+    "temporaryDirectories": "All new build/test/acceptance output is under git-ignored artifacts/; no cumulative recovery copy was created",
+    "persistentDeletion": "None; no historical evidence, source or sample was deleted",
+    "diskFreeBytesAtCheckpoint": 166495834112
+  },
+  "environment": "Windows isolated SDK and isolated DOTNET_CLI_HOME/OFDRW_TEST_ASSET_DIR; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; no certificate, credential export, deployment, NuGet publication or force push; clone authenticated by the machine's existing git credential helper without printing or storing the token",
+  "limitations": [
+    "macOS, GUI/limited-HTML real display, PDF/UA, broad vendor interoperability and remote GitHub Actions remain NOT_VERIFIED",
+    "No Linux-only independent renderers (Poppler/RSVG/Cairo/HarfBuzz/Java) were run on Windows; earlier cross-backend visual failures and thresholds are unchanged",
+    "The frozen old planar-TIFF PDF byte mismatch and all prior known failures remain",
+    "Windows publish assemblies/apphost/PDB/deps.json are platform build outputs and are not compared with Linux builds",
+    "The six first-run Windows failures stay recorded; the later passing run does not erase them",
+    "Independent verification here means committed Linux reference bytes, git-filtered regeneration and pinned FontTools/Pillow checks; it is not a second AI review"
+  ],
+  "note": "This record was added after the implementation commit; the round's implementation and evidence files are in commit ee0ebaf26bd82612b2d9407a94fed0ecd22b947a"
+}

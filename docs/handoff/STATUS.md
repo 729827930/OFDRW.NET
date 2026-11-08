@@ -1,5 +1,9 @@
 # 当前能力与明确缺口
 
+254验证提交`ee0ebaf26bd82612b2d9407a94fed0ecd22b947a`；Windows x64 冷启动：Release 0警告0错误、全套1815/1815、27发布文件两次非增量publish逐字节一致、空PATH发布CLI及`scripts/acceptance.py` 23项通过；首轮1811/6项平台字节失败记录保留。 [Windows冷启动](../handoff/windows-cold-start.json) · [追加记录](../verification/increment-254-completion.json)
+
+254把生成文档序列化改为宿主无关：PDF内容流与SVG序列化固定LF；ZIP中央目录固定提交参考的Unix元数据（`0x0314`、文件`0x81A40000`、目录`0x41ED0000`）；`.gitattributes` 把样例SVG与Font许可证保留为字节引用。重生成的确定输入文档322/328与提交Linux参考逐字节一致（6份svg-diagonal仅随机DocID）；4项新测试、Windows全套、publish、CLI与pinned FontTools/Pillow验收通过。macOS/GUI/HTML显示/PDF-UA/厂商互操作/远端CI仍NOT_VERIFIED；Windows程序集/PDB/apphost/deps不声明跨平台一致；旧失败与阈值未改。 [范围与证据](../verification/increment-254-windows-portability.json)
+
 253验证提交`d074e5b3106c26f7d3a097acea7ae97798ba92ac`；27发布文件同提交/SDK10.0.403/Linux字节复现、35本轮Git文件回读、8份新旧PDF一致，旧77PDF仍失败。8个本轮关闭临时目录守卫回收54,706,176 B，仅/tmp实测释放，持久删除0；纠正8份交接/清单中的过时整形限制，冻结证据不改。 [追加记录](../verification/increment-253-completion.json)。
 
 253接通不等计数的完整多源字符簇：Writer/Flow原子换行、原文一次及PDF搜索，支持有界多码到多/较少字形；等计数歧义和非名义定位仍拒绝。1811全套、23发布检查通过；独立5HB/19映射、77CLI/22PDF页/33同后端零差及双提取器原文一次核验通过。旧失败和未验边界保持。 [范围](../OVERLAP-CLUSTER-TEXT.md) · [证据](../verification/increment-253-overlap-cluster-text.json)
