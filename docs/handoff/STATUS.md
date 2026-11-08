@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+265验证提交`b07587d3816b0717b2ff3aae8ef86111ddcdeb4d`；全套1882/0、5项多文档签名专项、publish 27文件两增量一致、独立`acceptance_signature_digest_chains.py`扩展（两DocBody/SHA256重算/CLI文档选择/alias与越界退出1）与常规acceptance 23项通过；样例`samples/documents/signature-digest-chains`扩展入库。 [范围](../SIGNATURE-DIGEST-CHAINS.md) · [证据](../verification/increment-265-signature-multi-document.json) · [追加记录](../verification/increment-265-completion.json)
+
+265让签名摘要比较支持多文档作用域：按一基文档选择、跨文档别名/损坏声明显式拒绝，状态仍NOT_VERIFIED、不读SignedValue/证书私钥。 [边界](../SIGNATURE-DIGEST-CHAINS.md)
 264验证提交`657d0f37270c5e88801d1b0e6cf48de23ae71c67`；全套1877/0、6项摘要链专项、publish 27文件两增量一致、独立`acceptance_signature_digest_chains.py`（Python SHA256重算/CLI链深/NOT_VERIFIED/mismatch exit2/broken退出1）与常规acceptance 23项通过；样例`samples/documents/signature-digest-chains`入库。 [范围](../SIGNATURE-DIGEST-CHAINS.md) · [证据](../verification/increment-264-signature-digest-chains.json) · [追加记录](../verification/increment-264-completion.json)
 
 264让签名声明引用摘要比较支持Resolved Relative链：结构链先验证、逐签名比较、状态仍NOT_VERIFIED、不读SignedValue/证书私钥。 [边界](../SIGNATURE-DIGEST-CHAINS.md)
