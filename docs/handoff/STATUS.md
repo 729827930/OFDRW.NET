@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+270验证提交`4d56e4027f09aab8022d32d25e122bfd1142a71e`；全套1893/0、5项字体子集写入专项、publish 27文件两增量一致、独立`acceptance_ttf_subset.py`（sfnt/整字体校验和、FontTools glyphCount/cmap/hmtx/used轮廓、未用空轮廓、1568→1364）与常规acceptance 23项通过；ttf-subset样例入库。 [范围](../FONT-SUBSET-WRITING.md) · [证据](../verification/increment-270-ttf-subset.json) · [追加记录](../verification/increment-270-completion.json)
+
+270新增TrueType保留glyph ID子集写入：真实生成字体字节，未用字形空轮廓、其余表/cmap/hmtx不变；未写OFD包，CFF/TTC/保留复合字形拒绝。 [边界](../FONT-SUBSET-WRITING.md)
 269验证提交`74115e633f95970bc108496a133fc6844e44fb0c`；全套1888/0、6项字体子集报告专项、publish 27文件两增量一致、独立`acceptance_font_subset_report.py`扩展（全XML计数/类别1/1/1/1/FontTools/无文本泄露/broken退出1）与常规acceptance 23项通过；extended样例入库。 [范围](../FONT-SUBSET-REPORT.md) · [证据](../verification/increment-269-font-subset-extended.json) · [追加记录](../verification/increment-269-completion.json)
 
 269将字体子集只读报告扩展到Composite与注解文本类别；仍不写字体、不裁剪、不改文档，SubsetWritingSupported=false。 [边界](../FONT-SUBSET-REPORT.md)
