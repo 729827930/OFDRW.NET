@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+279验证提交`03bac022c0bee750553a100d507c69c411ab1c95`；5+12专项、全套1913/0、publish 27文件两增量一致、独立acceptance（non-CID CFF 764等长、A/B不变、C endchar填充、文本/PNG一致、CLI一致）与常规acceptance 23项通过；non-CID CFF样例入库。**未交付CFF INDEX缩短**。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-279-cff-noncid.json) · [追加记录](../verification/increment-279-completion.json)
+
+279新增Non-CID CFF等长cull覆盖；CFF INDEX缩短仍待完成。 [边界](../FONT-SUBSET-PACKAGE.md)
 278验证提交`ae7c9b950a22bd76c73a0ab8c62ce53f1abc1a2d`；4+11专项、全套1911/0、publish 27文件两增量一致、独立acceptance（CFF集合OTC216232→OTTO116704、文本/PNG一致、CLI一致）与常规acceptance 23项通过；CFF collection样例入库。**未交付CFF INDEX缩短**。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-278-cff-collection.json) · [追加记录](../verification/increment-278-completion.json)
 
 278新增CFF集合端到端覆盖（提取+CFF cull），不改变等长特性；CFF INDEX缩短仍待完成。 [边界](../FONT-SUBSET-PACKAGE.md)
