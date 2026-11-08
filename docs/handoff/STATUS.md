@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+276验证提交`f78e70834719aa68a392e8032f1610ddd6ed8760`；8+9专项、全套1905/0、publish 27文件两增量一致、独立acceptance（mixed仅改TTF、CFF不变、1替换1跳过、文本/PNG一致、CLI一致）与常规acceptance 23项通过；mixed样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-276-font-subset-mixed-skip.json) · [追加记录](../verification/increment-276-completion.json)
+
+276新增混合文档显式跳过不支持字体（opt-in）：默认仍严格拒绝；不是CFF子集支持。 [边界](../FONT-SUBSET-PACKAGE.md)
 275验证提交`69815e68b074ecca9d97c1081bfa13438413cec9`；8+8专项、全套1904/0、publish 27文件两增量一致、独立acceptance（TTC880→772/glyph3、CLI一致、文本/PNG一致）与常规acceptance 23项通过；collection样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-275-font-subset-collection.json) · [追加记录](../verification/increment-275-completion.json)
 
 275新增集合字体face提取与子集：TTC/OTC先ExtractFace独立sfnt再子集，包内替换独立字体；缺失face/CFF集合/越界/损坏拒绝。 [边界](../FONT-SUBSET-PACKAGE.md)
