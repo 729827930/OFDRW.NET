@@ -4,8 +4,9 @@
 *.py text eol=lf
 *.sh text eol=lf
 *.csv text eol=lf
-# Published license/POM evidence must retain publisher bytes and hashes.
+# Published license/NOTICE evidence must retain publisher bytes and hashes.
 docs/inventory/license-evidence/** -text -whitespace
+src/Ofdrw.Font/Licenses/** -text -whitespace
 docs/verification/increment-03-test-tool-notices/** -text -whitespace
 
 *.otf binary
@@ -18,6 +19,10 @@ docs/verification/increment-18-original-java-awt/prerequisite-notices/** -text -
 
 # PDF streams and fixed-width xref records must retain exact bytes.
 *.pdf binary
+
+# Static SVG samples are byte references for SvgPatternTests; a checkout must not
+# rewrite their LF newlines, so the exporter output can be compared cross-platform.
+samples/documents/**/*.svg -text
 
 # Detached XML examples demonstrate original BOM/newline byte preservation.
 samples/documents/custom-tags/*.xml -text -whitespace

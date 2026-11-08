@@ -1,0 +1,182 @@
+{
+  "round": 254,
+  "baseCommit": "2d93f069a19f68e44c177b4455806dcbbce29ae0",
+  "scope": "Windows x64 handoff validation plus host-independent serialization: PDF content streams keep LF, SVG serialization keeps LF, and archive writers emit the committed Unix central-directory metadata on every host. The change makes generated OFD/PDF/SVG/PNG/BMP/JPEG bytes reproduce the committed Linux references on Windows. No new document capability, no threshold change, no deleted failure record.",
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus regenerated-asset byte comparison against committed Linux references and the project acceptance script with pinned FontTools/Pillow; no second AI review",
+    "files": {
+      "src/Ofdrw.Packaging/PortableZip.cs": "03791f63b7d51ef7bcbc9242ff2c0e09e68af3f1fa71ebbe13cf8ac948bea1c5",
+      "src/Ofdrw.Packaging/OfdPackageBuilder.cs": "23763e87d4edf57366afbf2afd10ab477f15a320b195236d62337ec901ee760b",
+      "src/Ofdrw.Packaging/MutablePackageDirectories.cs": "9b8c172e54b8215775a3b8f8d2b4c427ca6599900a8026d9c04cfc5c77392714",
+      "src/Ofdrw.Packaging/AssemblyInfo.cs": "408d311ab37ba89c77e297633c9f79209ca02953a247df27fcdb6715cea6ff77",
+      "src/Ofdrw.Converter/PdfFile.cs": "63122517d38756be7061105e8f0e314f90e870fcfed431a227adf1b42c3ca7c9",
+      "src/Ofdrw.Converter/PdfText.cs": "29822e0dd0090c08c0389aaeff894c5cbc71c531e2fc3570dbd79d818995b392",
+      "src/Ofdrw.Converter/SvgPageExporter.cs": "659c96f100ff24fb3ac6c42c2d9ad2bbc66290be135da0611f48d5cbd04e386b",
+      "src/Ofdrw.Converter/CanvasPngExporter.cs": "a6004291829e96c8c45b8481acca3cda5028022156897ac6876459d1011747a0",
+      "src/Ofdrw.Converter/CanvasBmpExporter.cs": "4b378e1b3ce8c8cfdf022a48ae7c6a69eb373feda5e1b2668980a7dd65dd2791",
+      "src/Ofdrw.Converter/CanvasJpegExporter.cs": "f40a1b020e69b4df12b820a7119469a233c8726510fabcd7b9639c93c98025c0",
+      "tests/Ofdrw.Tests/PortableArchiveTests.cs": "ac5115d0de48cb6c680446128bca8780883f28c3475b92ab441c9691c74dc174",
+      "tests/Ofdrw.Tests/Program.cs": "6d85242079573f84a7b1008a82065dc5acc57428e4f2578b101f001e65fece2e",
+      "scripts/dev-env.ps1": "91e35970530154faca7421b984f4de49045ddd22eee28685834eb0d6a476c158",
+      "scripts/verify_handoff.py": "6858adf75ac0604d0e27ddb3960e570b3a5520c3e60d31d30cd25ec6ddfae112",
+      "scripts/audit_migration_bindings.py": "5e07677a23b1426929c062f31afdade77207db83033de5c37abe66cbb9e6a35a",
+      "scripts/acceptance.py": "12bc0139e41e21f2aeac0b30b095c5ce99785836bf6a13b62dc6284eb5817383",
+      ".gitattributes": "4bcf37ce50443a9bbb7ca0cdd24f142662e7dc77989f3b99deeecc78537c93fb"
+    },
+    "checks": [
+      "PDF strings produced by StringBuilder.AppendLine are normalized to LF before ASCII encoding; raw PDF skeleton, object order, stream compression and lengths remain unchanged on Linux (LF was already the emitted form)",
+      "SVG XmlWriterSettings pins NewLineChars to LF and font notices append LF explicitly; the committed SVG reference bytes are reproduced on Windows instead of defaulting to the host newline",
+      "PortableZip rewrites only the classic central-directory version-made-by (0x0314) and external attributes (0x81A40000 file / 0x41ED0000 directory) so Windows matches the already-emitted Linux form; names, payloads, order, compression and fixed 1980 timestamps are untouched",
+      "OfdPackageBuilder.Write and MutableDirectory.Flush build the archive in memory, normalize it, then write to the caller stream; leaveOpen=false still disposes the caller stream, and the documented possibility of a partial write on stream I/O failure is unchanged",
+      "Canvas PNG/BMP/JPEG archives route through the same normalization; the frozen PngBackground physical.zip fixture now matches on Windows without relaxing any comparison",
+      ".gitattributes marks samples/documents/**/*.svg and src/Ofdrw.Font/Licenses/** as byte references so a Windows checkout does not rewrite committed LF bytes; tracked blob contents and Linux results are unchanged",
+      "scripts/acceptance.py writes its report with UTF-8 and reports windowsTested from the actual platform; no check or threshold was changed",
+      "scripts/verify_handoff.py and scripts/audit_migration_bindings.py read tracked documents with explicit UTF-8 so the handoff checks also run on a GBK-default Windows host; verify_handoff now also requires the Windows cold-start/254 evidence files and scripts/dev-env.ps1",
+      "Inventory correctness: the pinned OFDDoc.java partial row now declares src/Ofdrw.Layout/FlowDocument.cs as a target because FlowResult.PageTexts and FlowDocument.SetHeaderFooter live there; migration-status.json and java-main-files.json were synchronized and the binding audit now reports 0 errors without changing module/source status counts"
+    ]
+  },
+  "initialFailure": {
+    "note": "First Windows run before the fix; kept as evidence rather than reclassified",
+    "resultXml": "artifacts/runs/test-results-win1.xml",
+    "resultSha256": "2adaacdb3a144b2fc9efd023b0f0f5b95b3ed92a3a4a84868c8ef6c79083787c",
+    "tests": 1811,
+    "failures": 6,
+    "items": [
+      {"test": "PNG white defaults and explicit white retain original archive bytes and positional options", "rootCause": "Windows ZIP central directory 0x0014/0x00000000 versus committed Linux 0x0314/0x81A40000; exactly 6 differing bytes in a 708-byte archive, payloads identical", "fix": "PortableZip normalization for canvas and package archives"},
+      {"test": "PDF opaque and nonopaque reused glyphs keep independent bounded forms and identical original paths", "rootCause": "AppendLine content streams CRLF on Windows vs LF references", "fix": "PdfFile string-stream LF normalization"},
+      {"test": "PDF glyph isolation preserves searchable and stroked text paths without run grouping", "rootCause": "same CRLF content-stream cause", "fix": "same"},
+      {"test": "PDF opaque glyph isolation survives a covering and degenerate clip union without dropping masks", "rootCause": "same CRLF content-stream cause", "fix": "same"},
+      {"test": "PDF source dots expand half-open source circles and leave default dashes literal", "rootCause": "same CRLF content-stream cause", "fix": "same"},
+      {"test": "PDF source dots retain CTM clips stroke color and union opacity once", "rootCause": "same CRLF content-stream cause", "fix": "same"}
+    ],
+    "additionalPlatformFailure": {
+      "test": "SVG nonpattern frozen axial radial and source buffers retain exact bytes",
+      "seenIn": "second Windows run after the PDF/ZIP fix: artifacts/runs/test-results-win2.xml",
+      "rootCause": "SVG font-notice text and XML serialization followed the host newline; frozen references are LF",
+      "fix": "SvgPageExporter NewLineChars=\\n and explicit LF in font notices; .gitattributes keeps tracked SVG references binary"
+    }
+  },
+  "fixVerification": {
+    "suiteBeforeFix": {"tests": 1811, "failures": 6},
+    "suiteAfterFix": {"path": "artifacts/runs/test-results-win4.xml", "sha256": "2f61fe3563cbe7956e20113c7d5046756d5f08ad2ce7a5bae40cd4a0516f2d1b", "tests": 1815, "failures": 0, "time": "57.071330"},
+    "addedTests": {
+      "class": "PortableArchiveTests",
+      "cases": 4,
+      "names": [
+        "PDF content streams use host-independent LF syntax",
+        "OFD package archives carry committed-platform Unix central directory metadata",
+        "Mutable draft directory entries carry committed-platform Unix modes",
+        "Canvas PNG BMP and JPEG archives carry committed-platform Unix metadata"
+      ],
+      "coverage": "Decompressed PDF content streams, OFD and draft archive central directories including directory entries, and all three canvas archive writers; each also reopens the archive and checks payload bytes plus repeat-write determinism"
+    }
+  },
+  "platformReferenceReproduction": {
+    "method": "Full suite run into a fresh assets directory, then every regenerated file that also exists in samples/documents was compared with the committed git blob through git hash-object --path so git checkout eol filtering cannot mask differences",
+    "assetsDir": "artifacts/test-assets-win4",
+    "compared": 328,
+    "identical": 322,
+    "unequal": 6,
+    "byType": {
+      ".ofd": {"identical": 138, "unequal": 6},
+      ".pdf": {"identical": 60, "unequal": 0},
+      ".png": {"identical": 88, "unequal": 0},
+      ".svg": {"identical": 10, "unequal": 0},
+      ".json": {"identical": 18, "unequal": 0},
+      ".txt": {"identical": 3, "unequal": 0},
+      ".words": {"identical": 4, "unequal": 0},
+      ".icc": {"identical": 1, "unequal": 0}
+    },
+    "unequal": {
+      "files": ["svg-diagonal/simple-0-False.ofd", "svg-diagonal/simple-0-True.ofd", "svg-diagonal/simple-1-False.ofd", "svg-diagonal/simple-1-True.ofd", "svg-diagonal/simple-2-False.ofd", "svg-diagonal/simple-2-True.ofd"],
+      "cause": "Random DocID generated by the owning test because the document does not declare one; byte comparison shows only the OFD.xml DocID differs. These fixtures were never deterministic cross-platform references",
+      "otherEntriesEqual": true
+    },
+    "notCovered": "2920 further tracked sample files were not emitted by this suite (historical round generators) and are not claimed",
+    "conclusion": "For every regenerated reference that is deterministic by design, the Windows build reproduced the committed Linux bytes exactly, including searchable PDF, SVG, PNG, BMP, TIFF, JSON manifests, ZIP archives and OFD packages"
+  },
+  "publish": {
+    "platform": "Windows-11-10.0.26300-SP0 x64",
+    "command": "dotnet publish samples/Ofdrw.Cli -c Release --no-restore --self-contained false -o artifacts/publish-win-c --nologo",
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "licenseBytesEqualLinux253Record": true,
+    "licenseHashes": {
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d"
+    },
+    "snapshot": {
+      "Licenses/Collection-APACHE-LICENSE.txt": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d",
+      "Licenses/Collection-NOTICE.txt": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0",
+      "Ofdrw.Cli.deps.json": "dcd393493db343c6c5028558372611e914ca074107e2e98647b8908b195be0e3",
+      "Ofdrw.Cli.dll": "686de8b08ede469a9fd11c60790ada82fa14e32784ce0e02db4351f904390eb6",
+      "Ofdrw.Cli.exe": "c7cf62bcc173d7975eee8d8ffc828bdd1e434e6bcb56059ac33a8783a7ee2b76",
+      "Ofdrw.Cli.pdb": "760b7a4a61e0dcc239683b0f51c16166daa54afe4fa3a189c27f132356f7b98a",
+      "Ofdrw.Cli.runtimeconfig.json": "c230a317a54dd960bcbeb5f347f52e18dc665a26f7efda2159fced9a5ac7e097",
+      "Ofdrw.Converter.dll": "9ea5899e2d99e14e4c02a05c1e2d2b5fd13732c6a75da3f1d295b43400fa0432",
+      "Ofdrw.Converter.pdb": "ffe371addeed7ece539e9cc8e33715a2ec146db0ff58a66fd8fce2dc530753ba",
+      "Ofdrw.Core.dll": "908d9c677904a4a6ac674fd18bca6058aae4e5608e272c12f4c5cbca72ea1e64",
+      "Ofdrw.Core.pdb": "42ed4b370c7f3c06644dd1af8cb4687b47444d502d4d2c48048acadfbce6bacd",
+      "Ofdrw.Font.dll": "63776f6b0d4e650bfa7727c36bdd319fa23f915b5d8e502e79ddc957f23106af",
+      "Ofdrw.Font.pdb": "39816819bb7b602ec1a95c9f560e41d6e1db35c3005fe403e2bc62ddd5a4ec33",
+      "Ofdrw.Graphics.dll": "077d07020f7f9dee455fd01ae74dfbab4608650c4f3bc1220cea20e8a700084b",
+      "Ofdrw.Graphics.pdb": "e87392e12e5b3520eef6881b90eb67943cae67baf1ea69e731488ce68fe884ba",
+      "Ofdrw.Imaging.dll": "9051ad6a4e39fb09f0924ad35e080d33acd61c3f17751e7dd170846421bf28d4",
+      "Ofdrw.Imaging.pdb": "745eeec743fe08868a19d47491de54d7aa340627012bae51ddbb4acabaf4dca8",
+      "Ofdrw.Layout.dll": "52b00585171c78a98f02d291134f1bbc7aa93745588d40f35a339156b2e9f7f0",
+      "Ofdrw.Layout.pdb": "0994ffec9ddcc4b82ce7544770c9ef1003e81782a2889b4f39edb6b7d17f4e6d",
+      "Ofdrw.Packaging.dll": "6ec0666790f49b27f5c3bd0cacb4dd70272ec830f28a44af1b27e216c6252448",
+      "Ofdrw.Packaging.pdb": "467d6dc928e1b9771651b1dcfc2cfab29531b71ba4acbb25876dcb606aeade16",
+      "Ofdrw.Reader.dll": "24221a59c3c15648e0125a196827412cb9880552732f4c35c750268bc0183d3f",
+      "Ofdrw.Reader.pdb": "f34db6444d1f1b92fc57c32d8e000faa748646975e474255b2934988229a41ac",
+      "Ofdrw.Tool.dll": "3e33394c7ddb0fdd8cecb2eb7c82a60db9bee5f40aefcb7ef293945eecd2ebec",
+      "Ofdrw.Tool.pdb": "86afb63c3a2dbd3bfe9cf8cb6edaa919ac22aa51d0a0bfb875e5dd0e2a4a7420",
+      "Ofdrw.Writer.dll": "da50436bf39fe49ff09e6ac617d9a8625a78283acd96f79f30803fd84b82069a",
+      "Ofdrw.Writer.pdb": "29e1f541cdb1562845bc3660fa28a90a4a58133a3e176a07c48cdd9732f4d5ad"
+    },
+    "scope": "Same commit Windows two forced nonincremental publishes; not cold start or cross-platform assembly identity. deps.json/runtimeconfig.json are SDK CRLF text on Windows and the apphost/PDB are platform binaries, so those are not claimed byte-identical to Linux"
+  },
+  "cliAcceptance": {
+    "environment": "Fresh empty directory; PATH contains only an empty directory; DOTNET_ROOT points at the isolated SDK; published Ofdrw.Cli.exe only",
+    "calls": [
+      {"command": ["inspect", "samples/documents/rle-bmp/source.ofd"], "exit": 0},
+      {"command": ["convert-pdf", "samples/documents/rle-bmp/source.ofd", "rle.pdf"], "exit": 0, "pdfBytesEqualTrackedLinuxReference": true},
+      {"command": ["render", "samples/documents/rle-bmp/source.ofd", "1", "160", "120", "rle.png"], "exit": 0, "pngBytesEqualTrackedLinuxReference": true},
+      {"command": ["create", "simple.ofd"], "exit": 0},
+      {"command": ["inspect", "simple.ofd"], "exit": 0},
+      {"command": ["create", "simple.ofd"], "exit": 1, "scope": "existing target refused"},
+      {"command": ["convert-pdf", "simple.ofd", "unsupported.pdf"], "exit": 1, "scope": "unsupported conversion refused without output"}
+    ],
+    "references": {
+      "pdf": {"file": "samples/documents/rle-bmp/source.pdf", "sha256": "615ce57fe54ba5460c4e388010fa13b1323fb3c8f47f305c429cb7c839566329"},
+      "png": {"file": "samples/documents/rle-bmp/source-native.png", "sha256": "15dea6594cd603536580df91ed6ff7dca17e55825dc639aee3c1c7dec7f6f30c"}
+    }
+  },
+  "acceptance": {
+    "command": "python scripts/acceptance.py --dotnet artifacts/dotnet-sdk/dotnet.exe --work-dir artifacts/acceptance-win254c",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 23,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "windowsTested": true,
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "reportSha256": "cb5fa10dcecf36cfa1af59e54120b0c337d55cdc5b5960ca61f31912c32af7fb",
+    "trackedCopy": "docs/verification/increment-254-windows-acceptance.json",
+    "testsXmlSha256": "83234a5f16c685bfdf070eafea4f78f679e609345cbca2e905ddb1ba642a2e58",
+    "scope": "Build, full suite, publish, clean-PATH CLI, PNG CRC/pixel checks, FontTools glyph/advance checks and all refusal paths; not a full visual or vendor interoperability acceptance"
+  },
+  "documentation": {
+    "newFiles": ["scripts/dev-env.ps1", "docs/handoff/windows-cold-start.json", "docs/verification/increment-254-windows-acceptance.json"],
+    "updated": ["docs/handoff/SETUP.md (Windows section)", "HANDOFF.md / docs/handoff/STATUS.md / docs/handoff/KNOWN-ISSUES.md / docs/handoff/NEXT-AI.md current-state entries", "docs/inventory/java-main-files.json and docs/inventory/migration-status.json (OFDDoc.java target correction)"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "all earlier docs/verification/*.json", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Windows only; macOS, GUI/HTML display, PDF/UA, vendor interoperability and remote CI remain NOT_VERIFIED",
+    "No Linux-only independent renderers were run on Windows; earlier cross-backend visual failures are untouched",
+    "Frozen old77 PDF mismatch and all prior known failures remain",
+    "Windows publish assemblies/apphost/PDB/deps.json are platform build artifacts; only license bytes were compared with the Linux reference",
+    "The six first-run Windows failures stay in this record; later passing runs do not erase them",
+    "Independent verification used the committed Linux reference bytes and pinned FontTools/Pillow checks, not a second AI review"
+  ]
+}

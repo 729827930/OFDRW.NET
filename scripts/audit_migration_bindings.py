@@ -2,7 +2,7 @@
 """Check inventory cardinality and concrete source/evidence references, not API parity or completion percentages."""
 import argparse, collections, hashlib, json, pathlib, re
 p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args();root=pathlib.Path(__file__).resolve().parent.parent
-j=json.loads((root/'docs/inventory/java-main-files.json').read_text());items=[];errors=[]
+j=json.loads((root/'docs/inventory/java-main-files.json').read_text(encoding='utf-8'));items=[];errors=[]
 for row in j['files']:
     if row['status']!='Partial':continue
     issues=[];target_names=[]
@@ -18,7 +18,7 @@ for row in j['files']:
         target=root/name
         if not target.is_file():issues.append('missing target '+str(target))
         else:
-            texts[name]=target.read_text()
+            texts[name]=target.read_text(encoding='utf-8')
             target_hashes[name]=hashlib.sha256(target.read_bytes()).hexdigest()
     symbol_matches={}
     for symbol in row.get('target_symbols',[]):
@@ -36,7 +36,7 @@ for row in j['files']:
             if not path.is_file():issues.append('missing evidence '+str(path))
             else:
                 for function in ref.get('test_functions',[]):
-                    if function not in path.read_text():issues.append('missing named test/helper '+function)
+                    if function not in path.read_text(encoding='utf-8'):issues.append('missing named test/helper '+function)
     if issues:errors.append({'path':row['path'],'issues':issues})
     items.append({'path':row['path'],'target':row['target'],'targets':target_names,'targetSHA256':next(iter(target_hashes.values()))if len(target_names)==1 and target_hashes else None,'targetSHA256ByPath':target_hashes,'symbolMatches':symbol_matches,'evidence':evidence,'remainingScope':row.get('notes')})
 counts=collections.Counter(r['status']for r in j['files'])

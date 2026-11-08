@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Ofdrw.Graphics;
 using Ofdrw.Core;
+using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Writer;
 
@@ -72,6 +73,6 @@ public static class CanvasPngExporter
             using(var stream=Entry("manifest.json").Open())stream.Write(manifest);
             foreach(var page in pages){using var stream=Entry(page.Info.EntryName).Open();page.WriteTo(stream);}
         }
-        if(output.Length>o.MaxOutputBytes)throw new InvalidDataException("PNG archive output byte budget exceeded.");return output.ToArray();
+        if(output.Length>o.MaxOutputBytes)throw new InvalidDataException("PNG archive output byte budget exceeded.");return PortableZip.Normalize(output.ToArray());
     }
 }

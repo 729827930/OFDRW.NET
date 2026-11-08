@@ -1,6 +1,6 @@
 # 新环境启动、构建和测试
 
-以下是从仓库根目录执行的 Linux/Bash 路线。已验证的具体冷克隆结果在 [cold-start.json](cold-start.json)；Windows/macOS尚无本次实测，不能把CI配置矩阵当平台通过。
+以下是从仓库根目录执行的 Linux/Bash 路线。已验证的具体冷克隆结果在 [cold-start.json](cold-start.json)；Windows x64 的完整冷克隆、构建、全套测试、publish、空 PATH CLI 与 `scripts/acceptance.py` 已在 2026-11-08 实际执行，结果见 [windows-cold-start.json](windows-cold-start.json)。macOS 尚无本次实测，不能把 CI 配置矩阵当平台通过。
 
 ## 本次冷克隆的实际结果
 
@@ -14,6 +14,44 @@
 - 产品项目仅使用 .NET 库和仓库项目引用，没有 `PackageReference`。`NuGet.Config` 清空包源，restore不会使用用户订阅源。SDK本身须包含目标框架包，不能因错误便删除NuGet限制或访问私人feed。
 - 核心构建/测试不要求Python、Java、浏览器或上游Java工作树。字体和小型测试输入已经跟踪；不必下载系统字体。
 - 独立参考验收额外用 Python3、FontTools4.61.1、Pillow12.3.0；最新BMP/字距探针还用 pypdf6.10.0、Java21.0.12.1（BMP）、HarfBuzz10.2.0（字距）、Poppler `pdftocairo`、librsvg/Cairo等系统库。它们是**可选测试工具，不是产品运行依赖**。新版本需单独记录差异，不能默认等价或把缺工具记成通过。普通 `scripts/acceptance.py` 只要求上述固定FontTools/Pillow，不需要这些额外渲染器。
+
+## Windows（2026-11-08 首次实测）
+
+Windows 路线与 Linux 等价，命令在 PowerShell 中执行；完整结果、哈希和限制见 [windows-cold-start.json](windows-cold-start.json)。
+
+1. **固定 SDK 10.0.403**：`global.json` 不允许版本滚动。系统未安装该版本时，用官方脚本把它装到被 Git 忽略的本地目录，不改 `global.json`、不做机器级安装、不提权：
+
+   ```powershell
+   Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile artifacts\tools\dotnet-install.ps1
+   & .\artifacts\tools\dotnet-install.ps1 -Version 10.0.403 -InstallDir "$PWD\artifacts\dotnet-sdk" -NoPath
+   $env:PATH = "$PWD\artifacts\dotnet-sdk;$env:PATH"
+   dotnet --version                    # 必须是10.0.403
+   ```
+
+2. **隔离环境**：若执行策略禁止脚本，只在本进程放开后加载 Windows 版 `scripts/dev-env.ps1`。它导出与 `dev-env.sh` 相同的 `DOTNET_GENERATE_ASPNET_CERTIFICATE=false`、遥测关闭、`DOTNET_CLI_HOME`、`OFDRW_TEST_ASSET_DIR`（Windows 不使用 `XDG_DATA_HOME`，仅为对齐保留），并创建被忽略的目录；已显式配置的值不会被替换：
+
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+   . .\scripts\dev-env.ps1
+   ```
+
+3. **构建、测试、发布**：入口与 Linux 相同。
+
+   ```powershell
+   dotnet build OFDRW.NET.sln -c Release --nologo
+   dotnet run --project tests/Ofdrw.Tests -c Release --no-build -- artifacts/test-results.xml
+   dotnet publish samples/Ofdrw.Cli -c Release --no-restore --self-contained false -o artifacts\published
+   ```
+
+4. **跨平台字节约定**：PDF 内容流固定 LF、SVG 序列化固定 LF、ZIP 中央目录固定提交参考中的 Unix 元数据（`0x0314`、文件 `0x81A40000`、目录 `0x41ED0000`）以及固定时间戳。`samples/documents/**/*.svg` 与 `src/Ofdrw.Font/Licenses/**` 在 `.gitattributes` 中按字节引用检出，避免 Windows 换行改写提交字节。因此同输入生成的 OFD/PDF/SVG/PNG/BMP/JPEG 在各平台的字节相同（随机 DocID 等显式非确定输入除外）；**程序集/PDB/`Ofdrw.Cli.exe`/`deps.json` 是平台构建产物，不作跨平台字节等价声明**。
+
+5. **独立验收**：Windows 实测组合为 Python 3.12.10 + FontTools 4.61.1 + Pillow 12.3.0，以下命令通过（23 项检查）：
+
+   ```powershell
+   python scripts/acceptance.py --dotnet "$PWD\artifacts\dotnet-sdk\dotnet.exe" --work-dir "$PWD\artifacts\acceptance-win"
+   ```
+
+   Poppler/RSVG/Cairo/HarfBuzz/Java 等 Linux 侧渲染对照本轮未在 Windows 上运行；既有跨后端视觉失败与 `NOT_VERIFIED` 边界保持，不能用本机通过替代。
 
 ## 冷启动
 

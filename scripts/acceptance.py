@@ -36,7 +36,7 @@ clean.mkdir()
 empty_path = work / "empty-path"
 empty_path.mkdir()
 sdk_env = dict(os.environ, DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_GENERATE_ASPNET_CERTIFICATE="false", DOTNET_ADD_GLOBAL_TOOLS_TO_PATH="false", OFDRW_TEST_ASSET_DIR=str(assets))
-report = {"platform": platform.platform(), "architecture": platform.machine(), "workDirectory": str(work), "checks": [], "windowsTested": False,
+report = {"platform": platform.platform(), "architecture": platform.machine(), "workDirectory": str(work), "checks": [], "windowsTested": platform.system() == "Windows",
           "sdkEnvironment": {name: sdk_env.get(name) for name in ["DOTNET_GENERATE_ASPNET_CERTIFICATE", "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH", "DOTNET_CLI_HOME", "DOTNET_CLI_TELEMETRY_OPTOUT"]}}
 
 
@@ -180,5 +180,5 @@ except Exception as error:
     report["failure"] = str(error)
     raise
 finally:
-    (work / "acceptance.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (work / "acceptance.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Acceptance {'passed' if report.get('passed') else 'failed'}: {work / 'acceptance.json'}")

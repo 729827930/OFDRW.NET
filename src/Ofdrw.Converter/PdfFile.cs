@@ -41,7 +41,10 @@ internal sealed class PdfFile
         output.Write(bytes); output.Write("\nendstream"u8);
         var id = Reserve(); Set(id, output.ToArray()); return id;
     }
-    internal int Stream(string dictionary, string syntax) => Stream(dictionary, Encoding.ASCII.GetBytes(syntax));
+    internal int Stream(string dictionary, string syntax) => Stream(dictionary, Encoding.ASCII.GetBytes(PortableSyntax(syntax)));
+    /// <summary>StringBuilder.AppendLine in the exporter follows the host newline; PDF content
+    /// streams stay LF so the same input produces the same bytes on every supported host.</summary>
+    internal static string PortableSyntax(string syntax) => syntax.Replace("\r\n", "\n", StringComparison.Ordinal);
     internal byte[] Finish(int catalog, int info)
     {
         using var output = new MemoryStream(); output.Write(new byte[] { 37,80,68,70,45,49,46,55,10,37,226,227,207,211,10 });

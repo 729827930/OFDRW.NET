@@ -1,5 +1,11 @@
 # 给下一位AI的可执行接续说明
 
+254完成 Windows x64 首次完整交接实测，并把序列化改为宿主无关：PDF 内容流与 SVG 固定 LF、ZIP 中央目录固定提交参考中的 Unix 元数据，`.gitattributes` 保证 SVG/许可证字节引用不被检出换行改写。Windows 上 Release 0警告0错误、全套 1815/1815、27发布文件两次非增量一致、空 PATH CLI 与 `scripts/acceptance.py` 23项通过；重新生成的确定输入文档 322/328 与提交 Linux 参考逐字节一致（其余 6 份仅随机 DocID）。Windows 程序集/PDB/apphost/deps 不作跨平台一致声明；macOS/HTML/GUI/PDF-UA/厂商互操作/远端CI 仍未验。**下一步不要再改跨平台字节约定**，从真实文档缺口继续。 [Windows 冷启动](windows-cold-start.json) · [范围与证据](../verification/increment-254-windows-portability.json)
+
+Windows 环境已可复现：隔离 SDK10.0.403、`scripts/dev-env.ps1`、`.gitattributes` 字节引用均已入库；按 [SETUP](SETUP.md) 的 Windows 小节操作即可。Linux 专属渲染/整形参考工具链（Poppler/RSVG/Cairo/HarfBuzz/Java）在 Windows 上没有本轮实测，不能继承它们的历史结论；只在确实运行后改判。
+
+下一轮建议（按真实文档价值排序，均未被历史"勿重复"排除）：**C2** 补齐上游 `AnnotType` 的 Stamp 静态外观（Path/Image/Text 单叶子复用现有严格管线，读/渲染/PDF/SVG/HTML flatten/编辑合并保留）并给 `Annot` 的 `Subtype`/`Parameters` 有界保留，不新增 `AddStamp`、不宣称验签；真阻塞是含 1 个 Stamp 的文档会让 render/PDF/SVG/HTML 全量失败。**C1** CLICK URI 外部动作是有界较小项（页面加载即抛在 `ObjectLinks.cs`）。**C3** 表头 RowSpan / split 模式正文 RowSpan+MinimumHeight、**C4** 253 多源簇的 region 查询、**C5** OFD-A 引用闭包是后续候选。若用户提供去敏真实 OFD，先用 `inspect`/`inspect-annots`/`inspect-signatures`/`inspect-links`/`render`/`convert-pdf` 定位首个拒绝点再选型；带电子签章的真实文档受签名导出全面拒绝限制，需要独立设计与格式/许可证据，不要用批注工作冒充。
+
 253接通不等计数的完整多源字符簇：Writer/Flow原子换行、原文一次及PDF搜索，支持有界多码到多/较少字形；等计数歧义和非名义定位仍拒绝。1811全套、23发布检查通过；独立5HB/19映射、77CLI/22PDF页/33同后端零差及双提取器原文一次核验通过。旧失败和未验边界保持。 [范围](../OVERLAP-CLUSTER-TEXT.md) · [证据](../verification/increment-253-overlap-cluster-text.json)
 
 252补齐单个Unicode标量到2–256名义横向字形的Writer/Flow输出、原文查询和PDF可搜索性，原文只保留一次；252当时多字符重叠簇仍拒绝，253已支持不等计数子集；等计数歧义及非名义定位仍拒绝。6专项、8批量回归、1806全套、23发布检查通过；独立66CLI/20PDF页/30同后端零差与双提取器原文一次核对，旧簇23HB/42零差回归通过。旧严格失败及未验边界保持。 [范围](../EXPANDED-SCALAR-TEXT.md) · [证据](../verification/increment-252-expanded-scalar-text.json)

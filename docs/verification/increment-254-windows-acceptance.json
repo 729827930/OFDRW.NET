@@ -1,0 +1,372 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "workDirectory": "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c",
+  "checks": [
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\dotnet.exe",
+        "build",
+        "OFDRW.NET.sln",
+        "-c",
+        "Release",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\dotnet.exe",
+        "run",
+        "--project",
+        "tests/Ofdrw.Tests",
+        "-c",
+        "Release",
+        "--no-build",
+        "--",
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\tests.xml"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\dotnet.exe",
+        "publish",
+        "samples/Ofdrw.Cli",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--self-contained",
+        "false",
+        "-o",
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published",
+        "--nologo"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "simple.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "create-graphics",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "mixed.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "create-measured",
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\assets\\synthetic.ttf",
+        "measured.ofd",
+        "AB中😀"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "measured.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "render-polygons",
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\assets\\polygons.ofd",
+        "1",
+        "4",
+        "4",
+        "polygons.png"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "create",
+        "simple.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "当文件已存在时，无法创建该文件。",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "render-polygons",
+        "simple.ofd",
+        "1",
+        "4",
+        "4",
+        "unsupported.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Polygon preview does not render {http://www.ofdspec.org/2016}TextObject.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "convert-pdf",
+        "simple.ofd",
+        "unsupported.pdf"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported: Font requires embedded data; system fallback is unsupported.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "malformed.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Missing ZIP end-of-central-directory record.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "render-polygons",
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\assets\\polygons.ofd",
+        "1",
+        "999999999999999999999",
+        "4",
+        "overflow.png"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Value was either too large or too small for an Int32.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "hostile.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "For security reasons DTD is prohibited in this XML document. To enable DTD processing set the DtdProcessing property on XmlReaderSettings to Parse and pass the settings into XmlReader.Create method.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "deep.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "XML nesting depth limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "create-measured",
+        "oversized.ttf",
+        "oversized.ofd",
+        "A"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Font byte limit exceeded.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "legacy.ofd"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Expected OFD OFD root in namespace http://www.ofdspec.org/2016.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "legacy.ofd",
+        "--legacy-namespace"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "nonpadded.ofd"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\acceptance-win254c\\published\\Ofdrw.Cli.exe",
+        "inspect",
+        "nonpadded.ofd",
+        "--strict-dates"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stderr": "Unsupported OFD date: 2023-7-12.",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\dotnet.exe",
+        "--list-runtimes"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "windowsTested": true,
+  "sdkEnvironment": {
+    "DOTNET_GENERATE_ASPNET_CERTIFICATE": "false",
+    "DOTNET_ADD_GLOBAL_TOOLS_TO_PATH": "false",
+    "DOTNET_CLI_HOME": "D:\\work\\OFDRW.NET\\artifacts\\dotnet-home",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  },
+  "mixedImage": {
+    "dimensions": [
+      2,
+      1
+    ],
+    "chunkCrcs": "passed",
+    "pixelComparison": "passed"
+  },
+  "independentFont": {
+    "glyphIds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "advancesMmAtSize10": [
+      6.0,
+      7.0,
+      10.0,
+      9.0
+    ],
+    "embeddedBytesIdentical": true
+  },
+  "polygonImage": {
+    "dimensions": [
+      4,
+      4
+    ],
+    "chunkCrcs": "passed",
+    "pixelComparison": "passed"
+  },
+  "testTools": {
+    "fonttools": "4.61.1",
+    "Pillow": "12.3.0"
+  },
+  "publishedFiles": [
+    "Licenses",
+    "Ofdrw.Cli.deps.json",
+    "Ofdrw.Cli.dll",
+    "Ofdrw.Cli.exe",
+    "Ofdrw.Cli.pdb",
+    "Ofdrw.Cli.runtimeconfig.json",
+    "Ofdrw.Converter.dll",
+    "Ofdrw.Converter.pdb",
+    "Ofdrw.Core.dll",
+    "Ofdrw.Core.pdb",
+    "Ofdrw.Font.dll",
+    "Ofdrw.Font.pdb",
+    "Ofdrw.Graphics.dll",
+    "Ofdrw.Graphics.pdb",
+    "Ofdrw.Imaging.dll",
+    "Ofdrw.Imaging.pdb",
+    "Ofdrw.Layout.dll",
+    "Ofdrw.Layout.pdb",
+    "Ofdrw.Packaging.dll",
+    "Ofdrw.Packaging.pdb",
+    "Ofdrw.Reader.dll",
+    "Ofdrw.Reader.pdb",
+    "Ofdrw.Tool.dll",
+    "Ofdrw.Tool.pdb",
+    "Ofdrw.Writer.dll",
+    "Ofdrw.Writer.pdb"
+  ],
+  "runtime": [
+    "Microsoft.AspNetCore.App 10.0.14 [D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\shared\\Microsoft.AspNetCore.App]",
+    "Microsoft.NETCore.App 10.0.14 [D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\shared\\Microsoft.NETCore.App]",
+    "Microsoft.WindowsDesktop.App 10.0.14 [D:\\work\\OFDRW.NET\\artifacts\\dotnet-sdk\\shared\\Microsoft.WindowsDesktop.App]"
+  ],
+  "passed": true
+}

@@ -34,12 +34,12 @@ internal sealed class PdfFonts(PdfFile file, Action<long> charge,TextAdvanceMode
     {
         foreach(var font in fonts)
         {
-            var text=new StringBuilder();foreach(var id in new ushort[]{0,1,6,13,14})if(font.GetUnicodeName(id)is{}value)text.AppendLine($"name{id}: {value}");
+            var text=new StringBuilder();foreach(var id in new ushort[]{0,1,6,13,14})if(font.GetUnicodeName(id)is{}value)text.Append($"name{id}: {value}").Append('\n');
             var declaration=font.GetUnicodeName(13)??"";
             if(declaration.Contains("SIL Open Font License",StringComparison.OrdinalIgnoreCase) && declaration.Replace(" ","").Replace("\r","").Replace("\n","").Replace("\t","").Contains("Version1.1",StringComparison.OrdinalIgnoreCase))
             {
                 using var stream=typeof(PdfFonts).Assembly.GetManifestResourceStream("Ofdrw.Converter.Licenses.OFL-1.1.txt")??throw new InvalidOperationException("Missing bundled OFL notice.");
-                using var reader=new StreamReader(stream,Encoding.UTF8);text.AppendLine(reader.ReadToEnd());
+                using var reader=new StreamReader(stream,Encoding.UTF8);text.Append(reader.ReadToEnd()).Append('\n');
             }
             yield return text.ToString();
         }

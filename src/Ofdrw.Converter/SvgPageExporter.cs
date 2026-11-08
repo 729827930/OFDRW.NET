@@ -138,8 +138,8 @@ public static partial class SvgPageExporter
             var sources=reader.GetRenderableSequence(number,o.DocumentIndex);if(sources.Count>4096||sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("SVG layer/object budget exceeded.");
             foreach(var source in sources)foreach(var graphic in source.Layer.Objects)Draw(canvas,source,graphic);
             if(omittedLinks.Count!=0)throw new InvalidDataException("Validated SVG links were not matched by rendered source objects.");
-            var notices=new StringBuilder();foreach(var notice in fonts.Notices()){if(notice.Length>1024*1024-notices.Length)throw new InvalidDataException("SVG font notice budget exceeded.");notices.AppendLine(notice);}if(notices.Length!=0)svg.Add(E("metadata",A("id","ofd-font-notices"),notices.ToString()));
-            using var buffer=new LimitedBuffer(o.MaxOutputBytes);using(var writer=XmlWriter.Create(buffer,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),CloseOutput=false,OmitXmlDeclaration=false,CheckCharacters=true}))new XDocument(new XDeclaration("1.0","utf-8",null),svg).WriteTo(writer);return buffer.Bytes();
+            var notices=new StringBuilder();foreach(var notice in fonts.Notices()){if(notice.Length>1024*1024-notices.Length)throw new InvalidDataException("SVG font notice budget exceeded.");notices.Append(notice).Append('\n');}if(notices.Length!=0)svg.Add(E("metadata",A("id","ofd-font-notices"),notices.ToString()));
+            using var buffer=new LimitedBuffer(o.MaxOutputBytes);using(var writer=XmlWriter.Create(buffer,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),CloseOutput=false,OmitXmlDeclaration=false,CheckCharacters=true,NewLineChars="\n"}))new XDocument(new XDeclaration("1.0","utf-8",null),svg).WriteTo(writer);return buffer.Bytes();
         }
         private static void Area(XElement area){Check(area,"","PhysicalBox ApplicationBox ContentBox BleedBox");foreach(var b in area.Elements())Check(b,"","");}
         private string Path(PathData source,AffineMatrix? checkTransform=null)

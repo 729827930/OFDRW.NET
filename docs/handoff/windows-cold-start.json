@@ -1,0 +1,134 @@
+{
+  "status": "completed: Windows x64 cold-clone build, full suite, publish, clean-PATH CLI and acceptance passed; tracked Linux document references reproduced byte for byte",
+  "date": "2026-11-08",
+  "priorRecords": "docs/handoff/cold-start.json (Linux fresh-home build blocked 2026-11-05) is unchanged and remains the record of that attempt; this file is the additive Windows handoff result and does not claim macOS or remote CI",
+  "platform": {
+    "osVersionString": "Microsoft Windows NT 10.0.26300.0",
+    "family": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "fileSystem": "NTFS",
+    "git": "git version 2.56.0.windows.4"
+  },
+  "clone": {
+    "remote": "https://github.com/729827930/OFDRW.NET.git",
+    "branch": "main",
+    "commit": "2d93f069a19f68e44c177b4455806dcbbce29ae0",
+    "method": "git clone over HTTPS into the empty workspace D:\\work\\OFDRW.NET; no pre-existing artifacts/bin/obj or CLI Home copied",
+    "authentication": "The machine's existing git credential helper supplied the repository owner's stored GitHub credential; no token was written into the repository, logs or this record"
+  },
+  "sdk": {
+    "version": "10.0.403",
+    "globalJson": "unchanged: 10.0.403 with rollForward disable",
+    "runtime": "Microsoft.NETCore.App 10.0.14",
+    "installation": "Official dotnet-install.ps1 with -Version 10.0.403 -InstallDir artifacts\\dotnet-sdk -NoPath; isolated user-local SDK, no machine-wide install or elevation",
+    "bootstrap": "Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force; . scripts\\dev-env.ps1; DOTNET_CLI_HOME=artifacts\\dotnet-home; OFDRW_TEST_ASSET_DIR=artifacts\\test-assets*; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; DOTNET_CLI_TELEMETRY_OPTOUT=1; no certificate or credential operation",
+    "note": "Windows does not use XDG_DATA_HOME; dev-env.ps1 keeps the variable only for parity with scripts/dev-env.sh"
+  },
+  "coldBuild": {
+    "command": "dotnet build OFDRW.NET.sln -c Release --nologo",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "seconds": 10.81,
+    "restoreSources": "NuGet.Config clear; only SDK-bundled framework packs, no user feed or network restore",
+    "logPath": "artifacts/build/build-1.log",
+    "logSha256": "058e9b3f3be63aba575f9beff4393d036b8e5df1cdb30898af8b43e23f6b5a83"
+  },
+  "coldTests": {
+    "entryPoint": "dotnet run --project tests/Ofdrw.Tests -c Release --no-build -- artifacts/runs/test-results-*.xml",
+    "firstRunUnixFixtureExpectations": {
+      "tests": 1811,
+      "failures": 6,
+      "time": "53.664612",
+      "resultXml": "artifacts/runs/test-results-win1.xml",
+      "resultSha256": "2adaacdb3a144b2fc9efd023b0f0f5b95b3ed92a3a4a84868c8ef6c79083787c",
+      "failures": [
+        {"test": "PNG white defaults and explicit white retain original archive bytes and positional options", "cause": "Windows ZipArchive central-directory metadata 0x0014/0x00000000 versus the committed Linux 0x0314/0x81A40000; 708-byte fixture differed in exactly 6 metadata bytes, PNG payloads identical"},
+        {"test": "PDF opaque and nonopaque reused glyphs keep independent bounded forms and identical original paths", "cause": "StringBuilder.AppendLine content streams were CRLF on Windows while the frozen Linux streams are LF"},
+        {"test": "PDF glyph isolation preserves searchable and stroked text paths without run grouping", "cause": "same CRLF content-stream cause"},
+        {"test": "PDF opaque glyph isolation survives a covering and degenerate clip union without dropping masks", "cause": "same CRLF content-stream cause"},
+        {"test": "PDF source dots expand half-open source circles and leave default dashes literal", "cause": "same CRLF content-stream cause"},
+        {"test": "PDF source dots retain CTM clips stroke color and union opacity once", "cause": "same CRLF content-stream cause"}
+      ]
+    },
+    "afterHostIndependentSerialization": {
+      "tests": 1815,
+      "failures": 0,
+      "time": "57.071330",
+      "resultXml": "artifacts/runs/test-results-win4.xml",
+      "resultSha256": "2f61fe3563cbe7956e20113c7d5046756d5f08ad2ce7a5bae40cd4a0516f2d1b",
+      "logPath": "artifacts/runs/test-win4.log",
+      "logSha256": "d7391234f02354e29b4adacc339ccd4ac64fba99d2d4194e4cc69fa6697b0ead"
+    },
+    "additionalFixDiscovered": "SVG serialization also followed the host newline (XmlWriterSettings default NewLineChars). The committed SVG references are LF; the Windows run reproduced them only after NewLineChars=\\n, and .gitattributes now keeps samples/documents/**/*.svg byte references binary so a Windows checkout does not rewrite them to CRLF",
+    "preservedFirstFailures": "The six original failures are recorded here and in docs/verification/increment-254-windows-portability.json; they were not deleted or reclassified as expected passes"
+  },
+  "publish": {
+    "command": "dotnet publish samples/Ofdrw.Cli -c Release --no-restore --self-contained false -o artifacts/publish-win-c --nologo",
+    "files": 27,
+    "twoForcedNonIncrementalPublishesByteIdentical": 27,
+    "platformIndependentFiles": [
+      {"file": "Licenses/Collection-NOTICE.txt", "sha256": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0", "linux253Reference": "045d2ad6f68ffe6120a152704ac026f7e9a7bf9c41ca436c2d39fdf077827db0", "equal": true},
+      {"file": "Licenses/Collection-APACHE-LICENSE.txt", "sha256": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d", "linux253Reference": "fd91fde840375400e062b3a44af4792ddd40bf29f14ef24aa41c9de1d7d1c57d", "equal": true}
+    ],
+    "windowsBuildArtifacts": "The 21 assemblies/PDBs plus Ofdrw.Cli.exe, deps.json and runtimeconfig.json are Windows-build outputs; deps.json/runtimeconfig.json use the SDK's CRLF text form and the apphost/PDB are platform binaries, so this record does not claim cross-platform identity for them",
+    "snapshot": "artifacts/publish-win-c (27 files; hashes in docs/verification/increment-254-windows-portability.json)"
+  },
+  "cleanPathCli": {
+    "environment": "published CLI started from a fresh empty directory with PATH limited to an empty directory and DOTNET_ROOT set to artifacts\\dotnet-sdk; no source tree or SDK tools on PATH",
+    "checks": [
+      {"command": "Ofdrw.Cli.exe inspect samples/documents/rle-bmp/source.ofd", "exitCode": 0, "outputBytes": 1062, "outputSha256": "4dca2e883db407a8c5947983f3fe986004a7026db9331512285e89ca360e7625"},
+      {"command": "Ofdrw.Cli.exe convert-pdf samples/documents/rle-bmp/source.ofd rle.pdf", "exitCode": 0, "outputBytes": 26449, "outputSha256": "615ce57fe54ba5460c4e388010fa13b1323fb3c8f47f305c429cb7c839566329", "equalsCommittedLinuxReference": true, "referenceFile": "samples/documents/rle-bmp/source.pdf"},
+      {"command": "Ofdrw.Cli.exe render samples/documents/rle-bmp/source.ofd 1 160 120 rle.png", "exitCode": 0, "outputBytes": 925, "outputSha256": "15dea6594cd603536580df91ed6ff7dca17e55825dc639aee3c1c7dec7f6f30c", "equalsCommittedLinuxReference": true, "referenceFile": "samples/documents/rle-bmp/source-native.png"},
+      {"command": "Ofdrw.Cli.exe create simple.ofd", "exitCode": 0, "outputBytes": 1699, "outputSha256": "c42453e3f60405ebc179f0ffbb9a46a13555d47eae46a06eb707abba82e94067"},
+      {"command": "Ofdrw.Cli.exe inspect simple.ofd", "exitCode": 0, "outputBytes": 1262, "outputSha256": "bd2cc2a79829822f6f3652be234b9a106091da06e0efe93c213096dd58c18523"},
+      {"command": "Ofdrw.Cli.exe convert-pdf simple.ofd unsupported.pdf", "exitCode": 1, "expected": "explicit refusal, no partial file"},
+      {"command": "Ofdrw.Cli.exe create simple.ofd (existing target)", "exitCode": 1, "expected": "no overwrite"}
+    ]
+  },
+  "acceptance": {
+    "command": "python scripts/acceptance.py --dotnet artifacts/dotnet-sdk/dotnet.exe --work-dir artifacts/acceptance-win254c",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 23,
+    "windowsTested": true,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"},
+    "independentChecks": "PNG chunk CRCs and decoded pixels independently compared with Pillow and zlib, synthetic TrueType glyph ids/advances compared with FontTools, and every refusal path assertions ran against the published CLI with an empty PATH",
+    "reportPath": "artifacts/acceptance-win254c/acceptance.json",
+    "reportSha256": "cb5fa10dcecf36cfa1af59e54120b0c337d55cdc5b5960ca61f31912c32af7fb",
+    "trackedCopy": "docs/verification/increment-254-windows-acceptance.json",
+    "testsXmlSha256": "83234a5f16c685bfdf070eafea4f78f679e609345cbca2e905ddb1ba642a2e58",
+    "fixRequiredOnWindows": "scripts/acceptance.py wrote its JSON report with the platform default encoding; GBK Windows raised UnicodeEncodeError on the emoji in the measured-text check. The tracked fix writes UTF-8 explicitly and reports windowsTested from the actual platform"
+  },
+  "crossPlatformReferences": {
+    "method": "Run the full suite into a fresh OFDRW_TEST_ASSET_DIR, then compare every regenerated asset that has a tracked counterpart with the committed git blob bytes through git hash-object --path (so git eol filters cannot hide a mismatch). The tracked blobs were produced by earlier Linux sessions.",
+    "compared": 328,
+    "identical": 322,
+    "unequal": 6,
+    "byType": {
+      ".ofd": {"count": 144, "identical": 138, "unequal": 6},
+      ".pdf": {"count": 60, "identical": 60, "unequal": 0},
+      ".png": {"count": 88, "identical": 88, "unequal": 0},
+      ".svg": {"count": 10, "identical": 10, "unequal": 0},
+      ".json": {"count": 18, "identical": 18, "unequal": 0},
+      ".txt": {"count": 3, "identical": 3, "unequal": 0},
+      ".words": {"count": 4, "identical": 4, "unequal": 0},
+      ".icc": {"count": 1, "identical": 1, "unequal": 0}
+    },
+    "unequalCause": {
+      "files": ["svg-diagonal/simple-0-False.ofd", "svg-diagonal/simple-0-True.ofd", "svg-diagonal/simple-1-False.ofd", "svg-diagonal/simple-1-True.ofd", "svg-diagonal/simple-2-False.ofd", "svg-diagonal/simple-2-True.ofd"],
+      "reason": "The owning test builds these documents without an explicit DocID, so each run writes a random 128-bit identity. The difference is the OFD.xml DocID only; those fixtures are intentionally non-deterministic test inputs and were never claimed as cross-platform byte references",
+      "verified": "Byte diff is inside OFD.xml DocID; all other entries and ZIP metadata match"
+    },
+    "exception": "2920 further tracked sample files were not regenerated by this suite (produced by historical rounds of scripts/generators); they were outside this comparison and are not claimed"
+  },
+  "limitations": [
+    "macOS, GUI/HTML actual display, PDF/UA, broad vendor interoperability and remote GitHub Actions remain NOT_VERIFIED; no platform claim is extended by this Windows record",
+    "No Linux-only independent renderer chain (Poppler/RSVG/Cairo/HarfBuzz/Java) was executed on Windows; existing cross-backend visual failures and frozen thresholds are unchanged and were not re-run",
+    "The frozen old planar-TIFF PDF byte mismatch and all prior known failures remain inherited and unchanged",
+    "Windows publish assemblies/PDBs/apphost/deps.json are platform-build artifacts and are not claimed byte-identical to Linux builds",
+    "The six original Windows test failures are preserved as first-run evidence; the later passing run does not erase them",
+    "Independent verification here means the tracked Linux reference bytes, git-filtered regeneration, and the pinned FontTools/Pillow checks; it is not a second AI review"
+  ]
+}

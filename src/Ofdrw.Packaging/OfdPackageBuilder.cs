@@ -20,17 +20,27 @@ public sealed partial class OfdPackageBuilder
     public OfdPackageBuilder AddXml(string name, XDocument document)
     {EnsureDraftMutable();return AddPart(name, OfdXml.Serialize(document));}
 
+    /// <summary>Writes all parts as a deterministic classic ZIP. The archive is completed in memory and its
+    /// central-directory metadata is made host independent before any bytes reach the caller.</summary>
     public void Write(Stream output, bool leaveOpen = true)
     {
         ArgumentNullException.ThrowIfNull(output);
-        using var archive = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen);
-        foreach (var (name, bytes) in parts)
+        try
         {
-            var entry = archive.CreateEntry(name, CompressionLevel.Optimal);
-            entry.LastWriteTime = new DateTimeOffset(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
-            using var target = entry.Open();
-            target.Write(bytes);
+            using var buffer = new MemoryStream();
+            using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, true))
+            {
+                foreach (var (name, bytes) in parts)
+                {
+                    var entry = archive.CreateEntry(name, CompressionLevel.Optimal);
+                    entry.LastWriteTime = new DateTimeOffset(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
+                    using var target = entry.Open();
+                    target.Write(bytes);
+                }
+            }
+            output.Write(PortableZip.Normalize(buffer.ToArray()));
         }
+        finally { if (!leaveOpen) output.Dispose(); }
     }
 
     /// <summary>Completes a sibling temporary file before replacing the destination.</summary>

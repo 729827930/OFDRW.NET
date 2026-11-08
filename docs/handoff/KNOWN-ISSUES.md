@@ -1,5 +1,7 @@
 # 真实失败与未验证事项
 
+当前254：Windows x64 首次完整实测（2026-11-08）：Release 构建 0 warning/0 error；全套 1815/1815 通过；27 个发布文件两次强制非增量 publish 逐字节一致；空 PATH 发布 CLI 的 inspect/create/convert-pdf/render 通过；`scripts/acceptance.py` 23 项检查通过（Python 3.12.10 + FontTools 4.61.1 + Pillow 12.3.0）。首轮 6 项 Windows 失败已定位为平台字节形式并修复为宿主无关序列化：PDF 内容流、SVG 序列化固定 LF，ZIP 中央目录固定提交参考中的 Unix 元数据；原失败记录保留、阈值未改。重新生成的确定输入文档中 322/328 与提交 Linux 参考逐字节一致；6 份 svg-diagonal 测试输入仅 OFD.xml 随机 DocID 不同（显式非确定输入）。Windows 程序集/PDB/apphost/deps.json 属平台构建产物，不作跨平台字节等价声明；macOS、GUI/受限 HTML 实际显示、PDF-UA、广泛厂商互操作及远端 CI 仍 NOT_VERIFIED。 [Windows 冷启动记录](../handoff/windows-cold-start.json) · [254 证据](../verification/increment-254-windows-portability.json)
+
 当前253：ccmp已实现有界GSUB1/2/4/extension7；Writer/Flow支持单标量及UTF16源长度≠输出字形数的完整多源码簇，均要求名义横向定位。等计数歧义、非名义GPOS/offset、复杂脚本及多源簇逐字符区域坐标仍未支持。[当前边界](../OVERLAP-CLUSTER-TEXT.md)。以下按轮次列出的数字为历史验收记录，不能作为当前功能缺失判断；原始冻结证据不改写。
 
 251推进簇模型：字体GSUB2可返回共享UTF16原文簇，插入不递归，部分重组范围归并，完整重组保留源字符。251当时Writer/Flow尚拒绝最终多字形簇；该限制已由252单标量及253不等计数多源簇子集部分替代，等计数歧义和非名义定位仍拒绝；最终单字形重组贯通中文多页输出编辑。5专项、1800全套、23发布检查及独立23HB/FontTools(含非BMP)、8OFD对象、92CLI/28PDF页/42同后端零差通过。旧type2输入未改，旧严格失败保留。 [范围及核心后续](../DECOMPOSITION-CLUSTERS.md) · [证据](../verification/increment-251-decomposition-clusters.json)
@@ -78,9 +80,9 @@
 
 ## 不可写成已验收
 
-- 本次新克隆的首次SDK构建因NuGet-Migrations命名互斥锁目录EROFS失败，未完成冷测试/publish；不得以原环境1602项通过代替。见 [冷启动记录](cold-start.json)。
+- 本次新克隆的首次SDK构建因NuGet-Migrations命名互斥锁目录EROFS失败，未完成冷测试/publish；不得以原环境1602项通过代替。见 [冷启动记录](cold-start.json)。Windows 后续已另行完成冷构建/全套/publish/CLI/acceptance 实测，见 [windows-cold-start.json](windows-cold-start.json)；那条 Linux 阻塞记录保持不变。
 
-- Windows/macOS、GUI、广泛OFD厂商互操作、PDF/UA没有本次完整验收。
+- Windows 已完成 2026-11-08 的单机冷启动、构建、全套测试、publish、空 PATH CLI 与 pinned FontTools/Pillow 验收；**这不等于** macOS、GUI/受限 HTML 实际显示、PDF-UA、广泛厂商互操作或跨平台视觉像素等价，也未被远端 CI 验证。
 - HTML实际显示曾被浏览器管理员策略拒绝。静态结构/资源检查不等于显示通过；不能换地址、协议、工具或环境来绕过该拒绝。未来需要正常获准的验收条件。
 - Actions读取被拒，不能换API/凭据绕路。工作流文件存在、Git推送成功都不能推导远端CI成功。
 - 原环境曾拒绝受限进程元数据、特定缓存/规范/源文件访问；不要为清理或诊断重新探测/绕过。正常新环境的权限以其明确配置为准，不能把新克隆当绕过旧目标限制的方法。

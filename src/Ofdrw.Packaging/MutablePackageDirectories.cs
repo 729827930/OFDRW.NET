@@ -126,13 +126,18 @@ public sealed partial class OfdPackageBuilder
         return index;
     }
     /// <summary>Writes the entire bounded draft, including explicit empty directories. Does not clear mutable state.
-    /// A stream I/O error can leave partial bytes. No OFD graph validation, signature preservation or durability claim.</summary>
+    /// The archive is completed in memory and its central-directory metadata is made host independent before any
+    /// bytes reach the caller. A stream I/O error can leave partial bytes. No OFD graph validation, signature
+    /// preservation or durability claim.</summary>
     public void Flush(Stream output,bool leaveOpen=true)
     {
         ArgumentNullException.ThrowIfNull(output);_=DraftIndex();
-        using var archive=new ZipArchive(output,ZipArchiveMode.Create,leaveOpen);
-        foreach(var name in parts.Keys.Concat(explicitDirectories.Select(d=>d+"/")).Order(StringComparer.Ordinal))
-        {var entry=archive.CreateEntry(name,CompressionLevel.Optimal);entry.LastWriteTime=new(1980,1,1,0,0,0,TimeSpan.Zero);if(parts.TryGetValue(name,out var bytes)){using var target=entry.Open();target.Write(bytes);}}
+        try{
+            using var buffer=new MemoryStream();using(var archive=new ZipArchive(buffer,ZipArchiveMode.Create,true))
+            foreach(var name in parts.Keys.Concat(explicitDirectories.Select(d=>d+"/")).Order(StringComparer.Ordinal))
+            {var entry=archive.CreateEntry(name,CompressionLevel.Optimal);entry.LastWriteTime=new(1980,1,1,0,0,0,TimeSpan.Zero);if(parts.TryGetValue(name,out var bytes)){using var target=entry.Open();target.Write(bytes);}}
+            output.Write(PortableZip.Normalize(buffer.ToArray()));
+        }finally{if(!leaveOpen)output.Dispose();}
     }
     /// <summary>Completes a same-parent temporary file before the requested move. Requires a trusted parent directory.</summary>
     public void Flush(string path,bool overwrite=false)
