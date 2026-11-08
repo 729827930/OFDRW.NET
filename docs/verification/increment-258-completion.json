@@ -1,0 +1,50 @@
+{
+  "round": 258,
+  "checkedUTC": "2026-11-08T14:37:03.956249+00:00",
+  "implementationCommit": "b8c91be87782e8c882f843da6222562b04cf349c",
+  "baseCommit": "e35679d0cdf683b9bdb0c5339d116838a4d09cbf",
+  "platform": "Windows-11-10.0.26300-SP0 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Header-band RowSpan for repeated multi-row tables: leading header cells may merge vertically only inside the header band; merged header groups repeat once per page with full-height background, support ColumnSpan/rich/Content/image/MinimumHeight, and refuse body crossings or split modes. Body RowSpan and existing output remain unchanged; no split-mode body RowSpan or full Java table parity.",
+  "verificationJson": {"path": "docs/verification/increment-258-header-rowspan.json", "sha256": "1c98e245f733f8abe4bb56cfd9bb3e8ebd71057d5c424b5c24aaae93f4ae3a96"},
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/HeaderRowSpanTests.cs", "cases": 7, "failures": 0},
+    "fullSuite": {"tests": 1841, "failures": 0, "time": "53.921711", "resultXmlSha256": "d1a7b4f8bc12be3b95e05e2734688586d16cdbbabd5106114c5de34b706b6cf7", "logSha256": "4e1d4bb87314c3987a98930c8dc0e2b1c9487a40c2ef18672fd3f1c9db48bbec"}
+  },
+  "capabilities": {
+    "validation": "Header cell RowSpan accepted only when row+RowSpan<=headerRows; crossing into body, overlap, uncovered columns, RowSpan>16 or split-mode RowSpan/MinimumHeight refuse",
+    "layout": "Repeated header band derived from merged groups; each merged header group drawn once per page; header background covers the full merged height; body pagination starts after header groups; MinimumHeight/ColumnSpan/rich/Content/image supported",
+    "unchanged": "Body RowSpan keeps whole-page connected-group placement; non-spanning legacy/string tables and existing header output stay deterministic"
+  },
+  "supersededAssertions": [
+    {"test": "MultiHeaderTableTests.Bounds", "old": "header cell RowSpan=2 with 2 header rows must refuse", "new": "header row1 RowSpan=2 crossing into body must refuse", "kept": "original probe recording preserved; remaining bounds probes unchanged"}
+  ],
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "headerAcceptance": {
+    "passed": true,
+    "reportSha256": "ed03ba4b0337bd7392e44ed43f75bd4b9f9450bdbd4657609279f9e183867090",
+    "checks": "Independent Python OFD XML: 6 pages all repeat merged header TextCode; flow.json 12 header lines and body rows start at 2; published convert-pdf/export-svg reproduce committed bytes; PDF 6 pages; Pillow PNG 200x160/142 colours",
+    "script": "scripts/acceptance_header_rowspan.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "b655d61306c84d30dddd7667f114b7bb6dcda69f82bf0dd8e55316dad9cf1b10", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}, "windowsTested": true},
+  "samples": {"directory": "samples/documents/header-rowspan", "deterministic": true, "sourceOfdSha256": "1dfff7d23052cfb76c3930d9e5c32b6ffc08f4f48776e88bdce531f90842dfab", "sourcePdfSha256": "e1702c15dee353a4195c576280913c03935a746ee9649d0df2d002b40c822ecd", "page1SvgSha256": "d9893e5151df83f975bf49732b6ee4d21521965dd056725f03165d54e2c5d180", "page1PngSha256": "0cd5ef237189f7b39ee6f05573eefe79ea90cdeba6c82975a868af817a77a3ae", "flowJsonSha256": "2bdee856774efaacce0e7747dceb9413ec8d54cb393ff9e80d2231b7ba03898e"},
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 370,
+    "requiredTrackedFiles": 90,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/HEADER-ROWSPAN.md", "samples/documents/header-rowspan/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; layout remains Partial because split-mode row splitting, arbitrary nested tables and full Java Div parity stay unsupported",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "Split-mode (SplitOversizedText/Content) header or body RowSpan remains unsupported and refuses",
+    "Body RowSpan still places connected row groups wholly on one page; no cross-page row splitting/clipping",
+    "Arbitrary nested tables, complex shaped cross-span cells and complete Java Div/Table parity remain unported",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python OFD XML/PDF/SVG/PNG checks and pinned FontTools/Pillow; not a second AI review"
+  ],
+  "note": "Follow-up record commit after implementation commit b8c91be87782e8c882f843da6222562b04cf349c"
+}

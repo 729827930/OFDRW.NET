@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+258验证提交`b8c91be87782e8c882f843da6222562b04cf349c`；全套1841/0、7项表头RowSpan专项、publish 27文件两增量一致、独立`acceptance_header_rowspan.py`与常规acceptance 23项通过；样例`samples/documents/header-rowspan`入库。 [范围](../HEADER-ROWSPAN.md) · [证据](../verification/increment-258-header-rowspan.json) · [追加记录](../verification/increment-258-completion.json)
+
+258补齐多行重复表头的表头带内纵向合并；每页重复一次、背景覆盖整组高，表头可结合 ColumnSpan/富文本/Content/图片/MinimumHeight；跨入正文、split 模式、表头组超高明确拒绝；正文 RowSpan 不变。 [边界](../HEADER-ROWSPAN.md)
 257验证提交`cd2f7aee9fa7964f70aaad3da970e3375f1b5584`；全套1834/0、5项未支持动作专项、publish 27文件两增量一致、独立`acceptance_unsupported_actions.py`与常规acceptance 23项通过；样例`samples/documents/unsupported-actions`入库。 [范围](../UNSUPPORTED-ACTIONS.md) · [证据](../verification/increment-257-unsupported-actions.json) · [追加记录](../verification/increment-257-completion.json)
 
 257把非Goto/URI对象动作改为只读容错并报告（页面+首层模板实例）；不执行/不联网/不导航，PDF/SVG不输出交互，合并/编辑明确拒绝；5项旧Event=PO拒绝探针改为缺Event仍拒绝，原记录保留。 [边界](../UNSUPPORTED-ACTIONS.md)
