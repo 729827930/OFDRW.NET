@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+264验证提交`657d0f37270c5e88801d1b0e6cf48de23ae71c67`；全套1877/0、6项摘要链专项、publish 27文件两增量一致、独立`acceptance_signature_digest_chains.py`（Python SHA256重算/CLI链深/NOT_VERIFIED/mismatch exit2/broken退出1）与常规acceptance 23项通过；样例`samples/documents/signature-digest-chains`入库。 [范围](../SIGNATURE-DIGEST-CHAINS.md) · [证据](../verification/increment-264-signature-digest-chains.json) · [追加记录](../verification/increment-264-completion.json)
+
+264让签名声明引用摘要比较支持Resolved Relative链：结构链先验证、逐签名比较、状态仍NOT_VERIFIED、不读SignedValue/证书私钥。 [边界](../SIGNATURE-DIGEST-CHAINS.md)
 263验证提交`8dceda73b6e7a31a349a180c39ad9689cdac22e1`；全套1871/0、5项签名额外字段摘要专项、publish 27文件两增量一致、独立`acceptance_signature_diagnostics.py`（4字段摘要/自定义命名空间/无值或URL文本/committed extra-report/broken链退出1）与常规acceptance 23项通过；样例`samples/documents/signature-diagnostics`扩展入库。 [范围](../SIGNATURE-DIAGNOSTICS.md) · [证据](../verification/increment-263-signature-extra-summaries.json) · [追加记录](../verification/increment-263-completion.json)
 
 263新增签名SignedInfo未解释子树只读结构摘要；只出名称/命名空间/计数、不出值/URL，不解释不访问不验签。 [边界](../SIGNATURE-DIAGNOSTICS.md)
