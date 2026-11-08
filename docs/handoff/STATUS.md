@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+259验证提交`6b45ce7048775c80b0f9b45a314d51b8a389020c`；全套1847/0、6项簇区域专项、publish 27文件两增量一致、独立`acceptance_cluster_regions.py`与常规acceptance 23项通过；样例`samples/documents/cluster-regions`入库。 [范围](../CLUSTER-REGIONS.md) · [证据](../verification/increment-259-cluster-regions.json) · [追加记录](../verification/increment-259-completion.json)
+
+259新增多源字符簇整簇保守区域查询：只按源基线原点、整簇一次、无逐字符坐标；等计数歧义/非水平/缺显式X/Y/超长源拒绝。 [边界](../CLUSTER-REGIONS.md)
 258验证提交`b8c91be87782e8c882f843da6222562b04cf349c`；全套1841/0、7项表头RowSpan专项、publish 27文件两增量一致、独立`acceptance_header_rowspan.py`与常规acceptance 23项通过；样例`samples/documents/header-rowspan`入库。 [范围](../HEADER-ROWSPAN.md) · [证据](../verification/increment-258-header-rowspan.json) · [追加记录](../verification/increment-258-completion.json)
 
 258补齐多行重复表头的表头带内纵向合并；每页重复一次、背景覆盖整组高，表头可结合 ColumnSpan/富文本/Content/图片/MinimumHeight；跨入正文、split 模式、表头组超高明确拒绝；正文 RowSpan 不变。 [边界](../HEADER-ROWSPAN.md)
