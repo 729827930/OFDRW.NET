@@ -27,8 +27,19 @@ public static class ReferenceDigestComparer
     {ArgumentNullException.ThrowIfNull(references);ArgumentNullException.ThrowIfNull(reader);using(var input=new MemoryStream(reader.ReadPart("OFD.xml",2*1024*1024),false))if(OfdXml.Load(input).Descendants().Any(e=>e.Name.LocalName=="Signatures"))throw new NotSupportedException("External manifest comparison is limited to unsigned packages; declared signatures require the separate metadata-only comparison path.");return Compare(reader,[(null,0,null,references)],limits,new HashSet<string>(StringComparer.Ordinal));}
     public static ReferenceDigestReport CompareDeclaredSignatureReferences(OfdReader reader,int documentIndex=0,ReferenceDigestLimits? limits=null,SignatureReadLimits? readLimits=null,SignatureChainLimits? chainLimits=null)
     {
-        ArgumentNullException.ThrowIfNull(reader);if(reader.Root.Documents.Count!=1||documentIndex!=0)throw new NotSupportedException("Declared-reference comparison currently requires a single document body.");chainLimits??=new();if(chainLimits.MaxChainDepth is <1 or >64||chainLimits.MaxIssues is <1 or >1024)throw new ArgumentOutOfRangeException(nameof(chainLimits));
+        ArgumentNullException.ThrowIfNull(reader);if(documentIndex<0||documentIndex>=reader.Root.Documents.Count)throw new ArgumentOutOfRangeException(nameof(documentIndex));chainLimits??=new();if(chainLimits.MaxChainDepth is <1 or >64||chainLimits.MaxIssues is <1 or >1024)throw new ArgumentOutOfRangeException(nameof(chainLimits));
         var metadata=reader.ReadSignatureMetadata(documentIndex,readLimits);if(metadata.Count==0)throw new NotSupportedException("No declared signature references; no successful integrity or signature verdict is available.");
+        if(reader.Root.Documents.Count>1)
+        {
+            var selectedPaths=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var item in metadata){selectedPaths.Add(item.IndexPart);selectedPaths.Add(item.DescriptionPart);selectedPaths.Add(item.SignedValuePart);}
+            for(var other=0;other<reader.Root.Documents.Count;other++)
+            {
+                if(other==documentIndex)continue;var otherMetadata=reader.ReadSignatureMetadata(other,readLimits);
+                if(otherMetadata.Any(item=>selectedPaths.Contains(item.IndexPart)||selectedPaths.Contains(item.DescriptionPart)||selectedPaths.Contains(item.SignedValuePart)))
+                    throw new NotSupportedException("Cross-document signature part aliasing is unsupported for declared-reference comparison.");
+            }
+        }
         var byId=new Dictionary<string,SignatureMetadata>(StringComparer.Ordinal);foreach(var item in metadata)byId.Add(item.Entry.Id,item);
         foreach(var item in metadata)
         {

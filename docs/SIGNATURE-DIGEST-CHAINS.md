@@ -16,6 +16,14 @@
 - 某签名不匹配只令 `AllListedDigestsMatch=false`（CLI exit2），不影响链结构诊断；不提供“签名有效”结论。
 - 预算：沿用摘要比较限制（引用/部件/唯一字节/工作字节）以及链深度/问题预算；超限原子拒绝。
 
+## 多文档（多 DocBody）作用域
+
+`CompareDeclaredSignatureReferences` 与 CLI `compare-signature-reference-digests input.ofd [one-based-document-number]` 现支持含多个 `DocBody` 的包：
+
+- 按一基文档号选择该文档自己的签名索引；越界文档号 `ArgumentOutOfRangeException`，所选文档无签名声明时显式拒绝（不返回“完整/通过”结论）。
+- 多文档时进行有界的**跨文档部件别名检查**：读取其他文档的签名元数据，若与所选文档共享索引/描述/SignedValue 部件则显式拒绝（不能把跨文档的签名作用域当作同一保护范围）；其他文档签名声明损坏时同样显式拒绝，而不是忽略。
+- 每个被选文档仍独立验证 Relative 链并逐签名比较其 References；`NOT_VERIFIED`、不读取 SignedValue/证书私钥、不修复的边界不变。
+
 ## 明确不覆盖
 
 不验签、不验印章/时间戳/证书/信任/签名者身份，不读取 SignedValue 内容，不执行外部目标，不修改签名；Relative 链结构合法不代表基签名被验证或受保护范围完整。

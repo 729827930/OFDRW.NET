@@ -7,6 +7,9 @@
 | `source.ofd` | 两级 `Relative` 链（`s1 ← s2`），每个签名独立声明 SHA256 摘要并引用各自载荷；全部匹配 |
 | `mismatch.ofd` | 同结构但 `s2` 声明摘要被翻转一位；比较结果应为不匹配（CLI exit2） |
 | `broken-relative.ofd` | `s2` 的 `Relative` 指向不存在 ID；比较应显式拒绝 |
+| `multi-doc.ofd` | 两个 `DocBody`，各自拥有独立的签名索引、Relative 链与载荷摘要；CLI 需按一基文档号分别比较 |
+| `multi-doc-alias.ofd` | 两个文档体共享同一签名索引部件；多文档比较应因跨文档别名显式拒绝 |
+| `multi-doc-report.json` | 第二文档的比较报告（2 签名/1 根/深度 1/NOT_VERIFIED） |
 | `report.json` | 成功链的 `ReferenceDigestReport`：`SignatureCount=2`、`Roots=1`、`MaxChainDepth=1`、`ChainDepth` 0/1、`NOT_VERIFIED` |
 
 ## 范围与限制

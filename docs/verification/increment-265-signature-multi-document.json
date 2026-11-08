@@ -1,0 +1,68 @@
+{
+  "round": 265,
+  "baseCommit": "70a45287097439d819d82bb113f59ba83c0574c7",
+  "scope": "Declared signature reference digest comparison now supports multi-document packages by one-based document selection: the selected DocBody's own signature index/chain is validated and compared, other documents' signature metadata are scanned for cross-document index/description/SignedValue aliasing and malformed declarations, so shared or broken scope refuses explicitly. NOT_VERIFIED/UNAUTHENTICATED, no SignedValue/certificate/key reads, no verification, no repair.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": ["OFD DocBody-scoped signature index declarations"],
+    "basis": "Selected-document unauthenticated reference digest comparison only; no cryptographic verification, certificate/trust/timestamp processing, payload content read, signing or network.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python XML/SHA256 checks and published CLI multi-document outcomes; no second AI review",
+    "files": {
+      "src/Ofdrw.Tool/ReferenceDigestComparer.cs": "9a40daa8b85687196401eeb223414f31a1af8a2d43b5c14452a2c5cf1281dee2",
+      "tests/Ofdrw.Tests/SignatureMultiDocumentTests.cs": "75abfff3f97ff5483ff6eb4b4ca70a087c89bf31684af9d713c23611aa1eebe1",
+      "scripts/acceptance_signature_digest_chains.py": "ca978cc3d73dca1b88025ffa1c9f1f2d4e49c19456c18036922dc08f9b514ab0",
+      "docs/SIGNATURE-DIGEST-CHAINS.md": "0fc7489b71542df8707991fd4a0215c5045072857f1c5fcf1b3cbd56b1bec525"
+    },
+    "checks": [
+      "CompareDeclaredSignatureReferences accepts any in-range documentIndex instead of requiring a single DocBody and reads that document's signature index only.",
+      "With multiple documents it scans every other DocBody's signature metadata (same bounded SignatureReadLimits) and explicitly refuses cross-document index/description/SignedValue aliasing or malformed other declarations.",
+      "Per-document Relative chains still validate and compare independently; out-of-range indexes and selected documents without signatures refuse explicitly.",
+      "All existing single-document behavior, opaque-payload/certificate refusals, budget behavior and NOT_VERIFIED/UNAUTHENTICATED status are unchanged."
+    ]
+  },
+  "supersededAssertions": [
+    {"test": "ReferenceDigestComparer.CompareDeclaredSignatureReferences", "old": "multi-doc packages / documentIndex != 0 were refused", "new": "in-range selected document is supported with cross-document alias scanning", "kept": "NOT_VERIFIED and opaque payload refusals preserved"}
+  ],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/SignatureMultiDocumentTests.cs", "cases": 5, "failures": 0},
+    "fullSuite": {"tests": 1882, "failures": 0, "time": "55.973531", "resultXmlSha256": "e5e830d06bff9aa228bc3e3fab23137d544ba0b4be6df1300e2c80ce4056a545", "logSha256": "d9afd118081085ce7d7769345b5fc9777e634f55b65b618a96d0c5438f89d96d"}
+  },
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "digestAcceptance": {
+    "passed": true,
+    "reportSha256": "21732ba5559acab2c7b3e3e9ce25876d49da07774c2e13a65536ba293d4c4dcb",
+    "checks": "Independent Python verifies two distinct DocBodies with separate signature index pointers and recomputes SHA256 for the second document's declared payloads; published compare-signature-reference-digests 2 selects b1/b2 with NOT_VERIFIED; document1 selection succeeds; cross-document alias exits1 and out-of-range document exits1; committed multi-document report matches",
+    "script": "scripts/acceptance_signature_digest_chains.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "d3e235e317d876a49c5739c2a887d711b4a99b87787999ff6bfbf644d2083959", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}},
+  "samples": {
+    "directory": "samples/documents/signature-digest-chains",
+    "deterministic": true,
+    "files": {
+      "multi-doc.ofd": "7192b31cfae2fa83e4f57836210daccb62a4bf0e06f1cd29e02804f7fe2a72e1",
+      "multi-doc-alias.ofd": "7b95182ea0f6c8cb5e3a7c2aacdb516b277a253a7bd85f8638d0f91660264185",
+      "multi-doc-report.json": "af4b3678a29bf3b228138aad83522708f2cf1d85fade8d4dafb0fa3c795f5b02"
+    }
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged; signature handling remains Partial because verification/certificate/trust/timestamp/payload/signing remain unsupported",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/SIGNATURE-DIGEST-CHAINS.md", "samples/documents/signature-digest-chains/README.md", "scripts/verify_handoff.py"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Digest comparison remains UNAUTHENTICATED; matching digests do not prove signature authenticity, protected coverage, certificate validity, timestamp or signer identity",
+    "SignedValue content and certificate/key parts are never opened; only declared package payload parts are hashed",
+    "Multi-document scope is selected by one-based document number; cross-document signature part aliasing is refused rather than merged",
+    "No signing and no network access; mismatch/malformed declarations report false or refuse without repair",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used deterministic committed bytes, Python ZIP/XML/SHA256 checks and published CLI outcomes; not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}

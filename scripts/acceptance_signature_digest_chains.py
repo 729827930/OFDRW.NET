@@ -55,7 +55,10 @@ source = samples / "source.ofd"
 mismatch = samples / "mismatch.ofd"
 broken = samples / "broken-relative.ofd"
 committed_report = samples / "report.json"
-for required in (source, mismatch, broken, committed_report):
+multi_source = samples / "multi-doc.ofd"
+multi_alias = samples / "multi-doc-alias.ofd"
+multi_report = samples / "multi-doc-report.json"
+for required in (source, mismatch, broken, committed_report, multi_source, multi_alias, multi_report):
     if not required.is_file():
         raise AssertionError(f"Missing tracked sample {required}")
 
@@ -138,6 +141,46 @@ try:
     for phrase in ("signature is valid", "signature valid", "authenticity confirmed"):
         if phrase in compared.stdout.lower():
             raise AssertionError(f"Comparison output claims a verdict: {phrase}")
+
+    # 5) Multi-document scope: selected document only, cross-document aliasing refuses.
+    with zipfile.ZipFile(multi_source) as archive:
+        multi_ofd = ET.fromstring(archive.read("OFD.xml"))
+        bodies = multi_ofd.findall("o:DocBody", NS)
+        if len(bodies) != 2:
+            raise AssertionError(f"Expected two document bodies, got {len(bodies)}")
+        pointers = [body.find("o:Signatures", NS).text.strip() for body in bodies]
+        if pointers[0] == pointers[1]:
+            raise AssertionError("Multi-document sample unexpectedly shares an index pointer")
+        second_index = ET.fromstring(archive.read(pointers[1]))
+        second_entries = [entry for entry in second_index if entry.tag == "{http://www.ofdspec.org/2016}Signature"]
+        if [entry.get("ID") for entry in second_entries] != ["b1", "b2"]:
+            raise AssertionError("Unexpected second-document signature ids")
+        for entry in second_entries:
+            description = ET.fromstring(archive.read("Doc1/Signs/Descriptions/" + entry.get("BaseLoc").split("/")[-1]))
+            reference = description.find("o:SignedInfo/o:References/o:Reference", NS)
+            payload = archive.read(reference.get("FileRef").lstrip("/"))
+            if base64.b64decode(reference.find("o:CheckValue", NS).text) != hashlib.sha256(payload).digest():
+                raise AssertionError("Second-document declared digest does not match its payload")
+    second_run = run([executable, "compare-signature-reference-digests", multi_source, "2"])
+    second_payload = json.loads(second_run.stdout)
+    if second_payload.get("SignatureCount") != 2 or second_payload.get("CryptographicSignatureStatus") != "NOT_VERIFIED":
+        raise AssertionError("Unexpected second-document comparison summary")
+    if [result.get("SignatureId") for result in second_payload.get("Results") or []] != ["b1", "b2"]:
+        raise AssertionError("Second-document comparison selected wrong signatures")
+    run([executable, "compare-signature-reference-digests", multi_source, "1"])
+    alias_run = subprocess.run([str(executable), "compare-signature-reference-digests", str(multi_alias), "1"], cwd=clean, env=app_env,
+                               capture_output=True, text=True, encoding="utf-8")
+    if alias_run.returncode == 0:
+        raise AssertionError("Cross-document signature part alias was accepted")
+    out_of_range = subprocess.run([str(executable), "compare-signature-reference-digests", str(multi_source), "3"], cwd=clean, env=app_env,
+                                  capture_output=True, text=True, encoding="utf-8")
+    if out_of_range.returncode == 0:
+        raise AssertionError("Out-of-range document number was accepted")
+    committed_multi = json.loads(multi_report.read_text(encoding="utf-8"))
+    if committed_multi.get("SignatureCount") != 2 or committed_multi.get("CryptographicSignatureStatus") != "NOT_VERIFIED":
+        raise AssertionError("Committed multi-document report disagrees")
+    report["multiDocument"] = {"documents": len(bodies), "secondIds": ["b1", "b2"],
+                               "aliasExit": alias_run.returncode, "outOfRangeExit": out_of_range.returncode}
 
     report["independentTools"] = {"python": sys.version.split()[0]}
     report["passed"] = True
