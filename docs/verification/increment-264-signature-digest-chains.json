@@ -1,0 +1,69 @@
+{
+  "round": 264,
+  "baseCommit": "b405c1a076a31a0817a3b4e604f9566cea0a5d76",
+  "scope": "Declared signature reference digest comparison now supports structurally resolved Relative base chains: validates missing/self/cyclic/too-deep references before reading digest bytes, compares each signature's References independently (explicit SHA256/SHA-256/SM3, 32-byte values, canonical absolute FileRefs), reports per-result ChainDepth/Relative and report SignatureCount/Roots/MaxChainDepth, remains always NOT_VERIFIED and never reads SignedValue or certificate/key parts. No signature verification.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": ["ofdrw-sign declared References/Signature Relative model"],
+    "basis": "Unauthenticated raw package reference digest comparison only; no cryptographic verification, certificate/trust/timestamp processing, payload content read, signing or network.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python XML/SHA256 recomputation and published CLI outcomes; no second AI review",
+    "files": {
+      "src/Ofdrw.Tool/ReferenceDigestComparer.cs": "3cc0c50f7c574fb3e085e37a36c226bc7a915e60a213f087c697a43cfebeca49",
+      "tests/Ofdrw.Tests/SignatureDigestChainTests.cs": "dfccee1eb9f2e1c51ca84361e3d08e1e4eaea96bcbe5f342f15fe99b4b776a49",
+      "scripts/acceptance_signature_digest_chains.py": "54afd8968e89bee60d2dcb3f4c6ba7591d45985c1c9139a9e0a5a3c9dd4bf54f",
+      "docs/SIGNATURE-DIGEST-CHAINS.md": "d066320f548b566562eb867570f760fbac78e384ac9897697f94d439872adb91"
+    },
+    "checks": [
+      "CompareDeclaredSignatureReferences validates Relative chains (missing/self/cycle/depth) before any digest part reads and then compares every declared References entry per signature.",
+      "Results/report carry ChainDepth, Relative, SignatureCount, Roots and MaxChainDepth; CryptographicSignatureStatus remains NOT_VERIFIED and Scope remains UNAUTHENTICATED.",
+      "Opaque SignedValue/certificate-key target refusal, canonical FileRef/32-byte/method/budget rules and the external unsigned-manifest path are unchanged.",
+      "Mismatch keeps per-signature match flags and exit2 semantics; chain structural refusal exits nonzero without partial success."
+    ]
+  },
+  "supersededAssertions": [
+    {"test": "ReferenceDigestComparer.CompareDeclaredSignatureReferences", "old": "any Relative declaration was refused as unsupported", "new": "resolved Relative chains are validated and compared per signature", "reason": "round264 bounded chain support while keeping NOT_VERIFIED and opaque-payload refusals"}
+  ],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/SignatureDigestChainTests.cs", "cases": 6, "failures": 0},
+    "fullSuite": {"tests": 1877, "failures": 0, "time": "55.605567", "resultXmlSha256": "dc68eb9ae539526e820d99795137edb5af90790d3f37d49de19165f35243e33f", "logSha256": "c63e6506c43877d8d3d44832f12f10d977824147b6dda658387179631f00e33c"}
+  },
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "digestAcceptance": {
+    "passed": true,
+    "reportSha256": "1c03e71ec04f5e28412cdbe450e77b48d3d4c306f108fb06539cb08bf39eba40",
+    "checks": "Independent Python parses the s1<-s2 Relative chain and recomputes SHA256 over each declared payload, confirming the committed XML digests; published compare-signature-reference-digests reports 2 signatures/1 root/depth1/NOT_VERIFIED with per-result ChainDepth 0/1 and Relative s1 on the second; mismatch sample exits2 with AllListedDigestsMatch=false; broken Relative exits1; no certificate/key parts and no verdict phrases",
+    "script": "scripts/acceptance_signature_digest_chains.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "5c3b627006271af2690040bd8618f8ea0d472f3048394da4555a5d3846e53f8b", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}},
+  "samples": {
+    "directory": "samples/documents/signature-digest-chains",
+    "deterministic": true,
+    "files": {
+      "source.ofd": "bf2762b15cfcb456e97f8689d2b576b5e486c2af512b85ec3ccf5e6906009782",
+      "mismatch.ofd": "b6e40b7719b8e0e1a1801695702929de7d188ba6ed0975388fa14b884d883c51",
+      "broken-relative.ofd": "84058117d519a0ff2d84fe2f4dcdfed5a38cdb417fe27b2a2c733faf20202355",
+      "report.json": "01a3602164eb463ded7148f9512d18a5ce04b9258b686c882e00cef7a4eeed2f"
+    }
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "inventory": "Status counts unchanged; signature handling remains Partial because actual verification/certificate/trust/timestamp/payload/signing remain unsupported",
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/SIGNATURE-DIGEST-CHAINS.md", "samples/documents/signature-digest-chains/README.md", "scripts/verify_handoff.py"],
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "Digest comparison is unauthenticated; matching digests do not prove signature authenticity, protected coverage, certificate validity, timestamp or signer identity",
+    "SignedValue content and certificate/key parts are never opened; only declared package payload parts are hashed",
+    "Relative chains are structural only; a resolvable base signature is not verified or trusted",
+    "No signing and no network access; mismatch or malformed declarations refuse or report false without repair",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used deterministic committed bytes, Python ZIP/XML/SHA256 checks and published CLI outcomes; not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}
