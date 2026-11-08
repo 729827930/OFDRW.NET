@@ -1,0 +1,60 @@
+{
+  "Scope": "Structural signature declaration diagnostics only; no SignedValue payload, digest, signature, seal, timestamp, certificate, trust or signer verdict.",
+  "CryptographicSignatureStatus": "NOT_VERIFIED",
+  "DocumentNumber": 1,
+  "StructuralChecksCompleted": true,
+  "Signatures": 3,
+  "Roots": 1,
+  "MaxChainDepth": 2,
+  "Nodes": [
+    {
+      "Id": "s1",
+      "Type": "Sign",
+      "Relative": null,
+      "BaseId": null,
+      "ChainDepth": 0,
+      "DescriptionPart": "Signs/Descriptions/s1.xml",
+      "SignedValuePart": "Signs/Values/s1.bin",
+      "SignedValueDeclaredBytes": 23,
+      "ProviderName": "TEST ONLY",
+      "SignatureMethod": "SM3",
+      "SignatureDateTime": "2026-11-08T10:00:00Z",
+      "CheckMethod": "SM3",
+      "ReferenceCount": 1,
+      "HasOpaqueSignedInfoFields": false
+    },
+    {
+      "Id": "s2",
+      "Type": "Sign",
+      "Relative": "s1",
+      "BaseId": "s1",
+      "ChainDepth": 1,
+      "DescriptionPart": "Signs/Descriptions/s2.xml",
+      "SignedValuePart": "Signs/Values/s2.bin",
+      "SignedValueDeclaredBytes": 23,
+      "ProviderName": "TEST ONLY",
+      "SignatureMethod": "SM3",
+      "SignatureDateTime": "2026-11-08T10:00:00Z",
+      "CheckMethod": "SM3",
+      "ReferenceCount": 1,
+      "HasOpaqueSignedInfoFields": false
+    },
+    {
+      "Id": "s3",
+      "Type": "Seal",
+      "Relative": "s2",
+      "BaseId": "s2",
+      "ChainDepth": 2,
+      "DescriptionPart": "Signs/Descriptions/s3.xml",
+      "SignedValuePart": "Signs/Values/s3.bin",
+      "SignedValueDeclaredBytes": 23,
+      "ProviderName": "TEST ONLY",
+      "SignatureMethod": "SM3",
+      "SignatureDateTime": "2026-11-08T10:00:00Z",
+      "CheckMethod": "SM3",
+      "ReferenceCount": 1,
+      "HasOpaqueSignedInfoFields": false
+    }
+  ],
+  "Issues": []
+}

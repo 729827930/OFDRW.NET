@@ -43,7 +43,7 @@ try
     if(args.Length>0&&args[0] is "convert-text"or"export-text")return PlainTextCommands.Run(args);
     if(args.Length>0&&args[0] is "inspect-custom-tags"or"edit-custom-tags"or"extract-custom-tag")return CustomTagCommands.Run(args);
     if(args.Length>0&&args[0]=="map-text")return TextMapCommands.Run(args);
-    if(args.Length>0&&args[0] is "inspect-signatures"or"compare-reference-digests"or"compare-signature-reference-digests")return SignatureReferenceCommands.Run(args);
+    if(args.Length>0&&args[0] is "inspect-signatures"or"inspect-signature-chains"or"compare-reference-digests"or"compare-signature-reference-digests")return SignatureReferenceCommands.Run(args);
     if(args.Length>0&&args[0] is "inspect-view"or"edit-view")return ViewPreferenceCommands.Run(args);
     if(args.Length>0&&args[0] is "inspect-permissions"or"edit-permissions")return PermissionCommands.Run(args);
     if(args.Length>0&&args[0] is "font-collection-info"or"font-extract-face"or"inspect-fonts"or"inspect-font-aliases")return FontCollectionCommands.Run(args);
