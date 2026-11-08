@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Ofdrw.Font;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
@@ -33,10 +34,16 @@ public static class OfdFontSubsetter
             var ids=usage.UsedGlyphIds;
             if(ids.Count==0){skipped++;changed.Add(new(usage.FontDataPath,0,0,0,false));continue;}
             if(usage.IsCff)throw new NotSupportedException("Referenced CFF fonts cannot be subset by the TrueType-only writer: "+usage.FontDataPath);
-            var originalData=reader.ReadPart(usage.FontDataPath);
-            var result=TtfSubsetter.Subset(originalData,ids,limits.Ttf,limits.TtfOptions);
+            var originalData=reader.ReadPart(usage.FontDataPath);var subsetSource=originalData;
+            if(originalData.Length>=4&&BinaryPrimitives.ReadUInt32BigEndian(originalData)==0x74746366)
+            {
+                if(usage.FaceIndex is not int faceIndex)throw new NotSupportedException("Collection font usage has no resolved face index: "+usage.FontDataPath);
+                var collection=SfntFontCollection.Load(originalData);if(faceIndex<0||faceIndex>=collection.Count)throw new InvalidDataException("Resolved collection face index is outside the collection.");
+                subsetSource=collection.ExtractFace(faceIndex);
+            }
+            var result=TtfSubsetter.Subset(subsetSource,ids,limits.Ttf,limits.TtfOptions);
             original+=originalData.Length;
-            if(result.NewBytes>=originalData.Length){skipped++;subsetBytes+=originalData.Length;changed.Add(new(usage.FontDataPath,originalData.Length,originalData.Length,ids.Count,false));continue;}
+            if(result.NewBytes>=subsetSource.Length){skipped++;subsetBytes+=originalData.Length;changed.Add(new(usage.FontDataPath,originalData.Length,originalData.Length,ids.Count,false));continue;}
             replacements.Add(usage.FontDataPath,result.FontBytes);replaced++;subsetBytes+=result.NewBytes;
             changed.Add(new(usage.FontDataPath,originalData.Length,result.NewBytes,ids.Count,true));
         }

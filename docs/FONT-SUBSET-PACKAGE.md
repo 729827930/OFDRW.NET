@@ -50,3 +50,9 @@ OfdFontSubsetResult OfdFontSubsetter.Build(OfdReader reader, int documentIndex =
 - 保留字形为复合字形时，从 used 出发递归保留其组件（深度≤8、组件总数≤100,000、循环/越界组件拒绝），并对闭合集合统一做清除/重编号。
 - 重编号时改写复合字形内的组件 glyphIndex 为新 ID（保留 flags/参数/缩放字节），未重编号时组件 ID 不变；未引用复合字形仍可清空。
 - 新增合成 fixture `tests/Ofdrw.Tests/Fixtures/TrueTypeComposite/composite.ttf`（自有生成，非第三方字体）与包样例 `original-composite.ofd`/`subset-composite.ofd`；独立 FontTools 校验组件引用改为紧凑 base 字形，文本/240×160 PNG 与原始一致。
+
+## 275 追加：集合字体 face 提取与子集
+
+- 当被引用字体载荷为 TTC/OTC（`ttcf`）时，先用既有 `SfntFontCollection` 解析并 `ExtractFace(FaceIndex)` 得到独立 sfnt，再走 `TtfSubsetter`；包内将该部件替换为子集后的独立字体（资源声明/路径/ID 不变）。
+- 报告中的集合字体必须已有解析出的 face index，否则拒绝；CFF 集合解包后仍由 TrueType writer 拒绝；未匹配 face/损坏/超限显式拒绝。
+- 新增自有合成 `tests/Ofdrw.Tests/Fixtures/TrueTypeCollection/collection.ttc` 与 `original-collection.ofd`/`subset-collection.ofd`；独立验收：外层字体从 TTC（880 字节）变为独立 compact sfnt（772 字节、glyph 3），文本/240×160 PNG 与原始一致。

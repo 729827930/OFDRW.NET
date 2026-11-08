@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -215,6 +216,42 @@ try:
         if cg2.testzip() is not None or any(cg2.read(n) != cs3.read(n) for n in cg2.namelist()):
             raise AssertionError("CLI compact composite output differs from committed sample")
     report["composite"] = {"fontBytes": len(comp_font), "glyphCount": 3, "component": base_name}
+
+    # Collection face variant: payload starts as TTC, package rewrite replaces it with a standalone subset sfnt.
+    coll_original = samples / "original-collection.ofd"
+    coll_subset = samples / "subset-collection.ofd"
+    with zipfile.ZipFile(coll_original) as co2, zipfile.ZipFile(coll_subset) as cs4:
+        if co2.testzip() is not None or cs4.testzip() is not None:
+            raise AssertionError("Collection ZIP CRC failure")
+        coll_changed = [n for n in co2.namelist() if co2.read(n) != cs4.read(n)]
+        coll_font_parts = [n for n in coll_changed if n.lower().endswith((".ttf", ".otf", ".ttc"))]
+        if len(coll_font_parts) != 1 or len(coll_changed) != 1:
+            raise AssertionError("Collection package changed unexpected parts")
+        coll_original_font = co2.read(coll_font_parts[0])
+        coll_font = cs4.read(coll_font_parts[0])
+    if struct.unpack(">I", coll_original_font[:4])[0] != 0x74746366:
+        raise AssertionError("Committed collection source is not a TTC payload")
+    if struct.unpack(">I", coll_font[:4])[0] not in (0x00010000, 0x74727565):
+        raise AssertionError("Collection subset payload is not a standalone TrueType sfnt")
+    coll_after = TTFont(__import__("io").BytesIO(coll_font), lazy=False)
+    if coll_after["maxp"].numGlyphs != 3:
+        raise AssertionError("Collection subset glyph count is not 3")
+    coll_after.close()
+    run([executable, "export-text", coll_original, clean / "collection-original.txt"])
+    run([executable, "export-text", coll_subset, clean / "collection.txt"])
+    if (clean / "collection.txt").read_bytes() != (clean / "collection-original.txt").read_bytes():
+        raise AssertionError("Collection exported text changed")
+    run([executable, "render", coll_original, 1, 240, 160, clean / "collection-original.png"])
+    run([executable, "render", coll_subset, 1, 240, 160, clean / "collection.png"])
+    with Image.open(clean / "collection-original.png") as coi, Image.open(clean / "collection.png") as ci:
+        if coi.tobytes() != ci.tobytes():
+            raise AssertionError("Collection rendered pixels changed")
+    coll_generated = clean / "collection-generated.ofd"
+    run([executable, "subset-fonts", coll_original, coll_generated, "--compact-glyphs"])
+    with zipfile.ZipFile(coll_generated) as cg3, zipfile.ZipFile(coll_subset) as cs5:
+        if cg3.testzip() is not None or any(cg3.read(n) != cs5.read(n) for n in cg3.namelist()):
+            raise AssertionError("CLI collection compact output differs from committed sample")
+    report["collection"] = {"originalBytes": len(coll_original_font), "subsetBytes": len(coll_font), "glyphCount": 3}
 
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
