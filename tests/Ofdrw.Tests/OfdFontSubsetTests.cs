@@ -22,6 +22,7 @@ internal static class OfdFontSubsetTests
         ("Unsupported fonts can be skipped explicitly while supported ones subset",MixedUnsupported),
         ("CFF package culls unused glyphs with unchanged page output",CffPackage),
         ("CFF collection face is extracted and culled in the package",CffCollectionPackage),
+        ("Non-CID CFF package culls unused glyphs",NonCidCffPackage),
         ("Font subset package samples are deterministic",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -146,6 +147,13 @@ internal static class OfdFontSubsetTests
         Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
         var replaced=after.ReadPart(result.Parts[0].PartPath);Eq(0x4f54544fu,System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(replaced));
     }
+    static void NonCidCffPackage()
+    {
+        var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));
+        using var reader=Open(Package(bytes,"AB"));var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);
+        using var after=Open(result.Package);Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        Yes(PageRasterizer.Render(reader,1,240,160).SequenceEqual(PageRasterizer.Render(after,1,240,160)));
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -160,6 +168,8 @@ internal static class OfdFontSubsetTests
         var compact=OfdFontSubsetter.Build(reader,limits:new(TtfOptions:new(RenumberGlyphs:true)));
         compact.Package.Write(Path.Combine(folder,"subset-compact.ofd"),true);
         File.WriteAllText(Path.Combine(folder,"report-compact.json"),JsonSerializer.Serialize(new{compact.DocumentIndex,compact.ReplacedFonts,compact.SkippedFonts,compact.OriginalFontBytes,compact.SubsetFontBytes,compact.Parts},new JsonSerializerOptions{WriteIndented=true}));
+        var nonCidCff=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var nonCidPackage=Package(nonCidCff,"AB");nonCidPackage.Write(Path.Combine(folder,"original-cff-noncid.ofd"),true);
+        using(var nonCidReader=Open(nonCidPackage)){var nonCidResult=OfdFontSubsetter.Build(nonCidReader);nonCidResult.Package.Write(Path.Combine(folder,"subset-cff-noncid.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-cff-noncid.json"),JsonSerializer.Serialize(new{nonCidResult.DocumentIndex,nonCidResult.ReplacedFonts,nonCidResult.SkippedFonts,nonCidResult.OriginalFontBytes,nonCidResult.SubsetFontBytes,nonCidResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var cffCollectionPackage=CffCollectionPackageBuilder();cffCollectionPackage.Write(Path.Combine(folder,"original-cff-collection.ofd"),true);
         using(var cffCollectionReader=Open(cffCollectionPackage)){var cffCollectionResult=OfdFontSubsetter.Build(cffCollectionReader);cffCollectionResult.Package.Write(Path.Combine(folder,"subset-cff-collection.ofd"),true);File.WriteAllText(Path.Combine(folder,"report-cff-collection.json"),JsonSerializer.Serialize(new{cffCollectionResult.DocumentIndex,cffCollectionResult.ReplacedFonts,cffCollectionResult.SkippedFonts,cffCollectionResult.OriginalFontBytes,cffCollectionResult.SubsetFontBytes,cffCollectionResult.Parts},new JsonSerializerOptions{WriteIndented=true}));}
         var cffPackage=Package(Cff(),"AB");cffPackage.Write(Path.Combine(folder,"original-cff.ofd"),true);

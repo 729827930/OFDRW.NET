@@ -8,6 +8,7 @@ internal static class CffSubsetterTests
         ("CFF charstrings cull unused glyphs at unchanged length",Basic),
         ("CFF refusals reject collections raw fonts and out-of-range glyphs",Refusals),
         ("CFF collection face extraction feeds the cull writer",CollectionFace),
+        ("Non-CID CFF culling preserves glyph IDs and length",NonCid),
         ("CFF subset samples are deterministic",Samples)
     ];
     static byte[] Cff()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));
@@ -42,6 +43,12 @@ internal static class CffSubsetterTests
         var collection=SfntFontCollection.Load(otc);Yes(collection.Count>=1);var face=collection.ExtractFace(0);
         var font=SfntFont.Load(face);var used=new List<ushort>{0};for(var cp=32;cp<127;cp++){var g=font.GetGlyphId(cp);if(g!=0)used.Add(g);}
         var result=CffSubsetter.Cull(face,used);Eq(true,result.Changed);Eq(face.Length,result.NewBytes);SfntFont.Load(result.FontBytes);
+    }
+    static void NonCid()
+    {
+        var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var font=SfntFont.Load(bytes);
+        var a=font.GetGlyphId('A');var b=font.GetGlyphId('B');Yes(a!=0&&b!=0);var result=CffSubsetter.Cull(bytes,new ushort[]{0,a,b});
+        Eq(true,result.Changed);Eq(bytes.Length,result.NewBytes);Eq(4,result.GlyphCount);Eq(3,result.KeptGlyphs);var subset=SfntFont.Load(result.FontBytes);Eq(4,subset.GlyphCount);Eq(font.GetGlyphMetrics(a),subset.GetGlyphMetrics(a));
     }
     static void Samples()
     {

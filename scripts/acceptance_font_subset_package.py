@@ -369,6 +369,46 @@ try:
             raise AssertionError("CLI CFF collection output differs from committed sample")
     report["cffCollection"] = {"originalBytes": len(ccff_original_font), "subsetBytes": len(ccff_font)}
 
+    # Non-CID CFF same-length cull (synthetic fixture) plus CLI equality.
+    nc_original = samples / "original-cff-noncid.ofd"
+    nc_subset = samples / "subset-cff-noncid.ofd"
+    with zipfile.ZipFile(nc_original) as nco, zipfile.ZipFile(nc_subset) as ncs:
+        if nco.testzip() is not None or ncs.testzip() is not None:
+            raise AssertionError("Non-CID CFF ZIP CRC failure")
+        nc_changed = [n for n in nco.namelist() if nco.read(n) != ncs.read(n)]
+        nc_parts = [n for n in nc_changed if n.lower().endswith((".otf", ".ttf"))]
+        if len(nc_parts) != 1 or len(nc_changed) != 1:
+            raise AssertionError("Non-CID CFF package changed unexpected parts")
+        nc_original_font = nco.read(nc_parts[0]); nc_font = ncs.read(nc_parts[0])
+    if len(nc_original_font) != len(nc_font):
+        raise AssertionError("Non-CID CFF cull changed payload length")
+    nc_before = TTFont(__import__("io").BytesIO(nc_original_font), lazy=False)
+    nc_after = TTFont(__import__("io").BytesIO(nc_font), lazy=False)
+    nc_cmap = nc_before.getBestCmap()
+    for ch in ("A", "B"):
+        name = nc_cmap[ord(ch)]
+        if nc_before["CFF "].cff[0].CharStrings[name].bytecode != nc_after["CFF "].cff[0].CharStrings[name].bytecode:
+            raise AssertionError(f"Non-CID used charstring changed: {ch}")
+    c_name = nc_cmap[ord("C")]
+    if not nc_after["CFF "].cff[0].CharStrings[c_name].bytecode.startswith(b"\x0e"):
+        raise AssertionError("Non-CID unused charstring was not endchar-padded")
+    nc_before.close(); nc_after.close()
+    run([executable, "export-text", nc_original, clean / "nc-original.txt"])
+    run([executable, "export-text", nc_subset, clean / "nc.txt"])
+    if (clean / "nc.txt").read_bytes() != (clean / "nc-original.txt").read_bytes():
+        raise AssertionError("Non-CID CFF exported text changed")
+    run([executable, "render", nc_original, 1, 240, 160, clean / "nc-original.png"])
+    run([executable, "render", nc_subset, 1, 240, 160, clean / "nc.png"])
+    with Image.open(clean / "nc-original.png") as ncoi, Image.open(clean / "nc.png") as nci:
+        if ncoi.tobytes() != nci.tobytes():
+            raise AssertionError("Non-CID CFF rendered pixels changed")
+    nc_generated = clean / "nc-generated.ofd"
+    run([executable, "subset-fonts", nc_original, nc_generated])
+    with zipfile.ZipFile(nc_generated) as ncg, zipfile.ZipFile(nc_subset) as ncs2:
+        if ncg.testzip() is not None or any(ncg.read(n) != ncs2.read(n) for n in ncg.namelist()):
+            raise AssertionError("CLI non-CID CFF output differs from committed sample")
+    report["cffNonCid"] = {"fontBytes": len(nc_font)}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:
