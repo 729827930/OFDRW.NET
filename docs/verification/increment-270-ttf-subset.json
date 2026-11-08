@@ -1,0 +1,54 @@
+{
+  "round": 270,
+  "baseCommit": "e473317301cd784100786e66741ca4ec024504fd",
+  "scope": "First real TrueType glyph-ID-preserving subset writer: copies all tables except glyf/loca, empties unused glyph outlines, keeps retained outlines byte-exact, preserves glyph order/cmap/hmtx/metrics, rewrites loca/glyf and sfnt checksums. CFF/OTTO, TTC/OTC, malformed bytes, out-of-range used IDs and retained composite glyphs refuse. No OFD package rewrite yet (next round), no cmap/hmtx pruning, no glyph renumbering, no PDF/A font claims.",
+  "upstream": {"commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3", "reviewed": ["TrueType sfnt/glyf/loca/checksum behavior behind Ofdrw.Font font parsing"], "basis": "Real font bytes are written; only the bounded first TrueType subset is claimed.", "javaExecuted": false},
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python sfnt/FontTools validation; no second AI review",
+    "files": {
+      "src/Ofdrw.Font/TtfSubsetter.cs": "3e47abe30fa5b6cd8480bae3be18e2756125226e0b58e90df3bb10fd9db56e82",
+      "tests/Ofdrw.Tests/TtfSubsetterTests.cs": "668489fed77a09ce8333aab73243f6568a95431ac61befb835358151d5bb10d3",
+      "scripts/acceptance_ttf_subset.py": "c8f17162daa51d47cf5c205c4d0e26fda20f23b197161b83aeb879b4e180a89e",
+      "docs/FONT-SUBSET-WRITING.md": "110fdcd79f748c4c853b3c48cfcea0465d1855d3e5ec99c740028b95a11deda3"
+    },
+    "checks": [
+      "Only TrueType-outline sfnt (0x00010000/true) is accepted; CFF/OTTO, TTC/OTC, truncated tables, duplicate tags, non-monotonic or overflowing loca, out-of-range used IDs and short-loca overflow refuse.",
+      "All tables except glyf/loca are copied; glyph order and IDs, cmap and hmtx are unchanged; retained glyphs are copied exactly and unused glyphs become zero-length outlines; glyph0 is always retained.",
+      "Retained composite glyphs (numberOfContours<0) refuse explicitly because component closure is not implemented; unused composites are emptied safely.",
+      "sfnt table checksums and head.checkSumAdjustment are recomputed; short/long loca format is preserved.",
+      "No OFD package is modified in this round; sample is a standalone subset font plus report."
+    ]
+  },
+  "supersededAssertions": [
+    "A first full-suite run overlapped a concurrent forced rebuild and produced invalid mass failures; it was discarded as non-evidence because no code or test assertion changed, and the clean isolated rerun (1893/1893) is recorded below."
+  ],
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/TtfSubsetterTests.cs", "cases": 5, "failures": 0},
+    "fullSuite": {"tests": 1893, "failures": 0, "time": "51.311354", "resultXmlSha256": "a7dcfcc8fd4f036f95e0c36f2df02d4e90a8a5ce63060a43613ff4c924c82672", "logSha256": "16b3b4fbaff1797fc5d7f1c085137a25dcfd41bb7347393ac912db4e2581c787"}
+  },
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "ttfAcceptance": {
+    "passed": true,
+    "reportSha256": "2fea246583cadda7a6e6a370d8f845d04aafcabfcad2cd2f84746f12eb0ddec4",
+    "checks": "Independent Python parses the sfnt directory and verifies every table checksum and the whole-font 0xB1B0AFBA checksum; FontTools loads original+subset, glyphCount 12 unchanged, cmap compiled bytes and hmtx unchanged, used glyphs {0,2,3} have identical contour/coordinate data, unused glyphs {1,4,5,6,7,8,9,10,11} have zero contours/points; 1568→1364 bytes",
+    "script": "scripts/acceptance_ttf_subset.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "dd846c134bb517fd06d754697bc3b3ea2317c08d1efb5b4ad572191b84416bb0", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}, "windowsTested": true},
+  "samples": {"directory": "samples/documents/ttf-subset", "deterministic": true, "subsetTtfSha256": "5d74fc27d156c6b54557b1905243da17e911afa9ea093c72e633a21902e572f2", "reportSha256": "887964d2654ee98ce25b593547755a4d7987964d10190ac526032cd7e942a72b"},
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-WRITING.md", "samples/documents/ttf-subset/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; font handling remains Partial because OFD package rewrite, cmap/hmtx pruning, glyph renumbering, CFF/collection and composite closure remain unsupported.",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "limitations": [
+    "No OFD package rewrite yet: the subset font is generated and verified standalone; applying it to a document is the next increment",
+    "CFF/OTTO, TTC/OTC and retained composite glyphs refuse; component closure, cmap pruning, hmtx pruning, glyph renumbering, hinting/OS2 recalculation and variable-font instancing are not implemented",
+    "Unused glyphs map to empty outlines through the preserved cmap; consumers relying on non-selected cmap subtables could observe empty glyphs (the reader's own mapping path is preserved by tests)",
+    "Not a PDF/A or OFD-A font-compliance conclusion; no Linux-only visual renderers were run",
+    "Independent verification used Python/FontTools; not a second AI review"
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push"
+}

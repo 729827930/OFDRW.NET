@@ -1,0 +1,121 @@
+using System.Buffers.Binary;
+using System.Text;
+
+namespace Ofdrw.Font;
+
+public sealed record TtfSubsetLimits(int MaxInputBytes=32*1024*1024,int MaxGlyphs=65535);
+
+/// <summary>Result of a bounded TrueType outline subset that preserves glyph IDs. Unused glyphs
+/// become empty outlines; glyph order, cmap, hmtx, metrics and all other tables are unchanged.</summary>
+public sealed record TtfSubsetResult(byte[] FontBytes,int GlyphCount,int KeptGlyphs,int RemovedGlyphs,int OriginalBytes,int NewBytes);
+
+/// <summary>First bounded TrueType subset writer: keeps glyph IDs, copies every table except glyf/loca,
+/// empties unused glyph outlines and rewrites directory checksums. Composite glyphs that must be retained
+/// are refused (component closure is not implemented); CFF/collections are refused. This is not a general
+/// font subsetter: cmap pruning, glyph renumbering, hinting rework, OS/2 recalc and PDF/A font rules are out of scope.</summary>
+public static class TtfSubsetter
+{
+    private sealed record Table(string Tag,uint Checksum,int Offset,int Length);
+
+    public static TtfSubsetResult Subset(ReadOnlySpan<byte> font,IEnumerable<ushort> usedGlyphs,TtfSubsetLimits? limits=null)
+    {
+        ArgumentNullException.ThrowIfNull(usedGlyphs);limits??=new();
+        if(limits.MaxInputBytes is <1 or >64*1024*1024||limits.MaxGlyphs is <1 or >65535)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(font.Length<12)throw new InvalidDataException("TrueType font is truncated before the table directory.");
+        if(font.Length>limits.MaxInputBytes)throw new InvalidDataException("TrueType subset input byte limit exceeded.");
+        var version=BinaryPrimitives.ReadUInt32BigEndian(font);
+        if(version==0x74746366)throw new NotSupportedException("TrueType collections are unsupported by this subset writer.");
+        if(version!=0x00010000&&version!=0x74727565)throw new NotSupportedException("Only TrueType-outline sfnt fonts are supported; CFF/OTTO and other signatures refuse.");
+        var numTables=BinaryPrimitives.ReadUInt16BigEndian(font[4..]);
+        if(numTables is <1 or >512)throw new InvalidDataException("TrueType table count is outside1..512.");
+        if(12+16*numTables>font.Length)throw new InvalidDataException("TrueType table directory exceeds the font bytes.");
+        var tables=new Dictionary<string,Table>(StringComparer.Ordinal);
+        for(var i=0;i<numTables;i++)
+        {
+            var at=12+16*i;var tag=Encoding.ASCII.GetString(font.Slice(at,4));
+            if(tag.Any(c=>c is < ' ' or > '~'))throw new InvalidDataException("TrueType table tag is not printable ASCII.");
+            var checksum=BinaryPrimitives.ReadUInt32BigEndian(font[(at+4)..]);var offset=(int)BinaryPrimitives.ReadUInt32BigEndian(font[(at+8)..]);var length=(int)BinaryPrimitives.ReadUInt32BigEndian(font[(at+12)..]);
+            if(offset<0||length<0||(long)offset+length>font.Length)throw new InvalidDataException("TrueType table extent exceeds the font bytes.");
+            if(!tables.TryAdd(tag,new(tag,checksum,offset,length)))throw new InvalidDataException("Duplicate TrueType table tag.");
+        }
+        foreach(var required in new[]{"glyf","loca","head","maxp","hmtx","cmap"})if(!tables.ContainsKey(required))throw new NotSupportedException("TrueType subset requires the glyf/loca/head/maxp/hmtx/cmap tables.");
+        var head=tables["head"];if(head.Length<54)throw new InvalidDataException("TrueType head table is too short.");
+        var locaFormat=BinaryPrimitives.ReadInt16BigEndian(font[(head.Offset+50)..]);
+        if(locaFormat is not(0 or 1))throw new InvalidDataException("TrueType head.indexToLocFormat must be0 or1.");
+        var maxp=tables["maxp"];if(maxp.Length<6)throw new InvalidDataException("TrueType maxp table is too short.");
+        var glyphCount=BinaryPrimitives.ReadUInt16BigEndian(font[(maxp.Offset+4)..]);
+        if(glyphCount<1||glyphCount>limits.MaxGlyphs)throw new InvalidDataException("TrueType glyph count is outside bounded subset limits.");
+        var locaEntry=locaFormat==0?2:4;var loca=tables["loca"];if(loca.Length<(glyphCount+1)*locaEntry)throw new InvalidDataException("TrueType loca table is shorter than the glyph count requires.");
+        var glyf=tables["glyf"];var offsets=new int[glyphCount+1];
+        for(var i=0;i<=glyphCount;i++)
+        {
+            var at=loca.Offset+i*locaEntry;long value=locaFormat==0?BinaryPrimitives.ReadUInt16BigEndian(font[at..])*2L:BinaryPrimitives.ReadUInt32BigEndian(font[at..]);
+            if(value<0||value>glyf.Length)throw new InvalidDataException("TrueType loca offset exceeds the glyf table.");
+            offsets[i]=(int)value;
+            if(i>0&&offsets[i]<offsets[i-1])throw new InvalidDataException("TrueType loca offsets are not monotonic.");
+        }
+        var used=new HashSet<ushort>();foreach(var glyph in usedGlyphs){if(glyph>=glyphCount)throw new InvalidDataException("Used glyph ID is outside the font glyph count.");used.Add(glyph);}
+        if(used.Count>glyphCount)throw new InvalidDataException("Used glyph set exceeds the glyph count.");
+        var keep=new bool[glyphCount];keep[0]=true;foreach(var glyph in used)keep[glyph]=true;
+        for(var i=0;i<glyphCount;i++)
+        {
+            var length=offsets[i+1]-offsets[i];if(!keep[i]||length==0)continue;
+            if(length<10)throw new InvalidDataException("Retained TrueType glyph data is shorter than its header.");
+            var contours=BinaryPrimitives.ReadInt16BigEndian(font[(glyf.Offset+offsets[i])..]);
+            if(contours<0)throw new NotSupportedException("Retained composite TrueType glyphs are unsupported; component closure is not implemented.");
+        }
+        // Rebuild glyf in glyph-ID order, padding each retained outline to a 4-byte boundary.
+        using var rebuiltGlyf=new MemoryStream();
+        var newOffsets=new int[glyphCount+1];
+        for(var i=0;i<glyphCount;i++)
+        {
+            newOffsets[i]=checked((int)rebuiltGlyf.Length);
+            var length=offsets[i+1]-offsets[i];
+            if(!keep[i]||length==0)continue;
+            rebuiltGlyf.Write(font.Slice(glyf.Offset+offsets[i],length));
+            while((rebuiltGlyf.Length&3)!=0)rebuiltGlyf.WriteByte(0);
+        }
+        newOffsets[glyphCount]=checked((int)rebuiltGlyf.Length);
+        using var rebuiltLoca=new MemoryStream();var locaBuffer=new byte[4];
+        for(var i=0;i<=glyphCount;i++)
+        {
+            var value=newOffsets[i];
+            if(locaFormat==0){if((value&1)!=0||value/2>ushort.MaxValue)throw new NotSupportedException("Subset glyf offsets do not fit short loca format.");BinaryPrimitives.WriteUInt16BigEndian(locaBuffer,(ushort)(value/2));rebuiltLoca.Write(locaBuffer,0,2);}
+            else{BinaryPrimitives.WriteUInt32BigEndian(locaBuffer,(uint)value);rebuiltLoca.Write(locaBuffer,0,4);}
+        }
+        var glyfData=rebuiltGlyf.ToArray();var locaData=rebuiltLoca.ToArray();
+        var records=new List<(string Tag,byte[] Data)>();
+        foreach(var table in tables.Values)
+        {
+            var data=table.Tag switch{"glyf"=>glyfData,"loca"=>locaData,_=>font.Slice(table.Offset,table.Length).ToArray()};
+            if(table.Tag=="head"){if(data.Length<54)throw new InvalidDataException("TrueType head table is too short.");data[8]=data[9]=data[10]=data[11]=0;}
+            records.Add((table.Tag,data));
+        }
+        var outLength=12+16*records.Count;var offsetsOut=new int[records.Count];var checksums=new uint[records.Count];
+        for(var i=0;i<records.Count;i++)
+        {
+            checksums[i]=Checksum(records[i].Data);offsetsOut[i]=outLength;outLength=checked(outLength+((records[i].Data.Length+3)&~3));
+        }
+        var output=new byte[outLength];BinaryPrimitives.WriteUInt32BigEndian(output,version);BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(4),checked((ushort)records.Count));
+        var power=1;var selector=0;while(power*2<=records.Count){power*=2;selector++;}
+        BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(6),checked((ushort)(power*16)));BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(8),checked((ushort)selector));BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(10),checked((ushort)(records.Count*16-power*16)));
+        var headOffset=-1;
+        for(var i=0;i<records.Count;i++)
+        {
+            var at=12+16*i;Encoding.ASCII.GetBytes(records[i].Tag,output.AsSpan(at,4));BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(at+4),checksums[i]);BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(at+8),checked((uint)offsetsOut[i]));BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(at+12),checked((uint)records[i].Data.Length));
+            records[i].Data.CopyTo(output.AsSpan(offsetsOut[i]));if(records[i].Tag=="head")headOffset=offsetsOut[i];
+        }
+        if(headOffset<0)throw new InvalidDataException("TrueType head table is missing.");
+        var total=Checksum(output);var adjustment=unchecked(0xB1B0AFBAu-total);BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(headOffset+8),adjustment);
+        var kept=keep.Count(v=>v);var removed=glyphCount-kept;
+        return new(output,glyphCount,kept,removed,font.Length,output.Length);
+    }
+
+    private static uint Checksum(ReadOnlySpan<byte> data)
+    {
+        uint sum=0;var i=0;
+        for(;i+4<=data.Length;i+=4)sum=unchecked(sum+BinaryPrimitives.ReadUInt32BigEndian(data[i..]));
+        if(i<data.Length){Span<byte> tail=stackalloc byte[4];data[i..].CopyTo(tail);sum=unchecked(sum+BinaryPrimitives.ReadUInt32BigEndian(tail));}
+        return sum;
+    }
+}
