@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+272验证提交`7f1186a23d0e5450f7491373ab9e9a83f6eb4259`；全套1899/0、6+5项字体子集/cmap专项、publish 27文件两增量一致、独立acceptance（pruned 1364→1188、cmap12→3、A/V映射不变、CLI一致、文本/PNG不变、PDF/覆盖拒绝/源不变）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-272-font-subset-cmap.json) · [追加记录](../verification/increment-272-completion.json)
+
+272新增opt-in cmap裁剪（保留glyph ID，format4/12）：删除未用映射、保留used映射；默认关闭，包重写仍只替换字体载荷。 [边界](../FONT-SUBSET-PACKAGE.md)
 271验证提交`52ada7304cd2ac140aade2b63f98b92e4283bb77`；全套1897/0、4项字体子集包专项、publish 27文件两增量一致、独立`acceptance_font_subset_package.py`（仅字体部件变化/FontTools/export-text/PNG像素/PDF/覆盖拒绝/源不变）与常规acceptance 23项通过；font-subset-package样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-271-font-subset-package.json) · [追加记录](../verification/increment-271-completion.json)
 
 271新增字体子集写回OFD包：仅替换被引用TrueType FontFile载荷、其余部件字节不变；CFF/集合/复合字形/超限拒绝，源与目标不覆盖保护。 [边界](../FONT-SUBSET-PACKAGE.md)
