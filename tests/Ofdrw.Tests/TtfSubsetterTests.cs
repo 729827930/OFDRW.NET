@@ -11,6 +11,7 @@ internal static class TtfSubsetterTests
         ("CFF collections malformed bytes and composite retention refuse",Refusals),
         ("Keeping only glyph zero leaves a loadable bounded font",KeepGlyphZero),
         ("Cmap pruning removes unused mappings while preserving used glyph IDs",CmapPruning),
+        ("Glyph renumbering compacts retained IDs and remaps cmap metrics",Renumbering),
         ("Subset samples are written for independent font verification",Samples)
     ];
     static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
@@ -70,6 +71,15 @@ internal static class TtfSubsetterTests
         var variation=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/VariationCmap/variation.ttf"));
         Refuse(()=>TtfSubsetter.Subset(variation,new ushort[]{0},options:new(PruneCmap:true)));
         Refuse(()=>TtfSubsetter.Subset(bytes,new ushort[]{0},options:new(PruneCmap:true)));
+    }
+    static void Renumbering()
+    {
+        var bytes=Ttf();var font=SfntFont.Load(bytes);var a=font.GetGlyphId('A');var v=font.GetGlyphId('V');var used=new ushort[]{0,a,v};
+        var result=TtfSubsetter.Subset(bytes,used,options:new(RenumberGlyphs:true));Eq(true,result.Renumbered);Eq(12,result.GlyphCount);Eq(3,result.SubsetGlyphCount);
+        var subset=SfntFont.Load(result.FontBytes);Eq(3,subset.GlyphCount);Eq(1,subset.GetGlyphId('A'));Eq(2,subset.GetGlyphId('V'));Eq(0,subset.GetGlyphId('B'));
+        Eq(font.GetGlyphMetrics(a).AdvanceWidth,subset.GetGlyphMetrics(1).AdvanceWidth);Eq(font.GetGlyphMetrics(a).LeftSideBearing,subset.GetGlyphMetrics(1).LeftSideBearing);Eq(font.GetGlyphMetrics(v).AdvanceWidth,subset.GetGlyphMetrics(2).AdvanceWidth);Eq(font.GetGlyphMetrics(v).LeftSideBearing,subset.GetGlyphMetrics(2).LeftSideBearing);
+        Yes(result.NewBytes<TtfSubsetter.Subset(bytes,used).NewBytes);Eq(true,result.FontBytes.SequenceEqual(TtfSubsetter.Subset(bytes,used,options:new(RenumberGlyphs:true)).FontBytes));
+        Refuse(()=>TtfSubsetter.Subset(CompositeGlyphZero(),new ushort[]{0},options:new(RenumberGlyphs:true)));
     }
     static void Samples()
     {

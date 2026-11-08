@@ -38,3 +38,9 @@ OfdFontSubsetResult OfdFontSubsetter.Build(OfdReader reader, int documentIndex =
 - 不支持格式（如 format 14）、损坏表、或其他子表被裁空 → 显式拒绝；默认 `PruneCmap=false` 保持旧行为。
 - `OfdFontSubsetLimits.TtfOptions` 与 CLI `subset-fonts ... --prune-cmap` 接入；仍只替换字体载荷，其他部件逐字节不变。
 - 样例 `subset-pruned.ofd`：1568→1188 字节字体、cmap 条目 12→3；`export-text`/240×160 PNG 与原始一致，used A/V 映射不变，未用 B 映射移除。
+
+## 273 追加：glyph 重编号（紧凑子集，第一阶段）
+
+- `TtfSubsetter.Subset(..., options: new(RenumberGlyphs: true))`：glyph0 保留，used glyph 按原 ID 升序映射到新 ID 1..n-1；重写 glyf/loca（强制 long loca）、hmtx（全部 full metrics）、hhea.numberOfHMetrics、maxp.numGlyphs、cmap format4/12（映射到新 ID）、post v3；其余表复制，重算校验和。
+- 保留的复合字形、cmap format4/12 之外格式、损坏表、会裁空 cmap 的情况显式拒绝；`SubsetGlyphCount`/`Renumbered` 报告结果；默认关闭。
+- CLI `subset-fonts ... --compact-glyphs`；样例 `subset-compact.ofd`：字体 1188→1108 字节、glyphCount 12→3，used A/V 映射到新 ID 1/2，`export-text`/240×160 PNG 与原始一致，CLI 输出与样例一致。

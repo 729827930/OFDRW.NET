@@ -147,6 +147,38 @@ try:
             raise AssertionError("CLI --prune-cmap output differs from committed pruned sample")
     report["pruned"] = {"fontBytes": len(pruned_font), "cmapEntries": [len(before_cmap), len(after_cmap)]}
 
+    # Compact-glyph variant: retained glyphs renumbered, numGlyphs shrinks, used text/pixels stay equal.
+    compact_path = samples / "subset-compact.ofd"
+    with zipfile.ZipFile(compact_path) as cp, zipfile.ZipFile(original) as og2:
+        if cp.testzip() is not None:
+            raise AssertionError("Compact OFD ZIP CRC failure")
+        compact_changed = [n for n in cp.namelist() if cp.read(n) != og2.read(n)]
+        if compact_changed != [font_part]:
+            raise AssertionError(f"Compact package changed unexpected parts: {compact_changed}")
+        compact_font = cp.read(font_part)
+    if len(compact_font) >= len(pruned_font):
+        raise AssertionError("Renumbered font is not smaller than the pruned subset")
+    compact_after = TTFont(__import__("io").BytesIO(compact_font), lazy=False)
+    if compact_after["maxp"].numGlyphs != 3:
+        raise AssertionError("Renumbered font glyph count is not 3")
+    compact_cmap = compact_after.getBestCmap()
+    if compact_after.getGlyphID(compact_cmap[ord("A")]) != 1 or compact_after.getGlyphID(compact_cmap[ord("V")]) != 2:
+        raise AssertionError("Renumbered cmap does not map A/V to compact IDs")
+    compact_after.close()
+    run([executable, "export-text", compact_path, clean / "compact.txt"])
+    if (clean / "compact.txt").read_bytes() != (clean / "original.txt").read_bytes():
+        raise AssertionError("Compact exported text changed")
+    run([executable, "render", compact_path, 1, 240, 160, clean / "compact.png"])
+    with Image.open(clean / "compact.png") as compact_img:
+        if compact_img.tobytes() != a_img.tobytes():
+            raise AssertionError("Compact rendered pixels changed")
+    compact_generated = clean / "compact-generated.ofd"
+    run([executable, "subset-fonts", original, compact_generated, "--compact-glyphs"])
+    with zipfile.ZipFile(compact_generated) as cg, zipfile.ZipFile(compact_path) as cs:
+        if cg.testzip() is not None or any(cg.read(n) != cs.read(n) for n in cg.namelist()):
+            raise AssertionError("CLI --compact-glyphs output differs from committed compact sample")
+    report["compact"] = {"fontBytes": len(compact_font), "glyphCount": 3}
+
     generated = clean / "generated.ofd"
     run([executable, "subset-fonts", original, generated])
     with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:

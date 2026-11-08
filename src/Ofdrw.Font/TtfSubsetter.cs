@@ -4,11 +4,15 @@ using System.Text;
 namespace Ofdrw.Font;
 
 public sealed record TtfSubsetLimits(int MaxInputBytes=32*1024*1024,int MaxGlyphs=65535);
-public sealed record TtfSubsetOptions(bool PruneCmap=false);
+public sealed record TtfSubsetOptions(bool PruneCmap=false,bool RenumberGlyphs=false);
 
 /// <summary>Result of a bounded TrueType outline subset that preserves glyph IDs. Unused glyphs
 /// become empty outlines; glyph order, cmap, hmtx, metrics and all other tables are unchanged.</summary>
-public sealed record TtfSubsetResult(byte[] FontBytes,int GlyphCount,int KeptGlyphs,int RemovedGlyphs,int OriginalBytes,int NewBytes);
+public sealed record TtfSubsetResult(byte[] FontBytes,int GlyphCount,int KeptGlyphs,int RemovedGlyphs,int OriginalBytes,int NewBytes)
+{
+    public int SubsetGlyphCount {get;init;}
+    public bool Renumbered {get;init;}
+}
 
 /// <summary>First bounded TrueType subset writer: keeps glyph IDs, copies every table except glyf/loca,
 /// empties unused glyph outlines and rewrites directory checksums. Composite glyphs that must be retained
@@ -65,30 +69,36 @@ public static class TtfSubsetter
             var contours=BinaryPrimitives.ReadInt16BigEndian(font[(glyf.Offset+offsets[i])..]);
             if(contours<0)throw new NotSupportedException("Retained composite TrueType glyphs are unsupported; component closure is not implemented.");
         }
-        // Rebuild glyf in glyph-ID order, padding each retained outline to a 4-byte boundary.
-        using var rebuiltGlyf=new MemoryStream();
-        var newOffsets=new int[glyphCount+1];
-        for(var i=0;i<glyphCount;i++)
+        var records=new List<(string Tag,byte[] Data)>();var extra=new Dictionary<string,byte[]>(StringComparer.Ordinal);var outputGlyphCount=(int)glyphCount;
+        if(options.RenumberGlyphs)
         {
-            newOffsets[i]=checked((int)rebuiltGlyf.Length);
-            var length=offsets[i+1]-offsets[i];
-            if(!keep[i]||length==0)continue;
-            rebuiltGlyf.Write(font.Slice(glyf.Offset+offsets[i],length));
-            while((rebuiltGlyf.Length&3)!=0)rebuiltGlyf.WriteByte(0);
+            var newToOld=new List<ushort>{0};newToOld.AddRange(used.Where(g=>g!=0).Order());var oldToNew=new Dictionary<ushort,ushort>();for(var i=0;i<newToOld.Count;i++)oldToNew[newToOld[i]]=(ushort)i;
+            outputGlyphCount=newToOld.Count;
+            using var glyfOut=new MemoryStream();var outOffsets=new int[outputGlyphCount+1];var glyphBuffer=new byte[4];
+            for(var i=0;i<outputGlyphCount;i++){outOffsets[i]=checked((int)glyfOut.Length);var old=newToOld[i];var length=offsets[old+1]-offsets[old];if(length==0)continue;glyfOut.Write(font.Slice(glyf.Offset+offsets[old],length));while((glyfOut.Length&3)!=0)glyfOut.WriteByte(0);}
+            outOffsets[outputGlyphCount]=checked((int)glyfOut.Length);
+            using var locaOut=new MemoryStream();foreach(var value in outOffsets){BinaryPrimitives.WriteUInt32BigEndian(glyphBuffer,(uint)value);locaOut.Write(glyphBuffer,0,4);}
+            var maxpData=font.Slice(maxp.Offset,maxp.Length).ToArray();BinaryPrimitives.WriteUInt16BigEndian(maxpData.AsSpan(4),checked((ushort)outputGlyphCount));
+            var hhea=tables["hhea"];if(hhea.Length<36)throw new InvalidDataException("TrueType hhea table is too short.");var longMetrics=BinaryPrimitives.ReadUInt16BigEndian(font[(hhea.Offset+34)..]);var hmtx=tables["hmtx"];if(longMetrics<1||longMetrics>glyphCount||hmtx.Length<4*longMetrics+2*(glyphCount-longMetrics))throw new InvalidDataException("TrueType hmtx metrics are invalid.");
+            var hmtxData=new byte[4*outputGlyphCount];for(var i=0;i<outputGlyphCount;i++){var old=newToOld[i];ushort advance;short lsb;if(old<longMetrics){advance=BinaryPrimitives.ReadUInt16BigEndian(font[(hmtx.Offset+4*old)..]);lsb=BinaryPrimitives.ReadInt16BigEndian(font[(hmtx.Offset+4*old+2)..]);}else{advance=BinaryPrimitives.ReadUInt16BigEndian(font[(hmtx.Offset+4*(longMetrics-1))..]);lsb=BinaryPrimitives.ReadInt16BigEndian(font[(hmtx.Offset+4*longMetrics+2*(old-longMetrics))..]);}BinaryPrimitives.WriteUInt16BigEndian(hmtxData.AsSpan(4*i),advance);BinaryPrimitives.WriteInt16BigEndian(hmtxData.AsSpan(4*i+2),lsb);}
+            var hheaData=font.Slice(hhea.Offset,hhea.Length).ToArray();BinaryPrimitives.WriteUInt16BigEndian(hheaData.AsSpan(34),checked((ushort)outputGlyphCount));
+            var post=tables["post"];var postData=new byte[32];if(post.Length>=32)font.Slice(post.Offset+4,28).CopyTo(postData.AsSpan(4));BinaryPrimitives.WriteUInt32BigEndian(postData,0x00030000u);
+            extra["glyf"]=glyfOut.ToArray();extra["loca"]=locaOut.ToArray();extra["maxp"]=maxpData;extra["hmtx"]=hmtxData;extra["hhea"]=hheaData;extra["post"]=postData;extra["cmap"]=RemapCmap(font,tables["cmap"],oldToNew);
+            var headData=font.Slice(head.Offset,head.Length).ToArray();BinaryPrimitives.WriteInt16BigEndian(headData.AsSpan(50),1);extra["head"]=headData;
         }
-        newOffsets[glyphCount]=checked((int)rebuiltGlyf.Length);
-        using var rebuiltLoca=new MemoryStream();var locaBuffer=new byte[4];
-        for(var i=0;i<=glyphCount;i++)
+        else
         {
-            var value=newOffsets[i];
-            if(locaFormat==0){if((value&1)!=0||value/2>ushort.MaxValue)throw new NotSupportedException("Subset glyf offsets do not fit short loca format.");BinaryPrimitives.WriteUInt16BigEndian(locaBuffer,(ushort)(value/2));rebuiltLoca.Write(locaBuffer,0,2);}
-            else{BinaryPrimitives.WriteUInt32BigEndian(locaBuffer,(uint)value);rebuiltLoca.Write(locaBuffer,0,4);}
+            using var rebuiltGlyf=new MemoryStream();var newOffsets=new int[glyphCount+1];
+            for(var i=0;i<glyphCount;i++){newOffsets[i]=checked((int)rebuiltGlyf.Length);var length=offsets[i+1]-offsets[i];if(!keep[i]||length==0)continue;rebuiltGlyf.Write(font.Slice(glyf.Offset+offsets[i],length));while((rebuiltGlyf.Length&3)!=0)rebuiltGlyf.WriteByte(0);}
+            newOffsets[glyphCount]=checked((int)rebuiltGlyf.Length);
+            using var rebuiltLoca=new MemoryStream();var locaBuffer=new byte[4];
+            for(var i=0;i<=glyphCount;i++){var value=newOffsets[i];if(locaFormat==0){if((value&1)!=0||value/2>ushort.MaxValue)throw new NotSupportedException("Subset glyf offsets do not fit short loca format.");BinaryPrimitives.WriteUInt16BigEndian(locaBuffer,(ushort)(value/2));rebuiltLoca.Write(locaBuffer,0,2);}else{BinaryPrimitives.WriteUInt32BigEndian(locaBuffer,(uint)value);rebuiltLoca.Write(locaBuffer,0,4);}}
+            extra["glyf"]=rebuiltGlyf.ToArray();extra["loca"]=rebuiltLoca.ToArray();
+            if(options.PruneCmap)extra["cmap"]=PruneCmap(font,tables["cmap"],keep);
         }
-        var glyfData=rebuiltGlyf.ToArray();var locaData=rebuiltLoca.ToArray();var cmapData=options.PruneCmap?PruneCmap(font,tables["cmap"],keep):font.Slice(tables["cmap"].Offset,tables["cmap"].Length).ToArray();
-        var records=new List<(string Tag,byte[] Data)>();
         foreach(var table in tables.Values)
         {
-            var data=table.Tag switch{"glyf"=>glyfData,"loca"=>locaData,"cmap"=>cmapData,_=>font.Slice(table.Offset,table.Length).ToArray()};
+            var data=extra.TryGetValue(table.Tag,out var replacedData)?replacedData:font.Slice(table.Offset,table.Length).ToArray();
             if(table.Tag=="head"){if(data.Length<54)throw new InvalidDataException("TrueType head table is too short.");data[8]=data[9]=data[10]=data[11]=0;}
             records.Add((table.Tag,data));
         }
@@ -109,9 +119,51 @@ public static class TtfSubsetter
         if(headOffset<0)throw new InvalidDataException("TrueType head table is missing.");
         var total=Checksum(output);var adjustment=unchecked(0xB1B0AFBAu-total);BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(headOffset+8),adjustment);
         var kept=keep.Count(v=>v);var removed=glyphCount-kept;
-        return new(output,glyphCount,kept,removed,font.Length,output.Length);
+        return new(output,glyphCount,kept,removed,font.Length,output.Length){SubsetGlyphCount=outputGlyphCount,Renumbered=options.RenumberGlyphs};
     }
 
+    private static byte[] RemapCmap(ReadOnlySpan<byte> font,Table cmap, IReadOnlyDictionary<ushort,ushort> oldToNew)
+    {
+        if(cmap.Length<4)throw new InvalidDataException("TrueType cmap table is truncated.");
+        var baseOffset=cmap.Offset;var count=BinaryPrimitives.ReadUInt16BigEndian(font[(baseOffset+2)..]);
+        if(count is <1 or >4096||4+8*count>cmap.Length)throw new InvalidDataException("TrueType cmap encoding records are invalid.");
+        var records=new List<(ushort Platform,ushort Encoding,int Offset)>();
+        for(var i=0;i<count;i++){var at=baseOffset+4+8*i;var platform=BinaryPrimitives.ReadUInt16BigEndian(font[at..]);var encoding=BinaryPrimitives.ReadUInt16BigEndian(font[(at+2)..]);var offset=(int)BinaryPrimitives.ReadUInt32BigEndian(font[(at+4)..]);if(offset<4||offset+2>cmap.Length)throw new InvalidDataException("TrueType cmap subtable offset is invalid.");records.Add((platform,encoding,offset));}
+        var rebuilt=new Dictionary<int,byte[]>();
+        foreach(var offset in records.Select(r=>r.Offset).Distinct())
+        {
+            var format=BinaryPrimitives.ReadUInt16BigEndian(font[(baseOffset+offset)..]);var mappings=new SortedDictionary<int,ushort>();
+            if(format==4)
+            {
+                if(cmap.Length-offset<14)throw new InvalidDataException("TrueType cmap format4 subtable is truncated.");var length=BinaryPrimitives.ReadUInt16BigEndian(font[(baseOffset+offset+2)..]);var segCountX2=BinaryPrimitives.ReadUInt16BigEndian(font[(baseOffset+offset+6)..]);if(length<16||length>cmap.Length-offset||segCountX2<2||(segCountX2&1)!=0)throw new InvalidDataException("TrueType cmap format4 header is invalid.");var segCount=segCountX2/2;var o=baseOffset+offset;var endAt=o+14;var startAt=endAt+segCountX2+2;var deltaAt=startAt+segCountX2;var rangeAt=deltaAt+segCountX2;
+                for(var i=0;i<segCount;i++){var end=BinaryPrimitives.ReadUInt16BigEndian(font[(endAt+2*i)..]);var start=BinaryPrimitives.ReadUInt16BigEndian(font[(startAt+2*i)..]);var delta=BinaryPrimitives.ReadInt16BigEndian(font[(deltaAt+2*i)..]);var range=BinaryPrimitives.ReadUInt16BigEndian(font[(rangeAt+2*i)..]);if(start>end)throw new InvalidDataException("TrueType cmap format4 segment order is invalid.");for(var cp=start;cp<=end&&cp!=0xFFFF;cp++){ushort oldGlyph;if(range==0)oldGlyph=(ushort)(cp+delta);else{var glyphAt=rangeAt+2*i+range+2*(cp-start);if(glyphAt+2>o+length)throw new InvalidDataException("TrueType cmap format4 glyph array is truncated.");oldGlyph=BinaryPrimitives.ReadUInt16BigEndian(font[glyphAt..]);}if(oldGlyph!=0&&oldToNew.TryGetValue(oldGlyph,out var ng))mappings[cp]=ng;}}
+            }
+            else if(format==12)
+            {
+                if(cmap.Length-offset<16)throw new InvalidDataException("TrueType cmap format12 subtable is truncated.");var length=(long)BinaryPrimitives.ReadUInt32BigEndian(font[(baseOffset+offset+4)..]);var groups=(int)BinaryPrimitives.ReadUInt32BigEndian(font[(baseOffset+offset+12)..]);if(length<16||length>cmap.Length-offset||groups<1||16L+12L*groups>length)throw new InvalidDataException("TrueType cmap format12 header is invalid.");
+                for(var g=0;g<groups;g++){var at=baseOffset+offset+16+12*g;var start=(long)BinaryPrimitives.ReadUInt32BigEndian(font[at..]);var end=(long)BinaryPrimitives.ReadUInt32BigEndian(font[(at+4)..]);var glyph=(long)BinaryPrimitives.ReadUInt32BigEndian(font[(at+8)..]);if(start>end||end>0x10FFFF)throw new InvalidDataException("TrueType cmap format12 group range is invalid.");for(var cp=start;cp<=end;cp++){var gid=glyph+(cp-start);if(gid is <1 or >65535)continue;if(oldToNew.TryGetValue((ushort)gid,out var ng))mappings[(int)cp]=ng;}}
+            }
+            else throw new NotSupportedException("Glyph renumbering supports only cmap format4/12 subtables.");
+            if(mappings.Count==0)throw new NotSupportedException("Glyph renumbering would empty a cmap subtable.");
+            rebuilt.Add(offset,format==4?BuildFormat4Mappings(mappings):BuildFormat12Mappings(mappings));
+        }
+        using var output=new MemoryStream();var buffer=new byte[4];BinaryPrimitives.WriteUInt16BigEndian(buffer,0);output.Write(buffer,0,2);BinaryPrimitives.WriteUInt16BigEndian(buffer,(ushort)count);output.Write(buffer,0,2);
+        foreach(var record in records){BinaryPrimitives.WriteUInt16BigEndian(buffer,record.Platform);output.Write(buffer,0,2);BinaryPrimitives.WriteUInt16BigEndian(buffer,record.Encoding);output.Write(buffer,0,2);BinaryPrimitives.WriteUInt32BigEndian(buffer,0);output.Write(buffer,0,4);}
+        var offsets=new Dictionary<int,int>();foreach(var pair in rebuilt){while((output.Length&3)!=0)output.WriteByte(0);offsets.Add(pair.Key,checked((int)output.Length));output.Write(pair.Value);}
+        var data=output.ToArray();for(var i=0;i<count;i++){var at=4+8*i;BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at+4),(uint)offsets[records[i].Offset]);}
+        return data;
+    }
+    private static byte[] BuildFormat4Mappings(SortedDictionary<int,ushort> mappings)
+    {
+        var runs=new List<(int Start,int End,int Delta)>();foreach(var pair in mappings){var delta=unchecked((ushort)(pair.Value-pair.Key));if(runs.Count==0||pair.Key!=(runs[^1].End+1)||delta!=runs[^1].Delta)runs.Add((pair.Key,pair.Key,delta));else runs[^1]=(runs[^1].Start,pair.Key,runs[^1].Delta);}
+        var total=runs.Count+1;var search=1;var selector=0;while(search*2<=total){search*=2;selector++;}var data=new byte[16+8*total];BinaryPrimitives.WriteUInt16BigEndian(data,4);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(2),(ushort)data.Length);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(6),(ushort)(total*2));BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(8),(ushort)(search*2));BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(10),(ushort)selector);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(12),(ushort)((total*2-search*2)*2));
+        var endAt=14;var startAt=endAt+total*2+2;var deltaAt=startAt+total*2;for(var i=0;i<runs.Count;i++){BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(endAt+2*i),(ushort)runs[i].End);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(startAt+2*i),(ushort)runs[i].Start);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(deltaAt+2*i),(ushort)runs[i].Delta);}BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(endAt+2*runs.Count),0xFFFF);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(startAt+2*runs.Count),0xFFFF);BinaryPrimitives.WriteUInt16BigEndian(data.AsSpan(deltaAt+2*runs.Count),1);return data;
+    }
+    private static byte[] BuildFormat12Mappings(SortedDictionary<int,ushort> mappings)
+    {
+        var runs=new List<(int Start,int End,int Glyph)>();foreach(var pair in mappings){if(runs.Count>0&&pair.Key==runs[^1].End+1&&pair.Value==runs[^1].Glyph+(pair.Key-runs[^1].Start))runs[^1]=(runs[^1].Start,pair.Key,runs[^1].Glyph);else runs.Add((pair.Key,pair.Key,pair.Value));}
+        var data=new byte[16+12*runs.Count];BinaryPrimitives.WriteUInt16BigEndian(data,12);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(4),(uint)data.Length);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(12),(uint)runs.Count);for(var i=0;i<runs.Count;i++){var at=16+12*i;BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at),(uint)runs[i].Start);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at+4),(uint)runs[i].End);BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(at+8),(uint)runs[i].Glyph);}return data;
+    }
     private static byte[] PruneCmap(ReadOnlySpan<byte> font,Table cmap, bool[] keep)
     {
         if(cmap.Length<4)throw new InvalidDataException("TrueType cmap table is truncated.");
