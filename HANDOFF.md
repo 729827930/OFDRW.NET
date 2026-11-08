@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+256提交`1e3f081fa16e582f1190a5dc96fa44f8e6021c55`；补齐直接宿主对象`CLICK` `URI`外部链接：只读校验（http/https/mailto/相对引用、Base限http/https；拒绝javascript/data/file/控制字符/协议相对/组合自动多动作与GotoA/Sound/Movie/PO/DO）、Reader `GetPageExternalLinks`/`ExternalObjectLinkUsage`、PDF `/A /S /URI /URI (..) /Base (..)`链接（无Dest）、SVG仍须显式`--omit-object-links`静态省略、模板/旋转/复制/裁剪/合并保留；页面不再因URI动作整体抛错。7专项、全套1829、publish 27文件两构建一致、独立`acceptance_uri_actions.py`与常规acceptance 23项通过；样例入库。不执行/不联网，交互SVG/HTML与PDF阅读器互操作仍NOT_VERIFIED。 [范围](docs/URI-ACTIONS.md) · [证据](docs/verification/increment-256-uri-actions.json) · [追加记录](docs/verification/increment-256-completion.json)
+
 255提交`6d84d5c1c5f88b8ab0d89d98d2e326f54df01b0b`；补齐上游`AnnotType`的Stamp静态外观（分组PageBlock或单个直叶子接入既有Path/Text/Image外观管线），渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留`Type=Stamp`与外观身份；`Annot.Subtype`/`Parameters`有界保留（不解释）。7专项、全套1822、publish 27文件两构建一致、独立`acceptance_stamp_annotations.py`与常规acceptance 23项通过；样例入库。三项旧拒绝探针按新契约改为Link/空Subtype并保留原记录。 [范围](docs/STAMP-ANNOTATIONS.md) · [证据](docs/verification/increment-255-stamp-annotations.json)
 
 255补齐上游注释类型缺口：Stamp静态外观读/显示/显式flatten/编辑合并；Subtype/Parameters有界保留。Link、混合外观、AddStamp与电子签章/验签仍未支持，真实带签章文档仍受签名输入整体拒绝限制。macOS/HTML/GUI/PDF-UA/厂商互操作/远端CI与旧冻结失败保持。 [范围](docs/STAMP-ANNOTATIONS.md) · [证据](docs/verification/increment-255-stamp-annotations.json) · [追加记录](docs/verification/increment-255-completion.json)

@@ -1,5 +1,9 @@
 # 当前能力与明确缺口
 
+256验证提交`1e3f081fa16e582f1190a5dc96fa44f8e6021c55`；全套1829/0、7项URI专项、publish 27文件两次非增量一致、独立`acceptance_uri_actions.py`与常规acceptance 23项通过；样例`samples/documents/uri-actions`入库。 [范围](../URI-ACTIONS.md) · [证据](../verification/increment-256-uri-actions.json) · [追加记录](../verification/increment-256-completion.json)
+
+256补齐直接宿主对象的`CLICK` `URI`外部链接静态读取/检查与PDF URI链接输出；URI限http/https/mailto/相对引用，拒绝javascript/data/file与组合自动动作；GotoA/Sound/Movie/PO/DO与交互SVG/HTML仍拒绝。两项旧探针改为javascript:拒绝并保留原记录。 [边界](../URI-ACTIONS.md)
+
 255验证提交`6d84d5c1c5f88b8ab0d89d98d2e326f54df01b0b`；全套1822/0、7项Stamp专项、publish 27文件两次非增量一致、独立`acceptance_stamp_annotations.py`（Python ZIP/XML/PDF/PNG）与常规acceptance 23项通过；样例`samples/documents/stamp-annotations`入库。 [范围](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json) · [追加记录](../verification/increment-255-completion.json)
 
 255补齐上游`AnnotType`剩余项Stamp的静态外观：`Appearance`可为PageBlock树（1..64层）内单个已支持叶子或多个实色PathObject，或单个直接叶子；`Subtype`/`Parameters`按上限保留。读/原生显示/PDF/SVG/HTML显式flatten/编辑移动删除wrap/unwrap/页面旋转复制裁剪/合并均保留`Type=Stamp`与外观身份。Link、混合外观、AddStamp、交互PDF与电子签章/验签仍未支持；三项旧拒绝探针改为仍不支持的Link/空Subtype，原记录保留。 [边界](../STAMP-ANNOTATIONS.md)
