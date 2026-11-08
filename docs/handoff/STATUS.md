@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+269验证提交`74115e633f95970bc108496a133fc6844e44fb0c`；全套1888/0、6项字体子集报告专项、publish 27文件两增量一致、独立`acceptance_font_subset_report.py`扩展（全XML计数/类别1/1/1/1/FontTools/无文本泄露/broken退出1）与常规acceptance 23项通过；extended样例入库。 [范围](../FONT-SUBSET-REPORT.md) · [证据](../verification/increment-269-font-subset-extended.json) · [追加记录](../verification/increment-269-completion.json)
+
+269将字体子集只读报告扩展到Composite与注解文本类别；仍不写字体、不裁剪、不改文档，SubsetWritingSupported=false。 [边界](../FONT-SUBSET-REPORT.md)
 268验证提交`1977149c401ab9c4c13622d752dd7a217ff6a389`；全套1887/0、5项字体子集报告专项、publish 27文件两增量一致、独立`acceptance_font_subset_report.py`（FontTools字形数/CLI计数/无文本泄露/broken退出1）与常规acceptance 23项通过；样例`samples/documents/font-subset-report`入库。 [范围](../FONT-SUBSET-REPORT.md) · [证据](../verification/increment-268-font-subset-report.json) · [追加记录](../verification/increment-268-completion.json)
 
 268新增字体子集化只读使用报告：统计页面/模板字体字形使用与前置条件，不写字体、不裁剪、不改文档，SubsetWritingSupported=false。 [边界](../FONT-SUBSET-REPORT.md)

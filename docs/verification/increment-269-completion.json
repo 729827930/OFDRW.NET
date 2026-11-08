@@ -1,0 +1,49 @@
+{
+  "round": 269,
+  "checkedUTC": "2026-11-08T16:22:52.628433+00:00",
+  "implementationCommit": "74115e633f95970bc108496a133fc6844e44fb0c",
+  "baseCommit": "8c1220f9f15a2eeca68f22a80122d95a5c21024f",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Extend the read-only font-subset usage report to CompositeGraphicUnit-expanded text and annotation-appearance text, adding Page/Template/Composite/Annotation text-object counts and composite/annotation instance counts while preserving per-font aggregation by data path/face, ReadOnly=true and SubsetWritingSupported=false. No font writing/remapping, no system fonts, no network, no document mutation.",
+  "verificationJson": {"path": "docs/verification/increment-269-font-subset-extended.json", "sha256": "d421070d5f44652e3183c58e705c31af66c04c5b730900f5a49ca249ff7ce501"},
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/FontSubsetReportTests.cs", "cases": 6, "failures": 0},
+    "fullSuite": {"tests": 1888, "failures": 0, "time": "54.070377", "resultXmlSha256": "78858cea4d7e8de8f3f6e1bd614fee4cab0a4ed6a6495b20dc31cf7ab33f115f", "logSha256": "a2c7683657f3d441a6c2b98fe784ac8214f55e30cd7ec0d16dbd64c327473607"}
+  },
+  "capabilities": {
+    "scope": "Pages, first-level templates, CompositeGraphicUnit-expanded scenes and annotation-appearance drawing objects; each source uses its own resolved resource catalog/page catalog",
+    "categories": "PageTextObjects/TemplateTextObjects/CompositeTextObjects/AnnotationTextObjects plus CompositeInstanceCount/AnnotationInstanceCount; totals remain bounded by shared source/TextObject/scalar/font/work limits",
+    "unchanged": "Per-font data-path/face dedupe, cmap+CGTransform glyph aggregation, missing-glyph-scalar diagnostics, text-content never returned, ReadOnly=true and SubsetWritingSupported=false",
+    "refusals": "Missing font declarations in any included scope, malformed font data, composite/annotation admission limits, source/TextObject/scalar/font/work ceilings and bad source XML refuse explicitly"
+  },
+  "supersededAssertions": [],
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "fontAcceptance": {
+    "passed": true,
+    "reportSha256": "1a63be8f16529668bdc77d2dc30043b491652e4c52249412e88fc9a365d0d1ac",
+    "checks": "Independent Python counts 4 TextObjects/8 scalars across all extended XML parts; FontTools validates referenced fonts (757/757); report categories are 1/1/1/1 with one composite/annotation instance; CLI extended output matches committed counts and exposes no text content; broken-font exits1",
+    "script": "scripts/acceptance_font_subset_report.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "49c18a5d2a5eb69fcf83c8d2ce2a3f50810440d886adfd6a4ec11ec0ca9e9306", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}, "windowsTested": true},
+  "samples": {"directory": "samples/documents/font-subset-report", "deterministic": true, "extendedOfdSha256": "b653299afc0554eb28dd322901567c41018ed4226f54125e3ac6756097965ad4", "extendedReportSha256": "ced1a8dd3c0d58a0dfd8534d3bb6ca5691aa2c5d95150577a37ccea91d5b73ea"},
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 492,
+    "requiredTrackedFiles": 118,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-REPORT.md", "samples/documents/font-subset-report/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; font handling remains Partial because subset writing/remapping, system-font discovery and PDF input remain unsupported.",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "Read-only: no subset font generation, glyph remapping, table rewriting or document mutation; SubsetWritingSupported=false",
+    "System fonts and PDF/image text remain outside scope; composite/annotation aggregation is metadata only",
+    "MissingGlyphScalars is a cmap-0 diagnostic only; not a rendering/visibility/validity verdict",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used Python XML/FontTools and committed deterministic bytes; not a second AI review"
+  ],
+  "note": "Follow-up record commit after implementation commit 74115e633f95970bc108496a133fc6844e44fb0c"
+}
