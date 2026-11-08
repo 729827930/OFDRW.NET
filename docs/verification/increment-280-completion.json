@@ -1,0 +1,18 @@
+{
+  "round": 280,
+  "checkedUTC": "2026-11-08T17:50:16.318967+00:00",
+  "implementationCommit": "d53105ccbc170aa6a7455a38b31535588c7b8d79",
+  "baseCommit": "5113651d79bafc61372937a21ea09022c2b3f1fb",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Non-CID CFF INDEX rebuild shortening: unused charstrings become single endchar, CharStrings INDEX offsets/table rebuilt, Top DICT absolute offsets re-encoded with fixed-point Top INDEX length, OTTO sfnt directory/checksums/head rewritten. Package tool prefers shortening for non-CID CFF and falls back to same-length cull for CID; text/render/PDF/CLI invariants verified.",
+  "verificationJson": {"path": "docs/verification/increment-280-cff-shortening.json", "sha256": "329baaa6712e6fa6cc2f80a8787aebe66e18625164fdb36e82440575663c6c85"},
+  "tests": {"classes": [{"path": "tests/Ofdrw.Tests/CffSubsetterTests.cs", "cases": 6, "failures": 0}, {"path": "tests/Ofdrw.Tests/OfdFontSubsetTests.cs", "cases": 12, "failures": 0}], "fullSuite": {"tests": 1914, "failures": 0, "time": "54.67", "resultXmlSha256": "8607a047bce774e6a6e9ad54ccc756f09ab00287c1e7ee1d824ad679b22df80f", "logSha256": "5123484c0518ff888b57fbd9b9bbd7f74f01af054ba2bb273a2a234f15941734"}},
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "packageAcceptance": {"passed": true, "reportSha256": "16af13aabb27571269a233d0d5984dfd943f6ec7303a491ede58410d81abf446", "checks": "Non-CID CFF payload 764→752 bytes; used A/B charstrings unchanged; unused C=0E; FontTools loads; export-text/240x160 pixels equal; CLI equals committed sample; CID CFF/collection fallback same-length remains; prior checks pass", "script": "scripts/acceptance_font_subset_package.py"},
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "6890bf2d0ccaaa399ebce019d449ef093a141c88117fe612c7197dd656925856"},
+  "samples": {"originalCffNonCidOfdSha256": "026ea4a92d209f4fe16c0169c612a759f396919f69c36ab4066fad5d3360a9f0", "subsetCffNonCidOfdSha256": "e261ade0699a9d14790bc9192daec66c15d0ac1d40d8d502988d14aa69ddc705", "reportCffNonCidSha256": "dd4a24d506567baad18b0f41cb5f85454bda08eada7747f0a4db9c4855503c78"},
+  "handoff": {"passed": true, "verifiedLinks": 603, "requiredTrackedFiles": 118, "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5}, "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358}, "inventory": "Status counts unchanged; CFF shortening is real for non-CID CFF v1. CID DICT/FDArray/FDSelect/Private offset rewriting, CFF2, CFF renumbering, variable fonts, PDF input and encryption remain unsupported.", "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-PACKAGE.md", "samples/documents/font-subset-package/README.md", "scripts/verify_handoff.py"]},
+  "limitations": ["CID-keyed CFF still uses same-length cull; no FDArray/FDSelect/Private dict offset rewriting.", "Only CFF v1; CFF2/raw CFF/TTC refuse at Shorten entry. Savings are modest (764→752 on synthetic fixture) and not compression-optimal.", "Earlier frozen failures and Linux-only renderers remain unverified; not PDF/A or OFD-A compliance.", "Independent verification used Python/FontTools/Pillow and published CLI; not a second AI review."],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "note": "Follow-up record commit after implementation commit d53105ccbc170aa6a7455a38b31535588c7b8d79"
+}

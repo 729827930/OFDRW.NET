@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+280验证提交`d53105ccbc170aa6a7455a38b31535588c7b8d79`；6+12专项、全套1914/0、publish 27文件两增量一致、独立acceptance（non-CID CFF 764→752、A/B不变、C=0E、文本/PNG一致、CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-280-cff-shortening.json) · [追加记录](../verification/increment-280-completion.json)
+
+280新增非CID CFF真正缩短（INDEX重建/偏移重写）；CID CFF仍等长cull，CFF INDEX缩短的CID部分待完成。 [边界](../FONT-SUBSET-PACKAGE.md)
 279验证提交`03bac022c0bee750553a100d507c69c411ab1c95`；5+12专项、全套1913/0、publish 27文件两增量一致、独立acceptance（non-CID CFF 764等长、A/B不变、C endchar填充、文本/PNG一致、CLI一致）与常规acceptance 23项通过；non-CID CFF样例入库。**未交付CFF INDEX缩短**。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-279-cff-noncid.json) · [追加记录](../verification/increment-279-completion.json)
 
 279新增Non-CID CFF等长cull覆盖；CFF INDEX缩短仍待完成。 [边界](../FONT-SUBSET-PACKAGE.md)
