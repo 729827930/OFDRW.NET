@@ -1,0 +1,33 @@
+# 字体子集写回 OFD 包（第一版）
+
+## 依据
+
+在 270 的 `TtfSubsetter` 与 268/269 的 `ReadFontSubsetReport` 之上，新增 `Ofdrw.Tool.OfdFontSubsetter`，把实际子集字体写回 OFD 包。固定上游 `cfff87a210109080fbdf2bdf4025da5c3a70d3a3` 的字体资源/FontFile 声明结构沿用既有 reader。
+
+## API 与 CLI
+
+```csharp
+OfdFontSubsetResult OfdFontSubsetter.Build(OfdReader reader, int documentIndex = 0, OfdFontSubsetLimits? limits = null);
+// CLI: subset-fonts input.ofd new.ofd [one-based-document-number]
+```
+
+`OfdFontSubsetResult` 包含替换/跳过的字体数、原/新字体字节数、逐部件 `OfdFontSubsetPart(PartPath,OriginalBytes,NewBytes,UsedGlyphs,Replaced)` 与新 `OfdPackageBuilder`。
+
+## 实际行为
+
+- 使用只读报告聚合的字体数据路径/face 与 `UsedGlyphIds`（报告新增有界字形 ID 列表，总上限 262,144；默认 131,072）。
+- 只替换**被页面/模板/Composite/注解文本引用**的 TrueType FontFile 载荷；包内其它部件（含 XML、资源声明、路径、ID、其它字体）逐字节复制。
+- 若子集不比原文小，保留原字体并记录 `Replaced=false`；多次引用同一数据路径只替换一次。
+- 新包在返回前重新打开并核对文档数与每文档页数；调用方源 reader/源文件不被修改；CLI 写目标使用**不覆盖**语义。
+- 显式拒绝：引用 CFF/OTTO、集合字体、需保留复合字形、used ID 越界、输入/输出/字体数超限；不会产生部分输出包。
+
+## 明确不覆盖
+
+不裁剪 cmap/hmtx、不重编号 glyph、不重算 OS/2/hinting、不处理 CFF/TTC/可变字体、不合并/重排资源、不做字体压缩比最优声明；不是 PDF/A 或 OFD-A 字体合规结论。注解/Composite 文本使用会被统计，但相应对象本身不重写（仅字体数据替换，glyph ID 不变故不需要重定位）。
+
+## 验证
+
+- `tests/Ofdrw.Tests/OfdFontSubsetTests.cs`（4 专项）
+- `samples/documents/font-subset-package/`
+- `scripts/acceptance_font_subset_package.py`（ZIP 部件、FontTools、CLI 文本/像素/PDF/覆盖拒绝）
+- `docs/verification/increment-271-font-subset-package.json`

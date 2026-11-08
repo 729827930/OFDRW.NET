@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Independent acceptance for writing TrueType subsets back into an OFD package:
+ZIP part byte comparison, FontTools validation, published-CLI text/render/PDF equivalence,
+and explicit no-overwrite/refusal behavior. No network, deployment or document mutation."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--published", required=True)
+parser.add_argument("--work-dir", required=True)
+parser.add_argument("--dotnet-root", required=True)
+args = parser.parse_args()
+root = Path(__file__).resolve().parent.parent
+published = Path(args.published).resolve()
+work = Path(args.work_dir).resolve()
+if work.exists():
+    parser.error("--work-dir must not already exist")
+work.mkdir(parents=True)
+clean, empty = work / "clean", work / "empty-path"
+clean.mkdir(); empty.mkdir()
+samples = root / "samples" / "documents" / "font-subset-package"
+original, subset, report_path = samples / "original.ofd", samples / "subset.ofd", samples / "report.json"
+report = {"platform": sys.platform, "checks": []}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(command, expected=0, cwd=clean):
+    result = subprocess.run([str(x) for x in command], cwd=cwd, env=app_env, capture_output=True, text=True, encoding="utf-8")
+    report["checks"].append({"command": [str(x) for x in command], "exitCode": result.returncode,
+                             "expectedExitCode": expected, "passed": result.returncode == expected})
+    if result.returncode != expected:
+        raise AssertionError(f"Unexpected exit {result.returncode}: {command}\n{result.stdout}\n{result.stderr}")
+    return result
+
+
+app_env = {"DOTNET_ROOT": str(Path(args.dotnet_root).resolve()), "PATH": str(empty),
+           "LANG": "C.UTF-8", "DOTNET_CLI_TELEMETRY_OPTOUT": "1"}
+if os.name == "nt":
+    app_env["SystemRoot"] = os.environ["SystemRoot"]
+executable = published / ("Ofdrw.Cli.exe" if os.name == "nt" else "Ofdrw.Cli")
+try:
+    from fontTools.ttLib import TTFont
+    from PIL import Image
+    for required in (original, subset, report_path):
+        if not required.is_file():
+            raise AssertionError(f"Missing tracked sample {required}")
+    original_hash = sha(original)
+    with zipfile.ZipFile(original) as a, zipfile.ZipFile(subset) as b:
+        if a.testzip() is not None or b.testzip() is not None:
+            raise AssertionError("OFD ZIP CRC failure")
+        names_a, names_b = set(a.namelist()), set(b.namelist())
+        if names_a != names_b:
+            raise AssertionError("Package part names changed")
+        changed = [name for name in names_a if a.read(name) != b.read(name)]
+        font_parts = [name for name in changed if name.lower().endswith((".ttf", ".otf", ".ttc", ".otc"))]
+        if font_parts != [name for name in changed if name.lower().endswith((".ttf", ".otf"))]:
+            raise AssertionError("Non-font part changed")
+        if len(font_parts) != 1:
+            raise AssertionError(f"Expected exactly one changed font part, got {changed}")
+        font_part = font_parts[0]
+        original_font, subset_font = a.read(font_part), b.read(font_part)
+        if len(subset_font) >= len(original_font):
+            raise AssertionError("Subset font part is not smaller")
+    committed = json.loads(report_path.read_text(encoding="utf-8"))
+    if committed["ReplacedFonts"] != 1 or committed["Parts"][0]["PartPath"].replace("\\", "/") != font_part.replace("\\", "/"):
+        raise AssertionError("Report font part identity differs")
+    if committed["OriginalFontBytes"] != len(original_font) or committed["SubsetFontBytes"] != len(subset_font):
+        raise AssertionError("Report byte counts differ")
+    before = TTFont(__import__("io").BytesIO(original_font), lazy=False)
+    after = TTFont(__import__("io").BytesIO(subset_font), lazy=False)
+    if before.getGlyphOrder() != after.getGlyphOrder():
+        raise AssertionError("Glyph order changed")
+    if dict(before.getBestCmap()) != dict(after.getBestCmap()):
+        raise AssertionError("Cmap changed")
+    if list(before["hmtx"].metrics.items()) != list(after["hmtx"].metrics.items()):
+        raise AssertionError("Hmtx changed")
+    empty_glyphs = [i for i, name in enumerate(after.getGlyphOrder()) if after["glyf"][name].numberOfContours == 0]
+    if not empty_glyphs or len(empty_glyphs) >= len(after.getGlyphOrder()):
+        raise AssertionError("Subset did not empty unused glyphs")
+    report["font"] = {"part": font_part, "originalBytes": len(original_font), "subsetBytes": len(subset_font),
+                      "glyphCount": after["maxp"].numGlyphs, "emptyGlyphs": empty_glyphs}
+    before.close(); after.close()
+
+    text_original = run([executable, "export-text", original, clean / "original.txt"])
+    text_subset = run([executable, "export-text", subset, clean / "subset.txt"])
+    if (clean / "original.txt").read_bytes() != (clean / "subset.txt").read_bytes():
+        raise AssertionError("Exported text changed")
+    run([executable, "render", original, 1, 240, 160, clean / "original.png"])
+    run([executable, "render", subset, 1, 240, 160, clean / "subset.png"])
+    a_img, b_img = Image.open(clean / "original.png"), Image.open(clean / "subset.png")
+    if a_img.size != b_img.size or a_img.tobytes() != b_img.tobytes():
+        raise AssertionError("Rendered page pixels changed")
+    report["pixels"] = {"size": list(a_img.size), "equal": True}
+    run([executable, "convert-pdf", original, clean / "original.pdf"])
+    run([executable, "convert-pdf", subset, clean / "subset.pdf"])
+    for pdf in (clean / "original.pdf", clean / "subset.pdf"):
+        data = pdf.read_bytes()
+        if not data.startswith(b"%PDF") or b"/Type /Pages" not in data:
+            raise AssertionError(f"Invalid PDF {pdf}")
+    generated = clean / "generated.ofd"
+    run([executable, "subset-fonts", original, generated])
+    with zipfile.ZipFile(generated) as g, zipfile.ZipFile(subset) as s:
+        if g.testzip() is not None:
+            raise AssertionError("Generated OFD ZIP CRC failure")
+        if any(g.read(n) != s.read(n) for n in g.namelist()):
+            raise AssertionError("CLI subset-fonts output differs from committed sample")
+    no_overwrite = subprocess.run([str(executable), "subset-fonts", str(original), str(generated)], cwd=clean,
+                                  env=app_env, capture_output=True, text=True, encoding="utf-8")
+    if no_overwrite.returncode == 0:
+        raise AssertionError("subset-fonts overwrote an existing target")
+    report["checks"].append({"command": ["subset-fonts existing target refusal"], "exitCode": no_overwrite.returncode,
+                             "expectedExitCode": "nonzero", "passed": True})
+    if sha(original) != original_hash:
+        raise AssertionError("Source OFD changed")
+    report["cli"] = {"exportedTextEqual": True, "pixelsEqual": True, "pdfsValid": True,
+                     "noOverwriteRefusalExit": no_overwrite.returncode}
+    report["independentTools"] = {"python": sys.version.split()[0], "fonttools": __import__("fontTools").version,
+                                  "Pillow": __import__("PIL").__version__}
+    report["passed"] = True
+except Exception as error:  # noqa: BLE001
+    report["failure"] = f"{type(error).__name__}: {error}"
+finally:
+    (work / "font-subset-package-acceptance.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Font subset package acceptance {'passed' if report.get('passed') else 'failed'}: {work / 'font-subset-package-acceptance.json'}")
+    if not report.get("passed"):
+        sys.exit(1)

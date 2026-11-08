@@ -3,13 +3,17 @@ using Ofdrw.Core;
 
 namespace Ofdrw.Reader;
 
-public sealed record FontSubsetReportLimits(int MaxSources=4096,int MaxTextObjects=20000,int MaxScalars=200000,int MaxFonts=128,long MaxWork=2000000);
+public sealed record FontSubsetReportLimits(int MaxSources=4096,int MaxTextObjects=20000,int MaxScalars=200000,int MaxFonts=128,long MaxWork=2000000,int MaxListedGlyphIds=131072);
 
 /// <summary>Read-only usage aggregate for one resolved embedded font (identified by package data path
 /// and face index). Glyph counts come from the parsed font; used glyph/scalar counts and missing-glyph
 /// diagnostics come from declared text only. No font bytes are rewritten and no subset is produced.</summary>
 public sealed record FontSubsetUsage(OfdId FontId,string FontDataPath,int? FaceIndex,string FontName,string? FamilyName,bool IsCff,
-    int GlyphCount,int UsedGlyphCount,int UsedUnicodeScalars,int MissingGlyphScalars,bool HasExplicitGlyphTransforms,bool CanEmbedOutlines);
+    int GlyphCount,int UsedGlyphCount,int UsedUnicodeScalars,int MissingGlyphScalars,bool HasExplicitGlyphTransforms,bool CanEmbedOutlines)
+{
+    /// <summary>Sorted distinct glyph IDs observed for this font, bounded by MaxListedGlyphIds.</summary>
+    public IReadOnlyList<ushort> UsedGlyphIds {get;init;}=Array.Empty<ushort>();
+}
 
 /// <summary>Bounded read-only font-subset usage report. <see cref="SubsetWritingSupported"/> is false:
 /// this round only enumerates usage/preconditions and never writes a subset font or mutates the document.</summary>
@@ -34,7 +38,7 @@ public sealed partial class OfdReader
     {
         EnsureOpen();limits??=new();
         if(documentIndex<0||documentIndex>=Root.Documents.Count)throw new ArgumentOutOfRangeException(nameof(documentIndex));
-        if(limits.MaxSources is <1 or >8192||limits.MaxTextObjects is <1 or >100000||limits.MaxScalars is <1 or >1000000||limits.MaxFonts is <1 or >1024||limits.MaxWork is <1 or >16000000)throw new ArgumentOutOfRangeException(nameof(limits));
+        if(limits.MaxSources is <1 or >8192||limits.MaxTextObjects is <1 or >100000||limits.MaxScalars is <1 or >1000000||limits.MaxFonts is <1 or >1024||limits.MaxWork is <1 or >16000000||limits.MaxListedGlyphIds is <1 or >262144)throw new ArgumentOutOfRangeException(nameof(limits));
         var document=GetDocument(documentIndex);var pages=document.Pages.Count;var templates=document.Templates;
         if(pages>1000||templates.Count>1024)throw new InvalidDataException("Font subset report page/template limit exceeded.");
         long work=0;var textObjects=0;var scalars=0;var sources=0;
@@ -95,9 +99,12 @@ public sealed partial class OfdReader
             }
         }
         foreach(var template in templates)Source(GetTemplatePath(template.Id,documentIndex),GetTemplateResources(template.Id,documentIndex),"template");
-        var usages=fonts.Values.OrderBy(f=>f.Path,StringComparer.Ordinal).ThenBy(f=>f.FaceIndex).Select(f=>new FontSubsetUsage(
-            f.FontId,f.Path,f.FaceIndex,f.FontName,f.FamilyName,f.Font.IsCff,f.Font.GlyphCount,f.UsedGlyphs.Count,f.UsedUnicode.Count,
-            f.MissingGlyphs.Count,f.HasExplicitGlyphTransforms,f.Font.CanEmbedOutlines)).ToArray();
+        var listed=0;var usages=fonts.Values.OrderBy(f=>f.Path,StringComparer.Ordinal).ThenBy(f=>f.FaceIndex).Select(f=>{
+            listed=checked(listed+f.UsedGlyphs.Count);if(listed>limits.MaxListedGlyphIds)throw new InvalidDataException("Font subset report glyph ID list limit exceeded.");
+            return new FontSubsetUsage(f.FontId,f.Path,f.FaceIndex,f.FontName,f.FamilyName,f.Font.IsCff,f.Font.GlyphCount,f.UsedGlyphs.Count,
+                f.UsedUnicode.Count,f.MissingGlyphs.Count,f.HasExplicitGlyphTransforms,f.Font.CanEmbedOutlines)
+                {UsedGlyphIds=Array.AsReadOnly(f.UsedGlyphs.Order().ToArray())};
+        }).ToArray();
         return new(documentIndex,pages,templates.Count,sources,textObjects,scalars,usages.Length,true,false,Array.AsReadOnly(usages))
             {PageTextObjects=pageText,TemplateTextObjects=templateText,CompositeTextObjects=compositeText,AnnotationTextObjects=annotationText,CompositeInstanceCount=compositeInstances,AnnotationInstanceCount=annotationInstances};
     }

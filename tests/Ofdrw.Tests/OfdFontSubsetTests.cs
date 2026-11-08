@@ -1,0 +1,75 @@
+using System.Text.Json;
+using Ofdrw.Core;
+using Ofdrw.Converter;
+using Ofdrw.Graphics;
+using Ofdrw.Packaging;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+using Ofdrw.Writer;
+
+internal static class OfdFontSubsetTests
+{
+    internal static readonly(string,Action)[] Cases=[
+        ("Referenced TrueType payload is replaced and other parts stay byte exact",Roundtrip),
+        ("Shared fonts templates and page rasters survive package subsetting",SharedRendering),
+        ("CFF fonts and font limits refuse without partial packages",Refusals),
+        ("Font subset package samples are deterministic",Samples)
+    ];
+    static byte[] Ttf()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/Composition/overlap-wide.ttf"));
+    static byte[] Cff()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));
+    static DateOnly Date=new(2026,11,11);
+    static void Eq<T>(T expected,T actual){if(!Equals(expected,actual))throw new Exception($"Expected {expected}; actual {actual}");}
+    static void Yes(bool value){if(!value)throw new Exception("OFD font subset assertion failed");}
+    static void Refuse(Action action){try{action();}catch(Exception e)when(e is InvalidDataException or NotSupportedException or ArgumentException or FormatException){return;}throw new Exception("Expected bounded OFD font subset refusal");}
+    static FixedDocumentBuilder Document(byte[] font,string text="AV")
+    {
+        var d=new FixedDocumentBuilder(new("ofd-font-subset271",Title:"字体子集",CreationDate:Date),new(0,0,100,60));
+        var id=d.AddEmbeddedFont("owned",font);var page=d.AddPage();page.AddText(text,new(5,5,90,20),id,5,y:2);return d;
+    }
+    static OfdPackageBuilder Package(byte[] font,string text="AV")=>Document(font,text).BuildPackage();
+    static OfdReader Open(OfdPackageBuilder builder){var stream=new MemoryStream();builder.Write(stream);stream.Position=0;return OfdReader.Open(stream);}
+    static void Roundtrip()
+    {
+        using var reader=Open(Package(Ttf()));var report=reader.ReadFontSubsetReport();var fontPart=report.Fonts.Single().FontDataPath;var before=reader.ReadPart(fontPart);
+        var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);Eq(0,result.SkippedFonts);Eq(1,result.Parts.Count);
+        Yes(result.SubsetFontBytes<result.OriginalFontBytes);Yes(result.Parts[0].Replaced);Yes(result.Parts[0].UsedGlyphs>=2);
+        var stream=new MemoryStream();result.Package.Write(stream);stream.Position=0;using var after=OfdReader.Open(stream);
+        Eq(reader.GetPageCount(),after.GetPageCount());Eq(string.Join("\n",reader.GetPageText(1)),string.Join("\n",after.GetPageText(1)));
+        foreach(var part in reader.Parts)if(part!=fontPart)Yes(reader.ReadPart(part).SequenceEqual(after.ReadPart(part)));
+        Yes(after.ReadPart(fontPart).Length<before.Length);
+        Eq(result.SubsetFontBytes,after.ReadPart(fontPart).Length);
+    }
+    static void SharedRendering()
+    {
+        var d=new FixedDocumentBuilder(new("ofd-font-subset271-shared",CreationDate:Date),new(0,0,100,60));
+        var font=d.AddEmbeddedFont("owned",Ttf());var template=d.AddTemplate("hdr");template.AddText("AV",new(2,2,90,10),font,4,y:2);
+        d.AddPage().UseTemplate(template.Id).AddText("AV",new(5,5,90,20),font,5,y:2);
+        d.AddPage().UseTemplate(template.Id).AddText("AV",new(5,5,90,20),font,5,y:2);
+        using var reader=Open(d.BuildPackage());var result=OfdFontSubsetter.Build(reader);Eq(1,result.ReplacedFonts);
+        using var after=Open(result.Package);
+        for(var page=1;page<=2;page++)
+        {
+            Eq(string.Join("\n",reader.GetPageText(page)),string.Join("\n",after.GetPageText(page)));
+            Yes(PageRasterizer.Render(reader,page,200,100).SequenceEqual(PageRasterizer.Render(after,page,200,100)));
+        }
+        Yes(PdfExporter.Build(after).Length>0);
+    }
+    static void Refusals()
+    {
+        using var cff=Open(Package(Cff(),"AV"));Refuse(()=>OfdFontSubsetter.Build(cff));
+        var d=new FixedDocumentBuilder(new("ofd-font-subset271-limits",CreationDate:Date),new(0,0,100,60));
+        var a=d.AddEmbeddedFont("one",Ttf());var b=d.AddEmbeddedFont("two",Ttf());var page=d.AddPage();page.AddText("AV",new(2,2,40,20),a,4,y:2);page.AddText("AV",new(50,2,40,20),b,4,y:2);
+        using var two=Open(d.BuildPackage());Refuse(()=>OfdFontSubsetter.Build(two,limits:new(MaxFonts:1)));
+        var empty=new FixedDocumentBuilder(new("ofd-font-subset271-empty",CreationDate:Date),new(0,0,80,60));empty.AddPage();
+        using var none=Open(empty.BuildPackage());var result=OfdFontSubsetter.Build(none);Eq(0,result.ReplacedFonts);Eq(0,result.SkippedFonts);Eq(0,result.Parts.Count);
+    }
+    static void Samples()
+    {
+        var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
+        var folder=Path.Combine(directory,"font-subset-package");Directory.CreateDirectory(folder);
+        var package=Package(Ttf());package.Write(Path.Combine(folder,"original.ofd"),true);
+        using var reader=Open(package);var result=OfdFontSubsetter.Build(reader);
+        result.Package.Write(Path.Combine(folder,"subset.ofd"),true);
+        File.WriteAllText(Path.Combine(folder,"report.json"),JsonSerializer.Serialize(new{result.DocumentIndex,result.ReplacedFonts,result.SkippedFonts,result.OriginalFontBytes,result.SubsetFontBytes,result.Parts},new JsonSerializerOptions{WriteIndented=true}));
+    }
+}
