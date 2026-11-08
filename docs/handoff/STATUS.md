@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+266验证提交`ce0feb9db3c78612118c4cc0e158b8387d0911df`；全套1882/0、平台矩阵29命令×2（58检查、25输出/次字节一致、19输入OFD独立校验）、常规acceptance 23项通过；`scripts/acceptance_matrix.py`与`docs/ACCEPTANCE-MATRIX.md`入库。 [范围](../ACCEPTANCE-MATRIX.md) · [证据](../verification/increment-266-acceptance-matrix.json) · [追加记录](../verification/increment-266-completion.json)
+
+266完成Windows空PATH发布产物平台验收矩阵（验证轮，无源码行为变化）；不代表任意文档/平台通过，模块/源码状态不变。 [边界](../ACCEPTANCE-MATRIX.md)
 265验证提交`b07587d3816b0717b2ff3aae8ef86111ddcdeb4d`；全套1882/0、5项多文档签名专项、publish 27文件两增量一致、独立`acceptance_signature_digest_chains.py`扩展（两DocBody/SHA256重算/CLI文档选择/alias与越界退出1）与常规acceptance 23项通过；样例`samples/documents/signature-digest-chains`扩展入库。 [范围](../SIGNATURE-DIGEST-CHAINS.md) · [证据](../verification/increment-265-signature-multi-document.json) · [追加记录](../verification/increment-265-completion.json)
 
 265让签名摘要比较支持多文档作用域：按一基文档选择、跨文档别名/损坏声明显式拒绝，状态仍NOT_VERIFIED、不读SignedValue/证书私钥。 [边界](../SIGNATURE-DIGEST-CHAINS.md)
