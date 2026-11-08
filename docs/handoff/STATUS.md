@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+273验证提交`fd1daaf1b929467b79ed91af25470c8a71dc1d21`；全套1901/0、7+6项字体子集/cmap/重编号专项、publish 27文件两增量一致、独立acceptance（1188→1108、glyphCount12→3、A/V新ID1/2、文本/PNG不变、CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-273-font-subset-compact.json) · [追加记录](../verification/increment-273-completion.json)
+
+273新增opt-in glyph重编号紧凑子集（简单TrueType）：glyph0+used新ID、重写glyf/loca/hmtx/hhea/maxp/cmap/post/head；CFF/复合字形/其他cmap格式拒绝；包重写仍只替换字体载荷。 [边界](../FONT-SUBSET-PACKAGE.md)
 272验证提交`7f1186a23d0e5450f7491373ab9e9a83f6eb4259`；全套1899/0、6+5项字体子集/cmap专项、publish 27文件两增量一致、独立acceptance（pruned 1364→1188、cmap12→3、A/V映射不变、CLI一致、文本/PNG不变、PDF/覆盖拒绝/源不变）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-272-font-subset-cmap.json) · [追加记录](../verification/increment-272-completion.json)
 
 272新增opt-in cmap裁剪（保留glyph ID，format4/12）：删除未用映射、保留used映射；默认关闭，包重写仍只替换字体载荷。 [边界](../FONT-SUBSET-PACKAGE.md)

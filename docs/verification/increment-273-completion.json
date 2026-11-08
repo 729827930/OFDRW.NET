@@ -1,0 +1,18 @@
+{
+  "round": 273,
+  "checkedUTC": "2026-11-08T16:56:13.103707+00:00",
+  "implementationCommit": "fd1daaf1b929467b79ed91af25470c8a71dc1d21",
+  "baseCommit": "43ad3806aa8a96076775065232cb23541cf2e139",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "TrueType compact subset first stage (opt-in RenumberGlyphs): glyph0+used remapped to compact IDs, rewriting glyf/loca(long)/hmtx/hhea/maxp/cmap(format4-12)/post(v3)/head and checksums. Retained composites, unsupported cmap formats, malformed/empty mappings refuse. Package rewrite remains font-payload-only; CLI subset-fonts --compact-glyphs.",
+  "verificationJson": {"path": "docs/verification/increment-273-font-subset-compact.json", "sha256": "3a0091127feb2a23d88f5403ce59f545c4aa3e76113fefbd813b351a914981d2"},
+  "tests": {"classes": [{"path": "tests/Ofdrw.Tests/TtfSubsetterTests.cs", "cases": 7, "failures": 0}, {"path": "tests/Ofdrw.Tests/OfdFontSubsetTests.cs", "cases": 6, "failures": 0}], "fullSuite": {"tests": 1901, "failures": 0, "time": "53.32", "resultXmlSha256": "c5ebddb665e1823d6c821621346e286810a7d0693a94f2c36c60bf93a38f6b6b", "logSha256": "3382f01698cb21ad0a1643389896ae69de87e677a664fd7e473dd3e75313212d"}},
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27},
+  "packageAcceptance": {"passed": true, "reportSha256": "b5b065221c495682386757c3722e6996bf52d2391774810f9fb256c4093fddab", "checks": "compact font loads with numGlyphs 3, cmap A/V remapped to IDs 1/2, CLI --compact-glyphs output equals committed sample, export-text and 240×160 pixels equal, prior pruned/non-pruned/PDF/no-overwrite/source-integrity checks pass", "script": "scripts/acceptance_font_subset_package.py"},
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "c41fc5b01c8b9a0653d7a1e11ec094497add2cb9b137732da22190eab71033c8"},
+  "samples": {"subsetCompactOfdSha256": "f58a59cceb81a26c16a69d44643e22d412ce28948ebe02f6d412b8c941099cc9", "reportCompactSha256": "d2d2c58bb15e9c6a3924cb0425a7dc8d04122b5c5a45ee0f33c7fa891995b51e"},
+  "handoff": {"passed": true, "verifiedLinks": 536, "requiredTrackedFiles": 118, "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5}, "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358}, "inventory": "Status counts unchanged; compact subset covers simple TrueType glyphs only. Composite closure, CFF/collections, hinting/OS2 recalculation, PDF input remain unsupported.", "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/FONT-SUBSET-PACKAGE.md", "samples/documents/font-subset-package/README.md", "scripts/verify_handoff.py"]},
+  "limitations": ["Opt-in simple-TrueType-only renumbering; retained composites and non-format4/12 cmap formats refuse.", "No composite component closure, CFF/collection/variable-font subsetting, hinting/OS2 recalculation or PDF/A/OFD-A claims.", "Compact sample: font 1188→1108 bytes, glyphCount 12→3; not a general-font compression guarantee.", "Earlier frozen failures and Linux-only renderers remain unverified.", "Independent verification used Python/FontTools/Pillow and published CLI; not a second AI review."],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "note": "Follow-up record commit after implementation commit fd1daaf1b929467b79ed91af25470c8a71dc1d21"
+}
