@@ -17,6 +17,18 @@ public sealed record PdfDocumentInfo(string HeaderVersion,int PageCount,bool Enc
 
 public static class PdfInput
 {
+    internal static PdfReader OpenReader(ReadOnlySpan<byte> pdf,PdfInputLimits limits,out List<PdfDict> pageDicts)
+    {
+        if(pdf.Length<16||pdf.Length>limits.MaxBytes)throw new InvalidDataException("PDF input byte limit exceeded or truncated.");
+        var header=Encoding.ASCII.GetString(pdf[..Math.Min(1024,pdf.Length)]);var start=header.IndexOf("%PDF-",StringComparison.Ordinal);
+        if(start<0||start>1024||header.Length<start+8)throw new InvalidDataException("PDF header is missing.");
+        var reader=new PdfReader(pdf.ToArray(),limits);
+        if(reader.Trailer.ContainsKey("Encrypt"))throw new NotSupportedException("Encrypted PDF input is unsupported.");
+        if(reader.Trailer.TryGetValue("Type",out var trailerType)&&trailerType is PdfName{Value:"XRef"})throw new NotSupportedException("PDF xref streams are unsupported.");
+        var root=reader.Resolve(reader.Trailer["Root"]) as PdfDict??throw new InvalidDataException("PDF trailer has no dictionary Root.");
+        var pageTree=reader.Resolve(root["Pages"]) as PdfDict??throw new InvalidDataException("PDF catalog has no Pages dictionary.");
+        pageDicts=[];reader.WalkPages(pageTree,new HashSet<int>(),new List<double?>(),[],pageDicts);return reader;
+    }
     public static PdfDocumentInfo Inspect(ReadOnlySpan<byte> pdf,PdfInputLimits? limits=null)
     {
         limits??=new();if(pdf.Length<16||pdf.Length>limits.MaxBytes)throw new InvalidDataException("PDF input byte limit exceeded or truncated.");
@@ -122,13 +134,13 @@ internal sealed class PdfReader
         if(p.Position+length>data.Length)throw new InvalidDataException("PDF stream exceeds the file.");
         var bytes=data.AsSpan(p.Position,length).ToArray();p.Advance(length);p.SkipWhite();if(!p.TryLiteral("endstream"))throw new InvalidDataException("PDF stream endstream marker is missing.");stream=new PdfStream(dict,bytes);return true;
     }
-    internal void WalkPages(PdfDict node,HashSet<int> seen,List<double?> inherited,List<PdfPageInfo> pages)
+    internal void WalkPages(PdfDict node,HashSet<int> seen,List<double?> inherited,List<PdfPageInfo> pages,List<PdfDict>? pageDicts=null)
     {
         seen.Add(node.GetHashCode());if(seen.Count>limits.MaxDepth*256)throw new InvalidDataException("PDF page tree limit exceeded.");
         var box=inherited;if(node.TryGetValue("MediaBox",out var media))box=ReadBox(Resolve(media));
         if(node.TryGetValue("Kids",out var kidsObj)&&Resolve(kidsObj) is PdfArray kids)
         {
-            foreach(var kid in kids.Items)WalkPages(Resolve(kid) as PdfDict??throw new InvalidDataException("PDF page tree kid is not a dictionary."),seen,box,pages);
+            foreach(var kid in kids.Items)WalkPages(Resolve(kid) as PdfDict??throw new InvalidDataException("PDF page tree kid is not a dictionary."),seen,box,pages,pageDicts);
             return;
         }
         if(box.Count==0)throw new InvalidDataException("PDF page has no MediaBox or inherited MediaBox.");
@@ -148,6 +160,7 @@ internal sealed class PdfReader
                 bytes=checked(bytes+streamData.Length);
             }
         }
+        pageDicts?.Add(node);
         var width=box.Count>=4?Math.Abs(box[2]!.Value-box[0]!.Value):0;var height=box.Count>=4?Math.Abs(box[3]!.Value-box[1]!.Value):0;
         pages.Add(new(pages.Count+1,width,height,bytes,streams,allFlate,filters.AsReadOnly()));
     }
@@ -160,6 +173,32 @@ internal sealed class PdfReader
     {
         if(value is not PdfArray array||array.Items.Count!=4)throw new InvalidDataException("PDF MediaBox must have four numbers.");
         var result=new List<double?>(4);foreach(var item in array.Items){if(item is not PdfNumber number)throw new InvalidDataException("PDF MediaBox entry is not a number.");result.Add(number.Value);}return result;
+    }
+    internal byte[] DecodeStream(PdfStream stream)
+    {
+        var filter=FilterName(stream.Dict);if(filter=="FlateDecode")return Inflate(stream.Data);if(filter is null or "Identity")return stream.Data;throw new NotSupportedException("PDF stream filter is unsupported: "+filter);
+    }
+    internal byte[] ReadDecodedContent(PdfDict page)
+    {
+        if(!page.TryGetValue("Contents",out var contentsObj))return [];
+        var contents=Resolve(contentsObj);var list=contents is PdfArray array?array.Items:[contentsObj];using var output=new MemoryStream();
+        foreach(var item in list)
+        {
+            if(Resolve(item) is not PdfStream stream)throw new InvalidDataException("PDF page content is not a stream.");
+            var filter=FilterName(stream.Dict);byte[] streamData;
+            if(filter=="FlateDecode")streamData=Inflate(stream.Data);
+            else if(filter is null or "Identity")streamData=stream.Data;
+            else throw new NotSupportedException("PDF content filter is unsupported: "+filter);
+            if(output.Length+streamData.Length>limits.MaxStreamBytes)throw new InvalidDataException("PDF decoded content limit exceeded.");output.Write(streamData);
+        }
+        return output.ToArray();
+    }
+    internal PdfDict? ResourceFonts(PdfDict page)
+    {
+        if(!page.TryGetValue("Resources",out var resourcesObj))return null;
+        if(Resolve(resourcesObj) is not PdfDict resources)throw new InvalidDataException("PDF page Resources is not a dictionary.");
+        if(!resources.TryGetValue("Font",out var fontsObj))return null;
+        return Resolve(fontsObj) as PdfDict??throw new InvalidDataException("PDF Resources /Font is not a dictionary.");
     }
     private byte[] Inflate(byte[] compressed)
     {

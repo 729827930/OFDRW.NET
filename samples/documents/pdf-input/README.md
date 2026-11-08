@@ -5,3 +5,8 @@ TrueType fixture; `report.json` is `PdfDocumentInfo` from the bounded read-only 
 
 This stage reports page count/MediaBox/decoded content sizes and filter names only:
 **no text extraction, no PDF→OFD conversion, no encryption/signature/xref-stream/object-stream support.**
+
+Text extraction samples:
+- `simple.pdf` / `type0.pdf` — handcrafted simple WinAnsi and Type0 ToUnicode inputs.
+- `type3-unsupported.pdf` — clearly refused Type3 input.
+- `text-report.json` — `PdfTextResult` for `simple.pdf`.
