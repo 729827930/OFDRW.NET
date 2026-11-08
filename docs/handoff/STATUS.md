@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+271验证提交`52ada7304cd2ac140aade2b63f98b92e4283bb77`；全套1897/0、4项字体子集包专项、publish 27文件两增量一致、独立`acceptance_font_subset_package.py`（仅字体部件变化/FontTools/export-text/PNG像素/PDF/覆盖拒绝/源不变）与常规acceptance 23项通过；font-subset-package样例入库。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-271-font-subset-package.json) · [追加记录](../verification/increment-271-completion.json)
+
+271新增字体子集写回OFD包：仅替换被引用TrueType FontFile载荷、其余部件字节不变；CFF/集合/复合字形/超限拒绝，源与目标不覆盖保护。 [边界](../FONT-SUBSET-PACKAGE.md)
 270验证提交`4d56e4027f09aab8022d32d25e122bfd1142a71e`；全套1893/0、5项字体子集写入专项、publish 27文件两增量一致、独立`acceptance_ttf_subset.py`（sfnt/整字体校验和、FontTools glyphCount/cmap/hmtx/used轮廓、未用空轮廓、1568→1364）与常规acceptance 23项通过；ttf-subset样例入库。 [范围](../FONT-SUBSET-WRITING.md) · [证据](../verification/increment-270-ttf-subset.json) · [追加记录](../verification/increment-270-completion.json)
 
 270新增TrueType保留glyph ID子集写入：真实生成字体字节，未用字形空轮廓、其余表/cmap/hmtx不变；未写OFD包，CFF/TTC/保留复合字形拒绝。 [边界](../FONT-SUBSET-WRITING.md)
