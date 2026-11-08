@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+274验证提交`d0b6438d6e8b40326a0b8ce5715c802ad05cd952`；全套1903/0、8+7项字体子集/复合专项、publish 27文件两增量一致、独立acceptance（复合字体680字节/glyph3、组件改写、文本/PNG一致、CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-274-font-subset-composite.json) · [追加记录](../verification/increment-274-completion.json)
+
+274新增复合字形闭包子集：保留组件、重编号改写组件glyphIndex、循环/越界/深度/组件数拒绝；未引用复合字形可清空。 [边界](../FONT-SUBSET-PACKAGE.md)
 273验证提交`fd1daaf1b929467b79ed91af25470c8a71dc1d21`；全套1901/0、7+6项字体子集/cmap/重编号专项、publish 27文件两增量一致、独立acceptance（1188→1108、glyphCount12→3、A/V新ID1/2、文本/PNG不变、CLI一致）与常规acceptance 23项通过。 [范围](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-273-font-subset-compact.json) · [追加记录](../verification/increment-273-completion.json)
 
 273新增opt-in glyph重编号紧凑子集（简单TrueType）：glyph0+used新ID、重写glyf/loca/hmtx/hhea/maxp/cmap/post/head；CFF/复合字形/其他cmap格式拒绝；包重写仍只替换字体载荷。 [边界](../FONT-SUBSET-PACKAGE.md)
