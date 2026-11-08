@@ -1,0 +1,51 @@
+{
+  "round": 262,
+  "checkedUTC": "2026-11-08T15:15:21.111873+00:00",
+  "implementationCommit": "3273a22eccabfabe24484bbacf9e4dfe127de82a",
+  "baseCommit": "e08d782c8e616ee736845f384e7251adc758082e",
+  "platform": "Windows-11-10.0.26300-SP0 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Read-only structural diagnostics for declared OFD signature indexes with resolved Relative base chains: bounded chain depths/roots, declared metadata observations (method/date/digest method/empty SignedValue/opaque SignedInfo fields), explicit refusal for missing/self/cyclic/too-deep Relative references. No digest, signature, seal, timestamp, certificate, trust or signer verdict; SignedValue content never opened. New CLI inspect-signature-chains; existing metadata/digest commands unchanged.",
+  "verificationJson": {"path": "docs/verification/increment-262-signature-diagnostics.json", "sha256": "afab317b3ba2a66d9ee6c47d0c042c2035acda84eb90dfd565bfb47f21931363"},
+  "tests": {
+    "class": {"path": "tests/Ofdrw.Tests/SignatureDiagnosticsTests.cs", "cases": 6, "failures": 0},
+    "fullSuite": {"tests": 1866, "failures": 0, "time": "54.554609", "resultXmlSha256": "f7c89d56398b2bc61bdb5734f3e58d4d28cbb06fe2798d634f0a73f1efe423ef", "logSha256": "012081186014461fe1b88601f47a44f09dfcd0abd32887502801f0e6dd574d64"}
+  },
+  "capabilities": {
+    "api": "OfdReader.ReadSignatureDiagnostics(documentIndex, SignatureReadLimits?, SignatureChainLimits?) returns SignatureChainReport with Scope, always-NOT_VERIFIED status, StructuralChecksCompleted, counts/roots/max depth, SignatureChainNode list and bounded issues",
+    "chains": "Relative references resolve to declared IDs with deterministic depths; branching bases supported; missing/self/cyclic references and depth > MaxChainDepth(16,1..64) refuse explicitly; issue budget MaxIssues(128,1..1024)",
+    "observations": "Undeclared SignatureMethod/SignatureDateTime/References CheckMethod, unparseable date, declared zero-byte SignedValue and opaque SignedInfo fields are bounded Warning/Information items; no cryptographic conclusion",
+    "payloads": "SignedValue content is never opened or hashed; only package-declared byte length is exposed; unsigned input returns an empty completed report",
+    "cli": "inspect-signature-chains input.ofd [one-based-document-number] prints the report JSON; inspect-signatures and compare-signature-reference-digests are unchanged"
+  },
+  "supersededAssertions": [],
+  "publish": {"files": 27, "twoForcedNonIncrementalPublishesByteIdentical": 27, "licenseBytesEqualLinux253Record": true},
+  "signatureAcceptance": {
+    "passed": true,
+    "reportSha256": "df33d8d26da2d27d2b05bc4c05df3ce9cbbb43fa4198a71653117e06640f2498",
+    "checks": "Independent Python OFD XML verifies the s1<-s2<-s3 Relative chain, Sign/Sign/Seal types, Provider/method/date/References metadata, 23-byte opaque SignedValue marker and absence of certificate/key-like parts; published inspect-signature-chains reports 3/1/2/NOT_VERIFIED, exposes no payload marker and no validity claim; inspect-signatures still works; missing Relative target exits1",
+    "script": "scripts/acceptance_signature_diagnostics.py"
+  },
+  "generalAcceptance": {"passed": true, "checks": 23, "reportSha256": "255e59d604e61d6bbff35fe58cf6b741acdce02ca509048f76f63946b1e0b200", "testTools": {"fonttools": "4.61.1", "Pillow": "12.3.0"}, "windowsTested": true},
+  "samples": {"directory": "samples/documents/signature-diagnostics", "deterministic": true, "sourceOfdSha256": "625b2ed3be056c399884a3c1c5fbb002cee64ba677e17bed54e9e6cd7330097e", "brokenOfdSha256": "d30d4f319bed9d9a190bc368d4edcbdeae6d0c27b3cf58aa17a78d0364a2b823", "reportSha256": "a2638adb06a505ade45fab1e11500b2afc45f0f50496fca2e412b98e19b0e018"},
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 414,
+    "requiredTrackedFiles": 114,
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["HANDOFF.md", "docs/handoff/STATUS.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/NEXT-AI.md", "docs/handoff/BACKLOG.md", "docs/SIGNATURE-DIAGNOSTICS.md", "samples/documents/signature-diagnostics/README.md", "scripts/verify_handoff.py"],
+    "inventory": "Status counts unchanged; signature handling remains Partial because actual verification, certificate/trust/timestamp/chain validation, payload content processing and signing stay unsupported",
+    "frozenRecordsUnchanged": ["docs/handoff/cold-start.json", "docs/handoff/windows-cold-start.json", "all earlier verification JSON files", "all frozen visual/reference thresholds"]
+  },
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; isolated CLI Home/test assets; no certificate, credential, deployment, package publication or force push",
+  "limitations": [
+    "No digest computation/comparison, signature/seal verification, certificate/trust/timestamp/chain validation or signer identity; NOT_VERIFIED always",
+    "SignedValue content is never opened; only declared package length is reported",
+    "Relative chains are structural only; a resolvable base signature is not checked, trusted or verified",
+    "No signing/editing of signatures and no network access; signed inputs remain limited to explicit signature-only diagnostics/CLI paths",
+    "No Linux-only visual renderers were run; earlier cross-backend visual failures and thresholds unchanged",
+    "Old77 PDF byte mismatch and all earlier frozen failures remain",
+    "Independent verification used committed deterministic bytes, Python ZIP/XML checks and published CLI outcomes; not a second AI review"
+  ],
+  "note": "Follow-up record commit after implementation commit 3273a22eccabfabe24484bbacf9e4dfe127de82a"
+}

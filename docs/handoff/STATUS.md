@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+262验证提交`3273a22eccabfabe24484bbacf9e4dfe127de82a`；全套1866/0、6项签名结构诊断专项、publish 27文件两增量一致、独立`acceptance_signature_diagnostics.py`（3项链/描述元数据/不透明载荷、CLI NOT_VERIFIED且无marker/无有效性声明、broken链退出1）与常规acceptance 23项通过；样例`samples/documents/signature-diagnostics`入库。 [范围](../SIGNATURE-DIAGNOSTICS.md) · [证据](../verification/increment-262-signature-diagnostics.json) · [追加记录](../verification/increment-262-completion.json)
+
+262新增签名索引只读结构诊断与Relative链解析；不打开SignedValue内容、不算摘要、不验签、不联网。 [边界](../SIGNATURE-DIAGNOSTICS.md)
 261验证提交`bf64b24b10b1b0753d32601ea15a86e7db2d6e92`；全套1860/0、6项扩展/版本专项、publish 27文件两增量一致、独立`acceptance_extensions_versions.py`（版本/两扩展根/infoset恒等、无扩展标记、无同意拒绝且无输出、同意后PDF/SVG字节一致、HTML、Pillow）与常规acceptance 23项通过；样例`samples/documents/extensions-versions`入库。 [范围](../EXTENSIONS-VERSIONS.md) · [证据](../verification/increment-261-extensions-versions.json) · [追加记录](../verification/increment-261-completion.json)
 
 261新增Extensions/Versions有界只读约定：受限被动扩展模型、Version/DocType校验、静态转换显式省略同意、编辑合并显式拒绝。 [边界](../EXTENSIONS-VERSIONS.md)
