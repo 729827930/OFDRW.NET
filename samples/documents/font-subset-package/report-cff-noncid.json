@@ -3,12 +3,12 @@
   "ReplacedFonts": 1,
   "SkippedFonts": 0,
   "OriginalFontBytes": 764,
-  "SubsetFontBytes": 764,
+  "SubsetFontBytes": 752,
   "Parts": [
     {
       "PartPath": "Doc_0/Res/font-1.otf",
       "OriginalBytes": 764,
-      "NewBytes": 764,
+      "NewBytes": 752,
       "UsedGlyphs": 2,
       "Replaced": true,
       "SkipReason": null

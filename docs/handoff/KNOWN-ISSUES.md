@@ -1,5 +1,6 @@
 # 真实失败与未验证事项
 
+当前280：非CID CFF INDEX重建缩短（首版，764→752字节）：未用charstring单字节endchar、重建INDEX、重编码Top DICT绝对偏移、重写OTTO表；Tool优先Shorten、CID回退等长cull；CID FDArray/FDSelect/Private偏移重写仍未做。6+12专项、全套1914、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-280-cff-shortening.json)
 当前279：Non-CID CFF覆盖（合成fixture + 等长cull/包重写验证）；**未交付CFF INDEX缩短**（task-27 pending）。5+12专项、全套1913、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-279-cff-noncid.json)
 当前278：CFF集合端到端覆盖（OTC→ExtractFace→等长cull→包替换）：CFF集合样例OTC216232→独立OTTO116704，文本/PNG/CLI一致；**未交付CFF INDEX缩短/偏移重写**。4+11专项、全套1911、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-278-cff-collection.json)
 当前277：CFF等长CharStrings清空子集（首版）：未用字形endchar等长填充、used逐字节保留、glyph ID/偏移/长度不变，重写sfnt校验和；包重写对CFF改用cull，CFF+重编号/cmap裁剪拒绝；CFF2/raw CFF/TTC/损坏拒绝。3+10专项、全套1909、publish 27文件两构建一致、独立acceptance（118608等长、752未用填充、A/B不变、文本/PNG一致）与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-277-cff-subset.json)

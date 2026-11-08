@@ -48,7 +48,7 @@ public static class OfdFontSubsetter
             }
             if(usage.IsCff)
             {
-                var cffResult=CffSubsetter.Cull(subsetSource,ids);
+                CffSubsetResult cffResult;try{cffResult=CffShortener.Shorten(subsetSource,ids);}catch(NotSupportedException){cffResult=CffSubsetter.Cull(subsetSource,ids);}
                 original+=originalData.Length;
                 if(!cffResult.Changed){skipped++;subsetBytes+=originalData.Length;changed.Add(new(usage.FontDataPath,originalData.Length,originalData.Length,ids.Count,false){SkipReason="CFF font had no unused glyph outlines to cull."});continue;}
                 replacements.Add(usage.FontDataPath,cffResult.FontBytes);replaced++;subsetBytes+=cffResult.NewBytes;

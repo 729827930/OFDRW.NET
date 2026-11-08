@@ -9,6 +9,7 @@ internal static class CffSubsetterTests
         ("CFF refusals reject collections raw fonts and out-of-range glyphs",Refusals),
         ("CFF collection face extraction feeds the cull writer",CollectionFace),
         ("Non-CID CFF culling preserves glyph IDs and length",NonCid),
+        ("Non-CID CFF INDEX rebuild shortens payload while keeping used glyphs",ShortenNonCid),
         ("CFF subset samples are deterministic",Samples)
     ];
     static byte[] Cff()=>File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));
@@ -50,6 +51,13 @@ internal static class CffSubsetterTests
         var a=font.GetGlyphId('A');var b=font.GetGlyphId('B');Yes(a!=0&&b!=0);var result=CffSubsetter.Cull(bytes,new ushort[]{0,a,b});
         Eq(true,result.Changed);Eq(bytes.Length,result.NewBytes);Eq(4,result.GlyphCount);Eq(3,result.KeptGlyphs);var subset=SfntFont.Load(result.FontBytes);Eq(4,subset.GlyphCount);Eq(font.GetGlyphMetrics(a),subset.GetGlyphMetrics(a));
     }
+    static void ShortenNonCid()
+    {
+        var bytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var font=SfntFont.Load(bytes);var a=font.GetGlyphId('A');var b=font.GetGlyphId('B');
+        var result=CffShortener.Shorten(bytes,new ushort[]{0,a,b});Yes(result.NewBytes<result.OriginalBytes);var subset=SfntFont.Load(result.FontBytes);Eq(4,subset.GlyphCount);Eq(font.GetGlyphMetrics(a),subset.GetGlyphMetrics(a));Eq(font.GetGlyphMetrics(b),subset.GetGlyphMetrics(b));
+        Eq(true,result.FontBytes.SequenceEqual(CffShortener.Shorten(bytes,new ushort[]{0,a,b}).FontBytes));
+        var cid=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf"));Refuse(()=>CffShortener.Shorten(cid,new ushort[]{0}));
+    }
     static void Samples()
     {
         var directory=Environment.GetEnvironmentVariable("OFDRW_TEST_ASSET_DIR");if(directory==null)return;
@@ -57,6 +65,7 @@ internal static class CffSubsetterTests
         var bytes=Cff();var font=SfntFont.Load(bytes);var used=new List<ushort>{0,font.GetGlyphId('A'),font.GetGlyphId('B')};
         var result=CffSubsetter.Cull(bytes,used);
         File.WriteAllBytes(Path.Combine(folder,"subset.otf"),result.FontBytes);
+        var ncBytes=File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"Fixtures/CffComposite/cff.otf"));var ncFont=SfntFont.Load(ncBytes);var ncUsed=new List<ushort>{0,ncFont.GetGlyphId('A'),ncFont.GetGlyphId('B')};var shortened=CffShortener.Shorten(ncBytes,ncUsed);File.WriteAllBytes(Path.Combine(folder,"shortened.otf"),shortened.FontBytes);
         File.WriteAllText(Path.Combine(folder,"report.json"),JsonSerializer.Serialize(new{result.GlyphCount,result.KeptGlyphs,result.RemovedGlyphs,result.OriginalBytes,result.NewBytes,result.Changed},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

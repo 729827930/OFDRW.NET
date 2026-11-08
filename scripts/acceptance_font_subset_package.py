@@ -380,8 +380,8 @@ try:
         if len(nc_parts) != 1 or len(nc_changed) != 1:
             raise AssertionError("Non-CID CFF package changed unexpected parts")
         nc_original_font = nco.read(nc_parts[0]); nc_font = ncs.read(nc_parts[0])
-    if len(nc_original_font) != len(nc_font):
-        raise AssertionError("Non-CID CFF cull changed payload length")
+    if len(nc_font) >= len(nc_original_font):
+        raise AssertionError("Non-CID CFF shortening did not reduce payload bytes")
     nc_before = TTFont(__import__("io").BytesIO(nc_original_font), lazy=False)
     nc_after = TTFont(__import__("io").BytesIO(nc_font), lazy=False)
     nc_cmap = nc_before.getBestCmap()
