@@ -19,7 +19,7 @@ public sealed class OfdLinkEditor
     {
         ArgumentNullException.ThrowIfNull(reader);this.reader=reader;
         _=new OfdNavigationEditor(reader); // Same canonical single unsigned document/permission and source-byte boundary.
-        reader.ValidateAllLinks();
+        reader.ValidateAllLinks();for(var page=1;page<=reader.GetPageCount();page++)if(reader.GetPageUnsupportedActions(page).Count!=0)throw new NotSupportedException("Link editing refuses documents with unsupported non-Goto/URI object actions; their execution/navigation semantics cannot be preserved.");
     }
     private void Charge(long bytes)
     {if(operations>=1024||bytes>128*1024*1024-work)throw new InvalidDataException("Link editor operation/input-work limit exceeded.");operations++;work+=bytes;}

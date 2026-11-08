@@ -28,6 +28,7 @@ public sealed class OfdPage
     public IReadOnlyList<TextObject> TextObjects { get; }
     public IReadOnlyList<OfdObjectLink> Links { get; }
     public IReadOnlyList<OfdExternalLink> ExternalLinks { get; }
+    public IReadOnlyList<OfdUnsupportedAction> UnsupportedActions { get; }
     public bool HasTemplates => Templates.Count > 0;
     public PageStructureStatistics Structure { get; }
 
@@ -36,7 +37,7 @@ public sealed class OfdPage
         Structure = PageBlockTree.MeasurePage(document, !(parsing?.AllowAnonymousPageBlocks ?? true));
         xml = new XDocument(document);
         var root = OfdXml.RequireRoot(xml, "Page");
-        var parsedLinks = OfdObjectLink.ParsePageLinks(xml); Links = parsedLinks.Internal; ExternalLinks = parsedLinks.External;
+        var parsedLinks = OfdObjectLink.ParsePageLinks(xml); Links = parsedLinks.Internal; ExternalLinks = parsedLinks.External; UnsupportedActions = parsedLinks.Unsupported;
         Area = PageArea.Parse(root.Element(OfdXml.Namespace + "Area"));
         PhysicalBox = Area?.PhysicalBox;
         Templates = Array.AsReadOnly(root.Elements(OfdXml.Namespace + "Template").Select(t => new TemplateReference(

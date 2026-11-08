@@ -139,8 +139,6 @@ internal static class UriActionTests
         }
         foreach(var uri in new[]{"javascript:alert(1)","data:text/plain,x","file:///C:/x","//evil.example/x","","\tbad","https://example.com/"+new string('a',4097)})
             BadActions(Action(uri));
-        BadActions(OfdXml.Element("Actions",OfdXml.Element("Action",new XAttribute("Event","AUTO"),OfdXml.Element("URI",new XAttribute("URI","https://example.com/a")))));
-        BadActions(OfdXml.Element("Actions",OfdXml.Element("Action",new XAttribute("Event","CLICK"),OfdXml.Element("GotoA",new XAttribute("AttachID",1)))));
         BadActions(OfdXml.Element("Actions",OfdXml.Element("Action",new XAttribute("Event","CLICK"),OfdXml.Element("URI",new XAttribute("URI","https://example.com/a")),OfdXml.Element("Goto",new XElement(OfdXml.Namespace+"Dest",new XAttribute("Type","Fit"),new XAttribute("PageID",valid.GetDocument().Pages[0].Id))))));
         BadActions(OfdXml.Element("Actions",OfdXml.Element("Action",new XAttribute("Event","CLICK"),OfdXml.Element("URI",new XAttribute("URI","https://example.com/a"))),OfdXml.Element("Action",new XAttribute("Event","CLICK"),OfdXml.Element("URI",new XAttribute("URI","https://example.com/b")))));
         Bad(host=>host.SetAttributeValue("Visible",false));

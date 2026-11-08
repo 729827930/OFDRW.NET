@@ -35,14 +35,15 @@ internal static class LinkCommands
             long reserved=0;
             var pages=Enumerable.Range(1,reader.GetPageCount(doc)).Select(p=>
             {
-                var links=reader.GetPageLinks(p,doc);reserved+=128;
+                var links=reader.GetPageLinks(p,doc);var unsupported=reader.GetPageUnsupportedActions(p,doc);reserved+=128;
                 foreach(var link in links)
                 {
                     if((link.SourcePath?.Length??0)>4096)throw new InvalidDataException("Link inspection source path exceeds4096characters.");
                     reserved+=1024+6L*(link.SourcePath?.Length??0);
                     if(reserved>2*1024*1024)throw new InvalidDataException("Link inspection output reservation exceeds2MiB.");
                 }
-                return new{Page=p,Links=links};
+                foreach(var action in unsupported){reserved+=512;if((action.SourcePath?.Length??0)>4096)throw new InvalidDataException("Unsupported-action inspection source path exceeds4096characters.");reserved+=6L*(action.SourcePath?.Length??0);if(reserved>2*1024*1024)throw new InvalidDataException("Link inspection output reservation exceeds2MiB.");}
+                return new{Page=p,Links=links,UnsupportedActions=unsupported};
             }).ToArray();
             var data=JsonSerializer.SerializeToUtf8Bytes(pages,new JsonSerializerOptions{WriteIndented=true,Converters={new JsonStringEnumConverter()}});
             if(data.Length>2*1024*1024)throw new InvalidDataException("Link inspection output exceeds2MiB.");Console.WriteLine(System.Text.Encoding.UTF8.GetString(data));return 0;

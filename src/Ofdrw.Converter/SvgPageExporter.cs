@@ -56,7 +56,7 @@ public static partial class SvgPageExporter
         private readonly Dictionary<(SfntFont,ushort),GlyphDefinition> glyphPaths=[];
         private readonly Dictionary<string,(string Id,string Format)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<(string Source,string Mask),(string Id,string Format)> maskedImages=[];
-        private readonly HashSet<(string Path,int Instance,OfdId Id)> omittedLinks=[];
+        private readonly HashSet<(string Path,int Instance,OfdId Id)> omittedLinks=[];private readonly HashSet<(string Path,int Instance,OfdId Id)> unsupportedActionOwners=[];
         private Box pageBox;private long work,imagePixels,imageBytes,unicodeUnits;private int nodes,commands,masks,objects,nextId,strokeClipPoints;
         internal Export(OfdReader reader,SvgPageOptions options,Action<long>? aggregateCharge=null){if(options.MaxWork<=0||options.MaxWork>64L*1024*1024||!Enum.IsDefined(options.TextAdvances)||!Enum.IsDefined(options.ImageSources))throw new ArgumentOutOfRangeException(nameof(options));this.reader=reader;this.options=options;this.aggregateCharge=aggregateCharge;fonts=new(new PdfFile(),Charge,options.TextAdvances);}
         private void Charge(long n){if(n<0||n>options.MaxWork-work)throw new InvalidDataException("SVG work budget exceeded.");aggregateCharge?.Invoke(n);work+=n;}
@@ -109,7 +109,7 @@ public static partial class SvgPageExporter
                 // Only the passive bounded index/locations are validated here. No attachment
                 // content is decompressed solely for omission; body aliases still render normally.
             }
-            _=reader.GetAnnotationAppearances(o.DocumentIndex);var pageLinks=reader.GetPageLinks(number,o.DocumentIndex);var externalLinks=reader.GetPageExternalLinks(number,o.DocumentIndex);
+            _=reader.GetAnnotationAppearances(o.DocumentIndex);var pageLinks=reader.GetPageLinks(number,o.DocumentIndex);var externalLinks=reader.GetPageExternalLinks(number,o.DocumentIndex);foreach(var unsupported in reader.GetPageUnsupportedActions(number,o.DocumentIndex))unsupportedActionOwners.Add((unsupported.SourcePath??throw new InvalidDataException("Validated unsupported action lacks source identity."),unsupported.TemplateInstance,unsupported.ObjectId));
             if((pageLinks.Count!=0||externalLinks.Count!=0)&&!o.OmitObjectLinks)throw new NotSupportedException("SVG interactive page links are unsupported; static omission requires explicit OmitObjectLinks.");
             foreach(var link in pageLinks)
             {
@@ -351,10 +351,11 @@ public static partial class SvgPageExporter
             }
             if(x.Element(OfdXml.Namespace+"Actions")!=null)
             {
-                // Never treat consent as permission to ignore arbitrary Actions.
-                // Match the exact validated physical source and template occurrence;
-                // Composite/annotation expansion cannot impersonate a direct owner.
-                if(!options.OmitObjectLinks||source.IsAnnotation||source.CompositeOwnerId!=null||graphic.Id is not{}id||!omittedLinks.Remove((source.PagePath,source.TemplateInstance,id)))throw new NotSupportedException("SVG action lacks a validated direct object-link instance.");
+                // Never treat consent as permission to ignore arbitrary Actions. Supported Goto/URI links need
+                // explicit omission consent and an exact physical source/template occurrence match; well-formed
+                // unsupported action kinds are metadata this static exporter does not emit.
+                var omitted=options.OmitObjectLinks&&!source.IsAnnotation&&source.CompositeOwnerId==null&&graphic.Id is{}omittedId&&omittedLinks.Remove((source.PagePath,source.TemplateInstance,omittedId));
+                if(!omitted&&(source.IsAnnotation||source.CompositeOwnerId!=null||graphic.Id is not{}unsupportedId||!unsupportedActionOwners.Contains((source.PagePath,source.TemplateInstance,unsupportedId))))throw new NotSupportedException("SVG action lacks a validated direct object-link instance.");
             }
             foreach(var id in new[]{source.Layer.DrawParameter,graphic.Style.DrawParameter}.OfType<OfdId>())source.Resources.ValidateDrawingParameters(id);
             var paint=source.ResolvePaintStyle(graphic);var s=paint.Style;if(!s.Visible&&paint.AxialFill==null&&paint.RadialFill==null&&paint.PatternFill==null)return;

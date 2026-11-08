@@ -99,7 +99,7 @@ internal static class TwentySeventhTests
     }
     private static void Malformed()
     {
-        using var a=Linked();foreach(var change in new Action<XElement>[] {x=>x.SetAttributeValue("Event","PO"),x=>x.Add(OfdXml.Element("Region")),x=>x.RequireElement("Goto").ReplaceWith(OfdXml.Element("URI",new XAttribute("URI","javascript:alert(1)"))),x=>x.Add(new XElement(x.RequireElement("Goto"))),x=>x.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",99999),x=>x.Name=XName.Get("Action","urn:foreign")})
+        using var a=Linked();foreach(var change in new Action<XElement>[] {x=>x.Attribute("Event")!.Remove(),x=>x.Add(OfdXml.Element("Region")),x=>x.RequireElement("Goto").ReplaceWith(OfdXml.Element("URI",new XAttribute("URI","javascript:alert(1)"))),x=>x.Add(new XElement(x.RequireElement("Goto"))),x=>x.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",99999),x=>x.Name=XName.Get("Action","urn:foreign")})
         {using var bad=Mutate(a,(p,x)=>{if(p==a.GetPagePath(1))change(x.Descendants(OfdXml.Namespace+"Action").Single());});ThrowsAny(()=>bad.GetPageLinks(1));ThrowsAny(()=>PdfExporter.Build(bad));}
         using var po=Mutate(a,(p,x)=>{if(p==a.GetPagePath(3))x.Root!.Add(OfdObjectLink.Actions(Target(a)));});Throws<NotSupportedException>(()=>po.GetPageLinks(3));
         using var duplicate=Mutate(a,(p,x)=>{if(p==a.GetPagePath(1)){var g=x.Descendants(OfdXml.Namespace+"PathObject").First();g.Add(new XElement(g.Element(OfdXml.Namespace+"Actions")!));}});ThrowsAny(()=>duplicate.GetPageLinks(1));

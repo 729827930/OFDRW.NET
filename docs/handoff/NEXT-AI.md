@@ -1,5 +1,7 @@
 # 给下一位AI的可执行接续说明
 
+257补齐非Goto/URI动作的只读容错：GotoA/Sound/Movie/页面 PO/DO、非CLICK自动事件与未知动作不再阻断页面加载；`OfdPage.UnsupportedActions`、`OfdReader.GetPageUnsupportedActions`/`UnsupportedActionUsage` 记录页面与首层模板实例；不执行/不联网/不导航，PDF 不输出、静态 SVG 容忍且不含锚点；合并/页面组合与链接编辑明确拒绝（不可保留则失败）；CLI `inspect-links` 报告 `UnsupportedActions`。5专项、全套1834、publish 27文件两构建一致、独立`acceptance_unsupported_actions.py`与常规acceptance 23项通过；样例入库。下一步按队列做 C3 表格表头/分片 RowSpan 或 C4 多源簇 region。 [范围与位置](../UNSUPPORTED-ACTIONS.md) · [证据](../verification/increment-257-unsupported-actions.json)
+
 256补齐直接宿主对象的`CLICK` `URI`外部链接：只读校验（http/https/mailto/相对引用，Base 限 http/https；拒绝 javascript/data/file/控制字符/组合动作）、Reader `GetPageExternalLinks`/`ExternalObjectLinkUsage`、PDF `/A /S /URI` 链接输出（无 Dest）、SVG 仍须显式 `--omit-object-links` 静态省略、模板/旋转/复制/裁剪/合并保留；页面不再因 URI 动作整体抛错。7专项、全套1829、publish 27文件两构建一致、独立`acceptance_uri_actions.py`与常规acceptance 23项通过；样例入库。不执行/不联网；GotoA/Sound/Movie/PO/DO/自动事件/多动作仍拒绝。下一步按队列做 C7 非Goto动作只读容错或 C3 表头/分片 RowSpan。 [范围与位置](../URI-ACTIONS.md) · [证据](../verification/increment-256-uri-actions.json)
 
 执行队列（自管理）：[BACKLOG.md](BACKLOG.md)（P0/P1/P2，每轮一项；253/255 已完成项已标注）。

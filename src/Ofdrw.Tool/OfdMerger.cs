@@ -386,6 +386,7 @@ public static partial class OfdMerger
         }
         private XDocument CopyPage(Context c,OfdPage model,string sourcePath,ResourceCatalog catalog,PageArea? area,bool template)
         {
+        if(model.UnsupportedActions.Count!=0)throw new NotSupportedException("Merge/page composition refuses documents with unsupported non-Goto/URI object actions; their execution/navigation semantics cannot be rebound or preserved.");
             if(template&&model.Templates.Count>0)throw new NotSupportedException("Nested templates are not supported by merge.");
             var xml=model.ToXml();var root=xml.Root!;Check(root,"","Area Template PageRes Content");Unique(root,"Area","Content");
             foreach(var e in root.Elements())

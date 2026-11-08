@@ -17,6 +17,10 @@ public sealed record ResolvedExternalObjectLink(OfdId ObjectId,Box Boundary,stri
     /// <summary>Inclusive hit test in the validated page-world rectangle; the URI is never resolved or executed.</summary>
     public bool HitTest(Point worldPoint)=>worldPoint.X>=Boundary.X&&worldPoint.Y>=Boundary.Y&&worldPoint.X<=Boundary.X+Boundary.Width&&worldPoint.Y<=Boundary.Y+Boundary.Height;
 }
+public sealed record ResolvedUnsupportedAction(OfdId ObjectId,string OwnerKind,string Kind,string? Event,string? SourcePath=null,OfdId? TemplateId=null,int TemplateInstance=-1)
+{
+    public bool IsTemplate=>TemplateId!=null;
+}
 public sealed partial class OfdReader
 {
     private int physicalLinkedPages,physicalLinks,resolvedLinkInstances;private long pageModelInputBytes,templateLinkWork;
@@ -128,6 +132,35 @@ public sealed partial class OfdReader
         catch(Exception error)when(error is IOException or InvalidDataException or ArgumentException or NotSupportedException or FormatException or OverflowException or KeyNotFoundException or System.Xml.XmlException)
         {if(externalLinkFailures.Count<4096)externalLinkFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
     }
+    private readonly Dictionary<(string Document,string Page),IReadOnlyList<ResolvedUnsupportedAction>> resolvedUnsupportedActions=[];
+    private readonly Dictionary<(string Document,string Page),ExceptionDispatchInfo> unsupportedActionFailures=[];
+    private int resolvedUnsupportedActionInstances;
+    public (int ValidatedScopes,int CachedFailures,int ResolvedActions) UnsupportedActionUsage=>new(resolvedUnsupportedActions.Count,unsupportedActionFailures.Count,resolvedUnsupportedActionInstances);
+    /// <summary>Well-formed actions this port records but never executes or exports. Page loading is tolerated; structural malformed actions still refuse.</summary>
+    public IReadOnlyList<ResolvedUnsupportedAction> GetPageUnsupportedActions(int pageNumber,int documentIndex=0)
+    {
+        var key=(GetDocumentPath(documentIndex),GetPagePath(pageNumber,documentIndex));if(resolvedUnsupportedActions.TryGetValue(key,out var cached))return cached;if(unsupportedActionFailures.TryGetValue(key,out var failure))failure.Throw();
+        if(resolvedUnsupportedActions.Count+unsupportedActionFailures.Count>=4096)throw new InvalidDataException("Reader validated unsupported-action scope budget exceeded.");
+        try
+        {
+            var page=GetPage(pageNumber,documentIndex);var sources=new List<(OfdPage Page,string Path,OfdId? Template,int Instance,LayerType Order)>();var expanded=page.UnsupportedActions.Count;
+            for(var i=0;i<page.Templates.Count;i++)
+            {
+                if(templateLinkWork>=1000000)throw new InvalidDataException("Reader template-link reference work exceeds1000000.");templateLinkWork++;
+                var reference=page.Templates[i];var template=GetTemplate(reference.Id,documentIndex);expanded+=template.UnsupportedActions.Count;
+                if(expanded>256)throw new InvalidDataException("Expanded page unsupported-action instances exceed256.");
+                if(template.UnsupportedActions.Count>0)sources.Add((template,GetTemplatePath(reference.Id,documentIndex),reference.Id,i,reference.Order??LayerType.Body));
+            }
+            if(expanded>4096-resolvedUnsupportedActionInstances)throw new InvalidDataException("Reader aggregate resolved unsupported-action instances exceed4096.");
+            if(page.UnsupportedActions.Count>0)sources.Add((page,key.Item2,null,-1,LayerType.Body));
+            if(expanded==0){cached=Array.Empty<ResolvedUnsupportedAction>();resolvedUnsupportedActions.Add(key,cached);return cached;}
+            var result=new List<ResolvedUnsupportedAction>();
+            foreach(var source in sources.OrderBy(s=>s.Order))foreach(var action in source.Page.UnsupportedActions)result.Add(new(action.ObjectId,action.OwnerKind,action.Kind,action.Event,source.Path,source.Template,source.Instance));
+            cached=result.AsReadOnly();resolvedUnsupportedActions.Add(key,cached);resolvedUnsupportedActionInstances+=result.Count;return cached;
+        }
+        catch(Exception error)when(error is IOException or InvalidDataException or ArgumentException or NotSupportedException or FormatException or OverflowException or KeyNotFoundException or System.Xml.XmlException)
+        {if(unsupportedActionFailures.Count<4096)unsupportedActionFailures.TryAdd(key,ExceptionDispatchInfo.Capture(error));throw;}
+    }
     public void ValidateAllLinks(int documentIndex=0)
-    {var count=GetPageCount(documentIndex);if(count>1000)throw new InvalidDataException("Object-link document exceeds1000pages.");for(var i=1;i<=count;i++){_=GetPageLinks(i,documentIndex);_=GetPageExternalLinks(i,documentIndex);}}
+    {var count=GetPageCount(documentIndex);if(count>1000)throw new InvalidDataException("Object-link document exceeds1000pages.");for(var i=1;i<=count;i++){_=GetPageLinks(i,documentIndex);_=GetPageExternalLinks(i,documentIndex);_=GetPageUnsupportedActions(i,documentIndex);}}
 }

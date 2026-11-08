@@ -131,7 +131,7 @@ internal static class TwentyEighthTests
     }
     private static void Malformed()
     {
-        using var a=Linked();foreach(var change in new Action<XElement>[] {e=>e.SetAttributeValue("Event","PO"),e=>e.Add(OfdXml.Element("Region")),e=>e.RequireElement("Goto").ReplaceWith(OfdXml.Element("URI",new XAttribute("URI","javascript:alert(1)"))),e=>e.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",888),e=>e.Name=XName.Get("Action","urn:foreign")})
+        using var a=Linked();foreach(var change in new Action<XElement>[] {e=>e.Attribute("Event")!.Remove(),e=>e.Add(OfdXml.Element("Region")),e=>e.RequireElement("Goto").ReplaceWith(OfdXml.Element("URI",new XAttribute("URI","javascript:alert(1)"))),e=>e.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",888),e=>e.Name=XName.Get("Action","urn:foreign")})
         {using var bad=Mutate(a,(p,x)=>{if(p==a.GetTemplatePath(Template(a)))change(x.Descendants(OfdXml.Namespace+"Action").Single());});ThrowsAny(()=>bad.GetPageLinks(1));ThrowsAny(()=>PdfExporter.Build(bad));}
     }
     private static void Legacy()

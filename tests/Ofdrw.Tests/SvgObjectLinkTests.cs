@@ -57,7 +57,7 @@ internal static class SvgObjectLinkTests
     }
     static void Refusals()
     {
-        using var r=Source();var page=r.GetPagePath(1);Action<XElement>[] bad=[x=>x.SetAttributeValue("Event","PO"),x=>x.Add(OfdXml.Element("URI","https://invalid.example/never-accessed")),x=>x.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",999999),x=>x.Add(new XElement(x.RequireElement("Goto"))),x=>x.Name=XName.Get("Action","urn:foreign")];
+        using var r=Source();var page=r.GetPagePath(1);Action<XElement>[] bad=[x=>x.Attribute("Event")!.Remove(),x=>x.Add(OfdXml.Element("URI","https://invalid.example/never-accessed")),x=>x.RequireElement("Goto").RequireElement("Dest").SetAttributeValue("PageID",999999),x=>x.Add(new XElement(x.RequireElement("Goto"))),x=>x.Name=XName.Get("Action","urn:foreign")];
         foreach(var mutate in bad){using var broken=Mutate(r,(p,x)=>{if(p==page)mutate(x.Descendants(OfdXml.Namespace+"Action").First());});Refuse(()=>SvgPageExporter.Build(broken,1,Options()));}
         using var hidden=Mutate(r,(p,x)=>{if(p==page)x.Descendants(OfdXml.Namespace+"Actions").First().Parent!.SetAttributeValue("Visible","false");});Refuse(()=>SvgPageExporter.Build(hidden,1,Options()));
         using var duplicate=Mutate(r,(p,x)=>{if(p==page){var a=x.Descendants(OfdXml.Namespace+"Actions").First();a.Parent!.Add(new XElement(a));}});Refuse(()=>SvgPageExporter.Build(duplicate,1,Options()));
