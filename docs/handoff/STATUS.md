@@ -1,5 +1,9 @@
 # 当前能力与明确缺口
 
+255验证提交`6d84d5c1c5f88b8ab0d89d98d2e326f54df01b0b`；全套1822/0、7项Stamp专项、publish 27文件两次非增量一致、独立`acceptance_stamp_annotations.py`（Python ZIP/XML/PDF/PNG）与常规acceptance 23项通过；样例`samples/documents/stamp-annotations`入库。 [范围](../STAMP-ANNOTATIONS.md) · [证据](../verification/increment-255-stamp-annotations.json) · [追加记录](../verification/increment-255-completion.json)
+
+255补齐上游`AnnotType`剩余项Stamp的静态外观：`Appearance`可为PageBlock树（1..64层）内单个已支持叶子或多个实色PathObject，或单个直接叶子；`Subtype`/`Parameters`按上限保留。读/原生显示/PDF/SVG/HTML显式flatten/编辑移动删除wrap/unwrap/页面旋转复制裁剪/合并均保留`Type=Stamp`与外观身份。Link、混合外观、AddStamp、交互PDF与电子签章/验签仍未支持；三项旧拒绝探针改为仍不支持的Link/空Subtype，原记录保留。 [边界](../STAMP-ANNOTATIONS.md)
+
 254验证提交`ee0ebaf26bd82612b2d9407a94fed0ecd22b947a`；Windows x64 冷启动：Release 0警告0错误、全套1815/1815、27发布文件两次非增量publish逐字节一致、空PATH发布CLI及`scripts/acceptance.py` 23项通过；首轮1811/6项平台字节失败记录保留。 [Windows冷启动](../handoff/windows-cold-start.json) · [追加记录](../verification/increment-254-completion.json)
 
 254把生成文档序列化改为宿主无关：PDF内容流与SVG序列化固定LF；ZIP中央目录固定提交参考的Unix元数据（`0x0314`、文件`0x81A40000`、目录`0x41ED0000`）；`.gitattributes` 把样例SVG与Font许可证保留为字节引用。重生成的确定输入文档322/328与提交Linux参考逐字节一致（6份svg-diagonal仅随机DocID）；4项新测试、Windows全套、publish、CLI与pinned FontTools/Pillow验收通过。macOS/GUI/HTML显示/PDF-UA/厂商互操作/远端CI仍NOT_VERIFIED；Windows程序集/PDB/apphost/deps不声明跨平台一致；旧失败与阈值未改。 [范围与证据](../verification/increment-254-windows-portability.json)

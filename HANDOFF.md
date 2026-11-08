@@ -1,5 +1,9 @@
 # OFDRW.NET 项目交接入口
 
+255提交`6d84d5c1c5f88b8ab0d89d98d2e326f54df01b0b`；补齐上游`AnnotType`的Stamp静态外观（分组PageBlock或单个直叶子接入既有Path/Text/Image外观管线），渲染/PDF/SVG/HTML flatten/编辑移动旋转复制合并保留`Type=Stamp`与外观身份；`Annot.Subtype`/`Parameters`有界保留（不解释）。7专项、全套1822、publish 27文件两构建一致、独立`acceptance_stamp_annotations.py`与常规acceptance 23项通过；样例入库。三项旧拒绝探针按新契约改为Link/空Subtype并保留原记录。 [范围](docs/STAMP-ANNOTATIONS.md) · [证据](docs/verification/increment-255-stamp-annotations.json)
+
+255补齐上游注释类型缺口：Stamp静态外观读/显示/显式flatten/编辑合并；Subtype/Parameters有界保留。Link、混合外观、AddStamp与电子签章/验签仍未支持，真实带签章文档仍受签名输入整体拒绝限制。macOS/HTML/GUI/PDF-UA/厂商互操作/远端CI与旧冻结失败保持。 [范围](docs/STAMP-ANNOTATIONS.md) · [证据](docs/verification/increment-255-stamp-annotations.json) · [追加记录](docs/verification/increment-255-completion.json)
+
 254提交`ee0ebaf26bd82612b2d9407a94fed0ecd22b947a`；Windows x64 冷启动：Release 0警告0错误、全套1815/1815、27发布文件两次非增量publish逐字节一致、空PATH发布CLI及`scripts/acceptance.py` 23项通过；首轮1811/6项平台字节失败记录保留。生成OFD/PDF/SVG/PNG/BMP/JPEG与提交Linux参考逐字节一致（重生成确定输入322/328；6份仅随机DocID）；Windows程序集/PDB/apphost/deps不作跨平台一致声明。 [Windows冷启动](docs/handoff/windows-cold-start.json) · [范围与证据](docs/verification/increment-254-windows-portability.json) · [追加记录](docs/verification/increment-254-completion.json)
 
 254把生成文档序列化改为宿主无关：PDF内容流与SVG序列化固定LF；ZIP中央目录固定提交参考的Unix元数据（`0x0314`、文件`0x81A40000`、目录`0x41ED0000`）；`.gitattributes` 把样例SVG与Font许可证保留为字节引用。4项新测试、Windows full suite、publish、CLI与pinned FontTools/Pillow验收通过；macOS/GUI/HTML显示/PDF-UA/厂商互操作/远端CI仍NOT_VERIFIED，旧失败与阈值未改。 [范围](docs/verification/increment-254-windows-portability.json)
