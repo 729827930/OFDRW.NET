@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+290验证提交`9d8ea73ae1b438102d93530af52621fce36bfb96`；8专项、全套1977/0、publish 27文件两构建一致（提交后强制清构建复核，pre/post仅23个DLL/PDB/exe因SourceRevisionId 564e5c1→9d8ea73不同，deps.json/runtimeconfig.json/2许可证文本相同）、独立acceptance_sm2.py（按规范独立Python SM3+仿射SM2逐字段全等、GB/T 32918.5 A.2标准KAT、第二独立fixture交叉核对、OpenSSL 3.5.9双向互操作6项全真、短密钥/零私钥/坏k/坏点/坏hex/篡改拒绝）、SM4与X509与SES v1/v4/v5回归及常规acceptance 23项通过；sm2-signature样例入库。 [范围](../SM2-SIGNATURE.md) · [证据](../verification/increment-290-sm2.json) · [追加记录](../verification/increment-290-completion.json)
+
+290新增SM2数字签名有界托管原语（gm第六增量；GB/T 32918 sm2p256v1/256位素域/余因子1，SM2-with-SM3签名Sign/SignWithFixedK与验签Verify，ZA=SM3(ENTL‖ID‖a‖b‖Gx‖Gy‖Px‖Py)、e=SM3(ZA‖M)、Jacobian坐标；GB/T 32918.5 A.2标准KAT匹配、OpenSSL 3.5.9双向互操作；仅签名原语非OFD文档验签，不做证书链/信任、GB/T 35275 SignedData容器、SM2加密C1C3C2/密钥交换，不读真实私钥/证书；只用合成/公开标准示例密钥）。 [边界](../SM2-SIGNATURE.md)
 289验证提交`d7ef587db5bb6cc35c1842a4df42cd05c9bdf1b7`；7专项、全套1969/0、publish 27文件两构建一致（提交后强制清构建复核，pre/post仅23个DLL/PDB/exe因SourceRevisionId ba294ea→d7ef587不同，deps.json/runtimeconfig.json/2许可证文本相同）、独立acceptance_sm4.py（按规范独立Python SM4逐字段全等含100万次迭代、第二fixture与空明文交叉核对、短密钥/IV/非16倍数/空密文/坏hex/坏操作/超限/篡改填充拒绝）、X509与SES v1/v4/v5回归及常规acceptance 23项通过；sm4-cipher样例入库。 [范围](../SM4-CIPHER.md) · [证据](../verification/increment-289-sm4.json) · [追加记录](../verification/increment-289-completion.json)
 
 289新增SM4分组密码有界托管原语（gm第五增量；GB/T 32907-2016 128位分组/密钥32轮，裸块EncryptBlock/DecryptBlock与CBC/PKCS#7 EncryptCbc/DecryptCbc，与上游OFDEncryptor内容模式对齐；附录A单块与100万次迭代KAT均匹配；仅密码原语非OFD文档加解密，不生成FEK/IV、不做KDF/SM2包裹/EncryptInfo容器；CryptographicStatus恒NOT_VERIFIED；只用合成/公开标准示例密钥）。 [边界](../SM4-CIPHER.md)
@@ -253,9 +256,9 @@
 | reader / Partial | 元数据、多文档、资源作用域、模板/Composite、源文字/区域/关键词、部分注释附件 | 多源多字形簇的逐字符区域坐标、完整阅读器/资源与外观组合、印章文档、所有编码/交互语义；源文字不是OCR、可见字形或脱敏 |
 | sign / Partial | 签名声明/引用读取、明确SHA256或SM3的未认证摘要比较 | 密码学签名/验签、CMS/SES/信任链/时间/印章；始终NOT_VERIFIED |
 | gv / Pending | .NET已有自身0.1.0程序集配置 | 上游GlobalVar全局版本语义未等价；上游Maven/GlobalVar历史版本不一致，不混称 |
-| gm / Pending | Tool中的有限SM3摘要；SES v1/v4/v5印章/签章只读DER结构解析（285/286/287，不透明证书/签名/时间戳，不验签）；X.509证书只读DER结构解析（288，RFC 5280，不透明公钥/签名/参数/扩展，不验签）；SM4分组密码有界托管原语（289，GB/T 32907裸块+CBC/PKCS#7，附录A单块与100万次迭代KAT匹配，仅原语非文档加解密）；均不代表本模块完成 | SM2/SM3提供器与SM4其他模式breadth、证书链/信任与ASN.1 breadth、SES写入、PEM/私钥加载及已知答案/互操作验收 |
+| gm / Pending | Tool中的有限SM3摘要；SES v1/v4/v5印章/签章只读DER结构解析（285/286/287，不透明证书/签名/时间戳，不验签）；X.509证书只读DER结构解析（288，RFC 5280，不透明公钥/签名/参数/扩展，不验签）；SM4分组密码有界托管原语（289，GB/T 32907裸块+CBC/PKCS#7，附录A单块与100万次迭代KAT匹配，仅原语非文档加解密）；SM2数字签名有界托管原语（290，GB/T 32918 sm2p256v1 SM2-with-SM3签名/验签，A.2标准KAT匹配+OpenSSL 3.5.9双向互操作，仅原语非文档验签）；均不代表本模块完成 | SM2加密C1C3C2/密钥交换、SM3/SM4提供器与其他模式breadth、证书链/信任与ASN.1 breadth、SES写入、PEM/私钥加载及文档级验签/互操作验收 |
 | converter / Partial | 可搜索PDF及显式多文档书签命名空间、静态SVG、原生预览、指定页序/导航、图像导入（含显式多页TIFF页链）、图片快照、有限HTML | PDF输入转换、任意ICC/字体/绘制格式、完整HTML显示、PDF/UA与完整外观/交互保真；多项严格视觉差异未关 |
-| crypto / Pending | 无文档级加解密完整实现（289已在Tool交付SM4/CBC/PKCS#7原语，非文档容器） | 文档保护/加解密容器（FEK/IV生成、口令KDF、SM2包裹、EncryptInfo/DecyptSeed）、提供器与密码学封装；ZIP安全解析不等于加密能力 |
+| crypto / Pending | 无文档级加解密完整实现（289已在Tool交付SM4/CBC/PKCS#7原语、290已交付SM2签名原语，均非文档容器） | 文档保护/加解密容器（FEK/IV生成、口令KDF、SM2加密包裹C1C3C2、EncryptInfo/DecyptSeed）、提供器与密码学封装；ZIP安全解析不等于加密能力 |
 | tool / Partial | unsigned页选择/复制/移动/删除/旋转/裁剪/叠加、对象编辑、替换、元数据/导航/附件及显式跨来源附件ID/书签命名空间等 | 通用复杂内容编辑、全部上下文/图引用保真与任意变换；带签/受限/歧义情况保持明确拒绝 |
 | graphics2d / Pending | .NET已有有界Canvas，不等于Java AWT模块 | 完整Graphics2D录制、字体测量、compositing、任意paint/stroke和平台行为 |
 | archive / Partial | 23规则ID的有界只读预检 | 不是完整OFD-A认证；完整展开、位置/可见性、修复转换、字体/ICC/多媒体等规则依赖和正式互操作仍缺 |
