@@ -25,12 +25,19 @@ public sealed record SesV4Seal(SesV4SealInfo Info, byte[] CertDer, string Signat
 public sealed record SesV4TbsSign(int Version, SesV4Seal Seal, string TimeInfo, byte[] DataHash, string PropertyInfo, IReadOnlyList<SesExtData> Extensions);
 public sealed record SesV4Signature(SesV4TbsSign ToSign, byte[] CertDer, string SignatureAlgorithm, byte[] SignatureValue, byte[]? TimeStamp);
 
-/// <summary>Bounded read-only SES v1 (GM/T 0031-2014) and v4 (GB/T 38540-2020) seal/signature
-/// DER structure parsing. Certificates, signature values, timeInfo/dataHash and picture data
-/// stay opaque bytes; nothing is verified, decrypted, executed or fetched. v5 is detected and
-/// explicitly refused. Stricter than upstream: no non-standard seal tolerance (wrong time
-/// forms, OCTET STRING timeInfo/dataHash, skipped bad extensions or unparseable signInfo are
-/// refused).</summary>
+public sealed record SesV5Property(int Type, string Name, int CertListType, IReadOnlyList<byte[]> Certs, IReadOnlyList<SesCertDigest> CertDigests, string CreateDate, string ValidStart, string ValidEnd);
+public sealed record SesV5SealInfo(SesHeader Header, string EsId, SesV5Property Property, SesPicture Picture, IReadOnlyList<SesExtData> Extensions);
+public sealed record SesV5Seal(SesV5SealInfo Info, byte[] CertDer, string SignatureAlgorithm, byte[] SignedValue, byte[]? TimeStamp);
+public sealed record SesV5TbsSign(int Version, SesV5Seal Seal, string TimeInfo, byte[] DataHash, string PropertyInfo, IReadOnlyList<SesExtData> Extensions);
+public sealed record SesV5Signature(SesV5TbsSign ToSign, byte[] CertDer, string SignatureAlgorithm, byte[] SignatureValue, byte[]? TimeStamp);
+
+/// <summary>Bounded read-only SES v1 (GM/T 0031-2014), v4 (GB/T 38540-2020) and v5
+/// (GM/T 0031-2025) seal/signature DER structure parsing. Certificates, signature values,
+/// timeInfo/dataHash, timestamps and picture data stay opaque bytes; nothing is verified,
+/// decrypted, executed or fetched. Stricter than upstream: no non-standard seal tolerance
+/// (wrong time forms, OCTET STRING timeInfo/dataHash, skipped bad extensions or unparseable
+/// signInfo are refused). v5 reuses the v4 property/sealInfo shape and adds an optional
+/// seal-level [0] timeStamp.</summary>
 public static class SesStructure
 {
     public static SesVersion DetectSealVersion(byte[] der, SesLimits? limits = null)
@@ -89,6 +96,34 @@ public static class SesStructure
             timeStamp = BitString(tagged, limits ?? new SesLimits());
         }
         return new SesV4Signature(tbs, cert, algorithm, value, timeStamp);
+    }
+
+    public static SesV5Seal ParseSealV5(byte[] der, SesLimits? limits = null)
+    {
+        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var version = SealVersion(root);
+        if (version != SesVersion.V5) throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported by the v5 parser; only v5 (GM/T 0031-2025) is parsed.");
+        return ParseSealV5Node(root, limits ?? new SesLimits());
+    }
+
+    public static SesV5Signature ParseSignatureV5(byte[] der, SesLimits? limits = null)
+    {
+        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var version = SignatureVersion(root);
+        if (version != SesVersion.V5) throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported by the v5 parser; only v5 (GM/T 0031-2025) is parsed.");
+        var children = Sequence(root);
+        if (children.Length is not (4 or 5)) throw new InvalidDataException("SES v5 signature must contain toSign/cert/signatureAlgID/signature and optional [0] timeStamp.");
+        var tbs = ParseTbsV5Node(children[0], limits ?? new SesLimits());
+        var cert = OctetString(children[1], limits ?? new SesLimits());
+        var algorithm = Oid(children[2]);
+        var value = BitString(children[3], limits ?? new SesLimits());
+        byte[]? timeStamp = null;
+        if (children.Length == 5)
+        {
+            var tagged = ExplicitTag0(children[4]);
+            timeStamp = BitString(tagged, limits ?? new SesLimits());
+        }
+        return new SesV5Signature(tbs, cert, algorithm, value, timeStamp);
     }
 
     // Upstream VersionParser arity rules: seal 2→v1, 5→v5, 4→header version (5→v5 else v4);
@@ -235,6 +270,69 @@ public static class SesStructure
         var propertyInfo = Ia5(children[4], limits);
         var extensions = children.Length == 6 ? ParseExtensions(ExplicitTag0(children[5]), limits) : [];
         return new SesV4TbsSign(version, seal, timeInfo, dataHash, propertyInfo, extensions);
+    }
+
+    private static SesV5Seal ParseSealV5Node(DerNode root, SesLimits limits)
+    {
+        var children = Sequence(root);
+        if (children.Length is not (4 or 5)) throw new InvalidDataException("SES v5 seal must contain esealInfo/cert/signAlgID/signedValue and optional [0] timeStamp.");
+        var info = ParseSealV5InfoNode(children[0], limits);
+        var cert = OctetString(children[1], limits);
+        var algorithm = Oid(children[2]);
+        var signedValue = BitString(children[3], limits);
+        byte[]? timeStamp = null;
+        if (children.Length == 5) timeStamp = BitString(ExplicitTag0(children[4]), limits);
+        return new SesV5Seal(info, cert, algorithm, signedValue, timeStamp);
+    }
+
+    private static SesV5SealInfo ParseSealV5InfoNode(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length is not (4 or 5)) throw new InvalidDataException("SES_SealInfo must contain header/esID/property/picture and optional extDatas.");
+        var header = ParseHeader(children[0], limits, 5);
+        var esId = Ia5(children[1], limits);
+        var property = ParsePropertyV5Node(children[2], limits);
+        var picture = ParsePicture(children[3], limits);
+        var extensions = children.Length == 5 ? ParseExtensions(children[4], limits) : [];
+        return new SesV5SealInfo(header, esId, property, picture, extensions);
+    }
+
+    private static SesV5Property ParsePropertyV5Node(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length != 7) throw new InvalidDataException("SES v5 SES_ESPropertyInfo must contain type/name/certListType/certList/createDate/validStart/validEnd.");
+        var type = NonNegativeInt(children[0], "seal type");
+        var name = Utf8(children[1], limits);
+        var certListType = NonNegativeInt(children[2], "certListType");
+        if (certListType is not (1 or 2)) throw new InvalidDataException($"SES v5 certListType must be 1 (certs) or 2 (digests); declared {certListType}.");
+        var certs = new List<byte[]>();
+        var digests = new List<SesCertDigest>();
+        foreach (var item in Sequence(children[3]))
+        {
+            if (certListType == 1) certs.Add(OctetString(item, limits));
+            else
+            {
+                var digest = Sequence(item);
+                if (digest.Length != 2) throw new InvalidDataException("CertDigestObj must contain type/value.");
+                digests.Add(new SesCertDigest(Printable(digest[0], limits), OctetString(digest[1], limits)));
+            }
+        }
+        return new SesV5Property(type, name, certListType, certs, digests,
+            GeneralizedTime(children[4]), GeneralizedTime(children[5]), GeneralizedTime(children[6]));
+    }
+
+    private static SesV5TbsSign ParseTbsV5Node(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length is not (5 or 6)) throw new InvalidDataException("SES v5 TBS_Sign must contain version/eseal/timeInfo/dataHash/propertyInfo and optional [0] extDatas.");
+        var version = HeaderVersion(children[0]);
+        if (version != 5) throw new InvalidDataException($"SES v5 parse requires TBS_Sign version 5; declared {version}.");
+        var seal = ParseSealV5Node(children[1], limits);
+        var timeInfo = GeneralizedTime(children[2]);
+        var dataHash = BitString(children[3], limits);
+        var propertyInfo = Ia5(children[4], limits);
+        var extensions = children.Length == 6 ? ParseExtensions(ExplicitTag0(children[5]), limits) : [];
+        return new SesV5TbsSign(version, seal, timeInfo, dataHash, propertyInfo, extensions);
     }
 
     private static DerNode ExplicitTag0(DerNode node)

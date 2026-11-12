@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Independent acceptance for the bounded read-only SES v4 parser: walk the committed synthetic
 v4 seal/signature DER with an independent Python TLV walker, compare every published-CLI report
-field (including SHA-256 of opaque bytes), check the committed model report, verify v5/malformed/
-truncated inputs refuse with exit 1, and confirm v1 samples still parse. No product code is
-reused; no signature is verified."""
+field (including SHA-256 of opaque bytes), check the committed model report, verify unknown-arity/
+malformed/truncated inputs refuse with exit 1, and confirm v1 samples still parse. No product code
+is reused; no signature is verified.
+(287: v5 parsing shipped, so the former v5-shaped unsupported probe became an unknown-arity
+refusal probe.)"""
 import argparse
 import hashlib
 import json
@@ -207,20 +209,17 @@ try:
     def ia5(s):
         return w(0x16, s.encode("ascii"))
 
-    # Independent v5-shaped seal (5 top-level fields, header version 5) must refuse as unsupported.
-    header_v5 = seq(ia5("ES"), w(0x02, b"\x05"), ia5("PY"))
-    prop_v4 = seq(w(0x02, b"\x01"), w(0x0C, "章".encode()), w(0x02, b"\x01"), seq(w(0x04, b"\x01")),
-                  w(0x18, b"20260101000000Z"), w(0x18, b"20260101000000Z"), w(0x18, b"20360101000000Z"))
-    picture = seq(ia5("GIF"), w(0x04, b"G"), w(0x02, b"\x28"), w(0x02, b"\x1e"))
-    info_v5 = seq(header_v5, ia5("ES-V5"), prop_v4, picture)
-    v5 = seq(info_v5, w(0x04, b"\x01"), w(0x06, b"\x2a\x81\x1c\xcf\x55\x01\x83\x45"), w(0x03, b"\x00\x02"), w(0x03, b"\x00\x03"))
-    v5_path = clean / "v5.dat"
-    v5_path.write_bytes(v5)
-    refused = run([executable, "inspect-ses", v5_path], expected=1)
-    if "Unsupported" not in refused.stderr or "v5" not in refused.stderr:
-        raise AssertionError(f"v5 refusal message differs: {refused.stderr}")
+    # 287: v5 parsing shipped, so every recognized version is supported; an unknown top-level
+    # arity must refuse instead. (286 used a v5-shaped unsupported probe here.)
+    unknown = seq(ia5("a"), ia5("b"), ia5("c"))
+    unknown_path = clean / "unknown-arity.dat"
+    unknown_path.write_bytes(unknown)
+    refused = run([executable, "inspect-ses", unknown_path], expected=1)
+    if "Unknown SES seal structure" not in refused.stderr:
+        raise AssertionError(f"unknown-arity refusal message differs: {refused.stderr}")
 
     # Malformed v4: certListType 3 must refuse (exit 1, not Unsupported).
+    picture = seq(ia5("GIF"), w(0x04, b"G"), w(0x02, b"\x28"), w(0x02, b"\x1e"))
     bad_prop = seq(w(0x02, b"\x01"), w(0x0C, "章".encode()), w(0x02, b"\x03"), seq(),
                    w(0x18, b"20260101000000Z"), w(0x18, b"20260101000000Z"), w(0x18, b"20360101000000Z"))
     header_v4 = seq(ia5("ES"), w(0x02, b"\x04"), ia5("PY"))

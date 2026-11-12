@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Independent acceptance for the bounded read-only SES v1 parser: walk the committed synthetic
 seal/signature DER with an independent Python TLV walker, compare every published-CLI report field
-(including SHA-256 of opaque bytes), check the committed model report, and verify v5/truncated
-inputs refuse with exit 1. No product code is reused; no signature is verified.
-(286: the unsupported-version probe moved from v4 to v5 because v4 parsing shipped in 286.)"""
+(including SHA-256 of opaque bytes), check the committed model report, and verify unknown-arity/
+truncated inputs refuse with exit 1. No product code is reused; no signature is verified.
+(286: the unsupported-version probe moved from v4 to v5 because v4 parsing shipped in 286.
+287: v5 parsing shipped, so every recognized version is supported; the probe now checks that an
+unknown top-level arity refuses instead.)"""
 import argparse
 import hashlib
 import json
@@ -172,7 +174,8 @@ try:
     if committed["SignInfo"]["SignatureAlgorithm"] != expected_seal["SignInfo"]["SignatureAlgorithm"]:
         raise AssertionError("Committed model report algorithm differs")
 
-    # Independent v5-shaped seal (5 top-level fields, header version 5) must refuse as unsupported.
+    # 287: v1/v4/v5 are all parsed now, so no recognized version is "unsupported"; instead an
+    # unknown top-level arity must refuse. (285 used a v4 probe, 286 moved it to v5.)
     def w(tag, content):
         if len(content) < 0x80:
             return bytes([tag, len(content)]) + content
@@ -184,14 +187,12 @@ try:
     def ia5(s):
         return w(0x16, s.encode("ascii"))
 
-    header_v5 = seq(ia5("ES"), w(0x02, b"\x05"), ia5("PY"))
-    info_v5 = seq(header_v5, ia5("ES-V5"), seq(w(0x02, b"\x01"), w(0x0C, "章".encode()), seq(), w(0x17, b"260101000000Z"), w(0x17, b"260101000000Z"), w(0x17, b"360101000000Z")), seq(ia5("GIF"), w(0x04, b"G"), w(0x02, b"\x28"), w(0x02, b"\x1e")))
-    v5 = seq(info_v5, w(0x04, b"\x01"), w(0x06, b"\x2a\x81\x1c\xcf\x55\x01\x83\x45"), w(0x03, b"\x00\x02"), w(0x03, b"\x00\x03"))
-    v5_path = clean / "v5.dat"
-    v5_path.write_bytes(v5)
-    refused = run([executable, "inspect-ses", v5_path], expected=1)
-    if "Unsupported" not in refused.stderr or "v5" not in refused.stderr:
-        raise AssertionError(f"v5 refusal message differs: {refused.stderr}")
+    unknown = seq(ia5("a"), ia5("b"), ia5("c"))
+    unknown_path = clean / "unknown-arity.dat"
+    unknown_path.write_bytes(unknown)
+    refused = run([executable, "inspect-ses", unknown_path], expected=1)
+    if "Unknown SES seal structure" not in refused.stderr:
+        raise AssertionError(f"unknown-arity refusal message differs: {refused.stderr}")
     truncated = clean / "truncated.dat"
     truncated.write_bytes(seal_der[:-1])
     run([executable, "inspect-ses", truncated], expected=1)

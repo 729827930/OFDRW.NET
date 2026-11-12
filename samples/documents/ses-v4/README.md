@@ -17,7 +17,7 @@ v4 differences from v1 covered here: GeneralizedTime dates, `certListType` choic
 (1 = certificate list, 2 = cert digest list with PrintableString type), seal-level
 cert/signAlgID/signedValue, TBS GeneralizedTime `timeInfo`, explicit `[0]` optional
 TBS `extDatas` and signature `timeStamp`. The CLI reports opaque fields as byte lengths
-plus SHA-256 only. v5 structures are detected and refused with `Unsupported: ... v5 ...`;
+plus SHA-256 only. v5 structures are parsed as of increment 287 (see `samples/documents/ses-v5/`);
 malformed DER, non-minimal encodings and budget overruns are refused.
 `scripts/acceptance_ses_v4.py` re-derives every report field with an independent Python
 DER walker and requires exact JSON equality.
