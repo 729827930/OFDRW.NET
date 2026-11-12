@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+286验证提交`7021d87c11d243acc19f2dd2d140a93252d46b42`；8专项、全套1946/0、publish 27文件两构建一致（提交后强制清构建复核）、独立acceptance_ses_v4.py（Python DER逐字段全等、v1回归、v5/坏certListType/截断拒绝）与常规acceptance 23项通过；ses-v4样例入库。 [范围](../SES-STRUCTURE.md) · [证据](../verification/increment-286-ses-v4.json) · [追加记录](../verification/increment-286-completion.json)
+
+286新增SES v4只读DER结构解析（gm第二增量；certListType CHOICE/GeneralizedTime/[0]可选扩展与时间戳；v5识别后拒绝；证书/签名不透明；不验签、不读真实证书私钥）。 [边界](../SES-STRUCTURE.md)
 285验证提交`309f69be849ef1958290e9dd61d58e3e89cc7c46`；8专项、全套1938/0、publish 27文件两构建一致（提交后强制清构建复核）、独立acceptance（Python DER逐字段全等、v4/截断拒绝）与常规acceptance 23项通过；ses-v1样例入库。 [范围](../SES-STRUCTURE.md) · [证据](../verification/increment-285-ses-v1.json) · [追加记录](../verification/increment-285-completion.json)
 
 285新增SES v1只读DER结构解析（gm首增量；v4/v5识别后拒绝；证书/签名不透明；不验签、不读真实证书私钥）。 [边界](../SES-STRUCTURE.md)
@@ -241,7 +244,7 @@
 | reader / Partial | 元数据、多文档、资源作用域、模板/Composite、源文字/区域/关键词、部分注释附件 | 多源多字形簇的逐字符区域坐标、完整阅读器/资源与外观组合、印章文档、所有编码/交互语义；源文字不是OCR、可见字形或脱敏 |
 | sign / Partial | 签名声明/引用读取、明确SHA256或SM3的未认证摘要比较 | 密码学签名/验签、CMS/SES/信任链/时间/印章；始终NOT_VERIFIED |
 | gv / Pending | .NET已有自身0.1.0程序集配置 | 上游GlobalVar全局版本语义未等价；上游Maven/GlobalVar历史版本不一致，不混称 |
-| gm / Pending | Tool中的有限SM3摘要；SES v1印章/签章只读DER结构解析（285，不透明证书/签名，不验签）；均不代表本模块完成 | 完整SM2/SM3/SM4提供器、证书/ASN.1 breadth、SES v4/v5解析与写入及已知答案/互操作验收 |
+| gm / Pending | Tool中的有限SM3摘要；SES v1/v4印章/签章只读DER结构解析（285/286，不透明证书/签名，不验签）；均不代表本模块完成 | 完整SM2/SM3/SM4提供器、证书/ASN.1 breadth、SES v5解析与写入及已知答案/互操作验收 |
 | converter / Partial | 可搜索PDF及显式多文档书签命名空间、静态SVG、原生预览、指定页序/导航、图像导入（含显式多页TIFF页链）、图片快照、有限HTML | PDF输入转换、任意ICC/字体/绘制格式、完整HTML显示、PDF/UA与完整外观/交互保真；多项严格视觉差异未关 |
 | crypto / Pending | 无文档级加解密完整实现 | 文档保护/加解密、提供器与密码学封装；ZIP安全解析不等于加密能力 |
 | tool / Partial | unsigned页选择/复制/移动/删除/旋转/裁剪/叠加、对象编辑、替换、元数据/导航/附件及显式跨来源附件ID/书签命名空间等 | 通用复杂内容编辑、全部上下文/图引用保真与任意变换；带签/受限/歧义情况保持明确拒绝 |
