@@ -1,0 +1,141 @@
+{
+  "round": 291,
+  "baseCommit": "e40011160ffd099170280756ea906eab23644176",
+  "scope": "Seventh gm-module increment: bounded managed SM2 public-key encryption primitive (GB/T 32918.4, sm2p256v1 curve, 256-bit prime field, cofactor 1) with SM3 (GB/T 32905). New Ofdrw.Tool.Sm2Encryption implements the SM2 encryption/decryption core independently from the specification, reusing the same-assembly Sm3ReferenceDigest for SM3 and the newly extracted internal Ofdrw.Tool.Sm2Curve for curve arithmetic. Encrypt(M,k,PB): C1=k*G as 0x04||x1(32)||y1(32); (x2,y2)=k*PB; t=KDF(x2||y2, len(M)*8 bits); C2=M XOR t; C3=SM3(x2||M||y2); output the GM/T 0009-2012 raw C1||C3||C2 layout (97-byte header + message-length C2). KDF(Z,klen): for ct=1..ceil(klen/256) compute SM3(Z||ct(4-byte big-endian)), concatenate and truncate to klen/8 bytes (always byte-aligned here). Decrypt(C,dB): parse C1 and verify it is an on-curve uncompressed point, (x2,y2)=dB*C1, t=KDF(x2||y2,len(C2)*8), M=C2 XOR t, u=SM3(x2||M||y2), accept iff u==C3 (else InvalidDataException). Public API: GenerateKeyPair, DerivePublicKey, Encrypt (fresh random k), EncryptWithFixedK (deterministic KAT only), Decrypt. The internal Sm2Curve was extracted from Sm2Signature (Jacobian Double/Add/Mul, one final ToAffine inversion Z^(P-2) mod P per scalar multiplication, ParsePrivateScalar d in [1,n-2], ParsePublicPoint 65-byte 0x04 on-curve, ParseNonce k in [1,n-1], RandomScalar); Sm2Signature now delegates to it with its public API unchanged and 8/8 signature cases regression-green. New CLI sm2-enc-kat runs a fixed-nonce example vector (dB=1649ab77a00637bd5e2efe283fbf353534aa7f7cb89463f208ddbc2920bb0da0, message='encryption standard' (19 bytes), k=4c62eefd6ecfc2b95b92fd6c3d9575148afa17425546d49018e5388d49dd7b4f -> 116-byte C1C3C2, PublicKeyMatches/CipherMatches/DecryptMatches all true); sm2-enc-keygen / sm2-encrypt / sm2-enc-fixed / sm2-decrypt run the primitive with caller-supplied synthetic keys. This is an encryption PRIMITIVE ONLY, NOT the OFD document encryption container: no FEK/IV generation, no password KDF, no SM2 key wrapping into EncryptInfo/DecyptSeed, no ASN.1 SM2Cipher (GB/T 35276-2017 7.2) wrapper, no SM2 key exchange, no integrity protection or key management, no real private key/certificate read. Because Decrypt performs a genuine C3-tag integrity decision, the CLI deliberately omits a misleading CryptographicStatus=NOT_VERIFIED field and expresses result via Scope plus match booleans. Strict refusals: non-empty message (an all-zero KDF stream is refused), private key 32 bytes with d in [1,n-2], public key 65 bytes 0x04||x||y with x,y<P and on-curve, nonce k in [1,n-1], ciphertext >= 97 bytes, C3 tag mismatch (tampering or wrong key), message budget 1..64MiB (default 1MiB); CLI additionally caps message at 8192 bytes (16384 hex), public key at 130 hex, key/nonce at 64 hex, ciphertext at 98..8289 bytes (196..16578 hex), report at 4MiB. The fixed-nonce vector is described honestly as an independently re-derived, OpenSSL-verified example, NOT a byte-match claim against a published GB/T 32918.4 ciphertext. Only synthetic / public-standard example keys are used; no real key, certificate, private key or real document is read; no network access.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/SM2Cipher.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/OFDEncryptor.java"
+    ],
+    "basis": "Reviewed copies in git-ignored artifacts/upstream-290 (SM2Cipher.java) and artifacts/upstream-289 (OFDEncryptor.java); no new upstream copy was needed this round. SM2Cipher.java is the GB/T 35276-2017 7.2 ASN.1 encrypted-data structure SEQUENCE { XCoordinate INTEGER, YCoordinate INTEGER, HASH OCTET STRING SIZE(32), CipherText OCTET STRING }. Its convertC1C3C2() (lines 101-127) builds the GMT0009-2012 raw layout by writing 0x04, x(32), y(32), hash(32), cipherText — i.e. C1||C3||C2 — and fromC1C3C2() (lines 136-159) parses that same layout back. This confirms the exact raw byte layout 291 produces (0x04||x1||y1||C3||C2, 97-byte header). SM2Cipher itself contains NO encryption math: upstream relies on BouncyCastle's SM2Engine for k*G / KDF / C3, and SM2Cipher is only the ASN.1 wrapper around the result. OFDEncryptor.java is the OFD document encryption container (FEK/IV, password KDF, SM2 key wrapping, EncryptInfo/DecyptSeed). 291 ports ONLY the raw GB/T 32918.4 encryption/decryption primitive directly from the specification with no BouncyCastle dependency, emitting the same C1C3C2 layout convertC1C3C2 produces, and deliberately does NOT port the ASN.1 SM2Cipher wrapper, the OFD document encryption container, SM2 key wrapping, FEK/IV generation, password KDF or key exchange.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python SM2/SM3/KDF re-derivation, OpenSSL 3.x interop and published-CLI acceptance",
+    "files": {
+      "src/Ofdrw.Tool/Sm2Encryption.cs": "0bd2a376f91f728bc92f261411e304c55ed523701ecacc9453d462f0ed93eb3b",
+      "src/Ofdrw.Tool/Sm2Curve.cs": "e8a57997d0ebf7e0e4b6c5cb1f53ea8e17ee952221229c343b8621e64ad48da7",
+      "src/Ofdrw.Tool/Sm2Signature.cs": "c647bf5afa87da3a0c00a77b0d0c399afa39e84deb6dd20d7ccfee96cf4d3f5f",
+      "samples/Ofdrw.Cli/Sm2EncCommands.cs": "c022a0419d3ef5ab68b1bd80840880bc845a1c087cf1e301714b7a97184da789",
+      "samples/Ofdrw.Cli/Program.cs": "2fcbab86c21bcbbecac2fd6f6e3a51b506aa6cd30a5d69f89118e490307ac89b",
+      "tests/Ofdrw.Tests/Sm2EncryptionTests.cs": "4919cc3a32fc1380e4abcc8b63c5c2a0bb18998bc29c28c8cdd198e1aa48220d",
+      "tests/Ofdrw.Tests/Program.cs": "abc281a752625d0ab17441a49e9a9c7eabdbc7d40b577ed09f6f21c49a7b197b",
+      "scripts/acceptance_sm2_enc.py": "f3c3907257cacc63984d643543334daae127c90e760eaf5f0b3c1f8df0e99d88",
+      "docs/SM2-ENCRYPTION.md": "1fc1258ad5e44826624cb98f9283faa27b27b5253207755e40412d423fef0b37"
+    },
+    "checks": [
+      "Sm2Encryption implements the GB/T 32918.4 core over sm2p256v1 via the shared internal Sm2Curve (constants P/A/B/N/GX/GY parsed from the standard hex; Jacobian Double/Add/Mul reduced mod N with a single ToAffine inversion Z^(P-2) mod P at the end). TryEncrypt computes C1=Mul(k,G) (refuse infinity), shared=Mul(k,PB) (refuse infinity), t=Kdf(x2,y2,len(M)) (refuse all-zero), C2=M XOR t, C3=ComputeC3(x2,M,y2)=SM3(x2||M||y2), then packs 0x04||x1(32)||y1(32)||C3(32)||C2. Kdf builds Z=x2||y2 (64 bytes), iterates ct=1..ceil(byteLength/32) writing the counter with BinaryPrimitives.WriteUInt32BigEndian, hashes SM3(Z||ct) via Sm3ReferenceDigest.HashData and copies min(32,remaining) bytes. Decrypt parses the private scalar, requires ciphertext >= OverheadSize(97), slices C2 and validates its budget, parses C1 as an on-curve uncompressed point, computes shared=Mul(d,C1) (refuse infinity), t=Kdf(x2,y2,len(C2)) (refuse all-zero), M=C2 XOR t, u=ComputeC3(x2,M,y2) and accepts iff u.SequenceEqual(C3) else InvalidDataException. Encrypt draws k via Sm2Curve.RandomScalar(N) with rejection (retry on degenerate shared secret / all-zero KDF); EncryptWithFixedK parses k in [1,n-1] and throws InvalidDataException on a degenerate result.",
+      "Fixed-nonce example vector verified in C#: dB=1649ab77a00637bd5e2efe283fbf353534aa7f7cb89463f208ddbc2920bb0da0, message 'encryption standard' (656e6372797074696f6e207374616e64617264), k=4c62eefd6ecfc2b95b92fd6c3d9575148afa17425546d49018e5388d49dd7b4f -> public key 04191bff8148006eea72d857cb974db9f4903b3ca3655d8d597ad4663f5044dcb1e2f7888af1fcd8c653a8059cd2f379855389f71a7709e2c1ee1e914c855ef119, C1=0411c88ae04cec1ba554d03d5b5970333a83585826c2a985de5520d9e934389efb84b52d344fb21aa8ea38a4940c8332692b8d4da2393549212eafdc0f11ca5c9c, C3=0137e757931553826a245a0baef73e2a693a861c6e93509cda65c2b97c0ab2ed, C2=d76b28b93a4b3765997a3bbc58f998731d0aa2, 116-byte C1C3C2. CLI sm2-enc-kat reports computed values plus PublicKeyMatches/CipherMatches/DecryptMatches booleans and exits 0 only when all match. This vector is independently re-derived by the Python acceptance and cross-checked against OpenSSL 3.5.9; it is NOT claimed to byte-match a published GB/T 32918.4 Appendix ciphertext.",
+      "Sm2Curve extraction is behavior-preserving for signing: Sm2Signature's public API (GenerateKeyPair/DerivePublicKey/ComputeZA/Sign/SignWithFixedK/Verify) is unchanged and now delegates all curve math to Sm2Curve; the 8 Sm2SignatureTests cases (StandardKat, Derivation, RoundTrip, Tampering, Refusals, UserIdBoundaries, Budget, Samples) pass in the same full-suite run, and acceptance_sm2.py re-runs green (26 checks, OpenSSL 6 interop true) — zero regression from the refactor.",
+      "Strict bounded refusals: private key must be 32 bytes with d in [1,n-2]; public key must be 65 bytes, leading 0x04, x,y<P and on-curve (off-curve refused); nonce k must be 32 bytes in [1,n-1]; message must be non-empty (empty -> ArgumentException) and within Sm2Limits.MaxMessageBytes (default 1MiB, allowed 1..64MiB else ArgumentOutOfRangeException, over-budget -> InvalidDataException); ciphertext must be >= 97 bytes; an all-zero KDF stream, a point-at-infinity shared secret, or a C3 tag mismatch (tampered C2/C3 or wrong key) -> InvalidDataException. CLI sm2-encrypt/sm2-enc-fixed cap message at 8192 bytes (2..16384 hex), public key at 130 hex, key/nonce at 64 hex; sm2-decrypt caps ciphertext at 98..8289 bytes (196..16578 hex); invalid hex throws FormatException via Convert.FromHexString. Every refusal exits 1.",
+      "CLI sm2-enc-kat/sm2-enc-keygen/sm2-encrypt/sm2-enc-fixed/sm2-decrypt carry an explicit Scope string ('Raw SM2 public-key encryption primitive (GB/T 32918.4, sm2p256v1) producing GM/T 0009-2012 C1C3C2 over caller-supplied synthetic keys; not the OFD document encryption container, ASN.1 SM2Cipher wrapper, or key exchange.'). Because Decrypt is a real C3-tag integrity decision the reports deliberately do NOT emit CryptographicStatus=NOT_VERIFIED (which would mislabel a genuine decrypt); they expose PublicKeyMatches/CipherMatches/DecryptMatches/DerivationMatches/RoundTripMatches booleans plus hex and SHA-256 of key/message/ciphertext, and split C1/C3/C2 explicitly. sm2-enc-kat exits 0 iff all three KAT booleans match; sm2-enc-keygen exits 0 iff DerivationMatches && RoundTripMatches; encrypt/decrypt exit 0 with the result carried in the report. No real key material is read or stored.",
+      "acceptance_sm2_enc.py embeds an independent pure-Python SM3 and an affine-coordinate SM2 with the GB/T 32918.4 KDF written from the specification (kdf/sm2_encrypt/sm2_decrypt/_on_curve), self-checks SM3('abc'), public-key derivation, the fixed-nonce encrypt and decrypt at module load, then re-derives every published-CLI report field and requires exact JSON equality for sm2-enc-kat, sm2-enc-fixed (standard vector and a SECOND independent 70-byte multi-block fixture da2=0x0FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210FEDCBA987654321, msg2=bytes((i*29+7)&255 for i in range(70)), k2=0x778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566), and sm2-decrypt. It re-derives the committed sm2-enc-kat.json model (both Kat and Synthetic blocks), cross-checks sm2-enc-keygen derivation/range and sm2-encrypt random-nonce independent decryption, requires tampered C3/C2, wrong key and off-curve C1 to exit 1, and runs bidirectional OpenSSL 3.5.9 interop (OpenSSL decrypts the standard vector via SM2Cipher DER, OpenSSL keygen -> Python public derivation, OpenSSL encrypt -> Python decrypt, Python encrypt -> OpenSSL decrypt, OpenSSL SM3('abc')==Python SM3, OpenSSL decrypts an actual C# CLI ciphertext, and the CLI decrypts an OpenSSL-produced ciphertext). 18 refusal probes require exit 1 (short/zero private key, k=0/n, invalid hex, zero/compressed/off-curve public key, short ciphertext, empty message, >8192-byte message, tampered C3/C2, wrong key, missing argument). 28 checks, all passed; OpenSSL available with all seven interop assertions true.",
+      "Fixtures use only invented placeholder keys/IDs/messages and a fixed-nonce example vector; no real key pair, private key, certificate or real OFD document is read or stored, per the standing increment-80 constraint. This increment adds a genuine SM2 encryption primitive but no OFD document encryption container, no ASN.1 SM2Cipher wrapper, no SM2 key wrapping/exchange and no certificate-chain/trust validation."
+    ],
+    "supersededAssertions": [
+      "285/286/287/288/289/290: SM2 encryption (C1C3C2) listed as a remaining gm gap ('SM2加密C1C3C2/密钥交换...仍缺' / 'no SM2 encryption (C1C3C2) or key exchange') — partially superseded: 291 adds a bounded managed SM2 public-key encryption/decryption primitive (sm2p256v1, raw GM/T 0009-2012 C1C3C2) with a fixed-nonce example vector, independent Python re-derivation and OpenSSL interop. It is NOT the ASN.1 SM2Cipher (GB/T 35276) wrapper, NOT SM2 key exchange, NOT SM2 key wrapping for the OFD document encryption container, and NOT the document container itself; those remain.",
+      "BACKLOG P1 'crypto 文档加解密分阶段' and 'gm ... SM2加密C1C3C2仍缺' — 291 delivers only the raw SM2 encryption C1C3C2 primitive; FEK/IV generation, password KDF, SM2 key wrapping into EncryptInfo/DecyptSeed, the ASN.1 SM2Cipher wrapper, SM2 key exchange, certificate-chain/trust and real-document encryption/decryption remain missing and are now explicitly noted in the backlog."
+    ]
+  },
+  "tests": {
+    "classes": [
+      {"path": "tests/Ofdrw.Tests/Sm2EncryptionTests.cs", "cases": 9, "failures": 0}
+    ],
+    "fullSuite": {"tests": 1986, "failures": 0, "time": "54.97", "resultXmlSha256": "aaddd65a548ee15f687ad3a66aafff5c1e3687958f5ec8eaf0a7c5bdbae37d43"},
+    "note": "Fresh OFDRW_TEST_ASSET_DIR (artifacts/test-assets-291-*); 1977 prior cases plus 9 new SM2-encryption cases (FixedNonceKat, MultiBlockFixture, Derivation, RoundTrip, MultiBlockRoundTrip over lengths {31,32,33,63,64,65,100,256,1000}, Tampering, Refusals, Budget, Samples). Sm2SignatureTests 8/8 (post-Sm2Curve-extraction), Sm4CipherTests 7/7, X509StructureTests 8/8 and SES v1/v4/v5 8/8 each regression green in the same run. Suite result XML captured at artifacts/test-results-291.xml (testsuite tests=1986 failures=0 time=54.974715)."
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27,
+    "note": "Pre-commit forced-clean publish pair (artifacts/publish-291-a/publish-291-b, obj/bin deleted then published WITH restore), 27 files including 2 license files under Licenses/, byte-identical via recursive diff (diff -rq = 0). The SM2-encryption acceptance ran against artifacts/publish-291-a (27 files). Post-commit verification repeats forced clean rebuilds; pre- vs post-commit are expected to differ only in the 23 DLL/PDB/exe files by the SDK-embedded SourceRevisionId (e400111->implementation commit), with deps.json/runtimeconfig.json/2 license texts identical."
+  },
+  "sm2EncAcceptance": {
+    "passed": true,
+    "checks": 28,
+    "reportSha256": "3ee4daa6dfcad5a54c7a772d35e776bfa880c655096fa1cbea5612e0eb5d7877",
+    "script": "scripts/acceptance_sm2_enc.py",
+    "checksDescription": "Independent pure-Python SM3 + affine SM2 + GB/T 32918.4 KDF re-derives every CLI sm2-enc-kat field (public key, C1, C3, C2, cipher, three match booleans) and every sm2-enc-fixed / sm2-decrypt report field with exact JSON equality on the fixed-nonce example vector and a SECOND independent 70-byte multi-block fixture; committed sm2-enc-kat.json model (both Kat and Synthetic blocks) re-derivation; sm2-enc-keygen derivation/range; sm2-encrypt random-nonce independent decryption; tampered C3/C2, wrong key and off-curve C1 must exit 1; bidirectional OpenSSL 3.5.9 interop including decrypting an actual C# CLI ciphertext and the CLI decrypting an OpenSSL-produced ciphertext; 18 refusal probes (short/zero private key, k=0/n, invalid hex, zero/compressed/off-curve public key, short ciphertext, empty message, >8192-byte message, tampered C3/C2, wrong key, missing argument) must exit 1.",
+    "independent": {
+      "sm3Abc": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0",
+      "katPublicKey": "04191bff8148006eea72d857cb974db9f4903b3ca3655d8d597ad4663f5044dcb1e2f7888af1fcd8c653a8059cd2f379855389f71a7709e2c1ee1e914c855ef119",
+      "katCipher": "0411c88ae04cec1ba554d03d5b5970333a83585826c2a985de5520d9e934389efb84b52d344fb21aa8ea38a4940c8332692b8d4da2393549212eafdc0f11ca5c9c0137e757931553826a245a0baef73e2a693a861c6e93509cda65c2b97c0ab2edd76b28b93a4b3765997a3bbc58f998731d0aa2",
+      "katC3": "0137e757931553826a245a0baef73e2a693a861c6e93509cda65c2b97c0ab2ed",
+      "katC2": "d76b28b93a4b3765997a3bbc58f998731d0aa2",
+      "secondFixtureCipher": "044ad337bbed2095ba5f0c57ad5493eb74b22e70a0087dd65fbacd40703e33ff3bd78f48be121b22b4ce7be28fd9a3958f8bf28aca11470ef045d6439b5cf2b8d3065aecd04d79e04950d1c6d69739de8dafbc9ef991d9c04dd8889070f40dce259b14f3f41f148a78f74c2f97fe4e8e1d13cfcb8c76bddfb19e51d7ab44a2c4d8025cf427c45bce7472ea061ebae56d6725200199c8f1dc436ed796494c6c0a50baf4acc99785",
+      "secondFixtureMessageBytes": 70
+    },
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "opensslDecryptsStandardKat": true,
+      "opensslKeygenPythonDerivationMatch": true,
+      "opensslEncryptPythonDecrypt": true,
+      "pythonEncryptOpensslDecrypt": true,
+      "opensslSm3Match": true,
+      "opensslDecryptsCliCiphertext": true,
+      "cliDecryptsOpensslCiphertext": true
+    }
+  },
+  "sm2AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "20daf62890e22790f597ae931ebbbca4abb6607b48d57dacf370f481a6ede54d",
+    "script": "scripts/acceptance_sm2.py",
+    "checks": "acceptance_sm2.py re-run green on the 291 publish (26 checks, OpenSSL 6 interop true): independent Python SM2/SM3 re-derives every sm2-kat and sm2-sign-fixed / sm2-verify field, second fixture, OpenSSL bidirectional interop and refusal probes — zero regression from the Sm2Curve extraction and SM2-encryption addition."
+  },
+  "sm4AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "a13fbee99b95b796dc901d3a96390edbc7e989a6be4c309c6d7b34467f2567b0",
+    "script": "scripts/acceptance_sm4.py",
+    "checks": "acceptance_sm4.py re-run green on the 291 publish (14 checks): independent Python SM4 re-derives every sm4-kat and sm4-cipher field (incl. 1,000,000-iteration), second fixture and empty plaintext, refusal probes — zero regression."
+  },
+  "x509AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "0699d2ddb338747ab2c0d45dc67b19ff41b79883f5d7e62be7d01108d43e314d",
+    "script": "scripts/acceptance_x509_cert.py",
+    "checks": "acceptance_x509_cert.py re-run green on the 291 publish (8 checks): independent Python DER walker re-derives every inspect-cert field for committed cert-v3.der/cert-v1.der, committed model report, second independent certificate fixture, negative-serial/algorithm-mismatch/extensions-on-v1/T61/truncation refusal — zero regression."
+  },
+  "sesV1AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "051003fd30f57a17a07233985da26f3932854e63ecac218cc7921c6b36c52394",
+    "script": "scripts/acceptance_ses.py",
+    "checks": "acceptance_ses.py re-run green on the 291 publish (4 checks): v1 seal/signature field equality, committed model report, unknown-arity refusal, truncation refusal — zero regression."
+  },
+  "sesV4AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "a811aa572369e7cf3e259baa42f5107ea41e683c56644549b8b5208987e800cd",
+    "script": "scripts/acceptance_ses_v4.py",
+    "checks": "acceptance_ses_v4.py re-run green on the 291 publish (6 checks): v4 seal/signature field equality, committed model report, malformed certListType 3 / unknown-arity / truncation refusal, v1 regression — zero regression."
+  },
+  "sesV5AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "af3606a14bb5cfd29f6b934ed3b368235ff3e9df1ecaf7f088e66f3e5ade521b",
+    "script": "scripts/acceptance_ses_v5.py",
+    "checks": "acceptance_ses_v5.py re-run green on the 291 publish (8 checks): v5 seal/signature field equality incl. both timestamps, committed model report, raw-BIT-STRING fifth field / malformed certListType 3 / unknown-arity / truncation refusal, v1+v4 regression — zero regression."
+  },
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "2ee7e12b96d3a2cb6b6b13cede47330b314957800b4138326471a644e3473130",
+    "note": "Run solo (artifacts/acc-291-general) after the full suite finished, avoiding the MSB3026 file-lock scheduling error seen in 286; 23/23 passed on Windows-11-10.0.26300-SP0 (AMD64), runtime Microsoft.NETCore.App 10.0.14, publishedFiles 27."
+  },
+  "samples": {
+    "sm2EncKatSha256": "e71adcb89daa3527fa7c03f38db98b3841e4e286ba3ac638647d5e50a9282800",
+    "readmeSha256": "17197a4fdbd4ef18e90e1cfc8ae413320a6d28b3cd66a5329d607963ad0224d8",
+    "note": "samples/documents/sm2-encryption/sm2-enc-kat.json is a synthetic text model (a fixed-nonce example Kat block: private key 1649ab77..., message 'encryption standard', k 4c62eefd...; plus one invented Synthetic block: private key 0123456789abcdeffedcba98765432100123456789abcdeffedcba9876543210, 40-byte message 000102...2627, fixed k a1b2c3d4...); README.md documents the synthetic scope, the fixed-nonce example framing (NOT a published-ciphertext byte match), CLI usage and refusals. Both are LF-normalized committed blobs (text=auto); no binary fixture and no .gitattributes change this round. The Samples test case regenerates sm2-enc-kat.json byte-identically and the determinism case passes."
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["docs/handoff/NEXT-AI.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/BACKLOG.md", "docs/SM2-ENCRYPTION.md", "samples/documents/sm2-encryption/README.md"],
+    "inventory": "Status counts unchanged; gm stays Pending (read-only SES v1/v4/v5 + X.509 certificate structure parsing + SM3 digest + SM4 block-cipher primitive + SM2-with-SM3 signature primitive + SM2 public-key encryption C1C3C2 primitive only; ASN.1 SM2Cipher wrapper, SM2 key exchange/wrapping, certificate-chain/verification, GB/T 35275 SignedData container, SES writing, OFD document encryption container, PEM/private-key loading and real-document signature/encryption interoperability acceptance remain)."
+  },
+  "limitations": [
+    "Encryption primitive only: NOT the OFD document encryption container. No FEK/IV generation, no password KDF, no SM2 key wrapping into EncryptInfo/DecyptSeed, no ASN.1 SM2Cipher (GB/T 35276-2017 7.2) wrapper, no SM2 key exchange, no integrity protection or key management.",
+    "No certificate-chain/trust validation, no CRL/OCSP, no GB/T 35275 SignedData/ContentInfo container, no SignedInfo/SignedValue handling, no OFD document signature verification. Only raw SM2 C1C3C2 encrypt/decrypt; no SM4 mode breadth beyond 289 and no SM2 signature breadth beyond 290.",
+    "Only synthetic / public-standard example keys; no real key, certificate, private key or real OFD document is read or stored. The fixed-nonce example vector and OpenSSL interop validate the primitive, not any real document encryption or authentication; the vector is NOT claimed to byte-match a published GB/T 32918.4 ciphertext.",
+    "Independent verification used a pure-Python SM2/SM3/KDF re-implementation, OpenSSL 3.5.9 and the published CLI; not a second AI review. Earlier frozen failures and Linux-only renderers remain unverified."
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false; DOTNET_CLI_HOME=D:/work/OFDRW.NET/artifacts/dotnet-home; DOTNET_CLI_TELEMETRY_OPTOUT=1; isolated CLI Home/test assets; runtime Microsoft.NETCore.App 10.0.14; no certificate, credential, deployment, package publication or force push"
+}
