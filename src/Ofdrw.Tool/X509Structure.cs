@@ -111,7 +111,7 @@ public static class X509Structure
             issuerUniqueId, subjectUniqueId, extensions);
     }
 
-    private static byte[] SerialNumber(DerNode node, X509Limits l)
+    internal static byte[] SerialNumber(DerNode node, X509Limits l)
     {
         if (node.Tag != 0x02) throw new InvalidDataException("Expected DER INTEGER for X.509 serialNumber.");
         var content = node.Content;
@@ -121,7 +121,7 @@ public static class X509Structure
         return content.ToArray();
     }
 
-    private static X509AlgorithmIdentifier ParseAlgorithmIdentifier(DerNode node, X509Limits l)
+    internal static X509AlgorithmIdentifier ParseAlgorithmIdentifier(DerNode node, X509Limits l)
     {
         var children = Sequence(node);
         if (children.Length is not (1 or 2)) throw new InvalidDataException("X.509 AlgorithmIdentifier must contain an algorithm OID and optional parameters.");
@@ -136,7 +136,7 @@ public static class X509Structure
         return new X509AlgorithmIdentifier(algorithm, parameters);
     }
 
-    private static X509Name ParseName(DerNode node, X509Limits l)
+    internal static X509Name ParseName(DerNode node, X509Limits l)
     {
         var rdns = Sequence(node);
         if (rdns.Length > l.MaxRdns) throw new InvalidDataException("X.509 Name RDN count limit exceeded.");
@@ -235,19 +235,19 @@ public static class X509Structure
         _ => null
     };
 
-    private static DerNode[] Sequence(DerNode node)
+    internal static DerNode[] Sequence(DerNode node)
     {
         if (node.Tag != 0x30 || node.Children is null) throw new InvalidDataException("Expected DER SEQUENCE.");
         return node.Children;
     }
 
-    private static DerNode ExplicitTag(DerNode node, byte tag)
+    internal static DerNode ExplicitTag(DerNode node, byte tag)
     {
         if (node.Tag != tag || node.Children is null || node.Children.Length != 1) throw new InvalidDataException($"Expected explicit [{tag & 0x1F}] tag wrapping exactly one element.");
         return node.Children[0];
     }
 
-    private static long Integer(DerNode node)
+    internal static long Integer(DerNode node)
     {
         if (node.Tag != 0x02) throw new InvalidDataException("Expected DER INTEGER.");
         var content = node.Content;
@@ -360,7 +360,7 @@ public static class X509Structure
         return Encoding.ASCII.GetString(content);
     }
 
-    private static string Oid(DerNode node)
+    internal static string Oid(DerNode node)
     {
         if (node.Tag != 0x06) throw new InvalidDataException("Expected DER OBJECT IDENTIFIER.");
         var content = node.Content;
