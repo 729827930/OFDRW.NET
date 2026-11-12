@@ -1,5 +1,8 @@
 # 当前能力与明确缺口
 
+284验证提交`22cb196abed8c84db35c9857b08c4e36c3e1628e`；6+6专项、全套1930/0、publish 27文件两构建一致（提交后强制清构建复核）、独立acceptance（源PDF文本/MediaBox、OFD页面几何/文本、CLI字节复现、export-text、Type3拒绝）与常规acceptance 23项通过；转换样例入库。 [范围](../PDF-INPUT.md) · [证据](../verification/increment-284-pdf-ofd.json) · [追加记录](../verification/increment-284-completion.json)
+
+284新增PDF→OFD最小文本转换（仅文本简单页面，caller提供TTF；图形/旋转/Type3/缺字形拒绝；DocID内容哈希、无日期，逐字节可复现）；修复283引号算子词法不可达。 [边界](../PDF-INPUT.md)
 283验证提交`aa267f9ca434bafbc2981991423bb6ce9720dc66`；5专项、全套1923/0、publish 27文件两增量一致、独立acceptance（simple AB、type0 Hi、Type3拒绝、CLI一致）与常规acceptance 23项通过；pdf文本样例入库。 [范围](../PDF-INPUT.md) · [证据](../verification/increment-283-pdf-text.json) · [追加记录](../verification/increment-283-completion.json)
 
 283新增PDF简单字体文本提取（不重建版式、不写OFD）；Type3/无ToUnicode拒绝。 [边界](../PDF-INPUT.md)
