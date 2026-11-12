@@ -1,0 +1,20 @@
+{
+  "Kind": "SignedDataSignKnownAnswer",
+  "Standard": "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 (SignedData signature production container)",
+  "Note": "Synthetic signature-production fixtures built independently in pure Python (SM3 + SM2 + DER), mirroring upstream GBT35275DSContainer.sign. sign-signed-data.der attaches SM3(original) and carries a real SM2-with-SM3 signature (fixed synthetic nonce) over that digest; the published sign-signed-data CLI must reproduce these bytes exactly and verify-signed-data must accept them (Result=true). sign-signed-data-base64.der is the Base64-digest compatible variant. The certificate carries a real synthetic SM2 public key but a placeholder certificate signature; trust is NOT_VERIFIED. No real SignedValue/certificate/private key.",
+  "OriginalBytes": 60,
+  "OriginalSha256": "3e1a24ea2a2dfbea129820b1204a161b96b6ed4cfd2246169faf5a7f6c9c3e64",
+  "PublicKey": "0409f9df311e5421a150dd7d161e4bc5c672179fad1833fc076bb08ff356f35020ccea490ce26775a52dc6ea718cc1aa600aed05fbf35e084a6632f6072da9ad13",
+  "ExpectedDigest": "51cd1e0bf6460c8123b529cfa3a79c3d6ff3442454132a6387e9d257857a53c7",
+  "CertificateSha256": "ee3833c55db70e47f204feb1641f784233399b06012d3395cb681595a318bfa9",
+  "Primary": {
+    "DerBytes": 443,
+    "DerSha256": "00fdc872b7a4187ebf15bff1de6bdf4e3912fce824dcfe75c1028a6aff46928f"
+  },
+  "Base64": {
+    "DerBytes": 455,
+    "DerSha256": "819d1c38e4d12a7f6349e013d0b2632867d2f76a6edbdf21907bed8ef64e8373"
+  },
+  "CertificateTrustStatus": "NOT_VERIFIED",
+  "Synthetic": true
+}

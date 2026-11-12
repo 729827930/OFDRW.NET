@@ -11,12 +11,83 @@ internal static class SignedDataCommands
 
     const string VerifyScope = "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 digital-signature verification container mirroring upstream org.ofdrw.gm.sm2strut.GBT35275Validate.validate for the primary GBT35275DSContainer convention: the attached content is SM3(original) (or its Base64 text), and each encryptedDigest is an SM2-with-SM3 DER SEQUENCE{r,s} over that attached content. Composes the read-only SignedData parser, SM3, the managed SM2 verify primitive and X.509 parsing; the signing certificate is found by issuer Name + serialNumber among the embedded certificates and its uncompressed SM2 public key verifies the signature. Requires the GM signedData OID, attached content, SM3/sm2Sign algorithms and NO authenticated/unauthenticated attributes (PKCS#9/detached out of scope). NO certificate chain/trust/CRL/OCSP or validity-time check, NO private key read, nothing decrypted/executed/fetched. Result=true means digest+SM2 signatures are consistent only; certificate trust is NOT_VERIFIED. Not the OFD document signature container.";
 
+    const string SignScope = "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 digital-signature production container mirroring upstream org.ofdrw.sign.signContainer.GBT35275DSContainer.sign: the attached content is SM3(original) (or its Base64 text with --base64), the encryptedDigest is a real SM2-with-SM3 DER SEQUENCE{r,s} over that attached content produced by the managed SM2 sign primitive from a caller-supplied synthetic private scalar, and the result is wrapped in the GM ContentInfo envelope by the SignedData builder. The signing certificate is copied verbatim (issuer Name + serialNumber extracted); the caller must supply a certificate whose SM2 public key matches the private key. The produced envelope is re-parsed and self-verified by the SignedData verification container (Verified). NO certificate chain/trust/CRL/OCSP or validity-time check, no real private key/certificate/SignedValue read from any store, nothing decrypted/executed/fetched. Certificate trust is NOT_VERIFIED. Not the full OFD document signing flow (SignedValue/SignedInfo XML, seal appearance, package write).";
+
     internal static int Run(string[] args)
     {
         if (args[0] == "inspect-signed-data" && args.Length == 2) return Inspect(args[1]);
         if (args[0] == "build-signed-data" && args.Length is 4 or 5) return Build(args);
         if (args[0] == "verify-signed-data" && args.Length == 3) return Verify(args[1], args[2]);
-        throw new ArgumentException("inspect-signed-data <file.der> | build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der] | verify-signed-data <originalFile> <signedValue.der>");
+        if (args[0] == "sign-signed-data") return Sign(args);
+        throw new ArgumentException("inspect-signed-data <file.der> | build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der] | verify-signed-data <originalFile> <signedValue.der> | sign-signed-data <originalFile> <privateKeyHex> <certFile> [outFile.der] [--base64] [--k=<kHex>]");
+    }
+
+    private static int Sign(string[] args)
+    {
+        var base64 = false;
+        string? kHex = null;
+        var positional = new List<string>();
+        foreach (var a in args.Skip(1))
+        {
+            if (a == "--base64") base64 = true;
+            else if (a.StartsWith("--k=", StringComparison.Ordinal)) kHex = a[4..];
+            else positional.Add(a);
+        }
+        if (positional.Count is < 3 or > 4) throw new ArgumentException("sign-signed-data <originalFile> <privateKeyHex> <certFile> [outFile.der] [--base64] [--k=<kHex>]");
+        var original = ReadBounded(positional[0], "original");
+        var privateKey = Key32(positional[1], "SM2 private key");
+        var certificate = ReadBounded(positional[2], "certificate");
+        var der = kHex is null
+            ? SignedDataSigner.Sign(original, privateKey, certificate, base64)
+            : SignedDataSigner.SignWithFixedK(original, privateKey, certificate, Key32(kHex, "SM2 nonce k"), base64);
+        var envelope = SignedDataStructure.Parse(der);
+        var body = envelope.SignedData;
+        var verify = SignedDataVerifier.Verify(original, der);
+        string? outputFile = null;
+        if (positional.Count == 4)
+        {
+            using var output = new FileStream(positional[3], FileMode.CreateNew, FileAccess.Write);
+            output.Write(der);
+            outputFile = Path.GetFullPath(positional[3]);
+        }
+        var report = new
+        {
+            Kind = "SignedDataSign",
+            Standard = "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 (SignedData signature production container)",
+            OriginalBytes = original.Length,
+            OriginalSha256 = Sha(original),
+            CertificateBytes = certificate.Length,
+            CertificateSha256 = Sha(certificate),
+            EnableFileHashBase64 = base64,
+            FixedK = kHex is not null,
+            ExpectedDigest = Hex(Sm3ReferenceDigest.HashData(original)),
+            AttachedContent = Hex(body.ContentInfo.Content),
+            Der = Hex(der),
+            DerBytes = der.Length,
+            DerSha256 = Sha(der),
+            envelope.ContentType,
+            envelope.IsGmOid,
+            body.Version,
+            CertificateCount = body.Certificates.Count,
+            SignerCount = body.SignerInfos.Count,
+            Issuer = Dn(body.SignerInfos[0].Issuer),
+            SerialNumber = Hex(body.SignerInfos[0].SerialNumber),
+            EncryptedDigestHex = Hex(body.SignerInfos[0].EncryptedDigest),
+            Verified = verify.Info.Result,
+            verify.Info.Hit,
+            OutputFile = outputFile,
+            CertificateTrustStatus = "NOT_VERIFIED",
+            Scope = SignScope
+        };
+        Emit(report);
+        return verify.Info.Result ? 0 : 1;
+    }
+
+    private static byte[] Key32(string hex, string label)
+    {
+        var key = Convert.FromHexString(hex);
+        if (key.Length != 32) throw new ArgumentException($"{label} must be 32 bytes (64 hex chars).");
+        return key;
     }
 
     private static int Verify(string originalPath, string signedValuePath)
