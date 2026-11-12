@@ -47,7 +47,9 @@ GB/T 38540-2020 **v4** 与 GM/T 0031-2025 **v5** 电子印章 `SESeal` 与电子
 
 ## 明确不覆盖
 
-SES 写入/签章生成、SM2 验签、证书解析、印章图片渲染、OFD Signatures.xml 容器联动（后续增量）。
+SES 写入/签章生成、SM2 验签、印章图片渲染、OFD Signatures.xml 容器联动（后续增量）。
+SES 内的证书/签名值一律保持不透明字节，不在 SES 解析器内展开；独立的 X.509 证书只读 DER
+结构解析见 [X509-CERTIFICATE.md](X509-CERTIFICATE.md)（`inspect-cert`，同样不做验签/链校验）。
 
 ## 验证
 

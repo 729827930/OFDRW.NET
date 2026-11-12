@@ -37,3 +37,6 @@ samples/documents/unicode-cmap10/form.txt -text -whitespace
 samples/documents/ses-v1/*.dat binary
 samples/documents/ses-v4/*.dat binary
 samples/documents/ses-v5/*.dat binary
+
+# Synthetic X.509 certificate DER fixtures are byte-exact acceptance inputs.
+samples/documents/x509-cert/*.der binary

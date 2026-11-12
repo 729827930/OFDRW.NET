@@ -1,0 +1,82 @@
+{
+  "Tbs": {
+    "Version": 3,
+    "SerialNumber": "AQIDBAU=",
+    "Signature": {
+      "Algorithm": "1.2.156.10197.1.501",
+      "Parameters": null
+    },
+    "Issuer": {
+      "Rdns": [
+        {
+          "Attributes": [
+            {
+              "Type": "2.5.4.6",
+              "Name": "C",
+              "Value": "CN",
+              "ValueType": "PrintableString"
+            },
+            {
+              "Type": "2.5.4.10",
+              "Name": "O",
+              "Value": "\u6D4B\u8BD5CA",
+              "ValueType": "UTF8String"
+            },
+            {
+              "Type": "2.5.4.3",
+              "Name": "CN",
+              "Value": "\u6D4B\u8BD5\u6839CA",
+              "ValueType": "UTF8String"
+            }
+          ]
+        }
+      ]
+    },
+    "Validity": {
+      "NotBefore": "260101000000Z",
+      "NotBeforeKind": "utcTime",
+      "NotAfter": "20360101000000Z",
+      "NotAfterKind": "generalTime"
+    },
+    "Subject": {
+      "Rdns": [
+        {
+          "Attributes": [
+            {
+              "Type": "2.5.4.3",
+              "Name": "CN",
+              "Value": "\u6D4B\u8BD5\u4E3B\u4F53",
+              "ValueType": "UTF8String"
+            }
+          ]
+        }
+      ]
+    },
+    "SubjectPublicKeyInfo": {
+      "Algorithm": {
+        "Algorithm": "1.2.840.10045.2.1",
+        "Parameters": "BggqgRzPVQGCLQ=="
+      },
+      "PublicKey": "BBEiMw=="
+    },
+    "IssuerUniqueId": null,
+    "SubjectUniqueId": null,
+    "Extensions": [
+      {
+        "Oid": "2.5.29.19",
+        "Critical": true,
+        "Value": "MAA="
+      },
+      {
+        "Oid": "2.5.29.15",
+        "Critical": false,
+        "Value": "AwIFoA=="
+      }
+    ]
+  },
+  "SignatureAlgorithm": {
+    "Algorithm": "1.2.156.10197.1.501",
+    "Parameters": null
+  },
+  "SignatureValue": "3q2+7w=="
+}

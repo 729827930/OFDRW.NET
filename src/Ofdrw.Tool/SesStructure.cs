@@ -42,19 +42,19 @@ public static class SesStructure
 {
     public static SesVersion DetectSealVersion(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         return SealVersion(root);
     }
 
     public static SesVersion DetectSignatureVersion(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         return SignatureVersion(root);
     }
 
     public static SesSeal ParseSeal(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SealVersion(root);
         if (version != SesVersion.V1) throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported; only v1 (GM/T 0031-2014) is parsed.");
         return ParseSealNode(root, limits ?? new SesLimits());
@@ -62,7 +62,7 @@ public static class SesStructure
 
     public static SesSignature ParseSignature(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SignatureVersion(root);
         if (version != SesVersion.V1) throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported; only v1 (GM/T 0031-2014) is parsed.");
         var tbs = Expect(root, 0, 0x30);
@@ -72,7 +72,7 @@ public static class SesStructure
 
     public static SesV4Seal ParseSealV4(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SealVersion(root);
         if (version != SesVersion.V4) throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported by the v4 parser; only v4 (GB/T 38540-2020) is parsed.");
         return ParseSealV4Node(root, limits ?? new SesLimits());
@@ -80,7 +80,7 @@ public static class SesStructure
 
     public static SesV4Signature ParseSignatureV4(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SignatureVersion(root);
         if (version != SesVersion.V4) throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported by the v4 parser; only v4 (GB/T 38540-2020) is parsed.");
         var children = Sequence(root);
@@ -100,7 +100,7 @@ public static class SesStructure
 
     public static SesV5Seal ParseSealV5(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SealVersion(root);
         if (version != SesVersion.V5) throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported by the v5 parser; only v5 (GM/T 0031-2025) is parsed.");
         return ParseSealV5Node(root, limits ?? new SesLimits());
@@ -108,7 +108,7 @@ public static class SesStructure
 
     public static SesV5Signature ParseSignatureV5(byte[] der, SesLimits? limits = null)
     {
-        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var root = Root(der, limits ?? new SesLimits());
         var version = SignatureVersion(root);
         if (version != SesVersion.V5) throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported by the v5 parser; only v5 (GM/T 0031-2025) is parsed.");
         var children = Sequence(root);
@@ -534,62 +534,6 @@ public static class SesStructure
         return text.ToString();
     }
 
-    private sealed class DerNode(byte tag, byte[] data, int offset, int length)
-    {
-        internal byte Tag = tag;
-        internal DerNode[]? Children;
-        internal ReadOnlySpan<byte> Content => data.AsSpan(offset, length);
-    }
-
-    private static class DerReader
-    {
-        internal static DerNode Parse(byte[] der, SesLimits limits)
-        {
-            if (der.Length == 0 || der.Length > limits.MaxInputBytes) throw new InvalidDataException("SES DER input byte limit exceeded.");
-            var nodes = 0;
-            var root = ReadNode(der, 0, der.Length, 0, limits, ref nodes);
-            if (root.End != der.Length) throw new InvalidDataException("Trailing bytes after SES DER root.");
-            return root.Node;
-        }
-
-        private static (DerNode Node, int End) ReadNode(byte[] der, int start, int end, int depth, SesLimits limits, ref int nodes)
-        {
-            if (depth > limits.MaxDepth) throw new InvalidDataException("SES DER depth limit exceeded.");
-            if (++nodes > limits.MaxNodes) throw new InvalidDataException("SES DER node limit exceeded.");
-            if (start >= end) throw new InvalidDataException("SES DER is truncated.");
-            var tag = der[start];
-            if ((tag & 0x1F) == 0x1F) throw new InvalidDataException("High-tag-number DER form is not supported.");
-            var at = start + 1;
-            if (at >= end) throw new InvalidDataException("SES DER length is truncated.");
-            int length;
-            var first = der[at++];
-            if (first < 0x80) length = first;
-            else
-            {
-                var count = first & 0x7F;
-                if (count == 0) throw new InvalidDataException("Indefinite DER lengths are not supported.");
-                if (count > 4 || at + count > end) throw new InvalidDataException("DER long-form length is out of range.");
-                if (der[at] == 0) throw new InvalidDataException("DER long-form length is not minimally encoded.");
-                length = 0;
-                for (var i = 0; i < count; i++) length = (length << 8) | der[at++];
-                if (length < 0x80) throw new InvalidDataException("DER long-form length is not minimally encoded.");
-            }
-            if (length > end - at) throw new InvalidDataException("SES DER content is truncated.");
-            var node = new DerNode(tag, der, at, length);
-            if ((tag & 0x20) != 0)
-            {
-                var children = new List<DerNode>();
-                var cursor = at;
-                while (cursor < at + length)
-                {
-                    if (children.Count >= limits.MaxSequenceElements) throw new InvalidDataException("SES DER sequence element limit exceeded.");
-                    var (child, next) = ReadNode(der, cursor, at + length, depth + 1, limits, ref nodes);
-                    children.Add(child);
-                    cursor = next;
-                }
-                node.Children = children.ToArray();
-            }
-            return (node, at + length);
-        }
-    }
+    private static DerNode Root(byte[] der, SesLimits limits) =>
+        DerReader.Parse(der, new DerLimits(limits.MaxInputBytes, limits.MaxDepth, limits.MaxSequenceElements, limits.MaxNodes));
 }
