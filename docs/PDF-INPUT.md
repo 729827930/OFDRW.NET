@@ -36,3 +36,16 @@ MediaBox 缺失、非 FlateDecode 过滤器、字节/页数/对象/流/深度超
   这些路径显式拒绝，不猜字、不写 OFD、不做布局重建。
 - 样例 `simple.pdf`/`type0.pdf`/`type3-unsupported.pdf` 与 `text-report.json`；独立
   `scripts/acceptance_pdf_text.py` 校验简单字面量、ToUnicode Type0、Type3 拒绝及发布 CLI 输出。
+
+## 284 追加：简单文本 PDF→OFD 最小转换
+
+- `Ofdrw.Converter.PdfOfdConverter.Convert(pdfBytes, callerLicensedTtf)` 与 CLI
+  `pdf-to-ofd input.pdf new.ofd --font licensed.ttf`：
+  对**仅文本**的简单页面 PDF（MediaBox、简单字体/ToUnicode 文本、`Tf/Td/TD/Tm/TL/T*/Tj/TJ/'/"`）生成最小 OFD：
+  页面尺寸按 pt→mm、文本位置/大小、嵌入 caller 提供的 TTF 字体；生成后重开并逐页比对文本与页数。
+  `Tm` 仅接受无旋转/剪切的对角矩阵；`'`/`"` 先按 leading 换行再显示（PDF 语义）；`BT` 重置文本矩阵。
+  DocID 取 PDF 字节的 SHA-256 前 32 位十六进制（与图片导入同一约定），不写当前日期，同输入逐字节可复现。
+- 显式拒绝：图像/路径等图形算子、`cm`/旋转或剪切文本矩阵、Type3、缺字形、超出页面的文本位置、
+  页面/文本/字符超限；不处理加密/xref流/对象流，也不宣称任意 PDF 兼容。
+- 样例 `convertible.pdf`/`converted.ofd`/`convert-report.json`；独立 `scripts/acceptance_pdf_ofd.py`
+  校验源 PDF 文本/MediaBox、转换 OFD 页面尺寸/文本、CLI 字节复现与 `export-text`、Type3 拒绝。

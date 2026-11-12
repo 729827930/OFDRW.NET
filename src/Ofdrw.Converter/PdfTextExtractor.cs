@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -24,6 +25,15 @@ public static class PdfTextExtractor
 
     private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize);
 
+    private static string ReadOperator(byte[] content,ref int at)
+    {
+        var start=at;
+        if(content[at] is (byte)'\'' or (byte)'"'){at++;return Encoding.ASCII.GetString(content,start,1);}
+        while(at<content.Length&&char.IsLetter((char)content[at]))at++;
+        if(at<content.Length&&content[at]==(byte)'*')at++;
+        return Encoding.ASCII.GetString(content,start,at-start);
+    }
+
     private static PdfTextPage ExtractPage(PdfReader reader,PdfDict page,int pageNumber,PdfTextLimits limits)
     {
         var fonts=reader.ResourceFonts(page);var fontCache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var blocks=new List<string>();var characters=0;
@@ -40,9 +50,9 @@ public static class PdfTextExtractor
             if(b==']'){lastArray=array;array=null;at++;continue;}
             if(b=='/'){var cursor=new Cursor(content,at);lastName=cursor.ReadName();at=cursor.Position;continue;}
             if(b is (byte)'+' or (byte)'-' or (byte)'.' or >= (byte)'0' and <= (byte)'9'){var cursor=new Cursor(content,at);_=cursor.ReadNumberToken();at=cursor.Position;continue;}
-            if(char.IsLetter((char)b))
+            if(char.IsLetter((char)b)||b is (byte)'\'' or (byte)'"')
             {
-                var start=at;while(at<content.Length&&char.IsLetter((char)content[at]))at++;var op=Encoding.ASCII.GetString(content,start,at-start);
+                var op=ReadOperator(content,ref at);
                 switch(op)
                 {
                     case "Tf":
@@ -82,6 +92,58 @@ public static class PdfTextExtractor
         if(text.Length==0)return;characters=checked(characters+text.Length);if(characters>limits.MaxCharacters)throw new InvalidDataException("PDF text character limit exceeded.");if(blocks.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text block limit exceeded.");blocks.Add(text);
     }
 
+    internal sealed record PdfTextRun(string Text,double X,double Y,double Size);
+
+    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits)
+    {
+        var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
+        if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
+        var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<byte[]>);var array=default(List<byte[]>);var numbers=new List<double>();
+        var lineX=0d;var lineY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;
+        void Emit()
+        {
+            if(currentFont is null||lastString is null)throw new InvalidDataException("PDF text operator lacks font or string.");
+            var text=Map(reader,currentFont,lastString);if(text.Length==0)return;if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
+            var scale=Math.Max(Math.Abs(a),Math.Abs(d));if(scale<=0||size<=0)throw new InvalidDataException("PDF text matrix/size is invalid.");runs.Add(new(text,lineX,lineY,size*scale));
+        }
+        var at=0;
+        while(at<content.Length)
+        {
+            var b=content[at];
+            if(b is 0 or 9 or 10 or 12 or 13 or 32){at++;continue;}
+            if(b=='%'){while(at<content.Length&&content[at] is not (10 or 13))at++;continue;}
+            if(b=='('){var cursor=new Cursor(content,at);lastString=cursor.ReadLiteralString();at=cursor.Position;if(array!=null)array.Add(lastString);continue;}
+            if(b=='<'){var cursor=new Cursor(content,at);lastString=cursor.ReadHexString();at=cursor.Position;if(array!=null)array.Add(lastString);continue;}
+            if(b=='['){array=[];at++;continue;}
+            if(b==']'){lastArray=array;array=null;at++;continue;}
+            if(b=='/'){var cursor=new Cursor(content,at);lastName=cursor.ReadName();at=cursor.Position;continue;}
+            if(b is (byte)'+' or (byte)'-' or (byte)'.' or >= (byte)'0' and <= (byte)'9')
+            {
+                var cursor=new Cursor(content,at);var token=cursor.ReadNumberToken();at=cursor.Position;numbers.Add(double.Parse(token,CultureInfo.InvariantCulture));continue;
+            }
+            if(char.IsLetter((char)b)||b is (byte)'\'' or (byte)'"')
+            {
+                var op=ReadOperator(content,ref at);
+                switch(op)
+                {
+                    case "BT":lineX=lineY=0;a=d=1;numbers.Clear();break;
+                    case "Tf":if(lastName is null||numbers.Count<1)throw new InvalidDataException("PDF Tf is malformed.");size=numbers[^1];if(currentFont is null||!cache.TryGetValue(lastName,out currentFont)){if(fonts is null||!fonts.TryGetValue(lastName,out var fontObj))throw new InvalidDataException("PDF content references an undeclared font: "+lastName);var dict=reader.Resolve(fontObj) as PdfDict??throw new InvalidDataException("PDF font resource is not a dictionary.");currentFont=ParseFont(reader,dict);cache[lastName]=currentFont;}break;
+                    case "Td":case "TD":if(numbers.Count<2)throw new InvalidDataException("PDF Td is malformed.");lineX+=numbers[0]*a;lineY+=numbers[1]*d;if(op=="TD")leading=-numbers[1];break;
+                    case "TL":if(numbers.Count<1)throw new InvalidDataException("PDF TL is malformed.");leading=numbers[^1];break;
+                    case "Tm":if(numbers.Count<6)throw new InvalidDataException("PDF Tm is malformed.");if(numbers[1]!=0||numbers[2]!=0)throw new NotSupportedException("Rotated/sheared PDF text matrices are unsupported.");a=numbers[0];d=numbers[3];lineX=numbers[4];lineY=numbers[5];break;
+                    case "T*":lineY-=leading;break;
+                    case "Tj":Emit();break;
+                    case "TJ":if(lastArray is null)throw new InvalidDataException("PDF TJ array is missing.");var joined=new List<byte>();foreach(var part in lastArray)joined.AddRange(part);lastString=joined.ToArray();Emit();break;
+                    case "'":lineY-=leading;Emit();break;
+                    case "\"":if(numbers.Count<2)throw new InvalidDataException("PDF quote operator is malformed.");lineY-=leading;Emit();break;
+                    case "re":case "S":case "s":case "f":case "F":case "f*":case "B":case "B*":case "b":case "b*":case "m":case "l":case "c":case "v":case "y":case "Do":case "BI":case "sh":case "W":case "W*":case "cm":throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
+                }
+                numbers.Clear();lastName=null;lastString=null;lastArray=null;continue;
+            }
+            at++;
+        }
+        return runs.AsReadOnly();
+    }
     private static FontInfo ParseFont(PdfReader reader,PdfDict font)
     {
         var subtype=reader.Resolve(font.TryGetValue("Subtype",out var subtypeObj)?subtypeObj:throw new InvalidDataException("PDF font has no Subtype.")) as PdfName??throw new InvalidDataException("PDF font Subtype is not a name.");

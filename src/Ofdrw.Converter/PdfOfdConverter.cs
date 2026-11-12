@@ -1,0 +1,69 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Ofdrw.Core;
+using Ofdrw.Font;
+using Ofdrw.Packaging;
+using Ofdrw.Reader;
+using Ofdrw.Writer;
+
+namespace Ofdrw.Converter;
+
+public sealed record PdfOfdLimits(int MaxPages=256,int MaxRunsPerPage=10000,int MaxCharacters=200000);
+
+public sealed record PdfOfdPageInfo(int PageNumber,double WidthMm,double HeightMm,int Runs);
+
+/// <summary>Minimal PDF→OFD conversion for the bounded text-only subset: simple/Type0 ToUnicode
+/// text runs with explicit Tm/Td positions, caller-provided licensed TrueType font, standard page
+/// MediaBox; graphics/images/rotation/Type3/encryption and opaque PDF constructs refuse. Not a
+/// general PDF converter and no external-PDF interoperability claim.</summary>
+public sealed record PdfOfdConversionResult(int PageCount,OfdPackageBuilder Package,IReadOnlyList<PdfOfdPageInfo> Pages);
+
+public static class PdfOfdConverter
+{
+    private const double PointsToMm=25.4/72d;
+
+    public static PdfOfdConversionResult Convert(ReadOnlySpan<byte> pdf,ReadOnlySpan<byte> fontBytes,PdfOfdLimits? limits=null)
+    {
+        limits??=new();if(limits.MaxPages<1||limits.MaxRunsPerPage<1||limits.MaxCharacters<1)throw new ArgumentOutOfRangeException(nameof(limits));
+        var info=PdfInput.Inspect(pdf);var reader=PdfInput.OpenReader(pdf,new(),out var pageDicts);
+        if(info.PageCount!=pageDicts.Count)throw new InvalidDataException("PDF page dictionary count differs from inspected pages.");
+        if(info.PageCount>limits.MaxPages)throw new InvalidDataException("PDF conversion page limit exceeded.");
+        var font=SfntFont.Load(fontBytes);var docId=System.Convert.ToHexString(SHA256.HashData(pdf))[..32];var builder=new FixedDocumentBuilder(new(docId,Title:"PDF conversion",Creator:"OFDRW.NET PDF conversion"),new(0,0,100,100));
+        var fontId=builder.AddEmbeddedFont("caller",fontBytes);
+        var pages=new List<PdfOfdPageInfo>();var totalRuns=0;var totalChars=0;
+        for(var index=0;index<info.PageCount;index++)
+        {
+            var pageInfo=info.Pages[index];var widthMm=pageInfo.Width*PointsToMm;var heightMm=pageInfo.Height*PointsToMm;
+            if(widthMm<=0||heightMm<=0)throw new InvalidDataException("PDF page MediaBox is invalid.");
+            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],new());if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
+            var page=builder.AddPage(new Box(0,0,widthMm,heightMm));var chars=0;
+            foreach(var run in runs)
+            {
+                chars=checked(chars+run.Text.Length);if(chars>limits.MaxCharacters)throw new InvalidDataException("PDF conversion character limit exceeded.");
+                foreach(var rune in run.Text.EnumerateRunes())
+                {
+                    if(Rune.IsWhiteSpace(rune))continue;
+                    if(font.GetGlyphId(rune.Value)==0)throw new NotSupportedException("Caller-provided font has no glyph for PDF text: "+rune.ToString());
+                }
+                var sizeMm=run.Size*PointsToMm;if(sizeMm<=0||sizeMm>1000)throw new InvalidDataException("PDF text size is out of bounds.");
+                var xMm=run.X*PointsToMm;var yMm=(pageInfo.Height-run.Y)*PointsToMm;
+                if(xMm<0||yMm<0||xMm>widthMm||yMm>heightMm)throw new InvalidDataException("PDF text position is outside the page.");
+                var width=Math.Max(sizeMm*0.5,run.Text.Length*sizeMm*0.6);var boundary=new Box(xMm,yMm-sizeMm,Math.Min(width,widthMm-xMm),sizeMm*1.4);
+                page.AddText(run.Text,boundary,fontId,sizeMm,y:sizeMm);
+            }
+            totalRuns+=runs.Count;totalChars+=chars;
+            pages.Add(new(index+1,widthMm,heightMm,runs.Count));
+        }
+        using var probe=new MemoryStream();builder.Write(probe);probe.Position=0;using var check=OfdReader.Open(probe);
+        if(check.GetPageCount()!=info.PageCount)throw new InvalidDataException("Converted OFD page count differs from PDF.");
+        for(var page=1;page<=info.PageCount;page++)
+        {
+            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new()).Select(r=>r.Text));
+            var actual=string.Concat(check.GetPageText(page));
+            if(!string.Equals(expected,actual,StringComparison.Ordinal))throw new InvalidDataException("Converted OFD text differs from PDF page text.");
+        }
+        return new(info.PageCount,builder.BuildPackage(),Array.AsReadOnly(pages.ToArray()));
+    }
+}

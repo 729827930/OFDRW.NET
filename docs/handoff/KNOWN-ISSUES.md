@@ -1,5 +1,6 @@
 # 真实失败与未验证事项
 
+当前284：PDF→OFD最小文本转换：仅文本简单PDF（简单/Type0 ToUnicode、Tf/Td/TD/Tm/TL/T*/Tj/TJ/'/"）生成最小OFD，caller提供TTF，重开逐页核对；DocID内容哈希、无日期，逐字节可复现；图形/cm/旋转剪切/Type3/缺字形/越界/超限拒绝，TJ字距不应用于定位，无任意PDF兼容声明。修复283引号算子词法不可达（旧记录保留）；acceptance.py stderr改errors=replace以记录中文Windows的OEM码页运行时异常（断言不变）。6+6专项、全套1930、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../PDF-INPUT.md) · [证据](../verification/increment-284-pdf-ofd.json)
 当前283：PDF简单字体文本提取：简单字体WinAnsi/ToUnicode与Type0 ToUnicode双字节；Type3/无ToUnicode拒绝；不写OFD、不重建版式。5专项、全套1923、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../PDF-INPUT.md) · [证据](../verification/increment-283-pdf-text.json)
 当前282：PDF输入第一阶段（只读结构探测）：`inspect-pdf`解析经典xref/trailer/页面树/MediaBox/Contents，Flate解压统计内容字节；**不提取文本、不写OFD**；加密/xref流/损坏/截断/不支持过滤器拒绝。4专项、全套1918、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../PDF-INPUT.md) · [证据](../verification/increment-282-pdf-input.json)
 当前281：CID CFF真正缩短：FDArray/Private偏移重写、固定点布局、OTTO表重写；LayoutFont 118608→40496、CFF集合OTC 216232→38592、non-CID 764→752；FontTools加载/re-save通过。6+12专项、全套1914、publish 27文件两构建一致、独立acceptance与常规acceptance 23项通过。 [范围与位置](../FONT-SUBSET-PACKAGE.md) · [证据](../verification/increment-281-cid-cff-shortening.json)

@@ -41,7 +41,9 @@ report = {"platform": platform.platform(), "architecture": platform.machine(), "
 
 
 def run(command, expected=0, cwd=root, env=sdk_env):
-    result = subprocess.run([str(x) for x in command], cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8")
+    # Localized .NET runtime exceptions may reach stderr in the OEM code page; record them lossy
+    # instead of crashing the reader thread. Exit-code and stdout assertions stay strict.
+    result = subprocess.run([str(x) for x in command], cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     report["checks"].append({"command": [str(x) for x in command], "exitCode": result.returncode, "expectedExitCode": expected,
                              "stderr": result.stderr.strip(), "passed": result.returncode == expected})
     if result.returncode != expected:

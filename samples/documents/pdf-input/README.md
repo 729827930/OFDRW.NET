@@ -10,3 +10,12 @@ Text extraction samples:
 - `simple.pdf` / `type0.pdf` — handcrafted simple WinAnsi and Type0 ToUnicode inputs.
 - `type3-unsupported.pdf` — clearly refused Type3 input.
 - `text-report.json` — `PdfTextResult` for `simple.pdf`.
+
+Text-only PDF→OFD conversion samples (284):
+- `convertible.pdf` — handcrafted single-page text-only PDF (`AV`, 300×200pt MediaBox).
+- `converted.ofd` — minimal OFD from `PdfOfdConverter.Convert` with the tracked
+  `tests/Ofdrw.Tests/Fixtures/Composition/overlap-wide.ttf` caller font; DocID is the PDF SHA-256
+  prefix, so re-conversion is byte-identical.
+- `convert-report.json` — conversion summary (page count and per-page mm geometry/run count).
+- Conversion refuses graphics operators, `cm`, rotated/sheared text matrices, Type3, missing
+  caller-font glyphs and out-of-page positions; no general PDF compatibility is claimed.

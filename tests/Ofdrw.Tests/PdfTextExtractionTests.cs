@@ -9,6 +9,7 @@ internal static class PdfTextExtractionTests
         ("Simple font literal text extracts with WinAnsi fallback",SimpleWinAnsi),
         ("ToUnicode bfchar maps simple font codes",SimpleToUnicode),
         ("Type0 two-byte ToUnicode text extracts",Type0ToUnicode),
+        ("Quote operators extract their strings",QuoteOperators),
         ("Type3 and missing ToUnicode fonts refuse explicitly",Refusals),
         ("PDF text samples and reports are deterministic",Samples)
     ];
@@ -47,6 +48,11 @@ internal static class PdfTextExtractionTests
         var cmap=CMap("begincmap\n1 begincodespacerange\n<0000> <ffff>\nendcodespacerange\n2 beginbfchar\n<0041> <0048>\n<0042> <0069>\nendbfchar\nendcmap");
         var pdf=BuildPdf("BT /F1 12 Tf 72 720 Td <00410042> Tj ET","<< /Type /Font /Subtype /Type0 /BaseFont /X /Encoding /Identity-H /ToUnicode 6 0 R >>",cmap);
         var result=PdfTextExtractor.Extract(pdf);Eq("Hi",string.Concat(result.Pages.Single().Blocks));
+    }
+    static void QuoteOperators()
+    {
+        var pdf=BuildPdf("BT /F1 12 Tf 72 720 Td 14 TL (AB) Tj (CD) ' 0 0 (EF) \" ET","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+        var result=PdfTextExtractor.Extract(pdf);Eq("ABCDEF",string.Concat(result.Pages.Single().Blocks));
     }
     static void Refusals()
     {
