@@ -195,6 +195,7 @@ tests=tests.Concat(SesV4StructureTests.Cases).ToArray();
 tests=tests.Concat(SesV5StructureTests.Cases).ToArray();
 tests=tests.Concat(X509StructureTests.Cases).ToArray();
 tests=tests.Concat(Sm4CipherTests.Cases).ToArray();
+tests=tests.Concat(Sm2SignatureTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)
 {
