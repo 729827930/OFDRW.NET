@@ -1,0 +1,250 @@
+{
+  "round": 296,
+  "checkedUTC": "2026-11-12T16:06:31.312415+00:00",
+  "implementationCommit": "bf0d18bdb7179669dd854a8309fdd049fda97f1a",
+  "baseCommit": "d54e9b51006132d22bb477e027218cfb7ee76f49",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "Twelfth gm-module increment: bounded GB/T 35275-2017 / GM/T 0099-2020 7.2.2 digital-signature PRODUCTION container (Ofdrw.Tool.SignedDataSigner), the production-side dual of the 295 verification container, mirroring upstream org.ofdrw.sign.signContainer.GBT35275DSContainer.sign. New SignedDataSigner.Sign(byte[] original, byte[] privateKey, byte[] certificateDer, bool enableFileHashBase64=false, SignedDataSignerLimits? limits=null) takes the UN-pre-hashed original bytes, a caller-supplied 32-byte big-endian synthetic SM2 private scalar and a signing-certificate DER, and returns the full GM ContentInfo envelope DER. SignWithFixedK(..., byte[] k, ...) is the deterministic known-answer variant (fixed nonce; KAT ONLY, never real keys). The pipeline faithfully mirrors upstream sign(): (1) digest = Sm3ReferenceDigest.HashData(original) (GB/T 32905 SM3 of the un-pre-hashed original); (2) attached = enableFileHashBase64 ? ASCII(Base64Text(digest)) : digest (the compatible non-normative variant whose attached content AND signed message is the 44-char Base64 TEXT); (3) raw = Sm2Signature.Sign/SignWithFixedK(privateKey, attached, DefaultUserId=\"1234567812345678\") -- a REAL SM2-with-SM3 signature (e = SM3(ZA || attached)) returned as RAW 64-byte r||s; (4) the KEY 296 ADAPTATION -- bridge raw->DER: signatureDer = DerWriter.Sequence(DerWriter.Integer(raw[0..32]), DerWriter.Integer(raw[32..64])) producing the GB/T 35276-2017 7.3 minimal/non-negative DER SEQUENCE{r INTEGER, s INTEGER}; (5) envelope = SignedDataBuilder.Build(attached, signatureDer, certificateDer, new SignedDataBuilderLimits(MaxCertificateBytes:limits.MaxCertificateBytes)) which copies the signature VERBATIM into the encryptedDigest OCTET STRING, extracts issuer Name + serialNumber from the certificate via X509Structure.IssuerAndSerialTlv, embeds the certificate verbatim in [0] certificates, and wraps version1/digestAlgorithm=sm3/digestEncryptionAlgorithm=sm2Sign/attached [0] EXPLICIT OCTET STRING content/single SignerInfo/no CRL/no attributes in the GM ContentInfo (OIDs.signedData). The raw->DER bridge is mandatory because upstream BouncyCastle Signature.sign() (SM2withSM3) returns DER directly while our managed Sm2Signature.Sign returns raw 64-byte r||s (consistent with the 290 primitive); the bridge is the exact inverse of the 295 SignedDataVerifier.TryParseSignature normalization (each coordinate left-padded to 32 bytes), so a produced envelope is accepted byte-for-byte by the 295 verification container. Records SignedDataSignerLimits(MaxOriginalBytes=1MiB, MaxCertificateBytes=1MiB); every byte budget refuses explicitly (certificate budget passed through to SignedDataBuilderLimits). This is SIGNATURE PRODUCTION with caller-supplied synthetic keys ONLY: NO certificate chain/trust anchor/CRL/OCSP validation, NO validity-time check, NO certificate-public-key/private-key match check (faithful to upstream GBT35275DSContainer(cert, prvKey) trusting the caller to supply a matching pair; a mismatched pair yields a structurally well-formed envelope that SignedDataVerifier reports Result=false / CLI Verified=false exit 1, honestly), NO real private key/certificate/SignedValue read from any store or file, nothing decrypted/executed/fetched. The produced envelope is signature/digest-consistent (verifiable by SignedDataVerifier with Result=true); certificate trust remains NOT_VERIFIED. Stricter/narrower than upstream: fixed GM OIDs (sm3/sm2Sign/data/signedData), version1, content always attached (no detached), single signer (mirrors the upstream single-cert+single-prvKey container; multi-signer production needs multiple private keys and is out of scope), no CRL, no authenticated/unauthenticated attributes (PKCS#9 variant out of scope). New CLI sign-signed-data <originalFile> <privateKeyHex> <certFile> [outFile.der] [--base64] [--k=<kHex>] (originalFile/certFile each <=1MiB; privateKeyHex/--k must be 64 hex chars = 32 bytes; outFile via FileMode.CreateNew so an existing file refuses) produces the envelope, re-parses it via SignedDataStructure.Parse and SELF-VERIFIES via SignedDataVerifier.Verify, then emits Kind=SignedDataSign with Standard, OriginalBytes/Sha256, CertificateBytes/Sha256, EnableFileHashBase64, FixedK, ExpectedDigest, AttachedContent, Der/DerBytes/DerSha256, ContentType/IsGmOid, Version, CertificateCount/SignerCount, Issuer/SerialNumber, EncryptedDigestHex, Verified/Hit, OutputFile, CertificateTrustStatus=NOT_VERIFIED and an explicit Scope string; exit 0 only when Verified=true (a consistency failure exits 1 with the JSON report; a structural/algorithm/budget refusal exits non-zero). Headline triple-independent cross-check: an independent pure-Python SM3 (GB/T 32905) + SM2 (GB/T 32918) + DER implementation re-derived from the specification (NOT from the C# implementation; self-checked against the published SM3(\"abc\") and GB/T 32918.5 A.2 SM2 KAT at import) builds the GM SignedData envelope the published sign-signed-data --k CLI must reproduce BYTE-FOR-BYTE (fixed synthetic nonce) and verify-signed-data must accept (Result=true); the SAME fixture is verified independently in pure Python; AND OpenSSL 3.5.9 confirms the C#-produced signature in BOTH directions -- Direction A: the C# fixed-k signature over SM3(original) is verified by OpenSSL pkeyutl -verify via a synthetic SEC1 ECPrivateKey PEM (privkey_pem) carrying the published-vector public key; Direction B: a freshly OpenSSL-generated SM2 key has its private scalar extracted and fed to the C# signer, OpenSSL verifies the resulting C# signature, the C# verify-signed-data CLI accepts the envelope, and asn1parse confirms well-formedness. The Base64-digest compatible variant and a random-nonce self-verification are exercised; 12 refusal/failure probes (short private key, zero scalar, invalid private-key hex, zero nonce, nonce=n, short nonce, oversized original, malformed certificate, empty certificate, key/certificate mismatch, wrong argc, output already exists) all refuse. Only synthetic fixtures (the published GB/T 32918.5 Appendix A.2 example private scalar -- NOT a real key, a synthetic v1 X.509 certificate carrying that real synthetic public key but a placeholder deadbeef certificate signature, and a transient OpenSSL-generated SM2 key/cert that is NOT committed) are used; no real key, certificate, private key or real OFD document is read or stored; no network access. This is the signature-production primitive container, NOT the full OFD document signing flow (GBT35275DSContainer/SignedValue/SignedInfo XML read/write, seal appearance, package write), NOT certificate-chain/trust evaluation, NOT the OFD document encryption container (FEK/IV/password KDF/SM2 key wrapping into EncryptInfo/DecyptSeed), and NOT SM2 key exchange.",
+  "verificationJson": {
+    "path": "docs/verification/increment-296-signeddata-sign.json",
+    "sha256": "2519319dccb87dfe92197f5f9119f793ca4d32779d37da8d442bcb89584c9b13"
+  },
+  "tests": {
+    "classes": [
+      {
+        "path": "tests/Ofdrw.Tests/SignedDataSignerTests.cs",
+        "cases": 8,
+        "failures": 0
+      }
+    ],
+    "fullSuite": {
+      "tests": 2027,
+      "failures": 0,
+      "time": "56.987144",
+      "resultXmlSha256": "0804bcafd06f329c6e35d327049c1594d99ccab588bb4f2b93c7b8f9705cc04c"
+    },
+    "postCommitRerun": {
+      "tests": 2027,
+      "failures": 0,
+      "time": "58.178872",
+      "resultXmlSha256": "e7de1948dcc8c25e2db79e7dac3fcd11ee6154b24a2f1d8ad480b758175e3fcd",
+      "note": "Full standalone suite re-run against the committed tree bf0d18b with a fresh OFDRW_TEST_ASSET_DIR (artifacts/suite296-post-assets, log artifacts/suite296-post.xml); 2019 prior cases plus 8 SignedDataSigner cases, 2027/2027 passed. XML sha differs from the pre-commit run only by per-case timing attributes."
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27,
+    "postCommit": "Two publishes after deleting all obj/bin from committed tree bf0d18b (artifacts/pub296-post1 and artifacts/pub296-post2) are byte-identical across all 27 files (diff -rq = 0). Pre-commit pair (artifacts/pub296-pre/pub296-pre2) matches each other; pre- vs post-commit differ in exactly the 23 DLL/PDB/exe files (11 DLL + 11 PDB + 1 exe) by the SDK-embedded SourceRevisionId (d54e9b5->bf0d18b, confirmed by grep: pub296-pre Ofdrw.Tool.dll embeds d54e9b51006132d22bb477e027218cfb7ee76f49, pub296-post1 embeds bf0d18bdb7179669dd854a8309fdd049fda97f1a) and derived MVID/PDB/PE hashes; deps.json/runtimeconfig.json/2 license texts identical (4 files: Ofdrw.Cli.deps.json, Ofdrw.Cli.runtimeconfig.json, Licenses/Collection-APACHE-LICENSE.txt, Licenses/Collection-NOTICE.txt, each confirmed by cmp). Same by-design behavior documented in 284-295."
+  },
+  "signedDataSignAcceptance": {
+    "passed": true,
+    "checks": 72,
+    "reportSha256": "571fa8a9559ac510d7db908a642e6755fbb74c1fb4130a9641bb7b24a485e5b5",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b, byte-identical to pub296-post2)",
+      "reportSha256": "ccc002abbd249ad05fa36ef9abf1cd7cd1ded7af1e7722a4c71029322b87a4d2"
+    },
+    "checksDescription": "Independent pure-Python SM3 (GB/T 32905) + SM2 (GB/T 32918) + DER re-derived from the specification builds a GM SignedData whose attached content is SM3(original) and whose encryptedDigest is a real SM2-with-SM3 signature over that digest; the published sign-signed-data --k CLI must reproduce it byte-for-byte (csharpFixedKByteMatch) with ~21 report fields, and verify-signed-data must accept the produced envelope (Result=true). Independent Python sm2_verify confirms the primary fixture. Base64-digest compatible variant (attached = Base64 text of the digest). Random-nonce self-verification. Committed samples re-derivation (sign-original.bin/sign-cert.der/sign-signed-data.der/sign-signed-data-base64.der/signed-data-sign-kat.json model sha+digest+pubkey) via absolute paths. OpenSSL 3.5.9 bidirectional SM2 interop (Direction A: C# fixed-k signature verified by OpenSSL pkeyutl via synthetic privkey_pem; Direction B: transient OpenSSL keygen scalar fed to the C# signer, OpenSSL verifies the C# signature, the C# verify-signed-data CLI accepts the envelope, asn1parse confirms well-formedness). 12 refusal/failure probes (short_private_key/zero_scalar/invalid_private_key_hex/zero_nonce/nonce_equals_n/short_nonce/oversized_original/malformed_certificate/empty_certificate/key_certificate_mismatch/wrong_argc/output_exists). 72 checks = 60 positive (exit 0 / byte-equality / interop) + 12 refusal (exit non-zero).",
+    "script": "scripts/acceptance_signed_data_sign.py",
+    "independent": {
+      "sm3Abc": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0",
+      "expectedDigest": "51cd1e0bf6460c8123b529cfa3a79c3d6ff3442454132a6387e9d257857a53c7",
+      "publicKey": "0409f9df311e5421a150dd7d161e4bc5c672179fad1833fc076bb08ff356f35020ccea490ce26775a52dc6ea718cc1aa600aed05fbf35e084a6632f6072da9ad13",
+      "primaryDerSha256": "00fdc872b7a4187ebf15bff1de6bdf4e3912fce824dcfe75c1028a6aff46928f",
+      "base64DerSha256": "819d1c38e4d12a7f6349e013d0b2632867d2f76a6edbdf21907bed8ef64e8373",
+      "certSha256": "ee3833c55db70e47f204feb1641f784233399b06012d3395cb681595a318bfa9",
+      "originalBytes": 60,
+      "originalSha256": "3e1a24ea2a2dfbea129820b1204a161b96b6ed4cfd2246169faf5a7f6c9c3e64",
+      "primaryDerBytes": 443,
+      "base64DerBytes": 455,
+      "certBytes": 212,
+      "note": "The certificate carries a REAL synthetic SM2 public key (the published GB/T 32918.5 Appendix A.2 example key, derived from a fixed synthetic private scalar, NOT a real key) but a placeholder deadbeef certificate signature; the encryptedDigest is a REAL SM2-with-SM3 signature over SM3(original) computed with a fixed synthetic k. The published sign-signed-data --k CLI reproduces these bytes exactly and verify-signed-data accepts them (Result=true). Nothing real is signed; certificate trust is NOT_VERIFIED. The independent Python SM3/SM2 are self-checked against the published SM3(abc) and GB/T 32918.5 A.2 SM2 KAT at import."
+    },
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "opensslSm3Match": true,
+      "csharpFixedKByteMatch": true,
+      "opensslVerifiesCsharpFixedKSignature": true,
+      "pythonVerifiesCsharpSignature": true,
+      "opensslKeygenPythonDerivationMatch": true,
+      "csharpOpensslKeySelfVerified": true,
+      "opensslVerifiesCsharpOpensslKeySignature": true,
+      "cliVerifiesCsharpOpensslKeyEnvelope": true,
+      "producedDerWellFormed": true,
+      "certBytes": 220,
+      "note": "Bidirectional OpenSSL 3.5.9 SM2 interop with a transient key/cert (NOT committed). Direction A: the C# fixed-k signature is verified by OpenSSL pkeyutl -verify using a synthetic SEC1 privkey_pem (opensslVerifiesCsharpFixedKSignature) and independently by Python (pythonVerifiesCsharpSignature); csharpFixedKByteMatch confirms the CLI reproduces the independent Python DER byte-for-byte. Direction B: a transient ecparam SM2 keygen scalar is fed to the C# signer, OpenSSL verifies the C# signature (opensslVerifiesCsharpOpensslKeySignature), the C# verify-signed-data CLI accepts the envelope (cliVerifiesCsharpOpensslKeyEnvelope), and asn1parse confirms DER well-formedness (producedDerWellFormed). All nine interop booleans are true both pre- and post-commit. This is a SECOND independent implementation (OpenSSL) confirming the C# production container interoperates with real SM2-with-SM3 signatures, not merely the project own round-trip."
+    },
+    "rerunNote": "The sign acceptance report sha differs pre (571fa8a9, artifacts/accept296-pre/signed_data_sign) vs post (ccc002ab, artifacts/accept296-post/signed_data_sign) because the OpenSSL Direction-B interop generates a fresh random SM2 key/cert/signature each run and the report embeds the absolute work-dir path. The check count (72), passed=true and every interop boolean are identical pre/post. The committed sample DER/bin hashes are fixed and re-derived identically in both runs; the deterministic fixed-k primary fixture byte-matches the independent Python DER in both."
+  },
+  "signedDataAcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_signed_data.py re-run green pre- and post-commit (51 checks, OpenSSL CMS interop true): the 293 read-only SignedData/ContentInfo parser is unchanged; independent Python DER re-derivation, committed KAT/multi fixtures, real OpenSSL CMS interop and 11 refusal probes -- zero regression from the additive production container.",
+    "reportSha256": "fed4341ed6513bc5a338625110a23726b5700171f22ad5bf03ce05905d02a36d",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "5c981a6494560b58fc989e457f1b61b341fe1e22847acee0d8e8a524cf0a790c"
+    },
+    "script": "scripts/acceptance_signed_data.py"
+  },
+  "signedDataBuilderAcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_signed_data_builder.py re-run green pre- and post-commit (64 checks, deterministic IDENTICAL report sha dbec5b7e): the 294 SignedData write path still reproduces the 293 KAT byte-for-byte and round-trips; OpenSSL asn1parse well-formedness and 8 refusal probes -- zero regression (the production container composes Build unchanged).",
+    "reportSha256": "dbec5b7efb0062ba1e72f7fedd2ba85a2d55ca127a28092190bafec5f21384aa",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "dbec5b7efb0062ba1e72f7fedd2ba85a2d55ca127a28092190bafec5f21384aa"
+    },
+    "script": "scripts/acceptance_signed_data_builder.py"
+  },
+  "signedDataVerifyAcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_signed_data_verify.py re-run green pre- and post-commit (61 checks, OpenSSL SM2 interop true): the 295 verification container is unchanged and accepts the produced envelopes; independent Python SM3+SM2+DER fixture, Base64/multi-signer variants, OpenSSL interop and 13 refusal probes -- zero regression (the production container is its dual).",
+    "reportSha256": "57b833d330975438444f9c6019208a490895871f06d952a991e72ec23b79a68c",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "cff5a7d4001f2b8ae11eb53d18c3673b86cfa713915aae13ed98e92204b8ba19"
+    },
+    "script": "scripts/acceptance_signed_data_verify.py"
+  },
+  "x509AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_x509_cert.py re-run green pre- and post-commit (8 checks): independent Python DER walker re-derives every inspect-cert field for committed cert-v3.der/cert-v1.der, committed model report, second fixture, negative-serial/algorithm-mismatch/extensions-on-v1/T61/truncation refusal -- zero regression (X509Structure unchanged; the signer reuses IssuerAndSerialTlv).",
+    "reportSha256": "844b334a446b5dba514fcc59fa77daef93988329a9863d279682b99a2c5b07a9",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "5a3db4c55bd65eaeb8102e8bb1d605172233741bdd396ff71c526b94441b0046"
+    },
+    "script": "scripts/acceptance_x509_cert.py"
+  },
+  "sm2CipherAcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_sm2_cipher.py re-run green pre- and post-commit (38 checks, OpenSSL 6 interop true): independent Python DER/SM2/SM3/KDF re-derives every sm2-cipher-wrap/unwrap/inspect field, second 70-byte fixture, coordinate-encoding edges, OpenSSL bidirectional interop and 19 refusal probes -- zero regression (DerWriter unchanged; the signer reuses Integer/Sequence).",
+    "reportSha256": "14a6ad35dae67ecb45e684026f9f9f1878639048041283e15fb85512da4541d5",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "e71d07c965284bffe214ed5660fe535ebd4a31b97621d61c09d4392929f19a7b"
+    },
+    "script": "scripts/acceptance_sm2_cipher.py"
+  },
+  "sm2EncAcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_sm2_enc.py re-run green pre- and post-commit (28 checks, OpenSSL 7 interop true): independent Python SM2/SM3/KDF re-derives every sm2-enc-kat/sm2-enc-fixed/sm2-decrypt field, second 70-byte fixture, OpenSSL bidirectional interop and 18 refusal probes -- zero regression (Sm3ReferenceDigest unchanged since 295).",
+    "reportSha256": "6630609c5672ed06fc6652a13e2cbb97a3ae5ff20c69626afa1190022ce6acbf",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "54112324bf5b59c4f006891de3e2bac415931368a4b0e1cf45657f314641cde4"
+    },
+    "script": "scripts/acceptance_sm2_enc.py"
+  },
+  "sm2AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_sm2.py re-run green pre- and post-commit (26 checks, OpenSSL 6 interop true): independent Python SM2/SM3 re-derives every sm2-kat and sm2-sign-fixed/sm2-verify field, second fixture, OpenSSL bidirectional interop and refusal probes -- zero regression (Sm2Signature.Sign/SignWithFixedK unchanged; the signer calls them and bridges raw->DER).",
+    "reportSha256": "d50b06ecbfd4d3d191a77161e40fdef46b54cf69feddf90163cec669a2189fd2",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "263cb3c58985b4c7329162fd1e8bc92c2d0c13ecbbe13fa4ad2da8bd4ae34341"
+    },
+    "script": "scripts/acceptance_sm2.py"
+  },
+  "sm4AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_sm4.py re-run green pre- and post-commit (14 checks): independent Python SM4 re-derives every sm4-kat and sm4-cipher field (incl. 1,000,000-iteration), second fixture and empty plaintext, refusal probes -- zero regression.",
+    "reportSha256": "1db77047f125b3abd7a23b272c20b0f84a2c216273f67fd6fd9b71824e34b78c",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "bebe14a3af703b15bdad551506947caadccfa51680aa73173e66858aec3e2a84"
+    },
+    "script": "scripts/acceptance_sm4.py"
+  },
+  "sesV1AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_ses.py re-run green pre- and post-commit (4 checks): v1 seal/signature field equality, committed model report, unknown-arity refusal, truncation refusal -- zero regression (shared DerReader unchanged).",
+    "reportSha256": "ee1f7112335f581bf578cecd35c50b404d33a8b724a7da8fb8ebb537c9ddb5d9",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "e4f15e3bd2deef8d743efae8d752f77195d7643adc85a454ecb633c368307feb"
+    },
+    "script": "scripts/acceptance_ses.py"
+  },
+  "sesV4AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_ses_v4.py re-run green pre- and post-commit (6 checks): v4 seal/signature field equality, committed model report, malformed certListType 3 / unknown-arity / truncation refusal, v1 regression -- zero regression.",
+    "reportSha256": "8f4149303d4bb30dcb7a608115c3dcd79907e2a7d0165a0f9c4ff9b2057f67b3",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "c6d1baff1b0d0fad68ec80831c12132e0ce157feff300266b19d0046be1223b6"
+    },
+    "script": "scripts/acceptance_ses_v4.py"
+  },
+  "sesV5AcceptanceRerun": {
+    "passed": true,
+    "checks": "acceptance_ses_v5.py re-run green pre- and post-commit (8 checks): v5 seal/signature field equality incl. both timestamps, committed model report, raw-BIT-STRING fifth field / malformed certListType 3 / unknown-arity / truncation refusal, v1+v4 regression -- zero regression.",
+    "reportSha256": "0d4a7c3368ca9ca980fdf5d80fa9095161de4b224ddfe5ff4cb46df655c894d6",
+    "postCommitRerun": {
+      "passed": true,
+      "publishedFrom": "artifacts/pub296-post1 (committed tree bf0d18b)",
+      "reportSha256": "cf4ae24df0b54ad0dc512d009cf08b0e47db12c1af51de54913e66018b4cf530"
+    },
+    "script": "scripts/acceptance_ses_v5.py"
+  },
+  "regressionRerunNote": "All 11 gm regressions green pre- and post-commit on the 296 publish. The OpenSSL-interop gm regression report shas (signed_data/signed_data_verify/sm2_cipher/sm2_enc/sm2) differ pre vs post only because the OpenSSL interop steps generate fresh random keys/certificates/signatures each run and the report embeds the absolute work-dir path (accept296-pre/* pre vs accept296-post/* post); the check counts (51/64/61/8/38/28/26/14/4/6/8), passed=true and every interop boolean are identical pre/post. The signed_data_builder acceptance is deterministic (IDENTICAL report sha dbec5b7e pre/post and vs 295). The non-OpenSSL regressions (x509_cert 8/sm4 14/ses 4/ses_v4 6/ses_v5 8) differ only by the work-dir path. All green confirms zero regression from the additive SignedDataSigner production container (no existing primitive changed: Sm3ReferenceDigest, Sm2Signature.Sign/SignWithFixedK, DerWriter, SignedDataBuilder.Build, X509Structure.IssuerAndSerialTlv are all reused unchanged).",
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "01592edfc05fe31127643d6b69c069426210f55dc133ebfd728e9d0c78317ab1",
+    "postCommitRerun": {
+      "passed": true,
+      "checks": 23,
+      "reportSha256": "140b543bcf707707252fe1172b0b98df8ec8358d9147e85a6a43565427172773"
+    },
+    "note": "Run solo after the full suite finished (artifacts/general296-pre pre-commit and artifacts/general296-post post-commit), avoiding the MSB3026 file-lock scheduling error seen in 286; 23/23 passed pre- and post-commit on Windows-11-10.0.26300-SP0 (AMD64), runtime Microsoft.NETCore.App 10.0.14, windowsTested=true. acceptance.py publishedFiles list reports 26 top-level entries (25 files + the Licenses directory); the publish deliverable is 27 files recursive."
+  },
+  "samples": {
+    "signOriginalSha256": "3e1a24ea2a2dfbea129820b1204a161b96b6ed4cfd2246169faf5a7f6c9c3e64",
+    "signCertDerSha256": "ee3833c55db70e47f204feb1641f784233399b06012d3395cb681595a318bfa9",
+    "signSignedDataDerSha256": "00fdc872b7a4187ebf15bff1de6bdf4e3912fce824dcfe75c1028a6aff46928f",
+    "signSignedDataBase64DerSha256": "819d1c38e4d12a7f6349e013d0b2632867d2f76a6edbdf21907bed8ef64e8373",
+    "katJsonSha256": "4e75fb7365513914a2817cc2a2f27eed5b206a0094eb30c9b1452c752df04623"
+  },
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 782,
+    "requiredTrackedFiles": 118,
+    "moduleStatus": {
+      "Complete": 0,
+      "Partial": 9,
+      "Pending": 5
+    },
+    "mainSourceStatus": {
+      "Complete": 0,
+      "Partial": 212,
+      "Pending": 358
+    },
+    "inventory": "Status counts unchanged; gm stays Pending: read-only SES v1/v4/v5 + X.509 certificate structure parsing + SM3 digest + SM4 block-cipher primitive + SM2-with-SM3 signature primitive + SM2 public-key encryption C1C3C2 primitive + ASN.1 SM2Cipher structure wrapper + read-only GB/T 35275 SignedData/ContentInfo structure parsing + GB/T 35275 SignedData structure WRITE path (SignedDataBuilder) + GB/T 35275 SignedData VERIFICATION container (SignedDataVerifier) + GB/T 35275 SignedData signature PRODUCTION container (SignedDataSigner, raw->DER bridge, triple-verified against independent Python and bidirectional OpenSSL SM2) only; SM2 key exchange/wrapping, certificate-chain/trust/CRL/OCSP/validity-time, full OFD document signing flow (GBT35275DSContainer/SignedValue/SignedInfo XML read/write, seal appearance, signature package write), SES writing, OFD document encryption container (FEK/IV/password KDF/SM2-wrap/EncryptInfo/DecyptSeed), PEM/private-key loading and real-document signature/encryption interoperability acceptance remain.",
+    "updated": [
+      "HANDOFF.md",
+      "docs/handoff/STATUS.md",
+      "docs/verification/increment-296-completion.json"
+    ]
+  },
+  "limitations": [
+    "Signature PRODUCTION container ONLY: CertificateTrustStatus=NOT_VERIFIED. The caller supplies a synthetic private scalar and a certificate whose SM2 public key is trusted to correspond (as upstream GBT35275DSContainer(cert,prvKey) trusts the caller); the certificate is copied verbatim and its issuer Name + serialNumber extracted, with NO certificate chain/trust anchor/CRL/OCSP/validity-time validation, NO certificate-signature verification and NO public-key/private-key match check. A mismatched pair yields a structurally well-formed envelope that SignedDataVerifier reports Result=false (CLI Verified=false, exit 1) honestly. No real private key/certificate/SignedValue/OFD package is read; nothing is decrypted, executed or fetched. NOT the full OFD document signing flow (SignedValue/SignedInfo XML read/write, seal appearance, signature package write), NOT certificate-chain/trust evaluation, NOT the OFD document encryption container (FEK/IV/password KDF/SM2 key wrapping into EncryptInfo/DecyptSeed), NOT SM2 key exchange, NOT PEM/private-key file loading.",
+    "Stricter/narrower than upstream GBT35275DSContainer.sign: fixed GM OIDs (sm3/sm2Sign/data/signedData), version1, content always attached (no detached), single signer (mirrors upstream single cert + single prvKey; multi-signer production needs multiple private keys and is out of scope), no CRL, no authenticated/unauthenticated attributes, and every byte budget refuses explicitly (MaxOriginalBytes/MaxCertificateBytes 1MiB). The raw 64-byte r||s from Sm2Signature.Sign is bridged to the minimal non-negative DER SEQUENCE{r INTEGER, s INTEGER} (GB/T 35276-2017 7.3) that SignedDataBuilder embeds verbatim and SignedDataVerifier expects; the bridge and the verifier 32-byte left-pad normalization are exact inverses. The signed message is the attached content VERBATIM (raw SM3 digest, or its Base64 TEXT in the compatible enableFileHashBase64 variant), exactly as upstream signatureFnc.update(plaintext). SignWithFixedK is for standard known-answer tests ONLY (a fixed/reused k leaks the private key). No SM2 signature breadth beyond 290, no SignedData write breadth beyond 294, no certificate parsing breadth beyond 288.",
+    "Only synthetic fixtures (the published GB/T 32918.5 Appendix A.2 example private scalar / fixed synthetic SM2 key, a synthetic v1 X.509 certificate carrying that real synthetic public key but a placeholder deadbeef certificate signature, and a transient OpenSSL-generated SM2 key/cert that is NOT committed); no real key, certificate, private key or real OFD document is read or stored. The OpenSSL bidirectional SM2 interop and asn1parse cross-check validate signature production/consistency and DER well-formedness, not any real document signature or certificate trust; the produced DER is NOT claimed to byte-match a published GB/T 35275 standard signature container. The certificate signature is a placeholder, so the certificate itself is NOT cryptographically validated (trust NOT_VERIFIED).",
+    "Independent verification used a pure-Python SM3+SM2+DER re-implementation, OpenSSL 3.5.9 bidirectional SM2 key/cert/signature interop and the published CLI; not a second AI review. Earlier frozen failures and Linux-only renderers remain unverified."
+  ],
+  "environment": "Windows isolated SDK 10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false; DOTNET_CLI_HOME=D:/work/OFDRW.NET/artifacts/dotnet-home; DOTNET_CLI_TELEMETRY_OPTOUT=1; isolated CLI Home/test assets; runtime Microsoft.NETCore.App 10.0.14; OpenSSL 3.5.9 (C:/Program Files/Git/ucrt64/bin/openssl.EXE); no certificate, credential, deployment, package publication or force push",
+  "note": "Completion record for increment 296 (implementation commit bf0d18bdb7179669dd854a8309fdd049fda97f1a, base d54e9b51006132d22bb477e027218cfb7ee76f49). All source/sample hashes were computed from the staged index blobs (git show :path | sha256sum, LF-normalized) before the implementation commit and re-verified against HEAD via git show readback after committing (all 8 impl files + 5 samples match). Post-commit verification repeated forced clean rebuilds x2 (byte-identical, 27 files; pre/post differ only in the 23 DLL/PDB/exe by SourceRevisionId d54e9b5->bf0d18b, 4 files identical), the full standalone suite (2027/2027, fresh asset dir), all 12 gm specialized acceptances and the general acceptance (23/23) against the post-impl publish artifacts/pub296-post1. The SignedDataSigner production container reused every existing primitive unchanged and caused zero regression. This record commit changes only docs (HANDOFF.md, STATUS.md, this completion JSON); no DLL change."
+}
