@@ -54,6 +54,7 @@ if(args.Length>0&&args[0]=="inspect-cert")return CertCommands.Run(args);
 if(args.Length>0&&args[0]is"sm4-kat"or"sm4-cipher")return Sm4Commands.Run(args);
 if(args.Length>0&&args[0]is"sm2-kat"or"sm2-keygen"or"sm2-sign"or"sm2-sign-fixed"or"sm2-verify")return Sm2Commands.Run(args);
 if(args.Length>0&&args[0]is"sm2-enc-kat"or"sm2-enc-keygen"or"sm2-encrypt"or"sm2-enc-fixed"or"sm2-decrypt")return Sm2EncCommands.Run(args);
+if(args.Length>0&&args[0]is"inspect-sm2-cipher"or"sm2-cipher-wrap"or"sm2-cipher-unwrap")return Sm2CipherCommands.Run(args);
 if(args.Length>0&&args[0]=="inspect-font-subset")return FontSubsetCommands.Run(args);
 if(args.Length>0&&args[0]=="subset-fonts")return FontSubsetPackageCommands.Run(args);
 if(args.Length>0&&args[0] is "font-collection-info"or"font-extract-face"or"inspect-fonts"or"inspect-font-aliases")return FontCollectionCommands.Run(args);

@@ -1,0 +1,143 @@
+{
+  "round": 292,
+  "baseCommit": "03f27801163106cb5d70bd9f2f2cb9fc7a9cb85d",
+  "scope": "Eighth gm-module increment: bounded read/build ASN.1 SM2Cipher structure wrapper (GB/T 35276-2017 7.2), mirroring upstream ofdrw-gm org.ofdrw.gm.sm2strut.SM2Cipher.java. New Ofdrw.Tool.Sm2CipherStructure parses/builds SEQUENCE { XCoordinate INTEGER, YCoordinate INTEGER, HASH OCTET STRING SIZE(32), CipherText OCTET STRING } and converts to/from the GM/T 0009-2012 raw C1C3C2 layout (0x04||x1(32)||y1(32)||C3(32)||C2, 97-byte header) that the 291 Ofdrw.Tool.Sm2Encryption primitive produces and consumes. New internal Ofdrw.Tool.DerWriter is the minimal DER encoder counterpart to the existing read-only DerReader (none existed before because SES/X509 are read-only): definite minimal lengths, non-negative minimally-encoded INTEGER, primitive OCTET STRING and SEQUENCE, emitting only the forms SM2Cipher needs. Public API: Parse(der,limits?) -> Sm2Cipher record; ToDer(cipher,limits?) -> minimal DER; ToC1C3C2(cipher,limits?) -> raw 0x04||x1||y1||C3||C2; FromC1C3C2(c1c3c2,limits?) -> record. Sm2Cipher(XCoordinate[32],YCoordinate[32],Hash[32],CipherText[]) stores coordinates as 32-byte left-padded unsigned big-endian magnitudes, Hash as the 32-byte SM3 tag, CipherText opaque. Sm2CipherLimits(MaxInputBytes=1MiB, MaxCipherTextBytes=1MiB). Constants CoordinateSize=32, HashSize=32, C1C3C2Overhead=97. This is a PURE STRUCTURE LAYER and performs NO cryptography: no encryption, decryption, KDF, on-curve check or C3-tag verification; coordinate field-range/on-curve validation, C3 integrity and plaintext recovery remain the job of Sm2Encryption.Decrypt, so a parsed/built structure is always CryptographicStatus=NOT_VERIFIED. This faithfully preserves the upstream separation (SM2Cipher.java is only the ASN.1 wrapper; BouncyCastle SM2Engine does the crypto math). Stricter than upstream: definite minimal DER only, exactly four elements, coordinates non-negative minimally-encoded INTEGER within 32 bytes, HASH exactly 32 bytes, CipherText non-empty and bounded, no trailing bytes, 0x04 prefix and >=98 bytes for FromC1C3C2; upstream fromC1C3C2 (lines 136-159) discards the prefix byte via stream.read() without checking it and validates nothing, and convertC1C3C2 (lines 101-127) writes the same raw layout this port emits. Parse reuses the shared read-only DerReader with tight budgets (MaxDepth=4, MaxSequenceElements=8, MaxNodes=16). New CLI inspect-sm2-cipher <file> / sm2-cipher-wrap <c1c3c2Hex> / sm2-cipher-unwrap <derHex>; wrap/unwrap report RoundTripMatches and exit 0 iff the round-trip reproduces the input. The KAT wraps the 291 fixed-nonce GB/T 32918.4 Appendix A.2 example vector (116-byte C1C3C2 -> 126-byte minimal DER 307c...); a second invented 40-byte synthetic vector wraps to a 147-byte DER with long-form length 30 81 90. Only synthetic / public-standard example keys are used; no real key, certificate, private key or real OFD document is read or stored; no network access; no encrypted OFD package is read or written. This is NOT the OFD document encryption container (FEK/IV/password KDF/SM2 key wrapping into EncryptInfo/DecyptSeed), NOT SM2 key exchange, and NOT an encryption/decryption primitive.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/SM2Cipher.java"
+    ],
+    "basis": "Reviewed copy in git-ignored artifacts/upstream-290/SM2Cipher.java (no new upstream copy needed this round). The class comment (lines 20-24) defines SM2Cipher ::= SEQUENCE { XCoordinate INTEGER, YCoordinate INTEGER, HASH OCTET STRING SIZE(32), CipherText OCTET STRING }. convertC1C3C2() (lines 101-127) builds the GMT0009-2012 raw layout by left-padding x and y to 32 bytes via BigIntegers.asUnsignedByteArray, then writing 0x04, x(32), y(32), hash(32), cipherText -- i.e. C1||C3||C2. fromC1C3C2() (lines 136-159) reads/discards the prefix byte with a bare stream.read() (no 0x04 check), reads x(32)/y(32)/hash(32)/cipherText(length=total-97), and constructs ASN1Integer via new BigInteger(1, x) (forcing non-negative) with NO on-curve, length or prefix validation. SM2Cipher contains NO encryption math: upstream relies on BouncyCastle SM2Engine for k*G/KDF/C3. 292 ports ONLY this ASN.1 structure wrapper directly from the specification with no BouncyCastle dependency, emitting/parsing the same raw C1C3C2 layout, and is deliberately stricter (0x04 prefix, exactly four elements, minimal non-negative coordinates <=32 bytes, 32-byte HASH, non-empty bounded CipherText, no trailing bytes). It does NOT port the OFD document encryption container, SM2 key wrapping, FEK/IV generation, password KDF or key exchange.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent Python DER encode/walk + SM2/SM3/KDF re-derivation, OpenSSL 3.x interop and published-CLI acceptance",
+    "files": {
+      "src/Ofdrw.Tool/Sm2CipherStructure.cs": "363f1d16f20cd4718247aceb9ecfd5aca8c23914f150e3416184ade583c3972a",
+      "src/Ofdrw.Tool/DerWriter.cs": "96a96d04f32a5e497e513976886a8e9d331509712c633798dc866c88d7655ea2",
+      "samples/Ofdrw.Cli/Sm2CipherCommands.cs": "16a9a2c07c50a90b894510f665eb57891617d1b673f6f27bf780affb28643cc7",
+      "samples/Ofdrw.Cli/Program.cs": "33e67bb9e50dc68dd21572f8242fa060fc2a63afcf82489735d72f000be5b588",
+      "tests/Ofdrw.Tests/Sm2CipherStructureTests.cs": "580789a551f43bf2c569003e52c90eab4aa9956ce2753457b0af0bec29c10880",
+      "tests/Ofdrw.Tests/Program.cs": "ca8efeace7220c345fc98283aad1a24a083f41ce09cad7e6a36ee361702c0188",
+      "scripts/acceptance_sm2_cipher.py": "a511cbd6bd3340ef3dd45a83d00fdf0feaa7ccebdbad99aca0837d736e39392a",
+      "docs/SM2-CIPHER-STRUCTURE.md": "19867d23e1c5aebc6b744df5ad62126b90642f8c0bd565f11dfce06eeed85753"
+    },
+    "checks": [
+      "Sm2CipherStructure.Parse calls DerReader.Parse with tight DerLimits(MaxInputBytes, MaxDepth:4, MaxSequenceElements:8, MaxNodes:16), requires root.Tag==0x30 with exactly 4 children, reads XCoordinate/YCoordinate via Coordinate() (must be INTEGER 0x02, 1..33 bytes, non-negative first-byte high bit clear, minimally encoded -- rejects redundant leading 0x00 and 0xFF pads -- magnitude <=32 bytes, left-padded to 32), HASH via FixedOctetString(32) (primitive 0x04, exactly 32 bytes), CipherText via OctetString(1,MaxCipherTextBytes) (primitive 0x04, non-empty bounded). ToDer validates field widths then emits DerWriter.Sequence(Integer(x),Integer(y),OctetString(hash),OctetString(cipherText)). ToC1C3C2 writes 0x04||x(32)||y(32)||hash(32)||cipherText. FromC1C3C2 requires >=98 bytes and 0x04 prefix, slices x=raw[1..33], y=raw[33..65], hash=raw[65..97], cipherText=raw[97..] (bounded), with NO on-curve or C3 check. DerWriter.Integer strips leading zeros then prepends 0x00 iff the first remaining byte has its high bit set; LengthBytes uses short form <0x80 else minimal long form 0x81/0x82. This matches upstream convertC1C3C2's raw layout exactly while being stricter on parse.",
+      "KAT verified in C#: the 291 fixed-nonce example C1C3C2 (0411c88ae0...ca5c9c || 0137e757...c0ab2ed || d76b28b93a4b3765997a3bbc58f998731d0aa2, 116 bytes) wraps to the 126-byte minimal DER 307c 0220 11c88ae0...389efb 022100 84b52d34...ca5c9c 0420 0137e757...c0ab2ed 0413 d76b28b9...1d0aa2 (SEQUENCE(124): INTEGER x(32), INTEGER y(33 with leading 0x00 because y's high bit is set), OCTET STRING hash(32), OCTET STRING C2(19)). A second invented 40-byte synthetic vector (private key 0123456789abcdeffedcba98765432100123456789abcdeffedcba9876543210, message 000102...2627) wraps to a 147-byte DER with long-form length 30 81 90. The DER is independently re-derived by the Python acceptance and cross-checked against OpenSSL 3.5.9; it is NOT claimed to byte-match a published GB/T 35276 standard ciphertext DER.",
+      "Coordinate INTEGER minimal-encoding edge cases asserted byte-exact in C#: x=1,y=2,hash=32 zeros,cipherText=[0xAB] -> 302b 020101 020102 0420(32 zeros) 0401ab; a coordinate magnitude with high bit set encodes with a 0x00 pad (02020080 / 020200ff); zero encodes 020100; a 32-byte all-0xFF magnitude encodes 022100 followed by 32 0xFF bytes. The Python acceptance cross-checks xmag/ymag in {(1,2),(0x80,0xFF),(0,1),(2^256-1,2^255),(2^255,0)} against an independent DER encoder.",
+      "Strict bounded refusals: root must be SEQUENCE with exactly 4 elements (arity 3/5 refused); coordinates must be INTEGER (hash-as-INTEGER / cipherText-as-INTEGER refused), non-negative, minimally encoded (redundant 0x00/0xFF pads refused), 1..33 bytes (34-byte INTEGER refused); HASH/CipherText must be primitive OCTET STRING 0x04 (constructed 0x24 refused); HASH exactly 32 bytes (31/33 refused); CipherText non-empty and <=MaxCipherTextBytes; no trailing bytes after the root; non-SEQUENCE root and empty input refused. FromC1C3C2 requires >=98 bytes, 0x04 prefix and non-empty bounded C2. ToDer/ToC1C3C2 validate record field widths (coordinates/Hash 32 bytes, CipherText non-empty bounded). Budgets: MaxCipherTextBytes=1 refuses ToDer/ToC1C3C2/FromC1C3C2/Parse; MaxInputBytes=10 refuses Parse; at-budget 19 accepted; a 4096-byte ciphertext round-trips through long-form lengths on both encoder and DerReader. CLI inspect-sm2-cipher caps the file at 1MiB, sm2-cipher-wrap input at 98..8289 bytes (196..16578 hex), sm2-cipher-unwrap input at 1..8350 bytes (2..16700 hex), report at 4MiB; invalid hex throws FormatException via Convert.FromHexString. Every refusal exits 1.",
+      "CLI inspect-sm2-cipher/sm2-cipher-wrap/sm2-cipher-unwrap carry an explicit Scope string ('SM2Cipher ASN.1 structure wrapper (GB/T 35276-2017 7.2) converting to/from GM/T 0009-2012 raw C1C3C2; structure parse/build only, no encryption, decryption, on-curve or C3 verification (NOT_VERIFIED); not the OFD document encryption container or key exchange.') and emit CryptographicStatus=NOT_VERIFIED (correct here because this layer makes NO cryptographic decision, unlike Sm2Encryption.Decrypt). Reports expose hex + SHA-256 of the DER and C1C3C2, byte counts, the typed Structure (XCoordinate/YCoordinate/Hash/CipherTextBytes/CipherTextSha256) and RoundTripMatches; wrap/unwrap exit 0 iff the round-trip reproduces the input. No real key material is read or stored.",
+      "acceptance_sm2_cipher.py embeds an independent pure-Python SM3, affine SM2 with the GB/T 32918.4 KDF, and an independent DER encoder/walker (der_len/tlv/der_int/der_seq/c1c3c2_to_der/der_to_c1c3c2; the walker asserts 4 parts with tags 0x02/0x02/0x04/0x04, len(hash)==32, len(cipherText)>=1). It self-checks SM3('abc'), the KAT encrypt/decrypt and the KAT DER round-trip at module load, then re-derives every published-CLI report field and requires exact JSON equality for sm2-cipher-wrap (KAT), sm2-cipher-unwrap (KAT DER) and inspect-sm2-cipher (KAT DER file). It re-derives the committed sm2-cipher-kat.json model (both Kat and Synthetic blocks) and decrypts them, cross-checks a SECOND independent 70-byte multi-block fixture (da2=0x0FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210FEDCBA987654321, k2=0x778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566) and the coordinate-encoding edge cases, and runs bidirectional OpenSSL 3.5.9 interop: OpenSSL encrypt -> C# unwrap -> Python and C# decrypt; C# re-wrap reproduces OpenSSL's exact DER bytes; C# encrypt -> wrap -> OpenSSL decrypt; Python encrypt -> C# wrap -> OpenSSL decrypt; OpenSSL decrypts the C#-wrapped KAT DER; OpenSSL SM3('abc')==Python SM3. 19 refusal probes require exit 1 (11 malformed DERs, 4 malformed raw C1C3C2, invalid hex, truncated DER, inspect trailing-byte file, missing argument). 38 checks total (19 positive exit-0 + 19 refusal exit-1), all passed; OpenSSL available with all six interop assertions true.",
+      "Fixtures use only invented placeholder keys/messages and the public-standard fixed-nonce example vector; no real key pair, private key, certificate or real OFD document is read or stored, per the standing increment-80 constraint. This increment adds the ASN.1 SM2Cipher structure wrapper but no OFD document encryption container, no SM2 key wrapping/exchange, no encryption/decryption math and no certificate-chain/trust validation."
+    ],
+    "supersededAssertions": [
+      "285/286/287/288/289/290/291: ASN.1 SM2Cipher (GB/T 35276) wrapper listed as a remaining gm gap ('ASN.1 SM2Cipher封装...仍缺' / 'no ASN.1 SM2Cipher wrapper') -- superseded: 292 adds a bounded read/build SM2Cipher ASN.1 structure wrapper (Parse/ToDer/ToC1C3C2/FromC1C3C2) with a minimal DerWriter, KAT DER re-derivation and OpenSSL interop. It is a PURE STRUCTURE LAYER (NOT_VERIFIED): NOT SM2 key exchange, NOT SM2 key wrapping for the OFD document encryption container, NOT an encryption/decryption primitive, and NOT the document container itself; those remain.",
+      "BACKLOG P1 'crypto 文档加解密分阶段' and 'gm ... ASN.1 SM2Cipher封装仍缺' -- 292 delivers only the SM2Cipher ASN.1 structure wrapper; FEK/IV generation, password KDF, SM2 key wrapping into EncryptInfo/DecyptSeed, SM2 key exchange, certificate-chain/trust and real-document encryption/decryption remain missing and are now explicitly noted in the backlog."
+    ]
+  },
+  "tests": {
+    "classes": [
+      {"path": "tests/Ofdrw.Tests/Sm2CipherStructureTests.cs", "cases": 8, "failures": 0}
+    ],
+    "fullSuite": {"tests": 1994, "failures": 0, "time": "55.20", "resultXmlSha256": "79a21597dd556ad624feb59adcc4169151fa40a5608049b898af1b8fee10a498"},
+    "note": "Fresh OFDRW_TEST_ASSET_DIR (artifacts/assets292full); 1986 prior cases plus 8 new SM2Cipher cases (KatWrapUnwrap, CoordinateEncoding, SyntheticFixture, StructureRefusals, ConversionRefusals, Budgets, EncryptionInterop, Samples). Sm2EncryptionTests 9/9, Sm2SignatureTests 8/8, Sm4CipherTests 7/7, X509StructureTests 8/8 and SES v1/v4/v5 8/8 each regression green in the same run. Suite result XML captured at artifacts/test-results-292full.xml (testsuite tests=1994 failures=0 time=55.200214); filtered run artifacts/test-results-292.xml (tests=8 failures=0 time=0.080900)."
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27,
+    "note": "Pre-commit forced-clean publish pair (artifacts/pub292 and artifacts/pub292b, obj/bin deleted then published WITH restore), 27 files recursive (25 top-level entries + 2 license files under Licenses/), byte-identical via recursive diff (diff -rq = 0). The SM2Cipher acceptance ran against artifacts/pub292. Post-commit verification repeats forced clean rebuilds; pre- vs post-commit are expected to differ only in the 23 DLL/PDB/exe files by the SDK-embedded SourceRevisionId (03f2780->implementation commit), with deps.json/runtimeconfig.json/2 license texts identical."
+  },
+  "sm2CipherAcceptance": {
+    "passed": true,
+    "checks": 38,
+    "reportSha256": "531ec7d52cc8cc2d33a780a520a758f92e4b3f9cb0dbb8f9cfd502bdcd06c094",
+    "script": "scripts/acceptance_sm2_cipher.py",
+    "checksDescription": "Independent pure-Python DER encoder/walker + SM3 + affine SM2 + GB/T 32918.4 KDF re-derives every CLI sm2-cipher-wrap / sm2-cipher-unwrap / inspect-sm2-cipher report field with exact JSON equality on the KAT (116-byte C1C3C2 <-> 126-byte DER); committed sm2-cipher-kat.json model (both Kat and Synthetic blocks) re-derivation and decryption; a SECOND independent 70-byte multi-block fixture; coordinate INTEGER minimal-encoding edge cases {(1,2),(0x80,0xFF),(0,1),(2^256-1,2^255),(2^255,0)}; bidirectional OpenSSL 3.5.9 interop including C# re-wrap reproducing OpenSSL's exact DER bytes and OpenSSL decrypting the C#-wrapped KAT DER; 19 refusal probes (11 malformed DERs, 4 malformed raw C1C3C2, invalid hex, truncated DER, inspect trailing-byte file, missing argument) must exit 1. 38 checks = 19 positive (exit 0) + 19 refusal (exit 1).",
+    "independent": {
+      "sm3Abc": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0",
+      "katDer": "307c022011c88ae04cec1ba554d03d5b5970333a83585826c2a985de5520d9e934389efb02210084b52d344fb21aa8ea38a4940c8332692b8d4da2393549212eafdc0f11ca5c9c04200137e757931553826a245a0baef73e2a693a861c6e93509cda65c2b97c0ab2ed0413d76b28b93a4b3765997a3bbc58f998731d0aa2",
+      "katDerBytes": 126,
+      "katC1C3C2": "0411c88ae04cec1ba554d03d5b5970333a83585826c2a985de5520d9e934389efb84b52d344fb21aa8ea38a4940c8332692b8d4da2393549212eafdc0f11ca5c9c0137e757931553826a245a0baef73e2a693a861c6e93509cda65c2b97c0ab2edd76b28b93a4b3765997a3bbc58f998731d0aa2",
+      "secondFixtureDer": "3081af02204ad337bbed2095ba5f0c57ad5493eb74b22e70a0087dd65fbacd40703e33ff3b022100d78f48be121b22b4ce7be28fd9a3958f8bf28aca11470ef045d6439b5cf2b8d30420065aecd04d79e04950d1c6d69739de8dafbc9ef991d9c04dd8889070f40dce2504469b14f3f41f148a78f74c2f97fe4e8e1d13cfcb8c76bddfb19e51d7ab44a2c4d8025cf427c45bce7472ea061ebae56d6725200199c8f1dc436ed796494c6c0a50baf4acc99785",
+      "secondFixtureMessageBytes": 70
+    },
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "opensslEncryptCliUnwrapPythonDecrypt": true,
+      "cliWrapReproducesOpensslDer": true,
+      "cliEncryptWrapOpensslDecrypt": true,
+      "pythonEncryptCliWrapOpensslDecrypt": true,
+      "opensslDecryptsCliWrappedKat": true,
+      "opensslSm3Match": true
+    }
+  },
+  "sm2EncAcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "7e257a9743185219c7e79aad0fa3c26a20087d8ca3ea28b715844ab5958777e0",
+    "script": "scripts/acceptance_sm2_enc.py",
+    "checks": "acceptance_sm2_enc.py re-run green on the 292 publish (28 checks, OpenSSL 7 interop true): independent Python SM2/SM3/KDF re-derives every sm2-enc-kat / sm2-enc-fixed / sm2-decrypt field, second 70-byte fixture, OpenSSL bidirectional interop and 18 refusal probes -- zero regression from the SM2Cipher structure addition."
+  },
+  "sm2AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "93307f97b01c9d144659c3d567c8d103eb8d2a35c813e59fca609c252c7ac019",
+    "script": "scripts/acceptance_sm2.py",
+    "checks": "acceptance_sm2.py re-run green on the 292 publish (26 checks, OpenSSL 6 interop true): independent Python SM2/SM3 re-derives every sm2-kat and sm2-sign-fixed / sm2-verify field, second fixture, OpenSSL bidirectional interop and refusal probes -- zero regression."
+  },
+  "sm4AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "223274132c5f7b111cc129ac68b38228b09f419e5290c267de094268b63ef1b8",
+    "script": "scripts/acceptance_sm4.py",
+    "checks": "acceptance_sm4.py re-run green on the 292 publish (14 checks): independent Python SM4 re-derives every sm4-kat and sm4-cipher field (incl. 1,000,000-iteration), second fixture and empty plaintext, refusal probes -- zero regression."
+  },
+  "x509AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "66a9585004a2560820b0037646fcb194b2e4c18005a54b63d48919d66f3c9e3d",
+    "script": "scripts/acceptance_x509_cert.py",
+    "checks": "acceptance_x509_cert.py re-run green on the 292 publish (8 checks): independent Python DER walker re-derives every inspect-cert field for committed cert-v3.der/cert-v1.der, committed model report, second independent certificate fixture, negative-serial/algorithm-mismatch/extensions-on-v1/T61/truncation refusal -- zero regression (shared DerReader unchanged)."
+  },
+  "sesV1AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "ac98a5aff89e3a434140eed4d82bbc6802267b9337d8cd4039d402bb282240d1",
+    "script": "scripts/acceptance_ses.py",
+    "checks": "acceptance_ses.py re-run green on the 292 publish (4 checks): v1 seal/signature field equality, committed model report, unknown-arity refusal, truncation refusal -- zero regression (shared DerReader unchanged)."
+  },
+  "sesV4AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "98b841206b49038dafac04569cdf486205f0f597f78d0d88b7f1971ac5af12bb",
+    "script": "scripts/acceptance_ses_v4.py",
+    "checks": "acceptance_ses_v4.py re-run green on the 292 publish (6 checks): v4 seal/signature field equality, committed model report, malformed certListType 3 / unknown-arity / truncation refusal, v1 regression -- zero regression."
+  },
+  "sesV5AcceptanceRerun": {
+    "passed": true,
+    "reportSha256": "adfb65ef78e5916f7b945ac9267282a7467f142e1f87b097c379b35e4a888320",
+    "script": "scripts/acceptance_ses_v5.py",
+    "checks": "acceptance_ses_v5.py re-run green on the 292 publish (8 checks): v5 seal/signature field equality incl. both timestamps, committed model report, raw-BIT-STRING fifth field / malformed certListType 3 / unknown-arity / truncation refusal, v1+v4 regression -- zero regression."
+  },
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "a4eca603b3820e054abc91688f447132e673bcf4e24db413fa10c45edc5bd744",
+    "note": "Run solo (artifacts/gen292) after the full suite finished, avoiding the MSB3026 file-lock scheduling error seen in 286; 23/23 passed on Windows-11-10.0.26300-SP0 (AMD64), runtime Microsoft.NETCore.App 10.0.14. acceptance.py's publishedFiles list reports 26 top-level entries (25 files + the Licenses directory); the publish deliverable is 27 files recursive."
+  },
+  "samples": {
+    "sm2CipherKatSha256": "e282a4b9d58f66607f56e351ef4a518e0c571bf505bdcb54a5526daae392bfe5",
+    "readmeSha256": "538133f8a4e6cf40bb22c62a9543e19e3cdb105021efa7d77d8a9e9a2bd9f636",
+    "note": "samples/documents/sm2-cipher/sm2-cipher-kat.json is a synthetic text model: a Kat block wrapping the 291 fixed-nonce example C1C3C2 (private key 1649ab77..., message 'encryption standard') into a 126-byte DER, plus one invented Synthetic block (private key 0123456789abcdeffedcba98765432100123456789abcdeffedcba9876543210, 40-byte message 000102...2627) into a 147-byte long-form DER; each block records C1C3C2/XCoordinate/YCoordinate/Hash/CipherText/Der/DerBytes, with CryptographicStatus=NOT_VERIFIED. README.md documents the synthetic structure-only scope (NOT a published-ciphertext DER byte match), CLI usage and refusals. Both are LF-normalized committed blobs (text=auto); no binary fixture and no .gitattributes change this round. The Samples test case regenerates sm2-cipher-kat.json byte-identically and the determinism case passes."
+  },
+  "handoff": {
+    "moduleStatus": {"Complete": 0, "Partial": 9, "Pending": 5},
+    "mainSourceStatus": {"Complete": 0, "Partial": 212, "Pending": 358},
+    "updated": ["docs/handoff/NEXT-AI.md", "docs/handoff/KNOWN-ISSUES.md", "docs/handoff/BACKLOG.md", "docs/SM2-CIPHER-STRUCTURE.md", "samples/documents/sm2-cipher/README.md"],
+    "inventory": "Status counts unchanged; gm stays Pending (read-only SES v1/v4/v5 + X.509 certificate structure parsing + SM3 digest + SM4 block-cipher primitive + SM2-with-SM3 signature primitive + SM2 public-key encryption C1C3C2 primitive + ASN.1 SM2Cipher structure wrapper only; SM2 key exchange/wrapping, certificate-chain/verification, GB/T 35275 SignedData container, SES writing, OFD document encryption container, PEM/private-key loading and real-document signature/encryption interoperability acceptance remain)."
+  },
+  "limitations": [
+    "Structure wrapper only: a PURE STRUCTURE LAYER with CryptographicStatus=NOT_VERIFIED. No encryption, decryption, KDF, on-curve check or C3-tag verification (those stay in Sm2Encryption.Decrypt). NOT the OFD document encryption container: no FEK/IV generation, no password KDF, no SM2 key wrapping into EncryptInfo/DecyptSeed, no SM2 key exchange, no integrity protection or key management.",
+    "No certificate-chain/trust validation, no CRL/OCSP, no GB/T 35275 SignedData/ContentInfo container, no SignedInfo/SignedValue handling, no OFD document signature verification. No ASN.1 breadth beyond the SM2Cipher SEQUENCE (other tags/constructed forms/BER not supported); no SM4 mode breadth beyond 289, no SM2 signature breadth beyond 290, no SM2 encryption breadth beyond 291.",
+    "Only synthetic / public-standard example keys; no real key, certificate, private key or real OFD document is read or stored. The KAT DER and OpenSSL interop validate the structure wrapper, not any real document encryption or authentication; the DER is NOT claimed to byte-match a published GB/T 35276 standard ciphertext.",
+    "Independent verification used a pure-Python DER/SM2/SM3/KDF re-implementation, OpenSSL 3.5.9 and the published CLI; not a second AI review. Earlier frozen failures and Linux-only renderers remain unverified."
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false; DOTNET_CLI_HOME=D:/work/OFDRW.NET/artifacts/dotnet-home; DOTNET_CLI_TELEMETRY_OPTOUT=1; isolated CLI Home/test assets; runtime Microsoft.NETCore.App 10.0.14; no certificate, credential, deployment, package publication or force push"
+}
