@@ -199,6 +199,7 @@ tests=tests.Concat(Sm4CipherTests.Cases).ToArray();
 tests=tests.Concat(Sm2SignatureTests.Cases).ToArray();
 tests=tests.Concat(Sm2EncryptionTests.Cases).ToArray();
 tests=tests.Concat(Sm2CipherStructureTests.Cases).ToArray();
+tests=tests.Concat(OfdFekProtectionTests.Cases).ToArray();
 tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();

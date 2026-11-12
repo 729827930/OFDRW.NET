@@ -1,0 +1,31 @@
+{
+  "Kind": "OfdFekKnownAnswer",
+  "Standard": "GM/T 0099-2020 附录 C / GB/T 32918.3-2016 5.4.3 KDF",
+  "Note": "Synthetic OFD FEK wrap/unwrap fixtures. The password block is KEK=SM3-KDF(password_UTF8,16) and EncryptedWK=SM4-CBC-PKCS#7(KEK,IV,FEK[16]) (32 bytes); the certificate block is EncryptedWK=SM2Cipher DER of SM2-encrypt(publicKey,FEK[16]) with a fixed nonce. Each value is independently re-derived in pure Python and must be reproduced byte-for-byte by the published fek-kat/fek-wrap CLI. userCert is a synthetic opaque carrier placeholder, NOT a real certificate; no real private key, no OFD document encryption, no UserInfo/DecyptSeed XML.",
+  "Password": {
+    "CaseId": "1.1.1",
+    "Password": "ofd-fek-password",
+    "UserName": "alice",
+    "UserType": "Owner",
+    "Fek": "000102030405060708090a0b0c0d0e0f",
+    "Iv": "101112131415161718191a1b1c1d1e1f",
+    "Kek": "b24fe62891c10b497f282c4067f9b7fa",
+    "EncryptedWk": "23db9e8005e2bce6793aed9ecce00639bbcad524f7f1231c0aa026aa35ac4167",
+    "EncryptedWkBytes": 32
+  },
+  "Certificate": {
+    "CaseId": "1.1.2",
+    "PrivateKey": "1649ab77a00637bd5e2efe283fbf353534aa7f7cb89463f208ddbc2920bb0da0",
+    "PublicKey": "04191bff8148006eea72d857cb974db9f4903b3ca3655d8d597ad4663f5044dcb1e2f7888af1fcd8c653a8059cd2f379855389f71a7709e2c1ee1e914c855ef119",
+    "K": "4c62eefd6ecfc2b95b92fd6c3d9575148afa17425546d49018e5388d49dd7b4f",
+    "Fek": "0f0e0d0c0b0a09080706050403020100",
+    "Iv": "1f1e1d1c1b1a19181716151413121110",
+    "UserName": "bob",
+    "UserType": null,
+    "UserCert": "3020020101041b73796e7468657469632d6f66642d66656b2d757365722d63657274",
+    "UserCertBytes": 34,
+    "EncryptedWk": "3079022011c88ae04cec1ba554d03d5b5970333a83585826c2a985de5520d9e934389efb02210084b52d344fb21aa8ea38a4940c8332692b8d4da2393549212eafdc0f11ca5c9c0420465b75dddd985c2e8948c7b46fdc9bca78126179f3eabd0bfb5ac032570710680410bd0b46c748314a04f1121ecb2f9af717",
+    "EncryptedWkBytes": 123
+  },
+  "CryptographicStatus": "SYNTHETIC_KAT"
+}
