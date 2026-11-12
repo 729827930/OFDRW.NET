@@ -1,8 +1,11 @@
+using System.Globalization;
+
 namespace Ofdrw.Tool;
 
 /// <summary>Minimal DER encoder counterpart to <see cref="DerReader"/>: definite minimal lengths,
-/// non-negative minimally-encoded INTEGER, primitive OCTET STRING and SEQUENCE. Only the forms the
-/// SM2Cipher structure needs are emitted; nothing here verifies, encrypts or fetches.</summary>
+/// non-negative minimally-encoded INTEGER, primitive OCTET STRING, OBJECT IDENTIFIER, SEQUENCE, SET and
+/// context tags. Only the forms the SM2Cipher and GB/T 35275 SignedData structures need are emitted;
+/// nothing here verifies, encrypts or fetches.</summary>
 internal static class DerWriter
 {
     /// <summary>Encode an unsigned big-endian magnitude as a minimal non-negative DER INTEGER.</summary>
@@ -19,7 +22,34 @@ internal static class DerWriter
 
     internal static byte[] OctetString(ReadOnlySpan<byte> content) => Tlv(0x04, content);
 
-    internal static byte[] Sequence(params byte[][] children)
+    internal static byte[] Sequence(params byte[][] children) => Tlv(0x30, Concat(children));
+
+    internal static byte[] Set(params byte[][] children) => Tlv(0x31, Concat(children));
+
+    /// <summary>Encode a dotted OID as a primitive OBJECT IDENTIFIER (base-128 arcs, first two combined).</summary>
+    internal static byte[] Oid(string dotted)
+    {
+        var parts = dotted.Split('.');
+        if (parts.Length < 2) throw new ArgumentException("OID requires at least two arcs.");
+        var arcs = new ulong[parts.Length];
+        for (var i = 0; i < parts.Length; i++)
+            if (!ulong.TryParse(parts[i], NumberStyles.None, CultureInfo.InvariantCulture, out arcs[i]))
+                throw new ArgumentException("OID arc is not a non-negative integer: " + parts[i]);
+        if (arcs[0] > 2) throw new ArgumentException("OID first arc must be 0..2.");
+        if (arcs[0] < 2 && arcs[1] >= 40) throw new ArgumentException("OID second arc must be < 40 when the first arc is 0 or 1.");
+        var content = new List<byte>();
+        EncodeBase128(content, arcs[0] * 40 + arcs[1]);
+        for (var i = 2; i < arcs.Length; i++) EncodeBase128(content, arcs[i]);
+        return Tlv(0x06, content.ToArray());
+    }
+
+    /// <summary>[number] EXPLICIT wrapping exactly one child (constructed context tag).</summary>
+    internal static byte[] ExplicitTag(int number, byte[] child) => Tlv((byte)(0xA0 | number), child);
+
+    /// <summary>[number] IMPLICIT SET: the context tag replaces SET, children are the elements directly.</summary>
+    internal static byte[] ImplicitSet(int number, params byte[][] children) => Tlv((byte)(0xA0 | number), Concat(children));
+
+    private static byte[] Concat(byte[][] children)
     {
         var length = 0;
         foreach (var child in children) length += child.Length;
@@ -30,7 +60,19 @@ internal static class DerWriter
             child.CopyTo(content, off);
             off += child.Length;
         }
-        return Tlv(0x30, content);
+        return content;
+    }
+
+    private static void EncodeBase128(List<byte> output, ulong value)
+    {
+        Span<byte> groups = stackalloc byte[10];
+        var n = 0;
+        do
+        {
+            groups[n++] = (byte)(value & 0x7F);
+            value >>= 7;
+        } while (value > 0);
+        for (var i = n - 1; i >= 0; i--) output.Add((byte)(groups[i] | (i == 0 ? 0 : 0x80)));
     }
 
     private static byte[] Tlv(byte tag, ReadOnlySpan<byte> content)

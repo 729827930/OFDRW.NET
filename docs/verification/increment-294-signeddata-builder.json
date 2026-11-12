@@ -1,0 +1,170 @@
+{
+  "round": 294,
+  "baseCommit": "4ae4bebf060450fadbcd71e7acd77b17575773e4",
+  "scope": "Tenth gm-module increment: bounded GB/T 35275-2017 8.1 SignedData WRITE path (Ofdrw.Tool.SignedDataBuilder), mirroring upstream org.ofdrw.gm.sm2strut.builder.SignedDataBuilder.signedData/sm2Signer and wrapping the result in the ContentInfo envelope (contentType = GM signedData) exactly as the read-only SignedDataStructure (293) expects. New SignedDataBuilder.Build(plaintext, signature, certificateDer, limits?) single-signer convenience overload and Build(plaintext, IReadOnlyList<CertSig> signers, IReadOnlyList<byte[]>? extraCertificates=null, limits?) multi-signer overload return the full ContentInfo envelope DER. Fixed GM OIDs only: digestAlgorithm = sm3 (1.2.156.10197.1.401), digestEncryptionAlgorithm = sm2Sign (1.2.156.10197.1.301.1), both encoded as AlgorithmIdentifier SEQUENCE { OID } with NO parameters; version = 1; content is ALWAYS attached as inner ContentInfo { data OID (1.2.156.10197.6.1.4.2.1), [0] EXPLICIT OCTET STRING(plaintext) }; certificates are emitted as [0] IMPLICIT SET with the signer certificates first and any extra certificates (e.g. CA certs) appended; one SignerInfo per signer (NEVER per extra certificate); no CRLs and no authenticated/unauthenticated attributes. Each SignerInfo = SEQUENCE { version INTEGER(1), issuerAndSerialNumber SEQUENCE{issuer Name, serialNumber INTEGER}, AlgId(sm3), AlgId(sm2Sign), encryptedDigest OCTET STRING(signature) }. The issuer Name and serialNumber TLVs are copied VERBATIM from each signing certificate via the new internal X509Structure.IssuerAndSerialTlv (ParseCertificate validates, then re-walks the DER preserving the original string tags and minimal INTEGER encoding byte-for-byte). SET elements are emitted in INSERTION ORDER, matching upstream BouncyCastle DERSet (which does not auto-sort); this is a structure builder, NOT a canonical DER SET-OF sorter. Records: SignedDataBuilderLimits(MaxPlaintextBytes=1MiB, MaxSignatureBytes=1MiB, MaxCertificateBytes=1MiB, MaxSigners=16, MaxExtraCertificates=64, MaxTotalCertificateBytes=4MiB, MaxTotalSignatureBytes=1MiB), CertSig(byte[] Signature, byte[] CertificateDer). This is a PURE STRUCTURE ASSEMBLY layer and performs NO cryptography: the plaintext, signature (an SM2Signature DER per GB/T 35276-2017 7.3) and certificates stay OPAQUE bytes copied verbatim; nothing is signed, verified, hashed, encrypted, chain/trust/CRL/OCSP-checked, decrypted, executed or fetched, and no private key is read, so CryptographicStatus is always NOT_VERIFIED. This faithfully preserves the upstream separation (SignedDataBuilder.java only assembles the ASN.1 structure from a caller-supplied BC JCE SM2 signature and certificate; the signature math is done by BouncyCastle and the signing container, NOT here). DerWriter (the minimal DER encoder added in 292) is extended with Set, Oid (dotted, base-128 arcs, first-two-combined, validated), ExplicitTag and ImplicitSet helpers plus a Sequence refactor; Integer/OctetString/Tlv/LengthBytes are unchanged. New CLI build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der] (each input <=1MiB) builds the envelope, re-parses it with SignedDataStructure.Parse, re-builds from the parsed body and reports RoundTripMatches, emitting Kind=SignedDataBuild with opaque hex+SHA-256, an explicit Scope string and CryptographicStatus=NOT_VERIFIED; the single-signer CLI is complemented by the multi-signer library API covered in tests. The headline cross-check: the published C# CLI reproduces the committed 293 signed-data-kat.der (482 bytes, SHA-256 4243fef5ae2958ba3321c363712d7fb520457cea465e4a1737978686946471bf) BYTE-FOR-BYTE, and an independent pure-Python GB/T 35275 builder re-derives the same bytes from the specification. Only synthetic fixtures (the reviewed synthetic cert-v3.der/cert-v1.der, a synthetic 32-byte placeholder content that is NOT a real SM3 digest, and synthetic SM2Signature-shaped SEQUENCE signatures that are NOT real signatures) are used; no real key, certificate, private key or real OFD document is read or stored; no network access. This is NOT the OFD document signing container (GBT35275DSContainer/SignedValue read/write), NOT a signature-verification primitive, NOT certificate-chain/trust evaluation, NOT the OFD document encryption container (FEK/IV/password KDF/SM2 key wrapping into EncryptInfo/DecyptSeed), and NOT SM2 key exchange.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/builder/SignedDataBuilder.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/SignedData.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/ContentInfo.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/SignerInfo.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/IssuerAndSerialNumber.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2strut/OIDs.java"
+    ],
+    "basis": "Reviewed copy in git-ignored artifacts/upstream-293/SignedDataBuilder.java (128 lines; the same write-path source reviewed for 293, re-read for 294). signedData(plaintext, signature, certificate) (lines 39-54) validates non-empty plaintext/signature and non-null certificate, wraps them in a single CertSigHolder and delegates to signedData(plaintext, certSigArr, extCertArr) (lines 66-109). That method fixes digestAlgorithms = new DERSet(new AlgorithmIdentifier(OIDs.sm3)) (line 77) and contentInfo = new ContentInfo(OIDs.data, new DEROctetString(plaintext)) (line 79), i.e. ALWAYS encapsulates/attaches the signed original; it builds certArr with the signer certificates first (lines 88-91) then appends extCertArr (lines 93-98), certificates = new DERSet(certArr) (line 99); signers has exactly certSigArr.size() entries (lines 100-105), one sm2Signer per signer (NOT per extra certificate), signerInfos = new DERSet(signers) (line 106); returns new SignedData(digestAlgorithms, contentInfo, certificates, signerInfos) (line 108). sm2Signer (lines 118-127) builds SignerInfo(IssuerAndSerialNumber(certificate.getIssuer(), certificate.getSerialNumber()), new AlgorithmIdentifier(OIDs.sm3), new AlgorithmIdentifier(OIDs.sm2Sign), new DEROctetString(signature)) where signature is the SM2Signature DER (GB/T 35276-2017 7.3). BouncyCastle DERSet preserves insertion order (it does not auto-sort), so the C# builder emits SET elements in insertion order too. 294 ports ONLY this write-side ASN.1 assembly directly from the specification with no BouncyCastle dependency: fixed GM sm3/sm2Sign/data/signedData OIDs, version 1, attached [0] EXPLICIT OCTET STRING content, [0] IMPLICIT certificates with signer certs first then extras, one SignerInfo per signer, issuer/serial copied verbatim from the certificate, no CRLs/attributes, bounded counts/bytes. The C# Build returns the full ContentInfo envelope (GmSignedData OID + [0] EXPLICIT SignedData) so the output round-trips through the 293 read-only SignedDataStructure.Parse; upstream SignedDataBuilder returns a SignedData object whose ContentInfo wrapping is done by the signing container. It does NOT port GBT35275DSContainer/SignedValue, signature production/verification, certificate-chain/trust, the OFD document encryption container, SM2 key wrapping or key exchange.",
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "kind": "Primary executor source audit plus independent pure-Python GB/T 35275 SignedData builder re-derivation, OpenSSL 3.5.9 asn1parse well-formedness cross-check and published-CLI acceptance",
+    "files": {
+      "src/Ofdrw.Tool/SignedDataBuilder.cs": "9c83476b9d673569dcb6a0bdd2d8281164f3054621df25e2257d74925881496f",
+      "src/Ofdrw.Tool/DerWriter.cs": "661cd9d59beaf04b517edd18697b582e5d37826c90a736564fbedd958eada206",
+      "src/Ofdrw.Tool/X509Structure.cs": "b2c675c74f5598aded2d2d7a0da43adb27a70c425de87890d4882515c6cfb31d",
+      "samples/Ofdrw.Cli/SignedDataCommands.cs": "438ec72df2e788a2c7235b76b6774c6c11228e38e6bec69a373a24a78b1de0c3",
+      "samples/Ofdrw.Cli/Program.cs": "1613a4d18bdb4dd7196847f997229c72000cc0af34af5c755310c6565694f90f",
+      "tests/Ofdrw.Tests/SignedDataBuilderTests.cs": "50190bcf38e136776206d1253c91430bfce0f501d5f6a7d68e2fddb3b70a896a",
+      "tests/Ofdrw.Tests/Program.cs": "59c37d693762a3bb21823cb5a39635829b9bce175d3fcac00679c75ce3edeea3",
+      "scripts/acceptance_signed_data_builder.py": "c5dd5f8287dec84e925b230de880fd29f32d449dd3e7cf8c1628f4f5d737bd86",
+      "docs/SIGNED-DATA-BUILDER.md": "234b23b59f46ee321413929ed1ebc4201801b9b8e4d3c9d3f3ff6cdceb808784"
+    },
+    "checks": [
+      "SignedDataBuilder.Build validates non-empty plaintext (ArgumentException) and at least one signer (ArgumentException), then enforces MaxPlaintextBytes/MaxSigners/MaxExtraCertificates and, per signer, non-empty signature/certificate (ArgumentException) with MaxSignatureBytes/MaxCertificateBytes plus running MaxTotalSignatureBytes/MaxTotalCertificateBytes (InvalidDataException). For each signer it calls X509Structure.IssuerAndSerialTlv(cert, new X509Limits(MaxInputBytes: MaxCertificateBytes)) to extract the issuer Name and serialNumber TLVs and appends the certificate verbatim; each extra certificate is validated via X509Structure.ParseCertificate and appended (no SignerInfo). It then emits digestAlgorithms = DerWriter.Set(AlgorithmIdentifier(Sm3)), contentInfo = Sequence(Oid(GmData), ExplicitTag(0, OctetString(plaintext))), certificates = ImplicitSet(0, certTlvs), one SignerInfo per signer = Sequence(Integer([1]), Sequence(issuer, serial), AlgorithmIdentifier(Sm3), AlgorithmIdentifier(Sm2Sign), OctetString(signature)), signedData = Sequence(Integer([1]), digestAlgorithms, contentInfo, certificates, Set(signerInfos)), and returns Sequence(Oid(GmSignedData), ExplicitTag(0, signedData)). AlgorithmIdentifier(oid) = DerWriter.Sequence(DerWriter.Oid(oid)) with NO parameters. This matches the upstream SignedDataBuilder.signedData/sm2Signer layout (fixed sm3/sm2Sign, attached data content, signer certs first then extras, one SignerInfo per signer, insertion-order SETs) while being bounded and GM-only.",
+      "X509Structure.IssuerAndSerialTlv is a purely additive internal helper: ParseCertificate(der, l) validates the certificate, then DerReader.Parse re-walks the DER and tbs = Sequence(Sequence(root)[0]); i = tbs[0].Tag==0xA0 ? 1 : 0 skips the optional [0] EXPLICIT version, returning (tbs[i+2].Encoded.ToArray() = issuer Name TLV, tbs[i].Encoded.ToArray() = serialNumber TLV). The re-walk preserves the original DirectoryString tags and minimal INTEGER encoding byte-for-byte (no re-encoding), so the issuer/serial in the built SignerInfo are identical to the certificate's own bytes. ParseCertificate and all existing X509 decoders are unchanged; the X.509 acceptance (acceptance_x509_cert.py, 8 checks) was re-run green on the 294 publish, confirming zero regression.",
+      "DerWriter (added in 292 for SM2Cipher) is extended with Set(params children) = Tlv(0x31, Concat), Oid(dotted) (ulong.TryParse NumberStyles.None InvariantCulture per arc, validates arcs[0]<=2 and arcs[0]<2 -> arcs[1]<40, first two arcs combined as arcs[0]*40+arcs[1], base-128 EncodeBase128), ExplicitTag(number, child) = Tlv(0xA0|number, child) and ImplicitSet(number, params children) = Tlv(0xA0|number, Concat); Sequence is refactored to Tlv(0x30, Concat(children)). Integer/OctetString/Tlv/LengthBytes are unchanged. The SM2Cipher acceptance (acceptance_sm2_cipher.py, 38 checks) was re-run green on the 294 publish, confirming the DerWriter extensions are behavior-preserving for the existing 292 wrapper.",
+      "Headline KAT cross-check verified end-to-end: samples/documents/signed-data-builder/build-kat.der (482 bytes, SHA-256 4243fef5ae2958ba3321c363712d7fb520457cea465e4a1737978686946471bf) is BYTE-IDENTICAL (cmp) to the committed 293 samples/documents/signed-data/signed-data-kat.der. The published C# build-signed-data CLI reproduces it byte-for-byte (acceptance build.bytes_equal_committed_kat PASS) and an independent pure-Python GB/T 35275 builder re-derives the same bytes from the specification (build.bytes_equal_independent_python PASS). The KAT wraps the reviewed synthetic cert-v3.der (221 bytes, SHA-256 9f1e2b4f7e234da848e4964013a9f1dec630c6c4a20d9b8ced06d93cf7d0718f, issuer C=CN+O=测试CA+CN=测试根CA, serial 0102030405), a SYNTHETIC 32-byte placeholder content (SHA-256 9c71fb37302c73ac5876efc44ea9ace3bcc84b007df7bb9869d50dc31315793f of a fixed string, NOT a real SM3 digest) and a SYNTHETIC 70-byte SM2Signature-shaped SEQUENCE encryptedDigest (NOT a real signature). A second fixture build-multi.der (952 bytes, SHA-256 c4f36bec94a9e545a1a72cb2efc29a01cebe28176afebf48a1f024b400363839) has two signers and three certificates (cert-v3, cert-v1, cert-v3), no CRLs and no attributes. The DER is independently re-derived by the Python acceptance from the specification (not from the C# implementation) and cross-checked with OpenSSL asn1parse for well-formedness; it is NOT claimed to byte-match any published GB/T 35275 standard signature DER, and asn1parse confirms structure only, NOT cryptographic validity.",
+      "Strict bounded refusals (ArgumentException for empty/missing inputs, InvalidDataException for budget/structure violations; CLI exit 1): empty plaintext, empty signature, empty certificate, malformed certificate (ParseCertificate fails), truncated certificate, oversized plaintext (>MaxPlaintextBytes=1MiB), wrong argc, and output file already exists (FileMode.CreateNew). Library-level refusals also cover empty signer list, too many signers (>MaxSigners=16), too many extra certificates (>MaxExtraCertificates=64), per-signature/per-certificate byte limits and running total signature/certificate byte limits. The builder never produces a partial output: validation completes before any DER is emitted.",
+      "CLI build-signed-data carries an explicit Scope string declaring this is a GB/T 35275 SignedData STRUCTURE ASSEMBLY layer with CryptographicStatus=NOT_VERIFIED, NOT a signature-production/verification primitive, NOT certificate-chain/trust evaluation, NOT the OFD document signing/encryption container. The report exposes Kind=SignedDataBuild, Standard, Layout, PlaintextBytes/Sha256, SignatureBytes/Sha256, CertificateBytes/Sha256, Der(hex)/DerBytes/DerSha256, RoundTripMatches, ContentType/IsGmOid, Version, CertificateCount, SignerCount, Issuer(Dn), SerialNumber, OutputFile. It builds the envelope, re-parses with SignedDataStructure.Parse, re-builds from the parsed body (ContentInfo.Content, SignerInfos[0].EncryptedDigest, Certificates[0]) and reports RoundTripMatches = rebuilt.SequenceEqual(der); exit 0 only when the round-trip matches. The single-signer CLI is complemented by the multi-signer library API (Build with IReadOnlyList<CertSig> + extraCertificates) exercised in tests and the acceptance multi fixture. No real key material is read or stored.",
+      "acceptance_signed_data_builder.py embeds an independent pure-Python DER encoder/walker and GB/T 35275 SignedData builder (re-deriving the envelope from the specification, not from the C# implementation) and requires the published build-signed-data CLI output to equal both the independent Python build and the committed 293 KAT byte-for-byte, plus ~20 report fields (kind/status/derbytes/dersha/derhex/roundtrip/plaintext/signature/cert bytes+sha/contenttype/isgm/version/certcount/signercount/issuer/serial/outputfile). It re-parses the built DER via inspect-signed-data (9 field groups), re-derives the committed builder samples (build-kat.der/build-multi.der/signed-data-builder-kat.json model Fields+DerSha256), parses the multi fixture back (2 signers/3 certs/0 crls/no attrs), and runs OpenSSL 3.5.9 asn1parse on the built DER, the multi DER and the embedded certificate (well-formedness) plus embedded_cert_equals_input. 8 refusal probes require exit 1 (empty_plaintext/empty_signature/empty_certificate/malformed_certificate/truncated_certificate/oversized_plaintext/wrong_argc/output_exists). 64 checks total = 56 positive (exit 0 / equality) + 8 refusal (exit 1), all passed; OpenSSL available with builtDerWellFormed/multiDerWellFormed/embeddedCertWellFormed all true. All subprocess captures use encoding='utf-8' (the issuer DN contains Chinese; Windows GBK default would crash). --emit-samples writes the committed samples and MUST run before main() section 3 reads them.",
+      "Fixtures use only invented placeholder content/signature shapes and the reviewed synthetic cert-v3.der/cert-v1.der; no real key pair, private key, certificate or real OFD document is read or stored, per the standing increment-80 constraint. This increment adds the SignedData write-side structure assembly but no OFD document signing container (GBT35275DSContainer/SignedValue), no signature production/verification, no certificate-chain/trust/CRL/OCSP validation, no OFD document encryption container, no SM2 key wrapping/exchange and no PEM/private-key loading."
+    ],
+    "supersededAssertions": [
+      "293: SignedDataBuilder writing listed as a remaining gm gap ('NOT SignedDataBuilder writing' / 'SignedDataBuilder写入仍缺') -- partially superseded: 294 adds a bounded GM-only SignedData WRITE path (SignedDataBuilder.Build single- and multi-signer) that reproduces the 293 read-only KAT byte-for-byte and round-trips through SignedDataStructure.Parse. It is a PURE STRUCTURE ASSEMBLY layer (NOT_VERIFIED): NOT GBT35275DSContainer/SignedValue read/write, NOT signature production/verification, NOT certificate-chain/trust; those remain.",
+      "BACKLOG P1 'gm ... SignedDataBuilder写入...仍缺' and 'sign 验证容器接口' -- 294 delivers only the SignedData structure write path; the signing container (GBT35275DSContainer/SignedValue), signature production/verification, certificate-chain/trust/CRL/OCSP, SM2 key exchange/wrapping, SES writing, OFD document encryption container (FEK/IV/KDF/EncryptInfo/DecyptSeed), PEM/private-key loading and real-document signature/encryption interoperability remain missing and are now explicitly noted in the backlog."
+    ]
+  },
+  "tests": {
+    "classes": [
+      {"path": "tests/Ofdrw.Tests/SignedDataBuilderTests.cs", "cases": 7, "failures": 0}
+    ],
+    "fullSuite": {"tests": 2009, "failures": 0, "time": "69.050167", "resultXmlSha256": "1a0f9f135eee22f87c99194b89489c51a6052fd8543c2b8ea1f6fc6681fc75d4"},
+    "note": "Fresh OFDRW_TEST_ASSET_DIR; 2002 prior cases plus 7 new SignedDataBuilder cases (KatBuild='SignedData builder reproduces 293 KAT byte-for-byte', MultiSignerBuild='SignedData builder multi-signer with extra certificate', RoundTrip='SignedData builder round-trips through the reader', CertOrdering='SignedData builder certificate ordering and signer count', Refusals='SignedData builder input and structure refusals', Budgets='SignedData builder budgets refuse oversized input', Samples='SignedData builder samples and reports are deterministic'). Tests use the public Build API plus SesStructureTests independent helpers (no InternalsVisibleTo). SignedDataStructureTests 8/8, Sm2CipherStructureTests 8/8, Sm2EncryptionTests 9/9, Sm2SignatureTests 8/8, Sm4CipherTests 7/7, X509StructureTests 8/8 and SES v1/v4/v5 8/8 each regression green in the same run (the additive X509Structure.IssuerAndSerialTlv helper and DerWriter extensions are behavior-preserving). Suite result XML captured at artifacts/test-results-294.xml (testsuite tests=2009 failures=0 time=69.050167); suite log artifacts/suite-294.log."
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27,
+    "note": "Pre-commit forced-clean publish pair (artifacts/publish-294-builder and artifacts/publish-294-builder-b, obj/bin deleted then published WITH restore), 27 files recursive (26 top-level entries = 25 files + the Licenses directory; 2 license files under Licenses/), byte-identical via recursive diff (diff -rq = 0). The SignedDataBuilder acceptance and all 9 gm regressions ran against artifacts/publish-294-builder. Post-commit verification repeats forced clean rebuilds; pre- vs post-commit are expected to differ only in the 23 DLL/PDB/exe files by the SDK-embedded SourceRevisionId (4ae4beb->implementation commit), with deps.json/runtimeconfig.json/2 license texts identical."
+  },
+  "signedDataBuilderAcceptance": {
+    "passed": true,
+    "checks": 64,
+    "reportSha256": "dbec5b7efb0062ba1e72f7fedd2ba85a2d55ca127a28092190bafec5f21384aa",
+    "script": "scripts/acceptance_signed_data_builder.py",
+    "checksDescription": "Independent pure-Python GB/T 35275 SignedData builder re-derives the envelope from the specification; the published build-signed-data CLI output must equal the independent Python build AND the committed 293 KAT byte-for-byte (build.bytes_equal_independent_python, build.bytes_equal_committed_kat), plus ~20 report fields. inspect-signed-data re-parses the built DER (9 field groups: ContentType/ContentTypeName/IsGmOid/Version/DigestAlgorithms/ContentInfo/Certificates/Crls/SignerInfos). Committed builder samples re-derivation (build-kat.der/build-multi.der/signed-data-builder-kat.json model Fields+DerSha256, 7 checks). Multi fixture parse-back (2 signers/3 certs/0 crls/no attrs). OpenSSL 3.5.9 asn1parse well-formedness on built/multi/embedded-cert plus embedded_cert_equals_input (4 checks). 8 refusal probes (empty_plaintext/empty_signature/empty_certificate/malformed_certificate/truncated_certificate/oversized_plaintext/wrong_argc/output_exists) must exit 1. 64 checks = 56 positive (exit 0 / equality) + 8 refusal (exit 1).",
+    "independent": {
+      "katDerBytes": 482,
+      "katDerSha256": "4243fef5ae2958ba3321c363712d7fb520457cea465e4a1737978686946471bf",
+      "katByteIdenticalTo293SignedDataKat": true,
+      "multiDerBytes": 952,
+      "multiDerSha256": "c4f36bec94a9e545a1a72cb2efc29a01cebe28176afebf48a1f024b400363839",
+      "katContentSha256": "9c71fb37302c73ac5876efc44ea9ace3bcc84b007df7bb9869d50dc31315793f",
+      "katCertSha256": "9f1e2b4f7e234da848e4964013a9f1dec630c6c4a20d9b8ced06d93cf7d0718f",
+      "katIssuerDn": "C=CN+O=测试CA+CN=测试根CA",
+      "katSerialHex": "0102030405",
+      "note": "Content is a synthetic 32-byte placeholder (SHA-256 of a fixed string, NOT a real SM3 digest); encryptedDigest is a synthetic SM2Signature-shaped SEQUENCE{r,s} (NOT a real signature); certificates are the reviewed synthetic cert-v3.der/cert-v1.der. Nothing is signed or verified. build-kat.der is byte-identical to the 293 read-only KAT, proving the write path reproduces the read path's fixture exactly."
+    },
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "builtDerWellFormed": true,
+      "multiDerWellFormed": true,
+      "embeddedCertWellFormed": true,
+      "note": "GM OIDs are not standard CMS, so OpenSSL asn1parse confirms DER well-formedness only (NOT cms -verify and NOT cryptographic validity)."
+    }
+  },
+  "signedDataAcceptanceRerun": {
+    "passed": true,
+    "checks": 51,
+    "reportSha256": "60a3b4179eee457a29f5b4a93b47fcb3b484d699928ca3e09aa7cc62009b3332",
+    "script": "scripts/acceptance_signed_data.py",
+    "checks": "acceptance_signed_data.py re-run green on the 294 publish (51 checks, OpenSSL CMS interop true): the 293 read-only SignedData/ContentInfo parser is unchanged; independent Python DER re-derivation, committed KAT/multi fixtures, real OpenSSL CMS interop and 11 refusal probes -- zero regression from the additive write path."
+  },
+  "x509AcceptanceRerun": {
+    "passed": true,
+    "checks": 8,
+    "reportSha256": "da9673905a08f6ec297b7e2b95ac3206fcdc76022329250875646914f9b78eae",
+    "script": "scripts/acceptance_x509_cert.py",
+    "checks": "acceptance_x509_cert.py re-run green on the 294 publish (8 checks): independent Python DER walker re-derives every inspect-cert field for committed cert-v3.der/cert-v1.der, committed model report, second independent certificate fixture, negative-serial/algorithm-mismatch/extensions-on-v1/T61/truncation refusal -- zero regression from the additive X509Structure.IssuerAndSerialTlv helper."
+  },
+  "sm2CipherAcceptanceRerun": {
+    "passed": true,
+    "checks": 38,
+    "reportSha256": "0bce06ada5093d0d77e7e3561d2317db144e936e485fc59ca55d7ccc366d9be0",
+    "script": "scripts/acceptance_sm2_cipher.py",
+    "checks": "acceptance_sm2_cipher.py re-run green on the 294 publish (38 checks, OpenSSL 6 interop true): independent Python DER/SM2/SM3/KDF re-derives every sm2-cipher-wrap/unwrap/inspect field, second 70-byte fixture, coordinate-encoding edges, OpenSSL bidirectional interop and 19 refusal probes -- zero regression from the DerWriter Set/Oid/ExplicitTag/ImplicitSet extensions."
+  },
+  "sm2EncAcceptanceRerun": {
+    "passed": true,
+    "checks": 28,
+    "reportSha256": "3d338b7843d54aa39f85dd60995353407bdcc560b1421294037402e39e9a2659",
+    "script": "scripts/acceptance_sm2_enc.py",
+    "checks": "acceptance_sm2_enc.py re-run green on the 294 publish (28 checks, OpenSSL 7 interop true): independent Python SM2/SM3/KDF re-derives every sm2-enc-kat/sm2-enc-fixed/sm2-decrypt field, second 70-byte fixture, OpenSSL bidirectional interop and 18 refusal probes -- zero regression."
+  },
+  "sm2AcceptanceRerun": {
+    "passed": true,
+    "checks": 26,
+    "reportSha256": "465f92c61a1dfb364ae135c5f72f9d63192c2cd3f5e12e57f6b4f78bd8f8f04f",
+    "script": "scripts/acceptance_sm2.py",
+    "checks": "acceptance_sm2.py re-run green on the 294 publish (26 checks, OpenSSL 6 interop true): independent Python SM2/SM3 re-derives every sm2-kat and sm2-sign-fixed/sm2-verify field, second fixture, OpenSSL bidirectional interop and refusal probes -- zero regression."
+  },
+  "sm4AcceptanceRerun": {
+    "passed": true,
+    "checks": 14,
+    "reportSha256": "9d38bcf1808f7291e770e49f3898e27638c8d6a2f3b6e7d03ee32d9e1c3f0423",
+    "script": "scripts/acceptance_sm4.py",
+    "checks": "acceptance_sm4.py re-run green on the 294 publish (14 checks): independent Python SM4 re-derives every sm4-kat and sm4-cipher field (incl. 1,000,000-iteration), second fixture and empty plaintext, refusal probes -- zero regression."
+  },
+  "sesV1AcceptanceRerun": {
+    "passed": true,
+    "checks": 4,
+    "reportSha256": "18b03b7a11d35bc6f49d5d2a14046e78eedc049ab3271ffb5f6930509239ee98",
+    "script": "scripts/acceptance_ses.py",
+    "checks": "acceptance_ses.py re-run green on the 294 publish (4 checks): v1 seal/signature field equality, committed model report, unknown-arity refusal, truncation refusal -- zero regression (shared DerReader unchanged)."
+  },
+  "sesV4AcceptanceRerun": {
+    "passed": true,
+    "checks": 6,
+    "reportSha256": "2b25db2c886469f85c56fc8cd46f9332917722dee8fd4b6316ccd72af946725c",
+    "script": "scripts/acceptance_ses_v4.py",
+    "checks": "acceptance_ses_v4.py re-run green on the 294 publish (6 checks): v4 seal/signature field equality, committed model report, malformed certListType 3 / unknown-arity / truncation refusal, v1 regression -- zero regression."
+  },
+  "sesV5AcceptanceRerun": {
+    "passed": true,
+    "checks": 8,
+    "reportSha256": "36c9dcd939bfde3b7ac634cc46648aeba2f61db20eb0a354d9e58e68b01aaed1",
+    "script": "scripts/acceptance_ses_v5.py",
+    "checks": "acceptance_ses_v5.py re-run green on the 294 publish (8 checks): v5 seal/signature field equality incl. both timestamps, committed model report, raw-BIT-STRING fifth field / malformed certListType 3 / unknown-arity / truncation refusal, v1+v4 regression -- zero regression."
+  },
+  "regressionRerunNote": "The 4 OpenSSL-interop gm regression report shas (signed_data/sm2_cipher/sm2_enc/sm2) differ from 293 only because the OpenSSL interop steps generate fresh random keys/certificates/signatures each run; the check counts (51/38/28/26), passed=true and every interop boolean are identical. The 5 non-OpenSSL regressions (x509_cert 8/sm4 14/ses 4/ses_v4 6/ses_v5 8) are deterministic. All 9 green confirms zero regression from the SignedDataBuilder write path, the additive X509Structure.IssuerAndSerialTlv helper and the DerWriter extensions.",
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "54f3feee65df3fbbe73cbb28f169ebd6f610b5cc44d299750fd5c4096abab8cb",
+    "note": "Run solo after the full suite finished (artifacts/acc-general-294), avoiding the MSB3026 file-lock scheduling error seen in 286; 23/23 passed on Windows-11-10.0.26300-SP0 (AMD64), runtime Microsoft.NETCore.App 10.0.14. acceptance.py's publishedFiles list reports 26 top-level entries (25 files + the Licenses directory); the publish deliverable is 27 files recursive."
+  },
+  "samples": {
+    "buildKatDerSha256": "4243fef5ae2958ba3321c363712d7fb520457cea465e4a1737978686946471bf",
+    "buildMultiDerSha256": "c4f36bec94a9e545a1a72cb2efc29a01cebe28176afebf48a1f024b400363839",
+    "katJsonSha256": "b994f168b9a4e80aba9d28a2d9a6498c70b7344f81b8f6b9e1775954eda22159",
+    "readmeSha256": "edb5a38fff06204d41b1f691c56c6a4dcd2ccdf8311b555fd8126086b7542f0a"
+  },
+  "limitations": [
+    "Structure assembly write path only: a PURE STRUCTURE ASSEMBLY layer with CryptographicStatus=NOT_VERIFIED. No signature production, no signature verification, no hashing, no certificate chain/trust/CRL/OCSP validation, no private key read/decryption. The plaintext, signature (SM2Signature) and certificates stay opaque bytes copied verbatim. NOT the OFD document signing container (GBT35275DSContainer/SignedValue read/write), NOT the OFD document encryption container (FEK/IV/password KDF/SM2 key wrapping into EncryptInfo/DecyptSeed), NOT SM2 key exchange.",
+    "GM-only fixed OIDs (sm3/sm2Sign/data/signedData); the write path does NOT emit PKCS#7/CMS OIDs (the 293 read path accepts both for OpenSSL interop, but the builder mirrors upstream SignedDataBuilder which is GM-only). Attached/encapsulated inner content only ([0] EXPLICIT OCTET STRING), faithful to upstream SignedDataBuilder line 79; no detached content. No CRLs and no authenticated/unauthenticated attributes are emitted. SET elements are insertion-order (matching BC DERSet), NOT canonical DER SET-OF sorted. No ASN.1 breadth beyond the SignedData/ContentInfo/SignerInfo/IssuerAndSerialNumber shapes; no SM4 mode breadth beyond 289, no SM2 signature breadth beyond 290, no SM2 encryption breadth beyond 291, no SM2Cipher wrapper breadth beyond 292, no certificate parsing breadth beyond 288, no SignedData read breadth beyond 293.",
+    "Only synthetic fixtures (reviewed synthetic cert-v3.der/cert-v1.der, synthetic placeholder content and synthetic SM2Signature-shaped signatures); no real key, certificate, private key or real OFD document is read or stored. The KAT DER and OpenSSL asn1parse cross-check validate the structure assembly, not any real document signature or authentication; the DER is NOT claimed to byte-match a published GB/T 35275 standard signature. The KAT content is a synthetic SHA-256 placeholder (not a real SM3 digest) and the encryptedDigest is a synthetic SM2Signature-shaped SEQUENCE (not a real signature). build-kat.der being byte-identical to the 293 read-only KAT proves write/read fixture consistency, NOT cryptographic correctness.",
+    "Independent verification used a pure-Python DER/builder re-implementation, OpenSSL 3.5.9 asn1parse and the published CLI; not a second AI review. Earlier frozen failures and Linux-only renderers remain unverified."
+  ],
+  "environment": "Windows isolated SDK10.0.403; DOTNET_GENERATE_ASPNET_CERTIFICATE=false; DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false; DOTNET_CLI_HOME=D:/work/OFDRW.NET/artifacts/dotnet-home; DOTNET_CLI_TELEMETRY_OPTOUT=1; isolated CLI Home/test assets; runtime Microsoft.NETCore.App 10.0.14; OpenSSL 3.5.9 (C:/Program Files/Git/ucrt64/bin/openssl.EXE); no certificate, credential, deployment, package publication or force push",
+  "note": "Implementation evidence for increment 294 (base 4ae4bebf060450fadbcd71e7acd77b17575773e4). All source/sample hashes were computed from the staged index blobs (git show :path | sha256sum, LF-normalized) before the implementation commit and are re-verified against HEAD via git show readback after committing. The SignedDataBuilder write path, the additive X509Structure.IssuerAndSerialTlv helper and the DerWriter Set/Oid/ExplicitTag/ImplicitSet extensions caused zero regression: 2002 prior suite cases plus acceptance_signed_data.py/acceptance_x509_cert.py/acceptance_sm2_cipher.py/acceptance_sm2_enc.py/acceptance_sm2.py/acceptance_sm4.py/acceptance_ses.py/acceptance_ses_v4.py/acceptance_ses_v5.py all green on the 294 publish. Post-commit forced clean rebuilds and acceptance re-runs are recorded in increment-294-completion.json."
+}

@@ -7,10 +7,69 @@ internal static class SignedDataCommands
 {
     const string Scope = "GB/T 35275-2017 8.1 SignedData / 6.10 ContentInfo read-only DER structure parsing (PKCS#7/CMS-compatible); reports the envelope, digest algorithms, encapsulated content, opaque certificates/CRLs and signer infos. No signature verification, no certificate chain/trust/CRL/OCSP validation, no private key, no decryption (NOT_VERIFIED); not the OFD document signature/encryption container.";
 
+    const string BuildScope = "GB/T 35275-2017 8.1 SignedData write path mirroring upstream org.ofdrw.gm.sm2strut.builder.SignedDataBuilder.signedData/sm2Signer, wrapped in the ContentInfo envelope. Fixed GM OIDs only (sm3 digestAlgorithm, sm2Sign digestEncryptionAlgorithm, AlgorithmIdentifier with no parameters), version 1, content always attached, certificates as [0] IMPLICIT SET, one SignerInfo per signer, no CRLs and no authenticated/unauthenticated attributes; issuer Name and serialNumber copied verbatim from the certificate. Pure structure assembly: the plaintext, signature and certificate stay opaque bytes; nothing is signed, verified, hashed, encrypted or chain/trust/CRL/OCSP-checked, no private key is read (NOT_VERIFIED); not the OFD document signature container.";
+
     internal static int Run(string[] args)
     {
         if (args[0] == "inspect-signed-data" && args.Length == 2) return Inspect(args[1]);
-        throw new ArgumentException("inspect-signed-data <file.der>");
+        if (args[0] == "build-signed-data" && args.Length is 4 or 5) return Build(args);
+        throw new ArgumentException("inspect-signed-data <file.der> | build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der]");
+    }
+
+    private static int Build(string[] args)
+    {
+        var plaintext = ReadBounded(args[1], "plaintext");
+        var signature = ReadBounded(args[2], "signature");
+        var certificate = ReadBounded(args[3], "certificate");
+        var der = SignedDataBuilder.Build(plaintext, signature, certificate);
+        var envelope = SignedDataStructure.Parse(der);
+        var body = envelope.SignedData;
+        var rebuilt = SignedDataBuilder.Build(body.ContentInfo.Content, body.SignerInfos[0].EncryptedDigest, body.Certificates[0]);
+        var roundTrip = rebuilt.AsSpan().SequenceEqual(der);
+        string? outputFile = null;
+        if (args.Length == 5)
+        {
+            using var output = new FileStream(args[4], FileMode.CreateNew, FileAccess.Write);
+            output.Write(der);
+            outputFile = Path.GetFullPath(args[4]);
+        }
+        var report = new
+        {
+            Kind = "SignedDataBuild",
+            Standard = "GB/T 35275-2017 8.1 (SignedData) / 6.10 (ContentInfo)",
+            Layout = "ContentInfo { contentType OID, [0] EXPLICIT SignedData { version INTEGER, digestAlgorithms SET OF AlgorithmIdentifier, contentInfo ContentInfo, [0] IMPLICIT certificates, signerInfos SET OF SignerInfo } }",
+            PlaintextBytes = plaintext.Length,
+            PlaintextSha256 = Sha(plaintext),
+            SignatureBytes = signature.Length,
+            SignatureSha256 = Sha(signature),
+            CertificateBytes = certificate.Length,
+            CertificateSha256 = Sha(certificate),
+            Der = Hex(der),
+            DerBytes = der.Length,
+            DerSha256 = Sha(der),
+            RoundTripMatches = roundTrip,
+            envelope.ContentType,
+            envelope.IsGmOid,
+            body.Version,
+            CertificateCount = body.Certificates.Count,
+            SignerCount = body.SignerInfos.Count,
+            Issuer = Dn(body.SignerInfos[0].Issuer),
+            SerialNumber = Hex(body.SignerInfos[0].SerialNumber),
+            OutputFile = outputFile,
+            CryptographicStatus = "NOT_VERIFIED",
+            Scope = BuildScope
+        };
+        Emit(report);
+        return roundTrip ? 0 : 1;
+    }
+
+    private static byte[] ReadBounded(string path, string label)
+    {
+        using var input = File.OpenRead(path);
+        if (input.Length > 1024 * 1024) throw new InvalidDataException($"SignedData {label} input exceeds 1MiB.");
+        var data = new byte[input.Length];
+        input.ReadExactly(data);
+        return data;
     }
 
     private static int Inspect(string path)

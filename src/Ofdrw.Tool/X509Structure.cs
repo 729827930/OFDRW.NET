@@ -57,6 +57,18 @@ public static class X509Structure
         return new X509Certificate(tbs, outerAlgorithm, signatureValue);
     }
 
+    /// <summary>Validate a certificate, then copy its issuer Name and serialNumber TLVs verbatim for
+    /// IssuerAndSerialNumber. Re-walks rather than re-encoding the parsed Name so the original string
+    /// tags (e.g. UTF8String) and minimal INTEGER are preserved byte-for-byte.</summary>
+    internal static (byte[] IssuerTlv, byte[] SerialTlv) IssuerAndSerialTlv(byte[] der, X509Limits l)
+    {
+        ParseCertificate(der, l);
+        var root = DerReader.Parse(der, new DerLimits(l.MaxInputBytes, l.MaxDepth, l.MaxSequenceElements, l.MaxNodes));
+        var tbs = Sequence(Sequence(root)[0]);
+        var i = tbs[0].Tag == 0xA0 ? 1 : 0;
+        return (tbs[i + 2].Encoded.ToArray(), tbs[i].Encoded.ToArray());
+    }
+
     private static X509TbsCertificate ParseTbs(DerNode node, X509Limits l)
     {
         var children = Sequence(node);
