@@ -1,0 +1,30 @@
+{
+  "Info": {
+    "Header": {
+      "Id": "ES",
+      "Version": 1,
+      "Vid": "OFDRW.NET"
+    },
+    "EsId": "ES-TEST-0001",
+    "Property": {
+      "Type": 1,
+      "Name": "\u6D4B\u8BD5\u4E13\u7528\u7AE0",
+      "CertListCount": 1,
+      "CreateDate": "260101000000Z",
+      "ValidStart": "260101000000Z",
+      "ValidEnd": "360101000000Z"
+    },
+    "Picture": {
+      "Type": "GIF",
+      "Data": "R0lGODlh",
+      "WidthMm": 40,
+      "HeightMm": 30
+    },
+    "Extensions": []
+  },
+  "SignInfo": {
+    "CertDer": "CQgH",
+    "SignatureAlgorithm": "1.2.156.10197.1.501",
+    "SignData": "qrs="
+  }
+}

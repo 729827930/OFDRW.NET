@@ -32,3 +32,6 @@ samples/documents/plain-text/*.txt -text -whitespace
 
 # Exact layout input includes an intentional trailing empty paragraph.
 samples/documents/unicode-cmap10/form.txt -text -whitespace
+
+# Synthetic SES DER fixtures are byte-exact acceptance inputs.
+samples/documents/ses-v1/*.dat binary
