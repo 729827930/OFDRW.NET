@@ -193,6 +193,7 @@ tests=tests.Concat(PdfOfdConversionTests.Cases).ToArray();
 tests=tests.Concat(SesStructureTests.Cases).ToArray();
 tests=tests.Concat(SesV4StructureTests.Cases).ToArray();
 tests=tests.Concat(SesV5StructureTests.Cases).ToArray();
+tests=tests.Concat(SesStructureBuilderTests.Cases).ToArray();
 tests=tests.Concat(X509StructureTests.Cases).ToArray();
 tests=tests.Concat(Sm4CipherTests.Cases).ToArray();
 tests=tests.Concat(Sm2SignatureTests.Cases).ToArray();

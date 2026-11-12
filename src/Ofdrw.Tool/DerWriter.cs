@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace Ofdrw.Tool;
 
@@ -21,6 +22,58 @@ internal static class DerWriter
     }
 
     internal static byte[] OctetString(ReadOnlySpan<byte> content) => Tlv(0x04, content);
+
+    /// <summary>Encode whole-byte data as a primitive BIT STRING with the unused-bits octet 0.</summary>
+    internal static byte[] BitString(ReadOnlySpan<byte> data)
+    {
+        var content = new byte[data.Length + 1];
+        data.CopyTo(content.AsSpan(1));
+        return Tlv(0x03, content);
+    }
+
+    /// <summary>Encode a DER BOOLEAN (0xFF true, 0x00 false).</summary>
+    internal static byte[] Boolean(bool value) => Tlv(0x01, [(byte)(value ? 0xFF : 0x00)]);
+
+    /// <summary>Encode an ASCII-only IA5String; non-ASCII characters refuse.</summary>
+    internal static byte[] Ia5String(string text)
+    {
+        var content = new byte[text.Length];
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (text[i] > 0x7F) throw new ArgumentException("IA5String contains non-ASCII characters.");
+            content[i] = (byte)text[i];
+        }
+        return Tlv(0x16, content);
+    }
+
+    /// <summary>Encode a UTF8String (no BOM); invalid surrogate pairs refuse.</summary>
+    internal static byte[] Utf8String(string text) => Tlv(0x0C, new UTF8Encoding(false, true).GetBytes(text));
+
+    /// <summary>Encode a PrintableString; characters outside the ASN.1 printable set refuse.</summary>
+    internal static byte[] PrintableString(string text)
+    {
+        var content = new byte[text.Length];
+        for (var i = 0; i < text.Length; i++)
+        {
+            var c = text[i];
+            var allowed = c is >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9'
+                or ' ' or '\'' or '(' or ')' or '+' or ',' or '-' or '.' or '/' or ':' or '=' or '?';
+            if (!allowed) throw new ArgumentException("PrintableString contains characters outside the ASN.1 printable set.");
+            content[i] = (byte)c;
+        }
+        return Tlv(0x13, content);
+    }
+
+    /// <summary>Encode a canonical YYYYMMDDHHMMSSZ GeneralizedTime; other forms refuse.</summary>
+    internal static byte[] GeneralizedTime(string text)
+    {
+        if (text.Length != 15 || text[14] != 'Z') throw new ArgumentException("GeneralizedTime must be YYYYMMDDHHMMSSZ.");
+        for (var i = 0; i < 14; i++) if (text[i] is < '0' or > '9') throw new ArgumentException("GeneralizedTime contains non-digit characters.");
+        Span<int> parts = stackalloc int[5];
+        for (var i = 0; i < 5; i++) parts[i] = (text[4 + i * 2] - '0') * 10 + (text[5 + i * 2] - '0');
+        if (parts[0] is < 1 or > 12 || parts[1] is < 1 or > 31 || parts[2] > 23 || parts[3] > 59 || parts[4] > 59) throw new ArgumentException("GeneralizedTime field out of range.");
+        return Tlv(0x18, Encoding.ASCII.GetBytes(text));
+    }
 
     internal static byte[] Sequence(params byte[][] children) => Tlv(0x30, Concat(children));
 
