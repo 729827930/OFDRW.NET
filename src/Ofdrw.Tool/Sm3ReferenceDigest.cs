@@ -3,12 +3,14 @@ using System.Numerics;
 
 namespace Ofdrw.Tool;
 
-/// <summary>Managed SM3 for the bounded, unauthenticated package-reference comparer.
-/// Independently implemented from the GB/T32905 algorithm; no native provider,
-/// certificate/key operations, signing or signature verification.</summary>
-internal static class Sm3ReferenceDigest
+/// <summary>Managed SM3 (GB/T 32905) hash primitive. Independently implemented from the specification;
+/// no native provider. Used by the bounded package-reference comparer, the SM2 signature/encryption
+/// primitives and the GB/T 35275 SignedData verification container. Performs no certificate/key
+/// operations, signing or signature verification.</summary>
+public static class Sm3ReferenceDigest
 {
-    internal static byte[] HashData(ReadOnlySpan<byte> data)
+    /// <summary>Compute the 32-byte SM3 digest of <paramref name="data"/>.</summary>
+    public static byte[] HashData(ReadOnlySpan<byte> data)
     {
         Span<uint> state = stackalloc uint[]
         {

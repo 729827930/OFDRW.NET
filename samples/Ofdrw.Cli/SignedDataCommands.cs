@@ -9,11 +9,53 @@ internal static class SignedDataCommands
 
     const string BuildScope = "GB/T 35275-2017 8.1 SignedData write path mirroring upstream org.ofdrw.gm.sm2strut.builder.SignedDataBuilder.signedData/sm2Signer, wrapped in the ContentInfo envelope. Fixed GM OIDs only (sm3 digestAlgorithm, sm2Sign digestEncryptionAlgorithm, AlgorithmIdentifier with no parameters), version 1, content always attached, certificates as [0] IMPLICIT SET, one SignerInfo per signer, no CRLs and no authenticated/unauthenticated attributes; issuer Name and serialNumber copied verbatim from the certificate. Pure structure assembly: the plaintext, signature and certificate stay opaque bytes; nothing is signed, verified, hashed, encrypted or chain/trust/CRL/OCSP-checked, no private key is read (NOT_VERIFIED); not the OFD document signature container.";
 
+    const string VerifyScope = "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 digital-signature verification container mirroring upstream org.ofdrw.gm.sm2strut.GBT35275Validate.validate for the primary GBT35275DSContainer convention: the attached content is SM3(original) (or its Base64 text), and each encryptedDigest is an SM2-with-SM3 DER SEQUENCE{r,s} over that attached content. Composes the read-only SignedData parser, SM3, the managed SM2 verify primitive and X.509 parsing; the signing certificate is found by issuer Name + serialNumber among the embedded certificates and its uncompressed SM2 public key verifies the signature. Requires the GM signedData OID, attached content, SM3/sm2Sign algorithms and NO authenticated/unauthenticated attributes (PKCS#9/detached out of scope). NO certificate chain/trust/CRL/OCSP or validity-time check, NO private key read, nothing decrypted/executed/fetched. Result=true means digest+SM2 signatures are consistent only; certificate trust is NOT_VERIFIED. Not the OFD document signature container.";
+
     internal static int Run(string[] args)
     {
         if (args[0] == "inspect-signed-data" && args.Length == 2) return Inspect(args[1]);
         if (args[0] == "build-signed-data" && args.Length is 4 or 5) return Build(args);
-        throw new ArgumentException("inspect-signed-data <file.der> | build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der]");
+        if (args[0] == "verify-signed-data" && args.Length == 3) return Verify(args[1], args[2]);
+        throw new ArgumentException("inspect-signed-data <file.der> | build-signed-data <plaintextFile> <signatureFile> <certFile> [outFile.der] | verify-signed-data <originalFile> <signedValue.der>");
+    }
+
+    private static int Verify(string originalPath, string signedValuePath)
+    {
+        var original = ReadBounded(originalPath, "original");
+        var signedValue = ReadBounded(signedValuePath, "signedValue");
+        var result = SignedDataVerifier.Verify(original, signedValue);
+        var report = new
+        {
+            Kind = "SignedDataVerify",
+            Standard = "GB/T 35275-2017 / GM/T 0099-2020 7.2.2 (SignedData verification container)",
+            OriginalBytes = original.Length,
+            OriginalSha256 = Sha(original),
+            SignedValueBytes = signedValue.Length,
+            SignedValueSha256 = Sha(signedValue),
+            result.Info.Result,
+            result.Info.Hit,
+            result.ContentType,
+            result.IsGmOid,
+            result.ExpectedDigest,
+            result.AttachedContent,
+            result.ContentMatchesDigest,
+            result.ContentIsBase64Digest,
+            result.SignerCount,
+            Signers = result.Signers.Select(s => new
+            {
+                s.Index,
+                s.Issuer,
+                s.SerialNumber,
+                s.CertificateFound,
+                s.CertificateSubject,
+                s.SignatureValid,
+                s.Hit
+            }).ToArray(),
+            CertificateTrustStatus = "NOT_VERIFIED",
+            Scope = VerifyScope
+        };
+        Emit(report);
+        return result.Info.Result ? 0 : 1;
     }
 
     private static int Build(string[] args)
