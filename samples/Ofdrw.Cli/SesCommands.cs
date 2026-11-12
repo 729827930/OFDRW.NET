@@ -13,7 +13,27 @@ internal static class SesCommands
         if (input.Length > 8 * 1024 * 1024) throw new InvalidDataException("SES input exceeds8MiB.");
         var der = new byte[input.Length];
         input.ReadExactly(der);
-        object report = signature ? SignatureReport(SesStructure.ParseSignature(der)) : SealReport(SesStructure.ParseSeal(der));
+        object report;
+        if (signature)
+        {
+            var version = SesStructure.DetectSignatureVersion(der);
+            report = version switch
+            {
+                SesVersion.V1 => SignatureReport(SesStructure.ParseSignature(der)),
+                SesVersion.V4 => SignatureV4Report(SesStructure.ParseSignatureV4(der)),
+                _ => throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported; only v1/v4 are parsed.")
+            };
+        }
+        else
+        {
+            var version = SesStructure.DetectSealVersion(der);
+            report = version switch
+            {
+                SesVersion.V1 => SealReport(SesStructure.ParseSeal(der)),
+                SesVersion.V4 => SealV4Report(SesStructure.ParseSealV4(der)),
+                _ => throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported; only v1/v4 are parsed.")
+            };
+        }
         var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
         if (Encoding.UTF8.GetByteCount(json) > 4 * 1024 * 1024) throw new InvalidDataException("SES summary exceeds4MiB.");
         Console.WriteLine(json);
@@ -56,4 +76,46 @@ internal static class SesCommands
     };
 
     private static string Sha(byte[] data) => Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
+
+    private static object SealV4Report(SesV4Seal seal) => new
+    {
+        Kind = "Seal",
+        Version = seal.Info.Header.Version,
+        seal.Info.Header.Id,
+        seal.Info.Header.Vid,
+        seal.Info.EsId,
+        seal.Info.Property.Type,
+        seal.Info.Property.Name,
+        seal.Info.Property.CertListType,
+        Certs = seal.Info.Property.Certs.Select(c => new { CertBytes = c.Length, CertSha256 = Sha(c) }),
+        CertDigests = seal.Info.Property.CertDigests.Select(d => new { d.Type, ValueBytes = d.Value.Length, ValueSha256 = Sha(d.Value) }),
+        seal.Info.Property.CreateDate,
+        seal.Info.Property.ValidStart,
+        seal.Info.Property.ValidEnd,
+        Picture = new { seal.Info.Picture.Type, seal.Info.Picture.WidthMm, seal.Info.Picture.HeightMm, DataBytes = seal.Info.Picture.Data.Length, DataSha256 = Sha(seal.Info.Picture.Data) },
+        Extensions = seal.Info.Extensions.Select(e => new { e.Oid, e.Critical, ValueBytes = e.Value.Length, ValueSha256 = Sha(e.Value) }),
+        CertBytes = seal.CertDer.Length,
+        CertSha256 = Sha(seal.CertDer),
+        seal.SignatureAlgorithm,
+        SignedValueBytes = seal.SignedValue.Length,
+        SignedValueSha256 = Sha(seal.SignedValue)
+    };
+
+    private static object SignatureV4Report(SesV4Signature signature) => new
+    {
+        Kind = "Signature",
+        Version = signature.ToSign.Version,
+        Seal = SealV4Report(signature.ToSign.Seal),
+        signature.ToSign.TimeInfo,
+        DataHashBytes = signature.ToSign.DataHash.Length,
+        DataHashSha256 = Sha(signature.ToSign.DataHash),
+        signature.ToSign.PropertyInfo,
+        Extensions = signature.ToSign.Extensions.Select(e => new { e.Oid, e.Critical, ValueBytes = e.Value.Length, ValueSha256 = Sha(e.Value) }),
+        CertBytes = signature.CertDer.Length,
+        CertSha256 = Sha(signature.CertDer),
+        signature.SignatureAlgorithm,
+        SignatureValueBytes = signature.SignatureValue.Length,
+        SignatureValueSha256 = Sha(signature.SignatureValue),
+        TimeStamp = signature.TimeStamp is null ? null : new { Bytes = signature.TimeStamp.Length, Sha256 = Sha(signature.TimeStamp) }
+    };
 }

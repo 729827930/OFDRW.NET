@@ -18,11 +18,19 @@ public sealed record SesSeal(SesSealInfo Info, SesSignInfo SignInfo);
 public sealed record SesTbsSign(int Version, SesSeal Seal, byte[] TimeInfo, byte[] DataHash, string PropertyInfo, byte[] CertDer, string SignatureAlgorithm);
 public sealed record SesSignature(SesTbsSign ToSign, byte[] SignatureValue);
 
-/// <summary>Bounded read-only SES v1 (GM/T 0031-2014) seal/signature DER structure parsing.
-/// Certificates, signature values, timeInfo and picture data stay opaque bytes; nothing is
-/// verified, decrypted, executed or fetched. v4/v5 are detected and explicitly refused.
-/// Stricter than upstream: no non-standard seal tolerance (GeneralizedTime dates, OCTET STRING
-/// timeInfo/dataHash, skipped bad extensions or unparseable signInfo are refused).</summary>
+public sealed record SesCertDigest(string Type, byte[] Value);
+public sealed record SesV4Property(int Type, string Name, int CertListType, IReadOnlyList<byte[]> Certs, IReadOnlyList<SesCertDigest> CertDigests, string CreateDate, string ValidStart, string ValidEnd);
+public sealed record SesV4SealInfo(SesHeader Header, string EsId, SesV4Property Property, SesPicture Picture, IReadOnlyList<SesExtData> Extensions);
+public sealed record SesV4Seal(SesV4SealInfo Info, byte[] CertDer, string SignatureAlgorithm, byte[] SignedValue);
+public sealed record SesV4TbsSign(int Version, SesV4Seal Seal, string TimeInfo, byte[] DataHash, string PropertyInfo, IReadOnlyList<SesExtData> Extensions);
+public sealed record SesV4Signature(SesV4TbsSign ToSign, byte[] CertDer, string SignatureAlgorithm, byte[] SignatureValue, byte[]? TimeStamp);
+
+/// <summary>Bounded read-only SES v1 (GM/T 0031-2014) and v4 (GB/T 38540-2020) seal/signature
+/// DER structure parsing. Certificates, signature values, timeInfo/dataHash and picture data
+/// stay opaque bytes; nothing is verified, decrypted, executed or fetched. v5 is detected and
+/// explicitly refused. Stricter than upstream: no non-standard seal tolerance (wrong time
+/// forms, OCTET STRING timeInfo/dataHash, skipped bad extensions or unparseable signInfo are
+/// refused).</summary>
 public static class SesStructure
 {
     public static SesVersion DetectSealVersion(byte[] der, SesLimits? limits = null)
@@ -53,6 +61,34 @@ public static class SesStructure
         var tbs = Expect(root, 0, 0x30);
         var value = BitString(Expect(root, 1, 0x03), limits ?? new SesLimits());
         return new SesSignature(ParseTbsNode(tbs, limits ?? new SesLimits()), value);
+    }
+
+    public static SesV4Seal ParseSealV4(byte[] der, SesLimits? limits = null)
+    {
+        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var version = SealVersion(root);
+        if (version != SesVersion.V4) throw new NotSupportedException($"SES v{(int)version} seal structure is recognized but not supported by the v4 parser; only v4 (GB/T 38540-2020) is parsed.");
+        return ParseSealV4Node(root, limits ?? new SesLimits());
+    }
+
+    public static SesV4Signature ParseSignatureV4(byte[] der, SesLimits? limits = null)
+    {
+        var root = DerReader.Parse(der, limits ?? new SesLimits());
+        var version = SignatureVersion(root);
+        if (version != SesVersion.V4) throw new NotSupportedException($"SES v{(int)version} signature structure is recognized but not supported by the v4 parser; only v4 (GB/T 38540-2020) is parsed.");
+        var children = Sequence(root);
+        if (children.Length is not (4 or 5)) throw new InvalidDataException("SES v4 signature must contain toSign/cert/signatureAlgID/signature and optional [0] timeStamp.");
+        var tbs = ParseTbsV4Node(children[0], limits ?? new SesLimits());
+        var cert = OctetString(children[1], limits ?? new SesLimits());
+        var algorithm = Oid(children[2]);
+        var value = BitString(children[3], limits ?? new SesLimits());
+        byte[]? timeStamp = null;
+        if (children.Length == 5)
+        {
+            var tagged = ExplicitTag0(children[4]);
+            timeStamp = BitString(tagged, limits ?? new SesLimits());
+        }
+        return new SesV4Signature(tbs, cert, algorithm, value, timeStamp);
     }
 
     // Upstream VersionParser arity rules: seal 2→v1, 5→v5, 4→header version (5→v5 else v4);
@@ -100,13 +136,7 @@ public static class SesStructure
     {
         var children = Sequence(node);
         if (children.Length is not (4 or 5)) throw new InvalidDataException("SES_SealInfo must contain header/esID/property/picture and optional extDatas.");
-        var header = Sequence(children[0]);
-        if (header.Length != 3) throw new InvalidDataException("SES_Header must contain id/version/vid.");
-        var id = Ia5(header[0], limits);
-        if (id != "ES") throw new InvalidDataException("SES_Header id must be \"ES\".");
-        var version = HeaderVersion(header[1]);
-        if (version != 1) throw new InvalidDataException($"SES v1 parse requires header version 1; declared {version}.");
-        var vid = Ia5(header[2], limits);
+        var header = ParseHeader(children[0], limits, 1);
         var esId = Ia5(children[1], limits);
         var property = Sequence(children[2]);
         if (property.Length != 6) throw new InvalidDataException("SES_ESPropertyInfo must contain type/name/certList/createDate/validStart/validEnd.");
@@ -116,22 +146,101 @@ public static class SesStructure
         var created = UtcTime(property[3]);
         var validStart = UtcTime(property[4]);
         var validEnd = UtcTime(property[5]);
-        var picture = Sequence(children[3]);
+        var picture = ParsePicture(children[3], limits);
+        var extensions = children.Length == 5 ? ParseExtensions(children[4], limits) : [];
+        return new SesSealInfo(header, esId,
+            new SesProperty(type, name, certCount, created, validStart, validEnd), picture, extensions);
+    }
+
+    private static SesHeader ParseHeader(DerNode node, SesLimits limits, int expectedVersion)
+    {
+        var header = Sequence(node);
+        if (header.Length != 3) throw new InvalidDataException("SES_Header must contain id/version/vid.");
+        var id = Ia5(header[0], limits);
+        if (id != "ES") throw new InvalidDataException("SES_Header id must be \"ES\".");
+        var version = HeaderVersion(header[1]);
+        if (version != expectedVersion) throw new InvalidDataException($"SES v{expectedVersion} parse requires header version {expectedVersion}; declared {version}.");
+        return new SesHeader(id, version, Ia5(header[2], limits));
+    }
+
+    private static SesPicture ParsePicture(DerNode node, SesLimits limits)
+    {
+        var picture = Sequence(node);
         if (picture.Length != 4) throw new InvalidDataException("SES_ESPictrueInfo must contain type/data/width/height.");
-        var pictureType = Ia5(picture[0], limits);
-        var data = OctetString(picture[1], limits);
-        var width = NonNegativeInt(picture[2], "picture width");
-        var height = NonNegativeInt(picture[3], "picture height");
+        return new SesPicture(Ia5(picture[0], limits), OctetString(picture[1], limits),
+            NonNegativeInt(picture[2], "picture width"), NonNegativeInt(picture[3], "picture height"));
+    }
+
+    private static IReadOnlyList<SesExtData> ParseExtensions(DerNode node, SesLimits limits)
+    {
+        var items = Sequence(node);
+        if (items.Length > limits.MaxExtensions) throw new InvalidDataException("SES extension count limit exceeded.");
         var extensions = new List<SesExtData>();
-        if (children.Length == 5)
+        foreach (var item in items) extensions.Add(ParseExtData(item, limits));
+        return extensions;
+    }
+
+    private static SesV4Seal ParseSealV4Node(DerNode root, SesLimits limits)
+    {
+        var children = Sequence(root);
+        if (children.Length != 4) throw new InvalidDataException("SES v4 seal must contain esealInfo/cert/signAlgID/signedValue.");
+        return new SesV4Seal(ParseSealV4InfoNode(children[0], limits), OctetString(children[1], limits), Oid(children[2]), BitString(children[3], limits));
+    }
+
+    private static SesV4SealInfo ParseSealV4InfoNode(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length is not (4 or 5)) throw new InvalidDataException("SES_SealInfo must contain header/esID/property/picture and optional extDatas.");
+        var header = ParseHeader(children[0], limits, 4);
+        var esId = Ia5(children[1], limits);
+        var property = ParsePropertyV4Node(children[2], limits);
+        var picture = ParsePicture(children[3], limits);
+        var extensions = children.Length == 5 ? ParseExtensions(children[4], limits) : [];
+        return new SesV4SealInfo(header, esId, property, picture, extensions);
+    }
+
+    private static SesV4Property ParsePropertyV4Node(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length != 7) throw new InvalidDataException("SES v4 SES_ESPropertyInfo must contain type/name/certListType/certList/createDate/validStart/validEnd.");
+        var type = NonNegativeInt(children[0], "seal type");
+        var name = Utf8(children[1], limits);
+        var certListType = NonNegativeInt(children[2], "certListType");
+        if (certListType is not (1 or 2)) throw new InvalidDataException($"SES v4 certListType must be 1 (certs) or 2 (digests); declared {certListType}.");
+        var certs = new List<byte[]>();
+        var digests = new List<SesCertDigest>();
+        foreach (var item in Sequence(children[3]))
         {
-            var items = Sequence(children[4]);
-            if (items.Length > limits.MaxExtensions) throw new InvalidDataException("SES extension count limit exceeded.");
-            foreach (var item in items) extensions.Add(ParseExtData(item, limits));
+            if (certListType == 1) certs.Add(OctetString(item, limits));
+            else
+            {
+                var digest = Sequence(item);
+                if (digest.Length != 2) throw new InvalidDataException("CertDigestObj must contain type/value.");
+                digests.Add(new SesCertDigest(Printable(digest[0], limits), OctetString(digest[1], limits)));
+            }
         }
-        return new SesSealInfo(new SesHeader(id, version, vid), esId,
-            new SesProperty(type, name, certCount, created, validStart, validEnd),
-            new SesPicture(pictureType, data, width, height), extensions);
+        return new SesV4Property(type, name, certListType, certs, digests,
+            GeneralizedTime(children[4]), GeneralizedTime(children[5]), GeneralizedTime(children[6]));
+    }
+
+    private static SesV4TbsSign ParseTbsV4Node(DerNode node, SesLimits limits)
+    {
+        var children = Sequence(node);
+        if (children.Length is not (5 or 6)) throw new InvalidDataException("SES v4 TBS_Sign must contain version/eseal/timeInfo/dataHash/propertyInfo and optional [0] extDatas.");
+        var version = HeaderVersion(children[0]);
+        if (version != 4) throw new InvalidDataException($"SES v4 parse requires TBS_Sign version 4; declared {version}.");
+        var seal = ParseSealV4Node(children[1], limits);
+        var timeInfo = GeneralizedTime(children[2]);
+        var dataHash = BitString(children[3], limits);
+        var propertyInfo = Ia5(children[4], limits);
+        var extensions = children.Length == 6 ? ParseExtensions(ExplicitTag0(children[5]), limits) : [];
+        return new SesV4TbsSign(version, seal, timeInfo, dataHash, propertyInfo, extensions);
+    }
+
+    private static DerNode ExplicitTag0(DerNode node)
+    {
+        if (node.Tag != 0xA0 || node.Children is null || node.Children.Length != 1) throw new InvalidDataException("Expected explicit [0] tag wrapping exactly one element.");
+        return node.Children[0];
     }
 
     private static SesSignInfo ParseSignInfoNode(DerNode node, SesLimits limits)
@@ -236,6 +345,42 @@ public static class SesStructure
             parts[i] = hi * 10 + lo;
         }
         if (parts[1] is < 1 or > 12 || parts[2] is < 1 or > 31 || parts[3] > 23 || parts[4] > 59 || parts[5] > 59) throw new InvalidDataException("UTCTime field out of range.");
+        return Encoding.ASCII.GetString(content);
+    }
+
+    private static string GeneralizedTime(DerNode node)
+    {
+        if (node.Tag != 0x18) throw new InvalidDataException("Expected DER GeneralizedTime; UTCTime and other forms are refused.");
+        var content = node.Content;
+        if (content.Length != 15 || content[14] != (byte)'Z') throw new InvalidDataException("GeneralizedTime must be YYYYMMDDHHMMSSZ.");
+        for (var i = 0; i < 4; i++)
+        {
+            var digit = content[i] - (byte)'0';
+            if (digit is < 0 or > 9) throw new InvalidDataException("GeneralizedTime contains non-digit characters.");
+        }
+        Span<int> parts = stackalloc int[5];
+        for (var i = 0; i < 5; i++)
+        {
+            var hi = content[4 + i * 2] - (byte)'0';
+            var lo = content[5 + i * 2] - (byte)'0';
+            if (hi is < 0 or > 9 || lo is < 0 or > 9) throw new InvalidDataException("GeneralizedTime contains non-digit characters.");
+            parts[i] = hi * 10 + lo;
+        }
+        if (parts[0] is < 1 or > 12 || parts[1] is < 1 or > 31 || parts[2] > 23 || parts[3] > 59 || parts[4] > 59) throw new InvalidDataException("GeneralizedTime field out of range.");
+        return Encoding.ASCII.GetString(content);
+    }
+
+    private static string Printable(DerNode node, SesLimits limits)
+    {
+        if (node.Tag != 0x13) throw new InvalidDataException("Expected DER PrintableString.");
+        var content = node.Content;
+        if (content.Length > limits.MaxStringChars) throw new InvalidDataException("SES PrintableString length limit exceeded.");
+        foreach (var b in content)
+        {
+            var allowed = b is >= (byte)'A' and <= (byte)'Z' or >= (byte)'a' and <= (byte)'z' or >= (byte)'0' and <= (byte)'9'
+                or (byte)' ' or (byte)'\'' or (byte)'(' or (byte)')' or (byte)'+' or (byte)',' or (byte)'-' or (byte)'.' or (byte)'/' or (byte)':' or (byte)'=' or (byte)'?';
+            if (!allowed) throw new InvalidDataException("PrintableString contains characters outside the ASN.1 printable set.");
+        }
         return Encoding.ASCII.GetString(content);
     }
 

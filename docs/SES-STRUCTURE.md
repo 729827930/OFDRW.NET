@@ -1,15 +1,16 @@
-# SES 电子印章结构只读解析（v1 第一阶段）
+# SES 电子印章结构只读解析（v1/v4）
 
 ## 范围
 
 `Ofdrw.Tool.SesStructure`（`src/Ofdrw.Tool/SesStructure.cs`）与 CLI
-`inspect-ses <seal-or-signature.dat> [--signature]`：对 GM/T 0031-2014 **v1** 电子印章
-`SESeal` 与电子签章 `SES_Signature` 做有界只读 DER 结构解析。
+`inspect-ses <seal-or-signature.dat> [--signature]`：对 GM/T 0031-2014 **v1** 与
+GB/T 38540-2020 **v4** 电子印章 `SESeal` 与电子签章 `SES_Signature` 做有界只读 DER 结构解析。
 
 - `DetectSealVersion` / `DetectSignatureVersion`：按上游 `VersionParser` 的元数规则识别
   v1/v4/v5（印章顶层 2→v1、5→v5、4→看 header 版本；签章顶层 2→v1、4..5→看 TBS[1] 内嵌印章 header 版本）。
-- `ParseSeal` / `ParseSignature`：仅解析 v1；v4/v5 抛 `NotSupportedException`（CLI 输出
-  `Unsupported: ... v4/v5 ...`，退出码 1）。
+- `ParseSeal` / `ParseSignature`：仅解析 v1；`ParseSealV4` / `ParseSignatureV4`：仅解析 v4（286）；
+  版本不匹配抛 `NotSupportedException`（CLI 输出 `Unsupported: ... v5 ...`，退出码 1；
+  CLI 先探测版本再分派 v1/v4 解析器）。
 - 解析结果：`SesHeader{Id,Version,Vid}`、`SesProperty{Type,Name,CertListCount,CreateDate,ValidStart,ValidEnd}`、
   `SesPicture{Type,Data,WidthMm,HeightMm}`、`SesExtData{Oid,Critical,Value}`（critical DEFAULT FALSE 可缺省）、
   `SesSignInfo{CertDer,SignatureAlgorithm,SignData}`、`SesTbsSign{Version,Seal,TimeInfo,DataHash,PropertyInfo,CertDer,SignatureAlgorithm}`。
@@ -44,7 +45,7 @@
 
 ## 明确不覆盖
 
-v4（GB/T 38540-2020）/v5（GM/T 0031-2025）结构解析、SES 写入/签章生成、SM2 验签、
+v5（GM/T 0031-2025）结构解析、SES 写入/签章生成、SM2 验签、
 证书解析、印章图片渲染、OFD Signatures.xml 容器联动（后续增量）。
 
 ## 验证
@@ -53,5 +54,24 @@ v4（GB/T 38540-2020）/v5（GM/T 0031-2025）结构解析、SES 写入/签章�
 - `samples/documents/ses-v1/`（合成 `seal.dat`/`signature.dat` + 模型 `seal-report.json`；
   全部证书/签名字节为虚构占位，不含真实印章/证书/私钥）
 - `scripts/acceptance_ses.py`：独立 Python DER TLV  walker 重新推导 CLI 报告每个字段并要求 JSON 全等；
-  独立构造 v4 形印章要求 `Unsupported`+`v4` 拒绝；截断输入要求退出码 1。
+  独立构造 v5 形印章要求 `Unsupported`+`v5` 拒绝；截断输入要求退出码 1。
 - `docs/verification/increment-285-ses-v1.json`
+
+## 286 追加：v4 只读结构解析
+
+- `ParseSealV4` / `ParseSignatureV4` 解析 GB/T 38540-2020 v4；CLI `inspect-ses` 先探测版本再分派，
+  v1 行为不变，v5 仍 `Unsupported` 拒绝。上游 `ofdrw-gm/.../ses/v4/`（同一 pinned commit）：
+  `SESeal{esealInfo,cert OCTET,signAlgID OID,signedValue BIT}`（4 字段，无嵌套 signInfo）；
+  `SES_SealInfo` 复用 v1 header/picture/extDatas，但 property 为 v4 版；
+  `SES_ESPropertyInfo{type,name,certListType,certList,createDate/validStart/validEnd GeneralizedTime}`（7 字段）；
+  `certListType` 1→`CertInfoList`（OCTET STRING 序列）、2→`CertDigestList`（`CertDigestObj{type PrintableString,value OCTET}` 序列），其他值拒绝；
+  `TBS_Sign{version,eseal,timeInfo GeneralizedTime,dataHash BIT,propertyInfo IA5,[0] EXPLICIT extDatas OPTIONAL}`；
+  `SES_Signature{toSign,cert,signatureAlgID,signature BIT,[0] EXPLICIT timeStamp BIT OPTIONAL}`。
+- 新增严格解析：GeneralizedTime 仅 `YYYYMMDDHHMMSSZ`（15 字符、数字与字段范围校验，拒绝 UTCTime/缺 Z/小数秒/时区偏移）；
+  PrintableString 仅 ASN.1 可打印字符集；显式 `[0]` 必须恰好包裹一个元素且内层 tag 正确。
+- v4 记录：`SesV4Property{...,CertListType,Certs,CertDigests,...}`、`SesV4Seal{Info,CertDer,SignatureAlgorithm,SignedValue}`、
+  `SesV4TbsSign{...,TimeInfo string,Extensions}`、`SesV4Signature{...,TimeStamp?}`；证书/签名/图片仍不透明。
+- 验证：`tests/Ofdrw.Tests/SesV4StructureTests.cs`（8 专项）、`samples/documents/ses-v4/`、
+  独立 `scripts/acceptance_ses_v4.py`（逐字段 JSON 全等、v5/坏 certListType/截断拒绝、v1 回归）。
+  `acceptance_ses.py` 的不支持版本探针由 v4 改为 v5（v4 自 286 起支持，285 记录保持历史）。
+- `docs/verification/increment-286-ses-v4.json`

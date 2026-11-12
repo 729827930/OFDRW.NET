@@ -1,0 +1,33 @@
+{
+  "Info": {
+    "Header": {
+      "Id": "ES",
+      "Version": 4,
+      "Vid": "OFDRW.NET"
+    },
+    "EsId": "ES-V4-0001",
+    "Property": {
+      "Type": 1,
+      "Name": "\u6D4B\u8BD5\u4E13\u7528\u7AE0V4",
+      "CertListType": 1,
+      "Certs": [
+        "AQID",
+        "BAU="
+      ],
+      "CertDigests": [],
+      "CreateDate": "20260101000000Z",
+      "ValidStart": "20260101000000Z",
+      "ValidEnd": "20360101000000Z"
+    },
+    "Picture": {
+      "Type": "GIF",
+      "Data": "R0lGODlh",
+      "WidthMm": 40,
+      "HeightMm": 30
+    },
+    "Extensions": []
+  },
+  "CertDer": "BwcH",
+  "SignatureAlgorithm": "1.2.156.10197.1.501",
+  "SignedValue": "q80="
+}
