@@ -1,0 +1,87 @@
+{
+  "round": 301,
+  "checkedUTC": "2026-11-15T07:40:45.183742Z",
+  "implementationCommit": "a0512e12b60a416f0b02082198babde148069b0b",
+  "baseCommit": "9f11ba21477582cd510213792429f3703ca776fa",
+  "platform": "Windows-11 x64 / NTFS; isolated .NET SDK 10.0.403",
+  "scope": "OFD entriesmap.dat plaintext/ciphertext mapping-table XML structure layer only (GM/T 0099-2020 appendix C.3, ofdrw-core EncryptEntries/EncryptEntry): bounded Parse/ToXml of the EncryptEntries root (required non-empty ID matching the decryption-entry EncryptInfo ID, zero-or-more EncryptEntry up to MaxEntries with an empty root allowed) and each EncryptEntry (required non-empty Path/EPath, optional DecryptSeedLoc, attribute-only no child elements); the mapping-table XML structure read/write of 300 Encryptions.EncryptInfo.EntriesMapLoc (300 reads the path reference, 301 reads/writes the referenced file content). Attribute values are carried VERBATIM (never trimmed), faithful to upstream setID/setPathA/setEPath/setDecryptSeedLoc addAttribute without trim; NO MaxId projection (upstream EncryptEntries has no maxID, unlike 300 Encryptions.maxID). DecryptSeedLoc null=absent vs non-null=attribute present; an empty EncryptEntries root is allowed and self-closes. Stricter than upstream: required non-empty ID/Path/EPath, DecryptSeedLoc non-empty when present (upstream accepts empty), attribute whitelist + mixed-text/duplicate refusal, node-count caps + XmlConvert.VerifyXmlChars, explicit byte/character budgets. ID/Path/EPath/DecryptSeedLoc are OPAQUE container references: no cryptography, no path resolution, no FEK unwrap (delegated to 298), no certificate parsing, no public-key extraction, no key-correspondence check. Synthetic mapping-table metadata only (fictional paths/IDs, no real keys/certificates/OFD documents), no real private-key/certificate/OFD-document read, no network, no cryptography.",
+  "verificationJson": {
+    "path": "docs/verification/increment-301-ofd-entries-map.json",
+    "sha256": "9d0df1dd5eaead1e60bd5dd576b25b789d0b98409d1d4e896b8d71b231e2f4f2"
+  },
+  "tests": {
+    "classes": [
+      { "file": "tests/Ofdrw.Tests/OfdEntriesMapTests.cs", "passed": 10, "failed": 0 }
+    ],
+    "fullSuite": {
+      "passed": 2076,
+      "failed": 0,
+      "time": 55.756257,
+      "resultXmlSha256": "066b6ca815f60ac6a18b4fab5d6f76e2976936a4dc849b6e4b0092601f11da1b"
+    },
+    "postCommitVerification": {
+      "method": "git-show committed blob readback vs evidence hashes (LF-normalized committed blobs)",
+      "filesChecked": 11,
+      "allMatch": true,
+      "note": "Per the risk-proportional testing rule this increment is purely additive, composes only the unchanged OfdXml and calls no 299/300 code, so after the implementation commit only the 11 committed blob hashes were read back (all match) and the commits fast-forward pushed; no blanket clean rebuild / acceptance re-run was performed."
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": true,
+    "postCommit": "not re-published per risk-proportional rule; pre-commit forced-clean pair was 27/27 byte-identical. The CLI DLL carries SourceRevisionId (base commit 9f11ba2 -> impl a0512e1), so a post-commit rebuild would differ only in that embedded VCS hash, not in behavior."
+  },
+  "entriesMapAcceptance": {
+    "passed": true,
+    "checks": 41,
+    "reportSha256": "5edc2fbd74efcfbd4813a19c307b1d3b54e8e917931f8f8756d16506e0316765",
+    "script": "scripts/acceptance_ofd_entries_map.py",
+    "checksDescription": "13 positive + 28 refusal (17 bad_xml + 8 bad_spec + 1 output-exists + 2 argc)",
+    "postCommitVerification": "not re-run per risk-proportional rule (purely additive, composes only unchanged OfdXml, calls no 299/300 code); the pre-commit run against the published CLI passed 41/41 and the 11 committed blob hashes were read back and match.",
+    "independent": {
+      "singleSha256": "696c6951c062d6620b58b60a7055633e5aca1d8cef01db0253f25c5264a9a026",
+      "singleBytes": 207,
+      "multiSha256": "59ba920cd4c4521ba75eb03972318c17e4298426544ce18c6c279c72f8b2c1be",
+      "multiBytes": 440,
+      "fixture2Sha256": "dcd43351d0183c3e63243d5da972f473b1ea59d60edc6c0aa009921f66ef701c",
+      "emptySha256": "f8de7b807dcce003e7764255fd4e3bf003ad029c27e505785859b266f73556fc",
+      "note": "Independent pure-Python canonical-XML hand-builder recomputed from the GM/T 0099-2020 appendix C.3 element structure and the OfdXml serialization convention (NOT from C#) byte-for-byte equals the published build-entries-map output and the committed samples; xml.etree independently re-parses the committed samples confirming every attribute; a second UTF-8 fixture (id 'op-éñ', verbatim padded '  /Doc_0/Res/a&b.png  ' path kept untrimmed, non-ASCII '/文档_0/资源/图片.png', quote/angle '/x\"y<z>' escaped, mixed DecryptSeedLoc presence) and an empty-root fixture exercise multi-entry/UTF-8/verbatim-attribute/empty-root self-close; reordered/foreign-prefix/padded non-canonical and pretty-whitespace inputs normalize to the same bytes (RoundTripMatches=false and CanonicalSha256==target)."
+    }
+  },
+  "regressionRerunNote": "Composed OfdXml consumers and all existing gm/crypto specialized suites ran together in the full standalone suite (2076/2076) with zero regression. This increment is purely additive and calls no 299/300 code, so per the risk-proportional testing rule the other gm/crypto acceptances were not blanket re-run; no other acceptance was re-run.",
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "0902191cba673cca17950487ce476d673b35d2ea370a61beed75c91c6b371ba6",
+    "note": "General acceptance.py (self-builds) run once against the implementation tree: 23/23 passed (platform Windows-11-10.0.26300-SP0 AMD64, runtime Microsoft.NETCore.App 10.0.14)."
+  },
+  "samples": {
+    "singleSha256": "696c6951c062d6620b58b60a7055633e5aca1d8cef01db0253f25c5264a9a026",
+    "multiSha256": "59ba920cd4c4521ba75eb03972318c17e4298426544ce18c6c279c72f8b2c1be",
+    "katJsonSha256": "3b4ed505478a33be2aa5f8b3ac8cf9643c4c822a46ea6e01115dd2675c945d90",
+    "readmeSha256": "074dceb891501e0d6583b391a917117575e91cfc7eb25af6a2013b0631080526",
+    "note": "single-entries-map.xml (207 bytes) and multi-entries-map.xml (440 bytes) committed under samples/documents/ofd-entries-map/; kat.json and README.md LF-normalized committed blobs. Sample hashes are LF-normalized committed-blob hashes (working-tree CRLF differs for the text-mode-written kat.json/README)."
+  },
+  "handoff": {
+    "passed": true,
+    "verifiedLinks": 837,
+    "requiredTrackedFiles": 118,
+    "moduleStatus": { "Complete": 0, "Partial": 9, "Pending": 5 },
+    "mainSourceStatus": { "Complete": 0, "Partial": 212, "Pending": 358 },
+    "inventory": "OFD-A preflight + SM3/SM4/SM2 primitives and X.509/ASN.1 read/write containers + OFD FEK wrap/unwrap primitive + decryptseed.dat/Encryptions.xml/entriesmap.dat key-description/decryption-entry/mapping-table XML structure layers",
+    "updated": [
+      "HANDOFF.md",
+      "docs/handoff/STATUS.md",
+      "docs/verification/increment-301-completion.json"
+    ]
+  },
+  "limitations": "Only the entriesmap.dat plaintext/ciphertext mapping-table XML structure read/write. NOT the OFD document encryption container orchestration (OFDEncryptor/OFDDecryptor, package integration, content SM4-CBC encryption/decryption, integrity protection, key management), NOT DecryptSeedLoc/Path/EPath path resolution, NOT FEK unwrap (delegated to 298), NOT certificate/key parsing or trust validation, NOT SM2 key exchange, NOT PEM private-key loading, NOT trusted real-document encryption/decryption. Synthetic mapping-table metadata only (fictional paths/IDs, no real keys/certificates).",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0 AMD64",
+    "runtime": "Microsoft.NETCore.App 10.0.14",
+    "sdk": "10.0.403 (isolated artifacts/dotnet-sdk, DOTNET_GENERATE_ASPNET_CERTIFICATE=false)",
+    "python": "3.12 (PYTHONIOENCODING=utf-8, PYTHONUTF8=1)",
+    "openssl": "not used (pure-structure increment; no cryptography)"
+  },
+  "note": "Increment 301 is the fourth crypto-module slice and the mapping-table counterpart to 299 (decryptseed.dat) and 300 (Encryptions.xml): 300 Encryptions.EncryptInfo.EntriesMapLoc references this file by path, and 301 reads/writes the referenced EncryptEntries/EncryptEntry content. Key differences from 300: NO MaxId projection (upstream EncryptEntries has no maxID) and VERBATIM attribute values (never trimmed, faithful to upstream addAttribute without trim). Composes only the unchanged OfdXml; calls no 299/300 code. Two-commit delivery: IMPL a0512e1 (code+tests+samples+scope doc+acceptance script+evidence JSON+NEXT-AI/KNOWN-ISSUES/BACKLOG) then this RECORD commit (HANDOFF/STATUS/completion). All verification green before commit: build 0/0, focused 10/10, full suite 2076/2076, specialized acceptance 41/41, general acceptance 23/23, forced-clean publish pair 27/27 byte-identical; 11 committed blob hashes read back and match."
+}
