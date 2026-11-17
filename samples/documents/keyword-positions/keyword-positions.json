@@ -1,0 +1,40 @@
+{
+  "Kind": "KeywordPositions",
+  "DocumentIndex": 0,
+  "PageCount": 2,
+  "Keywords": [
+    "OFD",
+    "Page 2"
+  ],
+  "MatchCount": 2,
+  "Positions": [
+    {
+      "PageNumber": 1,
+      "Keyword": "OFD",
+      "Box": {
+        "X": 35,
+        "Y": 20.6,
+        "Width": 15,
+        "Height": 5
+      },
+      "ObjectId": "4",
+      "CodeIndex": 0,
+      "Utf16Start": 3,
+      "Utf16Length": 3
+    },
+    {
+      "PageNumber": 2,
+      "Keyword": "Page 2",
+      "Box": {
+        "X": 20,
+        "Y": 20.48,
+        "Width": 24,
+        "Height": 4
+      },
+      "ObjectId": "7",
+      "CodeIndex": 0,
+      "Utf16Start": 0,
+      "Utf16Length": 6
+    }
+  ]
+}
