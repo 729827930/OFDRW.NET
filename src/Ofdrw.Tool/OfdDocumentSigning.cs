@@ -523,6 +523,7 @@ public static class OfdDocumentSigning
         long totalWork = 0;
         var partDigestCache = new Dictionary<(string Part, string Method), byte[]>();
         var results = new List<OfdSignatureValidationItem>(itemsMeta.Count);
+        string? trustStatusOverall = null;
 
         foreach (var (entry, descPart, descBytes, desc, valPart) in itemsMeta)
         {
@@ -586,6 +587,30 @@ public static class OfdDocumentSigning
                 : !itemValid && string.IsNullOrEmpty(cryptoOutcome.Hit) && opts.RequireOfdXmlAndDocRootCoverage && !(coversOfdXml && coversDocRoot) ? "Missing OFD.xml or DocumentRoot reference coverage."
                 : cryptoOutcome.Hit;
 
+            if (opts.Trust is { TrustAnchors.Count: > 0 } trustOpts && cryptoOutcome.SignerCertsDer.Count > 0)
+            {
+                foreach (var certDer in cryptoOutcome.SignerCertsDer)
+                {
+                    var certTrust = OfdCertificateTrust.VerifyChain(certDer, trustOpts);
+                    if (!certTrust.Trusted)
+                    {
+                        itemValid = false;
+                        trustStatusOverall ??= certTrust.Status;
+                        if (string.IsNullOrEmpty(hit)) hit = certTrust.Hit;
+                    }
+                }
+                if (opts.VerifySealSignature && cryptoOutcome.SealCertDer != null)
+                {
+                    var sealTrust = OfdCertificateTrust.VerifyChain(cryptoOutcome.SealCertDer, trustOpts);
+                    if (!sealTrust.Trusted)
+                    {
+                        itemValid = false;
+                        trustStatusOverall ??= sealTrust.Status;
+                        if (string.IsNullOrEmpty(hit)) hit = sealTrust.Hit;
+                    }
+                }
+            }
+
             results.Add(new OfdSignatureValidationItem(
                 entry.Id,
                 entry.Type,
@@ -612,6 +637,9 @@ public static class OfdDocumentSigning
 
         var allValid = results.All(x => x.Valid);
         var maxDepth = depths.Count == 0 ? 0 : depths.Values.Max();
+        var certStatus = (opts.Trust is { TrustAnchors.Count: > 0 })
+            ? (trustStatusOverall ?? (allValid ? "VERIFIED" : "NOT_VERIFIED"))
+            : "NOT_VERIFIED";
         return new OfdDocumentValidateReport(
             IsSigned: true,
             AllValid: allValid,
@@ -619,7 +647,7 @@ public static class OfdDocumentSigning
             SignatureCount: results.Count,
             MaxChainDepth: maxDepth,
             Signatures: Array.AsReadOnly(results.ToArray()),
-            CertificateTrustStatus: "NOT_VERIFIED",
+            CertificateTrustStatus: certStatus,
             Scope: ValidationScope,
             Message: allValid ? "All declared signature references and cryptographic signatures verified." : "One or more signature checks failed.");
     }
@@ -631,7 +659,9 @@ public static class OfdDocumentSigning
         bool SignatureValid,
         bool? SealSignatureValid,
         string? SignerSubject,
-        string Hit);
+        string Hit,
+        IReadOnlyList<byte[]> SignerCertsDer,
+        byte[]? SealCertDer = null);
 
     private static CryptoVerifyOutcome VerifySignedValue(
         OfdSignatureType declaredType,
@@ -642,7 +672,7 @@ public static class OfdDocumentSigning
         bool verifySeal)
     {
         if (signedValueBytes.Length == 0)
-            return new CryptoVerifyOutcome(declaredType == OfdSignatureType.Seal ? "SES" : "GBT35275", false, false, false, null, null, "SignedValue is empty.");
+            return new CryptoVerifyOutcome(declaredType == OfdSignatureType.Seal ? "SES" : "GBT35275", false, false, false, null, null, "SignedValue is empty.", Array.Empty<byte[]>());
 
         if (declaredType == OfdSignatureType.Sign)
         {
@@ -650,7 +680,8 @@ public static class OfdDocumentSigning
             var digestOk = res.ContentMatchesDigest || res.ContentIsBase64Digest;
             var sigOk = res.Info.Result;
             var subject = res.Signers.FirstOrDefault(s => s.CertificateFound)?.CertificateSubject;
-            return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit);
+            var env = SignedDataStructure.Parse(signedValueBytes);
+            return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit, env.SignedData.Certificates);
         }
 
         // Electronic Seal (SES v4 / v5)
@@ -723,7 +754,7 @@ public static class OfdDocumentSigning
             : (verifySeal && sealSigValid == false) ? "SESeal inner signature verification failed."
             : "";
 
-        return new CryptoVerifyOutcome($"SESv{(int)version}", digestMatches, propertyInfoMatches, sigValid, sealSigValid, signerSubject, hit);
+        return new CryptoVerifyOutcome($"SESv{(int)version}", digestMatches, propertyInfoMatches, sigValid, sealSigValid, signerSubject, hit, [signerCertDer], sealCertDer);
     }
 
     private static (byte[] PublicKey, string Subject) ExtractSm2PublicKeyAndSubject(byte[] certDer)
@@ -925,7 +956,8 @@ public sealed record OfdDocumentSignResult(
 
 public sealed record OfdDocumentValidateOptions(
     bool VerifySealSignature = true,
-    bool RequireOfdXmlAndDocRootCoverage = true);
+    bool RequireOfdXmlAndDocRootCoverage = true,
+    OfdTrustVerificationOptions? Trust = null);
 
 public sealed record OfdSignatureValidationItem(
     string Id,

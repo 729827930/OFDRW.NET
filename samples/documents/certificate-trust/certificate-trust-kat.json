@@ -1,0 +1,9 @@
+{
+  "Note": "Deterministic synthetic PKI chain fixtures for Increment 305 (never real keys/certs).",
+  "RootCaPemSha256": "9f0dbaf75ea1881019167dc993ef49699296a21adbad70beab3f81f68d36a655",
+  "IntermediateCaPemSha256": "c2530408b84ad68286a0110cd19d74309e734b1158b3c9f86b221c53e2a3008a",
+  "LeafSignerPemSha256": "a161aa857aa6b0aba354d69e9b10a000bb2c4c050ff1d26487c36a48e54b6676",
+  "CrlPemSha256": "8a9445791c306632af78319b125dc7d0dd826f300b487467e3ef6031127fad86",
+  "SignedTrustedOfdSha256": "45e4cbf64d0b11cce8578968d4b9b41cf2af8a2af5671e4b65905bbf9c6f8a33",
+  "IntegrityTrustedOfdSha256": "6756e88c030f833642da6a96a421b42e7ee49b23bcf1fec604ea75f40b5b44c0"
+}

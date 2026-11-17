@@ -1,0 +1,84 @@
+{
+  "round": 305,
+  "baseCommit": "1d7f345a72236d307b4a28a7d8b612204217ef14",
+  "scope": "Bounded managed PEM loader (PemLoader: CERTIFICATE, X509 CRL, SPKI PUBLIC KEY, PKCS#8 PRIVATE KEY, SEC1 EC PRIVATE KEY), pure managed SM2-with-SM3 X.509 v3 certificate & v2 CRL builder (OfdCertificateTrust.CreateSignedCertificate / CreateSignedCrl / ParseCrl), offline certificate chain verification (VerifyChain: BasicConstraints, pathLenConstraint, KeyUsage, UTCTime/GeneralizedTime validity window, SM2 TBSCertificate/TBSCertList verification supporting both GM/T 0009 default distid and RFC 8998 / OpenSSL empty distid, and offline CRL serial revocation), plus integration into OfdDocumentSigning.Validate (--trust-anchor/--intermediate/--crl/--time) and OfdIntegrityProtection.Verify. Does NOT touch OS certificate stores, encrypted PKCS#8/PKCS#12, online OCSP/AIA/CDP fetch, or non-SM2 certificate chains.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/cert/PEMLoader.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/cert/CertTools.java",
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/cert/PKCGenerate.java"
+    ],
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "files": {
+      "src/Ofdrw.Tool/OfdCertificateTrust.cs": "886d329bcbe39933cd11007e4afe0dad3b4e83497f7b25d782e83cdb92f5609f",
+      "src/Ofdrw.Tool/OfdDocumentSigning.cs": "39cc9037d391f888ec459ac22aa310f7839ab22ebdfa2838fbd5c898266ff3ef",
+      "src/Ofdrw.Tool/OfdIntegrityProtection.cs": "eba51b94533d87aefe1e285d2e4e670e84e9a2aa61f7815ef266a25b05f8f85b",
+      "samples/Ofdrw.Cli/OfdCertCommands.cs": "61fe5491ab88b42ae436bf26d4c86cd81c8230f8a3210cede4f92d37f7726ef1",
+      "samples/Ofdrw.Cli/OfdDocumentSigningCommands.cs": "7979ac3608320f6dd5402b464bd46e65f28cc22b89d2d6bc63ef57e7c44e9d55",
+      "samples/Ofdrw.Cli/OfdIntegrityCommands.cs": "987269590581b6c9762db20d82957f242d29a6effec8a9aaca3912d50c3c00b0",
+      "samples/Ofdrw.Cli/Program.cs": "de48634af20a9479b4a9265edbcddd245b8f714f625877936539076dc233fe59",
+      "tests/Ofdrw.Tests/OfdCertificateTrustTests.cs": "4077d32372bc210b140dc9a1a1bda435d4d02ec28b81ac4ca0c52581a129fa6c",
+      "tests/Ofdrw.Tests/Program.cs": "7d6419ff3e9401a496e3090a1c06ad9172018fb322386b59263ab14434d43960",
+      "scripts/acceptance_certificate_trust.py": "a6a7fe44292e8ee35322868540407facb0c4f50d8f04510b422c2dcc2882430b",
+      "docs/CERTIFICATE-TRUST.md": "c581d63fb56b670aa236a2387dec2049940d67e9f3f4edd696f3a6e731d35ce3"
+    }
+  },
+  "tests": {
+    "classes": [
+      { "path": "tests/Ofdrw.Tests/OfdCertificateTrustTests.cs", "cases": 8, "failures": 0 }
+    ],
+    "fullSuite": {
+      "tests": 2108,
+      "failures": 0,
+      "resultXmlSha256": "7a7430dec0d08c8ca6b7bd4f1939a749a8c45f0f5ac4de0a9b84c38b275e29a3"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27
+  },
+  "certificateTrustAcceptance": {
+    "passed": true,
+    "checks": 29,
+    "reportSha256": "ddd8b585c6c46a7317d61d2248b70280e363348f9ba960312f3771d405cc7819",
+    "script": "scripts/acceptance_certificate_trust.py",
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "cliLoadedOpenSslSec1AndPkcs8Pem": true,
+      "cliVerifiedOpenSslCaLeafChain": true,
+      "opensslVerifiedDotNetRootAndInterCerts": true
+    }
+  },
+  "regressionAcceptances": [
+    "acceptance_ofd_document_signing.py: 39/39 passed",
+    "acceptance_ofd_integrity.py: 27/27 passed",
+    "acceptance_x509_cert.py: passed",
+    "acceptance_sm2.py: passed"
+  ],
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "83c35e6a8c7edaaf7db8293a1e18de3bc0c0fbb6caefd6faa1673b8a845a9321"
+  },
+  "samples": {
+    "rootCaPemSha256": "9f0dbaf75ea1881019167dc993ef49699296a21adbad70beab3f81f68d36a655",
+    "intermediateCaPemSha256": "c2530408b84ad68286a0110cd19d74309e734b1158b3c9f86b221c53e2a3008a",
+    "leafSignerPemSha256": "a161aa857aa6b0aba354d69e9b10a000bb2c4c050ff1d26487c36a48e54b6676",
+    "revokedCrlSha256": "8a9445791c306632af78319b125dc7d0dd826f300b487467e3ef6031127fad86",
+    "signedTrustedOfdSha256": "45e4cbf64d0b11cce8578968d4b9b41cf2af8a2af5671e4b65905bbf9c6f8a33",
+    "integrityTrustedOfdSha256": "6756e88c030f833642da6a96a421b42e7ee49b23bcf1fec604ea75f40b5b44c0",
+    "katJsonSha256": "869231ac6595abf04e0382ec94a26280186f6e3d3a070a3f4e461f95e8558f3b",
+    "readmeSha256": "9a2777836d65703e52ae9761ac7e9ba8794fba1a5430868ca8e7121d1c939a4b"
+  },
+  "limitations": [
+    "No OS certificate store / CAPI / PFX store access; callers explicitly pass trust anchors and intermediates.",
+    "Encrypted PKCS#8 private keys, PKCS#12 containers, online OCSP/AIA/CDP fetches and non-SM2 signature chains remain unsupported.",
+    "When no TrustAnchors are provided, OfdDocumentSigning and OfdIntegrityProtection continue to report CertificateTrustStatus = NOT_VERIFIED.",
+    "Synthetic keys/certificates only; no network access."
+  ]
+}

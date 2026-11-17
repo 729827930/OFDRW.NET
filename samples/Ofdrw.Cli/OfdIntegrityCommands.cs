@@ -12,8 +12,8 @@ internal static class OfdIntegrityCommands
     internal static int Run(string[] args)
     {
         if (args[0] == "protect-ofd-integrity") return Protect(args);
-        if (args[0] == "verify-ofd-integrity" && args.Length == 2) return Verify(args[1]);
-        throw new ArgumentException("protect-ofd-integrity <input.ofd> <out.ofd> <spec.json> [--k=<kHex>] | verify-ofd-integrity <input.ofd>");
+        if (args[0] == "verify-ofd-integrity") return Verify(args);
+        throw new ArgumentException("protect-ofd-integrity <input.ofd> <out.ofd> <spec.json> [--k=<kHex>] | verify-ofd-integrity <input.ofd> [--trust-anchor=...] [--intermediate=...] [--crl=...] [--time=...]");
     }
 
     private static int Protect(string[] args)
@@ -79,12 +79,16 @@ internal static class OfdIntegrityCommands
         return 0;
     }
 
-    private static int Verify(string inputPath)
+    private static int Verify(string[] args)
     {
+        var (positional, trust) = OfdCertCommands.ParseTrustFlags(args.Skip(1));
+        if (positional.Count != 1)
+            throw new ArgumentException("verify-ofd-integrity <input.ofd> [--trust-anchor=...] [--intermediate=...] [--crl=...] [--time=...]");
+        var inputPath = positional[0];
         var inputBytes = ReadBounded(inputPath, "OFD package", MaxPackageBytes);
         using var ms = new MemoryStream(inputBytes, writable: false);
         using var pkg = OfdPackage.Open(ms);
-        var rep = OfdIntegrityProtection.Verify(pkg);
+        var rep = OfdIntegrityProtection.Verify(pkg, trust);
 
         var outObj = new
         {

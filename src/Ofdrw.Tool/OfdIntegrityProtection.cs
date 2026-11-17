@@ -132,6 +132,12 @@ public static class OfdIntegrityProtection
     /// package entry against the signed manifest (detecting unexpected smuggled files, missing declared
     /// files, and duplicate IDs/locations).</summary>
     public static OfdIntegrityVerifyReport Verify(OfdPackage package, OfdIntegrityLimits? limits = null)
+        => Verify(package, null, limits);
+
+    public static OfdIntegrityVerifyReport Verify(
+        OfdPackage package,
+        OfdTrustVerificationOptions? trust,
+        OfdIntegrityLimits? limits = null)
     {
         var l = ResolveLimits(limits);
         ArgumentNullException.ThrowIfNull(package);
@@ -236,6 +242,33 @@ public static class OfdIntegrityProtection
             : (dupIds.Count > 0 || dupLocs.Count > 0) ? "Duplicate IDs or FileLocs in OFDEntries.xml."
             : "";
 
+        var certStatus = "NOT_VERIFIED";
+        if (trust is { TrustAnchors.Count: > 0 })
+        {
+            var env = SignedDataStructure.Parse(signedValueBytes);
+            if (env.SignedData.Certificates.Count == 0)
+            {
+                certStatus = "UNTRUSTED";
+                allValid = false;
+                if (string.IsNullOrEmpty(hit)) hit = "Integrity SignedData contains no embedded certificate.";
+            }
+            else
+            {
+                foreach (var certDer in env.SignedData.Certificates)
+                {
+                    var rep = OfdCertificateTrust.VerifyChain(certDer, trust);
+                    if (!rep.Trusted)
+                    {
+                        certStatus = rep.Status;
+                        allValid = false;
+                        if (string.IsNullOrEmpty(hit)) hit = rep.Hit;
+                        break;
+                    }
+                    certStatus = rep.Status;
+                }
+            }
+        }
+
         return new OfdIntegrityVerifyReport(
             HasIntegrityManifest: true,
             SignatureValid: sigValid,
@@ -253,7 +286,7 @@ public static class OfdIntegrityProtection
             DuplicateLocations: Array.AsReadOnly(dupLocs.Distinct(StringComparer.Ordinal).OrderBy(x => x, StringComparer.Ordinal).ToArray()),
             SignerSubject: signerSubject,
             Hit: hit,
-            CertificateTrustStatus: "NOT_VERIFIED",
+            CertificateTrustStatus: certStatus,
             Scope: VerificationScope);
     }
 

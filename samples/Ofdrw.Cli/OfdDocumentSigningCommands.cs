@@ -204,13 +204,14 @@ internal static class OfdDocumentSigningCommands
     private static int ValidateOfd(string[] args)
     {
         var verifySeal = true;
-        var positional = new List<string>();
+        var filtered = new List<string>();
         foreach (var a in args.Skip(1))
         {
             if (a == "--skip-seal") verifySeal = false;
-            else positional.Add(a);
+            else filtered.Add(a);
         }
-        if (positional.Count is < 1 or > 2) throw new ArgumentException("validate-ofd-signatures <input.ofd> [docIndex] [--skip-seal]");
+        var (positional, trust) = OfdCertCommands.ParseTrustFlags(filtered);
+        if (positional.Count is < 1 or > 2) throw new ArgumentException("validate-ofd-signatures <input.ofd> [docIndex] [--skip-seal] [--trust-anchor=...] [--intermediate=...] [--crl=...] [--time=...]");
 
         var docIndex = 0;
         if (positional.Count == 2 && !int.TryParse(positional[1], out docIndex))
@@ -219,7 +220,7 @@ internal static class OfdDocumentSigningCommands
         var inputBytes = ReadBounded(positional[0], "OFD package", MaxPackageBytes);
         using var ms = new MemoryStream(inputBytes, writable: false);
         using var pkg = OfdPackage.Open(ms);
-        var report = OfdDocumentSigning.Validate(pkg, docIndex, new OfdDocumentValidateOptions(VerifySealSignature: verifySeal));
+        var report = OfdDocumentSigning.Validate(pkg, docIndex, new OfdDocumentValidateOptions(VerifySealSignature: verifySeal, Trust: trust));
 
         var outObj = new
         {

@@ -206,6 +206,7 @@ tests=tests.Concat(OfdEntriesMapTests.Cases).ToArray();
 tests=tests.Concat(OfdDocumentCryptoTests.Cases).ToArray();
 tests=tests.Concat(OfdDocumentSigningTests.Cases).ToArray();
 tests=tests.Concat(OfdIntegrityProtectionTests.Cases).ToArray();
+tests=tests.Concat(OfdCertificateTrustTests.Cases).ToArray();
 tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();
