@@ -18,6 +18,7 @@ internal static class ArchiveNormalizationAndPdfGraphicsTests
         ("Archive normalizer refuses signed OFD packages cleanly", ArchiveRefusesSigned),
         ("PDF->OFD IncludeGraphics translates q/Q/cm/rg/RG/w/m/l/c/re/h/S/f paths & colors into rendered pixels", PdfVectorGraphicsTranslation),
         ("PDF->OFD IncludeImages translates FlateDecode DeviceRGB, DeviceGray and DCTDecode XObjects", PdfFlateAndDctImages),
+        ("PDF->OFD translates SMask RGBA images, Form XObjects and v/y/f* even-odd paths", PdfSMaskFormAndEvenOdd),
         ("PDF->OFD strict defaults and unsupported SMask/8-bit/unmatched-Q refusals remain intact", PdfGraphicsRefusals)
     ];
 
@@ -190,6 +191,37 @@ internal static class ArchiveNormalizationAndPdfGraphicsTests
         // Gray image center: PDF x=140pt (49.39mm -> px 99), y from bottom=100pt -> from top=100pt (35.28mm -> py 70)
         var gIdx = (70 * pw + 99) * 3;
         Yes(Math.Abs(png[gIdx] - 200) < 5 && Math.Abs(png[gIdx + 1] - 200) < 5, $"Expected gray Flate image pixel, got RGB({png[gIdx]},{png[gIdx + 1]},{png[gIdx + 2]})");
+    }
+
+    private static void PdfSMaskFormAndEvenOdd()
+    {
+        // obj 6: 1x1 DeviceRGB green pixel with obj 7 SMask alpha=128 over white -> ~ (128, 255, 128)
+        var obj6 = Encoding.ASCII.GetBytes("<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask 7 0 R /Length 3 >>\nstream\n")
+            .Concat(new byte[] { 0, 255, 0 }).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
+        var obj7 = Encoding.ASCII.GetBytes("<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length 1 >>\nstream\n")
+            .Concat(new byte[] { 128 }).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
+        // obj 8: Form XObject containing v/y curves and f* even-odd path + /ImAlpha Do
+        var formBody = "0 0 1 rg 0 0 m 40 0 l 40 20 20 40 v 10 20 0 0 y f* q 40 0 0 40 100 100 cm /ImAlpha Do Q";
+        var obj8 = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 200 200] /Matrix [1 0 0 1 10 10] /Resources << /XObject << /ImAlpha 6 0 R >> >> /Length {formBody.Length} >>\nstream\n{formBody}\nendstream");
+
+        var pdf = BuildCustomPdf("/Fm1 Do", "/XObject << /Fm1 8 0 R >>", [obj6, obj7, obj8]);
+        var res = PdfOfdConverter.Convert(pdf, Font(), new PdfOfdConversionOptions(IncludeGraphics: true, IncludeImages: true));
+        Yes(res.Pages[0].GraphicsPaths == 1 && res.Pages[0].Images == 1,
+            $"Expected 1 path + 1 image from Form XObject, got paths={res.Pages[0].GraphicsPaths} images={res.Pages[0].Images}");
+
+        using var ms = new MemoryStream();
+        res.Package.Write(ms);
+        using var reader = OfdReader.Open(new MemoryStream(ms.ToArray()));
+        var pageXml = reader.ReadXmlPart(reader.GetPagePath(1)).Root!;
+        Yes(pageXml.Descendants().Any(e => e.Name.LocalName == "PathObject" && (string?)e.Attribute("Rule") == "Even-Odd"),
+            "Expected Even-Odd rule from PDF f* operator.");
+
+        var png = PageRasterizer.RenderAtPixelsPerMillimeter(reader, 1, 2);
+        var (pw, _) = PageRasterizer.SizeAtPixelsPerMillimeter(reader.GetPageBox(1), 2);
+        // Image mapped via Matrix(10,10) + cm(100,100) => x=[110..150]pt, y from bottom=[110..150]pt => center (130pt, 70pt from top) = (45.86mm, 24.69mm) => px (92, 49)
+        var idx = (49 * pw + 92) * 3;
+        Yes(png[idx + 1] > 230 && png[idx] is > 100 and < 155,
+            $"Expected alpha-blended green over white near (92,49), got RGB({png[idx]},{png[idx + 1]},{png[idx + 2]})");
     }
 
     private static void PdfGraphicsRefusals()

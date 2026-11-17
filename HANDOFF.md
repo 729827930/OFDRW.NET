@@ -1,5 +1,7 @@
 # OFDRW.NET 项目交接入口
 
+313补齐PDF→OFD`/SMask`软透明RGBA图像合成、有界Form XObject（`/Subtype /Form`、`/Matrix`、嵌套深度≤8）展开与`v`/`y`/`f*`/`B*`/`b*` `Even-Odd`填充，实测`N1`两独立克隆跨目录发布27/27文件逐字节一致（`DIFF: 0`）并核对关闭`BACKLOG.md`全P0/P2待办（`C7=257`、`C4=259`、`C3=258/308`、`C8=308`、`N1=313`）；全套2137/0、publish 27文件两构建一致、`acceptance_archive_and_pdf_graphics.py` 6项及常规acceptance 23项全过。[范围](docs/ARCHIVE-NORMALIZATION-AND-PDF-GRAPHICS.md) · [证据](docs/verification/increment-313-pdf-smask-form-and-n1.json)
+
 311完成有界归档规范化与PDF→OFD矢量图像扩展：`OfdArchiveNormalizer`/CLI`normalize-archive`（修复`OFD/@DocType=OFD-A`、可选移除`Permissions`与剪除`REFERENCE_CLOSURE`孤立部件、确定性重打包并拒绝已签名包）及`PdfGraphicsExtractor`/`PdfOfdConverter`（显式`--include-graphics`/`--include-images`转换`q`/`Q`/`cm`/`rg`/`RG`/`g`/`G`/`w`/`m`/`l`/`c`/`re`/`h`/`n`/`S`/`s`/`f`/`F`/`B`/`b`与`FlateDecode`/Raw RGB/Gray 及`DCTDecode`图像XObject并保持默认只读严格拒绝）；全套2136/0、publish 27文件两构建一致、`acceptance_archive_and_pdf_graphics.py` 6项及常规acceptance 23项全过。[范围](docs/ARCHIVE-NORMALIZATION-AND-PDF-GRAPHICS.md) · [证据](docs/verification/increment-311-archive-normalization-and-pdf-graphics.json)
 
 310完成签章视觉外观叠加：`SignatureStampOverlay`解析`Signature.xml` `StampAnnot`（`PageRef`/`Boundary`/`Clip`）与`SES v1/v4/v5` `SESeal` `SES_ESPictrueInfo`（PNG/JPEG/BMP/GIF），为PNG/JPEG/BMP/PDF/SVG/HTML导出与CLI增加显式`FlattenSignatures`/`--flatten-signatures`（保持默认已签名拒绝与无图章外观`GBT35275`+`StampAnnot`拒绝）；全套2131/0、publish 27文件两构建一致、`acceptance_signature_visual_overlay.py` 6项及常规acceptance 23项全过。[范围](docs/SIGNATURE-VISUAL-OVERLAY.md) · [证据](docs/verification/increment-310-signature-visual-overlay.json)

@@ -55,7 +55,9 @@ public static class PdfOfdConverter
                 {
                     imgId=img.JpegBytes is not null
                         ? builder.AddEncodedImage(img.JpegBytes,"JPEG")
-                        : builder.AddRgbImage(img.Width,img.Height,img.RgbPixels!);
+                        : img.RgbaPixels is not null
+                            ? builder.AddRgbaImage(img.Width,img.Height,img.RgbaPixels)
+                            : builder.AddRgbImage(img.Width,img.Height,img.RgbPixels!);
                     registeredImages[key]=imgId;
                 }
                 page.AddImage(imgId,img.Boundary);
@@ -65,7 +67,8 @@ public static class PdfOfdConverter
                 page.AddPath(path.Path,path.Boundary,path.Stroke,path.Fill,
                     path.Stroke?path.StrokeColor:null,
                     path.Fill?path.FillColor:null,
-                    new GraphicStyle(LineWidth:path.LineWidthMm));
+                    new GraphicStyle(LineWidth:path.LineWidthMm),
+                    evenOdd:path.EvenOdd);
             }
             var chars=0;
             foreach(var run in runs)

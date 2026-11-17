@@ -9,6 +9,7 @@ internal sealed record ExtractedPdfPath(
     Box Boundary,
     bool Stroke,
     bool Fill,
+    bool EvenOdd,
     RgbColor StrokeColor,
     RgbColor FillColor,
     double LineWidthMm);
@@ -18,6 +19,7 @@ internal sealed record ExtractedPdfImage(
     int Width,
     int Height,
     byte[]? RgbPixels,
+    byte[]? RgbaPixels,
     byte[]? JpegBytes,
     Box Boundary);
 
@@ -25,12 +27,14 @@ internal sealed record PdfGraphicsPageResult(
     IReadOnlyList<ExtractedPdfPath> Paths,
     IReadOnlyList<ExtractedPdfImage> Images);
 
-/// <summary>Bounded extractor for PDF content-stream vector paths (q/Q/cm/rg/RG/g/G/w/m/l/c/re/h/n/S/s/f/F/B/b)
-/// and XObject Image placements (Do for FlateDecode/Identity 8-bit DeviceRGB/DeviceGray and DCTDecode).</summary>
+/// <summary>Bounded extractor for PDF content-stream vector paths (q/Q/cm/rg/RG/g/G/w/m/l/c/v/y/re/h/n/S/s/f/F/f*/B/b/B*/b*),
+/// XObject Image placements (Do for FlateDecode/Identity 8-bit DeviceRGB/DeviceGray with optional SMask, plus DCTDecode),
+/// and bounded Form XObjects (Subtype /Form up to depth 8).</summary>
 internal static class PdfGraphicsExtractor
 {
     private const double PointsToMm = 25.4 / 72d;
     private const int MaxStateDepth = 32;
+    private const int MaxFormDepth = 8;
     private const int MaxPathsPerPage = 10000;
     private const int MaxImagesPerPage = 1024;
     private const long MaxDecodedImagePixelsTotal = 16 * 1024 * 1024;
@@ -43,6 +47,7 @@ internal static class PdfGraphicsExtractor
 
     private enum PathOpKind { Move, Line, Curve, Close }
     private sealed record RawSeg(PathOpKind Kind, double[] Pts);
+    internal sealed record CachedImageAsset(int Width, int Height, byte[]? Rgb, byte[]? Rgba, byte[]? Jpg);
 
     internal static PdfGraphicsPageResult Extract(
         PdfReader reader,
@@ -60,13 +65,42 @@ internal static class PdfGraphicsExtractor
         if (content.Length > limits.MaxContentBytes)
             throw new InvalidDataException("PDF content stream byte limit exceeded.");
         var xobjects = reader.ResourceXObjects(page);
-        var imageCache = new Dictionary<string, (int W, int H, byte[]? Rgb, byte[]? Jpg)>(StringComparer.Ordinal);
+        var imageCache = new Dictionary<string, CachedImageAsset>(StringComparer.Ordinal);
         long totalImagePixels = 0;
 
         var paths = new List<ExtractedPdfPath>();
         var images = new List<ExtractedPdfImage>();
-        var stack = new Stack<GState>();
         var state = new GState(AffineMatrix.Identity, new RgbColor(0, 0, 0), new RgbColor(0, 0, 0), 1.0);
+
+        InterpretStream(
+            reader, content, xobjects, state,
+            pageWidthPt, pageHeightPt, limits,
+            includeGraphics, includeImages,
+            imageCache, ref totalImagePixels, paths, images, formDepth: 0);
+
+        return new PdfGraphicsPageResult(Array.AsReadOnly(paths.ToArray()), Array.AsReadOnly(images.ToArray()));
+    }
+
+    private static void InterpretStream(
+        PdfReader reader,
+        byte[] content,
+        PdfDict? xobjects,
+        GState state,
+        double pageWidthPt,
+        double pageHeightPt,
+        PdfTextLimits limits,
+        bool includeGraphics,
+        bool includeImages,
+        Dictionary<string, CachedImageAsset> imageCache,
+        ref long totalImagePixels,
+        List<ExtractedPdfPath> paths,
+        List<ExtractedPdfImage> images,
+        int formDepth)
+    {
+        if (formDepth > MaxFormDepth)
+            throw new InvalidDataException("PDF Form XObject nesting depth exceeded.");
+
+        var stack = new Stack<GState>();
         var currentPath = new List<RawSeg>();
         var curX = 0d;
         var curY = 0d;
@@ -168,6 +202,21 @@ internal static class PdfGraphicsExtractor
                         curX = numbers[^2]; curY = numbers[^1];
                         currentPath.Add(new RawSeg(PathOpKind.Curve, [numbers[^6], numbers[^5], numbers[^4], numbers[^3], curX, curY]));
                         break;
+                    case "v":
+                        RequireGraphicsEnabled(includeGraphics, op);
+                        RequireNumbers(numbers, 4, "v");
+                        if (!hasCurrent) throw new InvalidDataException("PDF v operator requires current point.");
+                        var vx0 = curX; var vy0 = curY;
+                        curX = numbers[^2]; curY = numbers[^1];
+                        currentPath.Add(new RawSeg(PathOpKind.Curve, [vx0, vy0, numbers[^4], numbers[^3], curX, curY]));
+                        break;
+                    case "y":
+                        RequireGraphicsEnabled(includeGraphics, op);
+                        RequireNumbers(numbers, 4, "y");
+                        if (!hasCurrent) throw new InvalidDataException("PDF y operator requires current point.");
+                        curX = numbers[^2]; curY = numbers[^1];
+                        currentPath.Add(new RawSeg(PathOpKind.Curve, [numbers[^4], numbers[^3], curX, curY, curX, curY]));
+                        break;
                     case "h":
                         RequireGraphicsEnabled(includeGraphics, op);
                         if (hasCurrent)
@@ -195,35 +244,33 @@ internal static class PdfGraphicsExtractor
                     case "s":
                     case "f":
                     case "F":
+                    case "f*":
                     case "B":
                     case "b":
+                    case "B*":
+                    case "b*":
                         RequireGraphicsEnabled(includeGraphics, op);
-                        if (op is "s" or "b" && hasCurrent)
+                        if (op is "s" or "b" or "b*" && hasCurrent)
                             currentPath.Add(new RawSeg(PathOpKind.Close, []));
-                        var stroke = op is "S" or "s" or "B" or "b";
-                        var fill = op is "f" or "F" or "B" or "b";
+                        var stroke = op is "S" or "s" or "B" or "b" or "B*" or "b*";
+                        var fill = op is "f" or "F" or "f*" or "B" or "b" or "B*" or "b*";
+                        var evenOdd = op is "f*" or "B*" or "b*";
                         if (currentPath.Count > 0)
                         {
                             if (paths.Count >= MaxPathsPerPage) throw new InvalidDataException("PDF page path count limit exceeded.");
-                            paths.Add(BuildPath(currentPath, state, pageWidthPt, pageHeightPt, stroke, fill));
+                            paths.Add(BuildPath(currentPath, state, pageWidthPt, pageHeightPt, stroke, fill, evenOdd));
                         }
                         currentPath.Clear();
                         hasCurrent = false;
                         break;
                     case "Do":
-                        if (!includeImages)
-                            throw new NotSupportedException("PDF XObject Do requires IncludeImages=true.");
+                        if (!includeImages && !includeGraphics)
+                            throw new NotSupportedException("PDF XObject Do requires IncludeImages or IncludeGraphics.");
                         if (string.IsNullOrEmpty(lastName))
                             throw new InvalidDataException("PDF Do operator lacks XObject resource name.");
-                        if (images.Count >= MaxImagesPerPage)
-                            throw new InvalidDataException("PDF page image count limit exceeded.");
-                        images.Add(LoadImagePlacement(reader, xobjects, lastName, state.Ctm, pageWidthPt, pageHeightPt, imageCache, ref totalImagePixels));
+                        ExecuteDo(reader, xobjects, lastName, state, pageWidthPt, pageHeightPt, limits,
+                            includeGraphics, includeImages, imageCache, ref totalImagePixels, paths, images, formDepth);
                         break;
-                    case "v":
-                    case "y":
-                    case "f*":
-                    case "B*":
-                    case "b*":
                     case "BI":
                     case "sh":
                     case "W":
@@ -232,7 +279,6 @@ internal static class PdfGraphicsExtractor
                     default:
                         if (!inText && op is not ("Tf" or "Td" or "TD" or "Tm" or "TL" or "T*" or "Tj" or "TJ" or "'" or "\""))
                         {
-                            // Allow basic graphics state hints like j, J, M, d, ri if emitted cleanly? No, keep strict on unknown operators only if non-empty?
                         }
                         break;
                 }
@@ -242,8 +288,69 @@ internal static class PdfGraphicsExtractor
             }
             at++;
         }
+    }
 
-        return new PdfGraphicsPageResult(Array.AsReadOnly(paths.ToArray()), Array.AsReadOnly(images.ToArray()));
+    private static void ExecuteDo(
+        PdfReader reader,
+        PdfDict? xobjects,
+        string name,
+        GState state,
+        double pageWidthPt,
+        double pageHeightPt,
+        PdfTextLimits limits,
+        bool includeGraphics,
+        bool includeImages,
+        Dictionary<string, CachedImageAsset> imageCache,
+        ref long totalImagePixels,
+        List<ExtractedPdfPath> paths,
+        List<ExtractedPdfImage> images,
+        int formDepth)
+    {
+        if (xobjects is null || !xobjects.TryGetValue(name, out var refObj))
+            throw new InvalidDataException($"PDF content references undeclared XObject /{name}.");
+        if (reader.Resolve(refObj) is not PdfStream xStream)
+            throw new InvalidDataException($"PDF XObject /{name} is not a stream.");
+
+        var dict = xStream.Dict;
+        var subtype = dict.TryGetValue("Subtype", out var st) && reader.Resolve(st) is PdfName sn ? sn.Value : null;
+
+        if (subtype == "Form")
+        {
+            var formBytes = reader.DecodeStream(xStream);
+            if (formBytes.Length > limits.MaxContentBytes)
+                throw new InvalidDataException("PDF Form XObject stream byte limit exceeded.");
+            var formState = state;
+            if (dict.TryGetValue("Matrix", out var matObj) && reader.Resolve(matObj) is PdfArray matArr)
+            {
+                if (matArr.Items.Count != 6 || matArr.Items.Any(i => i is not PdfNumber))
+                    throw new InvalidDataException($"PDF Form XObject /{name} Matrix invalid.");
+                var m = new AffineMatrix(
+                    ((PdfNumber)matArr.Items[0]).Value,
+                    ((PdfNumber)matArr.Items[1]).Value,
+                    ((PdfNumber)matArr.Items[2]).Value,
+                    ((PdfNumber)matArr.Items[3]).Value,
+                    ((PdfNumber)matArr.Items[4]).Value,
+                    ((PdfNumber)matArr.Items[5]).Value);
+                formState = formState with { Ctm = Concat(m, state.Ctm) };
+            }
+            var formXObjects = reader.ResourceXObjects(dict) ?? xobjects;
+            InterpretStream(
+                reader, formBytes, formXObjects, formState,
+                pageWidthPt, pageHeightPt, limits,
+                includeGraphics, includeImages,
+                imageCache, ref totalImagePixels, paths, images, formDepth + 1);
+            return;
+        }
+
+        if (subtype != "Image")
+            throw new NotSupportedException($"PDF XObject /{name} Subtype '{subtype}' is unsupported.");
+        if (!includeImages)
+            throw new NotSupportedException("PDF Image XObject Do requires IncludeImages=true.");
+        if (images.Count >= MaxImagesPerPage)
+            throw new InvalidDataException("PDF page image count limit exceeded.");
+
+        var key = refObj is PdfRef r ? $"obj:{r.Number}:{r.Generation}" : $"name:{formDepth}:{name}";
+        images.Add(LoadImagePlacement(reader, key, name, xStream, state.Ctm, pageWidthPt, pageHeightPt, imageCache, ref totalImagePixels));
     }
 
     private static void RequireGraphicsEnabled(bool enabled, string op)
@@ -283,7 +390,8 @@ internal static class PdfGraphicsExtractor
         double pageWidthPt,
         double pageHeightPt,
         bool stroke,
-        bool fill)
+        bool fill,
+        bool evenOdd)
     {
         var mapped = new List<(PathOpKind Kind, double[] Coords)>(segs.Count);
         var minX = double.PositiveInfinity;
@@ -349,33 +457,27 @@ internal static class PdfGraphicsExtractor
             }
         }
 
-        return new ExtractedPdfPath(new PathData(cmds), boundary, stroke, fill, state.StrokeColor, state.FillColor, lineWidthMm);
+        return new ExtractedPdfPath(new PathData(cmds), boundary, stroke, fill, evenOdd, state.StrokeColor, state.FillColor, lineWidthMm);
     }
 
     private static ExtractedPdfImage LoadImagePlacement(
         PdfReader reader,
-        PdfDict? xobjects,
+        string cacheKey,
         string name,
+        PdfStream imgStream,
         AffineMatrix ctm,
         double pageWidthPt,
         double pageHeightPt,
-        Dictionary<string, (int W, int H, byte[]? Rgb, byte[]? Jpg)> cache,
+        Dictionary<string, CachedImageAsset> cache,
         ref long totalPixels)
     {
-        if (!cache.TryGetValue(name, out var asset))
+        if (!cache.TryGetValue(cacheKey, out var asset))
         {
-            if (xobjects is null || !xobjects.TryGetValue(name, out var refObj))
-                throw new InvalidDataException($"PDF content references undeclared XObject /{name}.");
-            if (reader.Resolve(refObj) is not PdfStream imgStream)
-                throw new InvalidDataException($"PDF XObject /{name} is not a stream.");
             var dict = imgStream.Dict;
-            var subtype = dict.TryGetValue("Subtype", out var st) && reader.Resolve(st) is PdfName sn ? sn.Value : null;
-            if (subtype != "Image")
-                throw new NotSupportedException($"PDF XObject /{name} Subtype '{subtype}' is unsupported (only Image XObjects supported).");
-            if (dict.ContainsKey("SMask") || dict.ContainsKey("Mask") ||
+            if (dict.ContainsKey("Mask") ||
                 (dict.TryGetValue("ImageMask", out var im) && im is PdfBool { Value: true }) ||
                 dict.ContainsKey("Decode"))
-                throw new NotSupportedException($"PDF Image XObject /{name} with SMask/Mask/ImageMask/Decode is unsupported.");
+                throw new NotSupportedException($"PDF Image XObject /{name} with Mask/ImageMask/Decode is unsupported.");
 
             if (!dict.TryGetValue("Width", out var wObj) || reader.Resolve(wObj) is not PdfNumber wNum ||
                 !dict.TryGetValue("Height", out var hObj) || reader.Resolve(hObj) is not PdfNumber hNum)
@@ -395,13 +497,32 @@ internal static class PdfGraphicsExtractor
             if (csName is not ("DeviceRGB" or "DeviceGray"))
                 throw new NotSupportedException($"PDF Image XObject /{name} ColorSpace '{csName}' unsupported (DeviceRGB/DeviceGray only).");
 
+            byte[]? alphaPlane = null;
+            if (dict.TryGetValue("SMask", out var smaskObj))
+            {
+                if (reader.Resolve(smaskObj) is not PdfStream smaskStream)
+                    throw new InvalidDataException($"PDF Image XObject /{name} SMask is missing or not a stream.");
+                var sd = smaskStream.Dict;
+                var smW = sd.TryGetValue("Width", out var sw) && reader.Resolve(sw) is PdfNumber swn ? (int)swn.Value : -1;
+                var smH = sd.TryGetValue("Height", out var sh) && reader.Resolve(sh) is PdfNumber shn ? (int)shn.Value : -1;
+                var smBpc = sd.TryGetValue("BitsPerComponent", out var sb) && reader.Resolve(sb) is PdfNumber sbn ? (int)sbn.Value : 8;
+                var smCs = sd.TryGetValue("ColorSpace", out var sc) && reader.Resolve(sc) is PdfName scn ? scn.Value : null;
+                if (smW != w || smH != h || smBpc != 8 || smCs != "DeviceGray")
+                    throw new NotSupportedException($"PDF Image XObject /{name} SMask must be 8-bit DeviceGray matching image dimensions.");
+                alphaPlane = reader.DecodeStream(smaskStream);
+                if (alphaPlane.LongLength != (long)w * h)
+                    throw new InvalidDataException($"PDF Image XObject /{name} SMask stream byte count mismatch.");
+            }
+
             var filter = PdfReader.FilterName(dict);
             if (filter == "DCTDecode")
             {
+                if (alphaPlane is not null)
+                    throw new NotSupportedException($"PDF DCTDecode Image XObject /{name} with SMask is unsupported.");
                 if (imgStream.Data.Length < 2 || imgStream.Data[0] != 0xFF || imgStream.Data[1] != 0xD8)
                     throw new InvalidDataException($"PDF DCTDecode Image XObject /{name} lacks JPEG header.");
                 totalPixels += (long)w * h;
-                asset = (w, h, null, imgStream.Data);
+                asset = new CachedImageAsset(w, h, null, null, imgStream.Data);
             }
             else if (filter is null or "Identity" or "FlateDecode")
             {
@@ -410,30 +531,56 @@ internal static class PdfGraphicsExtractor
                 var expectedBytes = checked((long)w * h * channels);
                 if (raw.LongLength != expectedBytes)
                     throw new InvalidDataException($"PDF Image XObject /{name} stream length {raw.LongLength} != expected {expectedBytes}.");
-                byte[] rgb;
-                if (channels == 3)
+
+                if (alphaPlane is not null)
                 {
-                    rgb = raw;
+                    var rgba = new byte[w * h * 4];
+                    if (channels == 3)
+                    {
+                        for (var i = 0; i < w * h; i++)
+                        {
+                            rgba[i * 4] = raw[i * 3];
+                            rgba[i * 4 + 1] = raw[i * 3 + 1];
+                            rgba[i * 4 + 2] = raw[i * 3 + 2];
+                            rgba[i * 4 + 3] = alphaPlane[i];
+                        }
+                    }
+                    else
+                    {
+                        for (var i = 0; i < w * h; i++)
+                        {
+                            var g = raw[i];
+                            rgba[i * 4] = g;
+                            rgba[i * 4 + 1] = g;
+                            rgba[i * 4 + 2] = g;
+                            rgba[i * 4 + 3] = alphaPlane[i];
+                        }
+                    }
+                    totalPixels += (long)w * h;
+                    asset = new CachedImageAsset(w, h, null, rgba, null);
                 }
                 else
                 {
-                    rgb = new byte[w * h * 3];
-                    for (var i = 0; i < w * h; i++)
+                    byte[] rgb;
+                    if (channels == 3) rgb = raw;
+                    else
                     {
-                        var g = raw[i];
-                        rgb[i * 3] = g;
-                        rgb[i * 3 + 1] = g;
-                        rgb[i * 3 + 2] = g;
+                        rgb = new byte[w * h * 3];
+                        for (var i = 0; i < w * h; i++)
+                        {
+                            var g = raw[i];
+                            rgb[i * 3] = g; rgb[i * 3 + 1] = g; rgb[i * 3 + 2] = g;
+                        }
                     }
+                    totalPixels += (long)w * h;
+                    asset = new CachedImageAsset(w, h, rgb, null, null);
                 }
-                totalPixels += (long)w * h;
-                asset = (w, h, rgb, null);
             }
             else
             {
                 throw new NotSupportedException($"PDF Image XObject /{name} filter '{filter}' unsupported.");
             }
-            cache[name] = asset;
+            cache[cacheKey] = asset;
         }
 
         if (Math.Abs(ctm.B) > 1e-6 || Math.Abs(ctm.C) > 1e-6 || ctm.A <= 0 || ctm.D <= 0)
@@ -449,6 +596,6 @@ internal static class PdfGraphicsExtractor
             throw new InvalidDataException($"PDF Image XObject /{name} placement out of page bounds.");
         var box = new Box(minX, minY, bw, bh);
         box.Validate();
-        return new ExtractedPdfImage(name, asset.W, asset.H, asset.Rgb, asset.Jpg, box);
+        return new ExtractedPdfImage(cacheKey, asset.Width, asset.Height, asset.Rgb, asset.Rgba, asset.Jpg, box);
     }
 }

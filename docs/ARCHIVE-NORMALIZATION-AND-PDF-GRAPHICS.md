@@ -11,6 +11,6 @@
   - Refuses signed OFDs (modifying package parts invalidates signatures) and refuses overwriting existing targets by default.
 - Supported PDF→OFD graphics/image expansion (`PdfOfdConversionOptions` / `--include-graphics`, `--include-images`):
   - Preserves strict default refusal when `IncludeGraphics` / `IncludeImages` are `false`.
-  - Translates PDF content-stream graphics state (`q`, `Q`, `cm`, `rg`, `RG`, `g`, `G`, `w`) and path ops (`m`, `l`, `c`, `re`, `h`, `n`, `S`, `s`, `f`, `F`, `B`, `b`) into OFD `PathObject` shapes with millimeter boxes and stroke/fill RGB colors.
-  - Translates `Do` XObject `/Subtype /Image` (`FlateDecode`/uncompressed 8-bit `DeviceRGB` and `DeviceGray`, plus `DCTDecode` JPEG) with axis-aligned positive CTM placement into OFD embedded resources and `ImageObject` placements.
-  - Refuses `SMask`, `Mask`, `ImageMask`, unsupported color spaces/filters/rotations, and nested/unmatched state stacks atomically.
+  - Translates PDF content-stream graphics state (`q`, `Q`, `cm`, `rg`, `RG`, `g`, `G`, `w`), path ops (`m`, `l`, `c`, `v`, `y`, `re`, `h`, `n`, `S`, `s`, `f`, `F`, `f*`, `B`, `b`, `B*`, `b*`) including `EvenOdd` rule into OFD `PathObject` shapes with millimeter boxes and stroke/fill RGB colors.
+  - Translates bounded Form XObjects (`/Subtype /Form` with `/Matrix` & scoped `/Resources`, depth <= 8) and `Do` Image XObjects (`FlateDecode`/uncompressed 8-bit `DeviceRGB` and `DeviceGray` with optional 8-bit `DeviceGray` `/SMask` soft alpha compositing into RGBA PNG, plus `DCTDecode` JPEG) with axis-aligned positive CTM placement into OFD embedded resources and `ImageObject` placements.
+  - Refuses `Mask`, `ImageMask`, `Decode`, `DCTDecode`+`SMask`, unsupported color spaces/filters/rotations, and nested/unmatched state stacks atomically.
