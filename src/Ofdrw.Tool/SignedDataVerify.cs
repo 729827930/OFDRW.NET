@@ -162,7 +162,7 @@ public static class SignedDataVerifier
         catch (FormatException) { return false; }
     }
 
-    private static bool TryParseSignature(byte[] der, out byte[] raw)
+    internal static bool TryParseSignature(byte[] der, out byte[] raw)
     {
         raw = [];
         DerNode root;

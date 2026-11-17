@@ -1,0 +1,89 @@
+{
+  "round": 303,
+  "baseCommit": "e773f80310ce841a17fb43a4000e06c2aef68556",
+  "scope": "OFD document signing and cryptographic validation container orchestration (Ofdrw.Tool.OfdDocumentSigning), mirroring upstream ofdrw-sign OFDSigner / OFDValidator / GBT35275DSContainer / SESV4Container / SESV5Container / GBT35275ValidateContainer / SESV4ValidateContainer / SESV5ValidateContainer per GM/T 0099-2020 §7.2, GB/T 35275-2017, GB/T 38540-2020 and GM/T 0031-2025. Composes Sm3ReferenceDigest, Sm2Signature, SignedDataSigner, SignedDataVerifier, SesStructure, SesStructureBuilder (internal SealInfo/Tbs helpers exposed), SignedDataVerify (internal TryParseSignature exposed), X509Structure, OfdSignatureIndex, OfdSignatureDescription, and OfdPackage / OfdPackageBuilder. Supports CreateSignedSealV4/V5, Sign (GBT35275 SignedData and SES v4/v5 electronic seals with StampAnnots, Relative chain linking, multi-DocBody isolation, deterministic fixed-k KATs) and Validate (Relative chain topology, SM3/SHA-256 reference digests covering OFD.xml and Document.xml, cryptographic SignedValue and inner SESeal verification with optional VerifySealSignature / --skip-seal). CertificateTrustStatus is always NOT_VERIFIED; no X.509 chain/trust/CRL/OCSP/validity check, no PEM/PKCS#12 file loading, no SES v1 write path, no encryption integrity protection container (GMProtectSigner/OFDIntegrity), no visual signature rendering to PNG/PDF. Synthetic keys/certificates/OFD fixtures only; no network access.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/OFDSigner.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/verify/OFDValidator.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/signContainer/GBT35275DSContainer.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/signContainer/SESV4Container.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/signContainer/SESV5Container.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/verify/container/GBT35275ValidateContainer.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/verify/container/SESV4ValidateContainer.java",
+      "ofdrw-sign/src/main/java/org/ofdrw/sign/verify/container/SESV5ValidateContainer.java"
+    ],
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "files": {
+      "src/Ofdrw.Tool/OfdDocumentSigning.cs": "01d2c106a67b517c4847d10469698c5034a2932a56d12e9c685ad1d54fc43e81",
+      "src/Ofdrw.Tool/SesStructureBuilder.cs": "2755908c668a7e903851b8a3b32f4bbe8124f7a897e3c183dd4ba9b22cdbac94",
+      "src/Ofdrw.Tool/SignedDataVerify.cs": "cc28255268fb54e8ba9ab0b0940d493420063ff79797358a7a13234aefc2910d",
+      "samples/Ofdrw.Cli/OfdDocumentSigningCommands.cs": "a0962c8a83b6e021b458421dff1076e72199b6b1e79d0182e4a186e423e1ae85",
+      "samples/Ofdrw.Cli/Program.cs": "57b49e45ceef1c91072f98bee56fc8281aedffec940aeccbefd53f9c01c168bc",
+      "tests/Ofdrw.Tests/OfdDocumentSigningTests.cs": "d41c33f247f4c3242acb6a6f762024fa695a5ef953957a61d614b2c7766ea6c5",
+      "tests/Ofdrw.Tests/Program.cs": "2d5caa91d5ce91e460f6f61317f77c3dd9dd57a3c9261fb568c1be6cc1214dd5",
+      "scripts/acceptance_ofd_document_signing.py": "5d73cf28692af28c5f80e4b3bce0487c0e7756fcf9c061a3ed603e42c113dad5",
+      "docs/OFD-DOCUMENT-SIGNING.md": "4bc8e9afb1962278d75bff9003361f71a67429c2892241422868bf2450009110"
+    }
+  },
+  "tests": {
+    "classes": [
+      { "path": "tests/Ofdrw.Tests/OfdDocumentSigningTests.cs", "cases": 8, "failures": 0 }
+    ],
+    "fullSuite": {
+      "tests": 2092,
+      "failures": 0,
+      "resultXmlSha256": "b7325c0e8d68b80b2e9f4b37b5d709f9bbee7a71a0ed7fcfcbecbd975279c013"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27
+  },
+  "documentSigningAcceptance": {
+    "passed": true,
+    "checks": 39,
+    "reportSha256": "73f3d38a4c563b694c7bf7ed0c67e375730f15ebb88aea3bc6da798def5c7c52",
+    "script": "scripts/acceptance_ofd_document_signing.py",
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "opensslSelfSignedCertAccepted": true,
+      "opensslVerifiedDotNetSesV4Signature": true,
+      "opensslVerifiedDotNetGbt35275Signature": true
+    }
+  },
+  "regressionAcceptances": [
+    "acceptance_signed_data_sign.py: 72/72 passed",
+    "acceptance_signed_data_verify.py: 61/61 passed",
+    "acceptance_ses_write.py: 164/164 passed",
+    "acceptance_signature_diagnostics.py: passed",
+    "acceptance_signature_digest_chains.py: passed"
+  ],
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "79765d2adec547dd2ca8cb96cfb717b7790fa4fb8749d821b083a30ef7c4a855"
+  },
+  "samples": {
+    "sourceOfdSha256": "7717901503aebaeb6b893453c208d7b3b7437892ce8ae1e62af8892445e7f90f",
+    "sealV4DerSha256": "866e0c1ba220dfb83e0dafb14ce3531caeb29f2b4b04236d56c67de6333dae95",
+    "sealV5DerSha256": "c5d95364504d55039f64cdd85e1c233142bd4302064313f2b2818df087390a65",
+    "signedGbt35275OfdSha256": "979c9b3f18e7960f5dcaa484a051f6960aa197809957b81ff878dc79e269e013",
+    "signedSesV4OfdSha256": "a99c9d7813c7c7141bc6a1d4eb109446ef8bd2deedca0e42b2a8a9b3dcb78a54",
+    "signedChainedMixedOfdSha256": "63c0a60a95e75492d105a984b903cabd13299b0beea6ac36b01acf5e8c6d54d3",
+    "katJsonSha256": "ba15cbed0a4a16874a0e340f5d473943cecc389e4c108d63153313861c53d1f2",
+    "readmeSha256": "0402313f90553c8f41ef42766453b01c4badf98dc2ed9fa4263469d6dc244882"
+  },
+  "limitations": [
+    "No X.509 certificate-chain, trust-anchor, CRL, OCSP or validity-time checks; CertificateTrustStatus is always NOT_VERIFIED.",
+    "No PEM / PKCS#12 file loading; callers provide synthetic scalars and DER certificates.",
+    "No SES v1 seal/signature writing (v1 read model omits original CertInfoList) and no encryption integrity signature container (GMProtectSigner / OFDIntegrity).",
+    "No visual signature stamp appearance rendering into PNG/PDF output.",
+    "Synthetic keys/certificates/OFD fixtures only; no real keys, real documents or network access."
+  ]
+}

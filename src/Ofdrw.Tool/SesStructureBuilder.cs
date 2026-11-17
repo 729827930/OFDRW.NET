@@ -89,7 +89,7 @@ public static class SesStructureBuilder
         return DerWriter.Sequence(children.ToArray());
     }
 
-    private static byte[] SealInfoV4(SesV4SealInfo info, SesBuilderLimits l)
+    internal static byte[] SealInfoV4(SesV4SealInfo info, SesBuilderLimits l)
     {
         var p = info.Property;
         var children = new List<byte[]>
@@ -103,7 +103,7 @@ public static class SesStructureBuilder
         return DerWriter.Sequence(children.ToArray());
     }
 
-    private static byte[] SealInfoV5(SesV5SealInfo info, SesBuilderLimits l)
+    internal static byte[] SealInfoV5(SesV5SealInfo info, SesBuilderLimits l)
     {
         var p = info.Property;
         var children = new List<byte[]>
@@ -117,7 +117,7 @@ public static class SesStructureBuilder
         return DerWriter.Sequence(children.ToArray());
     }
 
-    private static byte[] TbsV4(SesV4TbsSign tbs, SesBuilderLimits l)
+    internal static byte[] TbsV4(SesV4TbsSign tbs, SesBuilderLimits l)
     {
         if (tbs.Version != 4) throw new InvalidDataException($"SES v4 build requires TBS_Sign version 4; declared {tbs.Version}.");
         var children = new List<byte[]>
@@ -132,7 +132,7 @@ public static class SesStructureBuilder
         return DerWriter.Sequence(children.ToArray());
     }
 
-    private static byte[] TbsV5(SesV5TbsSign tbs, SesBuilderLimits l)
+    internal static byte[] TbsV5(SesV5TbsSign tbs, SesBuilderLimits l)
     {
         if (tbs.Version != 5) throw new InvalidDataException($"SES v5 build requires TBS_Sign version 5; declared {tbs.Version}.");
         var children = new List<byte[]>
