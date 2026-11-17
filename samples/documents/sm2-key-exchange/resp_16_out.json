@@ -1,0 +1,10 @@
+{
+  "role": "responder",
+  "keyBytes": 16,
+  "sharedKeyHex": "7f9108f38ee34b9de681b2ce04370963",
+  "sharedPointUHex": "04250278f767cdcbc4a45765d4513c3d983b8416331399855d19af160d72d2769f47ad764fa9f1a004d5cb62d581c75dbe33015ef6cb753bbff637825db4c3e890",
+  "zaHex": "9c23e8cf3087fab1eb4d0f5a87595887a9eb46fad70b3099a9e017e74fe15469",
+  "zbHex": "798783f723d84d5beb82c1cac19ada767d31467da33ecba23094399a1eaaffc2",
+  "confirmationS1OrSbHex": "6cd5327745f5c88503aa5c4d94f13014d635eb9a52ecc28449714245d8955dcd",
+  "confirmationS2OrSaHex": "48c6c6b747218da10001977ef31df9c9a8ca76d7202a7151bd58efc996325386"
+}

@@ -1,0 +1,50 @@
+{
+  "round": 306,
+  "baseCommit": "1c13addf3021cb9b5cff9572a4f0e57d241a0d26",
+  "scope": "Bounded managed GB/T 32918.3-2016 SM2 key exchange (Sm2KeyExchange.ComputeSharedSecret, VerifyConfirmation, KdfSm3, HmacSm3) supporting Initiator A and Responder B with key confirmation tags (S1/SB, S2/SA), UTF-8/default/empty UserID modes, and CLI commands sm2-kx-kat, sm2-kx, and hmac-sm3. Synthetic caller-supplied keys/ephemerals only; no network or OS keystore access.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-gm/src/main/java/org/ofdrw/gm/sm2/SM2KeyExchangeUtil.java"
+    ],
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "files": {
+      "src/Ofdrw.Tool/Sm2KeyExchange.cs": "f239b45b5cc7031915f8cb9153e4eaf5abfe8b445c6e325fca3bf96c0b55f6c7",
+      "samples/Ofdrw.Cli/Sm2KeyExchangeCommands.cs": "12c3a107bc95003525ad94c2edb67a20ff72f7a42644bc8696b44fcb220fd28c",
+      "samples/Ofdrw.Cli/Program.cs": "504ec34668112023ba2f7efcf7f3fa3cd099df17fb0b3eed91e7a21092786081",
+      "tests/Ofdrw.Tests/Sm2KeyExchangeTests.cs": "f6088aa422dac6828419b77adaebda02cc6b9076f21d7e04bec9220c0f3f5f61",
+      "tests/Ofdrw.Tests/Program.cs": "db4b53e4c1f5b280c6bb4206ff3c2a16e4c6f2e178aca279e0f95c6d64a76000",
+      "scripts/acceptance_sm2_key_exchange.py": "efbf0f9075cacd9949953fd3e2ccf8f20681a32cb7ff4a5197b8a82caeda1cd7",
+      "docs/SM2-KEY-EXCHANGE.md": "b4f57b6c1d7353da9c9472bb6a907a62805b244cbc7bb79842129409684d3d0c"
+    }
+  },
+  "tests": {
+    "classes": [
+      { "path": "tests/Ofdrw.Tests/Sm2KeyExchangeTests.cs", "cases": 6, "failures": 0 }
+    ],
+    "fullSuite": {
+      "tests": 2114,
+      "failures": 0,
+      "resultXmlSha256": "a547f33a4f3c486dd11d36261c8280c941367ebff1ce8171639bd74decc2c03b"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27
+  },
+  "sm2KeyExchangeAcceptance": {
+    "passed": true,
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "katSharedKeyHex": "72ca4bdf49960c01a37ce689d92e0887",
+    "exchangesVerified": 3,
+    "negativeProbes": 6
+  },
+  "regressions": [
+    { "script": "scripts/acceptance_sm2.py", "passed": true },
+    { "script": "scripts/acceptance_certificate_trust.py", "passed": true, "checks": 29 },
+    { "script": "scripts/acceptance.py", "passed": true, "acceptanceJsonSha256": "3e3096bfa97079b875820507694f8a59b07e7d75fd9c000ecad3f1b89ad339e9" }
+  ]
+}

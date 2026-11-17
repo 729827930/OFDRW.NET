@@ -1,0 +1,8 @@
+{
+  "role": "initiator",
+  "ownStaticPrivateKeyHex": "6436bd4f43d1c3ca897d0c496e2d9a8bf5cbdfda759a7788448cdff79e8de4df",
+  "peerStaticPublicKeyHex": "046f480f495868124db1226675c5dde81914192ce9af5aaab4c4f67b1db0ff25fae8b8a74e6c8b18574a06d2dfaca1816d45bcfc176035ec1ae457a7a89a6ae16e",
+  "ownEphemeralPrivateKeyHex": "07ecc817539dc5377779bf2edea1a999b541b1b9277ce1c7e33749d5a0d649d9",
+  "peerEphemeralPublicKeyHex": "0472794042e899247cc5e2e14b6b3d2cb6bd4d55f41901855238c0ea5f7809baa3b9ecbe5af345e105372c9f7c67bbf1465b9478f1b0cb9f30322508aaf3e0b7ed",
+  "keyBytes": 16
+}
