@@ -209,6 +209,7 @@ tests=tests.Concat(OfdIntegrityProtectionTests.Cases).ToArray();
 tests=tests.Concat(OfdCertificateTrustTests.Cases).ToArray();
 tests=tests.Concat(Sm2KeyExchangeTests.Cases).ToArray();
 tests=tests.Concat(SesV1AndPkcs12Tests.Cases).ToArray();
+tests=tests.Concat(SplitRowSpanAndVersionsTests.Cases).ToArray();
 tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();

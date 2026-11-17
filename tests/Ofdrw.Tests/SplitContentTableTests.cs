@@ -59,8 +59,8 @@ internal static class SplitContentTableTests
     }
     static void Failures()
     {
-        foreach(var cell in new[]{new FlowTableCell("x",MinimumHeight:1),new FlowTableCell(""){ColumnSpan=2,Image=new(Asset(),80,2)},new FlowTableCell(""){ColumnSpan=2,Content=[new(Image:new(Asset(),8,43))]},new FlowTableCell(""){ColumnSpan=2,Content=[new(Text:"x",After:50)]},new FlowTableCell(""){ColumnSpan=2,Content=[new(Text:"A\u0301")]}})Refuse(()=>Build(Flow(),[[cell]],false));
-        var f=Flow(new(MaxBlocks:1));Refuse(()=>Build(f,[[new("x"){RowSpan=2},new("y")],[new("z")]],false));f.AddParagraph("中文",new(1));Yes(f.Build().PageCount==1);
+        foreach(var cell in new[]{new FlowTableCell(""){ColumnSpan=2,Image=new(Asset(),80,2)},new FlowTableCell(""){ColumnSpan=2,Content=[new(Image:new(Asset(),8,43))]},new FlowTableCell(""){ColumnSpan=2,Content=[new(Text:"x",After:50)]},new FlowTableCell(""){ColumnSpan=2,Content=[new(Text:"A\u0301")]}})Refuse(()=>Build(Flow(),[[cell]],false));
+        var f=Flow(new(MaxBlocks:1));Refuse(()=>Build(f,[[new("x"){RowSpan=2},new("y")],[new("z")]],true));f.AddParagraph("中文",new(1));Yes(f.Build().PageCount==1);
         using var target=new MemoryStream();target.Write("sentinel"u8);Refuse(()=>Flow().AddStyledTable([[new(""){Content=[new(Image:new(Asset(),8,100))]}]],[1],new(1),1,false,TableRowFlow.SplitOversizedContent).Write(target));Yes(target.ToArray().SequenceEqual("sentinel"u8.ToArray()));
     }
     static void Documents()

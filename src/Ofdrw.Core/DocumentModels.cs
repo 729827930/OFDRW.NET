@@ -40,11 +40,14 @@ public sealed partial record DocumentInfo(string DocId, string? Title = null, st
     }
 }
 
-public sealed record DocumentBody(DocumentInfo Info, string DocumentRoot, string? Signatures = null);
+public sealed record OfdDocumentVersion(string Id, int Index, string BaseLocation, bool? Current = null);
+
+public sealed record DocumentBody(DocumentInfo Info, string DocumentRoot, string? Signatures = null, IReadOnlyList<OfdDocumentVersion>? Versions = null);
 
 /// <summary>OFD.xml document entries; version/doc type are read from the document, not hard-coded on read.</summary>
 public sealed class OfdRoot
 {
+    public const int MaxVersionsPerDocument = 256;
     public string Version { get; }
     public string DocType { get; }
     public IReadOnlyList<DocumentBody> Documents { get; }
@@ -55,7 +58,39 @@ public sealed class OfdRoot
         DocType = ValidateDocType(docType);
         Documents = Array.AsReadOnly(documents.ToArray());
         if (Documents.Count == 0) throw new InvalidDataException("OFD requires a DocBody.");
-        foreach (var document in Documents) ArgumentException.ThrowIfNullOrWhiteSpace(document.DocumentRoot);
+        foreach (var document in Documents)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(document.DocumentRoot);
+            if (document.Versions is { } versions)
+                ValidateVersionsList(versions);
+        }
+    }
+
+    private static void ValidateVersionsList(IReadOnlyList<OfdDocumentVersion> versions)
+    {
+        if (versions.Count > MaxVersionsPerDocument)
+            throw new InvalidDataException($"OFD DocBody/Versions count exceeds limit ({MaxVersionsPerDocument}).");
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        var indices = new HashSet<int>();
+        foreach (var v in versions)
+        {
+            ArgumentNullException.ThrowIfNull(v);
+            ArgumentException.ThrowIfNullOrWhiteSpace(v.Id);
+            if (v.Id.Length > 256) throw new ArgumentException("Version ID exceeds 256 characters.", nameof(versions));
+            if (v.Index < 0) throw new ArgumentOutOfRangeException(nameof(versions), "Version Index must be non-negative.");
+            ArgumentException.ThrowIfNullOrWhiteSpace(v.BaseLocation);
+            ValidateVersionBaseLoc(v.BaseLocation);
+            if (!ids.Add(v.Id)) throw new InvalidDataException($"Duplicate Version ID '{v.Id}'.");
+            if (!indices.Add(v.Index)) throw new InvalidDataException($"Duplicate Version Index {v.Index}.");
+        }
+    }
+
+    private static void ValidateVersionBaseLoc(string path)
+    {
+        if (path.Length > 1024 || path.Contains('\\') || path.Contains("://", StringComparison.Ordinal) || path.IndexOf('\0') >= 0)
+            throw new InvalidDataException($"Invalid Version BaseLoc '{path}'.");
+        foreach (var seg in path.TrimStart('/').Split('/'))
+            if (seg is "" or "." or "..") throw new InvalidDataException($"Unsafe path segment in Version BaseLoc '{path}'.");
     }
 
     private static string ValidateVersion(string? version)
@@ -75,7 +110,18 @@ public sealed class OfdRoot
 
     public XDocument ToXml() => OfdXml.Document(OfdXml.Element("OFD",
         new XAttribute("Version", Version), new XAttribute("DocType", DocType),
-        Documents.Select(d => OfdXml.Element("DocBody", d.Info.ToElement(), OfdXml.Element("DocRoot", d.DocumentRoot),
+        Documents.Select(d => OfdXml.Element("DocBody",
+            d.Info.ToElement(),
+            OfdXml.Element("DocRoot", d.DocumentRoot),
+            d.Versions is { Count: > 0 } ? OfdXml.Element("Versions", d.Versions.Select(v =>
+            {
+                var el = OfdXml.Element("Version",
+                    new XAttribute("ID", v.Id),
+                    new XAttribute("Index", v.Index.ToString(CultureInfo.InvariantCulture)),
+                    new XAttribute("BaseLoc", v.BaseLocation));
+                if (v.Current is { } cur) el.SetAttributeValue("Current", cur ? "true" : "false");
+                return el;
+            })) : null,
             d.Signatures is null ? null : OfdXml.Element("Signatures", d.Signatures)))));
 
     public static OfdRoot Parse(XDocument xml, OfdParsingOptions? options = null)
@@ -84,7 +130,51 @@ public sealed class OfdRoot
         var e = OfdXml.RequireRoot(options.NormalizeNamespaces(xml), "OFD");
         return new OfdRoot(e.Elements(OfdXml.Namespace + "DocBody").Select(d => new DocumentBody(
             DocumentInfo.Parse(d.RequireElement("DocInfo"), options), d.RequiredText("DocRoot"),
-            (string?)d.Element(OfdXml.Namespace + "Signatures"))), e.RequireAttribute("Version"), e.RequireAttribute("DocType"));
+            (string?)d.Element(OfdXml.Namespace + "Signatures"),
+            ParseVersions(d))), e.RequireAttribute("Version"), e.RequireAttribute("DocType"));
+    }
+
+    private static IReadOnlyList<OfdDocumentVersion>? ParseVersions(XElement docBody)
+    {
+        var containers = docBody.Elements(OfdXml.Namespace + "Versions").Take(2).ToArray();
+        if (containers.Length == 0) return null;
+        if (containers.Length > 1) throw new InvalidDataException("DocBody contains multiple Versions elements.");
+        var container = containers[0];
+        if (container.Attributes().Any(a => !a.IsNamespaceDeclaration)
+            || container.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value)))
+            throw new InvalidDataException("Unexpected attributes or text in DocBody/Versions.");
+        var items = new List<OfdDocumentVersion>();
+        foreach (var child in container.Elements())
+        {
+            if (child.Name != OfdXml.Namespace + "Version")
+                throw new InvalidDataException($"Unexpected element '{child.Name.LocalName}' inside DocBody/Versions.");
+            if (items.Count >= MaxVersionsPerDocument)
+                throw new InvalidDataException($"OFD DocBody/Versions count exceeds limit ({MaxVersionsPerDocument}).");
+            if (child.HasElements || child.Nodes().OfType<XText>().Any(t => !string.IsNullOrWhiteSpace(t.Value)))
+                throw new InvalidDataException("DocBody/Versions/Version cannot contain child elements or text.");
+            foreach (var attr in child.Attributes())
+                if (!attr.IsNamespaceDeclaration && attr.Name.LocalName is not ("ID" or "Index" or "BaseLoc" or "Current"))
+                    throw new InvalidDataException($"Unexpected attribute '{attr.Name.LocalName}' on DocBody/Versions/Version.");
+            var id = child.RequireAttribute("ID");
+            var idxRaw = child.RequireAttribute("Index");
+            if (!int.TryParse(idxRaw, NumberStyles.None, CultureInfo.InvariantCulture, out var idx))
+                throw new InvalidDataException($"Invalid Version Index '{idxRaw}'.");
+            var baseLoc = child.RequireAttribute("BaseLoc");
+            bool? cur = null;
+            if (child.Attribute("Current") is { } curAttr)
+            {
+                cur = curAttr.Value.Trim() switch
+                {
+                    "true" or "1" => true,
+                    "false" or "0" => false,
+                    _ => throw new InvalidDataException($"Invalid Version Current boolean '{curAttr.Value}'.")
+                };
+            }
+            items.Add(new OfdDocumentVersion(id, idx, baseLoc, cur));
+        }
+        if (items.Count == 0) throw new InvalidDataException("DocBody/Versions must contain at least one Version element.");
+        ValidateVersionsList(items);
+        return Array.AsReadOnly(items.ToArray());
     }
 }
 

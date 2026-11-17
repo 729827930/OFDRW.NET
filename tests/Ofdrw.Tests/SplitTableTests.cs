@@ -55,7 +55,7 @@ internal static class SplitTableTests
         Yes(Flow().AddStyledTable(small,[1,2],new(1,4),0).Build().PageCount==1);
         Refuse(()=>Flow().AddStyledTable(Rows(),[1,2],new(1,4),1,true).Build());
         var f=Flow(limits:new(MaxBlocks:1));Refuse(()=>f.AddStyledTable([[new("x"){RowSpan=2},new("y")],[new("z")]], [1,2],new(1),1.5,true,TableRowFlow.SplitOversizedText));f.AddParagraph("中文",new(1));Yes(f.Build().PageCount==1);
-        foreach(var cell in new[]{new FlowTableCell("x",MinimumHeight:1),new FlowTableCell(""){Content=[new(Text:"x")]},new FlowTableCell(""){Image=new(new(Ofdrw.Writer.PngEncoder.EncodeRgb(1,1,[0,0,0])),1,1)}})Refuse(()=>Flow().AddStyledTable([[cell]],[1],new(1),1.5,true,TableRowFlow.SplitOversizedText));
+        foreach(var cell in new[]{new FlowTableCell(""){Content=[new(Text:"x")]},new FlowTableCell(""){Image=new(new(Ofdrw.Writer.PngEncoder.EncodeRgb(1,1,[0,0,0])),1,1)}})Refuse(()=>Flow().AddStyledTable([[cell]],[1],new(1),1.5,true,TableRowFlow.SplitOversizedText));
         Refuse(()=>Flow().AddStyledTable(small,[1,2],new(1),1.5,true,(TableRowFlow)42));
     }
     static void Limits()

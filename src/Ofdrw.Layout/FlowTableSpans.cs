@@ -14,7 +14,7 @@ public sealed partial class FlowDocument
             var widths=table.Weights.Select(v=>width*(v/sum)).ToArray();
             var xs=new double[widths.Length+1];xs[0]=owner.page.Left;
             for(var c=0;c<widths.Length;c++){Charge(1);xs[c+1]=xs[c]+widths[c];}
-            var cells=new List<(int Row,int Column,TableCell Cell,double Width,List<Line> Lines,PreparedCellBlock[]? Parts,double Required)>();
+            var cells=new List<SpanCellLayout>();
             // A completely covered row has a deterministic finite floor, even with zero padding.
             var heights=Enumerable.Repeat(Math.Max(.2,2*table.Padding),count).ToArray();
             for(var r=0;r<count;r++)for(var j=0;j<table.Rows[r].Length;j++)
@@ -32,7 +32,7 @@ public sealed partial class FlowDocument
                 var required=Math.Max(contentHeight+2*table.Padding,cell.MinimumHeight);
                 if(!double.IsFinite(required)||required>height+1e-9)throw new NotSupportedException("Flow spanning cell cannot fit a fresh page; content is not discarded.");
                 if(cell.RowSpan==1)heights[r]=Math.Max(heights[r],required);
-                cells.Add((r,c,cell,w,lines,parts,required));
+                cells.Add(new(r,c,cell,w,lines,parts,required));
             }
             // Start from independent single-row minima. Meet each spanning constraint by adding
             // only its deficit to the final covered row; later growth cannot invalidate a minimum.
@@ -61,44 +61,45 @@ public sealed partial class FlowDocument
             var requiredFirst=header+(headerGroups<groups.Count?groups[headerGroups].Height:0);Ensure(requiredFirst);
             // Index each origin once: scanning all cells per group would amplify a long table.
             var byRow=cells.GroupBy(item=>item.Row).ToDictionary(g=>g.Key,g=>g.ToArray());
-            void Group((int Start,int End,double Height) group)
-            {
-                var tops=new double[group.End-group.Start+1];tops[0]=y;
-                for(var rr=group.Start;rr<group.End;rr++){Charge(1);tops[rr-group.Start+1]=tops[rr-group.Start]+heights[rr];}
-                if(group.Start<table.HeaderRows)Rect(owner.page.Left,y,width,group.Height,new(235,240,248));
-                // Every origin paints only its perimeter; no horizontal rule crosses a spanning cell.
-                for(var rr=group.Start;rr<group.End;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
-                {
-                    Charge(4);var top=tops[rr-group.Start];var h=0d;
-                    for(var k=0;k<item.Cell.RowSpan;k++){Charge(1);h+=heights[rr+k];}
-                    var x=xs[item.Column];var border=Math.Min(.2,Math.Min(h,item.Width)/4);
-                    Rect(x,top,item.Width,border,new(50,50,50));Rect(x,top+h-border,item.Width,border,new(50,50,50));
-                    Rect(x,top,border,h,new(50,50,50));Rect(x+item.Width-border,top,border,h,new(50,50,50));
-                }
-                for(var rr=group.Start;rr<group.End;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
-                {
-                    Charge(item.Lines.Count+item.Cell.RowSpan);var h=0d;for(var k=0;k<item.Cell.RowSpan;k++)h+=heights[rr+k];
-                    var cell=item.Cell;var contentHeight=item.Parts?.Sum(part=>part.Height)??cell.Image?.Height??item.Lines.Sum(line=>line.Height);
-                    var free=Math.Max(0,h-2*table.Padding-contentHeight);var offset=cell.VerticalAlignment switch{FlowVerticalAlignment.Center=>free/2,FlowVerticalAlignment.Bottom=>free,_=>0};
-                    var x=xs[item.Column]+table.Padding;var yy=tops[rr-group.Start]+table.Padding+offset;var inner=item.Width-2*table.Padding;
-                    if(item.Parts is{}parts)DrawContent(parts,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);
-                    else if(cell.Image is{}image)
-                    {
-                        EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
-                        if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
-                        var space=inner-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+dx,yy,image.Width,image.Height));
-                    }
-                    else foreach(var line in item.Lines){DrawLine(line,cell.Style,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);yy+=line.Height;}
-                }
-                y+=group.Height;
-            }
-            void Header(){for(var h=0;h<headerGroups;h++)Group(groups[h]);}
+            void Header(){for(var h=0;h<headerGroups;h++)PaintSpanningGroup(table,block,groups[h].Start,groups[h].End,heights,xs,byRow,groups[h].Height);}
             Header();
             for(var g=headerGroups;g<groups.Count;g++)
             {
                 if(y+groups[g].Height>bottom+1e-9){NewPage();Header();}
-                Group(groups[g]);
+                PaintSpanningGroup(table,block,groups[g].Start,groups[g].End,heights,xs,byRow,groups[g].Height);
             }
+        }
+        private sealed record SpanCellLayout(int Row,int Column,TableCell Cell,double Width,List<Line> Lines,PreparedCellBlock[]? Parts,double Required);
+        private void PaintSpanningGroup(Table table,int block,int start,int end,double[] heights,double[] xs,Dictionary<int,SpanCellLayout[]> byRow,double groupHeight)
+        {
+            var tops=new double[end-start+1];tops[0]=y;
+            for(var rr=start;rr<end;rr++){Charge(1);tops[rr-start+1]=tops[rr-start]+heights[rr];}
+            if(start<table.HeaderRows)Rect(owner.page.Left,y,width,groupHeight,new(235,240,248));
+            // Every origin paints only its perimeter; no horizontal rule crosses a spanning cell.
+            for(var rr=start;rr<end;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
+            {
+                Charge(4);var top=tops[rr-start];var h=0d;
+                for(var k=0;k<item.Cell.RowSpan;k++){Charge(1);h+=heights[rr+k];}
+                var x=xs[item.Column];var border=Math.Min(.2,Math.Min(h,item.Width)/4);
+                Rect(x,top,item.Width,border,new(50,50,50));Rect(x,top+h-border,item.Width,border,new(50,50,50));
+                Rect(x,top,border,h,new(50,50,50));Rect(x+item.Width-border,top,border,h,new(50,50,50));
+            }
+            for(var rr=start;rr<end;rr++)if(byRow.TryGetValue(rr,out var row))foreach(var item in row)
+            {
+                Charge(item.Lines.Count+item.Cell.RowSpan);var h=0d;for(var k=0;k<item.Cell.RowSpan;k++)h+=heights[rr+k];
+                var cell=item.Cell;var contentHeight=item.Parts?.Sum(part=>part.Height)??cell.Image?.Height??item.Lines.Sum(line=>line.Height);
+                var free=Math.Max(0,h-2*table.Padding-contentHeight);var offset=cell.VerticalAlignment switch{FlowVerticalAlignment.Center=>free/2,FlowVerticalAlignment.Bottom=>free,_=>0};
+                var x=xs[item.Column]+table.Padding;var yy=tops[rr-start]+table.Padding+offset;var inner=item.Width-2*table.Padding;
+                if(item.Parts is{}parts)DrawContent(parts,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);
+                else if(cell.Image is{}image)
+                {
+                    EmittedImage(image.Asset.PixelWidth,image.Asset.PixelHeight);
+                    if(!cellImages.TryGetValue(image.Asset,out var id)){Charge(image.Asset.Bytes.Length);id=writer.AddEncodedImage(image.Asset.Bytes,image.Asset.Format);cellImages.Add(image.Asset,id);}
+                    var space=inner-image.Width;var dx=image.Alignment switch{FlowAlignment.Center=>space/2,FlowAlignment.Right=>space,_=>0};current.AddImage(id,new Box(x+dx,yy,image.Width,image.Height));
+                }
+                else foreach(var line in item.Lines){DrawLine(line,cell.Style,x,yy,inner,block,rr,item.Column,rr<table.HeaderRows);yy+=line.Height;}
+            }
+            y+=groupHeight;
         }
     }
 }

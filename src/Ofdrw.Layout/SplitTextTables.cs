@@ -49,11 +49,63 @@ public sealed partial class FlowDocument
             var lines=table.Rows.Select((row,r)=>row.Select((cell,c)=>PrepareSplitCell(cell,cellWidths[r][c]-2*table.Padding)).ToArray()).ToArray();
             var prefix=lines.Select(row=>row.Select(cell=>
             {var sums=new double[cell.Count+1];for(var i=0;i<cell.Count;i++){Charge(1);sums[i+1]=sums[i]+cell[i].Height;}return sums;}).ToArray()).ToArray();
-            var heights=prefix.Select(row=>row.Max(c=>c[^1])+2*table.Padding).ToArray();var header=heights.Take(table.HeaderRows).Sum();var room=height-header;
+            var heights=prefix.Select((row,r)=>Math.Max(row.Max(c=>c[^1])+2*table.Padding,table.Rows[r].Max(c=>c.MinimumHeight))).ToArray();
+            var rowMins=table.Rows.Select(r=>r.Max(c=>c.MinimumHeight)).ToArray();
+            var header=heights.Take(table.HeaderRows).Sum();var room=height-header;
             if(!double.IsFinite(header)||header>height+1e-9)throw new NotSupportedException("Repeated table header exceeds a fresh page.");
             var first=table.HeaderRows;
-            for(var row=first;row<lines.Length;row++)foreach(var cell in lines[row])foreach(var line in cell)
-            {Charge(1);if(line.Height+2*table.Padding>room+1e-9)throw new NotSupportedException("A complete cell line/image with trailing block spacing plus padding/header cannot fit a fresh page.");}
+            for(var row=first;row<lines.Length;row++)
+            {
+                if(rowMins[row]>room+1e-9&&prefix[row].Max(c=>c[^1])+2*table.Padding<rowMins[row])
+                    throw new NotSupportedException("Split table cell MinimumHeight exceeds available page height.");
+                if(table.Rows[row].Any(c=>c.RowSpan>1))continue;
+                foreach(var cell in lines[row])foreach(var line in cell)
+                {Charge(1);if(line.Height+2*table.Padding>room+1e-9)throw new NotSupportedException("A complete cell line/image with trailing block spacing plus padding/header cannot fit a fresh page.");}
+            }
+            // Group connected RowSpan > 1 body rows while keeping single-row groups splittable.
+            var count=table.Rows.Length;
+            var ends=Enumerable.Range(0,count).Select(r=>r+1).ToArray();
+            for(var r=first;r<count;r++)foreach(var cell in table.Rows[r])ends[r]=Math.Max(ends[r],r+cell.RowSpan);
+            var bodyGroups=new List<(int Start,int End)>();
+            for(var r=first;r<count;)
+            {
+                var end=ends[r];for(var rr=r;rr<end;rr++){Charge(1);end=Math.Max(end,ends[rr]);}
+                bodyGroups.Add((r,end));r=end;
+            }
+            var hasBodySpans=bodyGroups.Any(g=>g.End-g.Start>1||table.Rows[g.Start].Any(c=>c.RowSpan>1));
+            double[]? xs=null;double[]? spanHeights=null;Dictionary<int,SpanCellLayout[]>? spanByRow=null;
+            var groupHeights=new Dictionary<int,double>();
+            if(hasBodySpans)
+            {
+                xs=new double[widths.Length+1];xs[0]=owner.page.Left;
+                for(var c=0;c<widths.Length;c++)xs[c+1]=xs[c]+widths[c];
+                spanHeights=Enumerable.Repeat(Math.Max(.2,2*table.Padding),count).ToArray();
+                var spanCells=new List<SpanCellLayout>();
+                foreach(var (gStart,gEnd) in bodyGroups)
+                {
+                    if(gEnd-gStart==1&&table.Rows[gStart].All(c=>c.RowSpan==1))continue;
+                    for(var rr=gStart;rr<gEnd;rr++)for(var j=0;j<table.Rows[rr].Length;j++)
+                    {
+                        var cell=table.Rows[rr][j];var c=table.Starts[rr][j];var w=cellWidths[rr][j];
+                        var cellLines=new List<Line>();PreparedCellBlock[]? parts=null;double contentH;
+                        if(cell.Content is{}content){parts=PrepareContent(content,w-2*table.Padding);contentH=parts.Sum(p=>p.Height);}
+                        else if(cell.Image is{}img){if(img.Width>w-2*table.Padding)throw new NotSupportedException("Flow cell image exceeds its inner column width; no implicit fit or clipping.");contentH=img.Height;}
+                        else{cellLines=cell.Spans is{}sp?WrapRich(new(sp,cell.Style),w-2*table.Padding,false):WrapTableText(cell.Text,cell.Style,w-2*table.Padding);contentH=cellLines.Sum(l=>l.Height);}
+                        var req=Math.Max(contentH+2*table.Padding,cell.MinimumHeight);
+                        if(cell.RowSpan==1)spanHeights[rr]=Math.Max(spanHeights[rr],req);
+                        spanCells.Add(new(rr,c,cell,w,cellLines,parts,req));
+                    }
+                    foreach(var item in spanCells.Where(x=>x.Row>=gStart&&x.Row<gEnd&&x.Cell.RowSpan>1))
+                    {
+                        var sumH=0d;for(var k=0;k<item.Cell.RowSpan;k++)sumH+=spanHeights[item.Row+k];
+                        spanHeights[item.Row+item.Cell.RowSpan-1]+=Math.Max(0,item.Required-sumH);
+                    }
+                    var gH=0d;for(var rr=gStart;rr<gEnd;rr++)gH+=spanHeights[rr];
+                    if(!double.IsFinite(gH)||gH>room+1e-9)throw new NotSupportedException("Split table connected RowSpan body group exceeds available page height.");
+                    groupHeights[gStart]=gH;
+                }
+                spanByRow=spanCells.GroupBy(item=>item.Row).ToDictionary(g=>g.Key,g=>g.ToArray());
+            }
             double Minimum(int row,int[] at)
             {var h=0d;for(var c=0;c<at.Length;c++){Charge(1);if(at[c]<lines[row][c].Count)h=Math.Max(h,lines[row][c][at[c]].Height);}return h+2*table.Padding;}
             void Paint(int row,int[] at,int[] end,double h,bool continuation,bool more)
@@ -76,10 +128,19 @@ public sealed partial class FlowDocument
             }
             void Header()
             {for(var h=0;h<table.HeaderRows;h++)Paint(h,new int[lines[h].Length],lines[h].Select(c=>c.Count).ToArray(),heights[h],false,false);}
-            var required=first<lines.Length?(heights[first]<=room+1e-9?heights[first]:Minimum(first,new int[lines[first].Length])):0;
+            var required=first<lines.Length?(groupHeights.TryGetValue(first,out var firstGh)?firstGh:(heights[first]<=room+1e-9?heights[first]:Minimum(first,new int[lines[first].Length]))):0;
             Ensure(header+required);Header();
-            for(var row=first;row<lines.Length;row++)
+            foreach(var (gStart,gEnd) in bodyGroups)
             {
+                if(groupHeights.TryGetValue(gStart,out var gH))
+                {
+                    if(y+gH>bottom+1e-9){NewPage();Header();}
+                    var rowTop=y;
+                    for(var rr=gStart;rr<gEnd;rr++){tableFragments.Add(new(pages,block,rr,false,false,false,new(owner.page.Left,rowTop,width,spanHeights![rr])));rowTop+=spanHeights[rr];}
+                    PaintSpanningGroup(table,block,gStart,gEnd,spanHeights!,xs!,spanByRow!,gH);
+                    continue;
+                }
+                var row=gStart;
                 var at=new int[lines[row].Length];var continuation=false;
                 // Rows that fit on a fresh page remain whole, even if the current page is short.
                 if(heights[row]<=room+1e-9)
@@ -87,6 +148,7 @@ public sealed partial class FlowDocument
                     if(y+heights[row]>bottom+1e-9){NewPage();Header();}
                     Paint(row,at,lines[row].Select(c=>c.Count).ToArray(),heights[row],false,false);continue;
                 }
+                var emittedRowH=0d;
                 while(true)
                 {
                     Charge(1);var minimum=Minimum(row,at);
@@ -99,7 +161,9 @@ public sealed partial class FlowDocument
                         end[c]=lo;used=Math.Max(used,prefix[row][c][lo]-prefix[row][c][at[c]]);more|=lo<lines[row][c].Count;progress|=lo>at[c];
                     }
                     if(!progress)throw new NotSupportedException("Table fragment cannot consume a complete line/image; content is not discarded.");
-                    Paint(row,at,end,used+2*table.Padding,continuation,more);if(!more)break;
+                    var fragH=used+2*table.Padding;
+                    if(!more&&emittedRowH+fragH<rowMins[row])fragH=Math.Max(fragH,rowMins[row]-emittedRowH);
+                    Paint(row,at,end,fragH,continuation,more);emittedRowH+=fragH;if(!more)break;
                     at=end;continuation=true;NewPage();Header();
                 }
             }

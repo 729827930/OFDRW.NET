@@ -196,8 +196,8 @@ public sealed partial class FlowDocument
             for(var j=0;j<row.Count;j++)
             {
                 var(cell,spans,content)=resolve(row[j],paragraph);var text=cell.Text;ArgumentNullException.ThrowIfNull(text);
-                if(rowFlow==TableRowFlow.SplitOversizedText&&(cell.RowSpan!=1||cell.Image!=null||content!=null||cell.MinimumHeight!=0))throw new NotSupportedException("Split text tables refuse RowSpan, images, Content streams and nonzero MinimumHeight.");
-                if(rowFlow==TableRowFlow.SplitOversizedContent&&(cell.RowSpan!=1||cell.MinimumHeight!=0))throw new NotSupportedException("Split content tables refuse RowSpan and nonzero MinimumHeight.");
+                if(rowFlow==TableRowFlow.SplitOversizedText&&(cell.Image!=null||content!=null))throw new NotSupportedException("Split text tables refuse images and Content streams.");
+                if(rowFlow!=TableRowFlow.Whole&&i<headers&&cell.RowSpan!=1)throw new NotSupportedException("Split tables refuse header RowSpan.");
                 while(covered<columnWeights.Count&&occupied[i,covered])covered++;
                 if(cell.ColumnSpan<1||cell.ColumnSpan>columnWeights.Count-covered||cell.RowSpan<1||cell.RowSpan>rows.Count-i)throw new ArgumentException("Table spans exceed their logical grid.");
                 if(i<headers&&i+cell.RowSpan>headers)throw new NotSupportedException("A repeated table header cell RowSpan must stay within the leading header band; crossing into body rows is unsupported.");
