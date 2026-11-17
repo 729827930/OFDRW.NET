@@ -164,7 +164,7 @@ internal sealed class PdfReader
         var width=box.Count>=4?Math.Abs(box[2]!.Value-box[0]!.Value):0;var height=box.Count>=4?Math.Abs(box[3]!.Value-box[1]!.Value):0;
         pages.Add(new(pages.Count+1,width,height,bytes,streams,allFlate,filters.AsReadOnly()));
     }
-    private static string? FilterName(PdfDict dict)
+    internal static string? FilterName(PdfDict dict)
     {
         if(!dict.TryGetValue("Filter",out var filter))return null;
         return filter switch{PdfName name=>name.Value,PdfArray array when array.Items.Count==1&&array.Items[0] is PdfName name=>name.Value,PdfArray=>throw new NotSupportedException("PDF multi-filter content streams are unsupported."),_=>throw new InvalidDataException("PDF Filter entry is malformed.")};
@@ -199,6 +199,13 @@ internal sealed class PdfReader
         if(Resolve(resourcesObj) is not PdfDict resources)throw new InvalidDataException("PDF page Resources is not a dictionary.");
         if(!resources.TryGetValue("Font",out var fontsObj))return null;
         return Resolve(fontsObj) as PdfDict??throw new InvalidDataException("PDF Resources /Font is not a dictionary.");
+    }
+    internal PdfDict? ResourceXObjects(PdfDict page)
+    {
+        if(!page.TryGetValue("Resources",out var resourcesObj))return null;
+        if(Resolve(resourcesObj) is not PdfDict resources)throw new InvalidDataException("PDF page Resources is not a dictionary.");
+        if(!resources.TryGetValue("XObject",out var xobj))return null;
+        return Resolve(xobj) as PdfDict??throw new InvalidDataException("PDF Resources /XObject is not a dictionary.");
     }
     private byte[] Inflate(byte[] compressed)
     {

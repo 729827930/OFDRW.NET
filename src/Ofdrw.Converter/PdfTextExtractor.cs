@@ -94,7 +94,7 @@ public static class PdfTextExtractor
 
     internal sealed record PdfTextRun(string Text,double X,double Y,double Size);
 
-    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits)
+    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false)
     {
         var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
         if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
@@ -136,7 +136,10 @@ public static class PdfTextExtractor
                     case "TJ":if(lastArray is null)throw new InvalidDataException("PDF TJ array is missing.");var joined=new List<byte>();foreach(var part in lastArray)joined.AddRange(part);lastString=joined.ToArray();Emit();break;
                     case "'":lineY-=leading;Emit();break;
                     case "\"":if(numbers.Count<2)throw new InvalidDataException("PDF quote operator is malformed.");lineY-=leading;Emit();break;
-                    case "re":case "S":case "s":case "f":case "F":case "f*":case "B":case "B*":case "b":case "b*":case "m":case "l":case "c":case "v":case "y":case "Do":case "BI":case "sh":case "W":case "W*":case "cm":throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
+                    case "re":case "S":case "s":case "f":case "F":case "f*":case "B":case "B*":case "b":case "b*":case "m":case "l":case "c":case "v":case "y":case "Do":case "cm":
+                        if(!allowGraphicsOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
+                        break;
+                    case "BI":case "sh":case "W":case "W*":throw new NotSupportedException("PDF graphics operator is unsupported in this conversion: "+op);
                 }
                 numbers.Clear();lastName=null;lastString=null;lastArray=null;continue;
             }

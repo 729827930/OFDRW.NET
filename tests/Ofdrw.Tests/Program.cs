@@ -212,6 +212,7 @@ tests=tests.Concat(SesV1AndPkcs12Tests.Cases).ToArray();
 tests=tests.Concat(SplitRowSpanAndVersionsTests.Cases).ToArray();
 tests=tests.Concat(KeywordPositionsTests.Cases).ToArray();
 tests=tests.Concat(SignatureVisualOverlayTests.Cases).ToArray();
+tests=tests.Concat(ArchiveNormalizationAndPdfGraphicsTests.Cases).ToArray();
 tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();
