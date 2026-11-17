@@ -9,14 +9,18 @@
 | C2 | Stamp 注释静态外观 + `Annot.Subtype/Parameters` 有界保留 | **完成（255）** | `docs/STAMP-ANNOTATIONS.md`、`docs/verification/increment-255-stamp-annotations.json` |
 | C1 | 直接宿主对象单个 CLICK `URI` 外部动作：读取/检查/PDF `/URI` 链接输出；GotoA/Sound/Movie/PO/DO/多动作仍拒绝；不执行不联网 | **完成（256）** | `src/Ofdrw.Core/ObjectLinks.cs`、`docs/INCREMENT-27.md` |
 | C7 | 非 Goto 动作只读容错（下一轮 257）：GotoA/Sound/Movie/页面 PO/DO 至少不因页面加载整体抛错（只读报告，不执行不导出） | 待做 | [URI-ACTIONS.md](../URI-ACTIONS.md)、`ObjectLinks.cs:12-23,55` |
-| C3 | 表格表头 RowSpan（下一轮 258） + split 模式正文 RowSpan/MinimumHeight（整组迁移，保持 Whole 字节） | 待做 | `src/Ofdrw.Layout/FlowDocument.cs:199-203`、`docs/MULTI-ROW-HEADERS.md` |
+| C3 | 表格表头 RowSpan + split 模式正文 RowSpan/MinimumHeight（整组迁移，保持 Whole 字节） | **完成（308）** | `src/Ofdrw.Layout/FlowDocument.cs`、`docs/SPLIT-ROWSPAN-AND-VERSIONS.md`、`docs/verification/increment-308-split-rowspan-versions.json` |
 | C4 | 253 多源簇的 region（下一轮 259）/逐字符坐标保守子集（只返回整簇命中，不把输出字形间距冒充源坐标） | 待做 | `src/Ofdrw.Reader/TextRegions.cs:81-82`、`docs/OVERLAP-CLUSTER-TEXT.md` |
 | C5 | OFD-A 预检引用闭包/自包含深度 | **完成（260，24规则）** | `src/Ofdrw.Tool/OfdArchivePreflight.cs`、`docs/INCREMENT-105.md` |
-| C8 | `Extensions`/`Versions` 有界读取与保留（不解释扩展业务） | 待做 | `docs/inventory`、`src/Ofdrw.Core` |
+| C8 | `Extensions`/`Versions` 有界读取与保留（不解释扩展业务） | **完成（308）** | `src/Ofdrw.Core/DocumentModels.cs`、`docs/SPLIT-ROWSPAN-AND-VERSIONS.md`、`docs/verification/increment-308-split-rowspan-versions.json` |
 
-## P1（核心能力缺口）
+## P1（核心能力缺口与已交付现状）
 
-归档转换器 handler 子集；`gm` ASN.1/SES v1/v4/v5 + X.509证书 + SM3/SHA/SM4/SM2 已知答案（285-297/303/305已交付SES v1/v4/v5解析、X.509解析、SM4、SM2签名与加密、SM2Cipher、SignedData读写验证生产、SES v4/v5写入与合成SM2制章签章验章，305已交付`PemLoader`与`OfdCertificateTrust`完成PEM/PKCS#8/SEC1/CRL加载与离线SM2 X.509链/BasicConstraints/KeyUsage/有效期/CRL验证；SES v1写入、SM2密钥交换、加密PKCS#8/PKCS#12、在线OCSP仍缺）；`sign` 签名/验证容器接口（293-296/303/305已交付`OfdDocumentSigning`与可选证书链/CRL信任接入，签名包外观渲染仍缺）；`crypto` 文档加解密分阶段（289-292/298-302/304/305已交付SM4/SM2/FEK包装/decryptseed/Encryptions/entriesmap、`OfdDocumentCrypto`加解密编排、`OfdIntegrityProtection`防夹带保护及`OfdCertificateTrust`离线链与CRL验证）；PDF 输入转换（L；284已交付仅文本最小子集，图形/图像/字体/加密/版式重建仍缺）；字体子集化与系统发现（L，禁静默 fallback）；JBIG2/JPEG2000/CMYK JPEG 等有界编解码；真实电子签章外观 C6（L，需合法样例与格式/许可证据）；reader 关键词位置模型 API。
+- `gm` & `crypto` & `sign`：**305-307 已交付**：SM2/SM3/SM4、SM2 Key Exchange（GB/T 32918.3-2016 + HMAC-SM3，306）、SES v1/v4/v5 读写与签章（307/303）、纯托管 SM2 PKCS#12 导入/导出与加密 PEM/PKCS#8（307，zero OS cert store）、`OfdDocumentCrypto`/`OfdIntegrityProtection`/`OfdCertificateTrust`/`OfdDocumentSigning`，均经 OpenSSL 3.5.9 双向交叉验签。（在线 OCSP 属联网能力明确不做）
+- 视觉签章外观（C6 静态外观叠加）：**310 已交付** `SignatureStampOverlay`（PNG/JPEG/BMP/PDF/SVG/HTML 导出 `--flatten-signatures` 显式启用，解码 SES v1/v4/v5 印章图与 `StampAnnot` 叠加并保留默认严格拒绝），见 `docs/SIGNATURE-VISUAL-OVERLAY.md`、`docs/verification/increment-310-signature-visual-overlay.json`。
+- `reader` 关键词坐标模型：**309 已交付** `KeywordsExtractor.GetKeyWordPositionList` / `OfdReader.ExtractKeywordPositions` 与 CLI `find-keyword-positions`，见 `docs/KEYWORD-POSITIONS.md`、`docs/verification/increment-309-keyword-positions.json`。
+- `archive` 修复与 `converter` PDF 输入扩展：**311 已交付** `OfdArchiveNormalizer` / `normalize-archive` 与 `PdfOfdConverter` 显式矢量路径/RGB-Gray/DCT Image XObject 转换（`--include-graphics`/`--include-images`），见 `docs/ARCHIVE-NORMALIZATION-AND-PDF-GRAPHICS.md`、`docs/verification/increment-311-archive-normalization-and-pdf-graphics.json`。
+- 剩余有界边界说明：系统字体静默 fallback 仍故意禁止（须调用方显式传已授权字体）；JBIG2/JPEG2000 等未引入三方专利编解码器；C7 非 Goto 动作仍作只读报错拒绝（不静默吞错）。
 
 ## P2（决策/环境）
 | N1 | 跨目录发布二进制位级可复现性调查（PathMap/PDB/编译器路径影响） | 待调查（267发现23/27不同） | [FRESH-CLONE.md](../FRESH-CLONE.md) |
