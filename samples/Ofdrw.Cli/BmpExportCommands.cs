@@ -11,7 +11,9 @@ internal static class BmpExportCommands
         static int Positive(string s){if(!int.TryParse(s,NumberStyles.None,CultureInfo.InvariantCulture,out var n)||n<1)throw new ArgumentException("Expected positive one-based index.");return n;}
         for(var i=3;i<args.Length;)
         {
-            var flag=args[i++];if(!seen.Add(flag)||i>=args.Length)throw new ArgumentException("Duplicate/incomplete BMP export option.");var value=args[i++];
+            var flag=args[i++];if(!seen.Add(flag))throw new ArgumentException("Duplicate BMP export option.");
+            if(flag=="--flatten-signatures"){options=options with{FlattenSignatures=true};continue;}
+            if(i>=args.Length)throw new ArgumentException("Incomplete BMP export option.");var value=args[i++];
             switch(flag)
             {
                 case "--pages":if(value.Length>2048)throw new ArgumentException("BMP page selection too long.");var tokens=value.Split(',');if(tokens.Length>32)throw new ArgumentException("At most32 page occurrences.");options=options with{PageIndexes=tokens.Select(s=>Positive(s)-1).ToArray()};break;

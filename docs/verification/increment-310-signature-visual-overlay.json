@@ -1,0 +1,70 @@
+{
+  "round": 310,
+  "baseCommit": "20d7cfd",
+  "scope": "Opt-in visual signature/stamp appearance overlay (SignatureStampOverlay) decoding Signature.xml StampAnnot (Boundary/Clip/PageRef) and SES v1/v4/v5 SESeal SES_ESPictrueInfo RGBA/RGB/indexed images across PNG/JPEG/BMP/PDF/SVG/HTML exporters via FlattenSignatures / --flatten-signatures while keeping default strict signed-OFD refusal and GBT35275-with-StampAnnot refusal intact.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/export/PDFExporter.java",
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/export/SVGExporter.java",
+      "ofdrw-converter/src/main/java/org/ofdrw/converter/export/ImageExporter.java"
+    ],
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "files": {
+      "src/Ofdrw.Graphics/PageRasterizer.cs": "a1db3bd2f2389b95bbbd91c897a0866de9afd536cd84d70a5475d5cafda91622",
+      "src/Ofdrw.Converter/Ofdrw.Converter.csproj": "8bedfa4a67e303125503b69e4be206cd66ac1c2b2bb55c20a1d0babea018283a",
+      "src/Ofdrw.Converter/SignatureStampOverlay.cs": "9982d1ce34be27030fdcbd97ab72114881eb3f184b02a24c1ec97ef56e15b3a6",
+      "src/Ofdrw.Converter/CanvasPageRaster.cs": "9fc9543edd86888103456dfb3819616964c6c0333d2a8cf6bd1bf795a4de2216",
+      "src/Ofdrw.Converter/CanvasPngExporter.cs": "799700e66c1ca8c1007536cdc61d6b3db0a0a117da862bec67b64003dc0f84c7",
+      "src/Ofdrw.Converter/CanvasJpegExporter.cs": "aaa4a16a70af0c346c43ba0d854ced0c65744c12a790dfea4d925a30fd05698e",
+      "src/Ofdrw.Converter/CanvasBmpExporter.cs": "1f7e3d912929dbaf14cb422ecf0bd0264d29478f1c8dfb64785dc1e87cf518b6",
+      "src/Ofdrw.Converter/PdfExporter.cs": "73ad352a4eed3f2c52134dac277087ae66e972869812e3581e6fb6e2729741fc",
+      "src/Ofdrw.Converter/SvgPageExporter.cs": "4d8f7d4340406f2c36903e675c47d0ae8bf239f27a73370153cd9f9655a2c06f",
+      "src/Ofdrw.Converter/HtmlExporter.cs": "8b31a5832e6cf53abb16c6f7a6f6478ea85900081a7a5b5cf959d678a9db1570",
+      "samples/Ofdrw.Cli/PdfPageCommands.cs": "77ef030bbcdbc5ebcf6cc9c7b5c5cebd606acc602985c7bf87c054fc82545faf",
+      "samples/Ofdrw.Cli/SvgExportCommands.cs": "74edc7aed29d1fa7666681fef9e5c110b001bdbd467a84f137f6cde9af4ec59c",
+      "samples/Ofdrw.Cli/HtmlExportCommands.cs": "c8e93b887cf9b012dea9f6b3e4aac5b54ff1dede1c3a67ff7b2c9cfaa64ba1e2",
+      "samples/Ofdrw.Cli/PngExportCommands.cs": "d4cce9935119484172afae37ffd6c3d38be8648be77762fbed6001cbaf18cdc5",
+      "samples/Ofdrw.Cli/JpegExportCommands.cs": "db2489cf768cb83e09c8f6382a4514b89cdf7cd837cf00478c1ae60aaa0e5af3",
+      "samples/Ofdrw.Cli/BmpExportCommands.cs": "759c70b25f8ba0b90d13f0b9520624a2b5a226e98eb5a5317f327ec431585f25",
+      "tests/Ofdrw.Tests/SignatureVisualOverlayTests.cs": "2f43a96940a157763f9707fa0994eb453eeb0101fc62db7aaad5cfb80e0e680a",
+      "tests/Ofdrw.Tests/Program.cs": "7c0bb089b46a59a28d22760a77001a66e465e4001d0dbdcc15d5553fa7ecdc3c",
+      "scripts/acceptance_signature_visual_overlay.py": "6cf03371702e2f05c4e8d66d22bf980b8e3a51a93136beb3cbae1b76b43bb4ee",
+      "docs/SIGNATURE-VISUAL-OVERLAY.md": "4664778b3a5841db3a5bf37378f0ead644318614475094955188435c6e474331"
+    }
+  },
+  "tests": {
+    "classes": [
+      { "path": "tests/Ofdrw.Tests/SignatureVisualOverlayTests.cs", "cases": 4, "failures": 0 },
+      { "path": "tests/Ofdrw.Tests/StampAnnotationTests.cs", "cases": 7, "failures": 0 },
+      { "path": "tests/Ofdrw.Tests/OfdDocumentSigningTests.cs", "cases": 8, "failures": 0 }
+    ],
+    "fullSuite": {
+      "tests": 2131,
+      "failures": 0,
+      "resultXmlSha256": "124c364b895dc6992561cd75fc8fa0f2d25190ca95f3397836ab993e33f4fc37"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27,
+    "cliSha256": "347a03bbd20e3d6281f6b0ec2ad72091fdf3aa93f3b3bcdfef7d4c68b53c22ab"
+  },
+  "signatureVisualOverlayAcceptance": {
+    "passed": true,
+    "pdfPages": 1,
+    "pdfDecompressedStreams": 11,
+    "checks": 6,
+    "samplesSha256": {
+      "signed.ofd": "9ff0f0eccb9b2f97e2f309454c1acc7f22bf65f434df6d183881ca84442db93c",
+      "stamped.pdf": "aef721be76b29fbdfaca43802ae4f779edb1a7f375f40f8e1fc5881559a2d98",
+      "stamped.svg": "01a8855f27c1135ea948136af3f53f4a998162379d6d81b29dfd535e2782eff7"
+    }
+  },
+  "regressions": [
+    { "script": "scripts/acceptance.py", "passed": true, "checks": 23, "acceptanceJsonSha256": "2e99ee5cb9dbb33f9a763b3a27c445cae65e9eb07054cfff237e99fdd7cbe8bb" }
+  ]
+}

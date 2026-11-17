@@ -28,6 +28,8 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     /// <summary>Explicit local-mm curve flattening for SourceCircles only.
     /// Null keeps strict polyline admission; this is not exact arc length.</summary>
     public double? RoundDotFlatnessMm {get;init;}
+    /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
+    public bool FlattenSignatures {get;init;}
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -38,7 +40,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -82,6 +84,7 @@ public static class PdfExporter
         private readonly bool embedAttachments;
         private readonly bool embedCustomTags;
         private readonly bool omitDocumentExtensions;
+        private readonly bool flattenSignatures;
         private readonly int[]? selectedPages;
         private readonly PdfRoundDotMode roundDots;
         private readonly double? roundDotFlatness;
@@ -94,6 +97,7 @@ public static class PdfExporter
         private readonly Dictionary<string,(string Name,int Id,bool Isolated,string Format)> images=new(StringComparer.Ordinal);
         private readonly Dictionary<(string Source,string Mask),(string Name,int Id,string Format)> maskedImages=[];
         private readonly Dictionary<string,(string Name,int Id)> isolatedImages=new(StringComparer.Ordinal);
+        private readonly Dictionary<string,(string Name,int Id)> stampImages=new(StringComparer.Ordinal);
         private readonly List<(int Page,int Content,Box Box,PageArea Area)> pages=[];
         private readonly List<(string Name,int Id)> clipStates=[];
         private readonly Dictionary<object,(string Name,int Id)> shadings=[];
@@ -104,7 +108,7 @@ public static class PdfExporter
         private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false)
         {
             if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
@@ -113,7 +117,7 @@ public static class PdfExporter
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
             if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
-            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
         }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
@@ -135,8 +139,11 @@ public static class PdfExporter
                     var raw=OfdXml.CompactText(prefs.ToXml());if(raw.Length>1024*1024-viewMetadataCharacters)throw new InvalidDataException("PDF repeated VPreferences metadata exceeds1MiB.");viewMetadataCharacters+=raw.Length;
                     metadata.Append(' ').Append(PdfFile.Name("OfdVPreferences"+docIndex)).Append(' ').Append(PdfFile.Unicode(raw));
                 }
-                var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);Check(body,"","DocInfo DocRoot");
-                if(reader.Root.Documents[docIndex].Signatures!=null)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
+                var document=reader.GetDocument(docIndex);var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(docIndex);
+                var docSigned=reader.Root.Documents[docIndex].Signatures!=null;
+                if(docSigned&&!flattenSignatures)throw new NotSupportedException("PDF export of signed OFD requires explicit signature/appearance handling.");
+                Check(body,"","DocInfo DocRoot"+(docSigned&&flattenSignatures?" Signatures":""));
+                var docStamps=docSigned&&flattenSignatures?SignatureStampOverlay.Load(reader,docIndex,Charge):Array.Empty<StampOverlayItem>();
                 var info=body.Element(OfdXml.Namespace+"DocInfo")!;metadata.Append(' ').Append(PdfFile.Name("OfdDocumentInfo"+docIndex)).Append(' ').Append(PdfFile.Unicode(OfdXml.CompactText(info)));
                 if(document.Permissions is{}permission)
                 {
@@ -176,12 +183,20 @@ public static class PdfExporter
                     {
                         if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
                     }
+                    foreach(var stamp in docStamps)
+                    {
+                        if(stamp.PageRef!=document.Pages[pageIndex].Id)continue;
+                        var imgName=StampImageName(stamp);
+                        output.AppendLine($"q {N(stamp.Boundary.X)} {N(stamp.Boundary.Y)} {N(stamp.Boundary.Width)} {N(stamp.Boundary.Height)} re W n");
+                        if(stamp.Clip is{}clip)output.AppendLine($"{N(stamp.Boundary.X+clip.X)} {N(stamp.Boundary.Y+clip.Y)} {N(clip.Width)} {N(clip.Height)} re W n");
+                        output.AppendLine($"{N(stamp.Boundary.Width)} 0 0 {N(stamp.Boundary.Height)} {N(stamp.Boundary.X)} {N(stamp.Boundary.Y)} cm 1 0 0 -1 0 1 cm /{imgName} Do Q");
+                    }
                     output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box,repeated);links.Page(pages[^1].Page,docIndex,number,box);
                 }
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
-            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(maskedImages.Values.Select(v=>(v.Name,v.Id))).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(stampImages.Values).Concat(maskedImages.Values.Select(v=>(v.Name,v.Id))).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
@@ -683,6 +698,19 @@ public static class PdfExporter
             if(!isolatedImages.TryGetValue(path,out var group))
             { Charge(1);group=("ImGroup"+(isolatedImages.Count+1),IsolatedImage(image.Id));isolatedImages.Add(path,group); }
             return group.Name;
+        }
+        private string StampImageName(StampOverlayItem stamp)
+        {
+            if(stampImages.TryGetValue(stamp.SourceKey,out var cached))return cached.Name;
+            var pxCount=checked(stamp.Width*stamp.Height);
+            imagePixels+=pxCount;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");
+            var rgb=new byte[pxCount*3];var alpha=new byte[pxCount];
+            for(var i=0;i<pxCount;i++){stamp.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=stamp.Rgba[i*4+3];}
+            var mask=alpha.Any(v=>v!=255)?file.Stream($"/Type /XObject /Subtype /Image /Width {stamp.Width} /Height {stamp.Height} /ColorSpace /DeviceGray /BitsPerComponent 8",alpha):0;
+            var objId=file.Stream($"/Type /XObject /Subtype /Image /Width {stamp.Width} /Height {stamp.Height} /ColorSpace /DeviceRGB /BitsPerComponent 8"+(mask==0?"":$" /SMask {mask} 0 R"),rgb);
+            var name="StampIm"+(stampImages.Count+1);
+            stampImages[stamp.SourceKey]=(name,objId);
+            return name;
         }
         private int IsolatedImage(int image)=>file.Stream($"/Type /XObject /Subtype /Form /FormType 1 /BBox [0 0 1 1] /Group << /S /Transparency /CS /DeviceRGB /I true /K false >> /Resources << /XObject << /RawImage {image} 0 R >> >>","/RawImage Do\n");
         private static string Matrix(AffineMatrix m)=>$"{N(m.A)} {N(m.B)} {N(m.C)} {N(m.D)} {N(m.E)} {N(m.F)}";

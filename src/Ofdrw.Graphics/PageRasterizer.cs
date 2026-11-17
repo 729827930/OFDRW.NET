@@ -61,12 +61,12 @@ public static class PageRasterizer
     }
     /// <summary>Physical-scale opaque RGB preview. Fractional storage samples
     /// outside PhysicalBox retain the selected background, never page ink.</summary>
-    public static byte[] RenderAtPixelsPerMillimeterOnBackground(OfdReader reader,int pageNumber,double pixelsPerMillimeter,Rgba background,int documentIndex=0,StrokeBoundaryRule strokeBoundaries=StrokeBoundaryRule.DeviceSpace)
+    public static byte[] RenderAtPixelsPerMillimeterOnBackground(OfdReader reader,int pageNumber,double pixelsPerMillimeter,Rgba background,int documentIndex=0,StrokeBoundaryRule strokeBoundaries=StrokeBoundaryRule.DeviceSpace,bool allowSignedContent=false)
     {
         ArgumentNullException.ThrowIfNull(reader);if(background.Alpha!=255)throw new NotSupportedException("Native RGB previews require an opaque background.");
         if(!Enum.IsDefined(strokeBoundaries))throw new ArgumentOutOfRangeException(nameof(strokeBoundaries));
         var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,documentIndex),pixelsPerMillimeter);
-        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries,background);
+        return RenderCore(reader,pageNumber,size.Width,size.Height,documentIndex,pixelsPerMillimeter,strokeBoundaries,background,allowSignedContent:allowSignedContent);
     }
     public static (int Width,int Height) SizeAtPixelsPerMillimeter(Box box,double pixelsPerMillimeter)
     {
@@ -75,7 +75,7 @@ public static class PageRasterizer
         var width=(int)Math.Ceiling(x);var height=(int)Math.Ceiling(y);
         if((long)width*height>1024*1024)throw new ArgumentOutOfRangeException(nameof(pixelsPerMillimeter),"Page preview is limited to1M pixels.");return(width,height);
     }
-    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool quadrantRoundStrokes=false)
+    private static byte[] RenderCore(OfdReader reader,int pageNumber,int width,int height,int documentIndex,double? density,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool quadrantRoundStrokes=false,bool allowSignedContent=false)
     {
         if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));
         if(!Enum.IsDefined(textAdvances))throw new ArgumentOutOfRangeException(nameof(textAdvances));
@@ -90,7 +90,7 @@ public static class PageRasterizer
             else{var half=th/2;Split(x,y,tw,half);Split(x,y+half,tw,th-half);}
         }
         Split(0,0,width,height);
-        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background,textAdvances,imageSources,quadrantRoundStrokes);
+        var maximumTilePixels=tiles.Max(t=>t.Width*t.Height);var state=new PageState(reader,pageNumber,documentIndex,maximumTilePixels*Samples*Samples/32,strokeBoundaries,background,textAdvances,imageSources,quadrantRoundStrokes,allowSignedContent);
         // One reused buffer: at most48MiB, even for extreme output aspect ratios.
         var pixels=new double[maximumTilePixels*Samples*Samples*3];
         var result=new byte[width*height*3];
@@ -128,10 +128,10 @@ public static class PageRasterizer
         internal readonly int MaskWords;
         internal uint[]? MaskTotal,MaskGroup;
         internal void Charge(long n=1){Work+=n;if(Work>64*1024*1024)throw new InvalidDataException("Page drawing work limit exceeded.");}
-        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances,ImageSourceMode imageSources,bool quadrantRoundStrokes)
+        internal PageState(OfdReader reader,int page,int doc,int maskWords,StrokeBoundaryRule strokeBoundaries,Rgba background,TextAdvanceMode textAdvances,ImageSourceMode imageSources,bool quadrantRoundStrokes,bool allowSignedContent=false)
         {
             Reader=reader;QuadrantRoundStrokes=quadrantRoundStrokes;StrokeBoundaries=strokeBoundaries;Background=background;TextAdvances=textAdvances;ImageSources=imageSources;
-            if(reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
+            if(!allowSignedContent&&reader.Root.Documents[doc].Signatures!=null)throw new NotSupportedException("Native preview of signed OFD requires signature appearance handling.");
             reader.RequireUnrestrictedPermissions(doc,"Native rendering");
             _=reader.GetPageLinks(page,doc);
             MaskWords=maskWords;

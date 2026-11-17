@@ -29,6 +29,8 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitAttachments {get;init;}
     /// <summary>Explicitly tolerate a bounded passive Document/Extensions subtree and drop it from static SVG output; absent consent refuses rather than silently discarding business XML.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitDocumentExtensions {get;init;}
+    /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool FlattenSignatures {get;init;}
 }
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
@@ -88,9 +90,11 @@ public static partial class SvgPageExporter
         {
             var o=options;if(o.DocumentIndex<0||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.001 or>1000||o.MaxOutputBytes is<1 or>16*1024*1024)throw new ArgumentException("Invalid bounded SVG page options.");
             var document=reader.GetDocument(o.DocumentIndex);reader.RequireUnrestrictedPermissions(o.DocumentIndex,"SVG page export");
-            if(reader.Root.DocType!="OFD"||reader.Root.Documents[o.DocumentIndex].Signatures!=null)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
+            var docSigned=reader.Root.Documents[o.DocumentIndex].Signatures!=null;
+            if(reader.Root.DocType!="OFD"||docSigned&&!o.FlattenSignatures)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
             if(number<1||number>document.Pages.Count)throw new ArgumentOutOfRangeException(nameof(number));
-            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot");
+            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot"+(docSigned&&o.FlattenSignatures?" Signatures":""));
+            var stamps=docSigned&&o.FlattenSignatures?SignatureStampOverlay.Load(reader,o.DocumentIndex,Charge):Array.Empty<StampOverlayItem>();
             var doc=reader.ReadXmlPart(reader.GetDocumentPath(o.DocumentIndex)).Root!;
             // A static page is an explicit limited export, not an implicit loss of
             // interactive navigation, embedded payloads or business document XML.
@@ -145,6 +149,13 @@ public static partial class SvgPageExporter
             var world=E("g",A("transform",Matrix(new(o.PixelsPerMillimeter,0,0,o.PixelsPerMillimeter,-pageBox.X*o.PixelsPerMillimeter,-pageBox.Y*o.PixelsPerMillimeter))));svg.Add(world);var canvas=Clipped(world,ClipBox(pageBox));if(areaModel.ApplicationBox is{}application)canvas=Clipped(canvas,ClipBox(application));
             var sources=reader.GetRenderableSequence(number,o.DocumentIndex);if(sources.Count>4096||sources.Sum(s=>(long)s.Layer.Objects.Count)>4096)throw new InvalidDataException("SVG layer/object budget exceeded.");
             foreach(var source in sources)foreach(var graphic in source.Layer.Objects)Draw(canvas,source,graphic);
+            foreach(var stamp in stamps)
+            {
+                if(stamp.PageRef!=document.Pages[number-1].Id)continue;
+                var pngUri="data:image/png;base64,"+Convert.ToBase64String(PngEncoder.EncodeRgba(stamp.Width,stamp.Height,stamp.Rgba));
+                var hostGroup=stamp.Clip is{}clip?Clipped(canvas,ClipBox(new(stamp.Boundary.X+clip.X,stamp.Boundary.Y+clip.Y,clip.Width,clip.Height))):canvas;
+                hostGroup.Add(E("image",A("x",N(stamp.Boundary.X)),A("y",N(stamp.Boundary.Y)),A("width",N(stamp.Boundary.Width)),A("height",N(stamp.Boundary.Height)),A("preserveAspectRatio","none"),new XAttribute(Xlink+"href",pngUri)));
+            }
             if(omittedLinks.Count!=0)throw new InvalidDataException("Validated SVG links were not matched by rendered source objects.");
             var notices=new StringBuilder();foreach(var notice in fonts.Notices()){if(notice.Length>1024*1024-notices.Length)throw new InvalidDataException("SVG font notice budget exceeded.");notices.Append(notice).Append('\n');}if(notices.Length!=0)svg.Add(E("metadata",A("id","ofd-font-notices"),notices.ToString()));
             using var buffer=new LimitedBuffer(o.MaxOutputBytes);using(var writer=XmlWriter.Create(buffer,new XmlWriterSettings{Encoding=new UTF8Encoding(false,true),CloseOutput=false,OmitXmlDeclaration=false,CheckCharacters=true,NewLineChars="\n"}))new XDocument(new XDeclaration("1.0","utf-8",null),svg).WriteTo(writer);return buffer.Bytes();

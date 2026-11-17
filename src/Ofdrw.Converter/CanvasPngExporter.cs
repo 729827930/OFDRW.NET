@@ -16,6 +16,8 @@ public sealed record CanvasPngOptions(int DocumentIndex=0,IReadOnlyList<int>? Pa
     /// <summary>Opaque RGB8 background; null and nonopaque values explicitly
     /// refuse. The existing positional constructor/deconstruction stays intact.</summary>
     public Rgba? Background {get;init;}=new Rgba(255,255,255);
+    /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
+    public bool FlattenSignatures {get;init;}
 }
 public sealed record PngPageInfo(int PageIndex,int Width,int Height,int Rotation,double PixelsPerMillimeter,uint PixelsPerMeter,string EntryName,int Bytes,string SHA256);
 /// <summary>Owned encoded bytes; GetPngBytes returns a fresh caller-owned copy.</summary>
@@ -41,7 +43,7 @@ public static class CanvasPngExporter
         var pages=new List<ExportedPngPage>();long encoded=0;
         foreach(var p in plan.Pages)
         {
-            var(pixels,width,height)=CanvasPageRaster.Render(reader,p,o,plan.Background);
+            var(pixels,width,height)=CanvasPageRaster.Render(reader,p,o,plan.Background,plan.Stamps);
             var bytes=PngEncoder.EncodeRgb(width,height,pixels,plan.Density);encoded+=bytes.Length;
             if(encoded+65536>o.MaxOutputBytes)throw new InvalidDataException("PNG encoded output budget exceeded.");
             pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,plan.Density,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes))),bytes,plan.Background));

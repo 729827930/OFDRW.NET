@@ -18,6 +18,7 @@ internal static class HtmlExportCommands
                 case "--document":options=options with{DocumentIndex=Positive(Value())-1};break;
                 case "--width":options=options with{WidthPixels=Positive(Value())};break;
                 case "--flatten-annotations":options=options with{FlattenAnnotations=true};break;
+                case "--flatten-signatures":options=options with{FlattenSignatures=true};break;
                 case "--omit-document-extensions":options=options with{OmitDocumentExtensions=true};break;
                 default:throw new ArgumentException("Unknown export-html option: "+flag);
             }

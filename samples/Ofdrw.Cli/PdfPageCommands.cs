@@ -18,6 +18,7 @@ internal static class PdfPageCommands
                 case "--pages":var value=Value();if(value.Length>11000)throw new ArgumentException("PDF page selection too long.");var tokens=value.Split(',');if(tokens.Length>1000)throw new ArgumentException("PDF occurrence limit1000 exceeded.");options=options with{PageIndexes=tokens.Select(Index).ToArray()};break;
                 case "--document":document=Index(Value());break;
                 case "--flatten-annotations":options=options with{FlattenAnnotations=true};break;
+                case "--flatten-signatures":options=options with{FlattenSignatures=true};break;
                 case "--embed-attachments":options=options with{EmbedAttachments=true};break;
                 case "--namespace-bookmarks":options=options with{NamespaceBookmarks=true};break;
                 case "--embed-custom-tags":options=options with{EmbedCustomTags=true};break;

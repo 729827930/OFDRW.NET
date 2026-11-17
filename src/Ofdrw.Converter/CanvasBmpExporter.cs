@@ -11,7 +11,9 @@ namespace Ofdrw.Converter;
 public sealed record CanvasBmpOptions(int DocumentIndex=0,IReadOnlyList<int>? PageIndexes=null,double PixelsPerMillimeter=2,int Rotation=0,ImageIndexBase IndexBase=ImageIndexBase.Page,int MaxTotalPixels=4*1024*1024,int MaxOutputBytes=32*1024*1024)
 {
     public Rgba? Background {get;init;}=new Rgba(255,255,255);
-    internal CanvasPngOptions RasterOptions()=>new(DocumentIndex,PageIndexes,PixelsPerMillimeter,Rotation,IndexBase,MaxTotalPixels,MaxOutputBytes){Background=Background};
+    /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
+    public bool FlattenSignatures {get;init;}
+    internal CanvasPngOptions RasterOptions()=>new(DocumentIndex,PageIndexes,PixelsPerMillimeter,Rotation,IndexBase,MaxTotalPixels,MaxOutputBytes){Background=Background,FlattenSignatures=FlattenSignatures};
 }
 public sealed record BmpPageInfo(int PageIndex,int Width,int Height,int Rotation,double PixelsPerMillimeter,uint PixelsPerMeter,string EntryName,int Bytes,string SHA256,int BitsPerPixel=24);
 public sealed class ExportedBmpPage
@@ -45,7 +47,7 @@ public static class CanvasBmpExporter
         var pages=new List<ExportedBmpPage>();
         foreach(var p in plan.Pages)
         {
-            var(pixels,width,height)=CanvasPageRaster.Render(reader,p,raster,plan.Background);
+            var(pixels,width,height)=CanvasPageRaster.Render(reader,p,raster,plan.Background,plan.Stamps);
             var bytes=BmpEncoder.EncodeRgb(width,height,pixels,(int)plan.Density);
             pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,plan.Density,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes))),bytes,plan.Background));
         }
