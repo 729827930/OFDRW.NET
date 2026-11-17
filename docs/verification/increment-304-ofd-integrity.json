@@ -1,0 +1,78 @@
+{
+  "round": 304,
+  "baseCommit": "d62a09dd71038c3860667806d144c2b674090c39",
+  "scope": "Sixth crypto-module increment: bounded managed OFD package integrity protection and verification container (Ofdrw.Tool.OfdIntegrityProtection), mirroring upstream ofdrw-crypto OFDIntegrity / OFDIntegrityVerifier / GMProtectSigner / GMProtectVerifier per GM/T 0099-2020 §6.3 / §7.3. Composes delivered and unchanged OfdEntryManifest (155, OFDEntries.xml), SignedDataSigner (296), SignedDataVerifier (295) and OfdPackage / OfdPackageBuilder / PackagePath. Protects both plaintext and already-encrypted OFD packages, supports custom SignedValueLocation with cleanup on re-protection and Base64 digest variants, authenticates the GB/T 35275 SM2-with-SM3 SignedData signature over OFDEntries.xml first, and reconciles the entire ZIP entry set against FileList (detecting unexpected smuggled files, missing files and duplicate IDs/locations). CertificateTrustStatus is always NOT_VERIFIED; no X.509 certificate-chain/trust/CRL/OCSP/validity check and no PEM/PKCS#12 file loading. Synthetic keys/certs only; no network access.",
+  "upstream": {
+    "commit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
+    "reviewed": [
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/OFDIntegrity.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/OFDIntegrityVerifier.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/GMProtectSigner.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/GMProtectVerifier.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/ProtectSigner.java",
+      "ofdrw-crypto/src/main/java/org/ofdrw/crypto/integrity/ProtectVerifier.java"
+    ],
+    "javaExecuted": false
+  },
+  "sourceReview": {
+    "passed": true,
+    "files": {
+      "src/Ofdrw.Tool/OfdIntegrityProtection.cs": "2cc32b27910436247bd6a478a52f16f8d2e0357519ec3c2db5f901483a379a8c",
+      "samples/Ofdrw.Cli/OfdIntegrityCommands.cs": "a2c0b28cb7c7d4ba3ca6fcd4b75784689d50056f55ef43d7b5666b23c010274d",
+      "samples/Ofdrw.Cli/Program.cs": "26625171f14c814183a6202d65bf9d96f54fb9b376d4a0e7cdda2a0394dbeecc",
+      "tests/Ofdrw.Tests/OfdIntegrityProtectionTests.cs": "336269900d509ed8b7c76cbd0cf39c2ea65066c6a2b9cebd0a32fcd1c9e26d03",
+      "tests/Ofdrw.Tests/Program.cs": "089ff7593ef5031669575886cb2b3e772ea425da27a66924531e6a0a4bae0666",
+      "scripts/acceptance_ofd_integrity.py": "618b371ffb5ee451b6d273148964cbb4d84616b40509973fd97ead603d6008e5",
+      "docs/OFD-INTEGRITY.md": "b0126958d5785bd4c240f90723520ce6d1fc3515073495e3280495de3ae14d84"
+    }
+  },
+  "tests": {
+    "classes": [
+      { "path": "tests/Ofdrw.Tests/OfdIntegrityProtectionTests.cs", "cases": 8, "failures": 0 }
+    ],
+    "fullSuite": {
+      "tests": 2100,
+      "failures": 0,
+      "resultXmlSha256": "b3a35b41ba7e4f40297ccd1d9cbf25943104c9726c05a65fc0f540843e00472c"
+    }
+  },
+  "publish": {
+    "files": 27,
+    "twoPublishesByteIdentical": 27
+  },
+  "integrityAcceptance": {
+    "passed": true,
+    "checks": 27,
+    "reportSha256": "fc0874e491c69c99a37e536dff795e31e42da0d275a90d805cdf77ad8186ec48",
+    "script": "scripts/acceptance_ofd_integrity.py",
+    "openssl": {
+      "available": true,
+      "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "opensslSelfSignedCertAccepted": true,
+      "opensslVerifiedDotNetIntegritySignature": true
+    }
+  },
+  "regressionAcceptances": [
+    "acceptance_ofd_document_crypto.py: 38/38 passed",
+    "acceptance_ofd_document_signing.py: 39/39 passed",
+    "acceptance_signed_data_sign.py: 72/72 passed",
+    "acceptance_signed_data_verify.py: 61/61 passed"
+  ],
+  "generalAcceptance": {
+    "passed": true,
+    "checks": 23,
+    "reportSha256": "472fa9d3cfd3fee03886c2c868ba9493575a6510e15506d017bfa51c88169e8c"
+  },
+  "samples": {
+    "sourceOfdSha256": "364b6cce4ee1c0a15e119e9f47cd32e5850783bb6d8c046f1b6dce9adeea9e48",
+    "protectedOfdSha256": "a86a7cbf275508d4be44647f46452d710588eed8166188b2ddd23e5a2a0d026a",
+    "protectedEncryptedOfdSha256": "2714b5eeff71ac96a47c3da5c4a6ea660b5bf7e17d0fc61512630c5b8c7f2765",
+    "katJsonSha256": "623c85939b7f2c4a0900fd4a97e4712939d0edb6a52d374062a7d2a8bdb2dda4",
+    "readmeSha256": "463047097c09f41aa170cb6d4f69d46af0928594de5efb310fa6f5604aa6585b"
+  },
+  "limitations": [
+    "No X.509 certificate-chain, trust-anchor, CRL, OCSP or validity-time checks; CertificateTrustStatus is always NOT_VERIFIED.",
+    "No PEM / PKCS#12 file loading; callers provide synthetic scalars and DER certificates.",
+    "Synthetic keys/certificates/OFD fixtures only; no real keys, real documents or network access."
+  ]
+}
