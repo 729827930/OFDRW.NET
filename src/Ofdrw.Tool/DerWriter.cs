@@ -75,6 +75,17 @@ internal static class DerWriter
         return Tlv(0x18, Encoding.ASCII.GetBytes(text));
     }
 
+    /// <summary>Encode a canonical YYMMDDHHMMSSZ UTCTime; other forms refuse.</summary>
+    internal static byte[] UtcTime(string text)
+    {
+        if (text.Length != 13 || text[12] != 'Z') throw new ArgumentException("UTCTime must be YYMMDDHHMMSSZ.");
+        for (var i = 0; i < 12; i++) if (text[i] is < '0' or > '9') throw new ArgumentException("UTCTime contains non-digit characters.");
+        Span<int> parts = stackalloc int[5];
+        for (var i = 0; i < 5; i++) parts[i] = (text[2 + i * 2] - '0') * 10 + (text[3 + i * 2] - '0');
+        if (parts[0] is < 1 or > 12 || parts[1] is < 1 or > 31 || parts[2] > 23 || parts[3] > 59 || parts[4] > 59) throw new ArgumentException("UTCTime field out of range.");
+        return Tlv(0x17, Encoding.ASCII.GetBytes(text));
+    }
+
     internal static byte[] Sequence(params byte[][] children) => Tlv(0x30, Concat(children));
 
     internal static byte[] Set(params byte[][] children) => Tlv(0x31, Concat(children));
@@ -128,7 +139,17 @@ internal static class DerWriter
         for (var i = n - 1; i >= 0; i--) output.Add((byte)(groups[i] | (i == 0 ? 0 : 0x80)));
     }
 
-    private static byte[] Tlv(byte tag, ReadOnlySpan<byte> content)
+    internal static byte[] Null() => [0x05, 0x00];
+
+    /// <summary>Encode a UCS-2 big-endian BMPString (no surrogates allowed).</summary>
+    internal static byte[] BmpString(string text)
+    {
+        foreach (var ch in text)
+            if (char.IsSurrogate(ch)) throw new ArgumentException("BMPString does not support surrogate characters.");
+        return Tlv(0x1E, Encoding.BigEndianUnicode.GetBytes(text));
+    }
+
+    internal static byte[] Tlv(byte tag, ReadOnlySpan<byte> content)
     {
         var length = LengthBytes(content.Length);
         var encoded = new byte[1 + length.Length + content.Length];

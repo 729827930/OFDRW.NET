@@ -9,7 +9,7 @@ public enum SesVersion { V1 = 1, V4 = 4, V5 = 5 }
 public sealed record SesLimits(int MaxInputBytes = 8 * 1024 * 1024, int MaxDepth = 16, int MaxSequenceElements = 4096, int MaxNodes = 100000, int MaxStringChars = 4096, int MaxOpaqueBytes = 4 * 1024 * 1024, int MaxExtensions = 256);
 
 public sealed record SesHeader(string Id, int Version, string Vid);
-public sealed record SesProperty(int Type, string Name, int CertListCount, string CreateDate, string ValidStart, string ValidEnd);
+public sealed record SesProperty(int Type, string Name, int CertListCount, string CreateDate, string ValidStart, string ValidEnd, IReadOnlyList<byte[]>? Certs = null);
 public sealed record SesPicture(string Type, byte[] Data, int WidthMm, int HeightMm);
 public sealed record SesExtData(string Oid, bool Critical, byte[] Value);
 public sealed record SesSignInfo(byte[] CertDer, string SignatureAlgorithm, byte[] SignData);
@@ -177,14 +177,16 @@ public static class SesStructure
         if (property.Length != 6) throw new InvalidDataException("SES_ESPropertyInfo must contain type/name/certList/createDate/validStart/validEnd.");
         var type = NonNegativeInt(property[0], "seal type");
         var name = Utf8(property[1], limits);
-        var certCount = Sequence(property[2]).Length;
+        var certNodes = Sequence(property[2]);
+        var certs = new List<byte[]>(certNodes.Length);
+        foreach (var certNode in certNodes) certs.Add(OctetString(certNode, limits));
         var created = UtcTime(property[3]);
         var validStart = UtcTime(property[4]);
         var validEnd = UtcTime(property[5]);
         var picture = ParsePicture(children[3], limits);
         var extensions = children.Length == 5 ? ParseExtensions(children[4], limits) : [];
         return new SesSealInfo(header, esId,
-            new SesProperty(type, name, certCount, created, validStart, validEnd), picture, extensions);
+            new SesProperty(type, name, certs.Count, created, validStart, validEnd, certs), picture, extensions);
     }
 
     private static SesHeader ParseHeader(DerNode node, SesLimits limits, int expectedVersion)

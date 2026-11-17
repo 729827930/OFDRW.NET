@@ -22,6 +22,24 @@ public sealed record SesBuilderLimits(
 /// byte budget refuses explicitly. NOT_VERIFIED; not the full OFD document signing flow.</summary>
 public static class SesStructureBuilder
 {
+    /// <summary>Re-encode a parsed v1 seal (esealInfo/signInfo, GM/T 0031-2014) to DER.</summary>
+    public static byte[] BuildSealV1(SesSeal seal, SesBuilderLimits? limits = null)
+    {
+        var l = limits ?? new SesBuilderLimits();
+        if (seal is null) throw new ArgumentException("SES seal must not be null.");
+        return Bounded(SealV1(seal, l), l);
+    }
+
+    /// <summary>Re-encode a parsed v1 signature (toSign/signature, GM/T 0031-2014) to DER.</summary>
+    public static byte[] BuildSignatureV1(SesSignature signature, SesBuilderLimits? limits = null)
+    {
+        var l = limits ?? new SesBuilderLimits();
+        if (signature is null) throw new ArgumentException("SES signature must not be null.");
+        return Bounded(DerWriter.Sequence(
+            TbsV1(signature.ToSign, l),
+            Bits(signature.SignatureValue, l, "signature value")), l);
+    }
+
     /// <summary>Re-encode a parsed v4 seal (esealInfo/cert/signAlgID/signedValue) to DER.</summary>
     public static byte[] BuildSealV4(SesV4Seal seal, SesBuilderLimits? limits = null)
     {
@@ -70,6 +88,18 @@ public static class SesStructureBuilder
         return Bounded(DerWriter.Sequence(children.ToArray()), l);
     }
 
+    private static byte[] SealV1(SesSeal seal, SesBuilderLimits l)
+    {
+        if (seal.Info is null) throw new ArgumentException("SES v1 seal Info must not be null.");
+        if (seal.SignInfo is null) throw new ArgumentException("SES v1 seal SignInfo must not be null.");
+        return DerWriter.Sequence(
+            SealInfoV1(seal.Info, l),
+            DerWriter.Sequence(
+                Octet(seal.SignInfo.CertDer, l, "seal certificate"),
+                DerWriter.Oid(seal.SignInfo.SignatureAlgorithm),
+                Bits(seal.SignInfo.SignData, l, "seal signData")));
+    }
+
     private static byte[] SealV4(SesV4Seal seal, SesBuilderLimits l) => DerWriter.Sequence(
         SealInfoV4(seal.Info, l),
         Octet(seal.CertDer, l, "seal certificate"),
@@ -86,6 +116,37 @@ public static class SesStructureBuilder
             Bits(seal.SignedValue, l, "seal signedValue")
         };
         if (seal.TimeStamp is not null) children.Add(DerWriter.ExplicitTag(0, Bits(seal.TimeStamp, l, "seal timeStamp")));
+        return DerWriter.Sequence(children.ToArray());
+    }
+
+    internal static byte[] SealInfoV1(SesSealInfo info, SesBuilderLimits l)
+    {
+        var p = info.Property;
+        var certs = p.Certs ?? (p.CertListCount == 0
+            ? Array.Empty<byte[]>()
+            : throw new ArgumentException("SES v1 seal property must include Certs matching CertListCount."));
+        if (certs.Count != p.CertListCount)
+            throw new InvalidDataException($"SES v1 CertListCount ({p.CertListCount}) does not match Certs.Count ({certs.Count}).");
+        if (certs.Count > l.MaxCerts) throw new InvalidDataException("SES certList count limit exceeded.");
+        var certItems = new byte[certs.Count][];
+        for (var i = 0; i < certs.Count; i++) certItems[i] = Octet(certs[i], l, "certList certificate");
+
+        var propDer = DerWriter.Sequence(
+            Int(p.Type, "seal type"),
+            Utf8(p.Name, l, "seal name"),
+            DerWriter.Sequence(certItems),
+            DerWriter.UtcTime(p.CreateDate),
+            DerWriter.UtcTime(p.ValidStart),
+            DerWriter.UtcTime(p.ValidEnd));
+
+        var children = new List<byte[]>
+        {
+            Header(info.Header, 1, l),
+            Ia5(info.EsId, l, "esID"),
+            propDer,
+            Picture(info.Picture, l)
+        };
+        if (info.Extensions.Count > 0) children.Add(Extensions(info.Extensions, l));
         return DerWriter.Sequence(children.ToArray());
     }
 
@@ -115,6 +176,19 @@ public static class SesStructureBuilder
         };
         if (info.Extensions.Count > 0) children.Add(Extensions(info.Extensions, l));
         return DerWriter.Sequence(children.ToArray());
+    }
+
+    internal static byte[] TbsV1(SesTbsSign tbs, SesBuilderLimits l)
+    {
+        if (tbs.Version != 1) throw new InvalidDataException($"SES v1 build requires TBS_Sign version 1; declared {tbs.Version}.");
+        return DerWriter.Sequence(
+            Int(tbs.Version, "TBS_Sign version"),
+            SealV1(tbs.Seal, l),
+            Bits(tbs.TimeInfo, l, "timeInfo"),
+            Bits(tbs.DataHash, l, "dataHash"),
+            Ia5(tbs.PropertyInfo, l, "propertyInfo"),
+            Octet(tbs.CertDer, l, "signer certificate"),
+            DerWriter.Oid(tbs.SignatureAlgorithm));
     }
 
     internal static byte[] TbsV4(SesV4TbsSign tbs, SesBuilderLimits l)

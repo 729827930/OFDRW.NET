@@ -92,29 +92,7 @@ public static class PemLoader
         {
             if (label == "ENCRYPTED PRIVATE KEY")
                 throw new NotSupportedException("Encrypted PKCS#8 PEM private keys are not supported; supply unencrypted PKCS#8 or SEC1 EC key.");
-            if (label == "PRIVATE KEY")
-            {
-                // PKCS#8 OneAsymmetricKey ::= SEQUENCE { version INTEGER, privateKeyAlgorithm AlgId, privateKey OCTET STRING, ... }
-                var root = DerReader.Parse(data, new DerLimits(l.MaxDecodedBytes, 10, 32, 128));
-                if (root.Tag != 0x30 || root.Children is null || root.Children.Length < 3)
-                    throw new InvalidDataException("Malformed PKCS#8 PrivateKeyInfo DER.");
-                if (root.Children[1].Tag != 0x30 || root.Children[1].Children is null || root.Children[1].Children!.Length < 1)
-                    throw new InvalidDataException("Malformed PKCS#8 AlgorithmIdentifier.");
-                var alg = root.Children[1].Children!;
-                var oid = DecodeOid(alg[0].Content);
-                if (oid is not (IdEcPublicKey or Sm2CurveOid))
-                    throw new NotSupportedException($"Unsupported private key algorithm '{oid}'; SM2/EC required.");
-                if (alg.Length >= 2 && alg[1].Tag == 0x06)
-                {
-                    var curve = DecodeOid(alg[1].Content);
-                    if (curve != Sm2CurveOid)
-                        throw new NotSupportedException($"Unsupported EC curve '{curve}'; SM2 curve required.");
-                }
-                if (root.Children[2].Tag != 0x04)
-                    throw new InvalidDataException("Malformed PKCS#8 privateKey OCTET STRING.");
-                var (scalar, pub) = ParseSec1EcPrivateKey(root.Children[2].Content.ToArray(), requireSm2CurveIfPresent: true, l);
-                return new PemPrivateKeyResult(scalar, pub, "PKCS8");
-            }
+            if (label == "PRIVATE KEY") return ParsePkcs8Der(data, l);
             if (label == "EC PRIVATE KEY")
             {
                 var (scalar, pub) = ParseSec1EcPrivateKey(data, requireSm2CurveIfPresent: true, l);
@@ -122,6 +100,31 @@ public static class PemLoader
             }
         }
         throw new InvalidDataException("PEM input contains no supported PRIVATE KEY or EC PRIVATE KEY block.");
+    }
+
+    internal static PemPrivateKeyResult ParsePkcs8Der(byte[] data, PemLimits? limits = null)
+    {
+        var l = ResolveLimits(limits);
+        // PKCS#8 OneAsymmetricKey ::= SEQUENCE { version INTEGER, privateKeyAlgorithm AlgId, privateKey OCTET STRING, ... }
+        var root = DerReader.Parse(data, new DerLimits(l.MaxDecodedBytes, 10, 32, 128));
+        if (root.Tag != 0x30 || root.Children is null || root.Children.Length < 3)
+            throw new InvalidDataException("Malformed PKCS#8 PrivateKeyInfo DER.");
+        if (root.Children[1].Tag != 0x30 || root.Children[1].Children is null || root.Children[1].Children!.Length < 1)
+            throw new InvalidDataException("Malformed PKCS#8 AlgorithmIdentifier.");
+        var alg = root.Children[1].Children!;
+        var oid = DecodeOid(alg[0].Content);
+        if (oid is not (IdEcPublicKey or Sm2CurveOid))
+            throw new NotSupportedException($"Unsupported private key algorithm '{oid}'; SM2/EC required.");
+        if (alg.Length >= 2 && alg[1].Tag == 0x06)
+        {
+            var curve = DecodeOid(alg[1].Content);
+            if (curve != Sm2CurveOid)
+                throw new NotSupportedException($"Unsupported EC curve '{curve}'; SM2 curve required.");
+        }
+        if (root.Children[2].Tag != 0x04)
+            throw new InvalidDataException("Malformed PKCS#8 privateKey OCTET STRING.");
+        var (scalar, pub) = ParseSec1EcPrivateKey(root.Children[2].Content.ToArray(), requireSm2CurveIfPresent: true, l);
+        return new PemPrivateKeyResult(scalar, pub, "PKCS8");
     }
 
     public static string ExportCertificatePem(byte[] certDer)
@@ -148,6 +151,9 @@ public static class PemLoader
     }
 
     public static string ExportPrivateKeyPkcs8Pem(byte[] privateKey32, byte[]? publicKey65 = null)
+        => EncodePem("PRIVATE KEY", EncodePkcs8Der(privateKey32, publicKey65));
+
+    internal static byte[] EncodePkcs8Der(byte[] privateKey32, byte[]? publicKey65 = null)
     {
         ArgumentNullException.ThrowIfNull(privateKey32);
         if (privateKey32.Length != Sm2Signature.FieldSize)
@@ -158,11 +164,10 @@ public static class PemLoader
             DerWriter.OctetString(privateKey32),
             DerWriter.ExplicitTag(0, DerWriter.Oid(Sm2CurveOid)),
             DerWriter.ExplicitTag(1, DerWriter.BitString(derivedPub)));
-        var pkcs8 = DerWriter.Sequence(
+        return DerWriter.Sequence(
             DerWriter.Integer([0x00]),
             DerWriter.Sequence(DerWriter.Oid(IdEcPublicKey), DerWriter.Oid(Sm2CurveOid)),
             DerWriter.OctetString(ecPriv));
-        return EncodePem("PRIVATE KEY", pkcs8);
     }
 
     private static (byte[] Scalar, byte[]? PublicKey) ParseSec1EcPrivateKey(byte[] sec1Der, bool requireSm2CurveIfPresent, PemLimits l)
@@ -234,7 +239,7 @@ public static class PemLoader
 
     private static string EncodePem(string label, byte[] der) => PemEncoding.WriteString(label, der).Replace("\r\n", "\n");
 
-    private static string DecodeOid(ReadOnlySpan<byte> bytes)
+    internal static string DecodeOid(ReadOnlySpan<byte> bytes)
     {
         if (bytes.Length == 0) throw new InvalidDataException("Empty OID.");
         var sb = new StringBuilder();

@@ -14,7 +14,9 @@ internal static class OfdCertCommands
         if (args[0] == "create-sm2-cert") return CreateCert(args);
         if (args[0] == "create-sm2-crl") return CreateCrl(args);
         if (args[0] == "verify-cert-chain") return VerifyChainCli(args);
-        throw new ArgumentException("inspect-pem <file.pem> | create-sm2-cert <spec.json> <out> [--pem] [--k=<kHex>] | create-sm2-crl <spec.json> <out> [--pem] [--k=<kHex>] | verify-cert-chain <leaf> <trustAnchor> [--intermediate=<path>] [--crl=<path>] [--time=<iso8601>]");
+        if (args[0] == "export-sm2-p12") return ExportSm2P12(args);
+        if (args[0] == "inspect-sm2-p12") return InspectSm2P12(args);
+        throw new ArgumentException("inspect-pem <file.pem> | create-sm2-cert <spec.json> <out> [--pem] [--k=<kHex>] | create-sm2-crl <spec.json> <out> [--pem] [--k=<kHex>] | verify-cert-chain <leaf> <trustAnchor> [--intermediate=<path>] [--crl=<path>] [--time=<iso8601>] | export-sm2-p12 <key> <cert> <password> <out.p12> [--name=<alias>] [--chain=<path>] | inspect-sm2-p12 <in.p12> <password> [--out-key=<pem>] [--out-cert=<pem>]");
     }
 
     internal static (List<string> Positional, OfdTrustVerificationOptions? Trust) ParseTrustFlags(IEnumerable<string> args)
@@ -307,6 +309,76 @@ internal static class OfdCertCommands
     }
 
     private static string ResolvePath(string dir, string p) => Path.IsPathRooted(p) ? p : Path.GetFullPath(Path.Combine(dir, p));
+
+    private static int ExportSm2P12(string[] args)
+    {
+        string? name = null;
+        var extra = new List<byte[]>();
+        var pos = new List<string>();
+        foreach (var a in args.Skip(1))
+        {
+            if (a.StartsWith("--name=", StringComparison.Ordinal)) name = a[7..];
+            else if (a.StartsWith("--chain=", StringComparison.Ordinal)) extra.AddRange(ReadCertOrCrlFile(a[8..], isCrl: false));
+            else pos.Add(a);
+        }
+        if (pos.Count != 4)
+            throw new ArgumentException("export-sm2-p12 <privateKey.pem> <cert> <password> <out.p12> [--name=<alias>] [--chain=<path>]");
+
+        var keyText = Encoding.UTF8.GetString(ReadBounded(pos[0], "private key", MaxFileBytes));
+        var priv = PemLoader.LoadPrivateKeyFromPem(keyText).PrivateKey;
+        var leafCert = ReadCertOrCrlFile(pos[1], isCrl: false)[0];
+        var pfx = Pkcs12Tools.ExportSm2Pkcs12(priv, leafCert, pos[2], extra.Count > 0 ? extra : null, new Pkcs12ExportOptions(FriendlyName: name));
+        WriteNewFile(pos[3], pfx);
+
+        var rep = new
+        {
+            Kind = "Pkcs12Export",
+            OutputFile = Path.GetFullPath(pos[3]),
+            OutputBytes = pfx.Length,
+            OutputSha256 = Convert.ToHexStringLower(SHA256.HashData(pfx)),
+            CertificateCount = 1 + extra.Count,
+            FriendlyName = name,
+            LeafSubject = OfdCertificateTrust.FormatDn(X509Structure.ParseCertificate(leafCert).Tbs.Subject)
+        };
+        Console.WriteLine(JsonSerializer.Serialize(rep, new JsonSerializerOptions { WriteIndented = true }));
+        return 0;
+    }
+
+    private static int InspectSm2P12(string[] args)
+    {
+        string? outKey = null;
+        string? outCert = null;
+        var pos = new List<string>();
+        foreach (var a in args.Skip(1))
+        {
+            if (a.StartsWith("--out-key=", StringComparison.Ordinal)) outKey = a[10..];
+            else if (a.StartsWith("--out-cert=", StringComparison.Ordinal)) outCert = a[11..];
+            else pos.Add(a);
+        }
+        if (pos.Count != 2)
+            throw new ArgumentException("inspect-sm2-p12 <in.p12> <password> [--out-key=<pem>] [--out-cert=<pem>]");
+
+        var pfx = ReadBounded(pos[0], "PKCS#12 file", MaxFileBytes);
+        var loaded = Pkcs12Tools.LoadSm2Pkcs12(pfx, pos[1]);
+        if (outKey != null)
+            WriteNewFile(outKey, Encoding.UTF8.GetBytes(PemLoader.ExportPrivateKeyPkcs8Pem(loaded.PrivateKey)));
+        if (outCert != null)
+            WriteNewFile(outCert, Encoding.UTF8.GetBytes(PemLoader.ExportCertificatePem(loaded.CertificateDer)));
+
+        var rep = new
+        {
+            Kind = "Pkcs12Inspect",
+            InputFile = Path.GetFullPath(pos[0]),
+            CertificateCount = loaded.CertificateChainDer.Count,
+            LeafSubject = OfdCertificateTrust.FormatDn(X509Structure.ParseCertificate(loaded.CertificateDer).Tbs.Subject),
+            ChainSubjects = loaded.CertificateChainDer.Select(c => OfdCertificateTrust.FormatDn(X509Structure.ParseCertificate(c).Tbs.Subject)).ToArray(),
+            loaded.FriendlyName,
+            LocalKeyIdHex = loaded.LocalKeyId is null ? null : Convert.ToHexStringLower(loaded.LocalKeyId),
+            PrivateKeyPublicHex = Convert.ToHexStringLower(Sm2Signature.DerivePublicKey(loaded.PrivateKey))
+        };
+        Console.WriteLine(JsonSerializer.Serialize(rep, new JsonSerializerOptions { WriteIndented = true }));
+        return 0;
+    }
 
     private static byte[] ReadBounded(string path, string label, int maxBytes)
     {

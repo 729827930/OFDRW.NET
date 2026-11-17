@@ -36,7 +36,7 @@ internal static class OfdDocumentSigningCommands
         if (root.ValueKind != JsonValueKind.Object) throw new InvalidDataException("Seal spec JSON must be an object.");
 
         var version = GetInt(root, "Version") ?? 4;
-        if (version is not (4 or 5)) throw new NotSupportedException($"Unsupported SES seal version {version}; only 4 or 5 is supported.");
+        if (version is not (1 or 4 or 5)) throw new NotSupportedException($"Unsupported SES seal version {version}; only 1, 4, or 5 is supported.");
 
         var header = new SesHeader(
             GetString(root, "HeaderId") ?? "ES",
@@ -50,10 +50,12 @@ internal static class OfdDocumentSigningCommands
         var validStart = RequireString(root, "ValidStart");
         var validEnd = RequireString(root, "ValidEnd");
 
-        var certs = ReadByteList(root, specDir, "CertPaths", "CertsBase64");
+        var certs = ReadCertList(root, specDir, "CertPaths", "CertsBase64");
         var digests = ReadCertDigests(root);
+        if (version == 1 && certs.Count == 0)
+            throw new InvalidDataException("SES v1 seal requires at least one entry in CertPaths/CertsBase64.");
         if (certs.Count == 0 && digests.Count == 0)
-            throw new InvalidDataException("SES v4/v5 seal requires at least one entry in CertPaths/CertsBase64 or CertDigests.");
+            throw new InvalidDataException("SES seal requires at least one entry in CertPaths/CertsBase64 or CertDigests.");
 
         var picType = GetString(root, "PictureType") ?? "png";
         var picData = ReadBytesSpec(root, specDir, "PicturePath", "PictureBase64", MaxBinaryBytes)
@@ -63,7 +65,7 @@ internal static class OfdDocumentSigningCommands
         var picture = new SesPicture(picType, picData, widthMm, heightMm);
 
         var extensions = ReadExtensions(root);
-        var makerCert = ReadBytesSpec(root, specDir, "MakerCertPath", "MakerCertBase64", MaxBinaryBytes)
+        var makerCert = ReadCertSpec(root, specDir, "MakerCertPath", "MakerCertBase64")
             ?? throw new InvalidDataException("MakerCertPath or MakerCertBase64 is required.");
         var makerKey = ReadPrivateKeySpec(root, specDir, "MakerPrivateKeyHex", "MakerPrivateKeyPath");
         byte[]? fixedK = kHex is not null
@@ -71,7 +73,17 @@ internal static class OfdDocumentSigningCommands
             : (GetString(root, "FixedKHex") is { } fk ? ParseHexKey(fk, "SM2 nonce FixedKHex") : null);
 
         byte[] der;
-        if (version == 4)
+        if (version == 1)
+        {
+            var info = new SesSealInfo(
+                header,
+                esId,
+                new SesProperty(propType, name, certs.Count, createDate, validStart, validEnd, certs),
+                picture,
+                extensions);
+            der = OfdDocumentSigning.CreateSignedSealV1(info, makerCert, makerKey, fixedK);
+        }
+        else if (version == 4)
         {
             var info = new SesV4SealInfo(
                 header,
@@ -136,17 +148,17 @@ internal static class OfdDocumentSigningCommands
         if (mode is "digital" or "gbt35275" or "gbt35275ds")
         {
             var privKey = ReadPrivateKeySpec(root, specDir, "PrivateKeyHex", "PrivateKeyPath");
-            var certDer = ReadBytesSpec(root, specDir, "CertificatePath", "CertificateBase64", MaxBinaryBytes)
+            var certDer = ReadCertSpec(root, specDir, "CertificatePath", "CertificateBase64")
                 ?? throw new InvalidDataException("CertificatePath or CertificateBase64 is required for digital signing.");
             var b64 = GetBool(root, "EnableFileHashBase64") ?? false;
             container = new OfdDigitalSignContainerOptions(privKey, certDer, b64, fixedK);
         }
-        else if (mode is "ses" or "seal" or "sesv4" or "sesv5")
+        else if (mode is "ses" or "seal" or "sesv1" or "sesv4" or "sesv5")
         {
             var sealDer = ReadBytesSpec(root, specDir, "SealPath", "SealBase64", MaxBinaryBytes)
                 ?? throw new InvalidDataException("SealPath or SealBase64 is required for SES signing.");
             var privKey = ReadPrivateKeySpec(root, specDir, "SignerPrivateKeyHex", "SignerPrivateKeyPath");
-            var certDer = ReadBytesSpec(root, specDir, "SignerCertificatePath", "SignerCertificateBase64", MaxBinaryBytes)
+            var certDer = ReadCertSpec(root, specDir, "SignerCertificatePath", "SignerCertificateBase64")
                 ?? throw new InvalidDataException("SignerCertificatePath or SignerCertificateBase64 is required for SES signing.");
             var timeInfo = GetString(root, "TimeInfo");
             byte[]? ts = GetString(root, "TimeStampBase64") is { } tsB64 ? Convert.FromBase64String(tsB64) : null;
@@ -308,23 +320,42 @@ internal static class OfdDocumentSigningCommands
             var raw = ReadBounded(ResolveSpecPath(specDir, p), pathProp, 4096);
             if (raw.Length == 32) return raw;
             var text = System.Text.Encoding.UTF8.GetString(raw).Trim();
+            if (text.Contains("-----BEGIN ", StringComparison.Ordinal))
+                return PemLoader.LoadPrivateKeyFromPem(text).PrivateKey;
             return ParseHexKey(text, pathProp);
         }
         throw new InvalidDataException($"{hexProp} or {pathProp} is required.");
     }
 
-    private static IReadOnlyList<byte[]> ReadByteList(JsonElement obj, string specDir, string pathsProp, string base64Prop)
+    private static byte[]? ReadCertSpec(JsonElement obj, string specDir, string pathProp, string base64Prop)
+    {
+        if (GetString(obj, pathProp) is { } p)
+            return DecodeCertFile(ReadBounded(ResolveSpecPath(specDir, p), pathProp, MaxBinaryBytes));
+        if (GetString(obj, base64Prop) is { } b64)
+            return Convert.FromBase64String(b64);
+        return null;
+    }
+
+    private static IReadOnlyList<byte[]> ReadCertList(JsonElement obj, string specDir, string pathsProp, string base64Prop)
     {
         var list = new List<byte[]>();
         if (TryGetProp(obj, pathsProp, out var pathsEl) && pathsEl.ValueKind == JsonValueKind.Array)
             foreach (var item in pathsEl.EnumerateArray())
                 if (item.GetString() is { } p)
-                    list.Add(ReadBounded(ResolveSpecPath(specDir, p), pathsProp, MaxBinaryBytes));
+                    list.Add(DecodeCertFile(ReadBounded(ResolveSpecPath(specDir, p), pathsProp, MaxBinaryBytes)));
         if (TryGetProp(obj, base64Prop, out var b64El) && b64El.ValueKind == JsonValueKind.Array)
             foreach (var item in b64El.EnumerateArray())
                 if (item.GetString() is { } s)
                     list.Add(Convert.FromBase64String(s));
         return list;
+    }
+
+    private static byte[] DecodeCertFile(byte[] raw)
+    {
+        var text = System.Text.Encoding.UTF8.GetString(raw);
+        if (text.Contains("-----BEGIN ", StringComparison.Ordinal))
+            return PemLoader.LoadCertificatesFromPem(text)[0];
+        return raw;
     }
 
     private static IReadOnlyList<SesCertDigest> ReadCertDigests(JsonElement obj)

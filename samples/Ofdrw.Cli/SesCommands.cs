@@ -38,9 +38,10 @@ internal static class SesCommands
             structureKind = "Signature";
             rebuilt = v switch
             {
+                SesVersion.V1 => SesStructureBuilder.BuildSignatureV1(SesStructure.ParseSignature(der)),
                 SesVersion.V4 => SesStructureBuilder.BuildSignatureV4(SesStructure.ParseSignatureV4(der)),
                 SesVersion.V5 => SesStructureBuilder.BuildSignatureV5(SesStructure.ParseSignatureV5(der)),
-                _ => throw new NotSupportedException($"SES v{version} signature write path is not supported; only v4/v5 are built.")
+                _ => throw new NotSupportedException($"SES v{version} signature write path is not supported; only v1/v4/v5 are built.")
             };
         }
         else
@@ -50,9 +51,10 @@ internal static class SesCommands
             structureKind = "Seal";
             rebuilt = v switch
             {
+                SesVersion.V1 => SesStructureBuilder.BuildSealV1(SesStructure.ParseSeal(der)),
                 SesVersion.V4 => SesStructureBuilder.BuildSealV4(SesStructure.ParseSealV4(der)),
                 SesVersion.V5 => SesStructureBuilder.BuildSealV5(SesStructure.ParseSealV5(der)),
-                _ => throw new NotSupportedException($"SES v{version} seal write path is not supported; only v4/v5 are built.")
+                _ => throw new NotSupportedException($"SES v{version} seal write path is not supported; only v1/v4/v5 are built.")
             };
         }
         var roundTrip = rebuilt.AsSpan().SequenceEqual(der);

@@ -368,6 +368,11 @@ def main():
 
     v1seal = repo / "samples/documents/ses-v1/seal.dat"
     v1sig = repo / "samples/documents/ses-v1/signature.dat"
+    # Verify SES v1 lossless read -> build-ses round-trip parity added in increment 307
+    for label, src_path, is_sig in [("v1_seal_roundtrip", v1seal, False), ("v1_signature_roundtrip", v1sig, True)]:
+        v1_out = work / f"{label}.der"
+        rr = run_cli(a.dotnet_root, a.published, ["build-ses", str(src_path), str(v1_out)] + (["--signature"] if is_sig else []), work)
+        check(label, rr.returncode == 0 and v1_out.read_bytes() == src_path.read_bytes(), rr.stderr)
     good = work / "signature-v5-src.dat"
     trunc = work / "trunc.dat"
     trunc.write_bytes(primary["signature-v5"]["committed"][:-1])
@@ -377,8 +382,6 @@ def main():
     empty.write_bytes(b"")
     big = work / "big.dat"
     big.write_bytes(b"\x00" * (8 * 1024 * 1024 + 1))
-    refuse(["build-ses", str(v1seal)], "v1_seal_unsupported")
-    refuse(["build-ses", str(v1sig), "--signature"], "v1_signature_unsupported")
     refuse(["build-ses", str(trunc), "--signature"], "truncated")
     refuse(["build-ses", str(trailing), "--signature"], "trailing_byte")
     refuse(["build-ses", str(empty)], "empty_input")

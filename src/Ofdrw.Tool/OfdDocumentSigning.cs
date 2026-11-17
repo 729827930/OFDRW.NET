@@ -30,6 +30,29 @@ public static class OfdDocumentSigning
     public const string Sm2WithSm3Oid = "1.2.156.10197.1.501";
     public const string OfdRootPart = "OFD.xml";
 
+    /// <summary>Create and SM2-sign an SES v1 electronic seal (<c>SESeal</c>, GM/T 0031-2014) over
+    /// <c>SES_SealInfo</c> DER using <paramref name="makerPrivateKey"/> and <paramref name="makerCertDer"/>.
+    /// Supply <paramref name="fixedK"/> only for deterministic known-answer tests.</summary>
+    public static byte[] CreateSignedSealV1(
+        SesSealInfo info,
+        byte[] makerCertDer,
+        byte[] makerPrivateKey,
+        byte[]? fixedK = null,
+        SesBuilderLimits? limits = null)
+    {
+        ArgumentNullException.ThrowIfNull(info);
+        ArgumentNullException.ThrowIfNull(makerCertDer);
+        ArgumentNullException.ThrowIfNull(makerPrivateKey);
+        var l = limits ?? new SesBuilderLimits();
+        var sealInfoDer = SesStructureBuilder.SealInfoV1(info, l);
+        var rawSig = fixedK is null
+            ? Sm2Signature.Sign(makerPrivateKey, sealInfoDer, Sm2Signature.DefaultUserId)
+            : Sm2Signature.SignWithFixedK(makerPrivateKey, sealInfoDer, Sm2Signature.DefaultUserId, fixedK);
+        var sigDer = EncodeDerSignature(rawSig);
+        var seal = new SesSeal(info, new SesSignInfo((byte[])makerCertDer.Clone(), Sm2WithSm3Oid, sigDer));
+        return SesStructureBuilder.BuildSealV1(seal, l);
+    }
+
     /// <summary>Create and SM2-sign an SES v4 electronic seal (<c>SESeal</c>, GB/T 38540-2020) over
     /// <c>SES_SealInfo</c> DER using <paramref name="makerPrivateKey"/> and <paramref name="makerCertDer"/>.
     /// Supply <paramref name="fixedK"/> only for deterministic known-answer tests.</summary>
@@ -309,14 +332,29 @@ public static class OfdDocumentSigning
         {
             sigType = OfdSignatureType.Seal;
             var sesVersion = SesStructure.DetectSealVersion(ses.SealDer);
-            if (sesVersion is not (SesVersion.V4 or SesVersion.V5))
-                throw new NotSupportedException($"OFD document SES signing supports v4/v5 seals only; detected v{(int)sesVersion}.");
+            if (sesVersion is not (SesVersion.V1 or SesVersion.V4 or SesVersion.V5))
+                throw new NotSupportedException($"OFD document SES signing supports v1/v4/v5 seals only; detected v{(int)sesVersion}.");
 
             var dataHash = ComputeDigest(descriptionBytes, options.CheckMethod);
             var propertyInfo = "/" + descriptionPart;
             var timeInfo = ses.TimeInfo ?? DateTime.UtcNow.ToString("yyyyMMddHHmmss'Z'", CultureInfo.InvariantCulture);
 
-            if (sesVersion == SesVersion.V4)
+            if (sesVersion == SesVersion.V1)
+            {
+                if (ses.TimeStamp is not null)
+                    throw new NotSupportedException("SES v1 signatures do not support timeStamp.");
+                containerKind = "SESv1";
+                var seal = SesStructure.ParseSeal(ses.SealDer);
+                var tbs = new SesTbsSign(1, seal, Encoding.ASCII.GetBytes(timeInfo), dataHash, propertyInfo, (byte[])ses.SignerCertificateDer.Clone(), Sm2WithSm3Oid);
+                var tbsDer = SesStructureBuilder.TbsV1(tbs, new SesBuilderLimits());
+                var rawSig = ses.FixedK is null
+                    ? Sm2Signature.Sign(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId)
+                    : Sm2Signature.SignWithFixedK(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId, ses.FixedK);
+                var sigDer = EncodeDerSignature(rawSig);
+                var sesSig = new SesSignature(tbs, sigDer);
+                signedValueBytes = SesStructureBuilder.BuildSignatureV1(sesSig);
+            }
+            else if (sesVersion == SesVersion.V4)
             {
                 containerKind = "SESv4";
                 var seal = SesStructure.ParseSealV4(ses.SealDer);
@@ -684,21 +722,18 @@ public static class OfdDocumentSigning
             return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit, env.SignedData.Certificates);
         }
 
-        // Electronic Seal (SES v4 / v5)
+        // Electronic Seal (SES v1 / v4 / v5)
         var version = SesStructure.DetectSignatureVersion(signedValueBytes);
-        if (version == SesVersion.V1)
-            throw new NotSupportedException("SES v1 signature verification is not supported in this container (v4/v5 supported).");
-
         var sigOuterChildren = SliceOuterSequenceChildren(signedValueBytes);
-        if (sigOuterChildren.Count < 4)
+        if ((version == SesVersion.V1 && sigOuterChildren.Count != 2) || (version != SesVersion.V1 && sigOuterChildren.Count < 4))
             throw new InvalidDataException("Malformed SES_Signature DER structure.");
         var rawTbsSign = sigOuterChildren[0];
         var tbsChildren = SliceOuterSequenceChildren(rawTbsSign);
-        if (tbsChildren.Count < 5)
+        if ((version == SesVersion.V1 && tbsChildren.Count != 7) || (version != SesVersion.V1 && tbsChildren.Count < 5))
             throw new InvalidDataException("Malformed TBS_Sign DER structure.");
         var rawSeal = tbsChildren[1];
         var sealChildren = SliceOuterSequenceChildren(rawSeal);
-        if (sealChildren.Count < 4)
+        if ((version == SesVersion.V1 && sealChildren.Count != 2) || (version != SesVersion.V1 && sealChildren.Count < 4))
             throw new InvalidDataException("Malformed SESeal DER structure.");
         var rawSealInfo = sealChildren[0];
 
@@ -709,7 +744,17 @@ public static class OfdDocumentSigning
         byte[] sealCertDer;
         byte[] sealSigDer;
 
-        if (version == SesVersion.V4)
+        if (version == SesVersion.V1)
+        {
+            var sesSig = SesStructure.ParseSignature(signedValueBytes);
+            dataHash = sesSig.ToSign.DataHash;
+            propertyInfo = sesSig.ToSign.PropertyInfo;
+            signerCertDer = sesSig.ToSign.CertDer;
+            sigDer = sesSig.SignatureValue;
+            sealCertDer = sesSig.ToSign.Seal.SignInfo.CertDer;
+            sealSigDer = sesSig.ToSign.Seal.SignInfo.SignData;
+        }
+        else if (version == SesVersion.V4)
         {
             var sesSig = SesStructure.ParseSignatureV4(signedValueBytes);
             dataHash = sesSig.ToSign.DataHash;
