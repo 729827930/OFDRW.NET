@@ -16,7 +16,7 @@ public sealed partial class OfdReader
     private long extractionQueries,extractionObjects,extractionCodes,extractionWork,extractionOutput;
     public TextExtractionUsage TextExtractionUsage{get{EnsureOpen();return new(extractionQueries,extractionObjects,extractionCodes,extractionWork,extractionOutput);}}
     /// <summary>Immutable typed source projection in XML order, excluding templates/composites/annotations.
-    /// No filter retains empty codes; a filter omits null or strings consisting only of UTF16 units<=U+0020.
+    /// No filter retains empty codes; a filter omits null or strings consisting only of UTF16 units&lt;=U+0020.
     /// Hidden/clipped values remain source text, not OCR, visible ink, redaction or authentication.</summary>
     public TextExtractionResult ExtractPageContent(int pageNumber,ExtractorFilter? filter=null,int documentIndex=0,TextExtractionLimits? limits=null)
     {

@@ -1,0 +1,601 @@
+using System.Text;
+using Ofdrw.Converter;
+using Ofdrw.Core;
+using Ofdrw.Layout;
+using Ofdrw.Packaging;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+
+namespace Ofdrw.Net;
+
+/// <summary>
+/// High-level, single-entry facade for common OFD workflows: reading, searching, exporting (PDF/PNG/JPEG/BMP/SVG/HTML),
+/// importing (images/PDF/text), merging/splitting/editing, GM/SM2 signing &amp; validation, encryption, and OFD-A archiving.
+/// </summary>
+public static class OfdToolkit
+{
+    private const double MmPerInch = 25.4;
+
+    private static OfdReader OpenReader(byte[] ofdBytes)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        return OfdReader.Open(new MemoryStream(ofdBytes, writable: false));
+    }
+
+    private static OfdReader OpenReader(Stream ofdStream)
+    {
+        ArgumentNullException.ThrowIfNull(ofdStream);
+        return OfdReader.Open(ofdStream, leaveOpen: true);
+    }
+
+    private static byte[] ToPackageBytes(OfdPackageBuilder builder)
+    {
+        using var ms = new MemoryStream();
+        builder.Write(ms);
+        return ms.ToArray();
+    }
+
+    private static void WriteFileAtomic(string outputPath, byte[] data, bool overwrite)
+    {
+        if (string.IsNullOrWhiteSpace(outputPath))
+            throw new ArgumentException("Output path is required.", nameof(outputPath));
+        var full = Path.GetFullPath(outputPath);
+        if (!overwrite && File.Exists(full))
+            throw new IOException($"Output file already exists: {full}");
+        var dir = Path.GetDirectoryName(full);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        var tmp = Path.Combine(dir ?? ".", $".{Path.GetFileName(full)}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            File.WriteAllBytes(tmp, data);
+            if (overwrite && File.Exists(full)) File.Replace(tmp, full, null);
+            else File.Move(tmp, full);
+        }
+        finally
+        {
+            if (File.Exists(tmp)) File.Delete(tmp);
+        }
+    }
+
+    private static IReadOnlyList<string> WritePagesToDirectory(
+        IReadOnlyList<OfdRenderedPage> pages,
+        string outputDirectory,
+        string fileNamePrefix,
+        bool overwrite)
+    {
+        if (string.IsNullOrWhiteSpace(outputDirectory))
+            throw new ArgumentException("Output directory is required.", nameof(outputDirectory));
+        Directory.CreateDirectory(outputDirectory);
+        var paths = new List<string>(pages.Count);
+        foreach (var page in pages)
+        {
+            var path = Path.Combine(outputDirectory, $"{fileNamePrefix}{page.PageNumber}{page.Extension}");
+            WriteFileAtomic(path, page.Bytes, overwrite);
+            paths.Add(path);
+        }
+        return Array.AsReadOnly(paths.ToArray());
+    }
+
+    private static double DpiToPpm(double dpi)
+    {
+        if (!double.IsFinite(dpi) || dpi <= 0)
+            throw new ArgumentOutOfRangeException(nameof(dpi), "DPI must be a positive finite number.");
+        return dpi / MmPerInch;
+    }
+
+    // -------------------------------------------------------------------------
+    // Reading, metadata, search, and attachments
+    // -------------------------------------------------------------------------
+
+    /// <summary>Extracts all literal text from an OFD byte array.</summary>
+    public static string ReadText(byte[] ofdBytes, int documentIndex = 0, bool includeTemplates = false)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return string.Join(Environment.NewLine, ReadPageTexts(reader, documentIndex, includeTemplates));
+    }
+
+    /// <summary>Extracts all literal text from an OFD stream.</summary>
+    public static string ReadText(Stream ofdStream, int documentIndex = 0, bool includeTemplates = false)
+    {
+        using var reader = OpenReader(ofdStream);
+        return string.Join(Environment.NewLine, ReadPageTexts(reader, documentIndex, includeTemplates));
+    }
+
+    /// <summary>Extracts all literal text from an OFD file.</summary>
+    public static string ReadText(string ofdPath, int documentIndex = 0, bool includeTemplates = false)
+        => ReadText(File.ReadAllBytes(ofdPath), documentIndex, includeTemplates);
+
+    /// <summary>Extracts literal text per page from an OFD byte array.</summary>
+    public static IReadOnlyList<string> ReadPageTexts(byte[] ofdBytes, int documentIndex = 0, bool includeTemplates = false)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return ReadPageTexts(reader, documentIndex, includeTemplates);
+    }
+
+    /// <summary>Extracts literal text per page from an OFD stream.</summary>
+    public static IReadOnlyList<string> ReadPageTexts(Stream ofdStream, int documentIndex = 0, bool includeTemplates = false)
+    {
+        using var reader = OpenReader(ofdStream);
+        return ReadPageTexts(reader, documentIndex, includeTemplates);
+    }
+
+    /// <summary>Extracts literal text per page from an OFD file.</summary>
+    public static IReadOnlyList<string> ReadPageTexts(string ofdPath, int documentIndex = 0, bool includeTemplates = false)
+        => ReadPageTexts(File.ReadAllBytes(ofdPath), documentIndex, includeTemplates);
+
+    private static IReadOnlyList<string> ReadPageTexts(OfdReader reader, int documentIndex, bool includeTemplates)
+    {
+        var count = reader.GetPageCount(documentIndex);
+        var list = new List<string>(count);
+        for (var p = 1; p <= count; p++)
+            list.Add(string.Join(Environment.NewLine, includeTemplates ? reader.GetPageTextWithTemplates(p, documentIndex) : reader.GetPageText(p, documentIndex)));
+        return Array.AsReadOnly(list.ToArray());
+    }
+
+    /// <summary>Returns the page count of the specified document inside an OFD byte array.</summary>
+    public static int GetPageCount(byte[] ofdBytes, int documentIndex = 0)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return reader.GetPageCount(documentIndex);
+    }
+
+    /// <summary>Returns the page count of the specified document inside an OFD file.</summary>
+    public static int GetPageCount(string ofdPath, int documentIndex = 0)
+        => GetPageCount(File.ReadAllBytes(ofdPath), documentIndex);
+
+    /// <summary>Returns metadata (<see cref="DocumentInfo"/>) for the specified document inside an OFD byte array.</summary>
+    public static DocumentInfo GetDocumentInfo(byte[] ofdBytes, int documentIndex = 0)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return reader.Root.Documents[documentIndex].Info;
+    }
+
+    /// <summary>Returns metadata (<see cref="DocumentInfo"/>) for the specified document inside an OFD file.</summary>
+    public static DocumentInfo GetDocumentInfo(string ofdPath, int documentIndex = 0)
+        => GetDocumentInfo(File.ReadAllBytes(ofdPath), documentIndex);
+
+    /// <summary>Finds keyword bounding boxes in millimeters across pages of an OFD byte array.</summary>
+    public static IReadOnlyList<KeywordPosition> FindKeywordPositions(
+        byte[] ofdBytes,
+        IReadOnlyList<string> keywords,
+        IReadOnlyList<int>? pageNumbers = null,
+        int documentIndex = 0,
+        bool includeTemplates = false)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return reader.ExtractKeywordPositions(keywords, pageNumbers, documentIndex, includeTemplates, new KeywordPositionLimits { CrossTextCode = true });
+    }
+
+    /// <summary>Finds keyword bounding boxes in millimeters across pages of an OFD file.</summary>
+    public static IReadOnlyList<KeywordPosition> FindKeywordPositions(
+        string ofdPath,
+        IReadOnlyList<string> keywords,
+        IReadOnlyList<int>? pageNumbers = null,
+        int documentIndex = 0,
+        bool includeTemplates = false)
+        => FindKeywordPositions(File.ReadAllBytes(ofdPath), keywords, pageNumbers, documentIndex, includeTemplates);
+
+    /// <summary>Extracts all declared attachments and their payload bytes from an OFD byte array.</summary>
+    public static IReadOnlyList<OfdAttachmentPayload> ExtractAttachments(byte[] ofdBytes, int documentIndex = 0)
+    {
+        using var reader = OpenReader(ofdBytes);
+        var entries = reader.GetAttachments(documentIndex);
+        var list = new List<OfdAttachmentPayload>(entries.Count);
+        foreach (var entry in entries)
+        {
+            var payload = entry.PartPath != null ? reader.ReadAttachment(entry.Metadata.Id, documentIndex) : null;
+            list.Add(new OfdAttachmentPayload(entry.Metadata.Id, entry.Metadata.Name, entry.Metadata.Format, payload));
+        }
+        return Array.AsReadOnly(list.ToArray());
+    }
+
+    /// <summary>Extracts all declared attachments and their payload bytes from an OFD file.</summary>
+    public static IReadOnlyList<OfdAttachmentPayload> ExtractAttachments(string ofdPath, int documentIndex = 0)
+        => ExtractAttachments(File.ReadAllBytes(ofdPath), documentIndex);
+
+    // -------------------------------------------------------------------------
+    // Export: PDF, PNG, JPEG, BMP, SVG, HTML (direct bytes or files)
+    // -------------------------------------------------------------------------
+
+    /// <summary>Converts an OFD byte array to searchable vector PDF bytes.</summary>
+    public static byte[] ToPdfBytes(byte[] ofdBytes, OfdPdfOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return ToPdfBytes(reader, options);
+    }
+
+    /// <summary>Converts an OFD stream to searchable vector PDF bytes.</summary>
+    public static byte[] ToPdfBytes(Stream ofdStream, OfdPdfOptions? options = null)
+    {
+        using var reader = OpenReader(ofdStream);
+        return ToPdfBytes(reader, options);
+    }
+
+    /// <summary>Converts an OFD file to a PDF file on disk.</summary>
+    public static void ToPdf(string inputOfdPath, string outputPdfPath, OfdPdfOptions? options = null, bool overwrite = true)
+        => WriteFileAtomic(outputPdfPath, ToPdfBytes(File.ReadAllBytes(inputOfdPath), options), overwrite);
+
+    private static byte[] ToPdfBytes(OfdReader reader, OfdPdfOptions? options)
+    {
+        options ??= new OfdPdfOptions();
+        var pdfOpts = new PdfExportOptions(options.FlattenAnnotations, options.EmbedAttachments, options.EmbedCustomTags)
+        {
+            FlattenSignatures = options.FlattenSignatures
+        };
+        return PdfExporter.BuildWithOptions(reader, pdfOpts, options.DocumentIndex);
+    }
+
+    /// <summary>Renders OFD pages directly to PNG byte arrays (without wrapping in a ZIP archive).</summary>
+    public static IReadOnlyList<OfdRenderedPage> ToPngPages(byte[] ofdBytes, OfdImageOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return ToPngPages(reader, options);
+    }
+
+    /// <summary>Renders OFD pages directly to PNG files in <paramref name="outputDirectory"/>.</summary>
+    public static IReadOnlyList<string> ToPngFiles(string inputOfdPath, string outputDirectory, OfdImageOptions? options = null, string fileNamePrefix = "page-", bool overwrite = true)
+        => WritePagesToDirectory(ToPngPages(File.ReadAllBytes(inputOfdPath), options), outputDirectory, fileNamePrefix, overwrite);
+
+    private static IReadOnlyList<OfdRenderedPage> ToPngPages(OfdReader reader, OfdImageOptions? options)
+    {
+        options ??= new OfdImageOptions();
+        var opts = new CanvasPngOptions(
+            DocumentIndex: options.DocumentIndex,
+            PageIndexes: options.PageNumbers,
+            PixelsPerMillimeter: DpiToPpm(options.Dpi),
+            Rotation: options.Rotation)
+        {
+            FlattenSignatures = options.FlattenSignatures
+        };
+        var pages = CanvasPngExporter.Build(reader, opts);
+        return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".png", p.GetPngBytes())).ToArray());
+    }
+
+    /// <summary>Renders OFD pages directly to JPEG byte arrays (without wrapping in a ZIP archive).</summary>
+    public static IReadOnlyList<OfdRenderedPage> ToJpegPages(byte[] ofdBytes, OfdImageOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return ToJpegPages(reader, options);
+    }
+
+    /// <summary>Renders OFD pages directly to JPEG files in <paramref name="outputDirectory"/>.</summary>
+    public static IReadOnlyList<string> ToJpegFiles(string inputOfdPath, string outputDirectory, OfdImageOptions? options = null, string fileNamePrefix = "page-", bool overwrite = true)
+        => WritePagesToDirectory(ToJpegPages(File.ReadAllBytes(inputOfdPath), options), outputDirectory, fileNamePrefix, overwrite);
+
+    private static IReadOnlyList<OfdRenderedPage> ToJpegPages(OfdReader reader, OfdImageOptions? options)
+    {
+        options ??= new OfdImageOptions();
+        var opts = new CanvasJpegOptions(
+            DocumentIndex: options.DocumentIndex,
+            PageIndexes: options.PageNumbers,
+            PixelsPerMillimeter: DpiToPpm(options.Dpi),
+            Rotation: options.Rotation)
+        {
+            Quality = options.Quality,
+            FlattenSignatures = options.FlattenSignatures
+        };
+        var pages = CanvasJpegExporter.Build(reader, opts);
+        return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".jpg", p.GetJpegBytes())).ToArray());
+    }
+
+    /// <summary>Renders OFD pages directly to 24-bit BMP byte arrays.</summary>
+    public static IReadOnlyList<OfdRenderedPage> ToBmpPages(byte[] ofdBytes, OfdImageOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return ToBmpPages(reader, options);
+    }
+
+    /// <summary>Renders OFD pages directly to BMP files in <paramref name="outputDirectory"/>.</summary>
+    public static IReadOnlyList<string> ToBmpFiles(string inputOfdPath, string outputDirectory, OfdImageOptions? options = null, string fileNamePrefix = "page-", bool overwrite = true)
+        => WritePagesToDirectory(ToBmpPages(File.ReadAllBytes(inputOfdPath), options), outputDirectory, fileNamePrefix, overwrite);
+
+    private static IReadOnlyList<OfdRenderedPage> ToBmpPages(OfdReader reader, OfdImageOptions? options)
+    {
+        options ??= new OfdImageOptions();
+        var opts = new CanvasBmpOptions(
+            DocumentIndex: options.DocumentIndex,
+            PageIndexes: options.PageNumbers,
+            PixelsPerMillimeter: DpiToPpm(options.Dpi),
+            Rotation: options.Rotation)
+        {
+            FlattenSignatures = options.FlattenSignatures
+        };
+        var pages = CanvasBmpExporter.Build(reader, opts);
+        return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".bmp", p.GetBmpBytes())).ToArray());
+    }
+
+    /// <summary>Exports OFD pages directly to outlined SVG byte arrays.</summary>
+    public static IReadOnlyList<OfdRenderedPage> ToSvgPages(byte[] ofdBytes, OfdSvgOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        options ??= new OfdSvgOptions();
+        var count = reader.GetPageCount(options.DocumentIndex);
+        var pageNumbers = options.PageNumbers is { Count: > 0 }
+            ? options.PageNumbers.ToArray()
+            : Enumerable.Range(1, count).ToArray();
+        var ppm = DpiToPpm(options.Dpi);
+        var svgOpts = new SvgPageOptions(options.DocumentIndex, ppm, options.FlattenAnnotations)
+        {
+            FlattenSignatures = options.FlattenSignatures
+        };
+        var list = new List<OfdRenderedPage>(pageNumbers.Length);
+        foreach (var pageNo in pageNumbers)
+        {
+            var box = reader.GetPageBox(pageNo, options.DocumentIndex);
+            var bytes = SvgPageExporter.Build(reader, pageNo, svgOpts);
+            list.Add(new OfdRenderedPage(pageNo, (int)Math.Ceiling(box.Width * ppm), (int)Math.Ceiling(box.Height * ppm), ".svg", bytes));
+        }
+        return Array.AsReadOnly(list.ToArray());
+    }
+
+    /// <summary>Exports OFD pages directly to SVG files in <paramref name="outputDirectory"/>.</summary>
+    public static IReadOnlyList<string> ToSvgFiles(string inputOfdPath, string outputDirectory, OfdSvgOptions? options = null, string fileNamePrefix = "page-", bool overwrite = true)
+        => WritePagesToDirectory(ToSvgPages(File.ReadAllBytes(inputOfdPath), options), outputDirectory, fileNamePrefix, overwrite);
+
+    /// <summary>Exports an OFD byte array as a self-contained static HTML preview document.</summary>
+    public static byte[] ToHtmlBytes(byte[] ofdBytes, OfdHtmlOptions? options = null)
+    {
+        using var reader = OpenReader(ofdBytes);
+        options ??= new OfdHtmlOptions();
+        var htmlOpts = new HtmlExportOptions(options.DocumentIndex, options.PageNumbers, options.WidthPixels, options.FlattenAnnotations)
+        {
+            FlattenSignatures = options.FlattenSignatures
+        };
+        return HtmlExporter.Build(reader, htmlOpts);
+    }
+
+    /// <summary>Exports an OFD file to a self-contained static HTML preview file.</summary>
+    public static void ToHtml(string inputOfdPath, string outputHtmlPath, OfdHtmlOptions? options = null, bool overwrite = true)
+        => WriteFileAtomic(outputHtmlPath, ToHtmlBytes(File.ReadAllBytes(inputOfdPath), options), overwrite);
+
+    // -------------------------------------------------------------------------
+    // Import / Create: Images, PDF, Text -> OFD
+    // -------------------------------------------------------------------------
+
+    /// <summary>Converts one or more encoded images (PNG/JPEG/BMP/GIF/TIFF) into an OFD byte array.</summary>
+    public static byte[] FromImagesToBytes(IReadOnlyList<byte[]> images, ImageConversionOptions? options = null, DocumentInfo? info = null)
+    {
+        ArgumentNullException.ThrowIfNull(images);
+        var inputs = images.Select(b => new ImagePageInput(b)).ToArray();
+        return ToPackageBytes(ImageConverter.Build(inputs, options, info).Package);
+    }
+
+    /// <summary>Converts one or more image files into an OFD file.</summary>
+    public static void FromImages(IReadOnlyList<string> imagePaths, string outputOfdPath, ImageConversionOptions? options = null, DocumentInfo? info = null, bool overwrite = true)
+    {
+        ArgumentNullException.ThrowIfNull(imagePaths);
+        var bytes = imagePaths.Select(File.ReadAllBytes).ToArray();
+        WriteFileAtomic(outputOfdPath, FromImagesToBytes(bytes, options, info), overwrite);
+    }
+
+    /// <summary>Converts a PDF byte array into an OFD byte array using an explicit embedded SFNT font.</summary>
+    public static byte[] FromPdfToBytes(byte[] pdfBytes, byte[] embeddedFontBytes, bool includeGraphics = true, bool includeImages = true, string? password = null)
+    {
+        ArgumentNullException.ThrowIfNull(pdfBytes);
+        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
+        var result = PdfOfdConverter.Convert(pdfBytes, embeddedFontBytes, new PdfOfdConversionOptions(includeGraphics, includeImages)
+        {
+            AllowClipOperators = true,
+            InputLimits = new PdfInputLimits
+            {
+                AllowXRefStreams = true,
+                AllowCropBoxAndRotate = true,
+                AllowStandardEncryption = true,
+                Password = password
+            }
+        });
+        return ToPackageBytes(result.Package);
+    }
+
+    /// <summary>Converts a PDF file into an OFD file using an explicit embedded SFNT font.</summary>
+    public static void FromPdf(string inputPdfPath, string outputOfdPath, byte[] embeddedFontBytes, bool includeGraphics = true, bool includeImages = true, bool overwrite = true, string? password = null)
+        => WriteFileAtomic(outputOfdPath, FromPdfToBytes(File.ReadAllBytes(inputPdfPath), embeddedFontBytes, includeGraphics, includeImages, password), overwrite);
+
+    /// <summary>Converts plain UTF-8 text into a paginated OFD byte array using an explicit embedded SFNT font.</summary>
+    public static byte[] FromTextToBytes(string text, byte[] embeddedFontBytes, string? title = null, double fontSizeMm = 3.5)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
+        var info = title is null ? null : new DocumentInfo(Guid.NewGuid().ToString("N"), Title: title);
+        var result = TextConverter.Build([Encoding.UTF8.GetBytes(text)], embeddedFontBytes, new TextConversionOptions(FontSize: fontSizeMm), info);
+        return ToPackageBytes(result.Flow.Package);
+    }
+
+    /// <summary>Converts plain text into a paginated OFD file using an explicit embedded SFNT font.</summary>
+    public static void FromText(string text, byte[] embeddedFontBytes, string outputOfdPath, string? title = null, double fontSizeMm = 3.5, bool overwrite = true)
+        => WriteFileAtomic(outputOfdPath, FromTextToBytes(text, embeddedFontBytes, title, fontSizeMm), overwrite);
+
+    // -------------------------------------------------------------------------
+    // Merge, extract, delete, rotate
+    // -------------------------------------------------------------------------
+
+    /// <summary>Merges multiple unsigned OFD byte arrays into a single OFD package.</summary>
+    public static byte[] MergeBytes(IReadOnlyList<byte[]> ofdPackages, DocumentInfo? info = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdPackages);
+        var readers = new List<OfdReader>(ofdPackages.Count);
+        try
+        {
+            foreach (var bytes in ofdPackages)
+                readers.Add(OpenReader(bytes));
+            var sources = readers.Select(r => new MergeSource(r)).ToArray();
+            return ToPackageBytes(OfdMerger.Build(sources, info));
+        }
+        finally
+        {
+            foreach (var r in readers) r.Dispose();
+        }
+    }
+
+    /// <summary>Merges multiple unsigned OFD files into a single OFD file.</summary>
+    public static void Merge(IReadOnlyList<string> inputOfdPaths, string outputOfdPath, DocumentInfo? info = null, bool overwrite = true)
+    {
+        ArgumentNullException.ThrowIfNull(inputOfdPaths);
+        WriteFileAtomic(outputOfdPath, MergeBytes(inputOfdPaths.Select(File.ReadAllBytes).ToArray(), info), overwrite);
+    }
+
+    /// <summary>Extracts the specified 1-based pages (in order) into a new OFD byte array.</summary>
+    public static byte[] ExtractPages(byte[] ofdBytes, IReadOnlyList<int> oneBasedPages, int documentIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(oneBasedPages);
+        using var reader = OpenReader(ofdBytes);
+        return ToPackageBytes(OfdMerger.Build([new MergeSource(reader, documentIndex, oneBasedPages)]));
+    }
+
+    /// <summary>Removes the specified 1-based pages from an unsigned OFD byte array.</summary>
+    public static byte[] DeletePages(byte[] ofdBytes, IReadOnlyList<int> oneBasedPages, int documentIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(oneBasedPages);
+        using var reader = OpenReader(ofdBytes);
+        var editor = new OfdEditor(reader, documentIndex);
+        editor.RemovePages(oneBasedPages);
+        return ToPackageBytes(editor.Build());
+    }
+
+    /// <summary>Rotates pages clockwise by 0, 90, 180, or 270 degrees.</summary>
+    public static byte[] RotatePages(byte[] ofdBytes, int clockwiseDegrees, IReadOnlyList<int>? oneBasedPages = null, int documentIndex = 0)
+    {
+        using var reader = OpenReader(ofdBytes);
+        var editor = new OfdEditor(reader, documentIndex);
+        var pages = oneBasedPages is { Count: > 0 }
+            ? oneBasedPages.ToArray()
+            : Enumerable.Range(1, editor.PageCount).ToArray();
+        foreach (var pageNo in pages)
+            editor.RotatePage(pageNo, clockwiseDegrees);
+        return ToPackageBytes(editor.Build());
+    }
+
+    // -------------------------------------------------------------------------
+    // Signing, verification, encryption, and archive normalization
+    // -------------------------------------------------------------------------
+
+    /// <summary>Signs an OFD byte array using an SM2 PKCS#12 (<c>.p12</c> / <c>.pfx</c>) identity.</summary>
+    public static OfdDocumentSignResult SignWithPkcs12(
+        byte[] ofdBytes,
+        byte[] p12Bytes,
+        string password,
+        byte[]? sealDer = null,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        string? timeInfo = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        var identity = Pkcs12Tools.LoadSm2Pkcs12(p12Bytes, password);
+        OfdSignContainerOptions container = sealDer is null
+            ? new OfdDigitalSignContainerOptions(identity.PrivateKey, identity.CertificateDer)
+            : new OfdSesSignContainerOptions(sealDer, identity.PrivateKey, identity.CertificateDer, timeInfo);
+        return SignWithExternalSigner(ofdBytes, container, stampAnnots);
+    }
+
+    /// <summary>Signs an OFD byte array using PEM-encoded SM2 private key and certificate.</summary>
+    public static OfdDocumentSignResult SignWithPem(
+        byte[] ofdBytes,
+        string privateKeyPem,
+        string certificatePem,
+        byte[]? sealDer = null,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        string? timeInfo = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        var key = PemLoader.LoadPrivateKeyFromPem(privateKeyPem);
+        var certs = PemLoader.LoadCertificatesFromPem(certificatePem);
+        if (certs.Count == 0) throw new InvalidDataException("Certificate PEM contains no CERTIFICATE block.");
+        OfdSignContainerOptions container = sealDer is null
+            ? new OfdDigitalSignContainerOptions(key.PrivateKey, certs[0])
+            : new OfdSesSignContainerOptions(sealDer, key.PrivateKey, certs[0], timeInfo);
+        return SignWithExternalSigner(ofdBytes, container, stampAnnots);
+    }
+
+    /// <summary>Signs an OFD byte array using any <see cref="OfdSignContainerOptions"/> (including external HSM/UKey containers).</summary>
+    public static OfdDocumentSignResult SignWithExternalSigner(
+        byte[] ofdBytes,
+        OfdSignContainerOptions container,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        OfdSignMode signMode = OfdSignMode.WholeProtected)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        ArgumentNullException.ThrowIfNull(container);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(container, StampAnnots: stampAnnots) { SignMode = signMode });
+    }
+
+    /// <summary>Builds a DER-encoded RFC 3161 / GM/T 0033 <c>TimeStampReq</c> for <paramref name="data"/>.</summary>
+    public static byte[] CreateTimestampRequest(byte[] data, string hashAlgorithmOid = "1.2.156.10197.1.401", byte[]? nonce = null)
+        => OfdTimestampTools.CreateTimeStampRequest(data, hashAlgorithmOid, nonce);
+
+    /// <summary>Verifies an RFC 3161 / GM/T 0033 <c>TimeStampToken</c> against <paramref name="originalData"/>.</summary>
+    public static OfdTimestampInfo VerifyTimestampToken(byte[] tokenDer, byte[] originalData, OfdTrustVerificationOptions? trust = null)
+        => OfdTimestampTools.VerifyTimeStampToken(tokenDer, originalData, trust);
+
+    /// <summary>Validates all declared signatures inside an OFD byte array, optionally evaluating certificate trust.</summary>
+    public static OfdDocumentValidateReport ValidateSignatures(
+        byte[] ofdBytes,
+        OfdTrustVerificationOptions? trust = null,
+        int documentIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentSigning.Validate(pkg, documentIndex, new OfdDocumentValidateOptions(Trust: trust) { AllowCompatibilityVariants = true });
+    }
+
+    /// <summary>Encrypts an OFD byte array with a user password (GM/T 0099 case 1.1.1).</summary>
+    public static byte[] EncryptWithPassword(byte[] ofdBytes, string password, string userName = "User")
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentCrypto.Encrypt(pkg, new OfdEncryptOptions([new OfdPasswordRecipient(password, userName)])).PackageBytes;
+    }
+
+    /// <summary>Decrypts a password-protected OFD byte array (GM/T 0099 case 1.1.1).</summary>
+    public static byte[] DecryptWithPassword(byte[] ofdBytes, string password, string? userName = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentCrypto.DecryptWithPassword(pkg, password, userName, new OfdDocumentCryptoLimits { AllowJavaOfdrwInterop = true }).PackageBytes;
+    }
+
+    /// <summary>Encrypts an OFD byte array for an SM2 certificate recipient (GM/T 0099 case 1.1.2).</summary>
+    public static byte[] EncryptWithCertificate(byte[] ofdBytes, byte[] certificateDer, string userName = "User")
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        var cert = X509Structure.ParseCertificate(certificateDer);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentCrypto.Encrypt(pkg, new OfdEncryptOptions([new OfdCertRecipient(cert.Tbs.SubjectPublicKeyInfo.PublicKey, certificateDer, userName)])).PackageBytes;
+    }
+
+    /// <summary>Decrypts an SM2 certificate-protected OFD byte array using the recipient's 32-byte private key scalar.</summary>
+    public static byte[] DecryptWithPrivateKey(byte[] ofdBytes, byte[] privateKey, string? userName = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentCrypto.DecryptWithPrivateKey(pkg, privateKey, userName, new OfdDocumentCryptoLimits { AllowJavaOfdrwInterop = true }).PackageBytes;
+    }
+
+    /// <summary>Stamps a centered or tiled rotated text watermark onto selected pages of an existing unsigned OFD.</summary>
+    public static byte[] AddWatermark(byte[] ofdBytes, OfdWatermarkOptions options)
+        => OfdDocumentEditor.AddWatermark(ofdBytes, options);
+
+    /// <summary>Overlays custom text/vector/image content onto selected pages of an existing unsigned OFD.</summary>
+    public static byte[] OverlayPages(byte[] ofdBytes, Action<int, Box, Ofdrw.Writer.FixedPageBuilder> drawOverlay, IReadOnlyList<int>? pageNumbers = null, int documentIndex = 0)
+        => OfdDocumentEditor.OverlayPages(ofdBytes, drawOverlay, pageNumbers, documentIndex);
+
+    /// <summary>Runs bounded OFD-A preflight diagnostics across all 24 supported rules.</summary>
+    public static ArchivePreflightReport CheckArchive(byte[] ofdBytes)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return OfdArchivePreflight.Check(reader);
+    }
+
+    /// <summary>Normalizes an unsigned OFD byte array (setting <c>DocType="OFD-A"</c>, optional orphan pruning and permission removal).</summary>
+    public static ArchiveNormalizationResult NormalizeArchive(byte[] ofdBytes, ArchiveNormalizationOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        return OfdArchiveNormalizer.Normalize(ofdBytes, options);
+    }
+
+    /// <summary>Normalizes an unsigned OFD byte array using <see cref="ArchiveNormalizationOptions.OfdAStrict"/> to repair common OFD-A violations.</summary>
+    public static ArchiveNormalizationResult NormalizeArchiveStrict(byte[] ofdBytes)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        return OfdArchiveNormalizer.Normalize(ofdBytes, ArchiveNormalizationOptions.OfdAStrict);
+    }
+}

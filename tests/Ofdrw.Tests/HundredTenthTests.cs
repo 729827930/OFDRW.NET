@@ -20,7 +20,7 @@ internal static class HundredTenthTests
     static void Eq<T>(T a,T b){if(!Equals(a,b))throw new Exception($"Expected {a}; actual {b}");}
     static void Reject(Action action)
     {try{action();}catch(Exception e)when(e is IOException or InvalidDataException or ArgumentException or NotSupportedException or ObjectDisposedException){return;}throw new Exception("Expected selected-part copy refusal");}
-    static string Sha(byte[] data)=>Convert.ToHexStringLower(SHA256.HashData(data));
+    static string Sha(byte[] data)=>Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
     static MemoryStream Zip((string Name,byte[] Bytes)[] parts,CompressionLevel level=CompressionLevel.Optimal)
     {var m=new MemoryStream();using(var z=new ZipArchive(m,ZipArchiveMode.Create,true))foreach(var p in parts){using var o=z.CreateEntry(p.Name,level).Open();o.Write(p.Bytes);}m.Position=0;return m;}
     static int Central(byte[] a){for(var i=0;i+46<=a.Length;i++)if(BinaryPrimitives.ReadUInt32LittleEndian(a.AsSpan(i))==0x02014b50)return i;throw new Exception("Missing fixture directory");}

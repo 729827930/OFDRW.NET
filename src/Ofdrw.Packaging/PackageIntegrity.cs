@@ -109,8 +109,9 @@ public sealed partial class OfdPackage
             if (compressed == uint.MaxValue || uncompressed == uint.MaxValue || localRaw == uint.MaxValue ||
                 BinaryPrimitives.ReadUInt16LittleEndian(header[34..]) != 0)
                 throw new NotSupportedException("Package payload reads do not support ZIP64/multidisk entries.");
+            var expectedName = decodedEntryNames is not null ? decodedEntryNames[entry] : entry.FullName;
             if (recordLength > end - position || entry.Crc32 != crc || entry.Length != uncompressed || entry.CompressedLength != compressed ||
-                !string.Equals(entryNames.Decode(bytes.Slice(position + 46, nameLength),BinaryPrimitives.ReadUInt16LittleEndian(header[8..])), entry.FullName, StringComparison.Ordinal))
+                !string.Equals(entryNames.Decode(bytes.Slice(position + 46, nameLength),BinaryPrimitives.ReadUInt16LittleEndian(header[8..])), expectedName, StringComparison.Ordinal))
                 throw new InvalidDataException("ZIP entry metadata/order mismatch.");
             positions.Add(entry, position); position += recordLength;
         }

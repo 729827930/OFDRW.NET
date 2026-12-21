@@ -16,7 +16,7 @@ internal static class DraftStreamImportTests
     ];
     static void Eq<T>(T a,T b){if(!Equals(a,b))throw new Exception($"Expected {a}; got {b}");}
     static void Refuse<T>(Action a)where T:Exception{try{a();}catch(T){return;}throw new Exception("Expected "+typeof(T).Name);}
-    static string Sha(byte[] raw)=>Convert.ToHexStringLower(SHA256.HashData(raw));
+    static string Sha(byte[] raw)=>Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant();
     static byte[] Bytes(OfdPackageBuilder b){using var s=new MemoryStream();b.Flush(s);return s.ToArray();}
     static void Same(byte[] a,byte[] b)=>Eq(true,a.SequenceEqual(b));
     static void Sequential()

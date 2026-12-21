@@ -177,7 +177,7 @@ internal static class FontEmbeddingTests
     private static void MissingPayloadCollision()
     {
         using var source=Source();var part=FontPart(source);var font=SyntheticFont.Create();
-        var missing="Doc_0/Res/OfdrwNet-Font-"+Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(font))+".ttf";
+        var missing="Doc_0/Res/OfdrwNet-Font-"+Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(font)).ToLowerInvariant()+".ttf";
         using var s=Mutate(source,(n,x)=>{if(n==part)x.Descendants(OfdXml.Namespace+"Font").Single(e=>e.RequireAttribute("ID")=="2").Add(OfdXml.Element("FontFile","/"+missing));});
         var e=new OfdFontEmbeddingEditor(s);e.Embed(part,new(1),"Caller CJK",font);using var r=Open(e.Build());
         Eq(true,e.Changes.Single().DataPath!=missing);Eq(false,r.Parts.Contains(missing));

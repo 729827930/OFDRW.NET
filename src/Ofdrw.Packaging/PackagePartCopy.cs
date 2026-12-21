@@ -73,6 +73,6 @@ public sealed partial class OfdPackage
         crc = ~crc;
         if (count != entry.Length || crc != entry.Crc32) throw new InvalidDataException("ZIP part length/CRC mismatch.");
         return new(entry.FullName, count, crc.ToString("x8", CultureInfo.InvariantCulture),
-            Convert.ToHexStringLower(sha.GetHashAndReset()), false);
+            Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant(), false);
     }
 }

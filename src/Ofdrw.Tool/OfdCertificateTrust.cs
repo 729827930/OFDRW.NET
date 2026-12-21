@@ -67,7 +67,15 @@ public static class PemLoader
             var oid = DecodeOid(algSeq.Children[0].Content);
             if (oid is not (IdEcPublicKey or Sm2CurveOid))
                 throw new NotSupportedException($"Unsupported SPKI algorithm '{oid}'; SM2/EC required.");
-            if (algSeq.Children.Length >= 2 && algSeq.Children[1].Tag == 0x06)
+            if (oid == IdEcPublicKey)
+            {
+                if (algSeq.Children.Length < 2 || algSeq.Children[1].Tag != 0x06)
+                    throw new NotSupportedException("SPKI using id-ecPublicKey must specify the explicit SM2 curve OID.");
+                var curveOid = DecodeOid(algSeq.Children[1].Content);
+                if (curveOid != Sm2CurveOid)
+                    throw new NotSupportedException($"Unsupported EC curve '{curveOid}'; SM2 curve ({Sm2CurveOid}) required.");
+            }
+            else if (algSeq.Children.Length >= 2 && algSeq.Children[1].Tag == 0x06)
             {
                 var curveOid = DecodeOid(algSeq.Children[1].Content);
                 if (curveOid != Sm2CurveOid)
@@ -115,7 +123,15 @@ public static class PemLoader
         var oid = DecodeOid(alg[0].Content);
         if (oid is not (IdEcPublicKey or Sm2CurveOid))
             throw new NotSupportedException($"Unsupported private key algorithm '{oid}'; SM2/EC required.");
-        if (alg.Length >= 2 && alg[1].Tag == 0x06)
+        if (oid == IdEcPublicKey)
+        {
+            if (alg.Length < 2 || alg[1].Tag != 0x06)
+                throw new NotSupportedException("PKCS#8 private key using id-ecPublicKey must specify the explicit SM2 curve OID.");
+            var curve = DecodeOid(alg[1].Content);
+            if (curve != Sm2CurveOid)
+                throw new NotSupportedException($"Unsupported EC curve '{curve}'; SM2 curve required.");
+        }
+        else if (alg.Length >= 2 && alg[1].Tag == 0x06)
         {
             var curve = DecodeOid(alg[1].Content);
             if (curve != Sm2CurveOid)
@@ -323,8 +339,17 @@ public static class OfdCertificateTrust
     public const string BasicConstraintsOid = "2.5.29.19";
     public const string KeyUsageOid = "2.5.29.15";
     public const int KeyUsageDigitalSignature = 0x80;
+    public const int KeyUsageContentCommitment = 0x40;
     public const int KeyUsageKeyCertSign = 0x04;
     public const int KeyUsageCrlSign = 0x02;
+    private static readonly HashSet<string> KnownCriticalCertExtensions = new(StringComparer.Ordinal)
+    {
+        BasicConstraintsOid, KeyUsageOid, "2.5.29.37", "2.5.29.14", "2.5.29.35"
+    };
+    private static readonly HashSet<string> KnownCriticalCrlExtensions = new(StringComparer.Ordinal)
+    {
+        "2.5.29.20", "2.5.29.35"
+    };
 
     /// <summary>Build and SM2-with-SM3 sign a deterministic X.509 v3 certificate (self-signed root CA if
     /// <paramref name="issuerCertDer"/> is null, otherwise signed by the issuer certificate's Subject).</summary>
@@ -496,6 +521,18 @@ public static class OfdCertificateTrust
                 leafNotAfter,
                 $"Leaf certificate validity failed at {evalTime:O}: {timeCheck}.");
         }
+        if (!ValidateCriticalCertExtensions(leafCert, out var leafCritErr))
+            return new OfdCertificateTrustReport("INVALID_CHAIN", false, null, [leafSubject], leafNotBefore, leafNotAfter, leafCritErr);
+        var leafBc = leafCert.Tbs.Extensions.FirstOrDefault(e => e.Oid == BasicConstraintsOid);
+        var leafIsCa = false;
+        if (leafBc != null)
+        {
+            var bcNode = DerReader.Parse(leafBc.Value, new DerLimits(1024, 4, 8, 16));
+            leafIsCa = bcNode.Tag == 0x30 && bcNode.Children is { Length: > 0 } && bcNode.Children[0].Tag == 0x01 && bcNode.Children[0].Content.Length == 1 && bcNode.Children[0].Content[0] != 0x00;
+        }
+        var leafKu = leafCert.Tbs.Extensions.FirstOrDefault(e => e.Oid == KeyUsageOid);
+        if (!leafIsCa && leafKu != null && !HasKeyUsageBit(leafKu.Value, KeyUsageDigitalSignature) && !HasKeyUsageBit(leafKu.Value, KeyUsageContentCommitment))
+            return new OfdCertificateTrustReport("INVALID_CHAIN", false, null, [leafSubject], leafNotBefore, leafNotAfter, $"Leaf certificate '{leafSubject}' KeyUsage lacks digitalSignature/contentCommitment.");
 
         var anchors = new List<(byte[] Der, byte[] RawTbs, X509Certificate Cert)>();
         foreach (var a in options.TrustAnchors)
@@ -601,7 +638,7 @@ public static class OfdCertificateTrust
             foreach (var inter in intermediates)
             {
                 if (!NameMatches(curCert.Tbs.Issuer, inter.Cert.Tbs.Subject)) continue;
-                var fp = Convert.ToHexStringLower(SHA256.HashData(inter.Der));
+                var fp = Convert.ToHexString(SHA256.HashData(inter.Der)).ToLowerInvariant();
                 if (!visitedThumbprints.Add(fp)) continue;
 
                 var interValidity = CheckValidity(inter.Cert.Tbs.Validity, evalTime);
@@ -645,7 +682,7 @@ public static class OfdCertificateTrust
             return false;
         }
 
-        var leafFp = Convert.ToHexStringLower(SHA256.HashData(leafCertDer));
+        var leafFp = Convert.ToHexString(SHA256.HashData(leafCertDer)).ToLowerInvariant();
         var visited = new HashSet<string>(StringComparer.Ordinal) { leafFp };
         if (TryResolve(leafTbs, leafCert, 0, visited, [], out var okChain, out var terminalErr))
         {
@@ -771,6 +808,23 @@ public static class OfdCertificateTrust
             idx++;
         }
 
+        if (idx < kids.Length && kids[idx].Tag == 0xA0)
+        {
+            var extSeq = kids[idx].Children is { Length: 1 } && kids[idx].Children![0].Tag == 0x30
+                ? kids[idx].Children![0].Children ?? Array.Empty<DerNode>()
+                : throw new InvalidDataException("Malformed CRL extensions wrapper.");
+            foreach (var ext in extSeq)
+            {
+                if (ext.Tag != 0x30 || ext.Children is null || ext.Children.Length is < 2 or > 3 || ext.Children[0].Tag != 0x06)
+                    throw new InvalidDataException("Malformed CRL extension entry.");
+                var extOid = DecodeOidSpan(ext.Children[0].Content);
+                var isCritical = ext.Children.Length == 3 && ext.Children[1].Tag == 0x01 && ext.Children[1].Content.Length == 1 && ext.Children[1].Content[0] != 0x00;
+                if (isCritical && !KnownCriticalCrlExtensions.Contains(extOid))
+                    throw new NotSupportedException($"Unsupported critical CRL extension '{extOid}'.");
+            }
+            idx++;
+        }
+
         var outerAlg = ReadAlgId(root.Children[1]);
         if (tbsAlg.Algorithm != outerAlg.Algorithm)
             throw new InvalidDataException("CRL outer signatureAlgorithm does not match TBSCertList signature.");
@@ -791,22 +845,42 @@ public static class OfdCertificateTrust
         foreach (var (rawTbs, crl) in crls)
         {
             if (!NameMatches(crl.Issuer, issuerCert.Tbs.Subject)) continue;
+            var issuerKu = issuerCert.Tbs.Extensions.FirstOrDefault(e => e.Oid == KeyUsageOid);
+            if (issuerKu != null && !HasKeyUsageBit(issuerKu.Value, KeyUsageCrlSign))
+                return ("INVALID_CHAIN", $"CRL issuer '{FormatDn(issuerCert.Tbs.Subject)}' KeyUsage lacks cRLSign bit.");
             if (!VerifyRawSignature(rawTbs, crl.SignatureAlgorithm.Algorithm, crl.SignatureValue, issuerCert, out var crlErr))
                 return ("INVALID_CHAIN", $"CRL signature from '{FormatDn(issuerCert.Tbs.Subject)}' failed verification: {crlErr}");
+            if (evalTime < crl.ThisUpdate)
+                return ("INVALID_CHAIN", $"CRL from '{FormatDn(issuerCert.Tbs.Subject)}' is not yet valid (ThisUpdate {crl.ThisUpdate:O}).");
             if (checkNextUpdate && crl.NextUpdate is { } nu && evalTime > nu)
                 return ("INVALID_CHAIN", $"CRL from '{FormatDn(issuerCert.Tbs.Subject)}' is expired (NextUpdate {nu:O}).");
             foreach (var entry in crl.RevokedCertificates)
             {
                 if (SerialsEqual(entry.SerialNumber, cert.Tbs.SerialNumber) && entry.RevocationDate <= evalTime)
-                    return ("REVOKED", $"Certificate serial {Convert.ToHexStringLower(cert.Tbs.SerialNumber)} was revoked by '{FormatDn(issuerCert.Tbs.Subject)}' at {entry.RevocationDate:O}.");
+                    return ("REVOKED", $"Certificate serial {Convert.ToHexString(cert.Tbs.SerialNumber).ToLowerInvariant()} was revoked by '{FormatDn(issuerCert.Tbs.Subject)}' at {entry.RevocationDate:O}.");
             }
         }
         return null;
     }
 
+    private static bool ValidateCriticalCertExtensions(X509Certificate cert, out string error)
+    {
+        error = "";
+        foreach (var ext in cert.Tbs.Extensions)
+        {
+            if (ext.Critical && !KnownCriticalCertExtensions.Contains(ext.Oid))
+            {
+                error = $"Certificate '{FormatDn(cert.Tbs.Subject)}' contains unsupported critical extension '{ext.Oid}'.";
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static bool ValidateCaConstraints(X509Certificate caCert, int intermediatesBetween, bool isSelfSignedRoot, out string error)
     {
         error = "";
+        if (!ValidateCriticalCertExtensions(caCert, out error)) return false;
         var bcExt = caCert.Tbs.Extensions.FirstOrDefault(e => e.Oid == BasicConstraintsOid);
         if (bcExt != null)
         {
@@ -853,43 +927,198 @@ public static class OfdCertificateTrust
     private static bool VerifyRawSignature(byte[] rawTbs, string sigAlgOid, byte[] sigDer, X509Certificate issuerCert, out string error)
     {
         error = "";
-        if (sigAlgOid != Sm2WithSm3Oid)
-        {
-            error = $"Unsupported certificate/CRL signatureAlgorithm '{sigAlgOid}'; SM2-with-SM3 ({Sm2WithSm3Oid}) required.";
-            return false;
-        }
         var spki = issuerCert.Tbs.SubjectPublicKeyInfo;
-        if (spki.Algorithm.Algorithm is not (PemLoader.IdEcPublicKey or PemLoader.Sm2CurveOid))
+        if (sigAlgOid == Sm2WithSm3Oid)
         {
-            error = "Issuer certificate public key is not an SM2/EC key.";
-            return false;
-        }
-        var pub = spki.PublicKey;
-        if (pub.Length != Sm2Signature.PublicKeySize || pub[0] != 0x04)
-        {
-            error = "Issuer SM2 public key must be a 65-byte uncompressed point.";
-            return false;
-        }
-        if (!SignedDataVerifier.TryParseSignature(sigDer, out var rawSig))
-        {
-            error = "Malformed SM2 DER signature in certificate/CRL.";
-            return false;
-        }
-        try
-        {
-            if (!Sm2Signature.Verify(pub, rawTbs, rawSig, Sm2Signature.DefaultUserId) &&
-                !Sm2Signature.Verify(pub, rawTbs, rawSig, ReadOnlySpan<byte>.Empty))
+            if (spki.Algorithm.Algorithm is not (PemLoader.IdEcPublicKey or PemLoader.Sm2CurveOid))
             {
-                error = $"SM2 signature verification failed under issuer '{FormatDn(issuerCert.Tbs.Subject)}'.";
+                error = "Issuer certificate public key is not an SM2/EC key.";
                 return false;
             }
-            return true;
+            var pub = spki.PublicKey;
+            if (pub.Length != Sm2Signature.PublicKeySize || pub[0] != 0x04)
+            {
+                error = "Issuer SM2 public key must be a 65-byte uncompressed point.";
+                return false;
+            }
+            if (!SignedDataVerifier.TryParseSignature(sigDer, out var rawSig))
+            {
+                error = "Malformed SM2 DER signature in certificate/CRL.";
+                return false;
+            }
+            try
+            {
+                if (!Sm2Signature.Verify(pub, rawTbs, rawSig, Sm2Signature.DefaultUserId) &&
+                    !Sm2Signature.Verify(pub, rawTbs, rawSig, ReadOnlySpan<byte>.Empty))
+                {
+                    error = $"SM2 signature verification failed under issuer '{FormatDn(issuerCert.Tbs.Subject)}'.";
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception ex) when (ex is ArgumentException or InvalidDataException)
+            {
+                error = ex.Message;
+                return false;
+            }
         }
-        catch (Exception ex) when (ex is ArgumentException or InvalidDataException)
+
+        // Pure .NET BCL RSA PKCS#1 v1.5 and ECDSA certificate/CRL verification.
+        var hashInfo = MapNonSm2SignatureAlgorithm(sigAlgOid);
+        if (hashInfo is null)
+        {
+            error = $"Unsupported certificate/CRL signatureAlgorithm '{sigAlgOid}'.";
+            return false;
+        }
+        return VerifyNonSm2WithSpki(spki, rawTbs, sigDer, hashInfo.Value.IsRsa, hashInfo.Value.Hash, out error);
+    }
+
+    internal static (bool IsRsa, HashAlgorithmName Hash)? MapNonSm2SignatureAlgorithm(string oid) => oid switch
+    {
+        "1.2.840.113549.1.1.5" => (true, HashAlgorithmName.SHA1),
+        "1.2.840.113549.1.1.11" => (true, HashAlgorithmName.SHA256),
+        "1.2.840.113549.1.1.12" => (true, HashAlgorithmName.SHA384),
+        "1.2.840.113549.1.1.13" => (true, HashAlgorithmName.SHA512),
+        "1.2.840.10045.4.1" => (false, HashAlgorithmName.SHA1),
+        "1.2.840.10045.4.3.2" => (false, HashAlgorithmName.SHA256),
+        "1.2.840.10045.4.3.3" => (false, HashAlgorithmName.SHA384),
+        "1.2.840.10045.4.3.4" => (false, HashAlgorithmName.SHA512),
+        _ => null
+    };
+
+    internal static bool VerifyMultiAlgSignature(
+        byte[] certDer,
+        X509Certificate parsedCert,
+        byte[] message,
+        byte[] signatureBytes,
+        string digestOid,
+        string sigAlgOid,
+        bool allowEmptySm2UserId,
+        out string error)
+    {
+        error = "";
+        var spki = parsedCert.Tbs.SubjectPublicKeyInfo;
+        var spkiDer = ExtractSpkiDer(certDer);
+
+        // SM2 family
+        if (sigAlgOid is SignedDataVerifier.Sm2Sign or SignedDataVerifier.Sm2SignWithSm3 ||
+            (spki.Algorithm.Algorithm == PemLoader.Sm2CurveOid) ||
+            (spki.Algorithm.Algorithm == PemLoader.IdEcPublicKey && spki.Algorithm.Parameters is { Length: > 0 } p &&
+             TryDecodeOidParam(p) == PemLoader.Sm2CurveOid))
+        {
+            var pub = spki.PublicKey;
+            if (pub.Length != Sm2Signature.PublicKeySize || pub[0] != 0x04)
+            {
+                error = "Signer SM2 public key must be a 65-byte uncompressed point.";
+                return false;
+            }
+            if (!SignedDataVerifier.TryParseSignature(signatureBytes, out var rawSig))
+            {
+                error = "签名值不一致";
+                return false;
+            }
+            try
+            {
+                var ok = Sm2Signature.Verify(pub, message, rawSig, Sm2Signature.DefaultUserId)
+                    || (allowEmptySm2UserId && Sm2Signature.Verify(pub, message, rawSig, ReadOnlySpan<byte>.Empty));
+                if (!ok) error = "签名值不一致";
+                return ok;
+            }
+            catch (Exception e) when (e is ArgumentException or InvalidDataException)
+            {
+                error = "签名值不一致";
+                return false;
+            }
+        }
+
+        // Determine hash algorithm from signature OID or digest OID
+        var mapped = MapNonSm2SignatureAlgorithm(sigAlgOid);
+        var hashAlg = mapped?.Hash ?? digestOid switch
+        {
+            "1.3.14.3.2.26" => HashAlgorithmName.SHA1,
+            "2.16.840.1.101.3.4.2.1" => HashAlgorithmName.SHA256,
+            "2.16.840.1.101.3.4.2.2" => HashAlgorithmName.SHA384,
+            "2.16.840.1.101.3.4.2.3" => HashAlgorithmName.SHA512,
+            _ => default
+        };
+        if (string.IsNullOrEmpty(hashAlg.Name))
+        {
+            error = $"Unsupported digest algorithm '{digestOid}'.";
+            return false;
+        }
+
+        var isRsa = spki.Algorithm.Algorithm == "1.2.840.113549.1.1.1" || mapped is { IsRsa: true };
+        try
+        {
+            if (isRsa)
+            {
+                using var rsa = RSA.Create();
+                rsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
+                var ok = rsa.VerifyData(message, signatureBytes, hashAlg, RSASignaturePadding.Pkcs1);
+                if (!ok) error = "签名值不一致";
+                return ok;
+            }
+            using var ecdsa = ECDsa.Create();
+            ecdsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
+            var ecOk = ecdsa.VerifyData(message, signatureBytes, hashAlg, DSASignatureFormat.Rfc3279DerSequence);
+            if (!ecOk) error = "签名值不一致";
+            return ecOk;
+        }
+        catch (CryptographicException ex)
         {
             error = ex.Message;
             return false;
         }
+    }
+
+    private static bool VerifyNonSm2WithSpki(X509PublicKeyInfo spki, byte[] rawTbs, byte[] sigDer, bool isRsa, HashAlgorithmName hash, out string error)
+    {
+        error = "";
+        try
+        {
+            // Rebuild minimal SubjectPublicKeyInfo DER from parsed algorithm + raw bitstring bytes.
+            var algBytes = spki.Algorithm.Parameters is { Length: > 0 } rp
+                ? DerWriter.Sequence(DerWriter.Oid(spki.Algorithm.Algorithm), rp)
+                : (isRsa ? DerWriter.Sequence(DerWriter.Oid(spki.Algorithm.Algorithm), DerWriter.Null())
+                         : DerWriter.Sequence(DerWriter.Oid(spki.Algorithm.Algorithm)));
+            var spkiDer = DerWriter.Sequence(algBytes, DerWriter.BitString(spki.PublicKey));
+            if (isRsa)
+            {
+                using var rsa = RSA.Create();
+                rsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
+                if (rsa.VerifyData(rawTbs, sigDer, hash, RSASignaturePadding.Pkcs1)) return true;
+                error = "RSA signature verification failed.";
+                return false;
+            }
+            using var ecdsa = ECDsa.Create();
+            ecdsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
+            if (ecdsa.VerifyData(rawTbs, sigDer, hash, DSASignatureFormat.Rfc3279DerSequence)) return true;
+            error = "ECDSA signature verification failed.";
+            return false;
+        }
+        catch (CryptographicException ex)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
+
+    internal static byte[] ExtractSpkiDer(byte[] certDer)
+    {
+        var root = DerReader.Parse(certDer, new DerLimits(1024 * 1024, 16, 4096, 100000));
+        var tbsNodes = root.Children![0].Children!;
+        var off = tbsNodes[0].Tag == 0xA0 ? 1 : 0;
+        return tbsNodes[off + 5].Encoded.ToArray();
+    }
+
+    private static string? TryDecodeOidParam(byte[] rawParam)
+    {
+        try
+        {
+            var n = DerReader.Parse(rawParam, new DerLimits(256, 2, 4, 8));
+            return n.Tag == 0x06 ? DecodeOidSpan(n.Content) : null;
+        }
+        catch (InvalidDataException) { return null; }
     }
 
     private static bool CertBytesOrIdentityMatch(byte[] aDer, X509Certificate a, byte[] bDer, X509Certificate b)
@@ -1001,8 +1230,27 @@ public static class OfdCertificateTrust
                 if (atv.Tag != 0x30 || atv.Children is null || atv.Children.Length != 2 || atv.Children[0].Tag != 0x06)
                     throw new InvalidDataException("Malformed AttributeTypeAndValue in CRL.");
                 var oid = DecodeOidSpan(atv.Children[0].Content);
-                var val = Encoding.UTF8.GetString(atv.Children[1].Content);
-                attrs.Add(new X509Attribute(oid, oid == "2.5.4.3" ? "CN" : null, val, "DirectoryString"));
+                var valNode = atv.Children[1];
+                var val = valNode.Tag switch
+                {
+                    0x1E => valNode.Content.Length % 2 == 0
+                        ? Encoding.BigEndianUnicode.GetString(valNode.Content)
+                        : throw new InvalidDataException("Malformed BMPString in CRL Name."),
+                    0x13 or 0x16 => Encoding.ASCII.GetString(valNode.Content),
+                    0x0C => new UTF8Encoding(false, true).GetString(valNode.Content),
+                    _ => Encoding.UTF8.GetString(valNode.Content)
+                };
+                var attrName = oid switch
+                {
+                    "2.5.4.3" => "CN",
+                    "2.5.4.6" => "C",
+                    "2.5.4.7" => "L",
+                    "2.5.4.8" => "ST",
+                    "2.5.4.10" => "O",
+                    "2.5.4.11" => "OU",
+                    _ => null
+                };
+                attrs.Add(new X509Attribute(oid, attrName, val, "DirectoryString"));
             }
             rdns.Add(new X509Rdn(Array.AsReadOnly(attrs.ToArray())));
         }
@@ -1022,14 +1270,35 @@ public static class OfdCertificateTrust
 
     private static string DecodeOidSpan(ReadOnlySpan<byte> bytes)
     {
-        var sb = new StringBuilder();
-        sb.Append(bytes[0] / 40).Append('.').Append(bytes[0] % 40);
-        var value = 0UL;
-        for (var i = 1; i < bytes.Length; i++)
+        if (bytes.Length == 0) throw new InvalidDataException("Empty OID encoding.");
+        var i = 0;
+        var first = 0UL;
+        if (bytes[i] == 0x80) throw new InvalidDataException("Non-minimal OID subidentifier.");
+        while (true)
         {
-            var b = bytes[i];
-            value = (value << 7) | (uint)(b & 0x7F);
-            if ((b & 0x80) == 0) { sb.Append('.').Append(value); value = 0; }
+            if (i >= bytes.Length) throw new InvalidDataException("Truncated OID encoding.");
+            var b = bytes[i++];
+            if (first > (ulong.MaxValue >> 7)) throw new InvalidDataException("OID subidentifier overflow.");
+            first = (first << 7) | (uint)(b & 0x7F);
+            if ((b & 0x80) == 0) break;
+        }
+        var arc1 = first < 40 ? 0UL : first < 80 ? 1UL : 2UL;
+        var arc2 = first < 80 ? first - arc1 * 40 : first - 80;
+        var sb = new StringBuilder();
+        sb.Append(arc1).Append('.').Append(arc2);
+        while (i < bytes.Length)
+        {
+            if (bytes[i] == 0x80) throw new InvalidDataException("Non-minimal OID subidentifier.");
+            var value = 0UL;
+            while (true)
+            {
+                if (i >= bytes.Length) throw new InvalidDataException("Truncated OID encoding.");
+                var b = bytes[i++];
+                if (value > (ulong.MaxValue >> 7)) throw new InvalidDataException("OID subidentifier overflow.");
+                value = (value << 7) | (uint)(b & 0x7F);
+                if ((b & 0x80) == 0) break;
+            }
+            sb.Append('.').Append(value);
         }
         return sb.ToString();
     }

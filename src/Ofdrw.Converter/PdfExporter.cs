@@ -30,6 +30,8 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     public double? RoundDotFlatnessMm {get;init;}
     /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
     public bool FlattenSignatures {get;init;}
+    /// <summary>Opt-in binary TrueType/CIDFontType2 embedding for horizontal TrueType text instead of Type3 outlines.</summary>
+    public bool EmbedTrueTypeFonts {get;init;}
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -40,7 +42,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures,options.EmbedTrueTypeFonts).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -85,6 +87,16 @@ public static class PdfExporter
         private readonly bool embedCustomTags;
         private readonly bool omitDocumentExtensions;
         private readonly bool flattenSignatures;
+        private readonly bool embedTrueTypeFonts;
+        private sealed class TtfEmbedEntry(string name,int fontId,Ofdrw.Font.SfntFont font,byte[] rawBytes)
+        {
+            internal readonly string Name=name;
+            internal readonly int FontId=fontId;
+            internal readonly Ofdrw.Font.SfntFont Font=font;
+            internal readonly byte[] RawBytes=rawBytes;
+            internal readonly SortedDictionary<ushort,string> UsedGids=new();
+        }
+        private readonly Dictionary<Ofdrw.Font.SfntFont,TtfEmbedEntry> embeddedTtfFonts=[];
         private readonly int[]? selectedPages;
         private readonly PdfRoundDotMode roundDots;
         private readonly double? roundDotFlatness;
@@ -108,7 +120,7 @@ public static class PdfExporter
         private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false,bool embedTrueTypeFonts=false)
         {
             if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
@@ -117,7 +129,7 @@ public static class PdfExporter
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
             if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
-            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;this.embedTrueTypeFonts=embedTrueTypeFonts;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
         }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
@@ -194,9 +206,9 @@ public static class PdfExporter
                     output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box,repeated);links.Page(pages[^1].Page,docIndex,number,box);
                 }
             }
-            if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();
+            if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();FinishEmbeddedTtfFonts();
             var noticeIndex=0;foreach(var notice in fonts.Notices())metadata.Append(" /OfdFontNotice").Append(++noticeIndex).Append(' ').Append(PdfFile.Unicode(notice));
-            var resources="/Font << "+string.Join(' ',fonts.Resources.Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(stampImages.Values).Concat(maskedImages.Values.Select(v=>(v.Name,v.Id))).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
+            var resources="/Font << "+string.Join(' ',fonts.Resources.Concat(embeddedTtfFonts.Values.Select(t=>(t.Name,Id:t.FontId))).Select(f=>$"/{f.Name} {f.Id} 0 R"))+" >> /XObject << "+string.Join(' ',images.Values.Select(i=>(i.Name,i.Id)).Concat(isolatedImages.Values).Concat(stampImages.Values).Concat(maskedImages.Values.Select(v=>(v.Name,v.Id))).Concat(fonts.OutlineResources).Select(i=>$"/{i.Name} {i.Id} 0 R"))+" >> /ExtGState << "+string.Join(' ',alphas.Values.Select(a=>(a.Name,a.Id)).Concat(clipStates).Select(a=>$"/{a.Name} {a.Id} 0 R"))+" >>";
             if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
@@ -204,6 +216,56 @@ public static class PdfExporter
             var viewSyntax=selectedView==null?"":PdfViewPreferences.Catalog(selectedView,pages[0].Page,pages[0].Box,reader.Root.Documents[indices[0]].Info.Title!=null);
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
             file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R{names}{nav.OutlineEntry}{viewSyntax} >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
+        }
+        private void FinishEmbeddedTtfFonts()
+        {
+            foreach(var entry in embeddedTtfFonts.Values)
+            {
+                var fontData=entry.RawBytes;
+                try
+                {
+                    var used=new HashSet<ushort>(entry.UsedGids.Keys){0};
+                    fontData=Ofdrw.Font.TtfSubsetter.Subset(fontData,used).FontBytes;
+                }
+                catch(Exception ex) when (ex is NotSupportedException or InvalidDataException) { }
+
+                byte[] compressedFont;
+                using(var cms=new MemoryStream())
+                {
+                    using(var zs=new System.IO.Compression.ZLibStream(cms,System.IO.Compression.CompressionLevel.Optimal,leaveOpen:true))
+                        zs.Write(fontData);
+                    compressedFont=cms.ToArray();
+                }
+                var fontFileId=file.Stream($"/Length1 {fontData.Length} /Filter /FlateDecode",compressedFont);
+                var upm=(double)entry.Font.UnitsPerEm;
+                var widths=new StringBuilder("[");
+                foreach(var gid in entry.UsedGids.Keys)
+                {
+                    var adv=(int)Math.Round(entry.Font.GetGlyphMetrics(gid).AdvanceWidth*1000.0/upm);
+                    widths.Append($" {gid} [{adv}]");
+                }
+                widths.Append(" ]");
+
+                var cmap=new StringBuilder("/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n");
+                var mapped=entry.UsedGids.Where(kv=>kv.Value.Length>0).ToArray();
+                if(mapped.Length>0)
+                {
+                    cmap.Append($"{mapped.Length} beginbfchar\n");
+                    foreach(var kv in mapped)
+                    {
+                        var uBytes=Encoding.BigEndianUnicode.GetBytes(kv.Value);
+                        cmap.Append($"<{kv.Key:X4}> <{Convert.ToHexString(uBytes)}>\n");
+                    }
+                    cmap.Append("endbfchar\n");
+                }
+                cmap.Append("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");
+                var toUnicodeId=file.Stream("",cmap.ToString());
+
+                var baseName=$"OFDRW+{entry.Name}";
+                var descId=file.Add($"<< /Type /FontDescriptor /FontName /{baseName} /Flags 32 /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 /FontBBox [-200 -300 1200 1000] /FontFile2 {fontFileId} 0 R >>");
+                var cidId=file.Add($"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{baseName} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor {descId} 0 R /CIDToGIDMap /Identity /DW 1000 /W {widths} >>");
+                file.Set(entry.FontId,$"<< /Type /Font /Subtype /Type0 /BaseFont /{baseName} /Encoding /Identity-H /DescendantFonts [{cidId} 0 R] /ToUnicode {toUnicodeId} 0 R >>");
+            }
         }
         private void PreflightDocument(int doc)
         {
@@ -296,6 +358,26 @@ public static class PdfExporter
                 case "TextObject":
                     var textStroke=Bool(xml,"Stroke",false);var textFill=Bool(xml,"Fill",true);
                     var run=fonts.Layout(source.Resources,xml);
+                    if(embedTrueTypeFonts && !textStroke && textFill && run.CharDirection==0 && run.ReadDirection==0 && !run.Font.IsCff && run.Font.CanEmbedOutlines && run.Glyphs.Count>0)
+                    {
+                        if(!embeddedTtfFonts.TryGetValue(run.Font,out var ttfEntry))
+                        {
+                            var rawFontBytes=source.Resources.ReadFontData(OfdId.Parse(xml.RequireAttribute("Font")));
+                            ttfEntry=new TtfEmbedEntry("TT"+(embeddedTtfFonts.Count+1),file.Reserve(),run.Font,rawFontBytes);
+                            embeddedTtfFonts[run.Font]=ttfEntry;
+                        }
+                        var firstG=run.Glyphs[0];
+                        output.AppendLine($"BT /{ttfEntry.Name} {N(run.Size)} Tf {N(run.HorizontalScale*100)} Tz");
+                        output.AppendLine($"1 0 0 -1 {N(firstG.X)} {N(firstG.Y)} Tm");
+                        var hexBuf=new StringBuilder();
+                        foreach(var g in run.Glyphs)
+                        {
+                            ttfEntry.UsedGids[g.Id]=g.Text;
+                            hexBuf.Append(g.Id.ToString("X4",System.Globalization.CultureInfo.InvariantCulture));
+                        }
+                        output.AppendLine($"<{hexBuf}> Tj ET Q");
+                        break;
+                    }
                     var sourceGlyphDots=textStroke&&roundDots==PdfRoundDotMode.SourceCircles&&style.DashPattern.Any(v=>v==0);
                     if(sourceGlyphDots)RequireSourceDotPen(style);
                     if(textStroke){if(style.LineWidth<=0)throw new NotSupportedException("Text outline strokes require a positive millimetre pen width.");Stroke(output,style,sourceGlyphDots);}

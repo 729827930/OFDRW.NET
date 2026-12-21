@@ -46,7 +46,13 @@ public static class Pkcs12Tools
     private const string Aes128CbcOid = "2.16.840.1.101.3.4.1.2";
     private const string Aes192CbcOid = "2.16.840.1.101.3.4.1.22";
     private const string Aes256CbcOid = "2.16.840.1.101.3.4.1.42";
+    private const string Sm4CbcOid = "1.2.156.10197.1.104.2";
     private const string PbeWithShaAnd3DesCbcOid = "1.2.840.113549.1.12.1.3";
+    private const string PbeWithShaAnd128BitRc2CbcOid = "1.2.840.113549.1.12.1.5";
+    private const string PbeWithShaAnd40BitRc2CbcOid = "1.2.840.113549.1.12.1.6";
+    private const string Pbmac1Oid = "1.2.840.113549.1.5.14";
+    private const string Sm3Oid = "1.2.156.10197.1.401";
+    private const string HmacSm3Oid = "1.2.156.10197.1.401.2";
     private const string Sha1Oid = "1.3.14.3.2.26";
     private const string Sha256Oid = "2.16.840.1.101.3.4.2.1";
     private const string Sha384Oid = "2.16.840.1.101.3.4.2.2";
@@ -174,7 +180,7 @@ public static class Pkcs12Tools
         if (password.Length > l.MaxPasswordChars)
             throw new ArgumentOutOfRangeException(nameof(password), $"Password exceeds MaxPasswordChars ({l.MaxPasswordChars}).");
 
-        var root = DerReader.Parse(pfxDer, new DerLimits(l.MaxInputBytes, 24, 256, 10000));
+        var root = DerReader.ParseBer(pfxDer, new DerLimits(l.MaxInputBytes, 24, 256, 10000));
         if (root.Tag != 0x30 || root.Children is null || root.Children.Length < 2)
             throw new InvalidDataException("Malformed PKCS#12 PFX sequence.");
         if (root.Children[0].Tag != 0x02 || root.Children[0].Content.Length != 1 || root.Children[0].Content[0] != 0x03)
@@ -184,13 +190,13 @@ public static class Pkcs12Tools
         if (Oid(authSafeCi[0]) != Pkcs7DataOid)
             throw new NotSupportedException("PKCS#12 authSafe must use pkcs7-data ContentInfo.");
         var authSafeTag = ExpectTag(authSafeCi[1], 0xA0, 1, "authSafe content");
-        var authSafeOctet = ExpectPrim(authSafeTag[0], 0x04, "authSafe OCTET STRING");
+        var authSafeOctet = DerReader.FlattenOctetString(authSafeTag[0], "authSafe OCTET STRING");
 
         if (root.Children.Length < 3)
             throw new InvalidDataException("PKCS#12 MacData is missing.");
         VerifyMacData(root.Children[2], authSafeOctet, password, l);
 
-        var authSafeNode = DerReader.Parse(authSafeOctet, new DerLimits(l.MaxInputBytes, 24, 256, 10000));
+        var authSafeNode = DerReader.ParseBer(authSafeOctet, new DerLimits(l.MaxInputBytes, 24, 256, 10000));
         var safeContentInfos = authSafeNode.Tag == 0x30 && authSafeNode.Children != null
             ? authSafeNode.Children
             : throw new InvalidDataException("AuthenticatedSafe must be a SEQUENCE.");
@@ -208,7 +214,7 @@ public static class Pkcs12Tools
             byte[] safeContentsBytes;
             if (cType == Pkcs7DataOid)
             {
-                safeContentsBytes = ExpectPrim(innerWrap, 0x04, "pkcs7-data OCTET STRING");
+                safeContentsBytes = DerReader.FlattenOctetString(innerWrap, "pkcs7-data OCTET STRING");
             }
             else if (cType == Pkcs7EncryptedDataOid)
             {
@@ -216,9 +222,15 @@ public static class Pkcs12Tools
                 var eci = ExpectSeq(ed[1], 3, "EncryptedContentInfo");
                 if (Oid(eci[0]) != Pkcs7DataOid)
                     throw new NotSupportedException("PKCS#12 EncryptedContentInfo must carry pkcs7-data.");
-                var encBytes = eci[2].Tag == 0x80
-                    ? eci[2].Content.ToArray()
-                    : throw new InvalidDataException("EncryptedContentInfo missing [0] IMPLICIT ciphertext.");
+                byte[] encBytes;
+                if (eci[2].Tag == 0x80) encBytes = eci[2].Content.ToArray();
+                else if (eci[2].Tag == 0xA0 && eci[2].Children is not null)
+                {
+                    using var msEnc = new MemoryStream();
+                    foreach (var chunk in eci[2].Children!) msEnc.Write(DerReader.FlattenOctetString(chunk, "EncryptedContent chunk"));
+                    encBytes = msEnc.ToArray();
+                }
+                else throw new InvalidDataException("EncryptedContentInfo missing [0] IMPLICIT ciphertext.");
                 safeContentsBytes = DecryptAlg(eci[1], encBytes, password, l);
             }
             else
@@ -226,7 +238,7 @@ public static class Pkcs12Tools
                 continue;
             }
 
-            var safeContentsNode = DerReader.Parse(safeContentsBytes, new DerLimits(l.MaxInputBytes, 20, 256, 10000));
+            var safeContentsNode = DerReader.ParseBer(safeContentsBytes, new DerLimits(l.MaxInputBytes, 20, 256, 10000));
             if (safeContentsNode.Tag != 0x30 || safeContentsNode.Children is null)
                 throw new InvalidDataException("SafeContents must be a SEQUENCE.");
 
@@ -281,9 +293,13 @@ public static class Pkcs12Tools
             {
                 if (c.LocalKeyId != null && c.LocalKeyId.AsSpan().SequenceEqual(keyLocalId))
                 {
-                    leafCert = c.Der;
-                    leafName ??= c.FriendlyName;
-                    break;
+                    var parsed = X509Structure.ParseCertificate(c.Der);
+                    if (parsed.Tbs.SubjectPublicKeyInfo.PublicKey.AsSpan().SequenceEqual(pub))
+                    {
+                        leafCert = c.Der;
+                        leafName ??= c.FriendlyName;
+                        break;
+                    }
                 }
             }
         }
@@ -301,7 +317,8 @@ public static class Pkcs12Tools
                 }
             }
         }
-        leafCert ??= certs[0].Der;
+        if (leafCert is null)
+            throw new InvalidDataException("PKCS#12 archive contains no certificate matching the private key.");
 
         var allCerts = certs.Select(x => x.Der).ToArray();
         return new Pkcs12LoadedIdentity(privKey, leafCert, Array.AsReadOnly(allCerts), leafName, leafId);
@@ -361,6 +378,15 @@ public static class Pkcs12Tools
 
             var enc = ExpectSeq(p2[1], 2, "PBES2 encryptionScheme");
             var encOid = Oid(enc[0]);
+            if (encOid == Sm4CbcOid)
+            {
+                var sm4Iv = ExpectPrim(enc[1], 0x04, "SM4 IV");
+                if (sm4Iv.Length != 16) throw new InvalidDataException("SM4-CBC IV must be 16 bytes.");
+                var sm4Key = Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), salt, iterations, prfAlg, 16);
+                try { return Sm4BlockCipher.DecryptCbc(sm4Key, sm4Iv, ciphertext); }
+                catch (Exception ex) when (ex is InvalidDataException or CryptographicException)
+                { throw new InvalidDataException("PKCS#12 SM4-CBC decryption failed (wrong password or corrupt archive).", ex); }
+            }
             var keyBytes = encOid switch
             {
                 Aes128CbcOid => 16,
@@ -389,6 +415,22 @@ public static class Pkcs12Tools
             return des.DecryptCbc(ciphertext, iv, PaddingMode.PKCS7);
         }
 
+        if (oid is PbeWithShaAnd40BitRc2CbcOid or PbeWithShaAnd128BitRc2CbcOid)
+        {
+            var pbe = ExpectSeq(alg[1], 2, "pkcs-12PbeParams");
+            var salt = ExpectPrim(pbe[0], 0x04, "pkcs-12PbeParams salt");
+            var iterations = ReadPositiveInt(pbe[1], l.MaxIterations, "pkcs-12PbeParams iterations");
+            var keyBits = oid == PbeWithShaAnd40BitRc2CbcOid ? 40 : 128;
+            var keyLen = keyBits / 8;
+            var key = Pkcs12Kdf(HashAlgorithmName.SHA1, 1, password, salt, iterations, keyLen);
+            var iv = Pkcs12Kdf(HashAlgorithmName.SHA1, 2, password, salt, iterations, 8);
+            using var rc2 = RC2.Create();
+            rc2.KeySize = keyBits;
+            rc2.EffectiveKeySize = keyBits;
+            rc2.Key = key;
+            return rc2.DecryptCbc(ciphertext, iv, PaddingMode.PKCS7);
+        }
+
         throw new NotSupportedException($"Unsupported PKCS#12 encryption algorithm '{oid}'.");
     }
 
@@ -398,10 +440,66 @@ public static class Pkcs12Tools
         var digestInfo = ExpectSeq(macSeq[0], 2, "DigestInfo");
         var algSeq = ExpectSeq(digestInfo[0], 1, "DigestAlgorithm");
         var expectedDigest = ExpectPrim(digestInfo[1], 0x04, "MAC digest");
+        var algOid = Oid(algSeq[0]);
+
+        // RFC 9579 / OpenSSL 3.x PBMAC1
+        if (algOid == Pbmac1Oid)
+        {
+            if (algSeq.Length < 2) throw new InvalidDataException("PBMAC1 missing parameters.");
+            var p = ExpectSeq(algSeq[1], 2, "PBMAC1-params");
+            var kdf = ExpectSeq(p[0], 2, "PBMAC1 keyDerivationFunc");
+            if (Oid(kdf[0]) != Pkcs5Pbkdf2Oid)
+                throw new NotSupportedException($"Unsupported PBMAC1 KDF '{Oid(kdf[0])}'.");
+            var kdfParams = ExpectSeq(kdf[1], 2, "PBKDF2-params");
+            var pbSalt = ExpectPrim(kdfParams[0], 0x04, "PBKDF2 salt");
+            var pbIters = ReadPositiveInt(kdfParams[1], l.MaxIterations, "PBKDF2 iterations");
+            var keyLen = 32;
+            var idx = 2;
+            if (idx < kdfParams.Length && kdfParams[idx].Tag == 0x02)
+                keyLen = ReadPositiveInt(kdfParams[idx++], 128, "PBKDF2 keyLength");
+            var prfAlg = HashAlgorithmName.SHA256;
+            if (idx < kdfParams.Length)
+            {
+                var prfSeq = ExpectSeq(kdfParams[idx], 1, "PBKDF2 prf");
+                prfAlg = Oid(prfSeq[0]) switch
+                {
+                    HmacSha1Oid => HashAlgorithmName.SHA1,
+                    HmacSha256Oid => HashAlgorithmName.SHA256,
+                    HmacSha384Oid => HashAlgorithmName.SHA384,
+                    HmacSha512Oid => HashAlgorithmName.SHA512,
+                    var u => throw new NotSupportedException($"Unsupported PBMAC1 PRF '{u}'.")
+                };
+            }
+            var macAlg = ExpectSeq(p[1], 1, "PBMAC1 messageAuthScheme");
+            var macOid = Oid(macAlg[0]);
+            var derivedKey = Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), pbSalt, pbIters, prfAlg, keyLen);
+            var actualPbMac = macOid switch
+            {
+                HmacSm3Oid or Sm3Oid => Sm2KeyExchange.HmacSm3(derivedKey, authSafeOctet),
+                HmacSha1Oid => HMACSHA1.HashData(derivedKey, authSafeOctet),
+                HmacSha256Oid => HMACSHA256.HashData(derivedKey, authSafeOctet),
+                HmacSha384Oid => HMACSHA384.HashData(derivedKey, authSafeOctet),
+                HmacSha512Oid => HMACSHA512.HashData(derivedKey, authSafeOctet),
+                var u => throw new NotSupportedException($"Unsupported PBMAC1 messageAuthScheme '{u}'.")
+            };
+            if (!CryptographicOperations.FixedTimeEquals(expectedDigest, actualPbMac))
+                throw new InvalidDataException("PKCS#12 PBMAC1 verification failed (wrong password or corrupted file).");
+            return;
+        }
+
         var salt = ExpectPrim(macSeq[1], 0x04, "MAC salt");
         var iterations = macSeq.Length >= 3 ? ReadPositiveInt(macSeq[2], l.MaxIterations, "MAC iterations") : 1;
 
-        var (hashName, digestLen) = Oid(algSeq[0]) switch
+        if (algOid is Sm3Oid or HmacSm3Oid)
+        {
+            var sm3MacKey = Pkcs12KdfSm3(3, password, salt, iterations, 32);
+            var actualSm3 = Sm2KeyExchange.HmacSm3(sm3MacKey, authSafeOctet);
+            if (!CryptographicOperations.FixedTimeEquals(expectedDigest, actualSm3))
+                throw new InvalidDataException("PKCS#12 SM3 MAC verification failed (wrong password or corrupted file).");
+            return;
+        }
+
+        var (hashName, digestLen) = algOid switch
         {
             Sha1Oid => (HashAlgorithmName.SHA1, 20),
             Sha256Oid => (HashAlgorithmName.SHA256, 32),
@@ -414,6 +512,41 @@ public static class Pkcs12Tools
         var actualDigest = ComputeHmac(hashName, macKey, authSafeOctet);
         if (!CryptographicOperations.FixedTimeEquals(expectedDigest, actualDigest))
             throw new InvalidDataException("PKCS#12 MAC verification failed (wrong password or corrupted file).");
+    }
+
+    private static byte[] Pkcs12KdfSm3(byte idByte, string password, byte[] salt, int iterations, int keyLen)
+    {
+        const int v = 64, u = 32;
+        var pwBytes = Encoding.BigEndianUnicode.GetBytes(password);
+        var pWithNull = new byte[pwBytes.Length + 2];
+        pwBytes.CopyTo(pWithNull, 0);
+        var d = new byte[v];
+        Array.Fill(d, idByte);
+        var sPadded = PadBlock(salt, v);
+        var pPadded = PadBlock(pWithNull, v);
+        var iBuf = new byte[sPadded.Length + pPadded.Length];
+        sPadded.CopyTo(iBuf, 0);
+        pPadded.CopyTo(iBuf, sPadded.Length);
+
+        var derived = new byte[keyLen];
+        var c = (keyLen + u - 1) / u;
+        var outOff = 0;
+        for (var block = 1; block <= c; block++)
+        {
+            var concat = new byte[d.Length + iBuf.Length];
+            d.CopyTo(concat, 0);
+            iBuf.CopyTo(concat, d.Length);
+            var a = Sm3ReferenceDigest.HashData(concat);
+            for (var iter = 1; iter < iterations; iter++) a = Sm3ReferenceDigest.HashData(a);
+            var take = Math.Min(u, keyLen - outOff);
+            a.AsSpan(0, take).CopyTo(derived.AsSpan(outOff));
+            outOff += take;
+            if (block == c) break;
+            var b = new byte[v];
+            for (var k = 0; k < v; k++) b[k] = a[k % u];
+            for (var j = 0; j < iBuf.Length; j += v) AddModOne(iBuf.AsSpan(j, v), b);
+        }
+        return derived;
     }
 
     /// <summary>RFC 7292 Appendix B general PKCS#12 key derivation method.</summary>

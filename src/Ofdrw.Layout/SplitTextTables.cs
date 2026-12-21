@@ -162,7 +162,18 @@ public sealed partial class FlowDocument
                     }
                     if(!progress)throw new NotSupportedException("Table fragment cannot consume a complete line/image; content is not discarded.");
                     var fragH=used+2*table.Padding;
-                    if(!more&&emittedRowH+fragH<rowMins[row])fragH=Math.Max(fragH,rowMins[row]-emittedRowH);
+                    if(!more&&emittedRowH+fragH<rowMins[row])
+                    {
+                        var desiredH=Math.Max(fragH,rowMins[row]-emittedRowH);
+                        if(y+desiredH>bottom+1e-9)
+                        {
+                            // Wait to pad the final fragment on the fresh page so MinimumHeight never overflows past bottom.
+                            NewPage();Header();
+                            if(y+desiredH>bottom+1e-9)
+                                throw new NotSupportedException("Split table row MinimumHeight remainder cannot fit on a fresh page.");
+                        }
+                        fragH=desiredH;
+                    }
                     Paint(row,at,end,fragH,continuation,more);emittedRowH+=fragH;if(!more)break;
                     at=end;continuation=true;NewPage();Header();
                 }

@@ -23,7 +23,7 @@ public static class PdfTextExtractor
         return new(result.Length,true,Array.AsReadOnly(result));
     }
 
-    private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize);
+    private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize, char[]? EncodingTable);
 
     private static string ReadOperator(byte[] content,ref int at)
     {
@@ -94,17 +94,31 @@ public static class PdfTextExtractor
 
     internal sealed record PdfTextRun(string Text,double X,double Y,double Size);
 
-    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false)
+    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false,bool allowClipOperators=false)
     {
         var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
         if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
-        var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<byte[]>);var array=default(List<byte[]>);var numbers=new List<double>();
-        var lineX=0d;var lineY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;
+        var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<object>);var array=default(List<object>);var numbers=new List<double>();
+        var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;
+        var ctm=(A:1d,B:0d,C:0d,D:1d,E:0d,F:0d);
+        var ctmStack=new Stack<(double A,double B,double C,double D,double E,double F)>();
+        static (double A,double B,double C,double D,double E,double F) Mul((double A,double B,double C,double D,double E,double F) m,(double A,double B,double C,double D,double E,double F) c)
+            =>(m.A*c.A+m.B*c.C,m.A*c.B+m.B*c.D,m.C*c.A+m.D*c.C,m.C*c.B+m.D*c.D,m.E*c.A+m.F*c.C+c.E,m.E*c.B+m.F*c.D+c.F);
+        void EmitTextBytes(byte[] bytes,double xOverride,double yOverride)
+        {
+            if(currentFont is null)throw new InvalidDataException("PDF text operator lacks font.");
+            var text=Map(reader,currentFont,bytes);if(text.Length==0)return;if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
+            var effA=a*ctm.A;var effD=d*ctm.D;
+            var scale=Math.Max(Math.Sqrt(effA*effA+(a*ctm.B)*(a*ctm.B)),Math.Sqrt((d*ctm.C)*(d*ctm.C)+effD*effD));
+            if(scale<=0||size<=0)throw new InvalidDataException("PDF text matrix/size is invalid.");
+            var wx=xOverride*ctm.A+yOverride*ctm.C+ctm.E;
+            var wy=xOverride*ctm.B+yOverride*ctm.D+ctm.F;
+            runs.Add(new(text,wx,wy,size*scale));
+        }
         void Emit()
         {
             if(currentFont is null||lastString is null)throw new InvalidDataException("PDF text operator lacks font or string.");
-            var text=Map(reader,currentFont,lastString);if(text.Length==0)return;if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
-            var scale=Math.Max(Math.Abs(a),Math.Abs(d));if(scale<=0||size<=0)throw new InvalidDataException("PDF text matrix/size is invalid.");runs.Add(new(text,lineX,lineY,size*scale));
+            EmitTextBytes(lastString,lineX,lineY);
         }
         var at=0;
         while(at<content.Length)
@@ -119,27 +133,58 @@ public static class PdfTextExtractor
             if(b=='/'){var cursor=new Cursor(content,at);lastName=cursor.ReadName();at=cursor.Position;continue;}
             if(b is (byte)'+' or (byte)'-' or (byte)'.' or >= (byte)'0' and <= (byte)'9')
             {
-                var cursor=new Cursor(content,at);var token=cursor.ReadNumberToken();at=cursor.Position;numbers.Add(double.Parse(token,CultureInfo.InvariantCulture));continue;
+                var cursor=new Cursor(content,at);var token=cursor.ReadNumberToken();at=cursor.Position;var num=double.Parse(token,CultureInfo.InvariantCulture);if(array!=null)array.Add(num);else numbers.Add(num);continue;
             }
             if(char.IsLetter((char)b)||b is (byte)'\'' or (byte)'"')
             {
                 var op=ReadOperator(content,ref at);
                 switch(op)
                 {
-                    case "BT":lineX=lineY=0;a=d=1;numbers.Clear();break;
+                    case "q":if(ctmStack.Count>=64)throw new InvalidDataException("PDF graphics state stack overflow.");ctmStack.Push(ctm);break;
+                    case "Q":if(ctmStack.Count==0)throw new InvalidDataException("PDF unmatched Q operator.");ctm=ctmStack.Pop();break;
+                    case "cm":
+                        if(!allowGraphicsOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
+                        if(numbers.Count<6)throw new InvalidDataException("PDF cm operator is malformed.");
+                        ctm=Mul((numbers[^6],numbers[^5],numbers[^4],numbers[^3],numbers[^2],numbers[^1]),ctm);
+                        break;
+                    case "BT":lineX=lineY=tlmX=tlmY=0;a=d=1;numbers.Clear();break;
                     case "Tf":if(lastName is null||numbers.Count<1)throw new InvalidDataException("PDF Tf is malformed.");size=numbers[^1];if(currentFont is null||!cache.TryGetValue(lastName,out currentFont)){if(fonts is null||!fonts.TryGetValue(lastName,out var fontObj))throw new InvalidDataException("PDF content references an undeclared font: "+lastName);var dict=reader.Resolve(fontObj) as PdfDict??throw new InvalidDataException("PDF font resource is not a dictionary.");currentFont=ParseFont(reader,dict);cache[lastName]=currentFont;}break;
-                    case "Td":case "TD":if(numbers.Count<2)throw new InvalidDataException("PDF Td is malformed.");lineX+=numbers[0]*a;lineY+=numbers[1]*d;if(op=="TD")leading=-numbers[1];break;
+                    case "Td":case "TD":
+                        if(numbers.Count<2)throw new InvalidDataException("PDF Td is malformed.");
+                        var tx=numbers[^2];var ty=numbers[^1];
+                        if(op=="TD")leading=-ty;
+                        tlmX+=tx*a;tlmY+=ty*d;lineX=tlmX;lineY=tlmY;
+                        break;
                     case "TL":if(numbers.Count<1)throw new InvalidDataException("PDF TL is malformed.");leading=numbers[^1];break;
-                    case "Tm":if(numbers.Count<6)throw new InvalidDataException("PDF Tm is malformed.");if(numbers[1]!=0||numbers[2]!=0)throw new NotSupportedException("Rotated/sheared PDF text matrices are unsupported.");a=numbers[0];d=numbers[3];lineX=numbers[4];lineY=numbers[5];break;
-                    case "T*":lineY-=leading;break;
+                    case "Tm":if(numbers.Count<6)throw new InvalidDataException("PDF Tm is malformed.");if(numbers[^5]!=0||numbers[^4]!=0)throw new NotSupportedException("Rotated/sheared PDF text matrices are unsupported.");a=numbers[^6];d=numbers[^3];lineX=tlmX=numbers[^2];lineY=tlmY=numbers[^1];break;
+                    case "T*":tlmY-=leading;lineX=tlmX;lineY=tlmY;break;
                     case "Tj":Emit();break;
-                    case "TJ":if(lastArray is null)throw new InvalidDataException("PDF TJ array is missing.");var joined=new List<byte>();foreach(var part in lastArray)joined.AddRange(part);lastString=joined.ToArray();Emit();break;
-                    case "'":lineY-=leading;Emit();break;
-                    case "\"":if(numbers.Count<2)throw new InvalidDataException("PDF quote operator is malformed.");lineY-=leading;Emit();break;
-                    case "re":case "S":case "s":case "f":case "F":case "f*":case "B":case "B*":case "b":case "b*":case "m":case "l":case "c":case "v":case "y":case "Do":case "cm":
+                    case "TJ":
+                        if(lastArray is null)throw new InvalidDataException("PDF TJ array is missing.");
+                        var pendingBytes=new List<byte>();var tjX=lineX;
+                        foreach(var part in lastArray)
+                        {
+                            if(part is byte[] bs)pendingBytes.AddRange(bs);
+                            else if(part is double adj)
+                            {
+                                if(pendingBytes.Count>0){EmitTextBytes(pendingBytes.ToArray(),tjX,lineY);tjX+=(pendingBytes.Count/(double)currentFont!.CodeSize)*size*0.6*a;pendingBytes.Clear();}
+                                tjX+=(-adj/1000.0)*size*a;
+                            }
+                        }
+                        if(pendingBytes.Count>0)EmitTextBytes(pendingBytes.ToArray(),tjX,lineY);
+                        break;
+                    case "'":tlmY-=leading;lineX=tlmX;lineY=tlmY;Emit();break;
+                    case "\"":if(numbers.Count<2)throw new InvalidDataException("PDF quote operator is malformed.");tlmY-=leading;lineX=tlmX;lineY=tlmY;Emit();break;
+                    case "re":case "S":case "s":case "f":case "F":case "f*":case "B":case "B*":case "b":case "b*":case "m":case "l":case "c":case "v":case "y":case "Do":
+                    case "gs":case "k":case "K":case "cs":case "CS":case "sc":case "SC":case "scn":case "SCN":case "J":case "j":case "d":case "M":case "ri":case "i":
                         if(!allowGraphicsOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
                         break;
-                    case "BI":case "sh":case "W":case "W*":throw new NotSupportedException("PDF graphics operator is unsupported in this conversion: "+op);
+                    case "W":case "W*":if(!allowClipOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this conversion: "+op);break;
+                    case "BI":
+                        if(!allowGraphicsOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this conversion: "+op);
+                        SkipInlineImage(content,ref at);
+                        break;
+                    case "sh":throw new NotSupportedException("PDF graphics operator is unsupported in this conversion: "+op);
                 }
                 numbers.Clear();lastName=null;lastString=null;lastArray=null;continue;
             }
@@ -159,7 +204,40 @@ public static class PdfTextExtractor
             toUnicode=ParseCMap(reader.DecodeStream(cmapStream));
         }
         if(type=="Type0"&&toUnicode is null)throw new NotSupportedException("Type0 PDF fonts require a ToUnicode CMap for text extraction.");
-        return new(type,toUnicode,codeSize);
+        var encodingTable=type=="Type0"?null:PdfFontEncoding.ResolveEncoding(reader,font);
+        return new(type,toUnicode,codeSize,encodingTable);
+    }
+
+    internal static void SkipInlineImage(byte[] content,ref int at)
+    {
+        // Advance past inline image dictionary to "ID" followed by one whitespace byte, then find whitespace + "EI" + (whitespace or EOF).
+        while(at<content.Length)
+        {
+            if(content[at]==(byte)'I'&&at+1<content.Length&&content[at+1]==(byte)'D')
+            {
+                var prevOk=at==0||content[at-1] is 0 or 9 or 10 or 12 or 13 or 32 or (byte)']' or (byte)'>' or (byte)')';
+                var nextOk=at+2<content.Length&&content[at+2] is 0 or 9 or 10 or 12 or 13 or 32;
+                if(prevOk&&nextOk)
+                {
+                    at+=2;
+                    if(at<content.Length&&content[at]==13&&at+1<content.Length&&content[at+1]==10)at+=2;
+                    else if(at<content.Length)at++;
+                    break;
+                }
+            }
+            at++;
+        }
+        while(at+2<=content.Length)
+        {
+            if(content[at]==(byte)'E'&&content[at+1]==(byte)'I')
+            {
+                var prevOk=at>0&&content[at-1] is 0 or 9 or 10 or 12 or 13 or 32;
+                var nextOk=at+2>=content.Length||content[at+2] is 0 or 9 or 10 or 12 or 13 or 32;
+                if(prevOk&&nextOk){at+=2;return;}
+            }
+            at++;
+        }
+        throw new InvalidDataException("PDF inline image BI..ID..EI is unterminated.");
     }
 
     private static string Map(PdfReader reader,FontInfo font,byte[] bytes)
@@ -173,6 +251,11 @@ public static class PdfTextExtractor
             {
                 if(!font.ToUnicode.TryGetValue(code,out var mapped))throw new InvalidDataException($"PDF text code {code} is missing from ToUnicode.");
                 builder.Append(mapped);
+            }
+            else if(font.EncodingTable is not null&&code is >=0 and <=255)
+            {
+                var ch=font.EncodingTable[code];
+                if(ch!='\0')builder.Append(ch);
             }
             else
             {

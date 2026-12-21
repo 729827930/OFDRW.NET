@@ -69,7 +69,7 @@ internal static class SignatureVisualOverlayTests
         return PngEncoder.EncodeRgba(4, 4, rgba);
     }
 
-    static (byte[] SignedOfd, byte[] UnsignedOfd) BuildSignedPair(Box? clip = null)
+    static (byte[] SignedOfd, byte[] UnsignedOfd) BuildSignedPair(Box? clip = null, bool useV1 = false)
     {
         var doc = new FixedDocumentBuilder(new DocumentInfo("stamp-vis-310", Title: "印章外观叠加"), new Box(0, 0, 100, 80));
         var p1 = doc.AddPage();
@@ -81,17 +81,31 @@ internal static class SignatureVisualOverlayTests
 
         var cert = OfdCertificateTrust.CreateSignedCertificate(
             new OfdCertificateSpec("Synthetic Seal Overlay", SignerPub, [0x01], T0, T2), SignerPriv, null, FixedK);
-        var sealInfo = new SesV4SealInfo(
-            new SesHeader("ES", 4, "OFDRW.NET"),
-            "ES-VIS-001",
-            new SesV4Property(1, "可视化印章", 1, [cert], [], "20260101000000Z", "20260101000000Z", "20360101000000Z"),
-            new SesPicture("png", RedRgbaPng(), 30, 30),
-            []);
-        var sealDer = OfdDocumentSigning.CreateSignedSealV4(sealInfo, cert, SignerPriv, FixedK);
+        byte[] sealDer;
+        if (useV1)
+        {
+            var sealInfoV1 = new SesSealInfo(
+                new SesHeader("ES", 1, "OFDRW.NET"),
+                "ES-VIS-V1",
+                new SesProperty(1, "可视化印章V1", 1, "260101000000Z", "260101000000Z", "360101000000Z", [cert]),
+                new SesPicture("png", RedRgbaPng(), 30, 30),
+                []);
+            sealDer = OfdDocumentSigning.CreateSignedSealV1(sealInfoV1, cert, SignerPriv, FixedK);
+        }
+        else
+        {
+            var sealInfo = new SesV4SealInfo(
+                new SesHeader("ES", 4, "OFDRW.NET"),
+                "ES-VIS-001",
+                new SesV4Property(1, "可视化印章", 1, [cert], [], "20260101000000Z", "20260101000000Z", "20360101000000Z"),
+                new SesPicture("png", RedRgbaPng(), 30, 30),
+                []);
+            sealDer = OfdDocumentSigning.CreateSignedSealV4(sealInfo, cert, SignerPriv, FixedK);
+        }
 
         using var srcPkg = OfdPackage.Open(new MemoryStream(unsignedBytes));
         var signRes = OfdDocumentSigning.Sign(srcPkg, new OfdDocumentSignOptions(
-            new OfdSesSignContainerOptions(sealDer, SignerPriv, cert, TimeInfo: "20261117120000Z", FixedK: FixedK),
+            new OfdSesSignContainerOptions(sealDer, SignerPriv, cert, TimeInfo: useV1 ? "261117120000Z" : "20261117120000Z", FixedK: FixedK),
             StampAnnots: [new OfdStampAnnotSpec("sa1", p1.Id.ToString(), new Box(50, 30, 30, 30), clip)]));
         return (signRes.PackageBytes, unsignedBytes);
     }
@@ -139,6 +153,16 @@ internal static class SignatureVisualOverlayTests
         var jpegs = CanvasJpegExporter.Build(reader, new CanvasJpegOptions(PixelsPerMillimeter: 2, Rotation: 90) { FlattenSignatures = true });
         var bmps = CanvasBmpExporter.Build(reader, new CanvasBmpOptions(PixelsPerMillimeter: 2, Rotation: 180) { FlattenSignatures = true });
         Yes(jpegs[0].Info.Width == 160 && bmps[0].Info.Width == 200, "Rotated JPEG/BMP export dimensions mismatch.");
+
+        // Also exercise SES v1 seal visual overlay end-to-end
+        var (signedV1Bytes, _) = BuildSignedPair(clip: new Box(0, 0, 15, 30), useV1: true);
+        using var v1Reader = OfdReader.Open(new MemoryStream(signedV1Bytes));
+        var v1Pngs = CanvasPngExporter.Build(v1Reader, new CanvasPngOptions(PixelsPerMillimeter: 2) { FlattenSignatures = true });
+        var v1P1 = PngImage.Decode(v1Pngs[0].GetPngBytes());
+        var v1InsideIdx = (90 * v1P1.Width + 115) * 4;
+        var v1ClippedOutIdx = (90 * v1P1.Width + 140) * 4;
+        Yes(v1P1.Rgba[v1InsideIdx] > 180 && v1P1.Rgba[v1InsideIdx + 1] < 50, $"SES v1 seal pixel missing inside Clip, got R={v1P1.Rgba[v1InsideIdx]},G={v1P1.Rgba[v1InsideIdx + 1]}.");
+        Yes(v1P1.Rgba[v1ClippedOutIdx] == 255 && v1P1.Rgba[v1ClippedOutIdx + 1] == 255, "SES v1 pixel outside Clip should stay white.");
     }
 
     private static void PdfSvgHtmlOverlay()

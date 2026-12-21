@@ -83,7 +83,7 @@ public sealed class OfdImageReplacementEditor
         if(image.StartsWith(new byte[]{255,216}))
         {var d=Ofdrw.Imaging.JpegDecoder.Decode(image,new(MaxBytes:limits.MaxImageBytes,MaxPixels:limits.MaxPixels,MaxCoefficientBytes:32*1024*1024,MaxWork:32*1024*1024));format="JPEG";width=d.Width;height=d.Height;}
         else{var d=Ofdrw.Imaging.PngImage.Decode(image,limits.MaxPixels);format="PNG";width=d.Width;height=d.Height;}
-        var bytes=image.ToArray();var hash=Convert.ToHexStringLower(SHA256.HashData(bytes));var dir=PackagePath.Directory(reader.GetDocumentPath());var stem=(dir.Length==0?"":dir+"/")+"Res/OfdrwNet-Image-"+hash;var suffix=format=="PNG"?".png":".jpg";var path=stem+suffix;
+        var bytes=image.ToArray();var hash=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();var dir=PackagePath.Directory(reader.GetDocumentPath());var stem=(dir.Length==0?"":dir+"/")+"Res/OfdrwNet-Image-"+hash;var suffix=format=="PNG"?".png":".jpg";var path=stem+suffix;
         for(var i=1;reserved.Contains(path);i++)path=stem+"-"+i.ToString(System.Globalization.CultureInfo.InvariantCulture)+suffix;
         var cost=XmlSnapshot.Measure(xml,100000,1024*1024);Charge(cost.Characters*12);var proposed=new XDocument(xml);var selected=Rows(proposed).Single(e=>OfdId.Parse(e.RequireAttribute("ID"))==id);selected.SetAttributeValue("Format",format);selected.Element(OfdXml.Namespace+"MediaFile")!.Value="/"+path;
         var data=OfdXml.Serialize(proposed);if(data.Length>8*1024*1024)throw new InvalidDataException("Replacement resource XML exceeds8MiB.");Charge(data.Length);
@@ -99,7 +99,7 @@ public sealed class OfdImageReplacementEditor
         foreach(var c in changes.Values)
         {
             Charge(Length(c.ResourcePart)+c.Bytes);var xml=fresh.ReadXmlPart(c.ResourcePart);var row=Rows(xml).Single(e=>OfdId.Parse(e.RequireAttribute("ID"))==c.Id);
-            if(DataPath(c.ResourcePart,xml,row)!=c.DataPath||row.RequireAttribute("Format")!=c.Format||Convert.ToHexStringLower(SHA256.HashData(fresh.ReadPart(c.DataPath)))!=c.SHA256)throw new InvalidDataException("Completed image binding mismatch.");
+            if(DataPath(c.ResourcePart,xml,row)!=c.DataPath||row.RequireAttribute("Format")!=c.Format||Convert.ToHexString(SHA256.HashData(fresh.ReadPart(c.DataPath))).ToLowerInvariant()!=c.SHA256)throw new InvalidDataException("Completed image binding mismatch.");
         }
         return result;
     }

@@ -32,6 +32,7 @@ public sealed partial class VectorCanvas
         internal bool Closed;
         internal AffineMatrix Transform=AffineMatrix.Identity;
         internal RgbColor Fill=new(0,0,0),Stroke=new(0,0,0);
+        internal OfdColor? FillPaint;
         internal double Width=.353;
         internal byte Alpha=255;
         internal CanvasLineCap Cap=CanvasLineCap.Butt;
@@ -44,7 +45,7 @@ public sealed partial class VectorCanvas
         internal PathData? ClipPath;
         internal ClipSet? Clip;
         // Both clip values are immutable; path under construction needs a copy.
-        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip,
+        internal State Copy()=>new(){Path=Path==null?null:new(Path),Closed=Closed,Transform=Transform,Fill=Fill,FillPaint=FillPaint,Stroke=Stroke,Width=Width,Alpha=Alpha,ClipPath=ClipPath,Clip=Clip,
             Cap=Cap,Join=Join,TextAlignment=TextAlignment,ReadDirection=ReadDirection,CharDirection=CharDirection,LetterSpacing=LetterSpacing,MiterLimit=MiterLimit,DashOffset=DashOffset,Dash=Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(Dash.ToArray())};
     }
     private readonly Box viewport;
@@ -90,7 +91,48 @@ public sealed partial class VectorCanvas
     }
     public VectorCanvas Rect(double x,double y,double width,double height)
     {Begin();Room(5);var commands=Rectangle(x,y,width,height);state.Path??=[];state.Path.AddRange(commands);state.Closed=true;return this;}
-    public VectorCanvas SetFillColor(RgbColor value){Begin();ArgumentNullException.ThrowIfNull(value);state.Fill=value;return this;}
+    public VectorCanvas SetFillColor(RgbColor value){Begin();ArgumentNullException.ThrowIfNull(value);state.Fill=value;state.FillPaint=null;return this;}
+    /// <summary>Sets a linear axial gradient fill paint (2..16 opaque RGB stops).</summary>
+    public VectorCanvas SetLinearGradientFill(Point start,Point end,IReadOnlyList<(double Position,RgbColor Color)> stops,int extend=0)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(stops);
+        var shading=AxialShading.CreateWithStops(start,end,stops.Select(s=>new GradientStop(s.Position,new OfdColor([s.Color.Red,s.Color.Green,s.Color.Blue]))),extend);
+        state.FillPaint=OfdColor.FromAxial(shading,state.Alpha);
+        return this;
+    }
+    /// <summary>Sets a concentric radial gradient fill paint (2..16 opaque RGB stops).</summary>
+    public VectorCanvas SetRadialGradientFill(Point center,double startRadius,double endRadius,IReadOnlyList<(double Position,RgbColor Color)> stops,int extend=0)
+    {
+        Begin();ArgumentNullException.ThrowIfNull(stops);
+        var shading=RadialShading.CreateWithStops(center,startRadius,endRadius,stops.Select(s=>new GradientStop(s.Position,new OfdColor([s.Color.Red,s.Color.Green,s.Color.Blue]))),extend);
+        state.FillPaint=OfdColor.FromRadial(shading,state.Alpha);
+        return this;
+    }
+    /// <summary>Appends a circular arc approximated with cubic Bézier segments (radians, clockwise in canvas space).</summary>
+    public VectorCanvas Arc(double cx,double cy,double radius,double startAngle,double endAngle,bool anticlockwise=false)
+    {
+        Begin();Coordinate(cx);Coordinate(cy);
+        if(!double.IsFinite(radius)||radius<=0||radius>1e6)throw new ArgumentOutOfRangeException(nameof(radius));
+        if(!double.IsFinite(startAngle)||!double.IsFinite(endAngle))throw new ArgumentOutOfRangeException(nameof(startAngle));
+        var sweep=endAngle-startAngle;
+        if(anticlockwise){while(sweep>0)sweep-=2*Math.PI;if(sweep<-2*Math.PI)sweep=-2*Math.PI;}
+        else{while(sweep<0)sweep+=2*Math.PI;if(sweep>2*Math.PI)sweep=2*Math.PI;}
+        if(Math.Abs(sweep)<1e-12)return this;
+        var segs=Math.Max(1,(int)Math.Ceiling(Math.Abs(sweep)/(Math.PI/2.0)));
+        var step=sweep/segs;
+        var sx=cx+radius*Math.Cos(startAngle);var sy=cy+radius*Math.Sin(startAngle);
+        if(state.Path==null||state.Path.Count==0||state.Closed)Add("M",sx,sy);
+        else Add("L",sx,sy);
+        var k=4.0/3.0*Math.Tan(step/4.0);
+        for(var i=0;i<segs;i++)
+        {
+            var a0=startAngle+i*step;var a1=a0+step;
+            double c0=Math.Cos(a0),s0=Math.Sin(a0),c1=Math.Cos(a1),s1=Math.Sin(a1);
+            double p0x=cx+radius*c0,p0y=cy+radius*s0,p3x=cx+radius*c1,p3y=cy+radius*s1;
+            Add("B",p0x-k*radius*s0,p0y+k*radius*c0,p3x+k*radius*s1,p3y-k*radius*c1,p3x,p3y);
+        }
+        return this;
+    }
     public VectorCanvas SetStrokeColor(RgbColor value){Begin();ArgumentNullException.ThrowIfNull(value);state.Stroke=value;return this;}
     public VectorCanvas SetLineWidth(double value)
     {Begin();if(!double.IsFinite(value)||value<=0||value>1000)throw new ArgumentOutOfRangeException(nameof(value),"Canvas strokes require positive finite width up to1000mm; no hairlines.");state.Width=value;return this;}
@@ -197,7 +239,7 @@ public sealed partial class VectorCanvas
         foreach(var c in path)
             for(var i=0;i+1<c.Operands.Count;i+=2)
             {Charge(1);var point=state.Transform.Transform(new(c.Operands[i],c.Operands[i+1]));Coordinate(point.X);Coordinate(point.Y);}
-        var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha,Clips:state.Clip)
+        var data=new PathData(path);var style=new GraphicStyle(Transform:state.Transform,LineWidth:stroke?state.Width:0,Alpha:state.Alpha,Clips:state.Clip,FillColor:(!stroke?state.FillPaint:null))
             {Cap=state.Cap.ToString(),Join=state.Join.ToString(),DashPattern=state.Dash.Count==0?Array.Empty<double>():Array.AsReadOnly(state.Dash.ToArray()),DashOffset=state.DashOffset,MiterLimit=state.MiterLimit};
         drawingOrder.Add((PaintKind.Path,paints.Count));paints.Add(new(data,viewport,stroke,!stroke,state.Stroke,state.Fill,style,evenOdd));paintClips.Add(state.ClipPath);storedCommands+=count;storedDashValues+=state.Dash.Count;
     }

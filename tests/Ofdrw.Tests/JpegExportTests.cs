@@ -34,7 +34,7 @@ internal static class JpegExportTests
         foreach(var w in new[]{1,7,8,9,17})foreach(var h in new[]{1,9})foreach(var quality in new[]{1,50,92,100})
         {
             var rgb=Enumerable.Range(0,w*h*3).Select(n=>(byte)((n*37+n/7*13)&255)).ToArray();var copy=rgb.ToArray();var j=JpegEncoder.EncodeRgbWithWork(w,h,rgb,quality,150);var info=Ofdrw.Imaging.JpegImageInfo.Read(j.Bytes);Eq(w,info.Width);Eq(h,info.Height);Eq(3,info.Components);Eq((int?)1,info.ColorTransform);Same(rgb,copy);Same(j.Bytes,JpegEncoder.EncodeRgb(w,h,rgb,quality,150));var d=JpegDecoder.Decode(j.Bytes);Eq(w,d.Width);Eq(h,d.Height);if(d.Rgba.Where((_,i)=>i%4==3).Any(v=>v!=255))throw new Exception("JPEG alpha must be opaque");
-            if(dir!=null){var name="pattern-"+index++;File.WriteAllBytes(Path.Combine(dir,name+".rgb"),rgb);File.WriteAllBytes(Path.Combine(dir,name+".jpg"),j.Bytes);records.Add(new{name,width=w,height=h,quality,dpi=150,j.WorkUnits,sha256=Convert.ToHexStringLower(SHA256.HashData(j.Bytes))});}
+            if(dir!=null){var name="pattern-"+index++;File.WriteAllBytes(Path.Combine(dir,name+".rgb"),rgb);File.WriteAllBytes(Path.Combine(dir,name+".jpg"),j.Bytes);records.Add(new{name,width=w,height=h,quality,dpi=150,j.WorkUnits,sha256=Convert.ToHexString(SHA256.HashData(j.Bytes)).ToLowerInvariant()});}
         }
         if(dir!=null)File.WriteAllText(Path.Combine(dir,"cases.json"),JsonSerializer.Serialize(records));
     }
@@ -87,7 +87,7 @@ internal static class JpegExportTests
     sealed class Broken:MemoryStream{public override void Write(ReadOnlySpan<byte>b){base.Write(b[..5]);throw new IOException("Injected finalIO failure");}}
     static void Ownership()
     {
-        using var r=Open(Source().BuildPackage());using var a=new MemoryStream();using var b=new MemoryStream();CanvasJpegExporter.WriteArchive(r,a);CanvasJpegExporter.WriteArchive(r,b);Same(a.ToArray(),b.ToArray());Eq(true,a.CanWrite);Eq(2,r.GetPageCount());var p=CanvasJpegExporter.Build(r)[0];var first=p.GetJpegBytes();var h=Convert.ToHexStringLower(SHA256.HashData(first));first[0]=0;Eq(h,Convert.ToHexStringLower(SHA256.HashData(p.GetJpegBytes())));
+        using var r=Open(Source().BuildPackage());using var a=new MemoryStream();using var b=new MemoryStream();CanvasJpegExporter.WriteArchive(r,a);CanvasJpegExporter.WriteArchive(r,b);Same(a.ToArray(),b.ToArray());Eq(true,a.CanWrite);Eq(2,r.GetPageCount());var p=CanvasJpegExporter.Build(r)[0];var first=p.GetJpegBytes();var h=Convert.ToHexString(SHA256.HashData(first)).ToLowerInvariant();first[0]=0;Eq(h,Convert.ToHexString(SHA256.HashData(p.GetJpegBytes())).ToLowerInvariant());
         using var zip=new ZipArchive(new MemoryStream(a.ToArray()),ZipArchiveMode.Read);using var input=zip.GetEntry("manifest.json")!.Open();using var manifest=JsonDocument.Parse(input);Eq(true,manifest.RootElement.GetProperty("Lossy").GetBoolean());Eq(92,manifest.RootElement.GetProperty("Quality").GetInt32());
     }
     static void Failures()

@@ -40,16 +40,20 @@ public sealed partial class OfdReader : IDisposable
     public int ResourceCachedFailures { get {EnsureOpen();return resourceFailures.Count;} }
     public long ResourceInputWorkBytes { get {EnsureOpen();return resourceInputBytes;} }
     private readonly Dictionary<(int Document, string Path), ResourceCatalog> pageResources = [];
+    private readonly bool leaveOpen;
     private bool disposed;
     public OfdRoot Root { get; }
 
-    private OfdReader(OfdPackage package, OfdParsingOptions? parsing,ResourceLimits? resourceLimits,CompositeLimits? compositeLimits)
+    private OfdReader(OfdPackage package, OfdParsingOptions? parsing,ResourceLimits? resourceLimits,CompositeLimits? compositeLimits,bool leaveOpen=false)
     {
         this.package = package;
+        this.leaveOpen = leaveOpen;
         this.parsing = parsing ?? new();
         try { InitializeComposites(compositeLimits);resourceBudget=new(resourceLimits??new());embeddedFonts=new(resourceBudget.Limits.Fonts,EnsureOpen,GetPartLength,ReadPart);Root = OfdRoot.Parse(package.ReadXml("OFD.xml"), this.parsing); }
-        catch { package.Dispose(); throw; }
+        catch { if (!leaveOpen) package.Dispose(); throw; }
     }
+
+    public static OfdReader Open(OfdPackage package, bool leaveOpen = true, OfdParsingOptions? parsing = null, ResourceLimits? resourceLimits = null, CompositeLimits? compositeLimits = null) => new(package ?? throw new ArgumentNullException(nameof(package)), parsing, resourceLimits, compositeLimits, leaveOpen);
 
     public static OfdReader Open(string path, PackageLimits? limits = null, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null,CompositeLimits? compositeLimits=null) => new(OfdPackage.Open(path, limits), parsing,resourceLimits,compositeLimits);
     public static OfdReader Open(Stream stream, PackageLimits? limits = null, bool leaveOpen = true, OfdParsingOptions? parsing = null,ResourceLimits? resourceLimits=null,CompositeLimits? compositeLimits=null) => new(OfdPackage.Open(stream, limits, leaveOpen), parsing,resourceLimits,compositeLimits);
@@ -303,6 +307,6 @@ public sealed partial class OfdReader : IDisposable
     {
         if (disposed) return;
         disposed = true;
-        package.Dispose();
+        if (!leaveOpen) package.Dispose();
     }
 }

@@ -1,3 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup><ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" />
+    <ProjectReference Include="../Ofdrw.Writer/Ofdrw.Writer.csproj" />
+  </ItemGroup>
 </Project>

@@ -24,6 +24,8 @@ public sealed partial class FixedDocumentBuilder
     public Box DefaultPageBox { get; }
     public OfdPermissions? Permissions {get;set;}
     public OfdViewPreferences? ViewPreferences {get;set;}
+    /// <summary>When true, subsets embedded TrueType fonts during <see cref="BuildPackage"/> to glyphs actually referenced by pages/templates.</summary>
+    public bool AutoSubsetEmbeddedFonts { get; set; }
 
     public FixedDocumentBuilder(DocumentInfo? info = null, Box? defaultPageBox = null)
     {
@@ -206,11 +208,66 @@ public sealed partial class FixedDocumentBuilder
             package.AddXml("Doc_0/PublicRes.xml", resources);
         }
         if (media.Count > 0) package.AddXml("Doc_0/DocumentRes.xml", ResourceDocument.Create(media: media).ToXml());
-        foreach (var (name, bytes) in binaries) package.AddPart(name, bytes);
+        foreach (var (name, bytes) in binaries)
+        {
+            if (AutoSubsetEmbeddedFonts && name.StartsWith("Doc_0/Res/font-", StringComparison.Ordinal) && name.EndsWith(".ttf", StringComparison.Ordinal))
+            {
+                var fontRes = fonts.FirstOrDefault(f => f.FontFile is not null && name.EndsWith("/" + f.FontFile, StringComparison.Ordinal));
+                if (fontRes is not null && fontMetrics.TryGetValue(fontRes.Id, out var metrics) && !metrics.IsCff)
+                {
+                    var usedGlyphs = CollectUsedGlyphIds(fontRes.Id, metrics);
+                    if (usedGlyphs.Count > 0)
+                    {
+                        try
+                        {
+                            var sub = TtfSubsetter.Subset(bytes, usedGlyphs);
+                            package.AddPart(name, sub.FontBytes);
+                            continue;
+                        }
+                        catch (Exception ex) when (ex is NotSupportedException or InvalidDataException) { }
+                    }
+                }
+            }
+            package.AddPart(name, bytes);
+        }
         AddAttachmentParts(package);
         foreach (var template in templates) package.AddXml("Doc_0/" + template.Definition.BaseLocation, (navigationTemplates?.GetValueOrDefault(template.Definition.Id)??template.Page.Build()).ToXml());
         for (var i = 0; i < pages.Count; i++) package.AddXml($"Doc_0/Pages/Page_{i}/Content.xml", (navigationPages?[i]??pages[i].Build()).ToXml());
         return package;
+    }
+
+    private HashSet<ushort> CollectUsedGlyphIds(OfdId fontId, SfntFont metrics)
+    {
+        var used = new HashSet<ushort> { 0 };
+        var idStr = fontId.ToString();
+        void Scan(IEnumerable<XElement> elements)
+        {
+            foreach (var obj in elements)
+            {
+                foreach (var textObj in obj.DescendantsAndSelf(OfdXml.Namespace + "TextObject"))
+                {
+                    if ((string?)textObj.Attribute("Font") != idStr) continue;
+                    foreach (var tc in textObj.Elements(OfdXml.Namespace + "TextCode"))
+                    {
+                        foreach (var rune in tc.Value.EnumerateRunes())
+                        {
+                            var gid = metrics.GetGlyphId(rune.Value);
+                            if (gid != 0) used.Add(gid);
+                        }
+                    }
+                    foreach (var cg in textObj.Elements(OfdXml.Namespace + "CGTransform"))
+                    {
+                        var glyphsAttr = (string?)cg.Element(OfdXml.Namespace + "Glyphs")?.Value;
+                        if (string.IsNullOrWhiteSpace(glyphsAttr)) continue;
+                        foreach (var tok in glyphsAttr.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                            if (ushort.TryParse(tok, out var gid)) used.Add(gid);
+                    }
+                }
+            }
+        }
+        foreach (var p in pages) Scan(p.ContentObjects);
+        foreach (var t in templates) Scan(t.Page.ContentObjects);
+        return used;
     }
 
     public void Write(Stream output, bool leaveOpen = true) => BuildPackage().Write(output, leaveOpen);
@@ -253,7 +310,7 @@ public sealed partial class FixedPageBuilder
         return PageBlock.Create(id,detached.objects);
     }
     internal IEnumerable<XElement> ContentObjects=>objects;
-    internal OfdId RegisterEmbeddedFont(string name,ReadOnlySpan<byte> bytes,string? familyName)=>document.AddEmbeddedFont(name,bytes,familyName);
+    public OfdId RegisterEmbeddedFont(string name,ReadOnlySpan<byte> bytes,string? familyName=null)=>document.AddEmbeddedFont(name,bytes,familyName);
     internal void AppendBlock(PageBlock block)=>objects.Add(block.ToXml());
 
     /// <summary>Replace or remove one CLICK internal Goto on the last direct body Text/Path/Image.

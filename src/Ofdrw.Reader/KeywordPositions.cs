@@ -13,7 +13,11 @@ public sealed record KeywordPositionLimits(
     int MaxTotalKeywordUtf16 = 1024,
     int MaxMatches = 1024,
     long MaxWork = 1_000_000,
-    long MaxOutputReservationBytes = 2 * 1024 * 1024);
+    long MaxOutputReservationBytes = 2 * 1024 * 1024)
+{
+    /// <summary>When true, also matches keywords split across multiple consecutive <c>TextCode</c> elements within one <c>TextObject</c>.</summary>
+    public bool CrossTextCode { get; init; }
+}
 
 /// <summary>Bounded keyword match result carrying page number (1-based) and world-space millimeter bounding Box.</summary>
 public sealed record KeywordPosition(
@@ -96,7 +100,7 @@ public sealed partial class OfdReader
         // Cache per-page TextObject lookups by (SourcePath, SourceInstance, ObjectId) across keywords
         var pageObjects = new Dictionary<(int Page, string SourcePath, int SourceInstance, OfdId ObjectId), GraphicObject>();
         var pageCatalogs = new Dictionary<int, ResourceCatalog>();
-        var fontCache = new Dictionary<(int Doc, OfdId FontId), SfntFont?>();
+        var fontCache = new Dictionary<(int Doc, int Page, OfdId FontId), SfntFont?>();
 
         void EnsurePageLoaded(int page)
         {
@@ -127,18 +131,21 @@ public sealed partial class OfdReader
 
         SfntFont? TryGetEmbeddedFont(int page, OfdId fontId)
         {
-            if (fontCache.TryGetValue((documentIndex, fontId), out var cached)) return cached;
+            if (fontCache.TryGetValue((documentIndex, page, fontId), out var cached)) return cached;
             SfntFont? resolved = null;
             try { resolved = pageCatalogs[page].ResolveEmbeddedFont(fontId).Font; }
             catch (Exception e) when (e is KeyNotFoundException or NotSupportedException or InvalidDataException) { }
-            fontCache[(documentIndex, fontId)] = resolved;
+            fontCache[(documentIndex, page, fontId)] = resolved;
             return resolved;
         }
 
+        if (pageSearchQueries >= 64)
+            throw new InvalidDataException("Reader source page search query budget exceeded.");
+        pageSearchQueries++;
         var results = new List<KeywordPosition>();
         foreach (var kw in kwSnapshot)
         {
-            var found = FindSourceTextOnPages(kw, pageNumbers, documentIndex, includeTemplatesAndComposites, pageLimits, textLimits);
+            var found = FindSourceTextOnPagesInternal(kw, pageNumbers, documentIndex, includeTemplatesAndComposites, pageLimits, textLimits, chargeQuery: false);
             foreach (var match in found.Matches)
             {
                 if (results.Count >= l.MaxMatches)
@@ -159,6 +166,95 @@ public sealed partial class OfdReader
                     match.CodeIndex,
                     match.Utf16Start,
                     match.Utf16Length));
+            }
+        }
+
+        if (l.CrossTextCode)
+        {
+            var pages = pageNumbers is { Count: > 0 }
+                ? pageNumbers.Distinct().ToArray()
+                : Enumerable.Range(1, GetPageCount(documentIndex)).ToArray();
+            var existingKeys = results
+                .Select(r => (r.PageNumber, r.SourcePath, r.ObjectId, r.Keyword, r.CodeIndex, r.Utf16Start))
+                .ToHashSet();
+
+            foreach (var p in pages)
+            {
+                EnsurePageLoaded(p);
+                foreach (var kv in pageObjects)
+                {
+                    if (kv.Key.Page != p) continue;
+                    var graphic = kv.Value;
+                    var xml = graphic.ToXml();
+                    var codes = xml.Elements(OfdXml.Namespace + "TextCode").ToArray();
+                    if (codes.Length < 2) continue;
+
+                    if (graphic.Boundary is not { } objBox) continue;
+                    var m = graphic.Style.Transform ?? AffineMatrix.Identity;
+                    if (xml.Attribute("Size") is not { } szAttr) continue;
+                    var fontSize = OfdXml.ParseNumber(szAttr.Value);
+                    var hScale = xml.Attribute("HScale") is { } hs ? OfdXml.ParseNumber(hs.Value) : 1.0;
+                    var fontId = OfdId.Parse(xml.RequireAttribute("Font"));
+                    var font = TryGetEmbeddedFont(p, fontId);
+
+                    var joined = new StringBuilder();
+                    var charMeta = new List<(int CodeIdx, int LocalStart, double X, double Y, double W)>();
+                    double ox = 0, oy = 0;
+                    for (var ci = 0; ci < codes.Length; ci++)
+                    {
+                        var c = codes[ci];
+                        if (c.Attribute("X") is { } xa) ox = OfdXml.ParseNumber(xa.Value);
+                        if (c.Attribute("Y") is { } ya) oy = OfdXml.ParseNumber(ya.Value);
+                        var runes = c.Value.EnumerateRunes().ToArray();
+                        var dx = ParseCodeDeltas((string?)c.Attribute("DeltaX"), runes.Length);
+                        var dy = ParseCodeDeltas((string?)c.Attribute("DeltaY"), runes.Length);
+                        double lx = ox, ly = oy;
+                        var localOff = 0;
+                        for (var ri = 0; ri < runes.Length; ri++)
+                        {
+                            var rStr = runes[ri].ToString();
+                            double adv = font is not null
+                                ? font.GetGlyphMetrics(font.GetGlyphId(runes[ri].Value)).AdvanceWidth * (fontSize / font.UnitsPerEm) * hScale
+                                : fontSize * hScale;
+                            if (adv <= 0) adv = fontSize * hScale;
+                            joined.Append(rStr);
+                            for (var u = 0; u < rStr.Length; u++)
+                                charMeta.Add((ci, localOff + u, lx, ly, adv));
+                            localOff += rStr.Length;
+                            if (ri + 1 < runes.Length) { lx += dx[ri]; ly += dy[ri]; }
+                        }
+                    }
+
+                    var fullText = joined.ToString();
+                    foreach (var kw in kwSnapshot)
+                    {
+                        var pos = 0;
+                        while (pos <= fullText.Length - kw.Length)
+                        {
+                            var idx = fullText.IndexOf(kw, pos, StringComparison.Ordinal);
+                            if (idx < 0) break;
+                            pos = idx + 1;
+                            var first = charMeta[idx];
+                            var last = charMeta[idx + kw.Length - 1];
+                            if (first.CodeIdx == last.CodeIdx) continue; // already covered by single-TextCode search
+                            var dedup = (p, kv.Key.SourcePath, kv.Key.ObjectId, kw, first.CodeIdx, first.LocalStart);
+                            if (!existingKeys.Add(dedup)) continue;
+
+                            var p0 = m.Transform(new Point(first.X, first.Y - fontSize));
+                            var p1 = m.Transform(new Point(last.X + last.W, last.Y + fontSize * 0.25));
+                            var minX = Math.Min(p0.X, p1.X) + objBox.X;
+                            var minY = Math.Min(p0.Y, p1.Y) + objBox.Y;
+                            var bw = Math.Max(0.01, Math.Abs(p1.X - p0.X));
+                            var bh = Math.Max(0.01, Math.Abs(p1.Y - p0.Y));
+                            if (results.Count >= l.MaxMatches)
+                                throw new InvalidDataException("Keyword position match limit exceeded.");
+                            results.Add(new KeywordPosition(
+                                p, documentIndex, kw, new Box(minX, minY, bw, bh),
+                                kv.Key.SourcePath, kv.Key.SourceInstance, kv.Key.ObjectId,
+                                first.CodeIdx, first.LocalStart, kw.Length));
+                        }
+                    }
+                }
             }
         }
 

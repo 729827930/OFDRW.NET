@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>Ofdrw.Net</PackageId>
+    <Description>Pure .NET OFD (GB/T 33190-2016) SDK: read, create, layout, merge, edit, convert (PDF/PNG/JPEG/BMP/SVG/HTML/Text), GM/SM2/SM3/SM4 sign &amp; encrypt, and OFD-A preflight/normalize.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NoWarn>$([System.Text.RegularExpressions.Regex]::Replace('$(NoWarn)', '(^|;)CS1591(;|$)', '$1'))</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Core/Ofdrw.Core.csproj" />
+    <ProjectReference Include="../Ofdrw.Packaging/Ofdrw.Packaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Font/Ofdrw.Font.csproj" />
+    <ProjectReference Include="../Ofdrw.Imaging/Ofdrw.Imaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Graphics/Ofdrw.Graphics.csproj" />
+    <ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" />
+    <ProjectReference Include="../Ofdrw.Writer/Ofdrw.Writer.csproj" />
+    <ProjectReference Include="../Ofdrw.Layout/Ofdrw.Layout.csproj" />
+    <ProjectReference Include="../Ofdrw.Tool/Ofdrw.Tool.csproj" />
+    <ProjectReference Include="../Ofdrw.Converter/Ofdrw.Converter.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+</Project>

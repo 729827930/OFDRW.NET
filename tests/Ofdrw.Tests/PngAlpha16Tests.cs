@@ -62,7 +62,7 @@ internal static class PngAlpha16Tests
         foreach(var type in new[]{4,6})foreach(var adam in new[]{false,true})
         {
             var s=Create(type,adam:adam);var d=PngImage.Decode(s.Png);Eq(s.Width,d.Width);Eq(s.Height,d.Height);Same(s.Rgba,d.Rgba);Eq((byte)0,d.Rgba[3]);Eq((byte)0x12,d.Rgba[0]);Eq((byte)1,d.Rgba[15]);Eq((byte)255,d.Rgba[39]);
-            if(assets!=null){var name=$"type{type}-adam{(adam?1:0)}";File.WriteAllBytes(Path.Combine(assets,name+".png"),s.Png);File.WriteAllBytes(Path.Combine(assets,name+"-expected.png"),PngEncoder.EncodeRgba(s.Width,s.Height,s.Rgba));File.WriteAllBytes(Path.Combine(assets,name+".words"),s.Words.SelectMany(v=>new[]{(byte)(v>>8),(byte)v}).ToArray());rows.Add(new{name,type,adam,width=s.Width,height=s.Height,sha256=Convert.ToHexStringLower(SHA256.HashData(s.Png))});}
+            if(assets!=null){var name=$"type{type}-adam{(adam?1:0)}";File.WriteAllBytes(Path.Combine(assets,name+".png"),s.Png);File.WriteAllBytes(Path.Combine(assets,name+"-expected.png"),PngEncoder.EncodeRgba(s.Width,s.Height,s.Rgba));File.WriteAllBytes(Path.Combine(assets,name+".words"),s.Words.SelectMany(v=>new[]{(byte)(v>>8),(byte)v}).ToArray());rows.Add(new{name,type,adam,width=s.Width,height=s.Height,sha256=Convert.ToHexString(SHA256.HashData(s.Png)).ToLowerInvariant()});}
         }
         if(assets!=null)File.WriteAllText(Path.Combine(assets,"cases.json"),System.Text.Json.JsonSerializer.Serialize(rows));
     }

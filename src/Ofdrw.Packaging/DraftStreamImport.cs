@@ -43,7 +43,7 @@ public sealed partial class OfdPackageBuilder
                     if(n>cap-total)throw new InvalidDataException("Draft stream input exceeds caller/part/aggregate byte budget.");
                     pending.Write(buffer,0,n);sha.AppendData(buffer,0,n);total+=n;
                 }
-                bytes=pending.ToArray();digest=Convert.ToHexStringLower(sha.GetHashAndReset());
+                bytes=pending.ToArray();digest=Convert.ToHexString(sha.GetHashAndReset()).ToLowerInvariant();
             }
             finally{owner.draftStreamImportActive=false;}
             _=owner.DraftIndex(path,bytes.Length);var report=new DraftPartImport(path,bytes.LongLength,digest);

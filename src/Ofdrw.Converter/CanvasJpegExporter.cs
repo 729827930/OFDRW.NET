@@ -51,7 +51,7 @@ public static class CanvasJpegExporter
             var(pixels,width,height)=CanvasPageRaster.Render(reader,p,raster,plan.Background,plan.Stamps);
             var image=JpegEncoder.EncodeRgbWithWork(width,height,pixels,o.Quality,dpi,new(MaxBytes:(int)(o.MaxOutputBytes-65536-encoded),MaxWork:o.MaxEncodingWork-work));
             var bytes=image.Bytes;encoded+=bytes.Length;work+=image.WorkUnits;
-            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,dpi,o.Quality,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes)),image.WorkUnits),bytes,plan.Background));
+            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,dpi,o.Quality,p.Name,bytes.Length,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant(),image.WorkUnits),bytes,plan.Background));
         }
         return pages.AsReadOnly();
     }

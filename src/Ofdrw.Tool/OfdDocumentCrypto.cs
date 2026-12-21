@@ -155,7 +155,7 @@ public static class OfdDocumentCrypto
         string? relativeId = null;
         if (existingParts.TryGetValue(EncryptionsPart, out var existingEncryptionsBytes))
         {
-            existingEncryptions = OfdEncryptions.Parse(existingEncryptionsBytes);
+            existingEncryptions = OfdEncryptions.Parse(existingEncryptionsBytes, new EncryptionsLimits(MaxEncryptInfos: l.MaxEncryptInfos));
             if (existingEncryptions.EncryptInfos.Count >= l.MaxEncryptInfos)
                 throw new InvalidDataException("EncryptInfo count budget exceeded.");
             _ = OrderAndValidateChain(existingEncryptions, l);
@@ -229,30 +229,51 @@ public static class OfdDocumentCrypto
         var iv = options.FixedIv != null ? (byte[])options.FixedIv.Clone() : RandomNumberGenerator.GetBytes(OfdFekProtection.IvSize);
         try
         {
-            var wrappedUsers = new List<OfdFekUserInfo>(options.Recipients.Count);
-            foreach (var recipient in options.Recipients)
-            {
-                if (recipient is OfdPasswordRecipient pw)
-                    wrappedUsers.Add(OfdFekProtection.PasswordWrap(pw.Password, fek, iv, pw.UserName, pw.UserType));
-                else if (recipient is OfdCertRecipient cert)
-                    wrappedUsers.Add(cert.FixedK is null
-                        ? OfdFekProtection.CertWrap(cert.PublicKey, fek, iv, cert.UserCert, cert.UserName, cert.UserType)
-                        : OfdFekProtection.CertWrapWithFixedK(cert.PublicKey, fek, iv, cert.FixedK, cert.UserCert, cert.UserName, cert.UserType));
-                else
-                    throw new NotSupportedException("Unsupported OFD encryption recipient type.");
-            }
+            var wrappedUsers = WrapRecipients(options.Recipients, fek, iv);
+            var hasMixed = options.Recipients.Any(r => r is OfdPasswordRecipient) && options.Recipients.Any(r => r is OfdCertRecipient);
+            var extendParams = new List<DecryptSeedParameter>(options.ExtendParams ?? Array.Empty<DecryptSeedParameter>());
+            if (options.EnableKeyCheckValue)
+                extendParams.Add(new DecryptSeedParameter(KeyCheckValueParamName, ComputeKcvBase64(fek)));
 
-            var seedRecord = OfdDecryptSeed.FromFekUsers(id, wrappedUsers, options.ExtendParams);
-            var seedBytes = OfdDecryptSeed.ToXml(seedRecord, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed));
+            var primaryCase = hasMixed
+                ? OfdFekProtection.PasswordCaseId
+                : wrappedUsers[0].EncryptCaseId;
+            var seedRecord = new DecryptSeedRecord(
+                id,
+                primaryCase,
+                wrappedUsers.Select(u => new DecryptSeedUserInfo(u.UserName, u.UserType, u.UserCert, u.EncryptedWk, u.Iv)).ToArray(),
+                extendParams);
+            var seedBytes = hasMixed
+                ? OfdDecryptSeed.ToXmlCompat(seedRecord, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed), allowMixed: true)
+                : OfdDecryptSeed.ToXml(seedRecord, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed));
 
-            foreach (var plainPart in selectedParts)
+            for (var pIdx = 0; pIdx < selectedParts.Count; pIdx++)
             {
+                var plainPart = selectedParts[pIdx];
                 var plainBytes = existingParts[plainPart];
                 var cipherPart = plainPart + options.CiphertextSuffix;
-                var cipherBytes = Sm4BlockCipher.EncryptCbc(fek, iv, plainBytes);
+                string? entrySeedRel = null;
+                byte[] partIv = iv;
+                if (options.PerPartRandomIv)
+                {
+                    partIv = RandomNumberGenerator.GetBytes(OfdFekProtection.IvSize);
+                    var partWrapped = WrapRecipients(options.Recipients, fek, partIv);
+                    var partSeedRec = new DecryptSeedRecord(
+                        id,
+                        primaryCase,
+                        partWrapped.Select(u => new DecryptSeedUserInfo(u.UserName, u.UserType, u.UserCert, u.EncryptedWk, u.Iv)).ToArray(),
+                        extendParams);
+                    var partSeedBytes = hasMixed
+                        ? OfdDecryptSeed.ToXmlCompat(partSeedRec, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed), allowMixed: true)
+                        : OfdDecryptSeed.ToXml(partSeedRec, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed));
+                    entrySeedRel = $"seed_{pIdx + 1}.dat";
+                    var partSeedPath = ResolvePackageLoc(PackagePath.Directory(mapPart), entrySeedRel, "Entry.DecryptSeedLoc");
+                    outputParts[partSeedPath] = partSeedBytes;
+                }
+                var cipherBytes = Sm4BlockCipher.EncryptCbc(fek, partIv, plainBytes, new Sm4Limits(l.MaxPartBytes));
                 outputParts.Remove(plainPart);
                 outputParts[cipherPart] = cipherBytes;
-                mapEntries.Add(new EntriesMapEntry("/" + plainPart, "/" + cipherPart, null));
+                mapEntries.Add(new EntriesMapEntry("/" + plainPart, "/" + cipherPart, entrySeedRel));
             }
 
             var mapRecord = new EntriesMapRecord(id, mapEntries);
@@ -328,6 +349,44 @@ public static class OfdDocumentCrypto
         var layerRefs = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         var allMapParts = new HashSet<string>(StringComparer.Ordinal);
         var allSeedParts = new HashSet<string>(StringComparer.Ordinal);
+        static bool LooksLikeXml(byte[] bytes)
+        {
+            var i = 0;
+            if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF) i = 3;
+            while (i < bytes.Length && bytes[i] is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n') i++;
+            return i < bytes.Length && bytes[i] == (byte)'<';
+        }
+        DecryptSeedRecord ParseSeed(byte[] sBytes)
+            => l.AllowJavaOfdrwInterop
+                ? OfdDecryptSeed.ParseCompat(sBytes, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed), allowMixed: true)
+                : OfdDecryptSeed.Parse(sBytes, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed));
+        EntriesMapRecord ParseEntriesMap(byte[] mBytes, string sPart)
+        {
+            if (l.AllowJavaOfdrwInterop)
+            {
+                if (LooksLikeXml(mBytes))
+                {
+                    try { return OfdEntriesMap.Parse(mBytes, new EntriesMapLimits(MaxEntries: l.MaxEntriesPerOperation)); }
+                    catch (Exception ex) when (ex is System.Xml.XmlException or InvalidDataException) { }
+                }
+                if (!parts.TryGetValue(sPart, out var sBytes))
+                    throw new FileNotFoundException($"Missing decryptseed part: {sPart}.", sPart);
+                var seed = ParseSeed(sBytes);
+                var key = UnwrapSeed(sPart, seed, credentials);
+                try
+                {
+                    var plainMap = Sm4BlockCipher.DecryptCbc(key.Fek, key.Iv, mBytes, new Sm4Limits(l.MaxPartBytes));
+                    return OfdEntriesMap.Parse(plainMap, new EntriesMapLimits(MaxEntries: l.MaxEntriesPerOperation));
+                }
+                finally
+                {
+                    CryptographicOperations.ZeroMemory(key.Fek);
+                    CryptographicOperations.ZeroMemory(key.Iv);
+                }
+            }
+            return OfdEntriesMap.Parse(mBytes, new EntriesMapLimits(MaxEntries: l.MaxEntriesPerOperation));
+        }
+
         foreach (var info in decryptionOrder)
         {
             var refs = new HashSet<string>(StringComparer.Ordinal);
@@ -343,7 +402,7 @@ public static class OfdDocumentCrypto
             refs.Add(sPart);
             refs.Add(mPart);
             if (!parts.TryGetValue(mPart, out var mBytes)) throw new FileNotFoundException($"Missing entriesmap part: {mPart}.", mPart);
-            var parsedMap = OfdEntriesMap.Parse(mBytes, new EntriesMapLimits(MaxEntries: l.MaxEntriesPerOperation));
+            var parsedMap = ParseEntriesMap(mBytes, sPart);
             foreach (var entry in parsedMap.Entries)
             {
                 if (entry.DecryptSeedLoc != null)
@@ -368,7 +427,7 @@ public static class OfdDocumentCrypto
             var mapPart = ResolvePackageLoc("", info.EntriesMapLoc, "EntriesMapLoc");
 
             if (!parts.TryGetValue(mapPart, out var mapBytes)) throw new FileNotFoundException($"Missing entriesmap part: {mapPart}.", mapPart);
-            var map = OfdEntriesMap.Parse(mapBytes, new EntriesMapLimits(MaxEntries: l.MaxEntriesPerOperation));
+            var map = ParseEntriesMap(mapBytes, seedPart);
             if (map.Id != info.Id) throw new InvalidDataException($"entriesmap.dat ID '{map.Id}' does not match EncryptInfo ID '{info.Id}'.");
             if (map.Entries.Count > l.MaxTotalEntries - totalDecryptedEntries) throw new InvalidDataException("Total decrypted entry count budget exceeded.");
             totalDecryptedEntries += map.Entries.Count;
@@ -380,7 +439,7 @@ public static class OfdDocumentCrypto
                 if (seedCache.Count >= l.MaxSeedsPerOperation) throw new InvalidDataException("Per-operation decryptseed count budget exceeded.");
                 if (!parts.TryGetValue(resolvedSeedPart, out var sBytes))
                     throw new FileNotFoundException($"Missing decryptseed part: {resolvedSeedPart}.", resolvedSeedPart);
-                var seed = OfdDecryptSeed.Parse(sBytes, new DecryptSeedLimits(MaxUserInfos: l.MaxUserInfosPerSeed));
+                var seed = ParseSeed(sBytes);
                 var unwrapped = UnwrapSeed(info.Id, seed, credentials);
                 seedCache.Add(resolvedSeedPart, unwrapped);
                 return unwrapped;
@@ -425,7 +484,7 @@ public static class OfdDocumentCrypto
                     if (cipherBytes.Length > l.MaxWorkBytes - work) throw new InvalidDataException("Decryption work budget exceeded.");
                     work += cipherBytes.Length;
 
-                    var plainBytes = Sm4BlockCipher.DecryptCbc(keyMaterial.Fek, keyMaterial.Iv, cipherBytes);
+                    var plainBytes = Sm4BlockCipher.DecryptCbc(keyMaterial.Fek, keyMaterial.Iv, cipherBytes, new Sm4Limits(l.MaxPartBytes));
                     staged.Add((plainPart, cipherPart, plainBytes));
                 }
 
@@ -458,28 +517,74 @@ public static class OfdDocumentCrypto
         return new OfdDecryptResult(outputBytes, decryptionOrder.Length, totalDecryptedEntries, Array.AsReadOnly(restored.ToArray()), "NOT_VERIFIED");
     }
 
+    private const string KeyCheckValueParamName = "OFDRW-KCV";
+
+    private static string ComputeKcvBase64(ReadOnlySpan<byte> fek)
+    {
+        Span<byte> buf = stackalloc byte[12 + fek.Length];
+        "OFDRW-KCV-V1"u8.CopyTo(buf);
+        fek.CopyTo(buf[12..]);
+        var hash = Sm3ReferenceDigest.HashData(buf);
+        return Convert.ToBase64String(hash.AsSpan(0, 8));
+    }
+
+    private static bool VerifyKcvIfPresent(DecryptSeedRecord seed, ReadOnlySpan<byte> fek)
+    {
+        var kcvParam = seed.ExtendParams.FirstOrDefault(p => p.Name == KeyCheckValueParamName);
+        if (kcvParam?.Value is null) return true;
+        byte[] expected;
+        try { expected = Convert.FromBase64String(kcvParam.Value); }
+        catch (FormatException) { return false; }
+        var actual = Convert.FromBase64String(ComputeKcvBase64(fek));
+        return CryptographicOperations.FixedTimeEquals(expected, actual);
+    }
+
+    private static List<OfdFekUserInfo> WrapRecipients(IReadOnlyList<OfdEncryptionRecipient> recipients, byte[] fek, byte[] iv)
+    {
+        var wrapped = new List<OfdFekUserInfo>(recipients.Count);
+        foreach (var recipient in recipients)
+        {
+            if (recipient is OfdPasswordRecipient pw)
+                wrapped.Add(OfdFekProtection.PasswordWrap(pw.Password, fek, iv, pw.UserName, pw.UserType));
+            else if (recipient is OfdCertRecipient cert)
+                wrapped.Add(cert.FixedK is null
+                    ? OfdFekProtection.CertWrap(cert.PublicKey, fek, iv, cert.UserCert, cert.UserName, cert.UserType)
+                    : OfdFekProtection.CertWrapWithFixedK(cert.PublicKey, fek, iv, cert.FixedK, cert.UserCert, cert.UserName, cert.UserType));
+            else
+                throw new NotSupportedException("Unsupported OFD encryption recipient type.");
+        }
+        return wrapped;
+    }
+
     private static FekUnwrapResult UnwrapSeed(string encryptInfoId, DecryptSeedRecord seed, IReadOnlyList<OfdDecryptionCredential> credentials)
     {
-        var fekUsers = OfdDecryptSeed.ToFekUsers(seed);
         foreach (var cred in credentials)
         {
             if (cred.EncryptInfoId != null && cred.EncryptInfoId != encryptInfoId) continue;
 
-            if (cred is OfdPasswordCredential pw && seed.EncryptCaseId == OfdFekProtection.PasswordCaseId)
+            foreach (var rawUser in seed.UserInfos)
             {
-                foreach (var user in fekUsers)
+                var isCertUser = rawUser.UserCert is { Length: > 0 };
+                if (cred is OfdPasswordCredential pw && !isCertUser)
                 {
-                    if (pw.UserName != null && user.UserName != pw.UserName) continue;
-                    try { return OfdFekProtection.PasswordUnwrap(pw.Password, user); }
+                    if (pw.UserName != null && rawUser.UserName != pw.UserName) continue;
+                    var fekUser = new OfdFekUserInfo(OfdFekProtection.PasswordCaseId, rawUser.Iv!, rawUser.EncryptedWk, rawUser.UserName ?? "", rawUser.UserType, null);
+                    try
+                    {
+                        var res = OfdFekProtection.PasswordUnwrap(pw.Password, fekUser);
+                        if (VerifyKcvIfPresent(seed, res.Fek)) return res;
+                    }
                     catch (InvalidDataException) { }
                 }
-            }
-            else if (cred is OfdPrivateKeyCredential pk && seed.EncryptCaseId == OfdFekProtection.CertCaseId)
-            {
-                foreach (var user in fekUsers)
+                else if (cred is OfdPrivateKeyCredential pk && isCertUser)
                 {
-                    if (pk.UserName != null && user.UserName != pk.UserName) continue;
-                    try { return OfdFekProtection.CertUnwrap(pk.PrivateKey, user); }
+                    if (pk.UserName != null && rawUser.UserName != pk.UserName) continue;
+                    var fekUser = new OfdFekUserInfo(OfdFekProtection.CertCaseId, rawUser.Iv!, rawUser.EncryptedWk, rawUser.UserName ?? "", rawUser.UserType, rawUser.UserCert);
+                    try
+                    {
+                        var res = OfdFekProtection.CertUnwrap(pk.PrivateKey, fekUser);
+                        if (VerifyKcvIfPresent(seed, res.Fek)) return res;
+                    }
                     catch (InvalidDataException) { }
                 }
             }
@@ -515,7 +620,7 @@ public static class OfdDocumentCrypto
             else if (recipient is OfdCertRecipient) hasCert = true;
             else throw new NotSupportedException("Unsupported OFD encryption recipient type.");
         }
-        if (hasPassword && hasCert)
+        if (hasPassword && hasCert && !options.AllowMixedRecipients)
             throw new ArgumentException("A single EncryptInfo operation cannot mix password (1.1.1) and certificate (1.1.2) recipients in one decryptseed.dat.", nameof(options));
         if (string.IsNullOrWhiteSpace(options.EncryptScope))
             throw new ArgumentException("EncryptScope must be non-empty.", nameof(options));
@@ -644,7 +749,12 @@ public sealed record OfdDocumentCryptoLimits(
     int MaxUserInfosPerSeed = 256,
     long MaxPartBytes = 16 * 1024 * 1024,
     long MaxWorkBytes = 128 * 1024 * 1024,
-    int MaxSeedsPerOperation = 256);
+    int MaxSeedsPerOperation = 256)
+{
+    /// <summary>Opt-in compatibility mode for Java <c>ofdrw-crypto</c> packages (omitted <c>EncryptCaseId</c>
+    /// in <c>decryptseed.dat</c> and SM4-CBC-encrypted <c>entriesmap.dat</c>).</summary>
+    public bool AllowJavaOfdrwInterop { get; init; }
+}
 
 public abstract record OfdEncryptionRecipient;
 
@@ -664,7 +774,16 @@ public sealed record OfdEncryptOptions(
     string? EntriesMapLoc = null,
     byte[]? FixedFek = null,
     byte[]? FixedIv = null,
-    Func<string, bool>? PartFilter = null);
+    Func<string, bool>? PartFilter = null)
+{
+    /// <summary>When true, writes an SM3-based Key Check Value parameter (<c>OFDRW-KCV</c>) into
+    /// <c>decryptseed.dat/ExtendParams</c> to reject wrong-password PKCS#7 false positives.</summary>
+    public bool EnableKeyCheckValue { get; init; }
+    /// <summary>When true, generates a fresh random 16-byte IV per encrypted part stored in per-entry seed files.</summary>
+    public bool PerPartRandomIv { get; init; }
+    /// <summary>When true, allows mixing password and certificate recipients in a single <c>EncryptInfo</c>.</summary>
+    public bool AllowMixedRecipients { get; init; }
+}
 
 public abstract record OfdDecryptionCredential(string? EncryptInfoId = null);
 

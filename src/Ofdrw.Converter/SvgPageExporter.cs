@@ -31,6 +31,8 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitDocumentExtensions {get;init;}
     /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool FlattenSignatures {get;init;}
+    /// <summary>Opt-in selectable SVG <c>&lt;text&gt;</c> element output instead of glyph <c>&lt;use&gt;</c> outlines.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool EmitTextElements {get;init;}
 }
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
@@ -405,6 +407,25 @@ public static partial class SvgPageExporter
                     var run=fonts.Layout(source.Resources,x);var text=string.Concat(run.Glyphs.Select(g=>g.Text));if(text.Length>1024*1024-unicodeUnits)throw new InvalidDataException("SVG source Unicode metadata budget exceeded.");unicodeUnits+=text.Length;placed.Add(A("data-ofd-source-text",text));
                     // Keep validated source metadata, but do not create visible glyph paths.
                     if(!textStroke&&!textFill)break;
+                    if(options.EmitTextElements && !textStroke && textFill && run.Glyphs.Count>0)
+                    {
+                        var fontId=OfdId.Parse(x.RequireAttribute("Font"));
+                        var fontRes=source.Resources.GetFont(fontId);
+                        var family=string.IsNullOrWhiteSpace(fontRes.FamilyName)?fontRes.FontName:fontRes.FamilyName;
+                        var firstG=run.Glyphs[0];
+                        var textEl=E("text",
+                            A("x",N(firstG.X)),
+                            A("y",N(firstG.Y)),
+                            A("font-family",family),
+                            A("font-size",N(run.Size)),
+                            A("fill",Color(s.Fill)),
+                            A("fill-opacity",N(fill)),
+                            text);
+                        if(Math.Abs(run.HorizontalScale-1)>1e-6)
+                            textEl.SetAttributeValue("transform",$"translate({N(firstG.X)},0) scale({N(run.HorizontalScale)},1) translate({N(-firstG.X)},0)");
+                        placed.Add(textEl);
+                        break;
+                    }
                     foreach(var glyph in run.Glyphs)
                     {
                         if(textStroke)

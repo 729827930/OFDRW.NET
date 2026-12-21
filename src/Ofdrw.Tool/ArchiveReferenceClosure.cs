@@ -67,8 +67,8 @@ public static partial class OfdArchivePreflight
                 default:issue(ArchiveIssueSeverity.Error,"Reference closure reached an unexpected XML root.",part,root.Name.LocalName,"Document/Page/Res/Annotations/PageAnnot/Attachments/Signatures/CustomTags");break;
             }
         }
-        foreach(var orphan in c.Parts.Where(p=>p.EndsWith(".xml",StringComparison.OrdinalIgnoreCase)).OrderBy(p=>p,StringComparer.Ordinal))
-            if(!reached.Contains(orphan))issue(ArchiveIssueSeverity.Warn,"Package XML part is not reachable from the default document reference closure.",orphan,"unreachable","reachable");
+        foreach(var orphan in c.Parts.Where(p=>!p.EndsWith("/",StringComparison.Ordinal)).OrderBy(p=>p,StringComparer.Ordinal))
+            if(!reached.Contains(orphan))issue(ArchiveIssueSeverity.Warn,"Package part is not reachable from the default document reference closure.",orphan,"unreachable","reachable");
 
         void WalkDocument(XElement document,string part,int depth)
         {
@@ -104,7 +104,7 @@ public static partial class OfdArchivePreflight
             foreach(var child in document.Elements())
             {
                 c.Reference();var name=child.Name.LocalName;
-                if(name is not("CommonData" or "Pages" or "Permissions" or "ViewPreferences" or "Outlines" or "Actions" or "Bookmarks" or "Annotations" or "Attachments" or "CustomTags" or "Extensions"))
+                if(name is not("CommonData" or "Pages" or "Permissions" or "VPreferences" or "Outlines" or "Actions" or "Bookmarks" or "Annotations" or "Attachments" or "CustomTags" or "Extensions"))
                     throw new NotSupportedException("Unknown Document reference child: "+name);
                 // Extensions is inline metadata in this subset; navigation/actions reference no checked package parts here.
             }
@@ -165,7 +165,7 @@ public static partial class OfdArchivePreflight
             foreach(var entry in index.Elements())
             {
                 c.Reference();if(entry.Name!=OfdXml.Namespace+"Attachment")throw new NotSupportedException("Unknown attachment index child.");
-                var file=c.One(entry,"MediaFile");if(file is null)continue;
+                var file=c.One(entry,"FileLoc");if(file is null)continue;
                 Enqueue(Resolve(directory,c.Location(file),part),null,depth);
             }
         }

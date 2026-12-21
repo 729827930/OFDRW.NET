@@ -12,7 +12,11 @@ namespace Ofdrw.Converter;
 
 public sealed record PdfOfdLimits(int MaxPages=256,int MaxRunsPerPage=10000,int MaxCharacters=200000);
 
-public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool IncludeImages=false,PdfOfdLimits? Limits=null);
+public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool IncludeImages=false,PdfOfdLimits? Limits=null)
+{
+    public bool AllowClipOperators { get; init; }
+    public PdfInputLimits? InputLimits { get; init; }
+}
 
 public sealed record PdfOfdPageInfo(int PageNumber,double WidthMm,double HeightMm,int Runs,int GraphicsPaths=0,int Images=0);
 
@@ -33,7 +37,8 @@ public static class PdfOfdConverter
     {
         ArgumentNullException.ThrowIfNull(options);
         var limits=options.Limits??new();if(limits.MaxPages<1||limits.MaxRunsPerPage<1||limits.MaxCharacters<1)throw new ArgumentOutOfRangeException(nameof(options));
-        var info=PdfInput.Inspect(pdf);var reader=PdfInput.OpenReader(pdf,new(),out var pageDicts);
+        var inputLimits=options.InputLimits??new PdfInputLimits();
+        var info=PdfInput.Inspect(pdf,inputLimits);var reader=PdfInput.OpenReader(pdf,inputLimits,out var pageDicts);
         if(info.PageCount!=pageDicts.Count)throw new InvalidDataException("PDF page dictionary count differs from inspected pages.");
         if(info.PageCount>limits.MaxPages)throw new InvalidDataException("PDF conversion page limit exceeded.");
         var font=SfntFont.Load(fontBytes);var docId=System.Convert.ToHexString(SHA256.HashData(pdf))[..32];var builder=new FixedDocumentBuilder(new(docId,Title:"PDF conversion",Creator:"OFDRW.NET PDF conversion"),new(0,0,100,100));
@@ -45,8 +50,8 @@ public static class PdfOfdConverter
         {
             var pageInfo=info.Pages[index];var widthMm=pageInfo.Width*PointsToMm;var heightMm=pageInfo.Height*PointsToMm;
             if(widthMm<=0||heightMm<=0)throw new InvalidDataException("PDF page MediaBox is invalid.");
-            var gfx=PdfGraphicsExtractor.Extract(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,new(),options.IncludeGraphics,options.IncludeImages);
-            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],new(),allowGraphicsOperators:allowOps);if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
+            var gfx=PdfGraphicsExtractor.Extract(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,new(),options.IncludeGraphics,options.IncludeImages,options.AllowClipOperators);
+            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],new(),allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators);if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
             var page=builder.AddPage(new Box(0,0,widthMm,heightMm));
             foreach(var img in gfx.Images)
             {
@@ -60,14 +65,25 @@ public static class PdfOfdConverter
                             : builder.AddRgbImage(img.Width,img.Height,img.RgbPixels!);
                     registeredImages[key]=imgId;
                 }
-                page.AddImage(imgId,img.Boundary);
+                page.AddImage(imgId,img.Boundary,
+                    (img.Alpha<255||img.Clips is not null)
+                        ? new GraphicStyle(Alpha:img.Alpha<255?img.Alpha:null,Clips:img.Clips)
+                        : null);
             }
             foreach(var path in gfx.Paths)
             {
+                var style=new GraphicStyle(LineWidth:path.LineWidthMm,Clips:path.Clips)
+                {
+                    Cap=path.Cap,
+                    Join=path.Join,
+                    DashPattern=path.DashPattern,
+                    DashOffset=path.DashOffset,
+                    MiterLimit=path.MiterLimit
+                };
                 page.AddPath(path.Path,path.Boundary,path.Stroke,path.Fill,
                     path.Stroke?path.StrokeColor:null,
                     path.Fill?path.FillColor:null,
-                    new GraphicStyle(LineWidth:path.LineWidthMm),
+                    style,
                     evenOdd:path.EvenOdd);
             }
             var chars=0;
@@ -92,7 +108,7 @@ public static class PdfOfdConverter
         if(check.GetPageCount()!=info.PageCount)throw new InvalidDataException("Converted OFD page count differs from PDF.");
         for(var page=1;page<=info.PageCount;page++)
         {
-            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new(),allowGraphicsOperators:allowOps).Select(r=>r.Text));
+            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new(),allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators).Select(r=>r.Text));
             var actual=string.Concat(check.GetPageText(page));
             if(!string.Equals(expected,actual,StringComparison.Ordinal))throw new InvalidDataException("Converted OFD text differs from PDF page text.");
         }

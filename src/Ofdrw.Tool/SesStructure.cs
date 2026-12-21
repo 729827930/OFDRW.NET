@@ -135,7 +135,9 @@ public static class SesStructure
         {
             2 => SesVersion.V1,
             5 => SesVersion.V5,
-            4 => HeaderVersion(Sequence(Sequence(children[0])[0])[1]) == 5 ? SesVersion.V5 : SesVersion.V4,
+            4 => children[0].Tag == 0x30 && Sequence(children[0]).Length > 0 && Sequence(Sequence(children[0])[0]).Length >= 2
+                ? (HeaderVersion(Sequence(Sequence(children[0])[0])[1]) == 5 ? SesVersion.V5 : SesVersion.V4)
+                : throw new InvalidDataException("Unknown SES seal structure: SES_SealInfo Header is malformed."),
             _ => throw new InvalidDataException("Unknown SES seal structure: top-level sequence arity matches no known version.")
         };
     }
@@ -148,7 +150,13 @@ public static class SesStructure
         {
             var tbs = Sequence(children[0]);
             if (tbs.Length < 2) throw new InvalidDataException("Unknown SES signature structure: TBS_Sign is too short.");
-            return HeaderVersion(Sequence(Sequence(Sequence(tbs[1])[0])[0])[1]) == 5 ? SesVersion.V5 : SesVersion.V4;
+            var innerSeal = Sequence(tbs[1]);
+            if (innerSeal.Length < 1) throw new InvalidDataException("Unknown SES signature structure: embedded SESeal is too short.");
+            var innerInfo = Sequence(innerSeal[0]);
+            if (innerInfo.Length < 1) throw new InvalidDataException("Unknown SES signature structure: embedded SES_SealInfo is too short.");
+            var header = Sequence(innerInfo[0]);
+            if (header.Length < 2) throw new InvalidDataException("Unknown SES signature structure: embedded Header is too short.");
+            return HeaderVersion(header[1]) == 5 ? SesVersion.V5 : SesVersion.V4;
         }
         throw new InvalidDataException("Unknown SES signature structure: top-level sequence arity matches no known version.");
     }

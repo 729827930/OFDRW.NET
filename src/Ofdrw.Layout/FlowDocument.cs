@@ -155,7 +155,7 @@ public sealed partial class FlowDocument
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding=1.5,bool repeatHeader=true)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,TableRowFlow.Whole);
     /// <summary>Opt-in oversized row splitting: text mode accepts plain/rich cells; content mode also
-    /// accepts block streams and atomic images. No RowSpan (including header merges) or nonzero MinimumHeight. Each fragment repeats padding/grid and applies
+    /// accepts block streams and atomic images. Connected body RowSpan groups migrate whole and nonzero MinimumHeight is honored; header RowSpan merges are refused in split mode. Each fragment repeats padding/grid and applies
     /// cell alignment locally; short rows stay whole. Not the pinned Java Div splitting behavior.</summary>
     public FlowDocument AddStyledTable(IReadOnlyList<IReadOnlyList<FlowTableCell>> rows,IReadOnlyList<double> columnWeights,TableTextStyle style,double padding,bool repeatHeader,TableRowFlow rowFlow)
         =>AddStyledTableCore(rows,columnWeights,style,padding,repeatHeader,rowFlow);

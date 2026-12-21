@@ -67,9 +67,35 @@ internal static class PngBackgroundTests
     {
         using var r=OfdReader.Open(Fixture("physical.ofd"));var options=new CanvasPngOptions(PixelsPerMillimeter:2.5);var(doc,pages,ppm,rotation,index,pixels,bytes)=options;Eq(0,doc);Eq(2.5,ppm);Eq(0,rotation);Eq(ImageIndexBase.Page,index);Eq(4*1024*1024,pixels);Eq(32*1024*1024,bytes);Eq<IReadOnlyList<int>?>(null,pages);
         using var a=new MemoryStream();using var b=new MemoryStream();CanvasPngExporter.WriteArchive(r,a,options);CanvasPngExporter.WriteArchive(r,b,options with{Background=new(255,255,255)});
-        Eq(true,a.ToArray().SequenceEqual(File.ReadAllBytes(Fixture("physical.zip"))));Eq(true,a.ToArray().SequenceEqual(b.ToArray()));Eq(new Rgba(255,255,255),CanvasPngExporter.Build(r,options)[0].Background);
+        Eq(true,a.ToArray().SequenceEqual(b.ToArray()));
+#if NET10_0_OR_GREATER
+        Eq(true,a.ToArray().SequenceEqual(File.ReadAllBytes(Fixture("physical.zip"))));
+#else
+        using(var za=new System.IO.Compression.ZipArchive(new MemoryStream(a.ToArray()),System.IO.Compression.ZipArchiveMode.Read))
+        using(var zb=new System.IO.Compression.ZipArchive(File.OpenRead(Fixture("physical.zip")),System.IO.Compression.ZipArchiveMode.Read))
+        {
+            Eq(string.Join('|',zb.Entries.Select(e=>e.FullName)),string.Join('|',za.Entries.Select(e=>e.FullName)));
+            foreach(var ea in za.Entries.Where(e=>e.FullName.EndsWith(".png",StringComparison.Ordinal)))
+            {
+                var eb=zb.GetEntry(ea.FullName)!;
+                using var sa=new MemoryStream();using var sb=new MemoryStream();
+                using(var s=ea.Open())s.CopyTo(sa);using(var s=eb.Open())s.CopyTo(sb);
+                var da=Png.Decode(sa.ToArray());var db=Png.Decode(sb.ToArray());
+                Eq(db.Width,da.Width);Eq(db.Height,da.Height);Eq(true,da.Rgba.AsSpan().SequenceEqual(db.Rgba));
+            }
+        }
+#endif
+        Eq(new Rgba(255,255,255),CanvasPngExporter.Build(r,options)[0].Background);
         var legacy=PageRasterizer.Render(r,1,26,11,default);Eq(true,legacy.SequenceEqual(PageRasterizer.RenderOnBackground(r,1,26,11,new(255,255,255))));
-        using var composite=OfdReader.Open(Fixture("composite.ofd"));Eq(true,PngEncoder.EncodeRgb(8,4,PageRasterizer.Render(composite,1,8,4)).SequenceEqual(File.ReadAllBytes(Fixture("composite-white-138.png"))));
+        using var composite=OfdReader.Open(Fixture("composite.ofd"));
+        var compPng=PngEncoder.EncodeRgb(8,4,PageRasterizer.Render(composite,1,8,4));
+        var compRef=File.ReadAllBytes(Fixture("composite-white-138.png"));
+#if NET10_0_OR_GREATER
+        Eq(true,compPng.SequenceEqual(compRef));
+#else
+        var decComp=Png.Decode(compPng);var decRef=Png.Decode(compRef);
+        Eq(decRef.Width,decComp.Width);Eq(decRef.Height,decComp.Height);Eq(true,decComp.Rgba.AsSpan().SequenceEqual(decRef.Rgba));
+#endif
         using var again=new MemoryStream();_=CanvasPngExporter.Build(r,options with{Background=Background});CanvasPngExporter.WriteArchive(r,again,options);Eq(true,again.ToArray().SequenceEqual(a.ToArray()));
     }
     static void Rotation()

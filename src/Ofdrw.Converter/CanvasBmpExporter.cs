@@ -49,7 +49,7 @@ public static class CanvasBmpExporter
         {
             var(pixels,width,height)=CanvasPageRaster.Render(reader,p,raster,plan.Background,plan.Stamps);
             var bytes=BmpEncoder.EncodeRgb(width,height,pixels,(int)plan.Density);
-            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,plan.Density,p.Name,bytes.Length,Convert.ToHexStringLower(SHA256.HashData(bytes))),bytes,plan.Background));
+            pages.Add(new(new(p.Page,width,height,o.Rotation,o.PixelsPerMillimeter,plan.Density,p.Name,bytes.Length,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()),bytes,plan.Background));
         }
         return pages.AsReadOnly();
     }

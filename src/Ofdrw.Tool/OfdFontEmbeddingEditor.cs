@@ -151,7 +151,7 @@ public sealed class OfdFontEmbeddingEditor
         foreach(var name in new[]{"Italic","Bold","Serif","FixedWidth"})if(row.Attribute(name)is{}value)_=XmlConvert.ToBoolean(value.Value);
         if(row.Elements().Any())throw new NotSupportedException("Existing FontFile, empty FontFile or unknown font child cannot be replaced.");
         if(licensedFont.Length<1||licensedFont.Length>limits.MaxFontBytes)throw new InvalidDataException("Caller font exceeds configured standalone byte bound.");
-        Charge(3L*licensedFont.Length);var bytes=licensedFont.ToArray();var hash=Convert.ToHexStringLower(SHA256.HashData(bytes));
+        Charge(3L*licensedFont.Length);var bytes=licensedFont.ToArray();var hash=Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         string dataPath;byte[]? newPayload=null;string kind;
         if(fontHashes.TryGetValue(hash,out var cached))
         {if(!bytes.AsSpan().SequenceEqual(cached.Bytes))throw new InvalidDataException("Font input hash collision.");dataPath=cached.Path;kind=bindings.Values.First(b=>b.SHA256==hash).OutlineKind;}
@@ -201,7 +201,7 @@ public sealed class OfdFontEmbeddingEditor
                 var actual=PackagePath.Resolve(PackagePath.ResolveDirectory(PackagePath.Directory(item.ResourcePart),xml.BaseLocation),descriptor.DataFile!);
                 if(actual!=item.DataPath||fresh.GetPartLength(actual)!=item.Bytes)throw new InvalidDataException("Completed font binding payload mismatch.");
                 if(verifiedPayloads.Add(actual))
-                {Charge(item.Bytes);if(Convert.ToHexStringLower(SHA256.HashData(fresh.ReadPart(actual)))!=item.SHA256)throw new InvalidDataException("Completed font binding payload digest mismatch.");}
+                {Charge(item.Bytes);if(Convert.ToHexString(SHA256.HashData(fresh.ReadPart(actual))).ToLowerInvariant()!=item.SHA256)throw new InvalidDataException("Completed font binding payload digest mismatch.");}
             }
         }
         return result;

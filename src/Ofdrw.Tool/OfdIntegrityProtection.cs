@@ -77,7 +77,7 @@ public static class OfdIntegrityProtection
         foreach (var partName in parts.Keys)
         {
             if (partName != "OFD.xml" && options.PartFilter != null && !options.PartFilter(partName))
-                continue;
+                throw new NotSupportedException($"PartFilter cannot exclude package part '{partName}' while leaving it in the protected archive.");
             files.Add(new OfdEntryFile($"f{idx}", "/" + partName));
             idx++;
         }
@@ -101,9 +101,12 @@ public static class OfdIntegrityProtection
         if (manifestBytes.Length > l.MaxManifestBytes)
             throw new InvalidDataException($"Serialized OFDEntries.xml size {manifestBytes.Length} exceeds MaxManifestBytes ({l.MaxManifestBytes}).");
 
+        var maxOrig = (int)Math.Clamp(l.MaxManifestBytes, 1, 64L * 1024 * 1024);
+        var maxCert = (int)Math.Clamp(l.MaxSignedValueBytes, 1, 64L * 1024 * 1024);
+        var signerLimits = new SignedDataSignerLimits(MaxOriginalBytes: maxOrig, MaxCertificateBytes: maxCert);
         var signedValueBytes = options.FixedK is null
-            ? SignedDataSigner.Sign(manifestBytes, options.PrivateKey, options.CertificateDer, options.EnableFileHashBase64)
-            : SignedDataSigner.SignWithFixedK(manifestBytes, options.PrivateKey, options.CertificateDer, options.FixedK, options.EnableFileHashBase64);
+            ? SignedDataSigner.Sign(manifestBytes, options.PrivateKey, options.CertificateDer, options.EnableFileHashBase64, signerLimits)
+            : SignedDataSigner.SignWithFixedK(manifestBytes, options.PrivateKey, options.CertificateDer, options.FixedK, options.EnableFileHashBase64, signerLimits);
 
         if (signedValueBytes.Length > l.MaxSignedValueBytes)
             throw new InvalidDataException($"SignedValue size {signedValueBytes.Length} exceeds MaxSignedValueBytes ({l.MaxSignedValueBytes}).");
@@ -245,7 +248,8 @@ public static class OfdIntegrityProtection
         var certStatus = "NOT_VERIFIED";
         if (trust is { TrustAnchors.Count: > 0 })
         {
-            var env = SignedDataStructure.Parse(signedValueBytes);
+            var maxSv = (int)Math.Clamp(l.MaxSignedValueBytes, 1, 64L * 1024 * 1024);
+            var env = SignedDataStructure.Parse(signedValueBytes, new SignedDataLimits(MaxInputBytes: maxSv, MaxContentBytes: maxSv, MaxEncryptedDigestBytes: maxSv));
             if (env.SignedData.Certificates.Count == 0)
             {
                 certStatus = "UNTRUSTED";
@@ -254,9 +258,36 @@ public static class OfdIntegrityProtection
             }
             else
             {
-                foreach (var certDer in env.SignedData.Certificates)
+                var signerIndices = new HashSet<int>();
+                for (var i = 0; i < env.SignedData.Certificates.Count; i++)
                 {
-                    var rep = OfdCertificateTrust.VerifyChain(certDer, trust);
+                    X509Certificate parsed;
+                    try { parsed = X509Structure.ParseCertificate(env.SignedData.Certificates[i]); }
+                    catch (Exception e) when (e is InvalidDataException or NotSupportedException) { continue; }
+                    var issuerDn = OfdCertificateTrust.FormatDn(parsed.Tbs.Issuer);
+                    if (env.SignedData.SignerInfos.Any(si =>
+                        string.Equals(OfdCertificateTrust.FormatDn(si.Issuer), issuerDn, StringComparison.Ordinal) &&
+                        SerialsMatch(si.SerialNumber, parsed.Tbs.SerialNumber)))
+                    {
+                        signerIndices.Add(i);
+                    }
+                }
+                var leafCerts = signerIndices.Count == 0
+                    ? env.SignedData.Certificates
+                    : env.SignedData.Certificates.Where((_, i) => signerIndices.Contains(i)).ToArray();
+                var embeddedInters = signerIndices.Count == 0
+                    ? Array.Empty<byte[]>()
+                    : env.SignedData.Certificates.Where((_, i) => !signerIndices.Contains(i)).ToArray();
+                var mergedInters = embeddedInters.Length > 0
+                    ? (trust.IntermediateCertificates is { Count: > 0 }
+                        ? trust.IntermediateCertificates.Concat(embeddedInters).ToArray()
+                        : embeddedInters)
+                    : trust.IntermediateCertificates;
+                var effectiveTrust = trust with { IntermediateCertificates = mergedInters };
+
+                foreach (var certDer in leafCerts)
+                {
+                    var rep = OfdCertificateTrust.VerifyChain(certDer, effectiveTrust);
                     if (!rep.Trusted)
                     {
                         certStatus = rep.Status;
@@ -288,6 +319,13 @@ public static class OfdIntegrityProtection
             Hit: hit,
             CertificateTrustStatus: certStatus,
             Scope: VerificationScope);
+    }
+
+    private static bool SerialsMatch(ReadOnlySpan<byte> a, ReadOnlySpan<byte> b)
+    {
+        var ai = 0; while (ai < a.Length - 1 && a[ai] == 0) ai++;
+        var bi = 0; while (bi < b.Length - 1 && b[bi] == 0) bi++;
+        return a[ai..].SequenceEqual(b[bi..]);
     }
 
     private static string ResolveCanonicalLocation(string raw, string label)

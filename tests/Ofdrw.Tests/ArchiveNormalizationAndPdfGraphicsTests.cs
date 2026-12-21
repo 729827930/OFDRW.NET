@@ -163,16 +163,12 @@ internal static class ArchiveNormalizationAndPdfGraphicsTests
         var obj6Header = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length {flate.Length} >>\nstream\n");
         var obj6 = obj6Header.Concat(flate).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
 
-        // Also build a minimal valid gray FlateDecode Image XObject at obj 7
-        var grayRaw = new byte[] { 200, 200, 200, 200 };
-        byte[] flateGray;
-        using (var gms = new MemoryStream())
-        {
-            using (var zs = new ZLibStream(gms, CompressionMode.Compress, leaveOpen: true)) zs.Write(grayRaw);
-            flateGray = gms.ToArray();
-        }
-        var obj7Header = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length {flateGray.Length} >>\nstream\n");
-        var obj7 = obj7Header.Concat(flateGray).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
+        // Build a real 2x2 DCTDecode JPEG Image XObject at obj 7 via JpegEncoder
+        var grayRgb = new byte[2 * 2 * 3];
+        for (var i = 0; i < grayRgb.Length; i++) grayRgb[i] = 200;
+        var jpegBytes = JpegEncoder.EncodeRgb(2, 2, grayRgb, quality: 95);
+        var obj7Header = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length {jpegBytes.Length} >>\nstream\n");
+        var obj7 = obj7Header.Concat(jpegBytes).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
 
         var content = "q 60 0 0 60 20 80 cm /ImRgb Do Q q 40 0 0 40 120 80 cm /ImGray Do Q";
         var pdf = BuildCustomPdf(content, "/XObject << /ImRgb 6 0 R /ImGray 7 0 R >>", [obj6, obj7]);
@@ -188,9 +184,9 @@ internal static class ArchiveNormalizationAndPdfGraphicsTests
         // Blue image center: PDF x=50pt (17.64mm -> px 35), y from bottom=110pt -> from top=90pt (31.75mm -> py 63)
         var idx = (63 * pw + 35) * 3;
         Yes(png[idx + 2] > 200 && png[idx] < 30, $"Expected blue Flate RGB image pixel, got RGB({png[idx]},{png[idx + 1]},{png[idx + 2]})");
-        // Gray image center: PDF x=140pt (49.39mm -> px 99), y from bottom=100pt -> from top=100pt (35.28mm -> py 70)
+        // Gray/neutral JPEG image center: PDF x=140pt (49.39mm -> px 99), y from bottom=100pt -> from top=100pt (35.28mm -> py 70)
         var gIdx = (70 * pw + 99) * 3;
-        Yes(Math.Abs(png[gIdx] - 200) < 5 && Math.Abs(png[gIdx + 1] - 200) < 5, $"Expected gray Flate image pixel, got RGB({png[gIdx]},{png[gIdx + 1]},{png[gIdx + 2]})");
+        Yes(Math.Abs(png[gIdx] - 200) < 10 && Math.Abs(png[gIdx + 1] - 200) < 10, $"Expected DCTDecode JPEG image pixel, got RGB({png[gIdx]},{png[gIdx + 1]},{png[gIdx + 2]})");
     }
 
     private static void PdfSMaskFormAndEvenOdd()
@@ -230,11 +226,15 @@ internal static class ArchiveNormalizationAndPdfGraphicsTests
         Refuse(() => PdfOfdConverter.Convert(BuildCustomPdf("Q"), Font(), new PdfOfdConversionOptions(IncludeGraphics: true)));
         // Missing image resource refuses
         Refuse(() => PdfOfdConverter.Convert(BuildCustomPdf("/MissingImg Do"), Font(), new PdfOfdConversionOptions(IncludeImages: true)));
-        // Image with SMask refuses
-        var raw = new byte[] { 255, 0, 0 };
-        var obj6 = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask 99 0 R /Length 3 >>\nstream\n")
-            .Concat(raw).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
-        var pdfSmask = BuildCustomPdf("q 10 0 0 10 10 10 cm /ImBad Do Q", "/XObject << /ImBad 6 0 R >>", [obj6]);
+        // Unsupported graphics state operator gs refuses explicitly instead of silently ignoring
+        Refuse(() => PdfOfdConverter.Convert(BuildCustomPdf("/GS1 gs 0 0 10 10 re f"), Font(), new PdfOfdConversionOptions(IncludeGraphics: true)));
+        // Valid DCTDecode image combined with valid DeviceGray SMask refuses explicitly as unsupported
+        var jpeg = JpegEncoder.EncodeRgb(1, 1, [255, 0, 0], quality: 95);
+        var obj6 = Encoding.ASCII.GetBytes($"<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /SMask 7 0 R /Length {jpeg.Length} >>\nstream\n")
+            .Concat(jpeg).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
+        var obj7 = Encoding.ASCII.GetBytes("<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length 1 >>\nstream\n")
+            .Concat(new byte[] { 128 }).Concat(Encoding.ASCII.GetBytes("\nendstream")).ToArray();
+        var pdfSmask = BuildCustomPdf("q 10 0 0 10 10 10 cm /ImBad Do Q", "/XObject << /ImBad 6 0 R >>", [obj6, obj7]);
         Refuse(() => PdfOfdConverter.Convert(pdfSmask, Font(), new PdfOfdConversionOptions(IncludeImages: true)));
     }
 }

@@ -5,8 +5,12 @@ namespace Ofdrw.Packaging;
 /// <summary>Checks classic ZIP directory structure and entry count before ZipArchive allocates entry objects.</summary>
 internal static class ZipDirectoryGuard
 {
-    public static void Validate(MemoryStream stream, int maxEntries,ZipEntryNames? names=null)
+    public static void Validate(MemoryStream stream, int maxEntries, ZipEntryNames? names = null)
+        => Validate(stream, maxEntries, names, out _);
+
+    public static void Validate(MemoryStream stream, int maxEntries, ZipEntryNames? names, out List<string>? decodedNames)
     {
+        decodedNames = names?.ArchiveEncoding is not null ? new List<string>() : null;
         var bytes = stream.GetBuffer().AsSpan(0, checked((int)stream.Length));
         var end = -1;
         // An EOCD record is 22 bytes plus up to 65535 bytes of ZIP comment.
@@ -43,7 +47,8 @@ internal static class ZipDirectoryGuard
             if(names is not null&&names.ArchiveEncoding is not null)
             {
                 var nameLength=U16(bytes,position+28);
-                _=names.Decode(bytes.Slice(position+46,nameLength),U16(bytes,position+8));
+                var decoded=names.Decode(bytes.Slice(position+46,nameLength),U16(bytes,position+8));
+                decodedNames!.Add(decoded);
                 names.ValidateExtra(bytes.Slice(position+46+nameLength,U16(bytes,position+30)));
             }
             position += recordLength;

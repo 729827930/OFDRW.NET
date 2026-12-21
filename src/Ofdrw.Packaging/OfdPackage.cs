@@ -32,6 +32,7 @@ public sealed partial class OfdPackage : IDisposable
     private readonly Dictionary<string, ZipArchiveEntry> entries = new(StringComparer.Ordinal);
     private readonly PackageLimits limits;
     private readonly ZipEntryNames entryNames;
+    private readonly Dictionary<ZipArchiveEntry, string>? decodedEntryNames;
     private bool disposed;
 
     private OfdPackage(MemoryStream source, PackageLimits limits)
@@ -39,17 +40,26 @@ public sealed partial class OfdPackage : IDisposable
         this.limits = limits;
         this.source = source;
         entryNames=new(limits.EntryNameEncoding);
-        ZipDirectoryGuard.Validate(source, limits.MaxEntries,entryNames);
+        ZipDirectoryGuard.Validate(source, limits.MaxEntries, entryNames, out var decodedList);
         archive = entryNames.ArchiveEncoding is{}encoding?new ZipArchive(source,ZipArchiveMode.Read,leaveOpen:false,entryNameEncoding:encoding):new ZipArchive(source, ZipArchiveMode.Read, leaveOpen: false);
         try
         {
             if (archive.Entries.Count > limits.MaxEntries) throw new InvalidDataException("ZIP entry count limit exceeded.");
+            if (decodedList is not null)
+            {
+                if (decodedList.Count != archive.Entries.Count)
+                    throw new InvalidDataException("ZIP central directory entry count mismatch.");
+                decodedEntryNames = new Dictionary<ZipArchiveEntry, string>(archive.Entries.Count);
+                for (var i = 0; i < archive.Entries.Count; i++)
+                    decodedEntryNames[archive.Entries[i]] = decodedList[i];
+            }
             long total = 0;
             var names = new HashSet<string>(StringComparer.Ordinal);
             foreach (var entry in archive.Entries)
             {
-                var directory = entry.FullName.EndsWith('/');
-                var name = PackagePath.ValidateEntryName(directory ? entry.FullName[..^1] : entry.FullName);
+                var rawFullName = decodedEntryNames is not null ? decodedEntryNames[entry] : entry.FullName;
+                var directory = rawFullName.EndsWith('/');
+                var name = PackagePath.ValidateEntryName(directory ? rawFullName[..^1] : rawFullName);
                 if (!names.Add(name)) throw new InvalidDataException($"Duplicate ZIP entry: {name}.");
                 if (entry.Length > limits.MaxEntryBytes) throw new InvalidDataException($"ZIP entry size limit exceeded: {name}.");
                 if (entry.Length > limits.MaxTotalUncompressedBytes - total) throw new InvalidDataException("ZIP total uncompressed size limit exceeded.");

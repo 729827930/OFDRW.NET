@@ -117,8 +117,8 @@ public static class OfdDocumentSigning
             throw new ArgumentException("Signing container options are required.", nameof(options));
         if (string.IsNullOrWhiteSpace(options.ProviderName))
             throw new ArgumentException("ProviderName must be non-empty.", nameof(options));
-        if (options.CheckMethod is not ("SM3" or "SHA256" or "SHA-256"))
-            throw new NotSupportedException("CheckMethod must be SM3, SHA256 or SHA-256.");
+        if (options.CheckMethod is not ("SM3" or "SHA256" or "SHA-256" or "SHA1" or "SHA-1" or "SHA384" or "SHA-384" or "SHA512" or "SHA-512"))
+            throw new NotSupportedException("CheckMethod must be SM3, SHA1, SHA256, SHA384, or SHA512.");
 
         long work = 0;
         var parts = new Dictionary<string, byte[]>(StringComparer.Ordinal);
@@ -263,6 +263,12 @@ public static class OfdDocumentSigning
 
         // Compute Reference digests over protected package parts (excluding Signatures.xml, descriptionPart, signedValuePart).
         var excluded = new HashSet<string>(StringComparer.Ordinal) { signaturesPart, descriptionPart, signedValuePart };
+        if (options.SignMode == OfdSignMode.ContinueSign)
+        {
+            // ContinueSign excludes OFD.xml (so future Signatures.xml declaration updates don't invalidate prior sig)
+            // and excludes other signature metadata parts when appending chained signatures.
+            excluded.Add(OfdRootPart);
+        }
         var protectedParts = new List<string>();
         foreach (var part in parts.Keys.OrderBy(p => p, StringComparer.Ordinal))
         {
@@ -324,9 +330,12 @@ public static class OfdDocumentSigning
         {
             sigType = OfdSignatureType.Sign;
             containerKind = "GBT35275";
+            var signerLimits = new SignedDataSignerLimits(
+                MaxOriginalBytes: (int)Math.Clamp(l.MaxPartBytes, 1, 64L * 1024 * 1024),
+                MaxCertificateBytes: (int)Math.Clamp(l.MaxSignedValueBytes, 1, 64L * 1024 * 1024));
             signedValueBytes = ds.FixedK is null
-                ? SignedDataSigner.Sign(descriptionBytes, ds.PrivateKey, ds.CertificateDer, ds.EnableFileHashBase64)
-                : SignedDataSigner.SignWithFixedK(descriptionBytes, ds.PrivateKey, ds.CertificateDer, ds.FixedK, ds.EnableFileHashBase64);
+                ? SignedDataSigner.Sign(descriptionBytes, ds.PrivateKey, ds.CertificateDer, ds.EnableFileHashBase64, signerLimits)
+                : SignedDataSigner.SignWithFixedK(descriptionBytes, ds.PrivateKey, ds.CertificateDer, ds.FixedK, ds.EnableFileHashBase64, signerLimits);
         }
         else if (options.Container is OfdSesSignContainerOptions ses)
         {
@@ -364,7 +373,12 @@ public static class OfdDocumentSigning
                     ? Sm2Signature.Sign(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId)
                     : Sm2Signature.SignWithFixedK(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId, ses.FixedK);
                 var sigDer = EncodeDerSignature(rawSig);
-                var sesSig = new SesV4Signature(tbs, (byte[])ses.SignerCertificateDer.Clone(), Sm2WithSm3Oid, sigDer, ses.TimeStamp is null ? null : (byte[])ses.TimeStamp.Clone());
+                var tsBytes = ses.TimeStamp is not null
+                    ? (byte[])ses.TimeStamp.Clone()
+                    : (ses.TimestampTokenProvider is not null
+                        ? OfdTimestampTools.ExtractTokenFromResponse(ses.TimestampTokenProvider(OfdTimestampTools.CreateTimeStampRequest(tbsDer)))
+                        : null);
+                var sesSig = new SesV4Signature(tbs, (byte[])ses.SignerCertificateDer.Clone(), Sm2WithSm3Oid, sigDer, tsBytes);
                 signedValueBytes = SesStructureBuilder.BuildSignatureV4(sesSig);
             }
             else
@@ -377,9 +391,49 @@ public static class OfdDocumentSigning
                     ? Sm2Signature.Sign(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId)
                     : Sm2Signature.SignWithFixedK(ses.SignerPrivateKey, tbsDer, Sm2Signature.DefaultUserId, ses.FixedK);
                 var sigDer = EncodeDerSignature(rawSig);
-                var sesSig = new SesV5Signature(tbs, (byte[])ses.SignerCertificateDer.Clone(), Sm2WithSm3Oid, sigDer, ses.TimeStamp is null ? null : (byte[])ses.TimeStamp.Clone());
+                var tsBytes = ses.TimeStamp is not null
+                    ? (byte[])ses.TimeStamp.Clone()
+                    : (ses.TimestampTokenProvider is not null
+                        ? OfdTimestampTools.ExtractTokenFromResponse(ses.TimestampTokenProvider(OfdTimestampTools.CreateTimeStampRequest(tbsDer)))
+                        : null);
+                var sesSig = new SesV5Signature(tbs, (byte[])ses.SignerCertificateDer.Clone(), Sm2WithSm3Oid, sigDer, tsBytes);
                 signedValueBytes = SesStructureBuilder.BuildSignatureV5(sesSig);
             }
+        }
+        else if (options.Container is OfdExternalSignContainerOptions ext)
+        {
+            ArgumentNullException.ThrowIfNull(ext.CertificateDer);
+            ArgumentNullException.ThrowIfNull(ext.BuildSignedValue);
+            sigType = ext.SignatureType;
+            containerKind = string.IsNullOrWhiteSpace(ext.ContainerKind) ? "EXTERNAL" : ext.ContainerKind.Trim();
+            signedValueBytes = ext.BuildSignedValue((byte[])descriptionBytes.Clone())
+                ?? throw new InvalidDataException("External signer returned null SignedValue bytes.");
+            if (signedValueBytes.Length == 0 || signedValueBytes.Length > l.MaxSignedValueBytes)
+                throw new InvalidDataException("External signer SignedValue byte count is empty or exceeds MaxSignedValueBytes.");
+        }
+        else if (options.Container is OfdExternalSm2SignContainerOptions extSm2)
+        {
+            ArgumentNullException.ThrowIfNull(extSm2.CertificateDer);
+            ArgumentNullException.ThrowIfNull(extSm2.SignDigest);
+            sigType = OfdSignatureType.Sign;
+            containerKind = "GBT35275";
+            var digest = Sm3ReferenceDigest.HashData(descriptionBytes);
+            var attached = extSm2.EnableFileHashBase64
+                ? Encoding.ASCII.GetBytes(Convert.ToBase64String(digest))
+                : digest;
+            var rawOrDerSig = extSm2.SignDigest((byte[])attached.Clone())
+                ?? throw new InvalidDataException("External SM2 signer returned null signature bytes.");
+            var sigDer = rawOrDerSig.Length == Sm2Signature.SignatureSize
+                ? EncodeDerSignature(rawOrDerSig)
+                : rawOrDerSig;
+            var builderLimits = new SignedDataBuilderLimits(
+                MaxPlaintextBytes: (int)Math.Clamp(l.MaxPartBytes, 1, 64L * 1024 * 1024),
+                MaxCertificateBytes: (int)Math.Clamp(l.MaxSignedValueBytes, 1, 64L * 1024 * 1024));
+            signedValueBytes = SignedDataBuilder.Build(
+                attached,
+                [new CertSig(sigDer, extSm2.CertificateDer)],
+                extSm2.ExtraCertificates,
+                builderLimits);
         }
         else
         {
@@ -562,6 +616,7 @@ public static class OfdDocumentSigning
         var partDigestCache = new Dictionary<(string Part, string Method), byte[]>();
         var results = new List<OfdSignatureValidationItem>(itemsMeta.Count);
         string? trustStatusOverall = null;
+        var anyTrustVerified = false;
 
         foreach (var (entry, descPart, descBytes, desc, valPart) in itemsMeta)
         {
@@ -569,6 +624,11 @@ public static class OfdDocumentSigning
             {
                 "SM3" => "SM3",
                 "SHA256" or "SHA-256" => desc.References.CheckMethod,
+                "1.2.156.10197.1.401" when opts.AllowCompatibilityVariants => "SM3",
+                "2.16.840.1.101.3.4.2.1" when opts.AllowCompatibilityVariants => "SHA-256",
+                "SHA1" or "SHA-1" or "1.3.14.3.2.26" when opts.AllowCompatibilityVariants => "SHA-1",
+                "SHA384" or "SHA-384" or "2.16.840.1.101.3.4.2.2" when opts.AllowCompatibilityVariants => "SHA-384",
+                "SHA512" or "SHA-512" or "2.16.840.1.101.3.4.2.3" when opts.AllowCompatibilityVariants => "SHA-512",
                 _ => throw new NotSupportedException("Signature verification requires explicit CheckMethod SM3, SHA256 or SHA-256.")
             };
 
@@ -583,8 +643,15 @@ public static class OfdDocumentSigning
                 if (refPart == descPart || refPart == valPart)
                     throw new NotSupportedException("Reference FileRef must not reference its own Signature.xml or SignedValue.");
                 var expectedDigest = Convert.FromBase64String(r.CheckValueBase64);
-                if (expectedDigest.Length != 32)
-                    throw new InvalidDataException("Reference CheckValue must be 32 bytes.");
+                var expectedDigestLen = checkMethod switch
+                {
+                    "SHA-1" or "SHA1" => 20,
+                    "SHA-384" or "SHA384" => 48,
+                    "SHA-512" or "SHA512" => 64,
+                    _ => 32
+                };
+                if (expectedDigest.Length != expectedDigestLen)
+                    throw new InvalidDataException($"Reference CheckValue must be {expectedDigestLen} bytes.");
 
                 if (!partDigestCache.TryGetValue((refPart, checkMethod), out var actualDigest))
                 {
@@ -613,7 +680,7 @@ public static class OfdDocumentSigning
             var svBytes = package.ReadPart(valPart, l.MaxSignedValueBytes);
             totalWork += svBytes.LongLength;
 
-            var cryptoOutcome = VerifySignedValue(entry.Type, descPart, descBytes, svBytes, checkMethod, opts.VerifySealSignature);
+            var cryptoOutcome = VerifySignedValue(entry.Type, descPart, descBytes, svBytes, checkMethod, opts.VerifySealSignature, opts.AllowCompatibilityVariants, l);
             var itemValid = allRefsMatch
                 && cryptoOutcome.DigestMatches
                 && cryptoOutcome.PropertyInfoMatches
@@ -625,26 +692,50 @@ public static class OfdDocumentSigning
                 : !itemValid && string.IsNullOrEmpty(cryptoOutcome.Hit) && opts.RequireOfdXmlAndDocRootCoverage && !(coversOfdXml && coversDocRoot) ? "Missing OFD.xml or DocumentRoot reference coverage."
                 : cryptoOutcome.Hit;
 
-            if (opts.Trust is { TrustAnchors.Count: > 0 } trustOpts && cryptoOutcome.SignerCertsDer.Count > 0)
+            if (opts.Trust is { TrustAnchors.Count: > 0 } trustOpts)
             {
-                foreach (var certDer in cryptoOutcome.SignerCertsDer)
+                var mergedIntermediates = cryptoOutcome.EmbeddedIntermediatesDer is { Count: > 0 }
+                    ? (trustOpts.IntermediateCertificates is { Count: > 0 }
+                        ? trustOpts.IntermediateCertificates.Concat(cryptoOutcome.EmbeddedIntermediatesDer).ToArray()
+                        : cryptoOutcome.EmbeddedIntermediatesDer)
+                    : trustOpts.IntermediateCertificates;
+                var effectiveTrustOpts = trustOpts with { IntermediateCertificates = mergedIntermediates };
+
+                if (cryptoOutcome.SignerCertsDer.Count == 0)
                 {
-                    var certTrust = OfdCertificateTrust.VerifyChain(certDer, trustOpts);
-                    if (!certTrust.Trusted)
+                    itemValid = false;
+                    trustStatusOverall ??= "UNTRUSTED";
+                    if (string.IsNullOrEmpty(hit)) hit = "No matching signer certificate embedded in SignedValue.";
+                }
+                else
+                {
+                    foreach (var certDer in cryptoOutcome.SignerCertsDer)
                     {
-                        itemValid = false;
-                        trustStatusOverall ??= certTrust.Status;
-                        if (string.IsNullOrEmpty(hit)) hit = certTrust.Hit;
+                        var certTrust = OfdCertificateTrust.VerifyChain(certDer, effectiveTrustOpts);
+                        if (!certTrust.Trusted)
+                        {
+                            itemValid = false;
+                            trustStatusOverall ??= certTrust.Status;
+                            if (string.IsNullOrEmpty(hit)) hit = certTrust.Hit;
+                        }
+                        else
+                        {
+                            anyTrustVerified = true;
+                        }
                     }
                 }
                 if (opts.VerifySealSignature && cryptoOutcome.SealCertDer != null)
                 {
-                    var sealTrust = OfdCertificateTrust.VerifyChain(cryptoOutcome.SealCertDer, trustOpts);
+                    var sealTrust = OfdCertificateTrust.VerifyChain(cryptoOutcome.SealCertDer, effectiveTrustOpts);
                     if (!sealTrust.Trusted)
                     {
                         itemValid = false;
                         trustStatusOverall ??= sealTrust.Status;
                         if (string.IsNullOrEmpty(hit)) hit = sealTrust.Hit;
+                    }
+                    else
+                    {
+                        anyTrustVerified = true;
                     }
                 }
             }
@@ -676,7 +767,7 @@ public static class OfdDocumentSigning
         var allValid = results.All(x => x.Valid);
         var maxDepth = depths.Count == 0 ? 0 : depths.Values.Max();
         var certStatus = (opts.Trust is { TrustAnchors.Count: > 0 })
-            ? (trustStatusOverall ?? (allValid ? "VERIFIED" : "NOT_VERIFIED"))
+            ? (trustStatusOverall ?? (anyTrustVerified ? "VERIFIED" : "UNTRUSTED"))
             : "NOT_VERIFIED";
         return new OfdDocumentValidateReport(
             IsSigned: true,
@@ -699,7 +790,43 @@ public static class OfdDocumentSigning
         string? SignerSubject,
         string Hit,
         IReadOnlyList<byte[]> SignerCertsDer,
-        byte[]? SealCertDer = null);
+        byte[]? SealCertDer = null,
+        IReadOnlyList<byte[]>? EmbeddedIntermediatesDer = null);
+
+    private static (IReadOnlyList<byte[]> SignerCerts, IReadOnlyList<byte[]> Intermediates) PartitionSignedDataCerts(SignedDataInfo signedData)
+    {
+        var signerIndices = new HashSet<int>();
+        for (var i = 0; i < signedData.Certificates.Count; i++)
+        {
+            X509Certificate parsed;
+            try { parsed = X509Structure.ParseCertificate(signedData.Certificates[i]); }
+            catch (Exception e) when (e is InvalidDataException or NotSupportedException) { continue; }
+            var certDn = OfdCertificateTrust.FormatDn(parsed.Tbs.Issuer);
+            if (signedData.SignerInfos.Any(si =>
+                string.Equals(OfdCertificateTrust.FormatDn(si.Issuer), certDn, StringComparison.Ordinal) &&
+                SerialBytesEqual(si.SerialNumber, parsed.Tbs.SerialNumber)))
+            {
+                signerIndices.Add(i);
+            }
+        }
+        if (signerIndices.Count == 0)
+            return (signedData.Certificates, Array.Empty<byte[]>());
+        var signers = new List<byte[]>(signerIndices.Count);
+        var inters = new List<byte[]>(signedData.Certificates.Count - signerIndices.Count);
+        for (var i = 0; i < signedData.Certificates.Count; i++)
+        {
+            if (signerIndices.Contains(i)) signers.Add(signedData.Certificates[i]);
+            else inters.Add(signedData.Certificates[i]);
+        }
+        return (signers, inters);
+    }
+
+    private static bool SerialBytesEqual(ReadOnlySpan<byte> a, ReadOnlySpan<byte> b)
+    {
+        var ai = 0; while (ai < a.Length - 1 && a[ai] == 0) ai++;
+        var bi = 0; while (bi < b.Length - 1 && b[bi] == 0) bi++;
+        return a[ai..].SequenceEqual(b[bi..]);
+    }
 
     private static CryptoVerifyOutcome VerifySignedValue(
         OfdSignatureType declaredType,
@@ -707,19 +834,30 @@ public static class OfdDocumentSigning
         byte[] descriptionBytes,
         byte[] signedValueBytes,
         string checkMethod,
-        bool verifySeal)
+        bool verifySeal,
+        bool allowCompatVariants,
+        OfdDocumentSigningLimits l)
     {
         if (signedValueBytes.Length == 0)
             return new CryptoVerifyOutcome(declaredType == OfdSignatureType.Seal ? "SES" : "GBT35275", false, false, false, null, null, "SignedValue is empty.", Array.Empty<byte[]>());
 
         if (declaredType == OfdSignatureType.Sign)
         {
-            var res = SignedDataVerifier.Verify(descriptionBytes, signedValueBytes);
+            var maxOrig = (int)Math.Clamp(l.MaxPartBytes, 1, 64L * 1024 * 1024);
+            var maxSv = (int)Math.Clamp(l.MaxSignedValueBytes, 1, 64L * 1024 * 1024);
+            var verifyLimits = new SignedDataVerifyLimits(MaxOriginalBytes: maxOrig, MaxSignedValueBytes: maxSv, MaxCertificateBytes: maxSv, AllowCompatibilityVariants: allowCompatVariants);
+            var parseLimits = new SignedDataLimits(MaxInputBytes: maxSv, MaxContentBytes: maxSv, MaxEncryptedDigestBytes: maxSv)
+            {
+                AllowDetachedContent = allowCompatVariants,
+                AllowBer = allowCompatVariants
+            };
+            var res = SignedDataVerifier.Verify(descriptionBytes, signedValueBytes, verifyLimits);
             var digestOk = res.ContentMatchesDigest || res.ContentIsBase64Digest;
             var sigOk = res.Info.Result;
             var subject = res.Signers.FirstOrDefault(s => s.CertificateFound)?.CertificateSubject;
-            var env = SignedDataStructure.Parse(signedValueBytes);
-            return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit, env.SignedData.Certificates);
+            var env = SignedDataStructure.Parse(signedValueBytes, parseLimits);
+            var (signerCerts, intermediates) = PartitionSignedDataCerts(env.SignedData);
+            return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit, signerCerts, null, intermediates);
         }
 
         // Electronic Seal (SES v1 / v4 / v5)
@@ -784,13 +922,13 @@ public static class OfdDocumentSigning
         var propertyInfoMatches = propertyInfo == "/" + descriptionPart;
 
         var (signerPub, signerSubject) = ExtractSm2PublicKeyAndSubject(signerCertDer);
-        var sigValid = VerifyDerSm2Signature(signerPub, rawTbsSign, sigDer);
+        var sigValid = VerifyDerSm2Signature(signerPub, rawTbsSign, sigDer, allowCompatVariants);
 
         bool? sealSigValid = null;
         if (verifySeal)
         {
             var (sealPub, _) = ExtractSm2PublicKeyAndSubject(sealCertDer);
-            sealSigValid = VerifyDerSm2Signature(sealPub, rawSealInfo, sealSigDer);
+            sealSigValid = VerifyDerSm2Signature(sealPub, rawSealInfo, sealSigDer, allowCompatVariants);
         }
 
         var hit = !digestMatches ? "SES TBS_Sign dataHash mismatch with Signature.xml."
@@ -817,10 +955,15 @@ public static class OfdDocumentSigning
         return (pub, string.Join(",", rdns));
     }
 
-    private static bool VerifyDerSm2Signature(byte[] publicKey, byte[] message, byte[] derSig)
+    private static bool VerifyDerSm2Signature(byte[] publicKey, byte[] message, byte[] derSig, bool allowEmptyUserId = false)
     {
         if (!SignedDataVerifier.TryParseSignature(derSig, out var rawSig)) return false;
-        try { return Sm2Signature.Verify(publicKey, message, rawSig, Sm2Signature.DefaultUserId); }
+        try
+        {
+            if (Sm2Signature.Verify(publicKey, message, rawSig, Sm2Signature.DefaultUserId))
+                return true;
+            return allowEmptyUserId && Sm2Signature.Verify(publicKey, message, rawSig, ReadOnlySpan<byte>.Empty);
+        }
         catch (Exception e) when (e is ArgumentException or InvalidDataException) { return false; }
     }
 
@@ -871,7 +1014,10 @@ public static class OfdDocumentSigning
     private static byte[] ComputeDigest(byte[] data, string checkMethod) => checkMethod switch
     {
         "SM3" => Sm3ReferenceDigest.HashData(data),
+        "SHA1" or "SHA-1" => SHA1.HashData(data),
         "SHA256" or "SHA-256" => SHA256.HashData(data),
+        "SHA384" or "SHA-384" => SHA384.HashData(data),
+        "SHA512" or "SHA-512" => SHA512.HashData(data),
         _ => throw new NotSupportedException($"Unsupported CheckMethod: {checkMethod}.")
     };
 
@@ -962,13 +1108,43 @@ public sealed record OfdDigitalSignContainerOptions(
     bool EnableFileHashBase64 = false,
     byte[]? FixedK = null) : OfdSignContainerOptions;
 
+/// <summary>Signing protection policy mirroring Java <c>SignMode</c>.</summary>
+public enum OfdSignMode
+{
+    /// <summary>Protect all document parts including <c>OFD.xml</c> (excluding signature index/description/value).</summary>
+    WholeProtected = 0,
+    /// <summary>Allow subsequent chained signatures without invalidating prior references by omitting <c>OFD.xml</c>.</summary>
+    ContinueSign = 1
+}
+
 public sealed record OfdSesSignContainerOptions(
     byte[] SealDer,
     byte[] SignerPrivateKey,
     byte[] SignerCertificateDer,
     string? TimeInfo = null,
     byte[]? FixedK = null,
-    byte[]? TimeStamp = null) : OfdSignContainerOptions;
+    byte[]? TimeStamp = null) : OfdSignContainerOptions
+{
+    /// <summary>Optional RFC 3161 / GM/T 0033 TSA callback receiving DER <c>TimeStampReq</c> and returning DER <c>TimeStampResp</c>.</summary>
+    public Func<byte[], byte[]>? TimestampTokenProvider { get; init; }
+}
+
+/// <summary>Pluggable external signer container accepting pre-built DER <c>SignedValue.dat</c> bytes from an
+/// HSM, UKey, KMS, or remote signing service without exposing a raw private key to <see cref="OfdDocumentSigning"/>.</summary>
+public sealed record OfdExternalSignContainerOptions(
+    byte[] CertificateDer,
+    Func<byte[], byte[]> BuildSignedValue,
+    OfdSignatureType SignatureType = OfdSignatureType.Sign,
+    string ContainerKind = "EXTERNAL") : OfdSignContainerOptions;
+
+/// <summary>Pluggable external SM2 signer container that delegates signing of the attached SM3 digest
+/// (or its Base64 ASCII representation) to an HSM/UKey/remote callback returning either raw 64-byte
+/// <c>r||s</c> or DER <c>SEQUENCE { r, s }</c>, and wraps the result into a GB/T 35275 <c>SignedData</c> envelope.</summary>
+public sealed record OfdExternalSm2SignContainerOptions(
+    byte[] CertificateDer,
+    Func<byte[], byte[]> SignDigest,
+    bool EnableFileHashBase64 = false,
+    IReadOnlyList<byte[]>? ExtraCertificates = null) : OfdSignContainerOptions;
 
 public sealed record OfdDocumentSignOptions(
     OfdSignContainerOptions Container,
@@ -984,7 +1160,11 @@ public sealed record OfdDocumentSignOptions(
     string? ExplicitRelativeId = null,
     int DocumentIndex = 0,
     IReadOnlyList<OfdStampAnnotSpec>? StampAnnots = null,
-    Func<string, bool>? PartFilter = null);
+    Func<string, bool>? PartFilter = null)
+{
+    /// <summary>Signature protection mode (<see cref="OfdSignMode.WholeProtected"/> by default).</summary>
+    public OfdSignMode SignMode { get; init; } = OfdSignMode.WholeProtected;
+}
 
 public sealed record OfdDocumentSignResult(
     byte[] PackageBytes,
@@ -1002,7 +1182,8 @@ public sealed record OfdDocumentSignResult(
 public sealed record OfdDocumentValidateOptions(
     bool VerifySealSignature = true,
     bool RequireOfdXmlAndDocRootCoverage = true,
-    OfdTrustVerificationOptions? Trust = null);
+    OfdTrustVerificationOptions? Trust = null,
+    bool AllowCompatibilityVariants = false);
 
 public sealed record OfdSignatureValidationItem(
     string Id,

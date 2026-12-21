@@ -20,18 +20,21 @@ internal static class ArchiveCommands
     private static int RunNormalize(string[] args)
     {
         if (args.Length < 3)
-            throw new ArgumentException("normalize-archive <input.ofd> <output.ofd> [--prune-orphans] [--remove-permissions]");
+            throw new ArgumentException("normalize-archive <input.ofd> <output.ofd> [--strict] [--prune-orphans] [--remove-permissions]");
+        var strict = false;
         var prune = false;
         var removePermissions = false;
         for (var i = 3; i < args.Length; i++)
         {
-            if (args[i] == "--prune-orphans") prune = true;
+            if (args[i] == "--strict") strict = true;
+            else if (args[i] == "--prune-orphans") prune = true;
             else if (args[i] == "--remove-permissions") removePermissions = true;
             else throw new ArgumentException($"Unknown normalize-archive flag: {args[i]}");
         }
-        var res = OfdArchiveNormalizer.NormalizeFile(
-            args[1], args[2],
-            new ArchiveNormalizationOptions(EnsureDocTypeOfdA: true, PruneOrphans: prune, RemovePermissions: removePermissions));
+        var opts = strict
+            ? ArchiveNormalizationOptions.OfdAStrict
+            : new ArchiveNormalizationOptions(EnsureDocTypeOfdA: true, PruneOrphans: prune, RemovePermissions: removePermissions);
+        var res = OfdArchiveNormalizer.NormalizeFile(args[1], args[2], opts);
         Console.WriteLine(JsonSerializer.Serialize(new
         {
             output = args[2],

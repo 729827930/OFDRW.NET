@@ -86,37 +86,77 @@ internal static class SignatureStampOverlay
 
     private static (int Width, int Height, byte[] Rgba) DecodePicture(byte[] data, ref long totalPixels, Action<long>? charge)
     {
-        var format = EncodedImageFormat.Detect(data);
         int w, h;
         byte[] rgba;
-        switch (format)
+        if (LooksLikeOfdZip(data))
         {
-            case "PNG":
-                var png = PngImage.Decode(data);
-                (w, h, rgba) = (png.Width, png.Height, png.Rgba);
-                break;
-            case "JPEG":
-                var jpg = JpegDecoder.Decode(data);
-                charge?.Invoke(jpg.WorkUnits);
-                (w, h, rgba) = (jpg.Width, jpg.Height, jpg.Rgba);
-                break;
-            case "BMP":
-                var bmp = BmpDecoder.Decode(data);
-                charge?.Invoke(bmp.WorkUnits);
-                (w, h, rgba) = (bmp.Width, bmp.Height, bmp.Rgba);
-                break;
-            case "GIF":
-                var gif = GifDecoder.Decode(data);
-                charge?.Invoke(gif.WorkUnits);
-                (w, h, rgba) = (gif.Width, gif.Height, gif.Rgba);
-                break;
-            default:
-                throw new NotSupportedException($"Unsupported SESeal image format '{format}'; PNG/JPEG/BMP/GIF supported.");
+            (w, h, rgba) = RenderOfdSeal(data);
+        }
+        else if (LooksLikeSvg(data))
+        {
+            (w, h, rgba) = SvgSealRasterizer.Rasterize(data);
+        }
+        else
+        {
+            var format = EncodedImageFormat.Detect(data);
+            switch (format)
+            {
+                case "PNG":
+                    var png = PngImage.Decode(data);
+                    (w, h, rgba) = (png.Width, png.Height, png.Rgba);
+                    break;
+                case "JPEG":
+                    var jpg = JpegDecoder.Decode(data);
+                    charge?.Invoke(jpg.WorkUnits);
+                    (w, h, rgba) = (jpg.Width, jpg.Height, jpg.Rgba);
+                    break;
+                case "BMP":
+                    var bmp = BmpDecoder.Decode(data);
+                    charge?.Invoke(bmp.WorkUnits);
+                    (w, h, rgba) = (bmp.Width, bmp.Height, bmp.Rgba);
+                    break;
+                case "GIF":
+                    var gif = GifDecoder.Decode(data);
+                    charge?.Invoke(gif.WorkUnits);
+                    (w, h, rgba) = (gif.Width, gif.Height, gif.Rgba);
+                    break;
+                default:
+                    throw new NotSupportedException($"Unsupported SESeal image format '{format}'; PNG/JPEG/BMP/GIF/SVG/OFD supported.");
+            }
         }
 
         if (w <= 0 || h <= 0 || (long)w * h > MaxDecodedPixelsTotal - totalPixels)
             throw new InvalidDataException("Decoded SESeal picture pixel budget exceeded.");
         totalPixels += (long)w * h;
+        return (w, h, rgba);
+    }
+
+    private static bool LooksLikeOfdZip(byte[] data)
+        => data.Length >= 4 && data[0] == (byte)'P' && data[1] == (byte)'K' && data[2] == 3 && data[3] == 4;
+
+    private static bool LooksLikeSvg(byte[] data)
+    {
+        var head = Encoding.UTF8.GetString(data, 0, Math.Min(data.Length, 512));
+        return head.Contains("<svg", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static (int Width, int Height, byte[] Rgba) RenderOfdSeal(byte[] ofdBytes)
+    {
+        using var sealReader = OfdReader.Open(new MemoryStream(ofdBytes, writable: false));
+        var box = sealReader.GetPageBox(1);
+        var ppm = Math.Clamp(512.0 / Math.Max(box.Width, box.Height), 1.0, 8.0);
+        var (w, h) = Ofdrw.Graphics.PageRasterizer.SizeAtPixelsPerMillimeter(box, ppm);
+        var rgb = Ofdrw.Graphics.PageRasterizer.RenderAtPixelsPerMillimeter(sealReader, 1, ppm);
+        var rgba = new byte[w * h * 4];
+        for (var i = 0; i < w * h; i++)
+        {
+            byte r = rgb[i * 3], g = rgb[i * 3 + 1], b = rgb[i * 3 + 2];
+            rgba[i * 4] = r;
+            rgba[i * 4 + 1] = g;
+            rgba[i * 4 + 2] = b;
+            // Make pure white seal background transparent so underlying invoice/contract text remains visible.
+            rgba[i * 4 + 3] = (r >= 250 && g >= 250 && b >= 250) ? (byte)0 : (byte)255;
+        }
         return (w, h, rgba);
     }
 

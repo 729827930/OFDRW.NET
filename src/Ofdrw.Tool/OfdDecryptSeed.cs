@@ -40,6 +40,14 @@ public static class OfdDecryptSeed
     /// Refuses malformed XML, foreign namespaces, unknown fields/attributes, non-canonical Base64, missing
     /// required fields, case-inconsistent UserCert/IV and any budget violation.</summary>
     public static DecryptSeedRecord Parse(byte[] xml, DecryptSeedLimits? limits = null)
+        => ParseCore(xml, limits, inferMissingCaseId: false);
+
+    /// <summary>Compatibility parser for Java <c>ofdrw-crypto</c> packages that omit <c>EncryptCaseId</c>,
+    /// inferring <c>1.1.2</c> when any <c>UserInfo</c> includes <c>UserCert</c> and <c>1.1.1</c> otherwise.</summary>
+    internal static DecryptSeedRecord ParseCompat(byte[] xml, DecryptSeedLimits? limits = null, bool allowMixed = false)
+        => ParseCore(xml, limits, inferMissingCaseId: true, allowMixed: allowMixed);
+
+    private static DecryptSeedRecord ParseCore(byte[] xml, DecryptSeedLimits? limits, bool inferMissingCaseId, bool allowMixed = false)
     {
         var l = Resolve(limits);
         ArgumentNullException.ThrowIfNull(xml);
@@ -49,7 +57,14 @@ public static class OfdDecryptSeed
         Bounds(root, 4 * l.MaxUserInfos + l.MaxParameters + 8);
         Shape(root, "DecyptSeed", "ID EncryptCaseId", "UserInfo ExtendParams");
         var id = root.RequireAttribute("ID");
-        var caseId = root.RequireAttribute("EncryptCaseId");
+        var caseId = (string?)root.Attribute("EncryptCaseId");
+        if (caseId is null)
+        {
+            if (!inferMissingCaseId) throw new InvalidDataException("Missing required attribute 'EncryptCaseId'.");
+            var anyCert = root.Elements(OfdXml.Namespace + "UserInfo")
+                .Any(u => One(u, "UserCert", false) is not null);
+            caseId = anyCert ? CertCaseId : PasswordCaseId;
+        }
         ValidateIdCase(id, caseId, l);
 
         var users = new List<DecryptSeedUserInfo>();
@@ -74,7 +89,7 @@ public static class OfdDecryptSeed
                 Shape(certElement, "UserCert", "", "", true);
                 userCert = DecodeBase64(certElement, "UserCert", 1, l.MaxCertificateBytes);
             }
-            ValidateUserInfo(userName, userType, userCert, encryptedWk, iv, caseId, l);
+            ValidateUserInfo(userName, userType, userCert, encryptedWk, iv, caseId, l, allowMixed);
             users.Add(new DecryptSeedUserInfo(userName, userType, userCert, encryptedWk, iv));
         }
         if (users.Count == 0) throw new InvalidDataException("OFD decryptseed requires at least one UserInfo.");
@@ -98,9 +113,15 @@ public static class OfdDecryptSeed
     /// <summary>Serialize a validated <see cref="DecryptSeedRecord"/> to canonical decryptseed.dat XML bytes
     /// (compact UTF-8 no BOM, xmlns:ofd). The output re-parses to an equal record and is byte-stable.</summary>
     public static byte[] ToXml(DecryptSeedRecord record, DecryptSeedLimits? limits = null)
+        => ToXmlCore(record, limits, allowMixed: false);
+
+    internal static byte[] ToXmlCompat(DecryptSeedRecord record, DecryptSeedLimits? limits = null, bool allowMixed = false)
+        => ToXmlCore(record, limits, allowMixed: allowMixed);
+
+    private static byte[] ToXmlCore(DecryptSeedRecord record, DecryptSeedLimits? limits, bool allowMixed)
     {
         var l = Resolve(limits);
-        ValidateRecord(record, l);
+        ValidateRecord(record, l, allowMixed);
         var root = OfdXml.Element("DecyptSeed", new XAttribute("ID", record.Id), new XAttribute("EncryptCaseId", record.EncryptCaseId));
         foreach (var user in record.UserInfos)
         {
@@ -181,12 +202,18 @@ public static class OfdDecryptSeed
         if (caseId is not (PasswordCaseId or CertCaseId)) throw new NotSupportedException("OFD decryptseed EncryptCaseId must be 1.1.1 (password) or 1.1.2 (certificate).");
     }
 
-    private static void ValidateUserInfo(string? userName, string? userType, byte[]? userCert, byte[] encryptedWk, byte[]? iv, string caseId, DecryptSeedLimits l)
+    private static void ValidateUserInfo(string? userName, string? userType, byte[]? userCert, byte[] encryptedWk, byte[]? iv, string caseId, DecryptSeedLimits l, bool allowMixed = false)
     {
         if (userName != null && (userName.Length == 0 || userName.Length > l.MaxTextChars)) throw new InvalidDataException("OFD decryptseed UserName must be 1..MaxTextChars characters when present.");
         if (userType != null && userType is not ("Owner" or "User")) throw new NotSupportedException("OFD decryptseed UserType must be Owner or User when present.");
         if (encryptedWk is null || encryptedWk.Length == 0 || encryptedWk.Length > l.MaxEncryptedWkBytes) throw new InvalidDataException("OFD decryptseed EncryptedWK must be 1..MaxEncryptedWkBytes bytes.");
         if (iv != null && iv.Length != OfdFekProtection.IvSize) throw new InvalidDataException("OFD decryptseed IVValue must be exactly 16 bytes when present.");
+        if (allowMixed)
+        {
+            if (userCert != null && userCert.Length > l.MaxCertificateBytes)
+                throw new InvalidDataException("OFD decryptseed UserCert budget exceeded.");
+            return;
+        }
         if (caseId == CertCaseId)
         {
             if (userCert is null || userCert.Length == 0) throw new InvalidDataException("OFD decryptseed certificate case 1.1.2 requires a non-empty UserCert.");
@@ -204,7 +231,7 @@ public static class OfdDecryptSeed
         if (value != null && value.Length > l.MaxTextChars) throw new InvalidDataException("OFD decryptseed Parameter Value budget exceeded.");
     }
 
-    private static void ValidateRecord(DecryptSeedRecord record, DecryptSeedLimits l)
+    private static void ValidateRecord(DecryptSeedRecord record, DecryptSeedLimits l, bool allowMixed = false)
     {
         ArgumentNullException.ThrowIfNull(record);
         ValidateIdCase(record.Id, record.EncryptCaseId, l);
@@ -213,7 +240,7 @@ public static class OfdDecryptSeed
         foreach (var user in record.UserInfos)
         {
             if (user is null) throw new ArgumentException("OFD decryptseed UserInfo must not be null.", nameof(record));
-            ValidateUserInfo(user.UserName, user.UserType, user.UserCert, user.EncryptedWk, user.Iv, record.EncryptCaseId, l);
+            ValidateUserInfo(user.UserName, user.UserType, user.UserCert, user.EncryptedWk, user.Iv, record.EncryptCaseId, l, allowMixed);
         }
         if (record.ExtendParams is null) throw new ArgumentException("OFD decryptseed ExtendParams must not be null (may be empty).", nameof(record));
         if (record.ExtendParams.Count > l.MaxParameters) throw new InvalidDataException("OFD decryptseed Parameter count exceeded.");

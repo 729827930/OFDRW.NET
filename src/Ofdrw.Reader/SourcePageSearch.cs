@@ -38,9 +38,14 @@ public sealed partial class OfdReader
     public SourcePageSearchResult FindSourceTextOnPages(string keyword,IReadOnlyList<int>? pageNumbers=null,
         int documentIndex=0,bool includeTemplatesAndComposites=false,SourcePageSearchLimits? limits=null,
         SourceTextSearchLimits? searchLimits=null,TextRegionLimits? regionLimits=null)
+        =>FindSourceTextOnPagesInternal(keyword,pageNumbers,documentIndex,includeTemplatesAndComposites,limits,searchLimits,regionLimits,chargeQuery:true);
+
+    internal SourcePageSearchResult FindSourceTextOnPagesInternal(string keyword,IReadOnlyList<int>? pageNumbers=null,
+        int documentIndex=0,bool includeTemplatesAndComposites=false,SourcePageSearchLimits? limits=null,
+        SourceTextSearchLimits? searchLimits=null,TextRegionLimits? regionLimits=null,bool chargeQuery=true)
     {
         EnsureOpen();var(l,selection)=PageSearchInput(keyword,pageNumbers,documentIndex,limits);
-        if(pageSearchQueries>=64)throw new InvalidDataException("Reader source page search query budget exceeded.");pageSearchQueries++;
+        if(chargeQuery){if(pageSearchQueries>=64)throw new InvalidDataException("Reader source page search query budget exceeded.");pageSearchQueries++;}
         long work=0,reserved=0;var matches=0;
         void Charge(long n)
         {if(n<0||n>l.MaxCoordinationWork-work||n>4000000-pageSearchWork)throw new InvalidDataException("Source page search coordination work exceeded.");work+=n;pageSearchWork+=n;}
