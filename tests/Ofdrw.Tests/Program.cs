@@ -220,6 +220,7 @@ tests=tests.Concat(PdfDeepEngineTests.Cases).ToArray();
 tests=tests.Concat(Tier2CryptoSignInteropTests.Cases).ToArray();
 tests=tests.Concat(Tier3And4FeaturesTests.Cases).ToArray();
 tests=tests.Concat(Tier5ArchiveNormalizerTests.Cases).ToArray();
+tests=tests.Concat(CryptoHardeningTests.Cases).ToArray();
 tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();

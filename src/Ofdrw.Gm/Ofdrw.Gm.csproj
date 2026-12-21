@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ofdrw.Crypto" />
+    <InternalsVisibleTo Include="Ofdrw.Sign" />
+    <InternalsVisibleTo Include="Ofdrw.Tool" />
+    <InternalsVisibleTo Include="Ofdrw.Tests" />
+  </ItemGroup>
+</Project>

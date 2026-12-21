@@ -2,5 +2,9 @@
   <ItemGroup>
     <ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" />
     <ProjectReference Include="../Ofdrw.Writer/Ofdrw.Writer.csproj" />
+    <ProjectReference Include="../Ofdrw.Gm/Ofdrw.Gm.csproj" />
+    <ProjectReference Include="../Ofdrw.Crypto/Ofdrw.Crypto.csproj" />
+    <ProjectReference Include="../Ofdrw.Sign/Ofdrw.Sign.csproj" />
+    <ProjectReference Include="../Ofdrw.Archive/Ofdrw.Archive.csproj" />
   </ItemGroup>
 </Project>

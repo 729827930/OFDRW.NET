@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Numerics;
+using System.Security.Cryptography;
 
 namespace Ofdrw.Tool;
 
@@ -33,7 +34,7 @@ public static class Sm2Signature
     public static byte[] DerivePublicKey(ReadOnlySpan<byte> privateKey)
     {
         var d = Sm2Curve.ParsePrivateScalar(privateKey);
-        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.Mul(d, Sm2Curve.G));
+        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.MulConstantTime(d, Sm2Curve.G));
         var pub = new byte[PublicKeySize];
         pub[0] = 0x04;
         Sm2Curve.Write32(x, pub.AsSpan(1, FieldSize));
@@ -55,7 +56,7 @@ public static class Sm2Signature
         var d = Sm2Curve.ParsePrivateScalar(privateKey);
         ValidateUserId(userId);
         ValidateMessage(message, limits);
-        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.Mul(d, Sm2Curve.G));
+        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.MulConstantTime(d, Sm2Curve.G));
         var e = HashToScalar(ComputeZA(x, y, userId), message);
         while (true)
         {
@@ -72,7 +73,7 @@ public static class Sm2Signature
         ValidateUserId(userId);
         ValidateMessage(message, limits);
         var kk = Sm2Curve.ParseNonce(k);
-        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.Mul(d, Sm2Curve.G));
+        var (x, y) = Sm2Curve.ToAffine(Sm2Curve.MulConstantTime(d, Sm2Curve.G));
         var e = HashToScalar(ComputeZA(x, y, userId), message);
         if (!TrySign(d, e, kk, out var r, out var s))
             throw new InvalidDataException("SM2 fixed k yields a degenerate signature (r=0, r+k=n or s=0); choose another k.");
@@ -102,7 +103,7 @@ public static class Sm2Signature
     private static bool TrySign(BigInteger d, BigInteger e, BigInteger k, out BigInteger r, out BigInteger s)
     {
         r = s = BigInteger.Zero;
-        var (x1, _) = Sm2Curve.ToAffine(Sm2Curve.Mul(k, Sm2Curve.G));
+        var (x1, _) = Sm2Curve.ToAffine(Sm2Curve.MulConstantTime(k, Sm2Curve.G));
         var rr = Sm2Curve.Mod(e + x1, Sm2Curve.N);
         if (rr.IsZero || Sm2Curve.Mod(rr + k, Sm2Curve.N).IsZero) return false;
         var ss = Sm2Curve.Mod(BigInteger.ModPow(1 + d, Sm2Curve.N - 2, Sm2Curve.N) * (k - rr * d), Sm2Curve.N);
@@ -129,9 +130,16 @@ public static class Sm2Signature
     private static BigInteger HashToScalar(byte[] za, ReadOnlySpan<byte> message)
     {
         var data = new byte[za.Length + message.Length];
-        za.CopyTo(data, 0);
-        message.CopyTo(data.AsSpan(za.Length));
-        return new BigInteger(Sm3ReferenceDigest.HashData(data), isUnsigned: true, isBigEndian: true);
+        try
+        {
+            za.CopyTo(data, 0);
+            message.CopyTo(data.AsSpan(za.Length));
+            return new BigInteger(Sm3ReferenceDigest.HashData(data), isUnsigned: true, isBigEndian: true);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(data);
+        }
     }
 
     private static void ValidateUserId(ReadOnlySpan<byte> userId)

@@ -1,5 +1,7 @@
 using System.Buffers.Binary;
 using System.Numerics;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 
 namespace Ofdrw.Tool;
 
@@ -39,8 +41,15 @@ public static class Sm4BlockCipher
     {
         ValidateBlock(key, input, output);
         Span<uint> roundKeys = stackalloc uint[32];
-        ExpandKey(key, roundKeys);
-        CryptBlock(roundKeys, input, output);
+        try
+        {
+            ExpandKey(key, roundKeys);
+            CryptBlock(roundKeys, input, output);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(roundKeys));
+        }
     }
 
     /// <summary>Decrypt one raw 16-byte block (no padding); identical transform with reversed round keys.</summary>
@@ -48,9 +57,16 @@ public static class Sm4BlockCipher
     {
         ValidateBlock(key, input, output);
         Span<uint> roundKeys = stackalloc uint[32];
-        ExpandKey(key, roundKeys);
-        roundKeys.Reverse();
-        CryptBlock(roundKeys, input, output);
+        try
+        {
+            ExpandKey(key, roundKeys);
+            roundKeys.Reverse();
+            CryptBlock(roundKeys, input, output);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(roundKeys));
+        }
     }
 
     /// <summary>SM4-CBC encrypt with PKCS#7 padding (the upstream ofdrw-crypto content mode). Caller-supplied key/IV.</summary>
@@ -61,21 +77,31 @@ public static class Sm4BlockCipher
         if (plaintext.Length > max) throw new InvalidDataException("SM4 CBC input budget exceeded.");
         var pad = BlockSize - plaintext.Length % BlockSize;
         var padded = new byte[plaintext.Length + pad];
-        plaintext.CopyTo(padded);
-        for (var i = plaintext.Length; i < padded.Length; i++) padded[i] = (byte)pad;
         Span<uint> roundKeys = stackalloc uint[32];
-        ExpandKey(key, roundKeys);
-        var output = new byte[padded.Length];
         Span<byte> chain = stackalloc byte[BlockSize];
-        iv.CopyTo(chain);
         Span<byte> block = stackalloc byte[BlockSize];
-        for (var off = 0; off < padded.Length; off += BlockSize)
+        try
         {
-            for (var j = 0; j < BlockSize; j++) block[j] = (byte)(padded[off + j] ^ chain[j]);
-            CryptBlock(roundKeys, block, output.AsSpan(off, BlockSize));
-            output.AsSpan(off, BlockSize).CopyTo(chain);
+            plaintext.CopyTo(padded);
+            for (var i = plaintext.Length; i < padded.Length; i++) padded[i] = (byte)pad;
+            ExpandKey(key, roundKeys);
+            var output = new byte[padded.Length];
+            iv.CopyTo(chain);
+            for (var off = 0; off < padded.Length; off += BlockSize)
+            {
+                for (var j = 0; j < BlockSize; j++) block[j] = (byte)(padded[off + j] ^ chain[j]);
+                CryptBlock(roundKeys, block, output.AsSpan(off, BlockSize));
+                output.AsSpan(off, BlockSize).CopyTo(chain);
+            }
+            return output;
         }
-        return output;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(padded);
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(roundKeys));
+            CryptographicOperations.ZeroMemory(chain);
+            CryptographicOperations.ZeroMemory(block);
+        }
     }
 
     /// <summary>SM4-CBC decrypt, strictly validating and stripping PKCS#7 padding. Caller-supplied key/IV.</summary>
@@ -86,23 +112,40 @@ public static class Sm4BlockCipher
         if (ciphertext.Length > max) throw new InvalidDataException("SM4 CBC input budget exceeded.");
         if (ciphertext.Length == 0 || ciphertext.Length % BlockSize != 0) throw new InvalidDataException("SM4 CBC ciphertext must be a non-empty multiple of 16 bytes.");
         Span<uint> roundKeys = stackalloc uint[32];
-        ExpandKey(key, roundKeys);
-        roundKeys.Reverse();
         var plain = new byte[ciphertext.Length];
         Span<byte> chain = stackalloc byte[BlockSize];
-        iv.CopyTo(chain);
         Span<byte> decoded = stackalloc byte[BlockSize];
-        for (var off = 0; off < ciphertext.Length; off += BlockSize)
+        try
         {
-            CryptBlock(roundKeys, ciphertext.Slice(off, BlockSize), decoded);
-            for (var j = 0; j < BlockSize; j++) plain[off + j] = (byte)(decoded[j] ^ chain[j]);
-            ciphertext.Slice(off, BlockSize).CopyTo(chain);
+            ExpandKey(key, roundKeys);
+            roundKeys.Reverse();
+            iv.CopyTo(chain);
+            for (var off = 0; off < ciphertext.Length; off += BlockSize)
+            {
+                CryptBlock(roundKeys, ciphertext.Slice(off, BlockSize), decoded);
+                for (var j = 0; j < BlockSize; j++) plain[off + j] = (byte)(decoded[j] ^ chain[j]);
+                ciphertext.Slice(off, BlockSize).CopyTo(chain);
+            }
+            // Constant-time PKCS#7 padding check over the full 16-byte final block.
+            int pad = plain[^1];
+            int bad = ((pad - 1) >> 31) | ((BlockSize - pad) >> 31);
+            int padStart = BlockSize - (pad & 0x1F);
+            int blockOff = plain.Length - BlockSize;
+            for (var i = 0; i < BlockSize; i++)
+            {
+                int inPadMask = ~((i - padStart) >> 31);
+                bad |= (plain[blockOff + i] ^ pad) & inPadMask;
+            }
+            if (bad != 0) throw new InvalidDataException("SM4 CBC PKCS#7 padding is invalid.");
+            return plain[..(plain.Length - pad)];
         }
-        var pad = plain[^1];
-        if (pad is < 1 or > BlockSize) throw new InvalidDataException("SM4 CBC PKCS#7 padding is invalid.");
-        for (var i = plain.Length - pad; i < plain.Length; i++)
-            if (plain[i] != pad) throw new InvalidDataException("SM4 CBC PKCS#7 padding is invalid.");
-        return plain[..(plain.Length - pad)];
+        finally
+        {
+            CryptographicOperations.ZeroMemory(plain);
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(roundKeys));
+            CryptographicOperations.ZeroMemory(chain);
+            CryptographicOperations.ZeroMemory(decoded);
+        }
     }
 
     private static long ResolveLimit(Sm4Limits? limits)
@@ -128,31 +171,45 @@ public static class Sm4BlockCipher
     private static void ExpandKey(ReadOnlySpan<byte> key, Span<uint> roundKeys)
     {
         Span<uint> k = stackalloc uint[36];
-        for (var i = 0; i < 4; i++) k[i] = BinaryPrimitives.ReadUInt32BigEndian(key.Slice(i * 4, 4)) ^ Fk[i];
-        for (var i = 0; i < 32; i++)
+        try
         {
-            var b = Tau(k[i + 1] ^ k[i + 2] ^ k[i + 3] ^ Ck(i));
-            k[i + 4] = k[i] ^ (b ^ BitOperations.RotateLeft(b, 13) ^ BitOperations.RotateLeft(b, 23));
-            roundKeys[i] = k[i + 4];
+            for (var i = 0; i < 4; i++) k[i] = BinaryPrimitives.ReadUInt32BigEndian(key.Slice(i * 4, 4)) ^ Fk[i];
+            for (var i = 0; i < 32; i++)
+            {
+                var b = Tau(k[i + 1] ^ k[i + 2] ^ k[i + 3] ^ Ck(i));
+                k[i + 4] = k[i] ^ (b ^ BitOperations.RotateLeft(b, 13) ^ BitOperations.RotateLeft(b, 23));
+                roundKeys[i] = k[i + 4];
+            }
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(k));
         }
     }
 
     private static void CryptBlock(ReadOnlySpan<uint> roundKeys, ReadOnlySpan<byte> input, Span<byte> output)
     {
         Span<uint> x = stackalloc uint[36];
-        for (var i = 0; i < 4; i++) x[i] = BinaryPrimitives.ReadUInt32BigEndian(input.Slice(i * 4, 4));
-        unchecked
+        try
         {
-            for (var i = 0; i < 32; i++)
+            for (var i = 0; i < 4; i++) x[i] = BinaryPrimitives.ReadUInt32BigEndian(input.Slice(i * 4, 4));
+            unchecked
             {
-                var b = Tau(x[i + 1] ^ x[i + 2] ^ x[i + 3] ^ roundKeys[i]);
-                x[i + 4] = x[i] ^ (b ^ BitOperations.RotateLeft(b, 2) ^ BitOperations.RotateLeft(b, 10) ^ BitOperations.RotateLeft(b, 18) ^ BitOperations.RotateLeft(b, 24));
+                for (var i = 0; i < 32; i++)
+                {
+                    var b = Tau(x[i + 1] ^ x[i + 2] ^ x[i + 3] ^ roundKeys[i]);
+                    x[i + 4] = x[i] ^ (b ^ BitOperations.RotateLeft(b, 2) ^ BitOperations.RotateLeft(b, 10) ^ BitOperations.RotateLeft(b, 18) ^ BitOperations.RotateLeft(b, 24));
+                }
             }
+            BinaryPrimitives.WriteUInt32BigEndian(output[..4], x[35]);
+            BinaryPrimitives.WriteUInt32BigEndian(output.Slice(4, 4), x[34]);
+            BinaryPrimitives.WriteUInt32BigEndian(output.Slice(8, 4), x[33]);
+            BinaryPrimitives.WriteUInt32BigEndian(output.Slice(12, 4), x[32]);
         }
-        BinaryPrimitives.WriteUInt32BigEndian(output[..4], x[35]);
-        BinaryPrimitives.WriteUInt32BigEndian(output.Slice(4, 4), x[34]);
-        BinaryPrimitives.WriteUInt32BigEndian(output.Slice(8, 4), x[33]);
-        BinaryPrimitives.WriteUInt32BigEndian(output.Slice(12, 4), x[32]);
+        finally
+        {
+            CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(x));
+        }
     }
 
     private static uint Tau(uint a)

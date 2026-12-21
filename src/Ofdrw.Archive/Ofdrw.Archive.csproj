@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Core/Ofdrw.Core.csproj" />
+    <ProjectReference Include="../Ofdrw.Font/Ofdrw.Font.csproj" />
+    <ProjectReference Include="../Ofdrw.Imaging/Ofdrw.Imaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Packaging/Ofdrw.Packaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" />
+    <ProjectReference Include="../Ofdrw.Writer/Ofdrw.Writer.csproj" />
+  </ItemGroup>
+</Project>

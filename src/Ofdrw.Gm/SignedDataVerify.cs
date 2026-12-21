@@ -117,8 +117,8 @@ public static class SignedDataVerifier
         var attachedHex = Hex(attached);
 
         var isTstInfo = body.ContentInfo.ContentType == SignedDataStructure.TstInfoContentType;
-        var rawMatch = !isDetached && attached.AsSpan().SequenceEqual(digestAct);
-        var base64Match = !isDetached && !rawMatch && TryDecodeBase64(attached, out var decoded) && decoded.AsSpan().SequenceEqual(digestAct);
+        var rawMatch = !isDetached && CryptographicOperations.FixedTimeEquals(attached, digestAct);
+        var base64Match = !isDetached && !rawMatch && TryDecodeBase64(attached, out var decoded) && CryptographicOperations.FixedTimeEquals(decoded, digestAct);
         var contentOk = isDetached || isTstInfo || rawMatch || base64Match;
         if (!contentOk)
             return new SignedDataVerifyResult(VerifyInfo.Err("待签名原文不符"), envelope.ContentType, envelope.IsGmOid,
@@ -185,8 +185,8 @@ public static class SignedDataVerifier
                     continue;
                 }
                 var expectedMd = ComputeHash(signer.DigestAlgorithm.Algorithm, isDetached ? tbsContent : attached);
-                var mdMatch = mdNode.Content.SequenceEqual(expectedMd)
-                    || (!isDetached && mdNode.Content.SequenceEqual(ComputeHash(signer.DigestAlgorithm.Algorithm, tbsContent)));
+                var mdMatch = CryptographicOperations.FixedTimeEquals(mdNode.Content, expectedMd)
+                    || (!isDetached && CryptographicOperations.FixedTimeEquals(mdNode.Content, ComputeHash(signer.DigestAlgorithm.Algorithm, tbsContent)));
                 if (!mdMatch)
                 {
                     signerResults.Add(new SignedDataSignerVerifyResult(i, issuerDn, serialHex, true, Dn(found.Value.Cert.Tbs.Subject), false, "待签名原文不符"));

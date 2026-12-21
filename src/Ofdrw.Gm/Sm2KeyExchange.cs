@@ -72,7 +72,7 @@ public static class Sm2KeyExchange
         var pPeerJac = new Sm2Curve.Jac(pPeerX, pPeerY, BigInteger.One);
         var rPeerJac = new Sm2Curve.Jac(rPeerX, rPeerY, BigInteger.One);
         var combined = Sm2Curve.Add(pPeerJac, Sm2Curve.Mul(xBarPeer, rPeerJac));
-        var uJac = Sm2Curve.Mul(tOwn, combined);
+        var uJac = Sm2Curve.MulConstantTime(tOwn, combined);
         if (uJac.IsInfinity)
             throw new InvalidOperationException("Key exchange point U is at infinity.");
         var (ux, uy) = Sm2Curve.ToAffine(uJac);
@@ -102,31 +102,46 @@ public static class Sm2KeyExchange
             rBxy = rOwnPub.AsSpan(1, 2 * FieldSize);
         }
 
-        // K = KDF(xU || yU || ZA || ZB, klen)
         var kdfInput = new byte[2 * FieldSize + HashSize + HashSize];
-        uBytes.AsSpan(1, 2 * FieldSize).CopyTo(kdfInput);
-        za.CopyTo(kdfInput.AsSpan(2 * FieldSize));
-        zb.CopyTo(kdfInput.AsSpan(2 * FieldSize + HashSize));
-        var key = KdfSm3(kdfInput, keyBytes);
-
-        // inner = SM3(xU || ZA || ZB || x1 || y1 || x2 || y2)
         var innerInput = new byte[FieldSize + HashSize + HashSize + 4 * FieldSize];
-        uBytes.AsSpan(1, FieldSize).CopyTo(innerInput);
-        za.CopyTo(innerInput.AsSpan(FieldSize));
-        zb.CopyTo(innerInput.AsSpan(FieldSize + HashSize));
-        rAxy.CopyTo(innerInput.AsSpan(FieldSize + 2 * HashSize));
-        rBxy.CopyTo(innerInput.AsSpan(FieldSize + 2 * HashSize + 2 * FieldSize));
-        var inner = Sm3ReferenceDigest.HashData(innerInput);
-
-        // S1 / SB = SM3(0x02 || yU || inner), S2 / SA = SM3(0x03 || yU || inner)
         var tagInput = new byte[1 + FieldSize + HashSize];
-        uBytes.AsSpan(1 + FieldSize, FieldSize).CopyTo(tagInput.AsSpan(1));
-        inner.CopyTo(tagInput.AsSpan(1 + FieldSize));
+        byte[] key, s1OrSb, s2OrSa;
+        try
+        {
+            uBytes.AsSpan(1, 2 * FieldSize).CopyTo(kdfInput);
+            za.CopyTo(kdfInput.AsSpan(2 * FieldSize));
+            zb.CopyTo(kdfInput.AsSpan(2 * FieldSize + HashSize));
+            key = KdfSm3(kdfInput, keyBytes);
 
-        tagInput[0] = 0x02;
-        var s1OrSb = Sm3ReferenceDigest.HashData(tagInput);
-        tagInput[0] = 0x03;
-        var s2OrSa = Sm3ReferenceDigest.HashData(tagInput);
+            // inner = SM3(xU || ZA || ZB || x1 || y1 || x2 || y2)
+            uBytes.AsSpan(1, FieldSize).CopyTo(innerInput);
+            za.CopyTo(innerInput.AsSpan(FieldSize));
+            zb.CopyTo(innerInput.AsSpan(FieldSize + HashSize));
+            rAxy.CopyTo(innerInput.AsSpan(FieldSize + 2 * HashSize));
+            rBxy.CopyTo(innerInput.AsSpan(FieldSize + 2 * HashSize + 2 * FieldSize));
+            var inner = Sm3ReferenceDigest.HashData(innerInput);
+            try
+            {
+                // S1 / SB = SM3(0x02 || yU || inner), S2 / SA = SM3(0x03 || yU || inner)
+                uBytes.AsSpan(1 + FieldSize, FieldSize).CopyTo(tagInput.AsSpan(1));
+                inner.CopyTo(tagInput.AsSpan(1 + FieldSize));
+
+                tagInput[0] = 0x02;
+                s1OrSb = Sm3ReferenceDigest.HashData(tagInput);
+                tagInput[0] = 0x03;
+                s2OrSa = Sm3ReferenceDigest.HashData(tagInput);
+            }
+            finally
+            {
+                CryptographicOperations.ZeroMemory(inner);
+            }
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(kdfInput);
+            CryptographicOperations.ZeroMemory(innerInput);
+            CryptographicOperations.ZeroMemory(tagInput);
+        }
 
         return new Sm2KeyExchangeResult(key, uBytes, za, zb, s1OrSb, s2OrSa);
     }
@@ -142,38 +157,69 @@ public static class Sm2KeyExchange
             throw new ArgumentOutOfRangeException(nameof(keyBytes), $"Key length must be 1..{l.MaxKeyBytes} bytes.");
         var output = new byte[keyBytes];
         var buf = new byte[z.Length + 4];
-        z.CopyTo(buf);
-        uint counter = 1;
-        var offset = 0;
-        while (offset < keyBytes)
+        try
         {
-            BinaryPrimitives.WriteUInt32BigEndian(buf.AsSpan(z.Length, 4), counter++);
-            var block = Sm3ReferenceDigest.HashData(buf);
-            var take = Math.Min(HashSize, keyBytes - offset);
-            block.AsSpan(0, take).CopyTo(output.AsSpan(offset));
-            offset += take;
+            z.CopyTo(buf);
+            uint counter = 1;
+            var offset = 0;
+            while (offset < keyBytes)
+            {
+                BinaryPrimitives.WriteUInt32BigEndian(buf.AsSpan(z.Length, 4), counter++);
+                var block = Sm3ReferenceDigest.HashData(buf);
+                try
+                {
+                    var take = Math.Min(HashSize, keyBytes - offset);
+                    block.AsSpan(0, take).CopyTo(output.AsSpan(offset));
+                    offset += take;
+                }
+                finally
+                {
+                    CryptographicOperations.ZeroMemory(block);
+                }
+            }
+            return output;
         }
-        return output;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(buf);
+        }
     }
 
     /// <summary>RFC 2104 HMAC-SM3 (64-byte block size, 32-byte digest).</summary>
     public static byte[] HmacSm3(ReadOnlySpan<byte> key, ReadOnlySpan<byte> data)
     {
         Span<byte> k0 = stackalloc byte[64];
-        if (key.Length > 64)
-            Sm3ReferenceDigest.HashData(key.ToArray()).CopyTo(k0);
-        else
-            key.CopyTo(k0);
-
         var inner = new byte[64 + data.Length];
-        for (var i = 0; i < 64; i++) inner[i] = (byte)(k0[i] ^ 0x36);
-        data.CopyTo(inner.AsSpan(64));
-        var innerHash = Sm3ReferenceDigest.HashData(inner);
-
         var outer = new byte[64 + HashSize];
-        for (var i = 0; i < 64; i++) outer[i] = (byte)(k0[i] ^ 0x5C);
-        innerHash.CopyTo(outer.AsSpan(64));
-        return Sm3ReferenceDigest.HashData(outer);
+        byte[]? innerHash = null;
+        try
+        {
+            if (key.Length > 64)
+            {
+                var keyCopy = key.ToArray();
+                try { Sm3ReferenceDigest.HashData(keyCopy).CopyTo(k0); }
+                finally { CryptographicOperations.ZeroMemory(keyCopy); }
+            }
+            else
+            {
+                key.CopyTo(k0);
+            }
+
+            for (var i = 0; i < 64; i++) inner[i] = (byte)(k0[i] ^ 0x36);
+            data.CopyTo(inner.AsSpan(64));
+            innerHash = Sm3ReferenceDigest.HashData(inner);
+
+            for (var i = 0; i < 64; i++) outer[i] = (byte)(k0[i] ^ 0x5C);
+            innerHash.CopyTo(outer.AsSpan(64));
+            return Sm3ReferenceDigest.HashData(outer);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(k0);
+            CryptographicOperations.ZeroMemory(inner);
+            CryptographicOperations.ZeroMemory(outer);
+            if (innerHash is not null) CryptographicOperations.ZeroMemory(innerHash);
+        }
     }
 
     private static Sm2KeyExchangeLimits ResolveLimits(Sm2KeyExchangeLimits? limits)

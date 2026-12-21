@@ -519,34 +519,64 @@ public static class Pkcs12Tools
         const int v = 64, u = 32;
         var pwBytes = Encoding.BigEndianUnicode.GetBytes(password);
         var pWithNull = new byte[pwBytes.Length + 2];
-        pwBytes.CopyTo(pWithNull, 0);
         var d = new byte[v];
-        Array.Fill(d, idByte);
         var sPadded = PadBlock(salt, v);
         var pPadded = PadBlock(pWithNull, v);
-        var iBuf = new byte[sPadded.Length + pPadded.Length];
-        sPadded.CopyTo(iBuf, 0);
-        pPadded.CopyTo(iBuf, sPadded.Length);
-
-        var derived = new byte[keyLen];
-        var c = (keyLen + u - 1) / u;
-        var outOff = 0;
-        for (var block = 1; block <= c; block++)
+        var iBuf = Array.Empty<byte>();
+        try
         {
-            var concat = new byte[d.Length + iBuf.Length];
-            d.CopyTo(concat, 0);
-            iBuf.CopyTo(concat, d.Length);
-            var a = Sm3ReferenceDigest.HashData(concat);
-            for (var iter = 1; iter < iterations; iter++) a = Sm3ReferenceDigest.HashData(a);
-            var take = Math.Min(u, keyLen - outOff);
-            a.AsSpan(0, take).CopyTo(derived.AsSpan(outOff));
-            outOff += take;
-            if (block == c) break;
-            var b = new byte[v];
-            for (var k = 0; k < v; k++) b[k] = a[k % u];
-            for (var j = 0; j < iBuf.Length; j += v) AddModOne(iBuf.AsSpan(j, v), b);
+            pwBytes.CopyTo(pWithNull, 0);
+            pPadded = PadBlock(pWithNull, v);
+            Array.Fill(d, idByte);
+            iBuf = new byte[sPadded.Length + pPadded.Length];
+            sPadded.CopyTo(iBuf, 0);
+            pPadded.CopyTo(iBuf, sPadded.Length);
+
+            var derived = new byte[keyLen];
+            var c = (keyLen + u - 1) / u;
+            var outOff = 0;
+            for (var block = 1; block <= c; block++)
+            {
+                var concat = new byte[d.Length + iBuf.Length];
+                byte[]? a = null;
+                try
+                {
+                    d.CopyTo(concat, 0);
+                    iBuf.CopyTo(concat, d.Length);
+                    a = Sm3ReferenceDigest.HashData(concat);
+                    for (var iter = 1; iter < iterations; iter++)
+                    {
+                        var next = Sm3ReferenceDigest.HashData(a);
+                        CryptographicOperations.ZeroMemory(a);
+                        a = next;
+                    }
+                    var take = Math.Min(u, keyLen - outOff);
+                    a.AsSpan(0, take).CopyTo(derived.AsSpan(outOff));
+                    outOff += take;
+                    if (block == c) break;
+                    var b = new byte[v];
+                    try
+                    {
+                        for (var k = 0; k < v; k++) b[k] = a[k % u];
+                        for (var j = 0; j < iBuf.Length; j += v) AddModOne(iBuf.AsSpan(j, v), b);
+                    }
+                    finally { CryptographicOperations.ZeroMemory(b); }
+                }
+                finally
+                {
+                    CryptographicOperations.ZeroMemory(concat);
+                    if (a is not null) CryptographicOperations.ZeroMemory(a);
+                }
+            }
+            return derived;
         }
-        return derived;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(pwBytes);
+            CryptographicOperations.ZeroMemory(pWithNull);
+            CryptographicOperations.ZeroMemory(pPadded);
+            CryptographicOperations.ZeroMemory(iBuf);
+        }
     }
 
     /// <summary>RFC 7292 Appendix B general PKCS#12 key derivation method.</summary>
@@ -563,40 +593,68 @@ public static class Pkcs12Tools
 
         var pwBytes = Encoding.BigEndianUnicode.GetBytes(password);
         var pWithNull = new byte[pwBytes.Length + 2];
-        pwBytes.CopyTo(pWithNull, 0);
-
         var d = new byte[v];
-        Array.Fill(d, idByte);
         var sPadded = PadBlock(salt, v);
-        var pPadded = PadBlock(pWithNull, v);
-        var iBuf = new byte[sPadded.Length + pPadded.Length];
-        sPadded.CopyTo(iBuf, 0);
-        pPadded.CopyTo(iBuf, sPadded.Length);
-
-        var derived = new byte[keyLen];
-        var c = (keyLen + u - 1) / u;
-        var outOff = 0;
-
-        for (var block = 1; block <= c; block++)
+        var pPadded = Array.Empty<byte>();
+        var iBuf = Array.Empty<byte>();
+        try
         {
-            var concat = new byte[d.Length + iBuf.Length];
-            d.CopyTo(concat, 0);
-            iBuf.CopyTo(concat, d.Length);
-            var a = HashBytes(hashAlg, concat);
-            for (var iter = 1; iter < iterations; iter++)
-                a = HashBytes(hashAlg, a);
+            pwBytes.CopyTo(pWithNull, 0);
+            Array.Fill(d, idByte);
+            pPadded = PadBlock(pWithNull, v);
+            iBuf = new byte[sPadded.Length + pPadded.Length];
+            sPadded.CopyTo(iBuf, 0);
+            pPadded.CopyTo(iBuf, sPadded.Length);
 
-            var take = Math.Min(u, keyLen - outOff);
-            a.AsSpan(0, take).CopyTo(derived.AsSpan(outOff));
-            outOff += take;
-            if (block == c) break;
+            var derived = new byte[keyLen];
+            var c = (keyLen + u - 1) / u;
+            var outOff = 0;
 
-            var b = new byte[v];
-            for (var k = 0; k < v; k++) b[k] = a[k % u];
-            for (var j = 0; j < iBuf.Length; j += v)
-                AddModOne(iBuf.AsSpan(j, v), b);
+            for (var block = 1; block <= c; block++)
+            {
+                var concat = new byte[d.Length + iBuf.Length];
+                byte[]? a = null;
+                try
+                {
+                    d.CopyTo(concat, 0);
+                    iBuf.CopyTo(concat, d.Length);
+                    a = HashBytes(hashAlg, concat);
+                    for (var iter = 1; iter < iterations; iter++)
+                    {
+                        var next = HashBytes(hashAlg, a);
+                        CryptographicOperations.ZeroMemory(a);
+                        a = next;
+                    }
+
+                    var take = Math.Min(u, keyLen - outOff);
+                    a.AsSpan(0, take).CopyTo(derived.AsSpan(outOff));
+                    outOff += take;
+                    if (block == c) break;
+
+                    var b = new byte[v];
+                    try
+                    {
+                        for (var k = 0; k < v; k++) b[k] = a[k % u];
+                        for (var j = 0; j < iBuf.Length; j += v)
+                            AddModOne(iBuf.AsSpan(j, v), b);
+                    }
+                    finally { CryptographicOperations.ZeroMemory(b); }
+                }
+                finally
+                {
+                    CryptographicOperations.ZeroMemory(concat);
+                    if (a is not null) CryptographicOperations.ZeroMemory(a);
+                }
+            }
+            return derived;
         }
-        return derived;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(pwBytes);
+            CryptographicOperations.ZeroMemory(pWithNull);
+            CryptographicOperations.ZeroMemory(pPadded);
+            CryptographicOperations.ZeroMemory(iBuf);
+        }
     }
 
     private static byte[] PadBlock(byte[] input, int v)

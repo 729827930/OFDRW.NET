@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace Ofdrw.Tool;
@@ -39,7 +40,9 @@ public static class OfdFekProtection
     {
         var l = Resolve(limits);
         ValidatePassword(password, l);
-        return Kdf(Encoding.UTF8.GetBytes(password), KekSize);
+        var pwBytes = Encoding.UTF8.GetBytes(password);
+        try { return Kdf(pwBytes, KekSize); }
+        finally { CryptographicOperations.ZeroMemory(pwBytes); }
     }
 
     /// <summary>Wrap a 16-byte FEK under a password (case 1.1.1). EncryptedWK = SM4-CBC-PKCS7(KEK, IV, FEK)
@@ -51,9 +54,19 @@ public static class OfdFekProtection
         ValidatePassword(password, l);
         ValidateUserName(userName);
         ValidateFekIv(fek, iv);
-        var kek = Kdf(Encoding.UTF8.GetBytes(password), KekSize);
-        var encryptedWk = Sm4BlockCipher.EncryptCbc(kek, iv, fek);
-        return new OfdFekUserInfo(PasswordCaseId, iv.ToArray(), encryptedWk, userName, userType, UserCert: null);
+        var pwBytes = Encoding.UTF8.GetBytes(password);
+        byte[]? kek = null;
+        try
+        {
+            kek = Kdf(pwBytes, KekSize);
+            var encryptedWk = Sm4BlockCipher.EncryptCbc(kek, iv, fek);
+            return new OfdFekUserInfo(PasswordCaseId, iv.ToArray(), encryptedWk, userName, userType, UserCert: null);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(pwBytes);
+            if (kek is not null) CryptographicOperations.ZeroMemory(kek);
+        }
     }
 
     /// <summary>Unwrap a password-protected FEK (case 1.1.1). Validates the protection case, derives the
@@ -65,15 +78,22 @@ public static class OfdFekProtection
         var l = Resolve(limits);
         ValidatePassword(password, l);
         ValidateUserInfo(userInfo, PasswordCaseId, l);
-        var kek = Kdf(Encoding.UTF8.GetBytes(password), KekSize);
+        var pwBytes = Encoding.UTF8.GetBytes(password);
+        byte[]? kek = null;
         byte[] fek;
         try
         {
+            kek = Kdf(pwBytes, KekSize);
             fek = Sm4BlockCipher.DecryptCbc(kek, userInfo.Iv, userInfo.EncryptedWk);
         }
         catch (InvalidDataException ex)
         {
             throw new InvalidDataException("OFD password FEK unwrap failed: wrong password or corrupt EncryptedWK.", ex);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(pwBytes);
+            if (kek is not null) CryptographicOperations.ZeroMemory(kek);
         }
         return new FekUnwrapResult(fek, userInfo.Iv);
     }
@@ -133,6 +153,10 @@ public static class OfdFekProtection
         {
             throw new InvalidDataException("OFD certificate FEK unwrap failed: key mismatch or corrupt data.", ex);
         }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(c1c3c2);
+        }
         return new FekUnwrapResult(fek, userInfo.Iv);
     }
 
@@ -152,17 +176,25 @@ public static class OfdFekProtection
         var blocks = (klen + v - 1) / v;
         var output = new byte[klen];
         var block = new byte[z.Length + 4];
-        z.CopyTo(block);
-        var off = 0;
-        for (var ct = 1; ct <= blocks; ct++)
+        try
         {
-            BinaryPrimitives.WriteUInt32BigEndian(block.AsSpan(z.Length), (uint)ct);
-            var ha = Sm3ReferenceDigest.HashData(block);
-            var take = Math.Min(v, klen - off);
-            ha.AsSpan(0, take).CopyTo(output.AsSpan(off));
-            off += take;
+            z.CopyTo(block);
+            var off = 0;
+            for (var ct = 1; ct <= blocks; ct++)
+            {
+                BinaryPrimitives.WriteUInt32BigEndian(block.AsSpan(z.Length), (uint)ct);
+                var ha = Sm3ReferenceDigest.HashData(block);
+                try
+                {
+                    var take = Math.Min(v, klen - off);
+                    ha.AsSpan(0, take).CopyTo(output.AsSpan(off));
+                    off += take;
+                }
+                finally { CryptographicOperations.ZeroMemory(ha); }
+            }
+            return output;
         }
-        return output;
+        finally { CryptographicOperations.ZeroMemory(block); }
     }
 
     private static OfdFekLimits Resolve(OfdFekLimits? limits)

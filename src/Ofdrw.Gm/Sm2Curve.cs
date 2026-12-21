@@ -75,6 +75,39 @@ internal static class Sm2Curve
         return result;
     }
 
+    /// <summary>Fixed 256-iteration Montgomery ladder scalar multiplication avoiding bit-dependent
+    /// operation skips for secret scalars (private keys and ephemeral nonces). Note: managed
+    /// BigInteger arithmetic is still not hardware constant-time, so this eliminates the algorithmic
+    /// double-and-add branch/skip leak and zeroes the scalar buffer before returning.</summary>
+    internal static Jac MulConstantTime(BigInteger k, Jac p)
+    {
+        Span<byte> scalar = stackalloc byte[FieldSize];
+        try
+        {
+            Write32(Mod(k, N), scalar);
+            var r0 = Jac.Infinity;
+            var r1 = p;
+            for (var byteIdx = 0; byteIdx < FieldSize; byteIdx++)
+            {
+                var b = scalar[byteIdx];
+                for (var bit = 7; bit >= 0; bit--)
+                {
+                    var isOne = ((b >> bit) & 1) == 1;
+                    var sum = Add(r0, r1);
+                    var dbl0 = Double(r0);
+                    var dbl1 = Double(r1);
+                    r0 = isOne ? sum : dbl0;
+                    r1 = isOne ? dbl1 : sum;
+                }
+            }
+            return r0;
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(scalar);
+        }
+    }
+
     internal static (BigInteger X, BigInteger Y) ToAffine(Jac p)
     {
         if (p.IsInfinity) throw new InvalidOperationException("SM2 point at infinity.");
@@ -96,17 +129,31 @@ internal static class Sm2Curve
     {
         dest.Clear();
         var bytes = v.ToByteArray(isUnsigned: true, isBigEndian: true);
-        bytes.CopyTo(dest.Slice(FieldSize - bytes.Length));
+        try
+        {
+            bytes.CopyTo(dest.Slice(FieldSize - bytes.Length));
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(bytes);
+        }
     }
 
     internal static BigInteger RandomScalar(BigInteger upperExclusive)
     {
         Span<byte> buf = stackalloc byte[FieldSize];
-        while (true)
+        try
         {
-            RandomNumberGenerator.Fill(buf);
-            var v = new BigInteger(buf, isUnsigned: true, isBigEndian: true);
-            if (v >= 1 && v < upperExclusive) return v;
+            while (true)
+            {
+                RandomNumberGenerator.Fill(buf);
+                var v = new BigInteger(buf, isUnsigned: true, isBigEndian: true);
+                if (v >= 1 && v < upperExclusive) return v;
+            }
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(buf);
         }
     }
 
