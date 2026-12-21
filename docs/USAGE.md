@@ -411,6 +411,20 @@ using Ofdrw.Tool;
 // 合并多个无签章 OFD
 OfdToolkit.Merge(["a.ofd", "b.ofd"], "merged.ofd");
 
+// 多文档容器（Doc_0 / Doc_1 ...）组合、追加、计数与拆分（保持各文档 ID 与资源隔离；OFD-H 仍严格拒绝多文档）
+byte[] multi = OfdToolkit.CombineAsMultiDocument([File.ReadAllBytes("a.ofd"), File.ReadAllBytes("b.ofd")]);
+int docCount = OfdToolkit.GetDocumentCount(multi); // 2
+byte[] multi3 = OfdToolkit.AppendDocument(multi, File.ReadAllBytes("c.ofd"));
+IReadOnlyList<byte[]> singles = OfdToolkit.SplitDocuments(multi3);
+
+// 可变安全 DOM 编辑（保留未知扩展节点，拒绝已签章文档、DTD 与超深 XML，仅重序列化脏部件）
+using (var session = OfdMutablePackageSession.Open(File.ReadAllBytes("a.ofd")))
+{
+    var ofdDom = session.GetPartDom("OFD.xml");
+    ofdDom.Root.Element("DocBody")!.Element("DocInfo")!.Element("Title")!.SetText("新标题");
+    File.WriteAllBytes("a_updated.ofd", session.ToBytes());
+}
+
 byte[] merged = File.ReadAllBytes("merged.ofd");
 
 // 提取页 / 删除页 / 顺时针旋转（0 / 90 / 180 / 270）

@@ -530,6 +530,31 @@ public static class OfdToolkit
         WriteFileAtomic(outputOfdPath, MergeBytes(inputOfdPaths.Select(File.ReadAllBytes).ToArray(), info), overwrite);
     }
 
+    /// <summary>Returns the number of <c>DocBody</c> documents inside an OFD byte array.</summary>
+    /// <param name="ofdBytes">Source OFD package bytes.</param>
+    /// <returns>Document count (1 for standard single-document OFD/OFD-H).</returns>
+    public static int GetDocumentCount(byte[] ofdBytes)
+        => OfdMultiDocumentTool.GetDocumentCount(ofdBytes);
+
+    /// <summary>Combines multiple unsigned OFD packages into one multi-document OFD (<c>Doc_0</c>, <c>Doc_1</c>, ...).</summary>
+    /// <param name="ofdPackages">Unsigned source OFD packages.</param>
+    /// <returns>Combined multi-document OFD bytes.</returns>
+    public static byte[] CombineAsMultiDocument(IReadOnlyList<byte[]> ofdPackages)
+        => OfdMultiDocumentTool.CombineAsMultiDocument(ofdPackages);
+
+    /// <summary>Appends an unsigned OFD document as a new isolated <c>Doc_k</c> entry inside <paramref name="baseOfdBytes"/>.</summary>
+    /// <param name="baseOfdBytes">Base unsigned OFD bytes.</param>
+    /// <param name="additionalOfdBytes">Additional unsigned OFD bytes to append.</param>
+    /// <returns>Updated multi-document OFD bytes.</returns>
+    public static byte[] AppendDocument(byte[] baseOfdBytes, byte[] additionalOfdBytes)
+        => OfdMultiDocumentTool.AppendDocument(baseOfdBytes, additionalOfdBytes);
+
+    /// <summary>Splits a multi-document OFD package into standalone single-document OFD byte arrays.</summary>
+    /// <param name="multiDocOfdBytes">Source multi-document OFD bytes.</param>
+    /// <returns>One standalone OFD byte array per <c>DocBody</c>.</returns>
+    public static IReadOnlyList<byte[]> SplitDocuments(byte[] multiDocOfdBytes)
+        => OfdMultiDocumentTool.SplitDocuments(multiDocOfdBytes);
+
     /// <summary>Extracts the specified 1-based pages (in order) into a new OFD byte array.</summary>
     public static byte[] ExtractPages(byte[] ofdBytes, IReadOnlyList<int> oneBasedPages, int documentIndex = 0)
     {

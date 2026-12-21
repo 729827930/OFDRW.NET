@@ -40,7 +40,7 @@
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[x] 已完成` |
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[x] 已完成` |
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[x] 已完成` |
-| `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[ ] 待开始` |
+| `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[x] 已完成` |
 | `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[ ] 待开始` |
 | `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[ ] 待开始` |
 | `M10` | 纯托管 JBIG2 二值扫描图像解码器 | OFD-H §7.2.d / PDF `/JBIG2Decode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 极高 | `[ ] 待开始` |
@@ -180,10 +180,10 @@
   - `src/Ofdrw.Packaging/OfdDirFacade.cs`、`src/Ofdrw.Packaging/PackageXmlCache.cs`
   - `src/Ofdrw.Tool/`
 - **具体交付清单**：
-  - [ ] 基于现有安全 XML 解析边界封装流式/可变 DOM 包装（保留深度限制、禁止 DTD/实体膨胀与命名空间守卫），支持节点增删改查与脏标记最小序列化。
-  - [ ] 明确签章保护边界：默认拒绝在已签章文档上执行未授权可变编辑。
-  - [ ] 多文档包支持：读取多 `DocBody` 文档集合、创建追加 `Doc_1`…`Doc_N`、按 `DocIndex` 拆分导出单文档包、将多个单文档合并进同一多文档 OFD 包。
-  - [ ] 保证各文档 `DocID`、`ResourceID` 与相对路径相互隔离不冲突；OFD-H 单文档校验规则（`OFDH_SINGLE_DOC`）保持严格拒绝多文档。
+  - [x] 基于现有安全 XML 解析边界封装流式/可变 DOM 包装（保留深度限制、禁止 DTD/实体膨胀与命名空间守卫），支持节点增删改查与脏标记最小序列化。
+  - [x] 明确签章保护边界：默认拒绝在已签章文档上执行未授权可变编辑。
+  - [x] 多文档包支持：读取多 `DocBody` 文档集合、创建追加 `Doc_1`…`Doc_N`、按 `DocIndex` 拆分导出单文档包、将多个单文档合并进同一多文档 OFD 包。
+  - [x] 保证各文档 `DocID`、`ResourceID` 与相对路径相互隔离不冲突；OFD-H 单文档校验规则（`OFDH_SINGLE_DOC`）保持严格拒绝多文档。
 - **验收标准**：
   - 可变 DOM 修改未知/扩展节点后往返序列化保留预期属性与命名空间；恶意深度/实体输入仍被拒绝。
   - 双文档/三文档创建、读取、按文档拆分与合并通过引用闭包检查；双 TFM 全量测试通过。
