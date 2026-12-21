@@ -22,7 +22,7 @@ docs/verification/increment-18-original-java-awt/prerequisite-notices/** -text -
 
 # Static SVG samples are byte references for SvgPatternTests; a checkout must not
 # rewrite their LF newlines, so the exporter output can be compared cross-platform.
-samples/documents/**/*.svg -text
+tests/Ofdrw.Tests/Fixtures/**/*.svg -text
 
 # Detached XML examples demonstrate original BOM/newline byte preservation.
 samples/documents/custom-tags/*.xml -text -whitespace
