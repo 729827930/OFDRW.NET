@@ -101,9 +101,14 @@ public static class PdfOfdConverter
                 var sizeMm=run.Size*PointsToMm;if(sizeMm<=0||sizeMm>1000)throw new InvalidDataException("PDF text size is out of bounds.");
                 var xMm=run.X*PointsToMm;var yMm=(pageInfo.Height-run.Y)*PointsToMm;
                 if(xMm<0||yMm<0||xMm>widthMm||yMm>heightMm)throw new InvalidDataException("PDF text position is outside the page.");
-                var width=Math.Max(sizeMm*0.5,run.Text.Length*sizeMm*0.6);var boundary=new Box(xMm,yMm-sizeMm,Math.Min(width,widthMm-xMm),sizeMm*1.4);
+                var measuredAdvance=font.Measure(run.Text,sizeMm).Advance;
+                var width=Math.Max(sizeMm*0.5,measuredAdvance+sizeMm*0.35);
+                var boxY=Math.Max(0,yMm-sizeMm);
+                var localY=yMm-boxY;
+                var boxH=Math.Min(Math.Max(0.1,heightMm-boxY),Math.Max(localY+sizeMm*0.4,sizeMm*1.4));
+                var boundary=new Box(xMm,boxY,Math.Min(width,Math.Max(0.1,widthMm-xMm)),boxH);
                 fontId??=builder.AddEmbeddedFont("caller",fontBytes);
-                page.AddText(run.Text,boundary,fontId.Value,sizeMm,y:sizeMm);
+                page.AddText(run.Text,boundary,fontId.Value,sizeMm,y:localY);
             }
             totalRuns+=runs.Count;totalChars+=chars;
             pages.Add(new(index+1,widthMm,heightMm,runs.Count,gfx.Paths.Count,gfx.Images.Count));

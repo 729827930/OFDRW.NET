@@ -519,5 +519,17 @@ internal static class PdfDeepEngineTests
             Encoding.ASCII.GetBytes("BT /F1 12 Tf 10 80 Td <0001> Tj ET\n"),
             fontDict: "<< /Type /Font /Subtype /Type0 /BaseFont /SimSun /Encoding /Identity-H >>");
         Refuse<NotSupportedException>(() => PdfTextExtractor.Extract(idPdf));
+
+        // Regression: converted TextObject Boundary.Width must cover actual measured glyph advance (no right-edge clipping)
+        var wideContent = Encoding.ASCII.GetBytes("BT /F1 12 Tf 10 80 Td (AVAVAVAV) Tj ET\n");
+        var widePdf = BuildPdf("", wideContent, widthPt: 300, heightPt: 150);
+        var fontBytes = Font();
+        var wideFont = Ofdrw.Font.SfntFont.Load(fontBytes);
+        var wideOfd = OfdToolkit.FromPdfToBytes(widePdf, fontBytes, includeGraphics: true, includeImages: true);
+        using var r = OfdReader.Open(new MemoryStream(wideOfd, writable: false));
+        var tobj = r.GetPage(1).TextObjects.Single();
+        var advance = wideFont.Measure(string.Concat(tobj.Codes.Select(c => c.Text)), tobj.Size).Advance;
+        Yes(tobj.Boundary.Width + 1e-6 >= advance,
+            $"TextObject Boundary.Width ({tobj.Boundary.Width:F3}mm) is narrower than measured advance ({advance:F3}mm).");
     }
 }
