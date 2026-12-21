@@ -44,7 +44,7 @@
 2. 在你的业务项目根目录 `NuGet.Config` 中加入本地包源（或复制到公司私有 NuGet 源），然后引用：
    ```xml
    <ItemGroup>
-     <PackageReference Include="Ofdrw.Net" Version="0.2.0" />
+     <PackageReference Include="Ofdrw.Net" Version="0.3.0" />
    </ItemGroup>
    ```
 

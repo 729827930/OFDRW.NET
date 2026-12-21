@@ -9,7 +9,7 @@
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA44F)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-[简体中文](README.md) | **English** · [Quick Start](#quick-start) · [Usage Guide (ZH)](docs/USAGE.md) · [Release Notes](docs/RELEASE-NOTES-v0.2.0.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.md) | **English** · [Quick Start](#quick-start) · [Usage Guide (ZH)](docs/USAGE.md) · [Release Notes](docs/RELEASE-NOTES-v0.3.0.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -30,12 +30,12 @@ Built with deep respect for [**ofdrw/ofdrw**](https://github.com/ofdrw/ofdrw) (p
 
 | Domain | Highlights |
 | --- | --- |
-| **Read & Edit** | Text/keyword mm-coordinate search (`CrossTextCode`), attachments, outlines/bookmarks/links, merge, **`SplitPages`**, extract, delete, rotate, watermarks, seals & version inspection |
-| **Converters** | **OFD →** PDF (optional embedded TrueType), PNG/JPEG/BMP, SVG (outlines or `<text>`), static HTML; **→ OFD:** PDF (`/FontFile2`, GBK names, `PdfFontResolver`, `Weight`/`Italic`, **rotated text matrices**, **cross-page image deduplication**), multipage TIFF, images, plain text |
-| **Layout & Render** | `FlowDocument` auto-pagination, headers/footers, rich spans, spanning/splitting tables, **`FlowAlignment.Justify`**, `VectorCanvas`, and managed `PageRasterizer` |
-| **GM Crypto & Sign** | Managed SM2/SM3/SM4, GB/T 35275 SignedData, GM/T 0031 SES v1/v4/v5, PKCS#12/PEM, HSM/UKey callback, `ContinueSign`, riding stamps, RFC 3161/GM/T 0033 timestamps, GM/T 0099 encryption |
+| **Read & Edit** | Text/keyword mm-coordinate search (`CrossTextCode`), safe mutable DOM, multi-document (`Doc_0`/`Doc_1`...) combine/append/split, attachments, outlines/bookmarks/links, `SplitPages`, extract, delete, rotate, watermarks, seals & version inspection, **streaming ZIP64 (>4 GB / >65,535 entries)** |
+| **Converters** | **OFD →** PDF (optional embedded TrueType & interactive `/Annots`), PNG/JPEG/BMP, SVG (outlines or `<text>`), static HTML; **→ OFD:** PDF (`/FontFile2`, GBK names, `PdfFontResolver`, rotated text, cross-page image dedup, **lenient recovery / AcroForm / Type3 / SMask / `/JPXDecode` / `/JBIG2Decode`**), **Markdown / safe HTML**, multipage TIFF, images (**JP2/J2K, JB2**), plain text |
+| **Layout & Render** | `FlowDocument` auto-pagination, indents/rounded boxes, `RowSpan` headers, **multi-column / floats / `ClearFloats` / two-pass TOC backfill**, `FlowAlignment.Justify`; `VectorCanvas`, offscreen **group opacity**, **Gouraud/LaGouraud shadings**, rich multi-object/image `Pattern`, `Ink`/`PolyLine`/`Polygon` annotations, managed `PageRasterizer` |
+| **GM & Int'l Sign** | Managed SM2/SM3/SM4, GB/T 35275 SignedData, GM/T 0031 SES v1/v4/v5, **RSA PKCS#1 v1.5 / PSS & ECDSA CMS `SignedData`**, PKCS#12/PEM, HSM/UKey callback, hybrid chained `ContinueSign`, riding stamps, RFC 3161/GM/T 0033 timestamps, GM/T 0099 encryption |
 | **Archive (OFD-A)** | 24-rule preflight (`OfdArchivePreflight`) and `OfdAStrict` normalization/repair |
-| **Medical (OFD-H)** | **GB/T 48666—2026**: 3-tier resources (`PublicRes`/`DocumentRes`/`PageRes`), double-layer OCR, UTF-8 XML/JSON machine-readable payloads, ZIP linearization, post-sign annotations/search/`ContinueSign`, patient-level combine & de-identification, media links, `Versions`/`DocInfo_N`/`OFDEntries.xml`, **20-clause validator** |
+| **Medical (OFD-H)** | **GB/T 48666—2026**: 3-tier resources, double-layer OCR, UTF-8 XML/JSON machine-readable payloads & **pluggable medical schema validator (4 profiles + WS/T 500 hooks)**, **byte-level media codec inspection**, **keyword auto-positioned collision-free stamp signing**, ZIP linearization & streaming large-archive packaging, post-sign annotations/search/`ContinueSign`, patient-level combine & de-identification, media links, `Versions`/`DocInfo_N`/`OFDEntries.xml`, **20-clause validator** |
 
 ---
 
@@ -46,7 +46,7 @@ Built with deep respect for [**ofdrw/ofdrw**](https://github.com/ofdrw/ofdrw) (p
 <ProjectReference Include="path\to\OFDRW.NET\src\Ofdrw.Net\Ofdrw.Net.csproj" />
 
 <!-- Or local / private NuGet package -->
-<PackageReference Include="Ofdrw.Net" Version="0.2.0" />
+<PackageReference Include="Ofdrw.Net" Version="0.3.0" />
 ```
 
 ```csharp
@@ -88,14 +88,15 @@ Console.WriteLine($"AllRequiredPassed={report.AllRequiredPassed} ({report.Clause
 <summary><b>Verified Scope & Open Boundaries</b></summary>
 
 - **Verified locally**:
-  - Windows `.NET 10.0.16` & `.NET 8.0.34` full standalone suite: **`2,208 / 2,208` passed** (0 warnings / 0 errors)
+  - Windows `.NET 10.0.16` & `.NET 8.0.34` full standalone suite: **`2,253 / 2,253` passed** (0 warnings / 0 errors)
   - OpenSSL 4.1.0 GM cross-check: **`4 / 4` passed**
-  - `scripts/pack-local.ps1` (**16 `.nupkg` packages**, version `0.2.0`) and offline `ConsumerSmokeTest` passed
+  - `scripts/pack-local.ps1` (**16 `.nupkg` packages**, version `0.3.0`) and offline `ConsumerSmokeTest` passed
+  - **All 10 roadmap modules (`M01`–`M10`) complete**: see [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/RELEASE-NOTES-v0.3.0.md](docs/RELEASE-NOTES-v0.3.0.md)
   - Real hospital OFD-H acceptance: *Long-Term Orders* (1 page, 327.5 KB) and *Temporary Orders* (6 pages, **702.8 KB / -41.7%** after dedup) both achieved **`18 Pass / 0 Warning / 0 Fail`** with SES v4 + timestamp + 3-tier resources + post-sign annotations + `OFDEntries.xml`, verified in WPS
 - **Open boundaries**:
   - **OFD-H §9.2 Viewer UI** belongs in reader applications (SDK provides rendering, verification & 20-clause checks)
-  - **Streaming ZIP64 & medical transcoding**: bounded in-memory Classic ZIP; no bundled DICOM pixel decoders or FFmpeg (use external attachments per §7.4.c for huge media)
-  - **Font/layout/PDF edges**: no variable fonts, CFF2, color bitmap glyphs, complex BiDi/Arabic shaping, XFA forms, Type3 fonts, or heavily corrupted PDFs
+  - **Medical/media transcoding**: no bundled DICOM pixel decoders or FFmpeg (use external attachments per §7.4.c for huge media; use `PackageLargeArchiveStreaming` for streaming ZIP64 archives)
+  - **Font/form edges**: no variable fonts, CFF2, color bitmap glyphs, complex BiDi/Arabic shaping, or XFA forms
   - **Commercial crypto compliance (§8.a / §9.2.e)**: connect certified CA/HSM/TSA services via `OfdExternalSm2SignContainerOptions` / `TimestampTokenProvider`
   - See [docs/MIGRATION.md](docs/MIGRATION.md) and [docs/inventory/migration-status.json](docs/inventory/migration-status.json) for full inventory details
 
@@ -106,22 +107,22 @@ Console.WriteLine($"AllRequiredPassed={report.AllRequiredPassed} ({report.Clause
 
 | Project | Responsibility |
 | --- | --- |
-| **`Ofdrw.Net`** | **Recommended entry**: umbrella package & `OfdToolkit` facade |
-| **`Ofdrw.Medical`** | **GB/T 48666—2026 (OFD-H)** packaging, double-layer OCR, annotations, combine/de-id & 20-clause validator |
-| `Ofdrw.Core` | GB/T 33190 core models & safe XML |
-| `Ofdrw.Packaging` | Deterministic ZIP, path guards, GBK names & linearization |
+| **`Ofdrw.Net`** | **Recommended entry**: umbrella package & `OfdToolkit` facade (incl. `FromMarkdown*` / `FromHtml*`) |
+| **`Ofdrw.Medical`** | **GB/T 48666—2026 (OFD-H)** packaging, double-layer OCR, keyword stamp signing, media codec inspection, pluggable medical schema, annotations, combine/de-id & 20-clause validator |
+| `Ofdrw.Core` | GB/T 33190 core models, safe XML, mutable DOM, Gouraud/extended gradients & extended annotations |
+| `Ofdrw.Packaging` | Deterministic Classic ZIP & opt-in streaming ZIP64, path guards, GBK names & linearization |
 | `Ofdrw.Font` | SFNT/TTC/WOFF reading, bitmap-table stripping, TTF/CFF subsetting & simple shaping |
-| `Ofdrw.Imaging` | Managed PNG / JPEG / BMP / GIF / TIFF codecs |
-| `Ofdrw.Graphics` | Vector paths, gradients, patterns, `VectorCanvas`, `PageRasterizer` |
+| `Ofdrw.Imaging` | Managed PNG / JPEG / BMP / GIF / TIFF / **JP2 / J2K** / **JB2 (JBIG2)** codecs & shared MQ coder |
+| `Ofdrw.Graphics` | Vector paths, group opacity, Gouraud/extended gradients, rich `Pattern`, `VectorCanvas`, `PageRasterizer` |
 | `Ofdrw.Reader` | Reader, text/keyword search, templates & versions |
 | `Ofdrw.Writer` | Fixed writer, auto-subsetting & `AddStyledText` |
-| `Ofdrw.Layout` | `FlowDocument`, tables & `FlowAlignment.Justify` |
+| `Ofdrw.Layout` | `FlowDocument`, spanning tables, multi-column/floats/TOC backfill & `FlowAlignment.Justify` |
 | `Ofdrw.Gm` | Zero-internal-dep SM2/SM3/SM4, ASN.1/DER & X.509 |
 | `Ofdrw.Crypto` | GM/T 0099-2020 password & SM2 certificate encryption |
-| `Ofdrw.Sign` | GB/T 35275 SignedData, GM/T 0031 SES v1/v4/v5, timestamps & seals |
+| `Ofdrw.Sign` | GB/T 35275 SignedData, GM/T 0031 SES v1/v4/v5, **RSA/ECDSA CMS `SignedData`**, timestamps & seals |
 | `Ofdrw.Archive` | OFD-A 24-rule preflight & `OfdAStrict` repair |
-| `Ofdrw.Tool` | Merge, extract, delete, rotate, watermarks & overlays |
-| `Ofdrw.Converter` | OFD ↔ PDF / PNG / JPEG / BMP / SVG / HTML / Text / TIFF / image converters |
+| `Ofdrw.Tool` | Merge, extract, delete, rotate, watermarks, overlays & multi-doc (`Doc_0`/`Doc_1`...) split/combine |
+| `Ofdrw.Converter` | OFD ↔ PDF (lenient/AcroForm/Type3/SMask/`/JPXDecode`/`/JBIG2Decode`/interactive `/Annots`) / PNG / JPEG / BMP / SVG / HTML / Markdown / Text / TIFF / image converters |
 
 </details>
 
@@ -143,9 +144,9 @@ dotnet run --project samples/ConsumerSmokeTest/ConsumerSmokeTest.csproj -c Relea
 ## Documentation
 
 - **[docs/USAGE.md](docs/USAGE.md)** — Complete usage guide (Chinese)
-- **[docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md)** — `v0.2.0` Release Notes
-- **[docs/ROADMAP.md](docs/ROADMAP.md)** — Modular Completion Roadmap (M01–M10, ZH)
-- [README.md](README.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/MIGRATION.md](docs/MIGRATION.md) · [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
+- **[docs/RELEASE-NOTES-v0.3.0.md](docs/RELEASE-NOTES-v0.3.0.md)** — `v0.3.0` Release Notes (`M01`–`M10` complete)
+- **[docs/ROADMAP.md](docs/ROADMAP.md)** — Modular Completion Roadmap (`M01`–`M10` all done, ZH)
+- [docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md) · [README.md](README.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/MIGRATION.md](docs/MIGRATION.md) · [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
 ---
 
