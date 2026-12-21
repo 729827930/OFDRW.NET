@@ -453,6 +453,54 @@ public static class OfdToolkit
     public static void FromText(string text, byte[] embeddedFontBytes, string outputOfdPath, string? title = null, double fontSizeMm = 3.5, bool overwrite = true)
         => WriteFileAtomic(outputOfdPath, FromTextToBytes(text, embeddedFontBytes, title, fontSizeMm), overwrite);
 
+    /// <summary>Converts a bounded Markdown string into an OFD byte array using the caller-supplied licensed SFNT font.</summary>
+    /// <param name="markdown">UTF-8 Markdown content.</param>
+    /// <param name="embeddedFontBytes">Caller-supplied licensed SFNT font bytes.</param>
+    /// <param name="options">Optional Markdown layout and local-image security options.</param>
+    /// <param name="title">Optional document title metadata.</param>
+    /// <returns>Serialized OFD package bytes.</returns>
+    public static byte[] FromMarkdownToBytes(string markdown, byte[] embeddedFontBytes, MarkdownOfdOptions? options = null, string? title = null)
+    {
+        ArgumentNullException.ThrowIfNull(markdown);
+        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
+        var info = title is null ? null : new DocumentInfo(Guid.NewGuid().ToString("N"), Title: title);
+        return ToPackageBytes(MarkdownOfdConverter.Convert(markdown, embeddedFontBytes, options, info).Flow.Package);
+    }
+
+    /// <summary>Converts a bounded Markdown string into an OFD file using the caller-supplied licensed SFNT font.</summary>
+    /// <param name="markdown">UTF-8 Markdown content.</param>
+    /// <param name="embeddedFontBytes">Caller-supplied licensed SFNT font bytes.</param>
+    /// <param name="outputOfdPath">Target OFD file path.</param>
+    /// <param name="options">Optional Markdown layout and local-image security options.</param>
+    /// <param name="title">Optional document title metadata.</param>
+    /// <param name="overwrite">Whether to overwrite an existing file.</param>
+    public static void FromMarkdown(string markdown, byte[] embeddedFontBytes, string outputOfdPath, MarkdownOfdOptions? options = null, string? title = null, bool overwrite = true)
+        => WriteFileAtomic(outputOfdPath, FromMarkdownToBytes(markdown, embeddedFontBytes, options, title), overwrite);
+
+    /// <summary>Converts a bounded safe HTML subset into an OFD byte array using the caller-supplied licensed SFNT font.</summary>
+    /// <param name="html">Safe HTML subset markup (scripts/iframes/external URLs are stripped with diagnostics).</param>
+    /// <param name="embeddedFontBytes">Caller-supplied licensed SFNT font bytes.</param>
+    /// <param name="options">Optional HTML layout and local-image security options.</param>
+    /// <param name="title">Optional document title metadata.</param>
+    /// <returns>Serialized OFD package bytes.</returns>
+    public static byte[] FromHtmlToBytes(string html, byte[] embeddedFontBytes, SimpleHtmlOfdOptions? options = null, string? title = null)
+    {
+        ArgumentNullException.ThrowIfNull(html);
+        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
+        var info = title is null ? null : new DocumentInfo(Guid.NewGuid().ToString("N"), Title: title);
+        return ToPackageBytes(SimpleHtmlOfdConverter.Convert(html, embeddedFontBytes, options, info).Flow.Package);
+    }
+
+    /// <summary>Converts a bounded safe HTML subset into an OFD file using the caller-supplied licensed SFNT font.</summary>
+    /// <param name="html">Safe HTML subset markup (scripts/iframes/external URLs are stripped with diagnostics).</param>
+    /// <param name="embeddedFontBytes">Caller-supplied licensed SFNT font bytes.</param>
+    /// <param name="outputOfdPath">Target OFD file path.</param>
+    /// <param name="options">Optional HTML layout and local-image security options.</param>
+    /// <param name="title">Optional document title metadata.</param>
+    /// <param name="overwrite">Whether to overwrite an existing file.</param>
+    public static void FromHtml(string html, byte[] embeddedFontBytes, string outputOfdPath, SimpleHtmlOfdOptions? options = null, string? title = null, bool overwrite = true)
+        => WriteFileAtomic(outputOfdPath, FromHtmlToBytes(html, embeddedFontBytes, options, title), overwrite);
+
     // -------------------------------------------------------------------------
     // Merge, extract, delete, rotate
     // -------------------------------------------------------------------------

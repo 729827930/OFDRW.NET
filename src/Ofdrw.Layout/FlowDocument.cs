@@ -16,7 +16,15 @@ public sealed record FlowPage(double Width=210,double Height=297,double Left=20,
 /// <summary>Sizes/indent/spacing are millimetres except LineSpacing: a minimum font-size multiplier.
 /// Deliberately unshaped horizontal Latin/Han; no fallback/justification/hyphenation/BiDi.</summary>
 public sealed record ParagraphStyle(int Font,double Size=4.5,double LineSpacing=1.2,double FirstLineIndent=0,double Before=0,double After=2,FlowAlignment Alignment=FlowAlignment.Left,bool KeepTogether=false,int OrphanLines=1,int WidowLines=1,Rgba? Color=null)
-{internal string? TableShapingScript {get;init;}}
+{
+    internal string? TableShapingScript {get;init;}
+    /// <summary>Nonnegative left indentation in millimetres applied to every line of the paragraph.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public double LeftIndent {get;init;}
+    /// <summary>Nonnegative right indentation in millimetres subtracted from available line width.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public double RightIndent {get;init;}
+}
 [method: System.Text.Json.Serialization.JsonConstructor]
 public sealed record TableTextStyle(int Font,double Size=4.5,double LineSpacing=1.2,FlowAlignment Alignment=FlowAlignment.Left,Rgba? Color=null)
 {
@@ -76,6 +84,10 @@ public sealed record FlowResult(OfdPackageBuilder Package,int PageCount,IReadOnl
     public IReadOnlyList<FlowPositionedImageTrace>? PositionedImages {get;init;}
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<FlowImageBlockTrace>? ImageBlocks {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowFloatTrace>? Floats {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<FlowAnchorTrace>? Anchors {get;init;}
 }
 
 /// <summary>Single-column automatic block flow, measured paragraphs, aspect-fit images and unsplit table rows.
@@ -113,7 +125,7 @@ public sealed partial class FlowDocument
     private void Style(ParagraphStyle s)
     {
         ArgumentNullException.ThrowIfNull(s);if(s.Font<1||s.Font>fonts.Count)throw new ArgumentException("Unknown flow font.");
-        if(!Enum.IsDefined(s.Alignment)||new[]{s.Size,s.LineSpacing,s.FirstLineIndent,s.Before,s.After}.Any(v=>!double.IsFinite(v))||s.Size is <.1 or >100||s.LineSpacing<1||s.LineSpacing>10||s.FirstLineIndent<0||s.Before<0||s.After<0||s.OrphanLines is <1 or >1000||s.WidowLines is <1 or >1000)throw new ArgumentException("Invalid flow paragraph style.");
+        if(!Enum.IsDefined(s.Alignment)||new[]{s.Size,s.LineSpacing,s.FirstLineIndent,s.LeftIndent,s.RightIndent,s.Before,s.After}.Any(v=>!double.IsFinite(v))||s.Size is <.1 or >100||s.LineSpacing<1||s.LineSpacing>10||s.FirstLineIndent<0||s.LeftIndent<0||s.RightIndent<0||s.Before<0||s.After<0||s.OrphanLines is <1 or >1000||s.WidowLines is <1 or >1000)throw new ArgumentException("Invalid flow paragraph style.");
     }
     private void Text(string text)
     {
@@ -254,12 +266,13 @@ public sealed partial class FlowDocument
         private void NewPage()
         {
             if(++pages>owner.limits.MaxPages)throw new InvalidDataException("Flow page count limit exceeded.");var p=owner.page;current=writer.AddPage().SetArea(new(new Box(0,0,p.Width,p.Height),new Box(0,0,p.Width,p.Height),new Box(p.Left,p.Top,width,height)));y=p.Top;pageBreakPending=false;
+            ResetPageFlowState();
             if(owner.pageTextUsesTotal)AdmitDeferredPageText();else{DrawPageText(owner.pageHeader,true);DrawPageText(owner.pageFooter,false);}
         }
         private void Ensure(double amount)
         {
             if(!double.IsFinite(amount)||amount>height+1e-9)throw new NotSupportedException("Flow line/block/row cannot fit a fresh page; content is not discarded.");
-            if(pages==0||pageBreakPending||y+amount>bottom+1e-9)NewPage();
+            if(pages==0||pageBreakPending||y+amount>bottom+1e-9)AdvanceColumnOrPage();
         }
         private List<Glyph> Parse(string text,ParagraphStyle style,bool variations=false)
         {
@@ -417,7 +430,14 @@ public sealed partial class FlowDocument
         }
         private void DrawParagraph(Paragraph paragraph,int block)
         {
-            var style=paragraph.Style;var lines=Wrap(paragraph.Text,style,width,true);Paginate(lines,style,block);
+            var style=paragraph.Style;
+            if(activeFloats.Count>0&&columnCount==1)
+            {
+                DrawParagraphAroundFloats(paragraph,block);
+                return;
+            }
+            var avail=ActiveWidth-style.LeftIndent-style.RightIndent;
+            var lines=Wrap(paragraph.Text,style,avail,true);Paginate(lines,style,block);
         }
         private void Paginate(List<Line> lines,ParagraphStyle style,int block)
         {
@@ -446,21 +466,28 @@ public sealed partial class FlowDocument
                 }
                 var previous=new int[lines.Count];var good=-1;
                 for(var i=0;i<lines.Count;i++){Charge(1);if(possible[i])good=i;previous[i]=good;}
-                Ensure(style.Before+lines[0].Height);var fresh=Math.Abs(y-owner.page.Top)<1e-9;y+=style.Before;var at=0;
+                Ensure(style.Before+lines[0].Height);var fresh=Math.Abs(y-columnTopY)<1e-9;y+=style.Before;var at=0;
                 while(at<lines.Count)
                 {
                     Charge(1);var last=Fit(at,bottom-y);var end=last==lines.Count&&(at==0||lines.Count-at>=style.WidowLines)?last:previous[Math.Min(last,lines.Count-1)];
                     if(end<=at||end<lines.Count&&end-at<style.OrphanLines)
                     {
                         if(fresh)throw new NotSupportedException("Flow orphan/widow constraints cannot fit fresh pages; content is not discarded.");
-                        NewPage();fresh=true;if(at==0)y+=style.Before;continue;
+                        AdvanceColumnOrPage();fresh=true;if(at==0)y+=style.Before;continue;
                     }
                     for(var i=at;i<end;i++)Draw(i);at=end;
-                    if(at<lines.Count){NewPage();fresh=true;}
+                    if(at<lines.Count){AdvanceColumnOrPage();fresh=true;}
                 }
             }
             y=Math.Min(bottom,y+style.After);
-            void Draw(int i){var indent=i==0?style.FirstLineIndent:0;DrawLine(lines[i],style,owner.page.Left+indent,y,width-indent,block);y+=lines[i].Height;}
+            void Draw(int i)
+            {
+                var indent=i==0?style.FirstLineIndent:0;
+                var colLeft=ActiveLeft;
+                var colAvail=ActiveWidth-style.LeftIndent-style.RightIndent;
+                DrawLine(lines[i],style,colLeft+style.LeftIndent+indent,y,colAvail-indent,block);
+                y+=lines[i].Height;
+            }
         }
         internal FlowResult Build()
         {
@@ -487,10 +514,19 @@ public sealed partial class FlowDocument
                     case Image image:
                         var w=Math.Min(width,image.Width??image.PixelsX*25.4/96);var h=w*image.PixelsY/image.PixelsX;if(h>height){w*=height/h;h=height;}Ensure(h);EmittedImage(image.PixelsX,image.PixelsY);var id=writer.AddEncodedImage(image.Bytes,image.Format);current.AddImage(id,new Box(owner.page.Left,y,w,h));y=Math.Min(bottom,y+h+image.After);break;
                     case Table table:DrawTable(table,index);break;
+                    case SetColumnsBlock cols:ApplyColumns(cols);break;
+                    case ColumnBreakBlock:AdvanceColumnOrPage();break;
+                    case FloatImageBlock fImg:DrawFloatingImage(fImg,index);break;
+                    case FloatBoxBlock fBox:DrawFloatingBox(fBox,index);break;
+                    case ClearFloatsBlock:ClearActiveFloats();break;
+                    case AnchorBlock anchor:RecordAnchor(anchor);break;
+                    case DeferredParagraphBlock deferred:DrawDeferredParagraph(deferred,index);break;
+                    case HorizontalRuleBlock hr:DrawHorizontalRule(hr);break;
                 }
             }
+            FinishDeferredHolders();
             FinishDeferredPageTexts();
-            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),TableFragments=tableFragments.Count==0?null:tableFragments.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly()};
+            return new(writer.BuildPackage(),pages,result.AsReadOnly()){PageTexts=pageTexts.Count==0?null:pageTexts.AsReadOnly(),TableFragments=tableFragments.Count==0?null:tableFragments.AsReadOnly(),Boxes=boxTraces.Count==0?null:boxTraces.AsReadOnly(),PositionedParagraphs=positioned.Count==0?null:positioned.AsReadOnly(),PositionedImages=positionedImages.Count==0?null:positionedImages.AsReadOnly(),ImageBlocks=imageBlocks.Count==0?null:imageBlocks.AsReadOnly(),Floats=floatTraces.Count==0?null:floatTraces.AsReadOnly(),Anchors=anchorTraces.Count==0?null:anchorTraces.AsReadOnly()};
         }
     }
 }

@@ -18,12 +18,15 @@ public sealed record FlowParagraphBox(double? Width=null,FlowPadding? Padding=nu
     /// <summary>Reserved spacing outside the right border; explicit widths do not expand into it.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
     public double MarginRight{get;init;}
+    /// <summary>Optional uniform corner radius in millimetres for rounded background fill and border stroke.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)]
+    public double BorderRadius{get;init;}
 }
 public sealed record FlowBoxTrace(int Page,int Block,Box Outer,Box Padding,Box Content,int Lines);
 
 public sealed partial class FlowDocument
 {
-    private sealed record BoxStyle(double Width,FlowPadding Padding,double BorderWidth,Rgba? Background,Rgba? BorderColor,double MarginLeft,double MarginRight);
+    private sealed record BoxStyle(double Width,FlowPadding Padding,double BorderWidth,Rgba? Background,Rgba? BorderColor,double MarginLeft,double MarginRight,double BorderRadius=0);
     private sealed record BoxedParagraph(string Text,RichSpan[]? Spans,ParagraphStyle Style,BoxStyle Box):Block;
     private static decimal BoxNumber(double value)
     {
@@ -42,8 +45,8 @@ public sealed partial class FlowDocument
         ArgumentNullException.ThrowIfNull(box);
         if(!style.KeepTogether)throw new NotSupportedException("Paragraph boxes require explicit KeepTogether=true; split box rendering is not supported.");
         var p=box.Padding??new();
-        foreach(var value in new[]{p.Top,p.Right,p.Bottom,p.Left,box.BorderWidth,box.MarginLeft,box.MarginRight})
-            if(!double.IsFinite(value)||value<0||value>5000||value!=0&&value<.001)throw new ArgumentException("Box margin/padding/border requires0 or finite0.001..5000mm.");
+        foreach(var value in new[]{p.Top,p.Right,p.Bottom,p.Left,box.BorderWidth,box.MarginLeft,box.MarginRight,box.BorderRadius})
+            if(!double.IsFinite(value)||value<0||value>5000||value!=0&&value<.001)throw new ArgumentException("Box margin/padding/border/radius requires 0 or finite 0.001..5000mm.");
         if(box.BorderWidth>100)throw new ArgumentException("Paragraph border width exceeds100mm.");
         if(box.Width is{}explicitWidth&&(!double.IsFinite(explicitWidth)||explicitWidth<.001||explicitWidth>5000))throw new ArgumentException("Paragraph content width requires finite0.001..5000mm.");
         if(box.Background is{Alpha:not 255}||box.BorderColor is{Alpha:not 255})throw new NotSupportedException("Paragraph box background and border must be opaque; no group-opacity equivalence is claimed.");
@@ -65,7 +68,7 @@ public sealed partial class FlowDocument
             if(stored+insets>available||box.Width==null&&stored+insets!=available)
                 throw new NotSupportedException("Paragraph content width cannot retain exact serialized margin geometry.");
         }
-        return new((double)width,p,box.BorderWidth,box.Background,box.BorderColor,box.MarginLeft,box.MarginRight);
+        return new((double)width,p,box.BorderWidth,box.Background,box.BorderColor,box.MarginLeft,box.MarginRight,box.BorderRadius);
     }
     /// <summary>Automatically measure/wrap a plain paragraph inside an explicit unsplit box.
     /// The existing Before/After are vertical outer margins. No content is shortened or scaled.</summary>
@@ -124,7 +127,14 @@ public sealed partial class FlowDocument
             // before paragraph content. No transparent wrapper/group is introduced.
             if(b.Background is{}background)
             {
-                Decoration();Rect(padding.X,padding.Y,padding.Width,padding.Height,new(background.Red,background.Green,background.Blue));
+                Decoration();
+                if(b.BorderRadius>0)
+                {
+                    var r=Math.Max(0,Math.Min(b.BorderRadius-b.BorderWidth/2,Math.Min(padding.Width,padding.Height)/2));
+                    var fillPath=BuildRoundedRectPath(0,0,padding.Width,padding.Height,r);
+                    current.AddPath(fillPath,padding,stroke:false,fill:true,style:new(FillColor:new OfdColor([background.Red,background.Green,background.Blue])));
+                }
+                else Rect(padding.X,padding.Y,padding.Width,padding.Height,new(background.Red,background.Green,background.Blue));
             }
             if(b.BorderWidth>0)
             {
@@ -133,7 +143,9 @@ public sealed partial class FlowDocument
                 if(BoxNumber(x1)-border/2<0||BoxNumber(yy1)-border/2<0||BoxNumber(xx2)+border/2>BoxNumber(outer.Width)||BoxNumber(yy2)+border/2>BoxNumber(outer.Height))
                     throw new NotSupportedException("Uniform paragraph border cannot retain exact serialized stroke enclosure.");
                 var color=b.BorderColor??new Rgba(0,0,0);
-                var path=new PathData([new("M",x1,yy1),new("L",xx2,yy1),new("L",xx2,yy2),new("L",x1,yy2),new("C")]);
+                var path=b.BorderRadius>0
+                    ? BuildRoundedRectPath(x1,yy1,xx2-x1,yy2-yy1,Math.Min(b.BorderRadius,Math.Min(xx2-x1,yy2-yy1)/2))
+                    : new PathData([new("M",x1,yy1),new("L",xx2,yy1),new("L",xx2,yy2),new("L",x1,yy2),new("C")]);
                 current.AddPath(path,outer,stroke:true,fill:false,style:new(LineWidth:b.BorderWidth,StrokeColor:new OfdColor([color.Red,color.Green,color.Blue])){Join="Miter"});
             }
             var lineTop=BoxNumber(content.Y);

@@ -320,6 +320,33 @@ var result = flow.Build();
 result.Package.Write("flow.ofd", overwrite: true);
 ```
 
+### 5.4 高级排版与 Markdown / 安全 HTML → OFD
+
+```csharp
+using Ofdrw.Converter;
+using Ofdrw.Core;
+using Ofdrw.Layout;
+using Ofdrw.Net;
+
+// 多栏、左右浮动图文环绕、圆角边框与双遍目录回填
+var adv = new FlowDocument(new FlowPage());
+int fi = adv.AddFont("NotoSansSC", font.Bytes);
+var st = new ParagraphStyle(fi, Size: 3.8, LineSpacing: 1.35) { LeftIndent = 4, RightIndent = 4 };
+adv.AddDeferredParagraph((anchors, total) => $"第一章见第 {anchors["ch1"]} 页，共 {total} 页", st);
+adv.AddBoxedParagraph("圆角提示框", st with { KeepTogether = true },
+    new FlowParagraphBox(Padding: new FlowPadding(3, 4, 3, 4), BorderWidth: 0.3,
+        Background: new Rgba(235, 244, 255), BorderColor: new Rgba(60, 110, 180)) { BorderRadius = 2.0 });
+adv.SetColumns(2, columnGapMm: 6);
+adv.AddAnchor("ch1");
+adv.AddParagraph("双栏正文示例……", st);
+adv.Build().Package.Write("advanced_flow.ofd", overwrite: true);
+
+// 纯托管 Markdown / 安全 HTML 子集直转 OFD（默认禁用外网请求与脚本执行）
+OfdToolkit.FromMarkdown("# 标题\n\n支持 **加粗**、列表、表格与受限本地图片。", font.Bytes, "md.ofd",
+    new MarkdownOfdOptions(AllowedImageDirectory: "assets"));
+OfdToolkit.FromHtml("<h1>报告</h1><p>受限安全 <b>HTML</b> 子集。</p>", font.Bytes, "html.ofd");
+```
+
 ---
 
 ## 6. OFD 导出为 PDF / 图片 / SVG / HTML

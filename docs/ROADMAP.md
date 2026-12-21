@@ -38,7 +38,7 @@
 | `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[x] 已完成` |
 | `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[x] 已完成` |
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[x] 已完成` |
-| `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[ ] 待开始` |
+| `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[x] 已完成` |
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[ ] 待开始` |
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[ ] 待开始` |
 | `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[ ] 待开始` |
@@ -138,12 +138,12 @@
   - `src/Ofdrw.Converter/`（新增轻量 `MarkdownOfdConverter` / `SimpleHtmlOfdConverter`）
   - `src/Ofdrw.Net/OfdToolkit.cs`、`src/Ofdrw.Net/OfdToolkitModels.cs`
 - **具体交付清单**：
-  - [ ] 段落排版增强：首行缩进、左右缩进、段前/段后间距、行高倍率与孤行/寡行控制。
-  - [ ] 盒子与边框增强：圆角矩形边框、背景色填充与内边距（Padding）。
-  - [ ] 表格增强：跨页重复多行表头内支持 `RowSpan` 合并。
-  - [ ] 高级布局：浮动块（Float / 左浮/右浮图文环绕）、绝对/相对定位块、多栏排版（Multi-column）。
-  - [ ] 双遍占位回填（类似 Java `AreaHolderBlock`）：支持动态目录（TOC）页码与“第 X 页 / 共 Y 页”跨区块回填。
-  - [ ] 轻量纯托管转换器：Markdown → OFD（标题、段落、加粗/斜体、列表、引用、代码块、表格、图片）与受限安全 HTML 子集 → OFD（`h1`–`h6`/`p`/`ul`/`ol`/`table`/`img`/基础内联样式），并在 `OfdToolkit` 暴露高层入口。
+  - [x] 段落排版增强：首行缩进、左右缩进、段前/段后间距、行高倍率与孤行/寡行控制。
+  - [x] 盒子与边框增强：圆角矩形边框、背景色填充与内边距（Padding）。
+  - [x] 表格增强：跨页重复多行表头内支持 `RowSpan` 合并。
+  - [x] 高级布局：浮动块（Float / 左浮/右浮图文环绕）、绝对/相对定位块、多栏排版（Multi-column）。
+  - [x] 双遍占位回填（类似 Java `AreaHolderBlock`）：支持动态目录（TOC）页码与“第 X 页 / 共 Y 页”跨区块回填。
+  - [x] 轻量纯托管转换器：Markdown → OFD（标题、段落、加粗/斜体、列表、引用、代码块、表格、图片）与受限安全 HTML 子集 → OFD（`h1`–`h6`/`p`/`ul`/`ol`/`table`/`img`/基础内联样式），并在 `OfdToolkit` 暴露高层入口。
 - **验收标准**：
   - 覆盖多栏、浮动、圆角背景框、跨行表头与双遍 TOC 页码回填的布局断言测试通过。
   - Markdown 与受限 HTML 转换不引入外部解析器，不执行脚本/外部网络请求，遇超预算或不支持标签显式降级或拒绝。
