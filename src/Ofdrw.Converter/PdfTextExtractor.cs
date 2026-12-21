@@ -108,7 +108,7 @@ public static class PdfTextExtractor
         if(text.Length==0)return;characters=checked(characters+text.Length);if(characters>limits.MaxCharacters)throw new InvalidDataException("PDF text character limit exceeded.");if(blocks.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text block limit exceeded.");blocks.Add(text);
     }
 
-    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null);
+    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null,bool IsStroked=false);
 
     internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false,bool allowClipOperators=false)
     {
@@ -134,7 +134,7 @@ public static class PdfTextExtractor
                 fontRef=fontRef with{IsBold=true,FontWeight=Math.Max(fontRef.FontWeight??700,700)};
             else if(tr==2)
                 fontRef=new PdfFontReference("","" ,IsBold:true,IsItalic:false,FontWeight:700);
-            runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes));
+            runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes,IsStroked:tr==2));
         }
         void Emit()
         {

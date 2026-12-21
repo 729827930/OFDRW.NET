@@ -230,10 +230,9 @@ internal static class PdfFontFidelityTests
         Eq(null, texts[0].Weight);
         Eq(false, texts[0].Stroke);
         Eq(false, texts[0].Italic);
-        // Synthetic bold SimSun
+        // Default: Weight="700" with Fill-only (no forced Stroke double-bolding)
         Eq(700, texts[1].Weight);
-        Eq(true, texts[1].Stroke);
-        Yes((texts[1].Style?.LineWidth ?? 0) > 0);
+        Eq(false, texts[1].Stroke);
         // Dedicated bold+italic DengXian
         Eq(700, texts[2].Weight);
         Eq(false, texts[2].Stroke);
@@ -247,6 +246,31 @@ internal static class PdfFontFidelityTests
         Yes(svg.Length > 0);
         var outPdf = PdfExporter.Build(reader);
         Yes(outPdf.Length > 0);
+
+        // Opt-in SynthesizeBoldStroke adds a subtle stroke for non-dedicated bold fonts
+        var optIn = PdfOfdConverter.Convert(pdf, baseFont, new PdfOfdConversionOptions
+        {
+            OmitUnusedFont = true,
+            SynthesizeBoldStroke = true,
+            FontResolver = r => r.FamilyName switch
+            {
+                "宋体" => new PdfResolvedFont(baseFont, "宋体", "SimSun", IsDedicatedBoldFace: false),
+                "DengXian" => new PdfResolvedFont(boldDedicatedFont, "等线", "DengXian", IsDedicatedBoldFace: true, IsDedicatedItalicFace: true),
+                _ => null
+            }
+        });
+        using var msOpt = new MemoryStream();
+        optIn.Package.Write(msOpt);
+        msOpt.Position = 0;
+        using var readerOpt = OfdReader.Open(msOpt);
+        var optTexts = readerOpt.GetPage(1).TextObjects;
+        Eq(700, optTexts[1].Weight);
+        Eq(true, optTexts[1].Stroke);
+        Yes((optTexts[1].Style?.LineWidth ?? 0) > 0);
+        Eq(false, optTexts[2].Stroke);
+        Yes(PageRasterizer.Render(readerOpt, 1, 200, 140).Length == 200 * 140 * 3);
+        Yes(SvgPageExporter.Build(readerOpt, 1).Length > 0);
+        Yes(PdfExporter.Build(readerOpt).Length > 0);
     }
 
     static byte[] Deflate(byte[] raw)

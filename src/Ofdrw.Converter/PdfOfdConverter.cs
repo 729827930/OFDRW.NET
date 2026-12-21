@@ -21,8 +21,8 @@ public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool Inc
     public PdfInputLimits? InputLimits { get; init; }
     public Func<PdfFontReference,PdfResolvedFont?>? FontResolver { get; init; }
     public bool PreferEmbeddedPdfFonts { get; init; } = true;
-    public bool SynthesizeBoldStroke { get; init; } = true;
-    public double SyntheticBoldStrokeRatio { get; init; } = 0.028;
+    public bool SynthesizeBoldStroke { get; init; } = false;
+    public double SyntheticBoldStrokeRatio { get; init; } = 0.012;
 }
 
 public sealed record PdfOfdPageInfo(int PageNumber,double WidthMm,double HeightMm,int Runs,int GraphicsPaths=0,int Images=0);
@@ -199,16 +199,16 @@ public static class PdfOfdConverter
                 var isBold=run.Font?.IsBold==true;
                 var isItalic=run.Font?.IsItalic==true;
                 int? weight=isBold?Math.Clamp(run.Font?.FontWeight??700,600,900):null;
-                var applySyntheticBold=isBold&&!chosen.IsDedicatedBold&&options.SynthesizeBoldStroke&&options.SyntheticBoldStrokeRatio>0;
-                var strokeWidthMm=applySyntheticBold?Math.Max(0.04,Math.Round(sizeMm*options.SyntheticBoldStrokeRatio,3)):0;
+                var applyStroke=run.IsStroked||(isBold&&!chosen.IsDedicatedBold&&options.SynthesizeBoldStroke&&options.SyntheticBoldStrokeRatio>0);
+                var strokeWidthMm=applyStroke?Math.Max(0.03,Math.Round(sizeMm*options.SyntheticBoldStrokeRatio,3)):0;
                 var measuredAdvance=chosen.Metrics.Measure(run.Text,sizeMm).Advance;
-                var width=Math.Max(sizeMm*0.5,measuredAdvance+sizeMm*0.35+(applySyntheticBold?strokeWidthMm*2:0));
+                var width=Math.Max(sizeMm*0.5,measuredAdvance+sizeMm*0.35+(applyStroke?strokeWidthMm*2:0));
                 var boxY=Math.Max(0,yMm-sizeMm);
                 var localY=yMm-boxY;
                 var boxH=Math.Min(Math.Max(0.1,heightMm-boxY),Math.Max(localY+sizeMm*0.4,sizeMm*1.4));
                 var boundary=new Box(xMm,boxY,Math.Min(width,Math.Max(0.1,widthMm-xMm)),boxH);
-                var textStyle=applySyntheticBold?new GraphicStyle(LineWidth:strokeWidthMm,FillColor:new OfdColor([0,0,0]),StrokeColor:new OfdColor([0,0,0])):null;
-                page.AddStyledText(run.Text,boundary,chosen.Id!.Value,sizeMm,stroke:applySyntheticBold,fill:true,weight:weight,italic:isItalic,y:localY,style:textStyle);
+                var textStyle=applyStroke?new GraphicStyle(LineWidth:strokeWidthMm,FillColor:new OfdColor([0,0,0]),StrokeColor:new OfdColor([0,0,0])):null;
+                page.AddStyledText(run.Text,boundary,chosen.Id!.Value,sizeMm,stroke:applyStroke,fill:true,weight:weight,italic:isItalic,y:localY,style:textStyle);
             }
             totalRuns+=runs.Count;totalChars+=chars;
             pages.Add(new(index+1,widthMm,heightMm,runs.Count,gfx.Paths.Count,gfx.Images.Count));
