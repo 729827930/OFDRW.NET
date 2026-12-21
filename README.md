@@ -38,7 +38,8 @@
 | **零运行时依赖** | 完全基于 .NET 基础类库（BCL）纯托管实现，无需安装 Java/JDK、AWT、PDFBox、SkiaSharp、ImageSharp 或 BouncyCastle，Docker 部署干净轻量 |
 | **现代多框架覆盖** | 全部 16 个库项目默认编译 `net8.0;net10.0`，无缝支持 **.NET 8 / 9 / 10 / 11**（Windows / Linux / macOS） |
 | **一站式高层门面** | 通过 `Ofdrw.Net` 中的 `OfdToolkit` 静态门面，几行代码即可完成读/写/搜/转/合/签/加密/归档全流程 |
-| **PDF → OFD 字体与字重保真** | 内置纯托管 PDF 解析引擎，支持内嵌 `/FontFile2` 提取、GBK 字体名解码、按需剥离 Windows 宋体（`simsun.ttc`）屏幕点阵表、`PdfFontResolver` 多字体自动匹配与标准 `Weight`/`Italic` 保真 |
+| **PDF → OFD 字体与字重保真** | 内置纯托管 PDF 解析引擎，支持内嵌 `/FontFile2` 提取、GBK 字体名解码、按需剥离 Windows 宋体（`simsun.ttc`）屏幕点阵表、`PdfFontResolver` 多字体自动匹配、标准 `Weight`/`Italic` 保真与**跨页图片 SHA-256 去重复用** |
+| **电子病历 OFD-H（GB/T 48666—2026）** | 内置 `Ofdrw.Medical` 模块，覆盖三层资源规范化（`PublicRes`/`DocumentRes`/`PageRes`）、双层扫描 OCR、UTF-8 XML/JSON 机读段、ZIP 线性化、SM2/SES 签章 + 时间戳（默认 `yyyyMMddHHmmss` 兼容 WPS/数科/福昕）、签后加注与检索/`ContinueSign`、患者维度组合脱敏、`Versions`/`DocInfo_N`/`OFDEntries.xml` 及 20 项条款合规校验 |
 | **安全与防 DoS 加固** | SM2 蒙哥马利阶梯常量时间标量乘、SM4 PKCS#7 与 C3/摘要常量时间校验、`ZeroMemory` 私钥内存清零；ZIP/XML/图像/字体全链路实施严格预算限额，不静默吞错 |
 
 ---
@@ -76,6 +77,11 @@
   - OpenSSL 4.1.0 国密原语交叉校验：**`4 / 4` 通过**
   - `scripts/pack-local.ps1` 全套 16 个 NuGet 包打包与 `ConsumerSmokeTest` 离线端到端冒烟：**通过**
   - 真实复杂业务 PDF（含未内嵌字体的 GBK 宋体报表与扫描件）批量转换：字体匹配、`Weight="700"` 粗细保真与宽度度量零截断验证通过
+  - **真实医院电子病历 OFD-H 验收**：《长期医嘱单》（1 页，327.5 KB）与《临时医嘱单》（6 页，跨页图片去重后从 1,199.4 KB 降至 **702.8 KB / -41.7%**）在 SES v4 + 可信时间戳 + 三层资源 + 签后加注就绪 + `OFDEntries.xml` 配置下均达到 **`18 Pass / 0 Warning / 0 Fail`**（2 项非双层/单版本 `NotApplicable`），并经 WPS 实测正常打开与验签识别（默认 `SignatureDateTime` 为 14 位 `yyyyMMddHHmmss` 兼容格式）
+- **OFD-H（GB/T 48666—2026）诚实边界**：
+  - **§9.2 客户端阅读器 UI**（打开 `OFD-H` 自动禁用编辑、弹窗提示违规项、拉起外部附件）属于桌面/Web 阅读软件前端范畴，不在纯 SDK 库内（底层渲染、验签与 20 项校验引擎已完备）
+  - **超大流式 ZIP64 与专业医学转码**：当前采用确定性有界内存 Classic ZIP，数百 MB 以上超大影像/视频建议按 §7.4.c 走外部附件；已支持 GIF→PNG 与 `OfdHDicomImageInfo` 诊疗溯源字段，不内置 DICOM 像素解码或 FFmpeg 音视频转码
+  - **商密资质与第三方认证（§8.a / §9.2.e）**：生产环境需接入经国家密码主管部门认可的商用密码设备/权威 CA 证书与 TSA 服务（SDK 已提供 `OfdExternalSm2SignContainerOptions` 与 `TimestampTokenProvider` 标准回调），如需权威测评报告请将业务系统送检
 - **尚未重跑 / 历史保留**：
   - 当前验证机未安装 Java 21 / Linux Poppler / RSVG / Cairo / HarfBuzz 工具链，最新提交尚未重跑完整的跨实现视觉对照矩阵；历史严格零容差像素比对记录详见 [docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md) 与 [docs/inventory/migration-status.json](docs/inventory/migration-status.json)。
 
@@ -119,6 +125,17 @@ OfdToolkit.FromPdf(
     outputOfdPath: "report.ofd",
     fallbackFontBytes: fallback,
     fontResolver: PdfFontResolver.FromSystemFonts());
+
+// 4. PDF → OFD-H（GB/T 48666—2026）与 20 项条款合规校验
+using Ofdrw.Medical;
+var meta = new OfdHMetadata("P-001", "张医生", DateOnly.FromDateTime(DateTime.Now), ["医嘱", "OFD-H"], "临时医嘱单");
+byte[] ofdH = OfdToolkit.FromPdfToOfdHBytes(File.ReadAllBytes("orders.pdf"), fallback, new OfdHPackageOptions(meta)
+{
+    EnablePostSignAnnotations = true,
+    IncludeEntryManifest = true
+}, PdfFontResolver.FromSystemFonts());
+OfdHValidationReport report = OfdToolkit.ValidateOfdH(ofdH);
+Console.WriteLine($"OFD-H Passed={report.AllRequiredPassed} ({report.Clauses.Count} clauses)");
 ```
 
 > **完整教程**：字体准备、流式排版、水印、SM2/SES 签章、骑缝章、时间戳、GM/T 0099 加解密、OFD-A 归档修复及 Linux/Docker 部署指南，请阅读 **[docs/USAGE.md](docs/USAGE.md)**。
@@ -198,6 +215,7 @@ Linux / macOS 或隔离环境请先参考 [scripts/dev-env.sh](scripts/dev-env.s
 | --- | --- |
 | **[docs/USAGE.md](docs/USAGE.md)** | 完整 SDK 调用说明文档（推荐新手首选） |
 | [README.en.md](README.en.md) | English README |
+| [docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md) | `v0.2.0` GitHub Release 发布说明草稿（OFD-H / GB/T 48666—2026） |
 | [docs/RELEASE-NOTES-v0.1.0.md](docs/RELEASE-NOTES-v0.1.0.md) | `v0.1.0` GitHub Release 发布说明草稿 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 架构设计与模块分层 |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | 上游 Java `ofdrw` 迁移映射与差异说明 |

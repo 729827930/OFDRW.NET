@@ -38,7 +38,8 @@ In the Java ecosystem, [**ofdrw/ofdrw**](https://github.com/ofdrw/ofdrw) is a wi
 | **Zero Runtime Dependencies** | 100% pure .NET Base Class Library (BCL). No Java/JVM, AWT, PDFBox, SkiaSharp, ImageSharp, or BouncyCastle required — ideal for slim containers and offline deployments |
 | **Modern Multi-TFM Support** | All 16 library projects target `net8.0;net10.0`, seamlessly supporting **.NET 8 / 9 / 10 / 11** across Windows, Linux, and macOS |
 | **One-Stop Facade SDK** | `Ofdrw.Net` (`OfdToolkit`) exposes clean static methods for reading, searching, exporting, importing, merging, watermarking, SM2/SES signing, GM/T 0099 encryption, and OFD-A repair |
-| **PDF → OFD Font & Weight Fidelity** | Pure managed PDF engine supporting embedded `/FontFile2` extraction, GBK font name decoding, opt-in bitmap-table stripping (`EBDT`/`EBLC`/`EBSC`) for Windows SimSun (`simsun.ttc`), `PdfFontResolver` multi-font matching, and standard `Weight`/`Italic` preservation |
+| **PDF → OFD Font & Weight Fidelity** | Pure managed PDF engine supporting embedded `/FontFile2` extraction, GBK font name decoding, opt-in bitmap-table stripping (`EBDT`/`EBLC`/`EBSC`) for Windows SimSun (`simsun.ttc`), `PdfFontResolver` multi-font matching, standard `Weight`/`Italic` preservation, and **cross-page SHA-256 image deduplication** |
+| **OFD-H Medical Records (GB/T 48666—2026)** | Dedicated `Ofdrw.Medical` module covering 3-tier resource normalization (`PublicRes`/`DocumentRes`/`PageRes`), double-layer scanned OCR, UTF-8 XML/JSON machine-readable payloads, ZIP linearization, SM2/SES signing + trusted timestamps (default 14-digit `yyyyMMddHHmmss` `SignatureDateTime` for WPS/Suwell/Foxit compatibility), post-sign annotations/search/`ContinueSign`, patient-level combine & de-identification, `Versions`/`DocInfo_N`/`OFDEntries.xml`, and a 20-clause compliance validator |
 | **Hardened Crypto & Resource Budgets** | Constant-time SM2 Montgomery ladder scalar multiplication, constant-time SM4 PKCS#7 and C3/digest checks, `ZeroMemory` key clearing, and strict ZIP/XML/image/font work budgets — failing loudly instead of silently dropping content |
 
 ---
@@ -76,6 +77,11 @@ We maintain this project with transparency and verifiable honesty. The table bel
   - OpenSSL 4.1.0 GM cryptographic cross-check: **`4 / 4` passed**
   - `scripts/pack-local.ps1` (all 16 `.nupkg` packages) and offline `ConsumerSmokeTest`: **passed**
   - Real-world complex PDF batch conversion (including unembedded GBK SimSun report PDFs and scanned medical records): font matching, `Weight="700"` fidelity, and zero right-edge clipping verified
+  - **Real hospital OFD-H acceptance**: *Long-Term Orders* (1 page, 327.5 KB) and *Temporary Orders* (6 pages, shrinking from 1,199.4 KB to **702.8 KB / -41.7%** via cross-page image deduplication) both passed **`18 Pass / 0 Warning / 0 Fail`** (`2 NotApplicable`) with SES v4 + timestamp + 3-tier resources + post-sign annotations + `OFDEntries.xml`, and opened cleanly in WPS with readable signature metadata (`yyyyMMddHHmmss`)
+- **OFD-H (GB/T 48666—2026) open boundaries**:
+  - **§9.2 Viewer UI** (auto-locking edit controls on `OFD-H`, warning dialogs, launching external attachments) belongs in desktop/web reader applications; this SDK supplies the underlying rendering, verification, and 20-clause validator
+  - **Streaming ZIP64 & medical transcoding**: uses deterministic bounded in-memory Classic ZIP (use external attachments per §7.4.c for multi-hundred-MB DICOM/video); includes GIF→PNG and `OfdHDicomImageInfo` traceability metadata, without bundled DICOM pixel decoders or FFmpeg
+  - **Commercial crypto compliance & 3rd-party certification (§8.a / §9.2.e)**: production deployments should connect certified CA certificates, HSM/signature servers, and TSA endpoints via `OfdExternalSm2SignContainerOptions` and `TimestampTokenProvider`
 - **Not yet re-run / historical**:
   - The current Windows validation host does not have Java 21 / Linux Poppler / RSVG / Cairo / HarfBuzz installed, so the full cross-implementation visual matrix has not been re-run on the latest commit; historical strict pixel comparisons remain tracked in [docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md) and [docs/inventory/migration-status.json](docs/inventory/migration-status.json).
 
@@ -119,6 +125,17 @@ OfdToolkit.FromPdf(
     outputOfdPath: "report.ofd",
     fallbackFontBytes: fallback,
     fontResolver: PdfFontResolver.FromSystemFonts());
+
+// 4. PDF -> OFD-H (GB/T 48666-2026) & 20-clause compliance check
+using Ofdrw.Medical;
+var meta = new OfdHMetadata("P-001", "Dr. Zhang", DateOnly.FromDateTime(DateTime.Now), ["Orders", "OFD-H"], "MedicalOrders");
+byte[] ofdH = OfdToolkit.FromPdfToOfdHBytes(File.ReadAllBytes("orders.pdf"), fallback, new OfdHPackageOptions(meta)
+{
+    EnablePostSignAnnotations = true,
+    IncludeEntryManifest = true
+}, PdfFontResolver.FromSystemFonts());
+OfdHValidationReport report = OfdToolkit.ValidateOfdH(ofdH);
+Console.WriteLine($"OFD-H Passed={report.AllRequiredPassed} ({report.Clauses.Count} clauses)");
 ```
 
 > For comprehensive examples (fonts, flowing layout, watermarks, SM2/SES signing, riding stamps, timestamps, GM/T 0099 encryption, OFD-A normalization, and Linux/Docker font deployment), see **[docs/USAGE.md](docs/USAGE.md)** (Chinese).
@@ -194,6 +211,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-openssl-interop.ps1
 
 - **[README.md](README.md)** — 简体中文首页
 - **[docs/USAGE.md](docs/USAGE.md)** — Complete SDK Usage Guide (Chinese)
+- **[docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md)** — Draft GitHub Release Notes for `v0.2.0` (OFD-H / GB/T 48666—2026)
 - **[docs/RELEASE-NOTES-v0.1.0.md](docs/RELEASE-NOTES-v0.1.0.md)** — Draft GitHub Release Notes for `v0.1.0`
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Architecture & layering
 - **[docs/MIGRATION.md](docs/MIGRATION.md)** — Upstream Java `ofdrw` migration mapping
