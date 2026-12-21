@@ -144,6 +144,7 @@ dotnet run --project samples/ConsumerSmokeTest/ConsumerSmokeTest.csproj -c Relea
 
 - **[docs/USAGE.md](docs/USAGE.md)** — Complete usage guide (Chinese)
 - **[docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md)** — `v0.2.0` Release Notes
+- **[docs/ROADMAP.md](docs/ROADMAP.md)** — Modular Completion Roadmap (M01–M10, ZH)
 - [README.md](README.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/MIGRATION.md](docs/MIGRATION.md) · [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
 ---

@@ -153,6 +153,7 @@ Linux / macOS 隔离环境可参考 [scripts/dev-env.sh](scripts/dev-env.sh)。
 
 - **[docs/USAGE.md](docs/USAGE.md)** — 完整中文调用教程
 - **[docs/RELEASE-NOTES-v0.2.0.md](docs/RELEASE-NOTES-v0.2.0.md)** — `v0.2.0` 发布说明
+- **[docs/ROADMAP.md](docs/ROADMAP.md)** — 分模块补齐路线图（M01–M10）
 - [README.en.md](README.en.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/MIGRATION.md](docs/MIGRATION.md) · [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
 ---
