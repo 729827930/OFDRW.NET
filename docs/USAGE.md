@@ -1,0 +1,470 @@
+# OFDRW.NET 调用说明文档
+
+本文档面向直接在 .NET 项目中集成 `OFDRW.NET` 的开发者，涵盖引用安装、字体准备、读取检索、PDF/图片/文本互转、固定与流式创建、合并水印、国密 SM2/SES 签章、GM/T 0099 加解密、OFD-A 归档修复以及生产部署注意事项。
+
+---
+
+## 目录
+
+1. [环境要求与引用方式](#1-环境要求与引用方式)
+2. [字体加载与中文字体准备](#2-字体加载与中文字体准备)
+3. [读取文本、元数据、关键词坐标与附件](#3-读取文本元数据关键词坐标与附件)
+4. [PDF 转 OFD（含多字体匹配与字重保真）](#4-pdf-转-ofd含多字体匹配与字重保真)
+5. [图片 / 纯文本 / 固定坐标 / 流式排版创建 OFD](#5-图片--纯文本--固定坐标--流式排版创建-ofd)
+6. [OFD 导出为 PDF / 图片 / SVG / HTML](#6-ofd-导出为-pdf--图片--svg--html)
+7. [合并、提取、删除、旋转、水印与叠加](#7-合并提取删除旋转水印与叠加)
+8. [国密 SM2 / SES 电子签章、验签与时间戳](#8-国密-sm2--ses-电子签章验签与时间戳)
+9. [OFD 加密与解密（GM/T 0099-2020）](#9-ofd-加密与解密gmt-0099-2020)
+10. [OFD-A 归档预检与规范化修复](#10-ofd-a-归档预检与规范化修复)
+11. [生产部署与常见问题](#11-生产部署与常见问题)
+
+---
+
+## 1. 环境要求与引用方式
+
+- **目标框架**：`net8.0;net10.0`（支持 **.NET 8 / 9 / 10 / 11**；旧版 `.NET Core 2.2` / `.NET Framework` 不支持）。
+- **外部运行时依赖**：**零**（纯 .NET BCL）。
+
+### 方式 A：项目源码引用（推荐）
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="path\to\OFDRW.NET\src\Ofdrw.Net\Ofdrw.Net.csproj" />
+</ItemGroup>
+```
+
+### 方式 B：本地 NuGet 包引用
+
+1. 在仓库根目录执行：
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/pack-local.ps1
+   ```
+   全套 15 个 `.nupkg` 会输出到 `artifacts/nuget/`。
+2. 在你的业务项目根目录 `NuGet.Config` 中加入本地包源（或复制到公司私有 NuGet 源），然后引用：
+   ```xml
+   <ItemGroup>
+     <PackageReference Include="Ofdrw.Net" Version="0.1.0" />
+   </ItemGroup>
+   ```
+
+### 方式 C：按需引用子模块
+
+如果只需轻量功能，也可单独引用：
+- 仅纯托管国密算法（SM2/SM3/SM4/ASN.1/X.509）：`Ofdrw.Gm`（零其他 `Ofdrw.*` 依赖）
+- 仅读取/检索：`Ofdrw.Reader`
+- 仅 PDF/图片/SVG/HTML 转换：`Ofdrw.Converter`
+- 仅归档预检与修复：`Ofdrw.Archive`
+
+---
+
+## 2. 字体加载与中文字体准备
+
+OFD 版式文档建议嵌入合法授权的 TrueType/OpenType（`.ttf` / `.otf`）字体以保证跨平台显示一致。
+
+```csharp
+using Ofdrw.Font;
+using Ofdrw.Net;
+
+// 1. 加载独立 .ttf / .otf / .woff（WOFF 1.0 会自动解码）
+OfdFontAsset regular = OfdFontLoader.FromFile("NotoSansSC-Regular.ttf");
+
+// 2. 从无点阵表的 .ttc / .otc 提取指定字面（faceIndex 从 0 开始）
+OfdFontAsset face0 = OfdFontLoader.FromCollectionFile(@"C:\Windows\Fonts\msyh.ttc", faceIndex: 0);
+
+// 3. 提取含小字号屏幕点阵表（EBDT/EBLC/EBSC）的 Windows 宋体 simsun.ttc
+byte[] simsunRaw = File.ReadAllBytes(@"C:\Windows\Fonts\simsun.ttc");
+byte[] simsunTtf = SfntFontCollection.Load(simsunRaw).ExtractFace(index: 0, stripBitmapTables: true);
+// 说明：index=0 为「宋体 (SimSun)」，index=1 为「新宋体 (NSimSun)」
+// 对独立 TTF 若包含可选点阵表，也可调用：
+byte[] cleaned = SfntFontCollection.StripOptionalBitmapTables(simsunTtf);
+```
+
+> **提示**：`SfntFontCollection.ExtractFace(index)` 默认仍严格拒绝点阵/可变字体表；只有显式传入 `stripBitmapTables: true` 且存在完整 `glyf`/`CFF ` 矢量轮廓时，才会剥离可选的 `EBDT`/`EBLC`/`EBSC` 表。
+
+---
+
+## 3. 读取文本、元数据、关键词坐标与附件
+
+```csharp
+using Ofdrw.Net;
+using Ofdrw.Reader;
+
+// 1. 读取全部文本（支持 byte[] / Stream / 文件路径）
+string fullText = OfdToolkit.ReadText("invoice.ofd", includeTemplates: true);
+
+// 2. 按页读取文本与总页数
+IReadOnlyList<string> pageTexts = OfdToolkit.ReadPageTexts("invoice.ofd");
+int pageCount = OfdToolkit.GetPageCount("invoice.ofd");
+
+// 3. 读取文档元数据
+var info = OfdToolkit.GetDocumentInfo("invoice.ofd");
+Console.WriteLine($"标题={info.Title}, 创建者={info.Creator}");
+
+// 4. 关键词坐标检索（单位：毫米 mm，默认启用跨 TextCode 拼接 CrossTextCode=true）
+var hits = OfdToolkit.FindKeywordPositions("invoice.ofd", ["合计", "金额"], includeTemplates: true);
+foreach (var hit in hits)
+{
+    Console.WriteLine($"P{hit.PageNumber} {hit.Keyword}: ({hit.Box.X:F2}, {hit.Box.Y:F2}, {hit.Box.Width:F2}x{hit.Box.Height:F2}) mm");
+}
+
+// 5. 提取附件
+var attachments = OfdToolkit.ExtractAttachments("invoice.ofd");
+foreach (var att in attachments)
+{
+    if (att.Bytes is not null)
+        File.WriteAllBytes(att.Name, att.Bytes);
+}
+```
+
+### 进阶：按区域读取文本 / 查看版本历史 / 摘要印章信息
+
+```csharp
+using Ofdrw.Core;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+
+byte[] bytes = File.ReadAllBytes("doc.ofd");
+using var reader = OfdReader.Open(new MemoryStream(bytes, writable: false));
+
+// 按矩形区域（mm）读取源基线文字
+var regionHits = reader.GetPageTextInRegion(pageNumber: 1, new Box(0, 0, 210, 80));
+
+// 读取 DocVersion 版本历史
+var versions = OfdVersionReader.ListVersions(reader);
+
+// 查看包内 SES v4 印章摘要（非密码学验签）
+var seals = OfdSealReader.ReadSeals(bytes);
+```
+
+---
+
+## 4. PDF 转 OFD（含多字体匹配与字重保真）
+
+### 4.1 推荐用法：多字体自动匹配 + 保留粗体/斜体
+
+```csharp
+using Ofdrw.Converter;
+using Ofdrw.Font;
+using Ofdrw.Net;
+
+// 准备兜底字体（当 PDF 既无内嵌字体、系统也未命中别名时使用）
+byte[] fallback = SfntFontCollection.Load(File.ReadAllBytes(@"C:\Windows\Fonts\simsun.ttc"))
+    .ExtractFace(0, stripBitmapTables: true);
+
+// 方式 1：自动扫描系统字体目录（Windows Fonts / Linux /usr/share/fonts）
+var systemResolver = PdfFontResolver.FromSystemFonts();
+
+OfdToolkit.FromPdf(
+    inputPdfPath: "report.pdf",
+    outputOfdPath: "report.ofd",
+    fallbackFontBytes: fallback,
+    fontResolver: systemResolver,
+    includeGraphics: true,
+    includeImages: true,
+    overwrite: true,
+    password: null); // 若为加密 PDF，传入打开口令
+
+// 方式 2：指定自定义字体目录（推荐用于 Linux / Docker 部署）
+var dirResolver = PdfFontResolver.FromDirectory("/app/fonts");
+byte[] ofdBytes = OfdToolkit.FromPdfToBytes(File.ReadAllBytes("report.pdf"), fallback, dirResolver);
+```
+
+`PdfFontResolver` 内置常见中英文别名匹配（自动处理 GBK 转义的 `/#CB#CE#CC#E5` 等字体名及 `,Bold`/`-Bold`/`Italic` 后缀）：
+- `宋体` / `SimSun` / `STSong` / `新宋体` / `NSimSun`
+- `黑体` / `SimHei` / `STHeiti`
+- `楷体` / `KaiTi` / `STKaiti`
+- `仿宋` / `FangSong` / `STFangsong`
+- `微软雅黑` / `Microsoft YaHei`（粗体优先 `msyhbd.ttc`）
+- `等线` / `DengXian`（粗体优先 `Dengb.ttf`）
+- `Arial` / `Helvetica`、`Times New Roman`、`Courier New`
+
+### 4.2 进阶控制：`PdfOfdConverter.Convert` 与 `PdfOfdConversionOptions`
+
+```csharp
+using Ofdrw.Converter;
+
+var options = new PdfOfdConversionOptions(IncludeGraphics: true, IncludeImages: true)
+{
+    AllowClipOperators = true,
+    OmitUnusedFont = true,         // 纯扫描件 PDF 不写入多余空字体（大幅减小体积）
+    AutoSubsetFont = true,         // 自动子集化嵌入的 TTF 字体
+    PreferEmbeddedPdfFonts = true, // 优先提取原 PDF 的 /FontFile2 内嵌字体
+    FontResolver = PdfFontResolver.FromSystemFonts(),
+    SynthesizeBoldStroke = false,  // 默认 false：只输出标准 Weight="700"，避免 WPS 等阅读器双重加粗
+    SyntheticBoldStrokeRatio = 0.012, // 仅当显式开启 SynthesizeBoldStroke 或 PDF 使用 2 Tr 时生效
+    InputLimits = new PdfInputLimits
+    {
+        AllowXRefStreams = true,
+        AllowCropBoxAndRotate = true,
+        AllowStandardEncryption = true,
+        AllowOffsetStartXRef = true,
+        Password = null
+    }
+};
+
+var result = PdfOfdConverter.Convert(File.ReadAllBytes("report.pdf"), fallback, options);
+result.Package.Write("report.ofd", overwrite: true);
+```
+
+> **提示**：对于只有 `宋体` 常规字库的 PDF（例如报表工具导出的 `/#CB#CE#CC#E5,Bold`），默认 `SynthesizeBoldStroke = false` 会输出标准 `<ofd:TextObject Weight="700">` 纯填充，在 WPS 等 OFD 阅读器中效果最接近原 PDF。若你的目标阅读器完全忽略 `Weight` 属性，可将 `SynthesizeBoldStroke = true` 按需开启。
+
+### 4.3 自定义字体映射回调
+
+```csharp
+Func<PdfFontReference, PdfResolvedFont?> customResolver = fontRef =>
+{
+    if (fontRef.FamilyName.Contains("黑体", StringComparison.Ordinal))
+        return new PdfResolvedFont(File.ReadAllBytes("fonts/simhei.ttf"), "黑体", "SimHei");
+    return null; // 返回 null 时回退到 fallbackFontBytes
+};
+```
+
+---
+
+## 5. 图片 / 纯文本 / 固定坐标 / 流式排版创建 OFD
+
+### 5.1 多图转 OFD / 纯文本转 OFD
+
+```csharp
+using Ofdrw.Net;
+
+// 支持 PNG / JPEG / BMP / GIF / TIFF
+OfdToolkit.FromImages(["scan1.png", "scan2.jpg"], "scans.ofd");
+
+// 纯文本自动分页
+var font = OfdFontLoader.FromFile("NotoSansSC-Regular.ttf");
+OfdToolkit.FromText("你好，OFDRW.NET！\n第二行内容", font.Bytes, "hello.ofd", title: "示例文档", fontSizeMm: 3.8);
+```
+
+### 5.2 固定坐标精准写入（`FixedDocumentBuilder`）
+
+```csharp
+using Ofdrw.Core;
+using Ofdrw.Writer;
+
+var doc = new FixedDocumentBuilder(
+    new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "固定坐标示例"),
+    Box.A4)
+{
+    AutoSubsetEmbeddedFonts = true
+};
+
+var fontId = doc.AddEmbeddedFont("NotoSansSC", font.Bytes, "Noto Sans SC");
+var page = doc.AddPage();
+
+// 普通文字
+page.AddText("普通标题", new Box(20, 20, 100, 10), fontId, size: 5);
+
+// 带标准 Weight / Italic 的样式文字
+page.AddStyledText(
+    "加粗斜体标题",
+    new Box(20, 35, 120, 12),
+    fontId,
+    size: 6,
+    stroke: false,
+    fill: true,
+    weight: 700,
+    italic: true);
+
+doc.Write("fixed.ofd", overwrite: true);
+```
+
+### 5.3 流式自动排版（`FlowDocument`）
+
+```csharp
+using Ofdrw.Core;
+using Ofdrw.Layout;
+
+var flow = new FlowDocument(
+    page: new FlowPage(Width: 210, Height: 297, Left: 20, Top: 20, Right: 20, Bottom: 20),
+    info: new DocumentInfo(Guid.NewGuid().ToString("N"), Title: "自动排版示例"));
+
+int fontIndex = flow.AddFont("NotoSansSC", font.Bytes);
+var bodyStyle = new ParagraphStyle(fontIndex, Size: 4.0, LineSpacing: 1.4, After: 3);
+
+flow.AddParagraph("这是一段会自动换行并跨页的中文正文。", bodyStyle);
+flow.AddTable(
+    rows: [
+        ["项目", "数量", "金额"],
+        ["示例商品 A", "2", "100.00"],
+        ["示例商品 B", "1", "50.00"]
+    ],
+    columnWeights: [3, 1, 1.5],
+    style: new TableTextStyle(fontIndex, Size: 3.6, Alignment: FlowAlignment.Left),
+    padding: 1.8,
+    repeatHeader: true);
+
+var result = flow.Build();
+result.Package.Write("flow.ofd", overwrite: true);
+```
+
+---
+
+## 6. OFD 导出为 PDF / 图片 / SVG / HTML
+
+```csharp
+using Ofdrw.Net;
+
+// 1. 导出 PDF（可选扁平化批注、嵌入附件、渲染签章外观）
+OfdToolkit.ToPdf("doc.ofd", "doc.pdf", new OfdPdfOptions(
+    FlattenAnnotations: true,
+    EmbedAttachments: true,
+    FlattenSignatures: true));
+
+// 2. 导出 PNG / JPEG / BMP（直接返回文件或 byte[]，不强制打包 ZIP）
+var pngFiles = OfdToolkit.ToPngFiles("doc.ofd", "out_png", new OfdImageOptions(Dpi: 150, FlattenSignatures: true));
+var jpgPages = OfdToolkit.ToJpegPages(File.ReadAllBytes("doc.ofd"), new OfdImageOptions(Dpi: 150, Quality: 90));
+var bmpFiles = OfdToolkit.ToBmpFiles("doc.ofd", "out_bmp", new OfdImageOptions(Dpi: 120));
+
+// 3. 导出 SVG / 自包含静态 HTML
+var svgFiles = OfdToolkit.ToSvgFiles("doc.ofd", "out_svg", new OfdSvgOptions(Dpi: 150, FlattenAnnotations: true));
+OfdToolkit.ToHtml("doc.ofd", "preview.html", new OfdHtmlOptions(WidthPixels: 1000, FlattenSignatures: true));
+```
+
+如需导出**含内嵌 TrueType 字体可搜索 PDF** 或**含可选 `<text>` 元素的 SVG**，请直接调用底层 `PdfExporter.BuildWithOptions`（`PdfExportOptions.EmbedTrueTypeFonts = true`）或 `SvgPageExporter.Build`（`SvgPageOptions.EmitTextElements = true`）。
+
+---
+
+## 7. 合并、提取、删除、旋转、水印与叠加
+
+```csharp
+using Ofdrw.Core;
+using Ofdrw.Net;
+using Ofdrw.Tool;
+
+// 合并多个无签章 OFD
+OfdToolkit.Merge(["a.ofd", "b.ofd"], "merged.ofd");
+
+byte[] merged = File.ReadAllBytes("merged.ofd");
+
+// 提取页 / 删除页 / 顺时针旋转（0 / 90 / 180 / 270）
+byte[] subset = OfdToolkit.ExtractPages(merged, [1, 3]);
+byte[] trimmed = OfdToolkit.DeletePages(merged, [2]);
+byte[] rotated = OfdToolkit.RotatePages(merged, clockwiseDegrees: 90, oneBasedPages: [1]);
+
+// 添加居中或平铺旋转水印
+byte[] watermarked = OfdToolkit.AddWatermark(merged, new OfdWatermarkOptions(
+    Text: "内部资料 严禁外传",
+    EmbeddedFontBytes: font.Bytes,
+    FontSizeMm: 12,
+    Color: new RgbColor(160, 160, 160),
+    Alpha: 64,
+    RotationDegrees: -35,
+    Tiled: true));
+
+// 在现有无签章 OFD 页面上叠加自定义内容
+byte[] overlaid = OfdToolkit.OverlayPages(merged, (pageNo, box, page) =>
+{
+    var fid = page.RegisterEmbeddedFont("overlay", font.Bytes);
+    page.AddText($"第 {pageNo} 页", new Box(box.Width - 30, box.Height - 12, 25, 8), fid, 3.2);
+});
+```
+
+---
+
+## 8. 国密 SM2 / SES 电子签章、验签与时间戳
+
+### 8.1 使用 PKCS#12 / PEM / 外部 HSM·UKey 签章
+
+```csharp
+using Ofdrw.Net;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+
+byte[] docBytes = File.ReadAllBytes("contract.ofd");
+
+// 1. 计算骑缝章 / 关键词盖章位置
+using var reader = OfdReader.Open(new MemoryStream(docBytes, writable: false));
+var ridingStamps = OfdStampPosition.Riding(reader, widthMm: 40, heightMm: 40, yMm: 100, rightEdge: true);
+var kwStamps = OfdStampPosition.FromKeyword(reader, "盖章处", widthMm: 40, heightMm: 40);
+
+// 2. PKCS#12（.p12/.pfx）签章（传入 sealDer 则为 SES 电子印章，否则为纯数字签名）
+var signed1 = OfdToolkit.SignWithPkcs12(docBytes, File.ReadAllBytes("id.p12"), "p12pass", sealDer: null, stampAnnots: kwStamps);
+
+// 3. PEM 签章
+var signed2 = OfdToolkit.SignWithPem(docBytes, File.ReadAllText("key.pem"), File.ReadAllText("cert.pem"));
+
+// 4. 外部 HSM / UKey 回调签章（私钥永不进入本进程内存）
+var externalContainer = new OfdExternalSm2SignContainerOptions(
+    certDer,
+    attachedDigest => MyHsmSign(attachedDigest));
+var signed3 = OfdToolkit.SignWithExternalSigner(
+    docBytes,
+    externalContainer,
+    stampAnnots: ridingStamps,
+    signMode: OfdSignMode.ContinueSign); // 续签不破坏前序签章
+
+// 5. 验签与证书信任链校验
+var trust = new OfdTrustVerificationOptions([rootCaCertDer], ValidationTimeUtc: DateTimeOffset.UtcNow);
+var report = OfdToolkit.ValidateSignatures(signed3.PackageBytes, trust);
+Console.WriteLine($"AllValid={report.AllValid}, Trust={report.CertificateTrustStatus}");
+```
+
+### 8.2 RFC 3161 / GM/T 0033 时间戳
+
+```csharp
+byte[] tsReq = OfdToolkit.CreateTimestampRequest(signed3.PackageBytes);
+// 将 tsReq 发送给 TSA 服务器取得 tokenDer，然后校验：
+var tsInfo = OfdToolkit.VerifyTimestampToken(tokenDer, signed3.PackageBytes, trust);
+```
+
+---
+
+## 9. OFD 加密与解密（GM/T 0099-2020）
+
+```csharp
+using Ofdrw.Net;
+
+byte[] plain = File.ReadAllBytes("doc.ofd");
+
+// 口令加密 / 解密（case 1.1.1）
+byte[] encPwd = OfdToolkit.EncryptWithPassword(plain, password: "StrongPassword!", userName: "User");
+byte[] decPwd = OfdToolkit.DecryptWithPassword(encPwd, password: "StrongPassword!");
+
+// SM2 证书加密 / 私钥解密（case 1.1.2）
+byte[] encCert = OfdToolkit.EncryptWithCertificate(plain, recipientCertDer, userName: "Alice");
+byte[] decCert = OfdToolkit.DecryptWithPrivateKey(encCert, recipientPrivateKey32Bytes);
+```
+
+---
+
+## 10. OFD-A 归档预检与规范化修复
+
+```csharp
+using Ofdrw.Net;
+using Ofdrw.Tool;
+
+byte[] doc = File.ReadAllBytes("archive_input.ofd");
+
+// 1. 预检（24 项规则）
+var preflight = OfdToolkit.CheckArchive(doc);
+foreach (var finding in preflight.Findings)
+    Console.WriteLine($"{finding.RuleId} [{finding.Status}]: {finding.Message}");
+
+// 2. 基础规范化
+var norm = OfdToolkit.NormalizeArchive(doc, new ArchiveNormalizationOptions(
+    EnsureDocTypeOfdA: true,
+    PruneOrphans: true,
+    RemovePermissions: true));
+
+// 3. 严格 OFD-A 修复（自动处理资源迁移、PageBlock 展平、BMP/GIF/TIFF->PNG、TTF 子集化等）
+var strict = OfdToolkit.NormalizeArchiveStrict(doc);
+File.WriteAllBytes("archive_ready.ofd", strict.PackageBytes);
+```
+
+> **注意**：对已签章的 OFD 执行结构性修复会破坏签名摘要，因此默认会抛出 `NotSupportedException`。
+
+---
+
+## 11. 生产部署与常见问题
+
+1. **Linux / Docker 没有 `C:\Windows\Fonts` 怎么办？**
+   将合法授权的中文字体（如开源的 Noto Sans/Serif CJK、思源宋体/黑体等）打包进镜像目录（如 `/app/fonts`），并在 PDF→OFD 时显式使用 `PdfFontResolver.FromDirectory("/app/fonts")`；同时请自行确认所用字体的商业分发授权。
+2. **为什么某些大尺寸扫描件 PDF 导出预览 PNG 时报 `JPEG decode work limit exceeded` 或 `Page drawing work limit exceeded`？**
+   这是引擎内置的防 DoS 内存/算力保护阈值；OFD 转换文件本身是完整合法的，若确需在离线工具中渲染超大扫描图，可直接调用底层 `CanvasPngExporter` / `PageRasterizer` 并按需调整预算参数。
+3. **为什么已签章文档调用合并/删页/水印/归档修复会报错？**
+   为了避免静默破坏原有数字签名摘要，结构性编辑默认拒绝已签章包。如需追加签章，请使用 `OfdSignMode.ContinueSign`。
+4. **如何确认自己转出的 PDF→OFD 没有文字截断？**
+   当前版本已基于实际选中字体的 `Measure(text, sizeMm).Advance` 计算 `TextObject` 的 `Boundary` 宽度，并默认输出纯填充 `Weight="700"` 避免阅读器双重加粗；如目标阅读器渲染仍有偏差，可通过 `PdfOfdConversionOptions` 按需微调 `SynthesizeBoldStroke` 与 `SyntheticBoldStrokeRatio`。
+5. **需要更底层的 API 细节？**
+   请查阅 [docs/ARCHITECTURE.md](ARCHITECTURE.md)、[docs/MIGRATION.md](MIGRATION.md) 及各专项说明文档。

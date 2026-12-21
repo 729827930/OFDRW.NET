@@ -30,9 +30,10 @@ OfdToolkit.ToPdf("invoice.ofd", "invoice.pdf", new OfdPdfOptions(FlattenSignatur
 var pngFiles = OfdToolkit.ToPngFiles("invoice.ofd", "out_png", new OfdImageOptions(Dpi: 150, FlattenSignatures: true));
 
 // 3. Import Images / Text / PDF -> OFD
+using Ofdrw.Converter;
 var font = OfdFontLoader.FromFile("NotoSansSC-Regular.ttf");
 OfdToolkit.FromImages(["scan1.png", "scan2.jpg"], "scans.ofd");
-OfdToolkit.FromPdf("input.pdf", "from_pdf.ofd", font.Bytes);
+OfdToolkit.FromPdf("input.pdf", "from_pdf.ofd", font.Bytes, PdfFontResolver.FromSystemFonts());
 OfdToolkit.FromText("你好，OFD！", font.Bytes, "hello.ofd", title: "示例文档");
 
 // 4. Merge / extract / delete / rotate
@@ -65,9 +66,11 @@ byte[] tsaReq = OfdToolkit.CreateTimestampRequest(watermarked);
 
 ## Additional Capabilities
 
-- **PDF → OFD Deep Engine**: multi-filter pipeline (`ASCIIHex`/`ASCII85`/`RunLength`/`LZW`/`Flate` + PNG/TIFF predictors, `CCITTFaxDecode` Group 3/4), Standard Security Handler decryption (`RC4-40/128`, `AES-128-CBC`, optional `password`), `W`/`W*` clipping → `<ofd:Clips>`, `/ExtGState`, `DeviceCMYK`/`Indexed`/`ICCBased`/`CalRGB`/`CalGray`, `ImageMask`, inline `BI..ID..EI` images, and `WinAnsi`/`MacRoman`/`Differences` font encodings.
+- **PDF → OFD Deep Engine**: multi-filter pipeline (`ASCIIHex`/`ASCII85`/`RunLength`/`LZW`/`Flate` + PNG/TIFF predictors, `CCITTFaxDecode` Group 3/4), Standard Security Handler decryption (`RC4-40/128`, `AES-128-CBC`, optional `password`), `W`/`W*` clipping → `<ofd:Clips>`, `/ExtGState`, `DeviceCMYK`/`Indexed`/`ICCBased`/`CalRGB`/`CalGray`, `ImageMask`, inline `BI..ID..EI` images, `WinAnsi`/`MacRoman`/`Differences` + Type0 `/GBK-EUC-H` encodings, GBK font-name decoding, embedded `/FontFile2` extraction, `PdfFontResolver` multi-font matching, `Weight`/`Italic` preservation, `2 Tr` stroke-bold support, and opt-in TTC bitmap-table stripping (`EBDT`/`EBLC`/`EBSC`).
 - **GM / CMS / Signing / Crypto Interop**: detached CMS with PKCS#9 `authenticatedAttributes`, pure BCL RSA/ECDSA verification alongside SM2, RFC 3161 / GM/T 0033 timestamps & `TimestampTokenProvider`, `OfdSignMode.ContinueSign`, vector SVG & embedded OFD seal rendering, PKCS#12 `hmacWithSM3`/`PBMAC1`/`RC2-CBC`, KCV verification, per-part random IV, and mixed password+certificate recipients.
 - **Fonts, Vector, Export & Facades**: WOFF 1.0 decoder (`WoffFontDecoder` / `OfdFontLoader`), `FixedDocumentBuilder.AutoSubsetEmbeddedFonts`, `VectorCanvas` `Arc`/linear/radial gradients, `SvgPageOptions.EmitTextElements`, `PdfExportOptions.EmbedTrueTypeFonts` (`/CIDFontType2` + `/FontFile2` + `/ToUnicode`), `KeywordPositionLimits.CrossTextCode` (enabled by default in `OfdToolkit.FindKeywordPositions`), `OfdVersionReader`, `OfdSealReader`, and `OfdDir`/`DocDir`/`PageDir`/`SignsDir`.
 - **OFD-A Archive Repair**: `ArchiveNormalizationOptions.OfdAStrict` / `OfdToolkit.NormalizeArchiveStrict` repairs single-doc, permissions, extensions, non-Goto document/outline actions, audio/video, non-TXT/XML attachments, image extensions, `PublicRes`→`DocumentRes` placement, annotation flags/appearance, `ImageObject/@Interpolate`, `PageBlock` depth ≥ 4, missing `TextObject/@Size`, horizontal-scale `CTM`→`HScale`, zero-area clips, BMP/GIF/TIFF→PNG conversion, embedded TTF subsetting, `ColorSpace/@Type` casing, and orphan pruning.
+
+Full Chinese usage guide: see `docs/USAGE.md` in the repository (<https://github.com/729827930/OFDRW.NET/blob/main/docs/USAGE.md>).
 
 Licensed under MIT. See `LICENSE` and `NOTICE`.
