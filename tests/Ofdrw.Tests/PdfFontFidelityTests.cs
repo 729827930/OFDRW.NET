@@ -15,7 +15,8 @@ internal static class PdfFontFidelityTests
         ("GBK-escaped PDF BaseFont names decode cleanly with bold and italic metadata", GbkBaseFontDecoding),
         ("Multi-font PDF conversion deduplicates shared fonts, applies Weight/Italic/synthetic bold and round-trips", MultiFontWeightAndRoundTrip),
         ("PDF embedded FontFile2 stream is extracted and falls back gracefully when glyphs are missing", EmbeddedFontFile2AndFallback),
-        ("Text rendering mode 2 Tr marks PDF text runs bold with Weight 700", TextRenderingModeBold)
+        ("Text rendering mode 2 Tr marks PDF text runs bold with Weight 700", TextRenderingModeBold),
+        ("Identical images across PDF pages are deduplicated to one shared ResourceID", CrossPageImageDeduplication)
     ];
 
     static byte[] WideFont() => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures/Composition/overlap-wide.ttf"));
@@ -349,5 +350,37 @@ internal static class PdfFontFidelityTests
         Eq(true, texts[0].Stroke);
         Eq(null, texts[1].Weight);
         Eq(false, texts[1].Stroke);
+    }
+
+    static void CrossPageImageDeduplication()
+    {
+        var page1 = "q 40 0 0 40 10 100 cm /Im1 Do Q BT /F0 12 Tf 10 50 Td (A) Tj ET";
+        var page2 = "q 40 0 0 40 10 100 cm /Im2 Do Q BT /F0 12 Tf 10 50 Td (V) Tj ET";
+        // Identical 2x2 RGB raw image data referenced under different XObject names (/Im1 and /Im2) across 2 pages.
+        byte[] rgb = [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0];
+        byte[] imgStream = [.. Ascii($"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length {rgb.Length} >>\nstream\n"), .. rgb, .. Ascii("\nendstream")];
+        var pdf = BuildRawPdf([
+            Ascii("<< /Type /Catalog /Pages 2 0 R >>"),
+            Ascii("<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>"),
+            Ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F0 5 0 R >> /XObject << /Im1 6 0 R >> >> /Contents 7 0 R >>"),
+            Ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F0 5 0 R >> /XObject << /Im2 6 0 R >> >> /Contents 8 0 R >>"),
+            Ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),
+            imgStream,
+            Ascii($"<< /Length {page1.Length} >>\nstream\n{page1}\nendstream"),
+            Ascii($"<< /Length {page2.Length} >>\nstream\n{page2}\nendstream")
+        ]);
+        var res = PdfOfdConverter.Convert(pdf, WideFont(), new PdfOfdConversionOptions(IncludeGraphics: true, IncludeImages: true));
+        using var ms = new MemoryStream();
+        res.Package.Write(ms);
+        ms.Position = 0;
+        using var reader = OfdReader.Open(ms);
+        Eq(2, reader.GetPageCount());
+        var imageParts = reader.Parts.Where(p => p.StartsWith("Doc_0/Res/image-", StringComparison.Ordinal)).ToArray();
+        Eq(1, imageParts.Length);
+        var p1Xml = reader.ReadXmlPart("Doc_0/Pages/Page_0/Content.xml");
+        var p2Xml = reader.ReadXmlPart("Doc_0/Pages/Page_1/Content.xml");
+        var r1 = p1Xml.Descendants(OfdXml.Namespace + "ImageObject").Single().Attribute("ResourceID")!.Value;
+        var r2 = p2Xml.Descendants(OfdXml.Namespace + "ImageObject").Single().Attribute("ResourceID")!.Value;
+        Eq(r1, r2);
     }
 }

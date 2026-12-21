@@ -117,7 +117,11 @@ public static class PdfOfdConverter
             var page=builder.AddPage(new Box(0,0,widthMm,heightMm));
             foreach(var img in gfx.Images)
             {
-                var key=$"{index}:{img.ResourceName}";
+                var key=img.JpegBytes is not null
+                    ? $"JPEG:{ComputeHash(img.JpegBytes)}"
+                    : img.RgbaPixels is not null
+                        ? $"RGBA:{img.Width}x{img.Height}:{ComputeHash(img.RgbaPixels)}"
+                        : $"RGB:{img.Width}x{img.Height}:{ComputeHash(img.RgbPixels!)}";
                 if(!registeredImages.TryGetValue(key,out var imgId))
                 {
                     imgId=img.JpegBytes is not null
