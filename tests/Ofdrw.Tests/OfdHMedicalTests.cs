@@ -181,6 +181,12 @@ internal static class OfdHMedicalTests
         Eq(1, svgs.Count);
         var sigReport = OfdToolkit.ValidateSignatures(ofdH, trust);
         Yes(sigReport.AllValid && sigReport.CertificateTrustStatus == "VERIFIED", $"Expected valid signature after re-linearization, got {sigReport.CertificateTrustStatus}");
+
+        // Ensure default SignatureDateTime uses compact 14-digit yyyyMMddHHmmss format for WPS / 数科 / 福昕 compatibility
+        using var sigReader = OfdReader.Open(new MemoryStream(ofdH));
+        var sigXml = sigReader.ReadXmlPart("Doc_0/Signs/Sign_1/Signature.xml");
+        var sigDateTime = sigXml.Root?.Element(Ofd + "SignedInfo")?.Element(Ofd + "SignatureDateTime")?.Value ?? "";
+        Yes(sigDateTime.Length == 14 && sigDateTime.All(char.IsAsciiDigit), $"Expected 14-digit SignatureDateTime, got '{sigDateTime}'");
     }
 
     static void DoubleLayerScannedEmr()

@@ -296,7 +296,7 @@ public static class OfdDocumentSigning
         if (options.ProviderProtocolVer != null) providerElement.SetAttributeValue("ProtocolVer", options.ProviderProtocolVer);
 
         var sigMethod = options.SignatureMethod ?? Sm2WithSm3Oid;
-        var sigDate = options.SignatureDateTime ?? DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
+        var sigDate = options.SignatureDateTime ?? DateTime.Now.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture);
 
         var signedInfo = OfdXml.Element("SignedInfo",
             providerElement,

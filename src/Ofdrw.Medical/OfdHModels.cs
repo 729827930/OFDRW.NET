@@ -372,6 +372,7 @@ public sealed record OfdHPackageOptions(OfdHMetadata Metadata)
     public OfdHMachineReadableDocument? MachineReadable { get; init; }
     public IReadOnlyList<OfdHAttachmentSpec>? Attachments { get; init; }
     public OfdSignContainerOptions? SignContainer { get; init; }
+    public string? SignatureDateTime { get; init; }
     public IReadOnlyList<OfdStampAnnotSpec>? StampAnnots { get; init; }
     public bool Linearize { get; init; } = true;
     public bool NormalizeResourcePlacement { get; init; } = true;

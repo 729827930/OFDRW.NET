@@ -282,7 +282,7 @@ public static class OfdHPackager
         // 7. Optional one-step GM SM2 / SES signing (§6.3 & §8), then re-linearize without touching any part content
         if (options.SignContainer is null) return unsignedBytes;
         using var pkg = OfdPackage.Open(new MemoryStream(unsignedBytes, writable: false));
-        var signedResult = OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(options.SignContainer, StampAnnots: options.StampAnnots));
+        var signedResult = OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(options.SignContainer, SignatureDateTime: options.SignatureDateTime, StampAnnots: options.StampAnnots));
         if (!options.Linearize) return signedResult.PackageBytes;
 
         var signedParts = ReadAllParts(signedResult.PackageBytes);
