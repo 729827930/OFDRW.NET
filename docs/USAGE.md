@@ -425,6 +425,15 @@ using (var session = OfdMutablePackageSession.Open(File.ReadAllBytes("a.ofd")))
     File.WriteAllBytes("a_updated.ofd", session.ToBytes());
 }
 
+// 流式 ZIP64 大文件容器读写（>4 GB / >65,535 条目，默认 Classic OfdPackage.Open 仍严格拒绝 ZIP64）
+using (var outFs = File.Create("large.ofd"))
+using (var z64w = new StreamingZip64Writer(outFs, new Zip64WriteOptions(ForceZip64Headers: true)))
+{
+    z64w.WriteEntry("OFD.xml", "<OFD/>"u8);
+    z64w.Finish();
+}
+var advisories = OfdHPackager.PackageLargeArchiveStreaming("large.ofd", "large_repacked.ofd");
+
 byte[] merged = File.ReadAllBytes("merged.ofd");
 
 // 提取页 / 删除页 / 顺时针旋转（0 / 90 / 180 / 270）

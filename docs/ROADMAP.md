@@ -41,7 +41,7 @@
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[x] 已完成` |
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[x] 已完成` |
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[x] 已完成` |
-| `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[ ] 待开始` |
+| `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[x] 已完成` |
 | `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[ ] 待开始` |
 | `M10` | 纯托管 JBIG2 二值扫描图像解码器 | OFD-H §7.2.d / PDF `/JBIG2Decode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 极高 | `[ ] 待开始` |
 
@@ -197,11 +197,11 @@
   - `src/Ofdrw.Packaging/OfdPackage.cs`、`src/Ofdrw.Packaging/OfdPackageBuilder.cs`、`src/Ofdrw.Packaging/PortableZip.cs`、`src/Ofdrw.Packaging/ZipDirectoryGuard.cs`
   - `src/Ofdrw.Medical/OfdHPackager.cs`
 - **具体交付清单**：
-  - [ ] 新增按需启用的流式 ZIP64 读取器与写入器（基于文件流/可寻址流或顺序流，避免整包读入单一 `byte[]`）。
-  - [ ] 支持超过 4GB 单包/单条目及超过 65,535 条目数，保留条目级 `SHA-256` 校验与 Deflate 压缩支持。
-  - [ ] 完整复用现有路径穿越、重名碰撞、压缩比/解压总量防 ZIP 炸弹守卫与 GBK 兼容开关。
-  - [ ] 在 `OfdHPackager` 提供可选大归档流式封装入口（仍默认提示大音视频优先使用 §7.4.c 外部附件）。
-  - [ ] 保留现有有界内存 Classic ZIP API 与默认行为不变。
+  - [x] 新增按需启用的流式 ZIP64 读取器与写入器（基于文件流/可寻址流或顺序流，避免整包读入单一 `byte[]`）。
+  - [x] 支持超过 4GB 单包/单条目及超过 65,535 条目数，保留条目级 `SHA-256` 校验与 Deflate 压缩支持。
+  - [x] 完整复用现有路径穿越、重名碰撞、压缩比/解压总量防 ZIP 炸弹守卫与 GBK 兼容开关。
+  - [x] 在 `OfdHPackager` 提供可选大归档流式封装入口（仍默认提示大音视频优先使用 §7.4.c 外部附件）。
+  - [x] 保留现有有界内存 Classic ZIP API 与默认行为不变。
 - **验收标准**：
   - 验证 >65,535 条目（或可复现小型模拟 ZIP64 扩展头夹具）及流式分片写入的往返读写与独立工具（如 `System.IO.Compression` / Python `zipfile`）交叉可读。
   - 构造恶意解压比/穿越路径 ZIP64 样本仍被立即拒绝；内存峰值验证不随大载荷线性倍增；双 TFM 全量测试通过。

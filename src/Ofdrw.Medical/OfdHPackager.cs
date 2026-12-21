@@ -1266,4 +1266,51 @@ public static class OfdHPackager
         using var ms = new MemoryStream(bytes, writable: false);
         return OfdXml.Load(ms, 16 * 1024 * 1024, 64);
     }
+
+    /// <summary>
+    /// Opt-in streaming ZIP64 repackaging for very large OFD-H archives (&gt;4 GB or &gt;65,535 entries).
+    /// Streams entries file-to-file without buffering the entire archive in memory and emits §7.4.c
+    /// external-attachment advisories for large embedded audio/video assets.
+    /// </summary>
+    public static IReadOnlyList<string> PackageLargeArchiveStreaming(
+        string sourceOfdPath,
+        string outputOfdPath,
+        long largeMediaAdvisoryBytes = 10 * 1024 * 1024,
+        Zip64WriteOptions? writeOptions = null,
+        Zip64ReadOptions? readOptions = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(sourceOfdPath);
+        ArgumentException.ThrowIfNullOrWhiteSpace(outputOfdPath);
+        var advisories = new List<string>();
+        var tmp = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outputOfdPath)) ?? ".", $".ofdh-z64-{Guid.NewGuid():N}.tmp");
+        try
+        {
+            using (var reader = StreamingZip64Reader.Open(sourceOfdPath, readOptions))
+            using (var outFs = new FileStream(tmp, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
+            using (var writer = new StreamingZip64Writer(outFs, writeOptions ?? new Zip64WriteOptions(ForceZip64Headers: true), leaveOpen: true))
+            {
+                foreach (var entry in reader.Entries)
+                {
+                    if (entry.UncompressedSize > largeMediaAdvisoryBytes &&
+                        (entry.Name.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) ||
+                         entry.Name.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) ||
+                         entry.Name.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase) ||
+                         entry.Name.EndsWith(".flac", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        advisories.Add($"GB/T 48666-2026 §7.4.c advisory: large embedded media '{entry.Name}' ({entry.UncompressedSize} bytes) should prefer external attachment storage.");
+                    }
+                    using var src = reader.OpenEntryStream(entry.Name);
+                    writer.WriteEntry(entry.Name, src);
+                }
+                writer.Finish();
+            }
+            if (File.Exists(outputOfdPath)) File.Replace(tmp, outputOfdPath, null);
+            else File.Move(tmp, outputOfdPath);
+        }
+        finally
+        {
+            if (File.Exists(tmp)) File.Delete(tmp);
+        }
+        return advisories.AsReadOnly();
+    }
 }
