@@ -376,10 +376,86 @@ public sealed record OfdHPackageOptions(OfdHMetadata Metadata)
     public IReadOnlyList<OfdStampAnnotSpec>? StampAnnots { get; init; }
     public bool Linearize { get; init; } = true;
     public bool NormalizeResourcePlacement { get; init; } = true;
+    public bool SplitSinglePageResources { get; init; } = true;
     public bool ConvertUnsupportedImagesToPng { get; init; } = true;
     public bool AutoSubsetFonts { get; init; } = true;
+    public bool EnablePostSignAnnotations { get; init; } = false;
+    public Func<byte[], byte[]>? TimestampTokenProvider { get; init; }
+    public IReadOnlyList<OfdHMediaLinkSpec>? MediaLinks { get; init; }
+    public bool IncludeEntryManifest { get; init; } = false;
     public long EmbeddedMediaThresholdBytes { get; init; } = OfdHAttachmentSpec.DefaultEmbeddedSizeLimitBytes;
 }
+
+/// <summary>Post-sign or pre-sign annotation record per GB/T 48666-2026 §3.12 / §5.3.3 / §6.3.f.</summary>
+public sealed record OfdHAnnotationRecord(
+    int PageNumber,
+    Box Boundary,
+    string Creator,
+    string Content,
+    DateOnly? LastModDate = null,
+    string SubType = "Text",
+    string? Id = null);
+
+/// <summary>Decoded annotation entry returned when listing or searching OFD-H annotations.</summary>
+public sealed record OfdHAnnotationHit(
+    int PageNumber,
+    string Id,
+    string Creator,
+    string? LastModDate,
+    string Content,
+    Box? Boundary);
+
+/// <summary>Options for patient-level OFD-H document combination and exchange de-identification (§3.10 / §5.3.2).</summary>
+public sealed record OfdHCombineOptions(OfdHMetadata Metadata)
+{
+    public bool StripMachineReadable { get; init; } = false;
+    public bool DeIdentifyMetadata { get; init; } = false;
+    public string? AnonymizedPatientId { get; init; }
+    public OfdSignContainerOptions? ReSignContainer { get; init; }
+    public IReadOnlyList<OfdStampAnnotSpec>? StampAnnots { get; init; }
+    public string? SignatureDateTime { get; init; }
+    public bool Linearize { get; init; } = true;
+    public bool EnablePostSignAnnotations { get; init; } = false;
+    public Func<byte[], byte[]>? TimestampTokenProvider { get; init; }
+}
+
+/// <summary>Clickable internal multimedia/page jump or external attachment URI link per GB/T 48666-2026 §7.3.f.</summary>
+public sealed record OfdHMediaLinkSpec(
+    int PageNumber,
+    Box Boundary,
+    string? ExternalUri = null,
+    int? TargetPageNumber = null,
+    string? AttachmentId = null,
+    string? Title = null);
+
+/// <summary>Mandatory clinical traceability metadata retained when converting DICOM images per §7.2.d.</summary>
+public sealed record OfdHDicomImageInfo(
+    string PatientId,
+    DateTimeOffset StudyTime,
+    string BodyPart,
+    string? Modality = null,
+    string? StudyInstanceUid = null)
+{
+    public IReadOnlyDictionary<string, string> ToCustomData()
+    {
+        var dict = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["DicomPatientID"] = PatientId,
+            ["DicomStudyTime"] = StudyTime.ToString("O"),
+            ["DicomBodyPart"] = BodyPart
+        };
+        if (!string.IsNullOrWhiteSpace(Modality)) dict["DicomModality"] = Modality;
+        if (!string.IsNullOrWhiteSpace(StudyInstanceUid)) dict["DicomStudyUID"] = StudyInstanceUid;
+        return dict;
+    }
+}
+
+/// <summary>Metadata revision entry stored as <c>Doc_0/DocInfo_N.xml</c> per GB/T 48666-2026 Table 1 / §7.1.c.</summary>
+public sealed record OfdHDocInfoRevision(
+    string Id,
+    OfdHMetadata Metadata,
+    string? Reason = null,
+    DateTimeOffset? RevisedAt = null);
 
 /// <summary>Single OCR word box placed on the invisible Body layer of a double-layer scanned EMR (§3.11 &amp; §7.3.e).</summary>
 public sealed record OfdHOcrWord(string Text, double XMm, double YMm, double WidthMm, double HeightMm, double FontSizeMm = 3.5);

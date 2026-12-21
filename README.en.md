@@ -66,13 +66,13 @@ We maintain this project with transparency and verifiable honesty. The table bel
 | **Document Tools** | `ofdrw-tool` | ✅ | Merge, extract, delete, rotate, page fit, watermarks, custom page overlays, attachment/metadata editing, navigation | Refuses structural edits on signed OFDs by default to protect digest integrity |
 | **Format Converters** | `ofdrw-converter` | 🟡 | **OFD →** PDF (optional embedded TrueType searchable text), PNG/JPEG/BMP, SVG (outlines or optional `<text>`), HTML, text; **→ OFD:** images, plain text, **PDF → OFD** (multi-filter, CCITT G3/G4, standard decryption, clips/alpha/color spaces, inline images, `GBK-EUC-H`, `/FontFile2` extraction, GBK font name decoding, `PdfFontResolver`, `Weight`/`Italic` fidelity, `2 Tr` stroke-bold) | Pure managed bounded PDF→OFD engine (no PDFBox): no Type3 fonts, XFA forms, Mesh shadings, complex soft masks/blend modes, rotated/sheared text matrices, or heavily corrupted PDFs |
 | **Unified Facade SDK** | `.NET` addition | ✅ | `Ofdrw.Net` (`OfdToolkit`, `OfdFontLoader`, `OfdStampPosition`, `OfdrwVersion`) | .NET-idiomatic one-stop facade and umbrella NuGet package |
-| **OFD-H Medical Records** | `.NET` addition | ✅ | `Ofdrw.Medical` (`GB/T 48666—2026`: `OfdHPackager`, `OfdHValidator`, double-layer scanned OCR, UTF-8 XML/JSON machine-readable sections, ZIP linearization, internal/external attachments & history revisions, 18-clause read-only validation) | Implemented against the published standard clauses; not an official conformity certification; no bundled online OCSP/CRL or vendor UKey drivers |
+| **OFD-H Medical Records** | `.NET` addition | ✅ | `Ofdrw.Medical` (`GB/T 48666—2026`: `OfdHPackager`, `OfdHValidator`, 3-tier `PublicRes`/`DocumentRes`/`PageRes` normalization, double-layer scanned OCR, UTF-8 XML/JSON machine-readable sections, ZIP linearization, post-sign annotations/search/`ContinueSign`, patient-level exchange combine & de-identification, SES timestamps & media links, internal/external attachments, `Versions`/`DocInfo_N`/`OFDEntries.xml`, 20-clause read-only validation) | Implemented against the published standard clauses; not an official conformity certification; no bundled online OCSP/CRL or vendor UKey drivers |
 
 <details>
 <summary><b>Verified Scope & Open Boundaries</b></summary>
 
 - **Verified**:
-  - Windows `.NET 10.0.16` and `.NET 8.0.34` full suite: **`2,199 / 2,199` passed** (`0` warnings / `0` errors)
+  - Windows `.NET 10.0.16` and `.NET 8.0.34` full suite: **`2,205 / 2,205` passed** (`0` warnings / `0` errors)
   - OpenSSL 4.1.0 GM cryptographic cross-check: **`4 / 4` passed**
   - `scripts/pack-local.ps1` (all 16 `.nupkg` packages) and offline `ConsumerSmokeTest`: **passed**
   - Real-world complex PDF batch conversion (including unembedded GBK SimSun report PDFs and scanned medical records): font matching, `Weight="700"` fidelity, and zero right-edge clipping verified
@@ -149,7 +149,7 @@ The solution consists of **16 `src/` projects** (all targeting `net8.0;net10.0`)
 | `Ofdrw.Archive` | 10 | OFD-A 24-rule preflight & basic / `OfdAStrict` normalization |
 | `Ofdrw.Tool` | 33 | Merge, extract, delete, rotate, page fit, watermarks & custom overlays |
 | `Ofdrw.Converter` | 37 | OFD ↔ PDF / PNG / JPEG / BMP / SVG / HTML / Text / image conversion engine |
-| `Ofdrw.Medical` | 3 | **GB/T 48666—2026 (OFD-H)** EMR packaging, double-layer OCR, machine-readable payloads, linearization & 18-clause validation |
+| `Ofdrw.Medical` | 3 | **GB/T 48666—2026 (OFD-H)** EMR packaging, 3-tier resource normalization, post-sign annotations/search, exchange combine & de-id, timestamps/media links, `Versions`/`DocInfo_N`/`OFDEntries.xml` & 20-clause validation |
 
 </details>
 
@@ -182,7 +182,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-openssl-interop.ps1
 - [x] Pure managed `net8.0;net10.0` core & unified `Ofdrw.Net` facade
 - [x] Modular GM/crypto/sign/archive split & constant-time side-channel hardening
 - [x] PDF → OFD multi-font matching (`PdfFontResolver`), `/FontFile2` extraction, `simsun.ttc` bitmap-table stripping & `Weight`/`Italic` fidelity
-- [x] **GB/T 48666—2026 (OFD-H)** electronic medical record support (`Ofdrw.Medical`): packaging, double-layer OCR, machine-readable sections, linearization, SM2/SES signing & 18-clause validator
+- [x] **GB/T 48666—2026 (OFD-H)** complete SDK (`Ofdrw.Medical`): 3-tier resources, cross-page image deduplication, double-layer OCR, machine-readable sections, linearization, post-sign annotations/`ContinueSign`, exchange combine & de-id, SES timestamps, media links, `Versions`/`DocInfo_N`/`OFDEntries.xml` & 20-clause validator
 - [x] Bilingual documentation, community guidelines & dual-TFM CI workflow
 - [ ] Publish official packages to **NuGet.org**
 - [ ] Add Linux cross-implementation CI checks (Poppler / Cairo / HarfBuzz / Java `ofdrw` reference)

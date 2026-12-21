@@ -9,7 +9,7 @@ namespace Ofdrw.Medical;
 
 /// <summary>
 /// Clause-by-clause read-only compliance evaluator for GB/T 48666-2026 (OFD-H).
-/// Checks 18 concrete medical/archive clauses alongside base GB/T 42133 reference closure rules.
+/// Checks 20 concrete medical/archive clauses alongside base GB/T 42133 reference closure rules.
 /// </summary>
 public static class OfdHValidator
 {
@@ -175,7 +175,8 @@ public static class OfdHValidator
                 using var reader = OfdReader.Open(new MemoryStream(ofdBytes, writable: false));
                 baseReport = OfdArchivePreflight.Check(reader, ["REFERENCE_CLOSURE", "EXTERNAL_RESOURCE"], new ArchiveCheckLimits { AllowSignedInput = true });
                 // GB/T 48666-2026 §7.4.b/c permits http(s) external attachment URIs in Attachments.xml (never fetched).
-                // CustomTags payloads (Doc_0/Tags/) and signature payloads (Doc_0/Signs/) are validated by their dedicated rules.
+                // CustomTags payloads (Doc_0/Tags/), signatures (Doc_0/Signs/), and valid Table 1 optional parts
+                // (OFDEntries.xml, Doc_0/DocInfo_*.xml, Doc_0/Versions/*, Doc_0/Annots/*) are checked by dedicated rules.
                 var remaining = baseReport.Rules
                     .SelectMany(r => r.Issues)
                     .Where(i => !(i.Rule == "REFERENCE_CLOSURE"
@@ -186,7 +187,11 @@ public static class OfdHValidator
                     .Where(i => !(i.Severity == ArchiveIssueSeverity.Warn
                         && i.Location is { } loc
                         && (loc.StartsWith("Doc_0/Tags/", StringComparison.Ordinal)
-                            || loc.StartsWith("Doc_0/Signs/", StringComparison.Ordinal))))
+                            || loc.StartsWith("Doc_0/Signs/", StringComparison.Ordinal)
+                            || loc.StartsWith("Doc_0/Versions/", StringComparison.Ordinal)
+                            || loc.StartsWith("Doc_0/Annots/", StringComparison.Ordinal)
+                            || (loc.StartsWith("Doc_0/DocInfo_", StringComparison.Ordinal) && loc.EndsWith(".xml", StringComparison.Ordinal))
+                            || string.Equals(loc, OfdEntryManifest.PartName, StringComparison.Ordinal))))
                     .ToArray();
                 var closureErrors = remaining.Where(i => i.Severity == ArchiveIssueSeverity.Error).Select(i => $"{i.Rule}: {i.Description}").ToArray();
                 var closureWarnings = remaining.Where(i => i.Severity == ArchiveIssueSeverity.Warn).Select(i => $"{i.Rule}: {i.Description}").ToArray();
@@ -214,6 +219,12 @@ public static class OfdHValidator
             clauses.Add(hasVersions
                 ? new("OFDH_VERSION_HISTORY", "7.6", "历史版本留痕", OfdHClauseStatus.Pass, "检测到 Versions 或历史版本内部附件。", [])
                 : new("OFDH_VERSION_HISTORY", "7.6", "历史版本留痕", OfdHClauseStatus.NotApplicable, "单版本文档，无历史修订记录。", []));
+
+            // 19. OFDH_TIMESTAMP (§6.3 末段)
+            clauses.Add(CheckTimestamp(ofdBytes, docBodies.FirstOrDefault()));
+
+            // 20. OFDH_ENTRY_MANIFEST (§6.2 表 1 OFDEntries.xml 防夹带)
+            clauses.Add(CheckEntryManifest(pkg));
         }
 
         var allRequiredPassed = clauses.All(c => c.Status != OfdHClauseStatus.Fail);
@@ -493,10 +504,11 @@ public static class OfdHValidator
             if (!report.AllValid || report.Signatures.Count == 0)
                 return new("OFDH_SIGNATURE_COMPLIANCE", "6.3/8.c/8.d", "国密数字签名/签章与保护范围", OfdHClauseStatus.Fail, "签名校验未通过或签名数量为 0。", report.Signatures.Select(s => $"Sign {s.Id}: valid={s.Valid}, digest={s.AllReferencesMatch}").ToArray());
 
-            // Verify §8.c coverage: non-Annots/non-Signs entries must be covered by at least one valid signature.
+            // Verify §8.c coverage: non-Annots/non-Signs entries (excluding OFDEntries.xml anti-smuggling manifest) must be covered by at least one valid signature.
             var requiredParts = pkg.Parts
                 .Where(p => !p.StartsWith("Doc_0/Signs/", StringComparison.OrdinalIgnoreCase)
-                    && !p.StartsWith("Doc_0/Annots/", StringComparison.OrdinalIgnoreCase))
+                    && !p.StartsWith("Doc_0/Annots/", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(p, OfdEntryManifest.PartName, StringComparison.OrdinalIgnoreCase))
                 .ToHashSet(StringComparer.Ordinal);
             var covered = new HashSet<string>(StringComparer.Ordinal);
             foreach (var sigPath in pkg.Parts.Where(p => p.StartsWith("Doc_0/Signs/", StringComparison.Ordinal) && p.EndsWith("/Signature.xml", StringComparison.Ordinal)))
@@ -548,6 +560,51 @@ public static class OfdHValidator
         return issues.Count == 0
             ? new("OFDH_DOUBLE_LAYER_CHECK", "3.11/7.3.e", "双层版式 OCR 不可见文本层", OfdHClauseStatus.Pass, $"已核验 {checkedPages} 页双层版式，背景为影像层且正文 OCR 文本不可见。", [])
             : new("OFDH_DOUBLE_LAYER_CHECK", "3.11/7.3.e", "双层版式 OCR 不可见文本层", OfdHClauseStatus.Fail, $"发现 {issues.Count} 处可见 OCR 文本对象。", issues);
+    }
+
+    private static OfdHClauseResult CheckTimestamp(byte[] ofdBytes, XElement? docBody)
+    {
+        if (docBody?.Element(Ofd + "Signatures") is null)
+            return new("OFDH_TIMESTAMP", "6.3", "可信时间戳", OfdHClauseStatus.NotApplicable, "文档尚未签名，无时间戳信息。", []);
+        try
+        {
+            using var sealReader = OfdSealReader.Open(ofdBytes);
+            var seals = sealReader.GetSeals(0);
+            var withTs = seals.Count(s => s.HasTimestamp);
+            if (withTs > 0)
+                return new("OFDH_TIMESTAMP", "6.3", "可信时间戳", OfdHClauseStatus.Pass, $"检测到 {withTs}/{seals.Count} 个签章携带可信时间戳。", []);
+            return new("OFDH_TIMESTAMP", "6.3", "可信时间戳", OfdHClauseStatus.Warning, "已签名但未携带可信时间戳（标准建议附加 RFC 3161 / GM/T 0033 时间戳）。", []);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or NotSupportedException or FormatException)
+        {
+            return new("OFDH_TIMESTAMP", "6.3", "可信时间戳", OfdHClauseStatus.Warning, "时间戳信息读取失败: " + ex.Message, []);
+        }
+    }
+
+    private static OfdHClauseResult CheckEntryManifest(OfdPackage pkg)
+    {
+        if (!Enumerable.Contains(pkg.Parts, OfdEntryManifest.PartName, StringComparer.Ordinal))
+            return new("OFDH_ENTRY_MANIFEST", "6.2", "防夹带清单 (OFDEntries.xml)", OfdHClauseStatus.NotApplicable, "未启用防夹带清单。", []);
+        try
+        {
+            var manifest = OfdEntryManifest.Parse(LoadXml(pkg.ReadPart(OfdEntryManifest.PartName)));
+            var listed = manifest.Files
+                .Select(f => f.FileLocation.Replace('\\', '/').TrimStart('/'))
+                .ToHashSet(StringComparer.Ordinal);
+            var actual = pkg.Parts
+                .Where(p => !string.Equals(p, OfdEntryManifest.PartName, StringComparison.OrdinalIgnoreCase))
+                .ToHashSet(StringComparer.Ordinal);
+            var missing = listed.Except(actual, StringComparer.Ordinal).OrderBy(p => p, StringComparer.Ordinal).ToArray();
+            var smuggled = actual.Except(listed, StringComparer.Ordinal).OrderBy(p => p, StringComparer.Ordinal).ToArray();
+            if (missing.Length == 0 && smuggled.Length == 0)
+                return new("OFDH_ENTRY_MANIFEST", "6.2", "防夹带清单 (OFDEntries.xml)", OfdHClauseStatus.Pass, $"防夹带清单校验通过（共登记 {listed.Count} 个文件，无夹带或缺失）。", []);
+            var details = missing.Select(m => $"清单缺失文件: {m}").Concat(smuggled.Select(s => $"未登记的疑似夹带文件: {s}")).ToArray();
+            return new("OFDH_ENTRY_MANIFEST", "6.2", "防夹带清单 (OFDEntries.xml)", OfdHClauseStatus.Fail, $"防夹带清单不匹配（缺失 {missing.Length}，未登记 {smuggled.Length}）。", details);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or NotSupportedException or System.Xml.XmlException)
+        {
+            return new("OFDH_ENTRY_MANIFEST", "6.2", "防夹带清单 (OFDEntries.xml)", OfdHClauseStatus.Fail, "OFDEntries.xml 解析失败: " + ex.Message, []);
+        }
     }
 
     private static string? DetectImageMagic(byte[] b)

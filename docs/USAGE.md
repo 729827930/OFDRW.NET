@@ -527,7 +527,12 @@ foreach (var clause in report.Clauses)
     Console.WriteLine($"[{clause.Status}] {clause.RuleId} (§{clause.Clause}): {clause.Summary}");
 ```
 
-> **说明**：`OfdToolkit.PackageAsOfdH(sourceOfdBytes, options)` 可将已有的未签名、未加密单文档 OFD 直接封装为 OFD-H；历史版本修订可通过 `OfdHPackager.AppendHistoryAttachment(...)` 记录到 `Doc_0/Attachs/`（§7.6）。
+> **说明**：
+> - `OfdToolkit.PackageAsOfdH(sourceOfdBytes, options)` 可将已有的未签名、未加密单文档 OFD 直接封装为 OFD-H；
+> - 签后加注与追签：`EnablePostSignAnnotations = true` + `OfdToolkit.AddOfdHAnnotation(...)` / `SearchOfdHAnnotations(...)`（不破坏原签，可选 `ContinueSign` 续签）；
+> - 患者维度跨病历组合与交换脱敏：`OfdToolkit.CombineOfdHForExchange(packages, new OfdHCombineOptions(...) { StripMachineReadable = true, DeIdentifyMetadata = true, ReSignContainer = ... })`；
+> - 高级归档与防夹带：`OfdToolkit.AppendOfdHVersionSnapshot(...)`（`Versions`）、`OfdHPackager.AppendHistoryAttachment(...)`（历史附件）、`OfdHPackager.WriteDocInfoRevision(...)`（`DocInfo_N.xml`）、`OfdToolkit.AttachOfdHEntryManifest(...)`（`OFDEntries.xml`）。
+> - `OfdToolkit.ValidateOfdH` 现覆盖 **20 项 GB/T 48666—2026 条款**（含 `OFDH_TIMESTAMP` 与 `OFDH_ENTRY_MANIFEST`）。
 
 ---
 

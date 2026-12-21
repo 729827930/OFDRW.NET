@@ -668,4 +668,32 @@ public static class OfdToolkit
     /// <summary>Reads summary metadata, structure pointers, encryption, and linearization state from an OFD-H byte array.</summary>
     public static OfdHDocumentInfo ReadOfdHInfo(byte[] ofdHBytes)
         => OfdHPackager.ReadInfo(ofdHBytes);
+
+    /// <summary>Appends a post-sign or pre-sign annotation record under <c>Doc_0/Annots/</c> (§3.12 / §6.3.f/g).</summary>
+    public static byte[] AddOfdHAnnotation(
+        byte[] ofdHBytes,
+        OfdHAnnotationRecord record,
+        OfdSignContainerOptions? reSignContainer = null,
+        string? signatureDateTime = null)
+        => OfdHPackager.AddAnnotationRecord(ofdHBytes, record, reSignContainer, signatureDateTime);
+
+    /// <summary>Reads all annotation records from an OFD-H package (§3.12 / §5.3.3).</summary>
+    public static IReadOnlyList<OfdHAnnotationHit> ReadOfdHAnnotations(byte[] ofdHBytes)
+        => OfdHPackager.ReadAnnotationRecords(ofdHBytes);
+
+    /// <summary>Searches OFD-H annotations by keyword across remarks and creators (§5.3.3).</summary>
+    public static IReadOnlyList<OfdHAnnotationHit> SearchOfdHAnnotations(byte[] ofdHBytes, string keyword)
+        => OfdHPackager.SearchAnnotations(ofdHBytes, keyword);
+
+    /// <summary>Combines multiple OFD-H packages for patient-level exchange (§3.10 / §5.3.2).</summary>
+    public static byte[] CombineOfdHForExchange(IReadOnlyList<byte[]> ofdHPackages, OfdHCombineOptions options)
+        => OfdHPackager.CombineForExchange(ofdHPackages, options);
+
+    /// <summary>Saves a full <c>Versions</c> / <c>DocVersion.xml</c> snapshot on an unsigned OFD-H (§7.6).</summary>
+    public static byte[] AppendOfdHVersionSnapshot(byte[] unsignedOfdHBytes, string versionId, string versionName)
+        => OfdHPackager.AppendVersionSnapshot(unsignedOfdHBytes, versionId, versionName);
+
+    /// <summary>Attaches an <c>OFDEntries.xml</c> anti-smuggling manifest to an OFD-H package (Table 1).</summary>
+    public static byte[] AttachOfdHEntryManifest(byte[] ofdHBytes, string manifestId = "entries-1", string signedValueLoc = "Doc_0/Signs/Sign_1/SignedValue.dat")
+        => OfdHPackager.AttachEntryManifest(ofdHBytes, manifestId, signedValueLoc);
 }

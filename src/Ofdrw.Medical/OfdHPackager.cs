@@ -188,13 +188,21 @@ public static class OfdHPackager
             }
         }
 
-        // 3. Normalize resource placement (Fonts/ColorSpaces in PublicRes.xml, MultiMedias/VectorG/DrawParams in DocumentRes.xml)
+        // 3. Normalize resource placement (Fonts/ColorSpaces in PublicRes.xml, shared MultiMedias/VectorG/DrawParams in DocumentRes.xml, single-page MultiMedias in Page_N/PageRes.xml)
         if (options.NormalizeResourcePlacement)
-            NormalizeResources(parts, docEl);
+            NormalizeResources(parts, docEl, options.SplitSinglePageResources);
 
         // 4. Convert unsupported image formats (e.g. GIF -> PNG) per §7.2.d
         if (options.ConvertUnsupportedImagesToPng)
             ConvertNonWhitelistImages(parts);
+
+        // 4b. Apply clickable internal/external media link actions per §7.3.f
+        if (options.MediaLinks is { Count: > 0 })
+            ApplyMediaLinks(parts, docEl, options.MediaLinks);
+
+        // 4c. Pre-register empty Doc_0/Annots/Annotations.xml when post-sign annotations are enabled (§6.3.f)
+        if (options.EnablePostSignAnnotations)
+            EnsureAnnotationsIndex(parts, docEl);
 
         // 5. Write machine-readable structured data (§7.3.c & §7.5)
         var attachEntries = new List<XElement>();
@@ -279,14 +287,349 @@ public static class OfdHPackager
         parts[docRootPath] = OfdXml.Serialize(docXml);
         var unsignedBytes = WriteParts(parts, options.Linearize);
 
-        // 7. Optional one-step GM SM2 / SES signing (§6.3 & §8), then re-linearize without touching any part content
-        if (options.SignContainer is null) return unsignedBytes;
-        using var pkg = OfdPackage.Open(new MemoryStream(unsignedBytes, writable: false));
-        var signedResult = OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(options.SignContainer, SignatureDateTime: options.SignatureDateTime, StampAnnots: options.StampAnnots));
-        if (!options.Linearize) return signedResult.PackageBytes;
+        // 7. Optional one-step GM SM2 / SES signing (§6.3 & §8), then optional OFDEntries.xml and re-linearization
+        byte[] resultBytes = unsignedBytes;
+        if (options.SignContainer is not null)
+        {
+            var effectiveContainer = options.SignContainer;
+            if (options.TimestampTokenProvider is not null && effectiveContainer is OfdSesSignContainerOptions ses && ses.TimestampTokenProvider is null)
+                effectiveContainer = ses with { TimestampTokenProvider = options.TimestampTokenProvider };
 
-        var signedParts = ReadAllParts(signedResult.PackageBytes);
-        return WriteParts(signedParts, linearize: true);
+            using var pkg = OfdPackage.Open(new MemoryStream(unsignedBytes, writable: false));
+            var signOpts = new OfdDocumentSignOptions(
+                effectiveContainer,
+                SignatureDateTime: options.SignatureDateTime,
+                StampAnnots: options.StampAnnots,
+                PartFilter: p => !p.StartsWith("Doc_0/Annots/", StringComparison.OrdinalIgnoreCase));
+            var signedResult = OfdDocumentSigning.Sign(pkg, signOpts);
+            resultBytes = signedResult.PackageBytes;
+        }
+
+        if (options.IncludeEntryManifest)
+            resultBytes = AttachEntryManifest(resultBytes);
+
+        if (!options.Linearize) return resultBytes;
+        return WriteParts(ReadAllParts(resultBytes), linearize: true);
+    }
+
+    /// <summary>
+    /// Appends a post-sign or pre-sign annotation record under <c>Doc_0/Annots/</c> per GB/T 48666-2026 §3.12 / §6.3.f/g.
+    /// On signed packages, prior signatures remain valid if <c>EnablePostSignAnnotations</c> was enabled before signing.
+    /// </summary>
+    public static byte[] AddAnnotationRecord(
+        byte[] ofdHBytes,
+        OfdHAnnotationRecord record,
+        OfdSignContainerOptions? reSignContainer = null,
+        string? signatureDateTime = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdHBytes);
+        ArgumentNullException.ThrowIfNull(record);
+        if (record.PageNumber < 1) throw new ArgumentOutOfRangeException(nameof(record), "PageNumber must be >= 1.");
+        if (string.IsNullOrWhiteSpace(record.Creator)) throw new ArgumentException("Annotation Creator is required.", nameof(record));
+        if (string.IsNullOrWhiteSpace(record.Content)) throw new ArgumentException("Annotation Content is required.", nameof(record));
+        record.Boundary.Validate();
+
+        var parts = ReadAllParts(ofdHBytes);
+        var isSigned = parts.Keys.Any(k => k.EndsWith("/Signatures.xml", StringComparison.OrdinalIgnoreCase));
+        if (!parts.TryGetValue("Doc_0/Document.xml", out var docBytes))
+            throw new InvalidDataException("Missing Doc_0/Document.xml.");
+        var docXml = LoadXml(docBytes);
+        var docEl = docXml.Root!;
+        var pageEntries = docEl.Element(Ofd + "Pages")?.Elements(Ofd + "Page").ToArray() ?? [];
+        if (record.PageNumber > pageEntries.Length)
+            throw new ArgumentOutOfRangeException(nameof(record), $"PageNumber {record.PageNumber} exceeds page count {pageEntries.Length}.");
+
+        var pageIdx = record.PageNumber - 1;
+        var pageId = pageEntries[pageIdx].RequireAttribute("ID");
+        var annotsPtr = docEl.Element(Ofd + "Annotations")?.Value.Trim();
+        string idxPath;
+        if (string.IsNullOrWhiteSpace(annotsPtr))
+        {
+            if (isSigned)
+                throw new NotSupportedException("Signed OFD-H requires EnablePostSignAnnotations=true before signing to add annotations without invalidating prior signatures.");
+            EnsureAnnotationsIndex(parts, docEl);
+            parts["Doc_0/Document.xml"] = OfdXml.Serialize(docXml);
+            idxPath = "Doc_0/Annots/Annotations.xml";
+        }
+        else
+        {
+            idxPath = PackagePath.Resolve("Doc_0", annotsPtr);
+        }
+
+        var idxDir = PackagePath.Directory(idxPath);
+        var idxXml = parts.TryGetValue(idxPath, out var existingIdx)
+            ? LoadXml(existingIdx)
+            : OfdXml.Document(OfdXml.Element("Annotations"));
+        var idxRoot = idxXml.Root!;
+
+        var pageAnnotFile = $"Annot_{pageIdx}.xml";
+        var pageAnnotEntry = idxRoot.Elements(Ofd + "Page").FirstOrDefault(e => (string?)e.Attribute("PageID") == pageId);
+        if (pageAnnotEntry is not null && pageAnnotEntry.Element(Ofd + "FileLoc")?.Value.Trim() is { Length: > 0 } existingLoc)
+            pageAnnotFile = existingLoc;
+        else
+            idxRoot.Add(OfdXml.Element("Page", new XAttribute("PageID", pageId), OfdXml.Element("FileLoc", pageAnnotFile)));
+
+        var pageAnnotPath = PackagePath.Resolve(idxDir, pageAnnotFile);
+        var pageAnnotXml = parts.TryGetValue(pageAnnotPath, out var existingPa)
+            ? LoadXml(existingPa)
+            : OfdXml.Document(OfdXml.Element("PageAnnot"));
+        var paRoot = pageAnnotXml.Root!;
+
+        var annotId = !string.IsNullOrWhiteSpace(record.Id)
+            ? record.Id.Trim()
+            : NextSafeAnnotId(parts, idxRoot, idxDir);
+        var modDate = (record.LastModDate ?? DateOnly.FromDateTime(DateTime.Now)).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var annotEl = OfdXml.Element("Annot",
+            new XAttribute("ID", annotId),
+            new XAttribute("Type", "Path"),
+            new XAttribute("Subtype", string.IsNullOrWhiteSpace(record.SubType) ? "Text" : record.SubType.Trim()),
+            new XAttribute("Creator", record.Creator.Trim()),
+            new XAttribute("LastModDate", modDate),
+            new XAttribute("Visible", "true"),
+            new XAttribute("ReadOnly", "false"),
+            OfdXml.Element("Remark", record.Content),
+            OfdXml.Element("Appearance", new XAttribute("Boundary", record.Boundary)));
+        paRoot.Add(annotEl);
+
+        parts[idxPath] = OfdXml.Serialize(idxXml);
+        parts[pageAnnotPath] = OfdXml.Serialize(pageAnnotXml);
+
+        var updatedBytes = WriteParts(parts, linearize: true);
+        if (reSignContainer is null) return updatedBytes;
+
+        using var pkg = OfdPackage.Open(new MemoryStream(updatedBytes, writable: false));
+        var reSigned = OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(
+            reSignContainer,
+            SignatureDateTime: signatureDateTime)
+        {
+            SignMode = isSigned ? OfdSignMode.ContinueSign : OfdSignMode.WholeProtected
+        });
+        return WriteParts(ReadAllParts(reSigned.PackageBytes), linearize: true);
+    }
+
+    /// <summary>Reads all annotation records from an OFD-H package (works on signed and unsigned packages, §3.12 / §5.3.3).</summary>
+    public static IReadOnlyList<OfdHAnnotationHit> ReadAnnotationRecords(byte[] ofdHBytes)
+    {
+        ArgumentNullException.ThrowIfNull(ofdHBytes);
+        var parts = ReadAllParts(ofdHBytes);
+        if (!parts.TryGetValue("Doc_0/Document.xml", out var docBytes)) return [];
+        var docEl = LoadXml(docBytes).Root;
+        var annotsPtr = docEl?.Element(Ofd + "Annotations")?.Value.Trim();
+        if (string.IsNullOrWhiteSpace(annotsPtr)) return [];
+        var idxPath = PackagePath.Resolve("Doc_0", annotsPtr);
+        if (!parts.TryGetValue(idxPath, out var idxBytes)) return [];
+
+        var pageIdToNum = new Dictionary<string, int>(StringComparer.Ordinal);
+        var pageEls = docEl?.Element(Ofd + "Pages")?.Elements(Ofd + "Page").ToArray() ?? [];
+        for (var i = 0; i < pageEls.Length; i++)
+        {
+            if (pageEls[i].Attribute("ID")?.Value is { Length: > 0 } id)
+                pageIdToNum[id] = i + 1;
+        }
+
+        var results = new List<OfdHAnnotationHit>();
+        var idxDir = PackagePath.Directory(idxPath);
+        foreach (var pg in LoadXml(idxBytes).Root?.Elements(Ofd + "Page") ?? [])
+        {
+            var pageId = (string?)pg.Attribute("PageID") ?? "";
+            var pageNum = pageIdToNum.TryGetValue(pageId, out var num) ? num : 0;
+            var loc = pg.Element(Ofd + "FileLoc")?.Value.Trim();
+            if (string.IsNullOrWhiteSpace(loc)) continue;
+            var paPath = PackagePath.Resolve(idxDir, loc);
+            if (!parts.TryGetValue(paPath, out var paBytes)) continue;
+            foreach (var annot in LoadXml(paBytes).Root?.Elements(Ofd + "Annot") ?? [])
+            {
+                var id = (string?)annot.Attribute("ID") ?? "";
+                var creator = (string?)annot.Attribute("Creator") ?? "";
+                var lastMod = (string?)annot.Attribute("LastModDate");
+                var remark = annot.Element(Ofd + "Remark")?.Value ?? "";
+                Box? boundary = null;
+                if (annot.Element(Ofd + "Appearance")?.Attribute("Boundary")?.Value is { Length: > 0 } bStr)
+                {
+                    try { boundary = Box.Parse(bStr); } catch (FormatException) { }
+                }
+                results.Add(new OfdHAnnotationHit(pageNum, id, creator, lastMod, remark, boundary));
+            }
+        }
+        return results;
+    }
+
+    /// <summary>Searches annotation remarks and creators for a keyword (case-insensitive, §5.3.3).</summary>
+    public static IReadOnlyList<OfdHAnnotationHit> SearchAnnotations(byte[] ofdHBytes, string keyword)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(keyword);
+        return ReadAnnotationRecords(ofdHBytes)
+            .Where(h => h.Content.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || h.Creator.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+    }
+
+    /// <summary>
+    /// Combines multiple OFD-H documents into one patient-level OFD-H package per GB/T 48666-2026 §3.10 / §5.3.2:
+    /// strips original signatures, optionally strips machine-readable payloads and de-identifies patient metadata,
+    /// merges all pages, linearizes, and optionally re-signs.
+    /// </summary>
+    public static byte[] CombineForExchange(IReadOnlyList<byte[]> sourceOfdHPackages, OfdHCombineOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(sourceOfdHPackages);
+        ArgumentNullException.ThrowIfNull(options);
+        if (sourceOfdHPackages.Count == 0) throw new ArgumentException("At least one OFD-H package is required.", nameof(sourceOfdHPackages));
+
+        var effectiveMeta = options.DeIdentifyMetadata
+            ? options.Metadata with
+            {
+                PatientId = string.IsNullOrWhiteSpace(options.AnonymizedPatientId) ? "ANONYMIZED" : options.AnonymizedPatientId.Trim(),
+                PatientName = null,
+                VisitId = null
+            }
+            : options.Metadata;
+        effectiveMeta.Validate();
+
+        var readers = new List<OfdReader>(sourceOfdHPackages.Count);
+        try
+        {
+            foreach (var raw in sourceOfdHPackages)
+            {
+                var stripped = StripForCombine(raw, options.StripMachineReadable);
+                readers.Add(OfdReader.Open(new MemoryStream(stripped, writable: false)));
+            }
+            var sources = readers.Select(r => new MergeSource(r)).ToArray();
+            var mergedPkg = OfdMerger.Build(sources, effectiveMeta.ToDocumentInfo());
+            using var ms = new MemoryStream();
+            mergedPkg.Write(ms);
+
+            var packOpts = new OfdHPackageOptions(effectiveMeta)
+            {
+                Linearize = options.Linearize,
+                NormalizeResourcePlacement = true,
+                SplitSinglePageResources = true,
+                EnablePostSignAnnotations = options.EnablePostSignAnnotations,
+                SignContainer = options.ReSignContainer,
+                StampAnnots = options.StampAnnots,
+                SignatureDateTime = options.SignatureDateTime,
+                TimestampTokenProvider = options.TimestampTokenProvider
+            };
+            return PackageFromOfd(ms.ToArray(), packOpts);
+        }
+        finally
+        {
+            foreach (var r in readers) r.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Saves a full <c>Versions</c> / <c>DocVersion.xml</c> snapshot inside an unsigned OFD-H per GB/T 48666-2026 §7.6.
+    /// </summary>
+    public static byte[] AppendVersionSnapshot(byte[] unsignedOfdHBytes, string versionId, string versionName)
+    {
+        ArgumentNullException.ThrowIfNull(unsignedOfdHBytes);
+        ArgumentException.ThrowIfNullOrWhiteSpace(versionId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(versionName);
+        var parts = ReadAllParts(unsignedOfdHBytes);
+        if (parts.Keys.Any(k => k.EndsWith("/Signatures.xml", StringComparison.OrdinalIgnoreCase)))
+            throw new NotSupportedException("Signed OFD-H cannot append version snapshots in place.");
+        if (!parts.TryGetValue("OFD.xml", out var ofdBytes) || !parts.TryGetValue("Doc_0/Document.xml", out var docBytes))
+            throw new InvalidDataException("Missing OFD.xml or Doc_0/Document.xml.");
+
+        var safeId = SanitizeFileToken(versionId, "v1");
+        var snapshotDocPath = $"Doc_0/Versions/Doc_{safeId}.xml";
+        var manifestPath = $"Doc_0/Versions/DocVersion_{safeId}.xml";
+        parts[snapshotDocPath] = docBytes;
+
+        var docFiles = new List<OfdDocVersionFile>
+        {
+            new("doc-root", "Doc_0/Document.xml")
+        };
+        var manifest = new OfdDocVersion(
+            safeId,
+            versionId.Trim(),
+            versionName.Trim(),
+            DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+            docFiles,
+            snapshotDocPath);
+        parts[manifestPath] = OfdXml.Serialize(manifest.ToXml());
+
+        var ofdXml = LoadXml(ofdBytes);
+        var docBody = ofdXml.Root?.Element(Ofd + "DocBody") ?? throw new InvalidDataException("Missing DocBody.");
+        var versionsEl = docBody.Element(Ofd + "Versions");
+        if (versionsEl is null)
+        {
+            versionsEl = OfdXml.Element("Versions");
+            docBody.Add(versionsEl);
+        }
+        foreach (var prev in versionsEl.Elements(Ofd + "Version"))
+            prev.SetAttributeValue("Current", "false");
+        var nextIndex = versionsEl.Elements(Ofd + "Version").Count();
+        versionsEl.Add(OfdXml.Element("Version",
+            new XAttribute("ID", safeId),
+            new XAttribute("Index", nextIndex),
+            new XAttribute("Current", "true"),
+            new XAttribute("BaseLoc", manifestPath)));
+        parts["OFD.xml"] = OfdXml.Serialize(ofdXml);
+        return WriteParts(parts, linearize: true);
+    }
+
+    /// <summary>
+    /// Writes a metadata revision file (<c>Doc_0/DocInfo_N.xml</c>) and updates <c>OFD.xml</c> <c>DocInfo</c>
+    /// on an unsigned OFD-H per GB/T 48666-2026 Table 1 / §7.1.c.
+    /// </summary>
+    public static byte[] WriteDocInfoRevision(byte[] unsignedOfdHBytes, OfdHDocInfoRevision revision)
+    {
+        ArgumentNullException.ThrowIfNull(unsignedOfdHBytes);
+        ArgumentNullException.ThrowIfNull(revision);
+        revision.Metadata.Validate();
+        var parts = ReadAllParts(unsignedOfdHBytes);
+        if (parts.Keys.Any(k => k.EndsWith("/Signatures.xml", StringComparison.OrdinalIgnoreCase)))
+            throw new NotSupportedException("Signed OFD-H cannot modify metadata revisions in place.");
+        if (!parts.TryGetValue("OFD.xml", out var ofdBytes))
+            throw new InvalidDataException("Missing OFD.xml.");
+
+        var ofdXml = LoadXml(ofdBytes);
+        var existingRoot = OfdRoot.Parse(ofdXml);
+        var revInfo = revision.Metadata.ToDocumentInfo(existingRoot.Documents[0].Info.DocId);
+        var nextNum = parts.Keys.Count(k => k.StartsWith("Doc_0/DocInfo_", StringComparison.Ordinal) && k.EndsWith(".xml", StringComparison.Ordinal)) + 1;
+        var newRoot = new OfdRoot([new DocumentBody(revInfo, existingRoot.Documents[0].DocumentRoot, existingRoot.Documents[0].Signatures, existingRoot.Documents[0].Versions)], existingRoot.Version, existingRoot.DocType);
+        var newRootXml = newRoot.ToXml();
+        var docInfoEl = new XElement(newRootXml.Root!.Element(Ofd + "DocBody")!.Element(Ofd + "DocInfo")!);
+        if (!string.IsNullOrWhiteSpace(revision.Reason))
+        {
+            var customDatas = docInfoEl.Element(Ofd + "CustomDatas");
+            if (customDatas is null)
+            {
+                customDatas = OfdXml.Element("CustomDatas");
+                docInfoEl.Add(customDatas);
+            }
+            customDatas.Add(OfdXml.Element("CustomData", new XAttribute("Name", "RevisionReason"), revision.Reason));
+        }
+        parts[$"Doc_0/DocInfo_{nextNum}.xml"] = OfdXml.Serialize(OfdXml.Document(docInfoEl));
+        parts["OFD.xml"] = OfdXml.Serialize(newRootXml);
+        return WriteParts(parts, linearize: true);
+    }
+
+    /// <summary>
+    /// Attaches an <c>OFDEntries.xml</c> anti-smuggling manifest listing every package part per GB/T 48666-2026 Table 1.
+    /// </summary>
+    public static byte[] AttachEntryManifest(
+        byte[] ofdHBytes,
+        string manifestId = "entries-1",
+        string signedValueLoc = "Doc_0/Signs/Sign_1/SignedValue.dat")
+    {
+        ArgumentNullException.ThrowIfNull(ofdHBytes);
+        var parts = ReadAllParts(ofdHBytes);
+        var files = parts.Keys
+            .Where(k => !string.Equals(k, OfdEntryManifest.PartName, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(k => k, StringComparer.Ordinal)
+            .Select((name, idx) => new OfdEntryFile($"f{idx + 1}", "/" + name))
+            .ToArray();
+        var manifest = new OfdEntryManifest(
+            manifestId,
+            signedValueLoc,
+            files,
+            creatorName: "OFDRW.NET",
+            version: "1.0",
+            creationDate: DateTime.Now.ToString("yyyyMMddHHmmss", System.Globalization.CultureInfo.InvariantCulture));
+        parts[OfdEntryManifest.PartName] = OfdXml.Serialize(manifest.ToXml());
+        return WriteParts(parts, linearize: true);
     }
 
     /// <summary>
@@ -463,42 +806,354 @@ public static class OfdHPackager
         }
     }
 
-    private static void NormalizeResources(Dictionary<string, byte[]> parts, XElement docEl)
+    private static void EnsureAnnotationsIndex(Dictionary<string, byte[]> parts, XElement docEl)
+    {
+        var ptr = docEl.Element(Ofd + "Annotations");
+        if (ptr is null)
+        {
+            docEl.Add(OfdXml.Element("Annotations", "Annots/Annotations.xml"));
+            if (!parts.ContainsKey("Doc_0/Annots/Annotations.xml"))
+                parts["Doc_0/Annots/Annotations.xml"] = OfdXml.Serialize(OfdXml.Document(OfdXml.Element("Annotations")));
+        }
+        else
+        {
+            var idxPath = PackagePath.Resolve("Doc_0", ptr.Value.Trim());
+            if (!parts.ContainsKey(idxPath))
+                parts[idxPath] = OfdXml.Serialize(OfdXml.Document(OfdXml.Element("Annotations")));
+        }
+    }
+
+    private static string NextSafeAnnotId(Dictionary<string, byte[]> parts, XElement idxRoot, string idxDir)
+    {
+        uint max = 9000;
+        foreach (var pg in idxRoot.Elements(Ofd + "Page"))
+        {
+            var loc = pg.Element(Ofd + "FileLoc")?.Value.Trim();
+            if (string.IsNullOrWhiteSpace(loc)) continue;
+            var path = PackagePath.Resolve(idxDir, loc);
+            if (!parts.TryGetValue(path, out var bytes)) continue;
+            foreach (var a in LoadXml(bytes).Root?.Elements(Ofd + "Annot") ?? [])
+            {
+                if (uint.TryParse((string?)a.Attribute("ID"), out var id) && id >= max) max = id + 1;
+            }
+        }
+        return max.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static byte[] StripForCombine(byte[] ofdBytes, bool stripMachineReadable)
+    {
+        var parts = ReadAllParts(ofdBytes);
+        foreach (var sigKey in parts.Keys.Where(k => k.StartsWith("Doc_0/Signs/", StringComparison.OrdinalIgnoreCase)).ToArray())
+            parts.Remove(sigKey);
+        parts.Remove(OfdEntryManifest.PartName);
+
+        if (parts.TryGetValue("OFD.xml", out var ofdXmlBytes))
+        {
+            var ofdXml = LoadXml(ofdXmlBytes);
+            ofdXml.Root?.SetAttributeValue("DocType", "OFD");
+            foreach (var body in ofdXml.Root?.Elements(Ofd + "DocBody") ?? [])
+            {
+                body.Element(Ofd + "Signatures")?.Remove();
+                body.Element(Ofd + "Versions")?.Remove();
+            }
+            parts["OFD.xml"] = OfdXml.Serialize(ofdXml);
+        }
+
+        if (stripMachineReadable && parts.TryGetValue("Doc_0/Document.xml", out var docBytes))
+        {
+            var docXml = LoadXml(docBytes);
+            var docEl = docXml.Root!;
+            docEl.Element(Ofd + "CustomTags")?.Remove();
+            foreach (var tagKey in parts.Keys.Where(k => k.StartsWith("Doc_0/Tags/", StringComparison.OrdinalIgnoreCase)).ToArray())
+                parts.Remove(tagKey);
+
+            if (docEl.Element(Ofd + "Attachments")?.Value.Trim() is { Length: > 0 } attPtr)
+            {
+                var attPath = PackagePath.Resolve("Doc_0", attPtr);
+                if (parts.TryGetValue(attPath, out var attBytes))
+                {
+                    var attXml = LoadXml(attBytes);
+                    var attDir = PackagePath.Directory(attPath);
+                    var kept = new List<XElement>();
+                    foreach (var el in attXml.Root?.Elements(Ofd + "Attachment") ?? [])
+                    {
+                        var usage = (string?)el.Attribute("Usage") ?? "";
+                        if (usage.Equals("MachineReadable", StringComparison.OrdinalIgnoreCase))
+                        {
+                            var loc = el.Element(Ofd + "FileLoc")?.Value.Trim();
+                            if (!string.IsNullOrWhiteSpace(loc) && !loc.Contains("://", StringComparison.Ordinal))
+                                parts.Remove(PackagePath.Resolve(attDir, loc));
+                            continue;
+                        }
+                        kept.Add(el);
+                    }
+                    if (kept.Count > 0)
+                        parts[attPath] = OfdXml.Serialize(OfdXml.Document(OfdXml.Element("Attachments", kept)));
+                    else
+                    {
+                        parts.Remove(attPath);
+                        docEl.Element(Ofd + "Attachments")?.Remove();
+                    }
+                }
+            }
+            parts["Doc_0/Document.xml"] = OfdXml.Serialize(docXml);
+        }
+        return WriteParts(parts, linearize: false);
+    }
+
+    private static void ApplyMediaLinks(Dictionary<string, byte[]> parts, XElement docEl, IReadOnlyList<OfdHMediaLinkSpec> links)
+    {
+        var pageEls = docEl.Element(Ofd + "Pages")?.Elements(Ofd + "Page").ToArray() ?? [];
+        var maxId = FindMaxUnitId(parts);
+        foreach (var link in links)
+        {
+            if (link.PageNumber < 1 || link.PageNumber > pageEls.Length)
+                throw new ArgumentOutOfRangeException(nameof(links), $"MediaLink PageNumber {link.PageNumber} out of range.");
+            link.Boundary.Validate();
+            var pageRel = pageEls[link.PageNumber - 1].RequireAttribute("BaseLoc");
+            var pagePath = PackagePath.Resolve("Doc_0", pageRel);
+            if (!parts.TryGetValue(pagePath, out var pageBytes)) continue;
+
+            XElement actionChild;
+            if (!string.IsNullOrWhiteSpace(link.ExternalUri))
+            {
+                actionChild = OfdXml.Element("URI", new XAttribute("URI", link.ExternalUri.Trim()));
+            }
+            else if (link.TargetPageNumber is { } targetPage && targetPage >= 1 && targetPage <= pageEls.Length)
+            {
+                var targetId = pageEls[targetPage - 1].RequireAttribute("ID");
+                actionChild = OfdXml.Element("Goto", OfdXml.Element("Dest", new XAttribute("Type", "Fit"), new XAttribute("PageID", targetId)));
+            }
+            else if (!string.IsNullOrWhiteSpace(link.AttachmentId))
+            {
+                actionChild = OfdXml.Element("GotoA", new XAttribute("AttachID", link.AttachmentId.Trim()));
+            }
+            else
+            {
+                throw new ArgumentException("OfdHMediaLinkSpec must specify ExternalUri, TargetPageNumber, or AttachmentId.");
+            }
+
+            var pageXml = LoadXml(pageBytes);
+            var contentEl = pageXml.Root!.Element(Ofd + "Content");
+            if (contentEl is null)
+            {
+                contentEl = OfdXml.Element("Content");
+                pageXml.Root!.Add(contentEl);
+            }
+            var layer = contentEl.Elements(Ofd + "Layer").FirstOrDefault(l => (string?)l.Attribute("Type") == "Body")
+                ?? contentEl.Elements(Ofd + "Layer").FirstOrDefault();
+            if (layer is null)
+            {
+                layer = OfdXml.Element("Layer", new XAttribute("ID", ++maxId), new XAttribute("Type", "Body"));
+                contentEl.Add(layer);
+            }
+
+            var b = link.Boundary;
+            var rectData = $"M 0 0 L {OfdXml.Number(b.Width)} 0 L {OfdXml.Number(b.Width)} {OfdXml.Number(b.Height)} L 0 {OfdXml.Number(b.Height)} C";
+            var linkObj = OfdXml.Element("PathObject",
+                new XAttribute("ID", ++maxId),
+                new XAttribute("Boundary", b),
+                new XAttribute("Stroke", "false"),
+                new XAttribute("Fill", "false"),
+                OfdXml.Element("AbbreviatedData", rectData),
+                OfdXml.Element("Actions",
+                    OfdXml.Element("Action",
+                        new XAttribute("Event", "CLICK"),
+                        actionChild)));
+            layer.Add(linkObj);
+            parts[pagePath] = OfdXml.Serialize(pageXml);
+        }
+
+        var maxEl = docEl.Element(Ofd + "CommonData")?.Element(Ofd + "MaxUnitID");
+        if (maxEl is not null)
+            maxEl.Value = maxId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static void NormalizeResources(Dictionary<string, byte[]> parts, XElement docEl, bool splitSinglePageResources)
     {
         var commonData = docEl.Element(Ofd + "CommonData");
         if (commonData is null) return;
         const string pubPath = "Doc_0/PublicRes.xml";
         const string docResPath = "Doc_0/DocumentRes.xml";
-        if (!parts.TryGetValue(pubPath, out var pubBytes)) return;
-        var pubXml = LoadXml(pubBytes);
-        var pubRoot = pubXml.Root;
-        if (pubRoot is null) return;
-        var moveTags = new[] { "MultiMedias", "CompositeGraphicUnits", "DrawParams" };
-        var toMove = moveTags.SelectMany(t => pubRoot.Elements(Ofd + t)).ToArray();
-        if (toMove.Length == 0) return;
 
-        XDocument docResXml;
-        if (parts.TryGetValue(docResPath, out var existingDocRes))
+        XDocument? pubXml = parts.TryGetValue(pubPath, out var pb) ? LoadXml(pb) : null;
+        XDocument? docResXml = parts.TryGetValue(docResPath, out var db) ? LoadXml(db) : null;
+        var pubChanged = false;
+        var docResChanged = false;
+
+        // 1. PublicRes -> DocumentRes: MultiMedias, CompositeGraphicUnits, DrawParams
+        if (pubXml?.Root is { } pubRoot)
         {
-            docResXml = LoadXml(existingDocRes);
+            foreach (var tag in new[] { "MultiMedias", "CompositeGraphicUnits", "DrawParams" })
+            {
+                var container = pubRoot.Element(Ofd + tag);
+                if (container is null) continue;
+                var items = container.Elements().ToArray();
+                container.Remove();
+                pubChanged = true;
+                if (items.Length == 0) continue;
+
+                if (docResXml is null)
+                {
+                    var baseLoc = (string?)pubRoot.Attribute("BaseLoc") ?? "Res";
+                    docResXml = OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", baseLoc)));
+                    EnsureCommonDataResPointer(commonData, "DocumentRes", "DocumentRes.xml");
+                }
+                var dst = docResXml.Root!.Element(Ofd + tag);
+                if (dst is null)
+                {
+                    dst = OfdXml.Element(tag);
+                    docResXml.Root!.Add(dst);
+                }
+                dst.Add(items);
+                docResChanged = true;
+            }
         }
-        else
+
+        // 2. DocumentRes -> PublicRes: Fonts, ColorSpaces
+        if (docResXml?.Root is { } drRoot)
         {
-            var baseLoc = (string?)pubRoot.Attribute("BaseLoc") ?? "Res";
-            docResXml = OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", baseLoc)));
-            commonData.Add(OfdXml.Element("DocumentRes", "DocumentRes.xml"));
+            foreach (var tag in new[] { "Fonts", "ColorSpaces" })
+            {
+                var container = drRoot.Element(Ofd + tag);
+                if (container is null) continue;
+                var items = container.Elements().ToArray();
+                container.Remove();
+                docResChanged = true;
+                if (items.Length == 0) continue;
+
+                if (pubXml is null)
+                {
+                    var baseLoc = (string?)drRoot.Attribute("BaseLoc") ?? "Res";
+                    pubXml = OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", baseLoc)));
+                    EnsureCommonDataResPointer(commonData, "PublicRes", "PublicRes.xml");
+                }
+                var dst = pubXml.Root!.Element(Ofd + tag);
+                if (dst is null)
+                {
+                    dst = OfdXml.Element(tag);
+                    pubXml.Root!.Add(dst);
+                }
+                dst.Add(items);
+                pubChanged = true;
+            }
         }
-        foreach (var container in toMove)
+
+        // 3. Split single-page-only MultiMedia items from DocumentRes.xml into Page_N/PageRes.xml (§7.2.a)
+        if (splitSinglePageResources && docResXml?.Root?.Element(Ofd + "MultiMedias") is { } docMediaContainer)
         {
-            container.Remove();
-            var existingContainer = docResXml.Root!.Element(container.Name);
-            if (existingContainer is not null)
-                existingContainer.Add(container.Elements());
+            var pagePaths = parts.Keys
+                .Where(k => k.StartsWith("Doc_0/Pages/Page_", StringComparison.Ordinal) && k.EndsWith("/Content.xml", StringComparison.Ordinal))
+                .OrderBy(k => k, StringComparer.Ordinal)
+                .ToArray();
+            var sharedIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var tempPath in parts.Keys.Where(k => k.StartsWith("Doc_0/Temps/", StringComparison.Ordinal) && k.EndsWith(".xml", StringComparison.Ordinal)))
+            {
+                foreach (var img in LoadXml(parts[tempPath]).Descendants(Ofd + "ImageObject"))
+                    if ((string?)img.Attribute("ResourceID") is { Length: > 0 } rid) sharedIds.Add(rid);
+            }
+            if (docResXml.Root.Element(Ofd + "CompositeGraphicUnits") is { } cgu)
+            {
+                foreach (var img in cgu.Descendants(Ofd + "ImageObject"))
+                    if ((string?)img.Attribute("ResourceID") is { Length: > 0 } rid) sharedIds.Add(rid);
+            }
+
+            var refPages = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+            var pageDocs = new Dictionary<string, XDocument>(StringComparer.Ordinal);
+            foreach (var pp in pagePaths)
+            {
+                var pDoc = LoadXml(parts[pp]);
+                pageDocs[pp] = pDoc;
+                foreach (var img in pDoc.Descendants(Ofd + "ImageObject"))
+                {
+                    if ((string?)img.Attribute("ResourceID") is not { Length: > 0 } rid) continue;
+                    if (!refPages.TryGetValue(rid, out var set))
+                        refPages[rid] = set = new HashSet<string>(StringComparer.Ordinal);
+                    set.Add(pp);
+                }
+            }
+
+            var docBaseLoc = ((string?)docResXml.Root.Attribute("BaseLoc") ?? "Res").Trim('/');
+            var pageResBaseLoc = string.IsNullOrEmpty(docBaseLoc) ? "../.." : $"../../{docBaseLoc}";
+            var toMoveByPage = new Dictionary<string, List<XElement>>(StringComparer.Ordinal);
+            foreach (var mm in docMediaContainer.Elements(Ofd + "MultiMedia").ToArray())
+            {
+                var id = (string?)mm.Attribute("ID");
+                if (string.IsNullOrWhiteSpace(id) || sharedIds.Contains(id)) continue;
+                if (refPages.TryGetValue(id, out var users) && users.Count == 1)
+                {
+                    var onlyPage = users.First();
+                    mm.Remove();
+                    docResChanged = true;
+                    if (!toMoveByPage.TryGetValue(onlyPage, out var list))
+                        toMoveByPage[onlyPage] = list = [];
+                    list.Add(mm);
+                }
+            }
+            if (!docMediaContainer.HasElements)
+            {
+                docMediaContainer.Remove();
+                docResChanged = true;
+            }
+
+            foreach (var (pagePath, items) in toMoveByPage)
+            {
+                var pageDir = PackagePath.Directory(pagePath);
+                var pageResPath = $"{pageDir}/PageRes.xml";
+                var prDoc = parts.TryGetValue(pageResPath, out var existingPr)
+                    ? LoadXml(existingPr)
+                    : OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", pageResBaseLoc)));
+                var prMedias = prDoc.Root!.Element(Ofd + "MultiMedias");
+                if (prMedias is null)
+                {
+                    prMedias = OfdXml.Element("MultiMedias");
+                    prDoc.Root!.Add(prMedias);
+                }
+                prMedias.Add(items);
+                parts[pageResPath] = OfdXml.Serialize(prDoc);
+
+                var pDoc = pageDocs[pagePath];
+                var pRoot = pDoc.Root!;
+                if (!pRoot.Elements(Ofd + "PageRes").Any(e => string.Equals(e.Value.Trim(), "PageRes.xml", StringComparison.Ordinal)))
+                {
+                    var contentEl = pRoot.Element(Ofd + "Content");
+                    var ptrEl = OfdXml.Element("PageRes", "PageRes.xml");
+                    if (contentEl is not null) contentEl.AddBeforeSelf(ptrEl);
+                    else pRoot.Add(ptrEl);
+                    parts[pagePath] = OfdXml.Serialize(pDoc);
+                }
+            }
+        }
+
+        if (pubChanged && pubXml is not null)
+            parts[pubPath] = OfdXml.Serialize(pubXml);
+
+        if (docResChanged && docResXml is not null)
+        {
+            if (docResXml.Root!.HasElements)
+            {
+                parts[docResPath] = OfdXml.Serialize(docResXml);
+            }
             else
-                docResXml.Root!.Add(container);
+            {
+                parts.Remove(docResPath);
+                foreach (var ptr in commonData.Elements(Ofd + "DocumentRes").Where(e => e.Value.Trim().EndsWith("DocumentRes.xml", StringComparison.Ordinal)).ToArray())
+                    ptr.Remove();
+            }
         }
-        parts[pubPath] = OfdXml.Serialize(pubXml);
-        parts[docResPath] = OfdXml.Serialize(docResXml);
+    }
+
+    private static void EnsureCommonDataResPointer(XElement commonData, string tag, string value)
+    {
+        if (commonData.Elements(Ofd + tag).Any(e => string.Equals(e.Value.Trim(), value, StringComparison.Ordinal)))
+            return;
+        var newEl = OfdXml.Element(tag, value);
+        var afterEl = commonData.Elements().FirstOrDefault(e =>
+            tag == "PublicRes"
+                ? e.Name.LocalName is "DocumentRes" or "TemplatePage" or "DefaultCS"
+                : e.Name.LocalName is "TemplatePage" or "DefaultCS");
+        if (afterEl is not null) afterEl.AddBeforeSelf(newEl);
+        else commonData.Add(newEl);
     }
 
     private static void ConvertNonWhitelistImages(Dictionary<string, byte[]> parts)

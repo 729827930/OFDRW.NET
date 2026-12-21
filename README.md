@@ -66,13 +66,13 @@
 | **文档编辑工具** | `ofdrw-tool` | ✅ | 合并、提取、删除、旋转、纸幅适配、水印与页面叠加、附件与元数据编辑、文档导航 | 为保护数字摘要完整性，默认拒绝修改已签章文档 |
 | **格式互转引擎** | `ofdrw-converter` | 🟡 | **OFD →** PDF（含可选内嵌 TrueType 可搜索）、PNG/JPEG/BMP、SVG（轮廓或可选 `<text>`）、HTML、纯文本；**→ OFD：** 图片、纯文本、**PDF → OFD**（多过滤器、CCITT G3/G4、标准加密解密、裁剪/透明/色彩空间、内联图、`GBK-EUC-H`、内嵌 `/FontFile2` 提取、GBK 字体名解码、`PdfFontResolver` 多字体与 `Weight`/`Italic` 保真、`2 Tr` 伪粗体） | PDF → OFD 为纯托管有界引擎（无 PDFBox）：暂不支持 Type3 字体、XFA 表单、Mesh 渐变、复杂软蒙版/混合模式、旋转/倾斜文字矩阵与任意重度损坏 PDF |
 | **统一门面 SDK** | `.NET` 新增 | ✅ | `Ofdrw.Net`（`OfdToolkit`、`OfdFontLoader`、`OfdStampPosition`、`OfdrwVersion`） | 在上游基础上新增的 .NET 风格一站式门面与聚合 NuGet 包 |
-| **电子病历 OFD-H** | `.NET` 新增 | ✅ | `Ofdrw.Medical`（`GB/T 48666—2026`：`OfdHPackager`、`OfdHValidator`、双层扫描病历 OCR、UTF-8 XML/JSON 机读段、ZIP 线性化、内外附件与版本历史、18 项条款只读校验） | 基于公开标准条款实现；不等同于权威机构认证，暂不内置在线 OCSP/CRL 与厂商私有 UKey 驱动 |
+| **电子病历 OFD-H** | `.NET` 新增 | ✅ | `Ofdrw.Medical`（`GB/T 48666—2026`：`OfdHPackager`、`OfdHValidator`、三层资源分层 `PublicRes`/`DocumentRes`/`PageRes`、双层扫描病历 OCR、UTF-8 XML/JSON 机读段、ZIP 线性化、签后加注与检索/`ContinueSign`、患者维度组合与脱敏、SES 时间戳与多媒体链接、内外附件、`Versions`/`DocInfo_N`/`OFDEntries.xml`、20 项条款只读校验） | 基于公开标准条款实现；不等同于权威机构认证，暂不内置在线 OCSP/CRL 与厂商私有 UKey 驱动 |
 
 <details>
 <summary><b>展开查看当前已验证范围与诚实边界</b></summary>
 
 - **已在本机实测通过**：
-  - Windows `.NET 10.0.16` 与 `.NET 8.0.34` 全量测试：**`2,199 / 2,199` 通过**（`0` 警告 / `0` 错误）
+  - Windows `.NET 10.0.16` 与 `.NET 8.0.34` 全量测试：**`2,205 / 2,205` 通过**（`0` 警告 / `0` 错误）
   - OpenSSL 4.1.0 国密原语交叉校验：**`4 / 4` 通过**
   - `scripts/pack-local.ps1` 全套 16 个 NuGet 包打包与 `ConsumerSmokeTest` 离线端到端冒烟：**通过**
   - 真实复杂业务 PDF（含未内嵌字体的 GBK 宋体报表与扫描件）批量转换：字体匹配、`Weight="700"` 粗细保真与宽度度量零截断验证通过
@@ -149,7 +149,7 @@ OfdToolkit.FromPdf(
 | `Ofdrw.Archive` | 10 | OFD-A 24 项规则预检与普通 / `OfdAStrict` 规范化修复 |
 | `Ofdrw.Tool` | 33 | 合并、提取、删除、旋转、适配、水印与自定义页面叠加 |
 | `Ofdrw.Converter` | 37 | OFD ↔ PDF / PNG / JPEG / BMP / SVG / HTML / Text / 图片互转引擎 |
-| `Ofdrw.Medical` | 3 | **GB/T 48666—2026（OFD-H）** 电子病历打包、双层 OCR 构建、机读段、线性化与 18 项条款合规校验 |
+| `Ofdrw.Medical` | 3 | **GB/T 48666—2026（OFD-H）** 电子病历打包、三层资源规范化、签后加注/检索、组合脱敏、时间戳/多媒体链接、`Versions`/`DocInfo_N`/`OFDEntries.xml` 与 20 项条款合规校验 |
 
 </details>
 
@@ -184,7 +184,7 @@ Linux / macOS 或隔离环境请先参考 [scripts/dev-env.sh](scripts/dev-env.s
 - [x] `net8.0;net10.0` 双框架纯托管核心与 `Ofdrw.Net` 统一门面
 - [x] 国密原语独立拆分（`Ofdrw.Gm` / `Ofdrw.Crypto` / `Ofdrw.Sign` / `Ofdrw.Archive` / `Ofdrw.Tool`）及常量时间抗侧信道加固
 - [x] PDF → OFD 多字体自动匹配（`PdfFontResolver`）、内嵌 `/FontFile2` 提取、Windows 宋体 `simsun.ttc` 点阵表按需剥离与 `Weight`/`Italic` 保真
-- [x] **GB/T 48666—2026（OFD-H）** 电子病历支持（`Ofdrw.Medical`）：打包、双层扫描 OCR、机读段、线性化、SM2/SES 签章与 18 项条款校验
+- [x] **GB/T 48666—2026（OFD-H）** 电子病历完整 SDK（`Ofdrw.Medical`）：三层资源分层、跨页图片去重、双层扫描 OCR、机读段、线性化、签后加注/`ContinueSign`、患者维度组合脱敏、SES 时间戳、多媒体链接、`Versions`/`DocInfo_N`/`OFDEntries.xml` 与 20 项条款校验
 - [x] 开源说明、功能对比、调用文档、贡献指南与双框架 CI 就绪
 - [ ] 发布首个正式版本至 **NuGet.org**（`Ofdrw.Net` 及子模块）
 - [ ] 在 Linux CI 中接入跨实现回归验证（Poppler / Cairo / HarfBuzz / 参考 Java `ofdrw`）
