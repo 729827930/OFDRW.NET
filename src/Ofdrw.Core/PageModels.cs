@@ -11,6 +11,8 @@ public sealed record TextObject(OfdId Id, Box Boundary, OfdId Font, double Size,
     public bool Fill {get;init;}=true;
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int CharDirection {get;init;}
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public int ReadDirection {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? Weight {get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool Italic {get;init;}
 }
 public sealed record FontResource(OfdId Id, string FontName, string? FamilyName = null, string? FontFile = null);
 
@@ -57,7 +59,7 @@ public sealed class OfdPage
             Array.AsReadOnly(t.Elements(OfdXml.Namespace + "TextCode").Select(c => new TextCode(c.Value,
                 (string?)c.Attribute("X") is { } x ? OfdXml.ParseNumber(x) : null,
                 (string?)c.Attribute("Y") is { } y ? OfdXml.ParseNumber(y) : null,
-                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1){Stroke=(bool?)t.Attribute("Stroke")??false,Fill=(bool?)t.Attribute("Fill")??true,CharDirection=TextOrientation.Parse((string?)t.Attribute("CharDirection")),ReadDirection=TextOrientation.ParseReading((string?)t.Attribute("ReadDirection"))}).ToArray());
+                (string?)c.Attribute("DeltaX"), (string?)c.Attribute("DeltaY"))).ToArray()), GraphicStyle.Parse(t), t.Attribute("HScale") is{}hs ? OfdXml.ParseNumber(hs.Value) : 1){Stroke=(bool?)t.Attribute("Stroke")??false,Fill=(bool?)t.Attribute("Fill")??true,CharDirection=TextOrientation.Parse((string?)t.Attribute("CharDirection")),ReadDirection=TextOrientation.ParseReading((string?)t.Attribute("ReadDirection")),Weight=t.Attribute("Weight") is{}w?int.Parse(w.Value,System.Globalization.CultureInfo.InvariantCulture):null,Italic=(bool?)t.Attribute("Italic")??false}).ToArray());
     }
 
     public static OfdPage Parse(XDocument document, OfdParsingOptions? parsing = null) => new(document,parsing);
@@ -82,12 +84,15 @@ public sealed class OfdPage
             text.Boundary.Validate();
             if (!double.IsFinite(text.Size) || text.Size <= 0) throw new ArgumentOutOfRangeException(nameof(textObjects), "Text size must be positive and finite.");
             if(!double.IsFinite(text.HorizontalScale)||text.HorizontalScale<=0)throw new ArgumentOutOfRangeException(nameof(textObjects),"Horizontal scale must be positive and finite.");
+            if(text.Weight is{}w&&w is<0 or>1000)throw new ArgumentOutOfRangeException(nameof(textObjects),"Text weight must be within 0..1000.");
             TextOrientation.Validate(text.CharDirection);TextOrientation.Validate(text.ReadDirection);
             layer.Add(OfdXml.Element("TextObject", new XAttribute("ID", text.Id), new XAttribute("Boundary", text.Boundary),
                 new XAttribute("Font", text.Font), new XAttribute("Size", OfdXml.Number(text.Size)),
                 text.HorizontalScale==1?null:new XAttribute("HScale",OfdXml.Number(text.HorizontalScale)),
                 text.CharDirection==0?null:new XAttribute("CharDirection",text.CharDirection),
                 text.ReadDirection==0?null:new XAttribute("ReadDirection",text.ReadDirection),
+                text.Weight is{}wt&&wt!=400?new XAttribute("Weight",wt):null,
+                text.Italic?new XAttribute("Italic",true):null,
                 text.Stroke?new XAttribute("Stroke",true):null,
                 text.Fill?null:new XAttribute("Fill",false),
                 text.Codes.Select(c => OfdXml.Element("TextCode",

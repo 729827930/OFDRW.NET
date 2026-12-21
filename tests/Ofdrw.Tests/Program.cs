@@ -225,6 +225,7 @@ tests=tests.Concat(SignedDataStructureTests.Cases).ToArray();
 tests=tests.Concat(SignedDataBuilderTests.Cases).ToArray();
 tests=tests.Concat(SignedDataVerifyTests.Cases).ToArray();
 tests=tests.Concat(SignedDataSignerTests.Cases).ToArray();
+tests=tests.Concat(PdfFontFidelityTests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)
 {

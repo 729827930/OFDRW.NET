@@ -294,7 +294,7 @@ public static class PageRasterizer
                         }
                         else
                         {
-                            Check(item,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                            Check(item,"Font Size HScale CharDirection ReadDirection Weight Italic CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                             // Glyph size/HScale is applied before the millimetre pen; Area/object CTMs follow it.
                             GlyphOutlines(resources,item,(outline,map)=>Paint(outline.Commands,map,Bool(item,"Fill",true),Bool(item,"Stroke",false),false));
                         }
@@ -352,7 +352,7 @@ public static class PageRasterizer
         }
         private void Text(SceneLayer source,GraphicObject graphic,XElement xml,AffineMatrix matrix,Box boundary,uint[]? clip,ResolvedGraphicStyle style)
         {
-            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
+            Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Weight Italic Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");
             var stroke=Bool(xml,"Stroke",false);var fill=Bool(xml,"Fill",true);if(!stroke&&!fill)return;
             if(!state.TextPaths.TryGetValue(graphic,out var paths))
             {

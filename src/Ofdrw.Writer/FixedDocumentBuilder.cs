@@ -65,6 +65,8 @@ public sealed partial class FixedDocumentBuilder
     /// No automatic fallback or still-valid font signature claim.</summary>
     public OfdId AddEmbeddedFontFace(string fontName,ReadOnlySpan<byte> collection,int faceIndex,string? familyName=null)
         =>AddEmbeddedFont(fontName,SfntFontCollection.Load(collection).ExtractFace(faceIndex),familyName);
+    public OfdId AddEmbeddedFontFace(string fontName,ReadOnlySpan<byte> collection,int faceIndex,string? familyName,bool stripBitmapTables)
+        =>AddEmbeddedFont(fontName,SfntFontCollection.Load(collection).ExtractFace(faceIndex,stripBitmapTables),familyName);
 
     internal IReadOnlyList<double> DefaultAdvances(OfdId font, string text, double size) => fontMetrics.TryGetValue(font, out var metrics)
         ? Array.AsReadOnly(metrics.Measure(text, size).Glyphs.SkipLast(1).Select(g => g.Advance).ToArray())
@@ -349,6 +351,10 @@ public sealed partial class FixedPageBuilder
     /// <summary>Paint transformed glyph outlines with a millimetre pen, then object CTM. Stroke precedes fill.</summary>
     public FixedPageBuilder AddOrientedPaintedText(string text,Box boundary,OfdId font,double size,int charDirection,bool stroke,bool fill,double x=0,double? y=null,
         IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
+        =>AddStyledText(text,boundary,font,size,stroke,fill,null,false,charDirection,x,y,advances,style,horizontalScale);
+    /// <summary>Paint transformed glyph outlines with optional OFD Weight and Italic attributes.</summary>
+    public FixedPageBuilder AddStyledText(string text,Box boundary,OfdId font,double size,bool stroke,bool fill,int? weight=null,bool italic=false,
+        int charDirection=0,double x=0,double? y=null,IReadOnlyList<double>? advances=null,GraphicStyle? style=null,double horizontalScale=1)
     {
         ArgumentNullException.ThrowIfNull(text);
         FixedDocumentBuilder.ValidateBox(boundary);
@@ -365,7 +371,7 @@ public sealed partial class FixedPageBuilder
             throw new ArgumentException("Supply one advance between each pair of Unicode scalar values.", nameof(advances));
         var delta = advances is null || advances.Count == 0 ? null : string.Join(' ', advances.Select(OfdXml.Number));
         var item = new TextObject(document.NextId(), boundary, font, size,
-            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale){CharDirection=charDirection,Stroke=stroke,Fill=fill};
+            Array.AsReadOnly(new[] { new TextCode(text, x, y ?? size, delta) }), style, horizontalScale){CharDirection=charDirection,Stroke=stroke,Fill=fill,Weight=weight,Italic=italic};
         document.ValidateStyle(style);
         objects.Add(OfdPage.Create(layerId, [item]).Layers.Single().Objects.Single().ToXml());
         return this;

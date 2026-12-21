@@ -313,7 +313,7 @@ public static class PdfExporter
             switch(graphic.Kind)
             {
                 case "PathObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
-                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Weight Italic Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
                 case "ImageObject":Check(xml,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask Substitution","Clips Actions");break;
                 default:throw new NotSupportedException($"PDF export does not support {graphic.Name}.");
             }
@@ -664,7 +664,7 @@ public static class PdfExporter
                     else
                     {
                         simple=false;
-                        Check(item,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
+                        Check(item,"Font Size HScale CharDirection ReadDirection Weight Italic CTM Fill Stroke LineWidth Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform");
                         var run=fonts.Layout(resources,item);foreach(var glyph in run.Glyphs)
                         {
                             var outline=fonts.Outline(run.Font,glyph.Id);if(outline.Commands.Count==0)continue;var scale=run.Size/run.Font.UnitsPerEm;

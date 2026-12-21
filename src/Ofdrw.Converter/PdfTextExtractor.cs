@@ -14,6 +14,15 @@ public sealed record PdfTextPage(int PageNumber,IReadOnlyList<string> Blocks);
 /// No OFD writing and no external PDF interoperability claim.</summary>
 public sealed record PdfTextResult(int PageCount,bool TextExtractionSupported,IReadOnlyList<PdfTextPage> Pages);
 
+/// <summary>Font metadata extracted from a PDF font dictionary and its descriptor.</summary>
+public sealed record PdfFontReference(
+    string RawName,
+    string FamilyName,
+    bool IsBold,
+    bool IsItalic,
+    int? FontWeight = null,
+    bool HasEmbeddedFont = false);
+
 public static class PdfTextExtractor
 {
     public static PdfTextResult Extract(ReadOnlySpan<byte> pdf,PdfTextLimits? limits=null)
@@ -23,7 +32,14 @@ public static class PdfTextExtractor
         return new(result.Length,true,Array.AsReadOnly(result));
     }
 
-    private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize, char[]? EncodingTable, Encoding? PredefinedEncoding = null);
+    private sealed record FontInfo(
+        string Type,
+        IReadOnlyDictionary<int,string>? ToUnicode,
+        int CodeSize,
+        char[]? EncodingTable,
+        Encoding? PredefinedEncoding = null,
+        PdfFontReference? Reference = null,
+        byte[]? EmbeddedTrueTypeBytes = null);
 
     private static string ReadOperator(byte[] content,ref int at)
     {
@@ -92,16 +108,16 @@ public static class PdfTextExtractor
         if(text.Length==0)return;characters=checked(characters+text.Length);if(characters>limits.MaxCharacters)throw new InvalidDataException("PDF text character limit exceeded.");if(blocks.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text block limit exceeded.");blocks.Add(text);
     }
 
-    internal sealed record PdfTextRun(string Text,double X,double Y,double Size);
+    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null);
 
     internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false,bool allowClipOperators=false)
     {
         var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
         if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
         var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<object>);var array=default(List<object>);var numbers=new List<double>();
-        var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;
+        var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;var tr=0;
         var ctm=(A:1d,B:0d,C:0d,D:1d,E:0d,F:0d);
-        var ctmStack=new Stack<(double A,double B,double C,double D,double E,double F)>();
+        var stateStack=new Stack<((double A,double B,double C,double D,double E,double F) Ctm,int Tr)>();
         static (double A,double B,double C,double D,double E,double F) Mul((double A,double B,double C,double D,double E,double F) m,(double A,double B,double C,double D,double E,double F) c)
             =>(m.A*c.A+m.B*c.C,m.A*c.B+m.B*c.D,m.C*c.A+m.D*c.C,m.C*c.B+m.D*c.D,m.E*c.A+m.F*c.C+c.E,m.E*c.B+m.F*c.D+c.F);
         void EmitTextBytes(byte[] bytes,double xOverride,double yOverride)
@@ -113,7 +129,12 @@ public static class PdfTextExtractor
             if(scale<=0||size<=0)throw new InvalidDataException("PDF text matrix/size is invalid.");
             var wx=xOverride*ctm.A+yOverride*ctm.C+ctm.E;
             var wy=xOverride*ctm.B+yOverride*ctm.D+ctm.F;
-            runs.Add(new(text,wx,wy,size*scale));
+            var fontRef=currentFont.Reference;
+            if(tr==2&&fontRef is not null)
+                fontRef=fontRef with{IsBold=true,FontWeight=Math.Max(fontRef.FontWeight??700,700)};
+            else if(tr==2)
+                fontRef=new PdfFontReference("","" ,IsBold:true,IsItalic:false,FontWeight:700);
+            runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes));
         }
         void Emit()
         {
@@ -140,8 +161,9 @@ public static class PdfTextExtractor
                 var op=ReadOperator(content,ref at);
                 switch(op)
                 {
-                    case "q":if(ctmStack.Count>=64)throw new InvalidDataException("PDF graphics state stack overflow.");ctmStack.Push(ctm);break;
-                    case "Q":if(ctmStack.Count==0)throw new InvalidDataException("PDF unmatched Q operator.");ctm=ctmStack.Pop();break;
+                    case "q":if(stateStack.Count>=64)throw new InvalidDataException("PDF graphics state stack overflow.");stateStack.Push((ctm,tr));break;
+                    case "Q":if(stateStack.Count==0)throw new InvalidDataException("PDF unmatched Q operator.");(ctm,tr)=stateStack.Pop();break;
+                    case "Tr":if(numbers.Count>=1)tr=(int)Math.Round(numbers[^1]);break;
                     case "cm":
                         if(!allowGraphicsOperators)throw new NotSupportedException("PDF graphics operator is unsupported in this text-only conversion: "+op);
                         if(numbers.Count<6)throw new InvalidDataException("PDF cm operator is malformed.");
@@ -223,7 +245,56 @@ public static class PdfTextExtractor
                 throw new NotSupportedException("Type0 PDF fonts require a ToUnicode CMap for text extraction.");
         }
         var encodingTable=type=="Type0"?null:PdfFontEncoding.ResolveEncoding(reader,font);
-        return new(type,toUnicode,codeSize,encodingTable,predefinedEncoding);
+        var (reference,embeddedBytes)=ParseFontMetadata(reader,font,type);
+        return new(type,toUnicode,codeSize,encodingTable,predefinedEncoding,reference,embeddedBytes);
+    }
+
+    private static (PdfFontReference Reference,byte[]? EmbeddedBytes) ParseFontMetadata(PdfReader reader,PdfDict font,string type)
+    {
+        var rawName=font.TryGetValue("BaseFont",out var baseFontObj)&&reader.Resolve(baseFontObj) is PdfName baseFontName?baseFontName.Value:"";
+        PdfDict? descriptor=null;
+        if(type=="Type0"&&font.TryGetValue("DescendantFonts",out var descObj)&&reader.Resolve(descObj) is PdfArray descArr&&descArr.Items.Count>0)
+        {
+            if(reader.Resolve(descArr.Items[0]) is PdfDict cidFont)
+            {
+                if(string.IsNullOrEmpty(rawName)&&cidFont.TryGetValue("BaseFont",out var cidNameObj)&&reader.Resolve(cidNameObj) is PdfName cidName)
+                    rawName=cidName.Value;
+                if(cidFont.TryGetValue("FontDescriptor",out var cidDescObj)&&reader.Resolve(cidDescObj) is PdfDict cidDesc)
+                    descriptor=cidDesc;
+            }
+        }
+        if(descriptor is null&&font.TryGetValue("FontDescriptor",out var fdObj)&&reader.Resolve(fdObj) is PdfDict fd)
+            descriptor=fd;
+        int? fontWeight=null;var flags=0;double italicAngle=0;byte[]? embedded=null;
+        if(descriptor is not null)
+        {
+            if(descriptor.TryGetValue("FontWeight",out var fwObj)&&reader.Resolve(fwObj) is PdfNumber fwNum&&double.IsFinite(fwNum.Value))
+                fontWeight=(int)Math.Round(fwNum.Value);
+            if(descriptor.TryGetValue("Flags",out var flObj)&&reader.Resolve(flObj) is PdfNumber flNum&&double.IsFinite(flNum.Value))
+                flags=(int)Math.Round(flNum.Value);
+            if(descriptor.TryGetValue("ItalicAngle",out var iaObj)&&reader.Resolve(iaObj) is PdfNumber iaNum&&double.IsFinite(iaNum.Value))
+                italicAngle=iaNum.Value;
+            if(descriptor.TryGetValue("FontFile2",out var ff2Obj)&&reader.Resolve(ff2Obj) is PdfStream ff2Stream)
+            {
+                try{embedded=reader.DecodeStream(ff2Stream);}
+                catch(Exception ex) when(ex is InvalidDataException or NotSupportedException){embedded=null;}
+            }
+        }
+        var stripped=Regex.Replace(rawName,@"^[A-Z]{6}\+","");
+        var isBold=(fontWeight is>=600)
+            ||(flags&0x40000)!=0
+            ||Regex.IsMatch(stripped,@"(?:[,\-_]|^)(?:BoldItalic|BoldOblique|Bold|Heavy|Black|DemiBold|SemiBold|粗体)(?:[,\-_]|$)|Bold",RegexOptions.IgnoreCase);
+        var isItalic=(flags&0x40)!=0
+            ||italicAngle<-1.0
+            ||Regex.IsMatch(stripped,@"(?:[,\-_]|^)(?:BoldItalic|BoldOblique|Italic|Oblique)(?:[,\-_]|$)|Italic|Oblique",RegexOptions.IgnoreCase);
+        var family=stripped;
+        while(true)
+        {
+            var next=Regex.Replace(family,@"(?:[,\-_](?:BoldItalic|BoldOblique|Bold|Italic|Oblique|Regular|Medium|DemiBold|SemiBold|Heavy|Black|Normal|Light|Roman))$","",RegexOptions.IgnoreCase).Trim();
+            if(next.Length==0||next==family)break;
+            family=next;
+        }
+        return (new PdfFontReference(rawName,family,isBold,isItalic,fontWeight??(isBold?700:null),embedded is not null),embedded);
     }
 
     internal static void SkipInlineImage(byte[] content,ref int at)

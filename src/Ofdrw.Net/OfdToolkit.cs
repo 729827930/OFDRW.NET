@@ -370,14 +370,19 @@ public static class OfdToolkit
 
     /// <summary>Converts a PDF byte array into an OFD byte array using an explicit embedded SFNT font.</summary>
     public static byte[] FromPdfToBytes(byte[] pdfBytes, byte[] embeddedFontBytes, bool includeGraphics = true, bool includeImages = true, string? password = null)
+        => FromPdfToBytes(pdfBytes, embeddedFontBytes, fontResolver: null, includeGraphics, includeImages, password);
+
+    /// <summary>Converts a PDF byte array into an OFD byte array using a fallback SFNT font and optional font resolver for multi-font/weight fidelity.</summary>
+    public static byte[] FromPdfToBytes(byte[] pdfBytes, byte[] fallbackFontBytes, Func<PdfFontReference, PdfResolvedFont?>? fontResolver, bool includeGraphics = true, bool includeImages = true, string? password = null)
     {
         ArgumentNullException.ThrowIfNull(pdfBytes);
-        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
-        var result = PdfOfdConverter.Convert(pdfBytes, embeddedFontBytes, new PdfOfdConversionOptions(includeGraphics, includeImages)
+        ArgumentNullException.ThrowIfNull(fallbackFontBytes);
+        var result = PdfOfdConverter.Convert(pdfBytes, fallbackFontBytes, new PdfOfdConversionOptions(includeGraphics, includeImages)
         {
             AllowClipOperators = true,
             OmitUnusedFont = true,
             AutoSubsetFont = true,
+            FontResolver = fontResolver,
             InputLimits = new PdfInputLimits
             {
                 AllowXRefStreams = true,
@@ -393,6 +398,10 @@ public static class OfdToolkit
     /// <summary>Converts a PDF file into an OFD file using an explicit embedded SFNT font.</summary>
     public static void FromPdf(string inputPdfPath, string outputOfdPath, byte[] embeddedFontBytes, bool includeGraphics = true, bool includeImages = true, bool overwrite = true, string? password = null)
         => WriteFileAtomic(outputOfdPath, FromPdfToBytes(File.ReadAllBytes(inputPdfPath), embeddedFontBytes, includeGraphics, includeImages, password), overwrite);
+
+    /// <summary>Converts a PDF file into an OFD file using a fallback SFNT font and optional font resolver for multi-font/weight fidelity.</summary>
+    public static void FromPdf(string inputPdfPath, string outputOfdPath, byte[] fallbackFontBytes, Func<PdfFontReference, PdfResolvedFont?>? fontResolver, bool includeGraphics = true, bool includeImages = true, bool overwrite = true, string? password = null)
+        => WriteFileAtomic(outputOfdPath, FromPdfToBytes(File.ReadAllBytes(inputPdfPath), fallbackFontBytes, fontResolver, includeGraphics, includeImages, password), overwrite);
 
     /// <summary>Converts plain UTF-8 text into a paginated OFD byte array using an explicit embedded SFNT font.</summary>
     public static byte[] FromTextToBytes(string text, byte[] embeddedFontBytes, string? title = null, double fontSizeMm = 3.5)

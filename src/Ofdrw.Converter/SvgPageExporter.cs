@@ -361,7 +361,7 @@ public static partial class SvgPageExporter
             switch(graphic.Kind)
             {
                 case "PathObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Stroke Fill Rule Cap Join DashOffset DashPattern MiterLimit","AbbreviatedData FillColor StrokeColor Clips Actions");break;
-                case "TextObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
+                case "TextObject":Check(x,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Weight Italic Stroke Fill","TextCode CGTransform FillColor StrokeColor Clips Actions");break;
                 case "ImageObject":Check(x,"ID Boundary CTM DrawParam Alpha Visible ResourceID ImageMask Substitution","Clips Actions");break;
                 default:throw new NotSupportedException("SVG primitive unsupported: "+graphic.Kind);
             }
@@ -495,7 +495,7 @@ public static partial class SvgPageExporter
                     }
                     else
                     {
-                        Check(item,"Font Size HScale CharDirection ReadDirection CTM Fill Stroke","TextCode CGTransform");if(Bool(item,"Stroke",false)||!Bool(item,"Fill",true))throw new NotSupportedException("SVG Text clipping requires filled unstroked text.");
+                        Check(item,"Font Size HScale CharDirection ReadDirection Weight Italic CTM Fill Stroke","TextCode CGTransform");if(Bool(item,"Stroke",false)||!Bool(item,"Fill",true))throw new NotSupportedException("SVG Text clipping requires filled unstroked text.");
                         if(!item.Elements(OfdXml.Namespace+"TextCode").Any())throw new InvalidDataException("SVG clip Text needs a TextCode.");_=Matrix(matrix);TextOffsets(item);var run=fonts.Layout(resources,item);
                         foreach(var glyph in run.Glyphs)
                         {

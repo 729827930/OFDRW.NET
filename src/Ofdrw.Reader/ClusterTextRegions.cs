@@ -42,7 +42,7 @@ public sealed partial class OfdReader
         {
             Object();var ordinal=instance++;var graphic=source.Graphic;if(graphic.Kind!="TextObject")continue;
             var cost=graphic.SnapshotCost;if(cost.Characters>l.MaxSnapshotCharacters-snapshots||cost.Characters>64*1024*1024-regionSnapshots)throw new InvalidDataException("Region text XML snapshot budget exceeded before cloning.");snapshots+=cost.Characters;regionSnapshots+=cost.Characters;Charge(cost.Nodes);
-            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform FillColor StrokeColor Clips Actions");
+            var xml=graphic.ToXml();RegionCheck(xml,"ID Boundary CTM DrawParam LineWidth Alpha Visible Font Size HScale CharDirection ReadDirection Weight Italic Stroke Fill Cap Join DashOffset DashPattern MiterLimit","TextCode CGTransform FillColor StrokeColor Clips Actions");
             if(TextOrientation.Parse((string?)xml.Attribute("CharDirection"))!=0||TextOrientation.ParseReading((string?)xml.Attribute("ReadDirection"))!=0)throw new NotSupportedException("Cluster regions require explicit horizontal text only.");
             IReadOnlyDictionary<int,GlyphSubstitution>? mappings=null;
             if(xml.Elements(OfdXml.Namespace+"CGTransform").Any())

@@ -114,25 +114,30 @@ public sealed class SfntFontCollection
     /// checksums. Only head.checksumAdjustment changes inside source table payloads. No signature is retained.
     /// Paired bounded COLR0/CPAL0 metadata is validated before copying; this does not validate every glyph
     /// or enable color rendering. Actual color-base outlines remain unsupported.</summary>
-    public byte[] ExtractFace(int index)
+    public byte[] ExtractFace(int index)=>ExtractFace(index,stripBitmapTables:false);
+    public byte[] ExtractFace(int index,bool stripBitmapTables)
     {
         if(index<0||index>=faces.Length)throw new ArgumentOutOfRangeException(nameof(index));var face=faces[index];
-        if(face.Tables.Any(t=>new[]{"fvar","CFF2","SVG ","CBDT","CBLC","sbix","EBDT","EBLC","EBSC"}.Contains(t.Tag)))throw new NotSupportedException("Variable/CFF2/SVG/bitmap collection faces are outside plain-outline extraction support.");
-        var colr=face.Tables.FirstOrDefault(t=>t.Tag=="COLR");var cpal=face.Tables.FirstOrDefault(t=>t.Tag=="CPAL");
+        if(face.Tables.Any(t=>new[]{"fvar","CFF2","SVG ","CBDT","CBLC","sbix"}.Contains(t.Tag)))throw new NotSupportedException("Variable/CFF2/SVG/bitmap collection faces are outside plain-outline extraction support.");
+        if(!stripBitmapTables&&face.Tables.Any(t=>new[]{"EBDT","EBLC","EBSC"}.Contains(t.Tag)))throw new NotSupportedException("Variable/CFF2/SVG/bitmap collection faces are outside plain-outline extraction support.");
+        var tables=stripBitmapTables?face.Tables.Where(t=>t.Tag is not("EBDT" or "EBLC" or "EBSC")).ToArray():face.Tables;
+        if(stripBitmapTables&&!tables.Any(t=>t.Tag is "glyf" or "CFF "))throw new NotSupportedException("Bitmap-only collection face has no vector outlines.");
+        var colr=tables.FirstOrDefault(t=>t.Tag=="COLR");var cpal=tables.FirstOrDefault(t=>t.Tag=="CPAL");
         if(colr!=null||cpal!=null)
         {
-            Charge(face.Tables.Length+6L);var maxp=face.Tables.FirstOrDefault(t=>t.Tag=="maxp");
+            Charge(tables.Length+6L);var maxp=tables.FirstOrDefault(t=>t.Tag=="maxp");
             if(maxp==null||maxp.Length<6)throw new InvalidDataException("Collection color metadata requires maxp glyph count.");
             _=SfntFont.ValidateColourMetadata(bytes,colr==null?null:(colr.Offset,colr.Length),cpal==null?null:(cpal.Offset,cpal.Length),U16(maxp.Offset+4),false,Charge);
         }
-        Charge(4L*face.Size);Reserve(face.Size);var output=new byte[face.Size];var span=output.AsSpan();
+        var outSize=stripBitmapTables?checked(12+16*tables.Length+(int)tables.Sum(t=>((long)t.Length+3)&~3L)):face.Size;
+        Charge(4L*outSize);Reserve(outSize);var output=new byte[outSize];var span=output.AsSpan();
         void Word(int at,ushort value)=>BinaryPrimitives.WriteUInt16BigEndian(output.AsSpan(at,2),value);
         void Long(int at,uint value)=>BinaryPrimitives.WriteUInt32BigEndian(output.AsSpan(at,4),value);
-        Long(0,face.Signature);Word(4,(ushort)face.Tables.Length);var power=1;ushort selector=0;while(power*2<=face.Tables.Length){power*=2;selector++;}Word(6,(ushort)(16*power));Word(8,selector);Word(10,(ushort)(16*face.Tables.Length-16*power));
-        var cursor=12+16*face.Tables.Length;var head=-1;
-        for(var j=0;j<face.Tables.Length;j++)
+        Long(0,face.Signature);Word(4,(ushort)tables.Length);var power=1;ushort selector=0;while(power*2<=tables.Length){power*=2;selector++;}Word(6,(ushort)(16*power));Word(8,selector);Word(10,(ushort)(16*tables.Length-16*power));
+        var cursor=12+16*tables.Length;var head=-1;
+        for(var j=0;j<tables.Length;j++)
         {
-            var t=face.Tables[j];var at=12+16*j;Encoding.ASCII.GetBytes(t.Tag,span.Slice(at,4));bytes.AsSpan(t.Offset,t.Length).CopyTo(span.Slice(cursor,t.Length));
+            var t=tables[j];var at=12+16*j;Encoding.ASCII.GetBytes(t.Tag,span.Slice(at,4));bytes.AsSpan(t.Offset,t.Length).CopyTo(span.Slice(cursor,t.Length));
             if(t.Tag=="head"){if(t.Length<54)throw new InvalidDataException("Truncated collection head table.");head=cursor;Long(head+8,0);}
             Long(at+4,Sum(span.Slice(cursor,t.Length)));Long(at+8,(uint)cursor);Long(at+12,(uint)t.Length);cursor=(cursor+t.Length+3)&~3;
         }
@@ -142,5 +147,59 @@ public sealed class SfntFontCollection
     {
         if(index<0||index>=faces.Length)throw new ArgumentOutOfRangeException(nameof(index));
         if(fonts.TryGetValue(index,out var old))return old;var data=ExtractFace(index);Reserve(data.Length);Charge(data.Length);var font=SfntFont.Load(data,new(MaxBytes:limits.MaxBytes,MaxTables:limits.MaxTablesPerFace));fonts.Add(index,font);return font;
+    }
+    public SfntFont GetFont(int index,bool stripBitmapTables)
+    {
+        if(!stripBitmapTables)return GetFont(index);
+        if(index<0||index>=faces.Length)throw new ArgumentOutOfRangeException(nameof(index));
+        var data=ExtractFace(index,stripBitmapTables:true);Reserve(data.Length);Charge(data.Length);
+        return SfntFont.Load(data,new(MaxBytes:limits.MaxBytes,MaxTables:limits.MaxTablesPerFace));
+    }
+    /// <summary>Strips optional screen-size bitmap tables (EBDT/EBLC/EBSC) from a standalone SFNT
+    /// when vector outlines (glyf or CFF) are present. Returns a copy unchanged if no such tables exist.</summary>
+    public static byte[] StripOptionalBitmapTables(ReadOnlySpan<byte> sfntData)
+    {
+        if(sfntData.Length<12)return sfntData.ToArray();
+        var signature=BinaryPrimitives.ReadUInt32BigEndian(sfntData);
+        if(signature is not(0x00010000 or 0x4f54544f or 0x74727565))return sfntData.ToArray();
+        var numTables=BinaryPrimitives.ReadUInt16BigEndian(sfntData[4..]);
+        if(numTables==0||12+16*numTables>sfntData.Length)return sfntData.ToArray();
+        var all=new List<Table>(numTables);var hasBitmap=false;var hasOutline=false;
+        for(var i=0;i<numTables;i++)
+        {
+            var at=12+16*i;var tag=Encoding.ASCII.GetString(sfntData.Slice(at,4));
+            var csum=BinaryPrimitives.ReadUInt32BigEndian(sfntData[(at+4)..]);
+            var off=(int)BinaryPrimitives.ReadUInt32BigEndian(sfntData[(at+8)..]);
+            var len=(int)BinaryPrimitives.ReadUInt32BigEndian(sfntData[(at+12)..]);
+            if(off<0||len<0||(long)off+len>sfntData.Length)return sfntData.ToArray();
+            if(tag is "EBDT" or "EBLC" or "EBSC")hasBitmap=true;
+            if(tag is "glyf" or "CFF ")hasOutline=true;
+            all.Add(new(tag,off,len,csum));
+        }
+        if(!hasBitmap)return sfntData.ToArray();
+        if(!hasOutline)throw new NotSupportedException("Bitmap-only font has no vector outlines.");
+        var kept=all.Where(t=>t.Tag is not("EBDT" or "EBLC" or "EBSC")).OrderBy(t=>t.Tag,StringComparer.Ordinal).ToArray();
+        var outSize=checked(12+16*kept.Length+(int)kept.Sum(t=>((long)t.Length+3)&~3L));
+        var output=new byte[outSize];var span=output.AsSpan();
+        BinaryPrimitives.WriteUInt32BigEndian(span,signature);
+        BinaryPrimitives.WriteUInt16BigEndian(span[4..],(ushort)kept.Length);
+        var power=1;ushort selector=0;while(power*2<=kept.Length){power*=2;selector++;}
+        BinaryPrimitives.WriteUInt16BigEndian(span[6..],(ushort)(16*power));
+        BinaryPrimitives.WriteUInt16BigEndian(span[8..],selector);
+        BinaryPrimitives.WriteUInt16BigEndian(span[10..],(ushort)(16*kept.Length-16*power));
+        var cursor=12+16*kept.Length;var head=-1;
+        for(var j=0;j<kept.Length;j++)
+        {
+            var t=kept[j];var at=12+16*j;Encoding.ASCII.GetBytes(t.Tag,span.Slice(at,4));
+            sfntData.Slice(t.Offset,t.Length).CopyTo(span.Slice(cursor,t.Length));
+            if(t.Tag=="head"){if(t.Length<54)throw new InvalidDataException("Truncated head table.");head=cursor;BinaryPrimitives.WriteUInt32BigEndian(span[(head+8)..],0);}
+            BinaryPrimitives.WriteUInt32BigEndian(span[(at+4)..],Sum(span.Slice(cursor,t.Length)));
+            BinaryPrimitives.WriteUInt32BigEndian(span[(at+8)..],(uint)cursor);
+            BinaryPrimitives.WriteUInt32BigEndian(span[(at+12)..],(uint)t.Length);
+            cursor=(cursor+t.Length+3)&~3;
+        }
+        if(head<0)throw new InvalidDataException("Font has no head table.");
+        BinaryPrimitives.WriteUInt32BigEndian(span[(head+8)..],unchecked(0xb1b0afba-Sum(span)));
+        return output;
     }
 }

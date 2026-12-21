@@ -901,6 +901,7 @@ internal sealed class Cursor(byte[] bytes,int initial=0)
     }
     internal string ReadKeyword(){SkipWhite();var start=position;while(position<data.Length&&data[position] is >= (byte)'a' and <= (byte)'z' or >= (byte)'A' and <= (byte)'Z')position++;if(position==start)throw new InvalidDataException("PDF keyword is missing.");return Encoding.ASCII.GetString(data,start,position-start);}
     internal string ReadNumberToken(){var start=position;if(Peek() is '+' or '-')position++;var digits=0;while(position<data.Length){var b=data[position];if(b is >= (byte)'0' and <= (byte)'9'){digits++;position++;}else if(b=='.')position++;else break;}if(digits==0)throw new InvalidDataException("PDF number is malformed.");return Encoding.ASCII.GetString(data,start,position-start);}
+    private static readonly UTF8Encoding StrictUtf8=new(encoderShouldEmitUTF8Identifier:false,throwOnInvalidBytes:true);
     internal string ReadName()
     {
         if(Peek()!='/')throw new InvalidDataException("PDF name is missing.");
@@ -916,7 +917,13 @@ internal sealed class Cursor(byte[] bytes,int initial=0)
             }
             output.WriteByte(ch);
         }
-        return Encoding.UTF8.GetString(output.ToArray());
+        var raw=output.ToArray();
+        try{return StrictUtf8.GetString(raw);}
+        catch(DecoderFallbackException)
+        {
+            var gbk=CodePagesEncodingProvider.Instance.GetEncoding(54936)??CodePagesEncodingProvider.Instance.GetEncoding(936);
+            return gbk is not null?gbk.GetString(raw):Encoding.UTF8.GetString(raw);
+        }
     }
     internal byte[] ReadLiteralString()
     {
