@@ -7,6 +7,7 @@ namespace Ofdrw.Converter;
 public sealed record PdfTextLimits(int MaxPages=4096,int MaxBlocks=100000,int MaxCharacters=1000000,int MaxContentBytes=64*1024*1024)
 {
     public bool AllowTransformedTextMatrix { get; init; }
+    public bool AllowType3Fonts { get; init; }
 }
 
 public sealed record PdfTextPage(int PageNumber,IReadOnlyList<string> Blocks);
@@ -35,6 +36,14 @@ public static class PdfTextExtractor
         return new(result.Length,true,Array.AsReadOnly(result));
     }
 
+    private sealed record Type3FontData(
+        double[] FontMatrix,
+        PdfDict CharProcs,
+        string?[] GlyphNames,
+        int FirstChar,
+        double[] Widths,
+        PdfDict? Resources);
+
     private sealed record FontInfo(
         string Type,
         IReadOnlyDictionary<int,string>? ToUnicode,
@@ -42,7 +51,8 @@ public static class PdfTextExtractor
         char[]? EncodingTable,
         Encoding? PredefinedEncoding = null,
         PdfFontReference? Reference = null,
-        byte[]? EmbeddedTrueTypeBytes = null);
+        byte[]? EmbeddedTrueTypeBytes = null,
+        Type3FontData? Type3 = null);
 
     private static string ReadOperator(byte[] content,ref int at)
     {
@@ -111,22 +121,55 @@ public static class PdfTextExtractor
         if(text.Length==0)return;characters=checked(characters+text.Length);if(characters>limits.MaxCharacters)throw new InvalidDataException("PDF text character limit exceeded.");if(blocks.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text block limit exceeded.");blocks.Add(text);
     }
 
-    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null,bool IsStroked=false,double M11=1,double M12=0,double M21=0,double M22=1);
+    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null,bool IsStroked=false,double M11=1,double M12=0,double M21=0,double M22=1,bool IsInvisible=false);
 
-    internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false,bool allowClipOperators=false)
+    internal static IReadOnlyList<PdfTextRun> Layout(
+        PdfReader reader,
+        PdfDict page,
+        PdfTextLimits limits,
+        bool allowGraphicsOperators=false,
+        bool allowClipOperators=false,
+        List<ExtractedPdfPath>? type3Paths=null,
+        List<ExtractedPdfImage>? type3Images=null,
+        double pageWidthPt=0,
+        double pageHeightPt=0,
+        List<string>? diagnostics=null)
     {
-        var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
+        var fonts=reader.ResourceFonts(page);
+        var content=reader.ReadDecodedContent(page);
+        var runs=new List<PdfTextRun>();
+        LayoutStream(reader,content,fonts,limits,(1,0,0,1,0,0),allowGraphicsOperators,allowClipOperators,runs,type3Paths,type3Images,pageWidthPt,pageHeightPt,diagnostics);
+        return runs.AsReadOnly();
+    }
+
+    internal static void LayoutStream(
+        PdfReader reader,
+        byte[] content,
+        PdfDict? fonts,
+        PdfTextLimits limits,
+        (double A,double B,double C,double D,double E,double F) initialCtm,
+        bool allowGraphicsOperators,
+        bool allowClipOperators,
+        List<PdfTextRun> runs,
+        List<ExtractedPdfPath>? type3Paths=null,
+        List<ExtractedPdfImage>? type3Images=null,
+        double pageWidthPt=0,
+        double pageHeightPt=0,
+        List<string>? diagnostics=null)
+    {
+        var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);
+        var type3Logged=new HashSet<string>(StringComparer.Ordinal);
         if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
-        var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<object>);var array=default(List<object>);var numbers=new List<double>();
+        var currentFont=default(FontInfo);var currentFontName="";var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<object>);var array=default(List<object>);var numbers=new List<double>();
         var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var bTm=0d;var cTm=0d;var d=1d;var size=0d;var leading=0d;var tr=0;
-        var ctm=(A:1d,B:0d,C:0d,D:1d,E:0d,F:0d);
+        var ctm=initialCtm;
         var stateStack=new Stack<((double A,double B,double C,double D,double E,double F) Ctm,int Tr)>();
         static (double A,double B,double C,double D,double E,double F) Mul((double A,double B,double C,double D,double E,double F) m,(double A,double B,double C,double D,double E,double F) c)
             =>(m.A*c.A+m.B*c.C,m.A*c.B+m.B*c.D,m.C*c.A+m.D*c.C,m.C*c.B+m.D*c.D,m.E*c.A+m.F*c.C+c.E,m.E*c.B+m.F*c.D+c.F);
         void EmitTextBytes(byte[] bytes,double xOverride,double yOverride)
         {
             if(currentFont is null)throw new InvalidDataException("PDF text operator lacks font.");
-            var text=Map(reader,currentFont,bytes);if(text.Length==0)return;if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
+            var text=Map(reader,currentFont,bytes);
             var mA=a*ctm.A+bTm*ctm.C;var mB=a*ctm.B+bTm*ctm.D;
             var mC=cTm*ctm.A+d*ctm.C;var mD=cTm*ctm.B+d*ctm.D;
             var scale=Math.Max(Math.Sqrt(mA*mA+mB*mB),Math.Sqrt(mC*mC+mD*mD));
@@ -138,6 +181,43 @@ public static class PdfTextExtractor
                 fontRef=fontRef with{IsBold=true,FontWeight=Math.Max(fontRef.FontWeight??700,700)};
             else if(tr==2)
                 fontRef=new PdfFontReference("","" ,IsBold:true,IsItalic:false,FontWeight:700);
+
+            if(currentFont.Type3 is { } t3)
+            {
+                if(type3Paths is not null&&pageWidthPt>0&&pageHeightPt>0)
+                {
+                    var fm=t3.FontMatrix;
+                    var gx=xOverride;
+                    for(var bi=0;bi<bytes.Length;bi++)
+                    {
+                        var code=bytes[bi];
+                        var gName=t3.GlyphNames[code];
+                        if(gName is not null&&t3.CharProcs.TryGetValue(gName,out var cpRef)&&reader.Resolve(cpRef) is PdfStream cpStm)
+                        {
+                            var cpBytes=reader.DecodeStream(cpStm);
+                            var glyphScaleTm=(a*size,bTm*size,cTm*size,d*size,gx,yOverride);
+                            var glyphFm=(fm[0],fm[1],fm[2],fm[3],fm[4],fm[5]);
+                            var gCtm=Mul(Mul(glyphFm,glyphScaleTm),ctm);
+                            var mat=new Ofdrw.Core.AffineMatrix(gCtm.A,gCtm.B,gCtm.C,gCtm.D,gCtm.E,gCtm.F);
+                            PdfGraphicsExtractor.ExtractSubStream(reader,cpBytes,t3.Resources,mat,pageWidthPt,pageHeightPt,limits,allowClipOperators,allowSoftMaskAndBlendDegradation:true,diagnostics,type3Paths,type3Images??[]);
+                        }
+                        var wIdx=code-t3.FirstChar;
+                        var adv=wIdx>=0&&wIdx<t3.Widths.Length?t3.Widths[wIdx]*fm[0]*size*a:0.6*size*a;
+                        gx+=adv;
+                    }
+                    if(type3Logged.Add(currentFontName))
+                        diagnostics?.Add($"Converted Type3 font '/{currentFontName}' glyph(s) to vector outlines with searchable invisible text.");
+                }
+                if(text.Length>0)
+                {
+                    if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
+                    runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes,IsStroked:false,M11:mA/scale,M12:-mB/scale,M21:-mC/scale,M22:mD/scale,IsInvisible:true));
+                }
+                return;
+            }
+
+            if(text.Length==0)return;
+            if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
             runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes,IsStroked:tr==2,M11:mA/scale,M12:-mB/scale,M21:-mC/scale,M22:mD/scale));
         }
         void Emit()
@@ -174,7 +254,7 @@ public static class PdfTextExtractor
                         ctm=Mul((numbers[^6],numbers[^5],numbers[^4],numbers[^3],numbers[^2],numbers[^1]),ctm);
                         break;
                     case "BT":lineX=lineY=tlmX=tlmY=0;a=d=1;bTm=cTm=0;numbers.Clear();break;
-                    case "Tf":if(lastName is null||numbers.Count<1)throw new InvalidDataException("PDF Tf is malformed.");size=numbers[^1];if(currentFont is null||!cache.TryGetValue(lastName,out currentFont)){if(fonts is null||!fonts.TryGetValue(lastName,out var fontObj))throw new InvalidDataException("PDF content references an undeclared font: "+lastName);var dict=reader.Resolve(fontObj) as PdfDict??throw new InvalidDataException("PDF font resource is not a dictionary.");currentFont=ParseFont(reader,dict);cache[lastName]=currentFont;}break;
+                    case "Tf":if(lastName is null||numbers.Count<1)throw new InvalidDataException("PDF Tf is malformed.");size=numbers[^1];currentFontName=lastName;if(currentFont is null||!cache.TryGetValue(lastName,out currentFont)){if(fonts is null||!fonts.TryGetValue(lastName,out var fontObj))throw new InvalidDataException("PDF content references an undeclared font: "+lastName);var dict=reader.Resolve(fontObj) as PdfDict??throw new InvalidDataException("PDF font resource is not a dictionary.");currentFont=ParseFont(reader,dict,limits.AllowType3Fonts);cache[lastName]=currentFont;}break;
                     case "Td":case "TD":
                         if(numbers.Count<2)throw new InvalidDataException("PDF Td is malformed.");
                         var tx=numbers[^2];var ty=numbers[^1];
@@ -216,12 +296,16 @@ public static class PdfTextExtractor
             }
             at++;
         }
-        return runs.AsReadOnly();
     }
-    private static FontInfo ParseFont(PdfReader reader,PdfDict font)
+    private static FontInfo ParseFont(PdfReader reader,PdfDict font,bool allowType3Fonts=false)
     {
         var subtype=reader.Resolve(font.TryGetValue("Subtype",out var subtypeObj)?subtypeObj:throw new InvalidDataException("PDF font has no Subtype.")) as PdfName??throw new InvalidDataException("PDF font Subtype is not a name.");
         var type=subtype.Value;var codeSize=type=="Type0"?2:1;
+        if(type=="Type3")
+        {
+            if(!allowType3Fonts)throw new NotSupportedException("PDF font type is unsupported for text extraction: "+type);
+            return ParseType3Font(reader,font);
+        }
         if(type is not ("Type1" or "TrueType" or "MMType1" or "Type0"))throw new NotSupportedException("PDF font type is unsupported for text extraction: "+type);
         IReadOnlyDictionary<int,string>? toUnicode=null;
         if(font.TryGetValue("ToUnicode",out var cmapObj))
@@ -251,6 +335,42 @@ public static class PdfTextExtractor
         var encodingTable=type=="Type0"?null:PdfFontEncoding.ResolveEncoding(reader,font);
         var (reference,embeddedBytes)=ParseFontMetadata(reader,font,type);
         return new(type,toUnicode,codeSize,encodingTable,predefinedEncoding,reference,embeddedBytes);
+    }
+
+    private static FontInfo ParseType3Font(PdfReader reader,PdfDict font)
+    {
+        double[] fontMatrix=[0.001,0,0,0.001,0,0];
+        if(font.TryGetValue("FontMatrix",out var fmObj)&&reader.Resolve(fmObj) is PdfArray fmArr&&fmArr.Items.Count==6)
+        {
+            for(var i=0;i<6;i++)
+                if(reader.Resolve(fmArr.Items[i]) is PdfNumber fn)fontMatrix[i]=fn.Value;
+        }
+        var charProcs=font.TryGetValue("CharProcs",out var cpObj)&&reader.Resolve(cpObj) is PdfDict cpDict
+            ? cpDict
+            : new PdfDict();
+        var glyphNames=new string?[256];
+        for(var c=32;c<=126;c++)glyphNames[c]=((char)c).ToString();
+        if(font.TryGetValue("Encoding",out var encObj)&&reader.Resolve(encObj) is PdfDict encDict
+            &&encDict.TryGetValue("Differences",out var diffObj)&&reader.Resolve(diffObj) is PdfArray diffArr)
+        {
+            var code=0;
+            foreach(var item in diffArr.Items)
+            {
+                var r=reader.Resolve(item);
+                if(r is PdfNumber dn)code=(int)dn.Value;
+                else if(r is PdfName gn&&code is >=0 and <=255){glyphNames[code]=gn.Value;code++;}
+            }
+        }
+        var firstChar=font.TryGetValue("FirstChar",out var fcObj)&&reader.Resolve(fcObj) is PdfNumber fcNum?(int)fcNum.Value:0;
+        double[] widths=[];
+        if(font.TryGetValue("Widths",out var wObj)&&reader.Resolve(wObj) is PdfArray wArr)
+            widths=wArr.Items.Select(x=>reader.Resolve(x) is PdfNumber wn?wn.Value:600d).ToArray();
+        IReadOnlyDictionary<int,string>? toUnicode=null;
+        if(font.TryGetValue("ToUnicode",out var cmapObj)&&reader.Resolve(cmapObj) is PdfStream cmapStream)
+            toUnicode=ParseCMap(reader.DecodeStream(cmapStream));
+        var encTable=PdfFontEncoding.ResolveEncoding(reader,font);
+        var res=font.TryGetValue("Resources",out var resObj)?reader.Resolve(resObj) as PdfDict:null;
+        return new("Type3",toUnicode,1,encTable,null,null,null,new Type3FontData(fontMatrix,charProcs,glyphNames,firstChar,widths,res));
     }
 
     private static (PdfFontReference Reference,byte[]? EmbeddedBytes) ParseFontMetadata(PdfReader reader,PdfDict font,string type)

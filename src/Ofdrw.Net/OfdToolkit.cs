@@ -410,6 +410,27 @@ public static class OfdToolkit
         return ToPackageBytes(result.Package);
     }
 
+    /// <summary>Converts a PDF byte array into an OFD byte array using explicit <see cref="PdfOfdConversionOptions"/> (e.g. <see cref="PdfOfdConversionOptions.CreateLenient"/>).</summary>
+    /// <param name="pdfBytes">Source PDF bytes.</param>
+    /// <param name="fallbackFontBytes">Fallback SFNT font bytes used when a glyph is not covered by embedded/resolved fonts.</param>
+    /// <param name="options">Explicit PDF→OFD conversion options.</param>
+    /// <returns>Converted OFD package bytes.</returns>
+    public static byte[] FromPdfToBytes(byte[] pdfBytes, byte[] fallbackFontBytes, PdfOfdConversionOptions options)
+        => ToPackageBytes(ConvertPdf(pdfBytes, fallbackFontBytes, options).Package);
+
+    /// <summary>Converts a PDF byte array into an OFD package and returns full conversion metadata and recovery/degradation diagnostics.</summary>
+    /// <param name="pdfBytes">Source PDF bytes.</param>
+    /// <param name="fallbackFontBytes">Fallback SFNT font bytes.</param>
+    /// <param name="options">Explicit PDF→OFD conversion options.</param>
+    /// <returns>Full <see cref="PdfOfdConversionResult"/> including diagnostics.</returns>
+    public static PdfOfdConversionResult ConvertPdf(byte[] pdfBytes, byte[] fallbackFontBytes, PdfOfdConversionOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(pdfBytes);
+        ArgumentNullException.ThrowIfNull(fallbackFontBytes);
+        ArgumentNullException.ThrowIfNull(options);
+        return PdfOfdConverter.Convert(pdfBytes, fallbackFontBytes, options);
+    }
+
     /// <summary>Converts a PDF file into an OFD file using an explicit embedded SFNT font.</summary>
     public static void FromPdf(string inputPdfPath, string outputOfdPath, byte[] embeddedFontBytes, bool includeGraphics = true, bool includeImages = true, bool overwrite = true, string? password = null)
         => WriteFileAtomic(outputOfdPath, FromPdfToBytes(File.ReadAllBytes(inputPdfPath), embeddedFontBytes, includeGraphics, includeImages, password), overwrite);

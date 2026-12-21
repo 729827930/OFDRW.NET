@@ -210,6 +210,26 @@ result.Package.Write("report.ofd", overwrite: true);
 
 > **提示**：对于只有 `宋体` 常规字库的 PDF（例如报表工具导出的 `/#CB#CE#CC#E5,Bold`），默认 `SynthesizeBoldStroke = false` 会输出标准 `<ofd:TextObject Weight="700">` 纯填充，在 WPS 等 OFD 阅读器中效果最接近原 PDF。若你的目标阅读器完全忽略 `Weight` 属性，可将 `SynthesizeBoldStroke = true` 按需开启。
 
+### 4.2.1 宽容恢复模式（畸形 xref / AcroForm / Type3 / 软遮罩与混合模式诊断）
+
+```csharp
+using Ofdrw.Converter;
+using Ofdrw.Net;
+
+var lenient = PdfOfdConversionOptions.CreateLenient(
+    includeGraphics: true,
+    includeImages: true,
+    password: null);
+
+var result = OfdToolkit.ConvertPdf(File.ReadAllBytes("legacy_form.pdf"), fallback, lenient);
+foreach (var diag in result.Diagnostics)
+    Console.WriteLine($"[PDF 诊断] {diag}");
+
+File.WriteAllBytes("legacy_form.ofd", result.Package.ToBytes());
+```
+
+> 默认 `new PdfOfdConversionOptions()` 保持严格模式（拒绝损坏 xref、跳过 AcroForm 表单域、拒绝 Type3 字体与非 Normal 混合模式）。显式使用 `CreateLenient` 可按需开启 `InputLimits.LenientRecovery`、`FlattenAcroFormFields`、`AllowType3Fonts` 与 `AllowSoftMaskAndBlendDegradation`。
+
 ### 4.3 自定义字体映射回调
 
 ```csharp

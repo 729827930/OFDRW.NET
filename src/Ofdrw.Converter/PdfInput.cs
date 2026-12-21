@@ -11,6 +11,7 @@ public sealed record PdfInputLimits(int MaxBytes=64*1024*1024,int MaxPages=4096,
     public bool AllowCropBoxAndRotate { get; init; }
     public bool AllowStandardEncryption { get; init; }
     public bool AllowOffsetStartXRef { get; init; }
+    public bool LenientRecovery { get; init; }
     public string? Password { get; init; }
 }
 
@@ -20,7 +21,10 @@ public sealed record PdfPageInfo(int PageNumber,double Width,double Height,long 
 /// page count/MediaBox/decoded content sizes and filter names, never executes actions, never supports
 /// encryption/signatures/object or xref streams, and does not claim text extraction or PDF→OFD conversion.</summary>
 public sealed record PdfDocumentInfo(string HeaderVersion,int PageCount,bool Encrypted,bool TextExtractionSupported,
-    IReadOnlyList<PdfPageInfo> Pages);
+    IReadOnlyList<PdfPageInfo> Pages)
+{
+    public IReadOnlyList<string> RecoveryDiagnostics { get; init; } = [];
+}
 
 public static class PdfInput
 {
@@ -56,7 +60,10 @@ public static class PdfInput
         var pages=reader.Resolve(reader.Trailer["Root"]) as PdfDict??throw new InvalidDataException("PDF trailer has no dictionary Root.");
         var pageTree=reader.Resolve(pages["Pages"]) as PdfDict??throw new InvalidDataException("PDF catalog has no Pages dictionary.");
         var result=new List<PdfPageInfo>();reader.WalkPages(pages["Pages"],new HashSet<(int,int)>(),new List<double?>(),result,null,null,0);
-        return new(version,result.Count,reader.IsEncrypted,false,result.AsReadOnly());
+        return new(version,result.Count,reader.IsEncrypted,false,result.AsReadOnly())
+        {
+            RecoveryDiagnostics = reader.RecoveryDiagnostics.AsReadOnly()
+        };
     }
 }
 
@@ -83,6 +90,7 @@ internal sealed class PdfReader
     private int? encryptObjNum;
     private int objects;
     private bool xrefRebuilt;
+    internal List<string> RecoveryDiagnostics { get; } = [];
     internal bool IsEncrypted=>decryptor is not null;
     internal PdfDict Trailer{get;}
 
@@ -128,7 +136,38 @@ internal sealed class PdfReader
     internal PdfReader(byte[] data,PdfInputLimits limits)
     {
         this.data=data;this.limits=limits;
+        if(!limits.LenientRecovery)
+        {
+            Trailer=LoadTrailerStrict(data,limits);
+            return;
+        }
+
+        try
+        {
+            var tailLen=Math.Min(65536,data.Length);
+            var tailStart=data.Length-tailLen;
+            var tail=Encoding.ASCII.GetString(data,tailStart,tailLen);
+            var eofPos=tail.LastIndexOf("%%EOF",StringComparison.Ordinal);
+            if(eofPos>=0&&tail.Length-(eofPos+5)>64)
+                RecoveryDiagnostics.Add($"Skipped {tail.Length-(eofPos+5)} trailing byte(s) after %%EOF.");
+            Trailer=LoadTrailerFromTail(data,tail,limits);
+        }
+        catch(Exception ex) when (ex is InvalidDataException or NotSupportedException)
+        {
+            RecoveryDiagnostics.Add($"Recovered PDF via full object scan after xref failure: {ex.Message}");
+            RebuildXrefByScan();
+            Trailer=RecoverTrailerByScan();
+        }
+    }
+
+    private PdfDict LoadTrailerStrict(byte[] data,PdfInputLimits limits)
+    {
         var tail=Encoding.ASCII.GetString(data,Math.Max(0,data.Length-2048),Math.Min(2048,data.Length));
+        return LoadTrailerFromTail(data,tail,limits);
+    }
+
+    private PdfDict LoadTrailerFromTail(byte[] data,string tail,PdfInputLimits limits)
+    {
         var marker=tail.LastIndexOf("startxref",StringComparison.Ordinal);if(marker<0)throw new NotSupportedException("PDF without a classic xref table is unsupported.");
         var numberStart=marker+9;var numberEnd=numberStart;while(numberEnd<tail.Length&&char.IsWhiteSpace(tail[numberEnd]))numberEnd++;
         var end=numberEnd;while(end<tail.Length&&char.IsDigit(tail[end]))end++;
@@ -137,21 +176,64 @@ internal sealed class PdfReader
         var start=(int)xrefOffset;var p=new Cursor(data,start);p.SkipWhite();
         if(!p.TryLiteral("xref"))
         {
-            if(limits.AllowOffsetStartXRef&&TryFindNearbyXref(data,start,out var foundXref))
+            if((limits.AllowOffsetStartXRef||limits.LenientRecovery)&&TryFindNearbyXref(data,start,out var foundXref))
             {
+                if(limits.LenientRecovery)RecoveryDiagnostics.Add($"Adjusted offset startxref ({start} -> {foundXref}).");
                 p=new Cursor(data,foundXref+4);
-                Trailer=ReadXrefAndTrailer(p);
+                return ReadXrefAndTrailer(p);
             }
-            else
-            {
-                if(!limits.AllowXRefStreams)throw new NotSupportedException("PDF xref streams/cross-reference streams are unsupported.");
-                Trailer=ReadXRefStreamAt(start);
-            }
+            if(!limits.AllowXRefStreams)throw new NotSupportedException("PDF xref streams/cross-reference streams are unsupported.");
+            return ReadXRefStreamAt(start);
         }
-        else
+        return ReadXrefAndTrailer(p);
+    }
+
+    private PdfDict RecoverTrailerByScan()
+    {
+        // 1. Try scanning backwards for the last valid trailer dictionary containing /Root.
+        ReadOnlySpan<byte> trailerMarker="trailer"u8;
+        var searchEnd=data.Length;
+        while(searchEnd>0)
         {
-            Trailer=ReadXrefAndTrailer(p);
+            var idx=data.AsSpan(0,searchEnd).LastIndexOf(trailerMarker);
+            if(idx<0)break;
+            try
+            {
+                var c=new Cursor(data,idx+trailerMarker.Length);
+                c.SkipWhite();
+                if(c.Position+2<=data.Length&&data[c.Position]=='<'&&data[c.Position+1]=='<')
+                {
+                    var dict=ParseDictAt(c);
+                    if(dict.ContainsKey("Root"))
+                    {
+                        RecoveryDiagnostics.Add($"Recovered trailer dictionary at byte offset {idx}.");
+                        return dict;
+                    }
+                }
+            }
+            catch(Exception ex) when (ex is InvalidDataException or NotSupportedException) { }
+            searchEnd=idx;
         }
+
+        // 2. Synthesize a trailer pointing at the /Type /Catalog object discovered during scan.
+        foreach(var (objNum,(offset,gen)) in xref.OrderBy(kv=>kv.Key))
+        {
+            try
+            {
+                var p=new Cursor(data,(int)offset);
+                p.SkipWhite();
+                var n=p.ReadInteger();var g=p.ReadInteger();p.SkipWhite();
+                if(n!=objNum||g!=gen||!p.TryLiteral("obj"))continue;
+                var obj=ParseObjectAt(p);
+                if(obj is PdfDict d&&d.TryGetValue("Type",out var t)&&t is PdfName{Value:"Catalog"}&&d.ContainsKey("Pages"))
+                {
+                    RecoveryDiagnostics.Add($"Synthesized trailer /Root {objNum} {gen} R from scanned /Catalog object.");
+                    return new PdfDict{["Root"]=new PdfRef(objNum,gen)};
+                }
+            }
+            catch(Exception ex) when (ex is InvalidDataException or NotSupportedException) { }
+        }
+        throw new InvalidDataException("PDF lenient recovery could not locate a /Catalog Root object.");
     }
 
     private static bool TryFindNearbyXref(byte[] data,int start,out int offset)
@@ -382,8 +464,9 @@ internal sealed class PdfReader
                     value=inner;
                     continue;
                 }
-                if(limits.AllowOffsetStartXRef&&!xrefRebuilt)
+                if((limits.AllowOffsetStartXRef||limits.LenientRecovery)&&!xrefRebuilt)
                 {
+                    if(limits.LenientRecovery)RecoveryDiagnostics.Add($"Rebuilt xref table during lookup of object {reference.Number}.");
                     RebuildXrefByScan();
                     if(xref.TryGetValue(reference.Number,out entry)) goto read_entry;
                 }
@@ -392,8 +475,9 @@ internal sealed class PdfReader
             read_entry:
             if(entry.Generation!=reference.Generation)
             {
-                if(limits.AllowOffsetStartXRef&&!xrefRebuilt)
+                if((limits.AllowOffsetStartXRef||limits.LenientRecovery)&&!xrefRebuilt)
                 {
+                    if(limits.LenientRecovery)RecoveryDiagnostics.Add($"Rebuilt xref table due to generation mismatch for object {reference.Number}.");
                     RebuildXrefByScan();
                     if(xref.TryGetValue(reference.Number,out entry)&&entry.Generation==reference.Generation) goto read_entry;
                 }
@@ -408,8 +492,9 @@ internal sealed class PdfReader
                 if(number!=reference.Number||generation!=reference.Generation)throw new InvalidDataException("PDF indirect object header does not match xref.");
                 p.SkipWhite();if(!p.TryLiteral("obj"))throw new InvalidDataException("PDF indirect object marker is missing.");
             }
-            catch(InvalidDataException) when (limits.AllowOffsetStartXRef&&!xrefRebuilt)
+            catch(InvalidDataException) when ((limits.AllowOffsetStartXRef||limits.LenientRecovery)&&!xrefRebuilt)
             {
+                if(limits.LenientRecovery)RecoveryDiagnostics.Add($"Rebuilt xref table after bad object offset for {reference.Number}.");
                 RebuildXrefByScan();
                 if(!xref.TryGetValue(reference.Number,out entry))throw new InvalidDataException("PDF indirect object is missing after xref rebuild.");
                 p=new Cursor(data,(int)entry.Offset);p.SkipWhite();number=p.ReadInteger();generation=p.ReadInteger();
@@ -456,11 +541,56 @@ internal sealed class PdfReader
     private bool TryStream(Cursor p,PdfDict dict,out PdfStream stream)
     {
         stream=null!;p.SkipWhite();if(!p.TryLiteral("stream"))return false;p.SkipEol();
-        if(!dict.TryGetValue("Length",out var lengthObject))throw new InvalidDataException("PDF stream has no Length.");
-        var resolved=Resolve(lengthObject);if(resolved is not PdfNumber{Value:>=0}lengthNumber)throw new InvalidDataException("PDF stream Length is not a non-negative number.");
-        if(lengthNumber.Value>limits.MaxStreamBytes)throw new InvalidDataException("PDF stream byte limit exceeded.");var length=(int)lengthNumber.Value;
-        if(p.Position+length>data.Length)throw new InvalidDataException("PDF stream exceeds the file.");
-        var bytes=data.AsSpan(p.Position,length).ToArray();p.Advance(length);p.SkipWhite();if(!p.TryLiteral("endstream"))throw new InvalidDataException("PDF stream endstream marker is missing.");stream=new PdfStream(dict,bytes);return true;
+        var dataStart=p.Position;
+        if(!limits.LenientRecovery)
+        {
+            if(!dict.TryGetValue("Length",out var lengthObject))throw new InvalidDataException("PDF stream has no Length.");
+            var resolved=Resolve(lengthObject);if(resolved is not PdfNumber{Value:>=0}lengthNumber)throw new InvalidDataException("PDF stream Length is not a non-negative number.");
+            if(lengthNumber.Value>limits.MaxStreamBytes)throw new InvalidDataException("PDF stream byte limit exceeded.");var length=(int)lengthNumber.Value;
+            if(dataStart+length>data.Length)throw new InvalidDataException("PDF stream exceeds the file.");
+            var bytes=data.AsSpan(dataStart,length).ToArray();p.Advance(length);p.SkipWhite();if(!p.TryLiteral("endstream"))throw new InvalidDataException("PDF stream endstream marker is missing.");stream=new PdfStream(dict,bytes);return true;
+        }
+
+        // Lenient stream extraction: trust /Length only when it lands cleanly on endstream; otherwise scan forward.
+        var lengthOk=false;
+        if(dict.TryGetValue("Length",out var lenObj))
+        {
+            try
+            {
+                if(Resolve(lenObj) is PdfNumber{Value:>=0}lenNum&&lenNum.Value<=limits.MaxStreamBytes)
+                {
+                    var len=(int)lenNum.Value;
+                    if(dataStart+len<=data.Length)
+                    {
+                        var probe=new Cursor(data,dataStart+len);
+                        probe.SkipWhite();
+                        if(probe.TryLiteral("endstream"))
+                        {
+                            stream=new PdfStream(dict,data.AsSpan(dataStart,len).ToArray());
+                            p.Reset(probe.Position);
+                            lengthOk=true;
+                        }
+                    }
+                }
+            }
+            catch(Exception ex) when (ex is InvalidDataException or NotSupportedException) { }
+        }
+        if(lengthOk)return true;
+
+        var scanCap=(int)Math.Min(data.Length-dataStart,limits.MaxStreamBytes);
+        var endIdx=data.AsSpan(dataStart,scanCap).IndexOf("endstream"u8);
+        if(endIdx<0)throw new InvalidDataException("PDF stream endstream marker is missing.");
+        var actualEnd=dataStart+endIdx;
+        if(actualEnd>dataStart&&data[actualEnd-1]==(byte)'\n')
+        {
+            actualEnd--;
+            if(actualEnd>dataStart&&data[actualEnd-1]==(byte)'\r')actualEnd--;
+        }
+        else if(actualEnd>dataStart&&data[actualEnd-1]==(byte)'\r')actualEnd--;
+        RecoveryDiagnostics.Add("Recovered PDF stream payload via endstream scan (missing/mismatched /Length).");
+        stream=new PdfStream(dict,data.AsSpan(dataStart,actualEnd-dataStart).ToArray());
+        p.Reset(dataStart+endIdx+9);
+        return true;
     }
     internal void WalkPages(IPdfObject nodeObj,HashSet<(int Number,int Generation)> seen,List<double?> inherited,List<PdfPageInfo> pages,List<PdfDict>? pageDicts=null,PdfDict? inheritedRes=null,int depth=0)
     {

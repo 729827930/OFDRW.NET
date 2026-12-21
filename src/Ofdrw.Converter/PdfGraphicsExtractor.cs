@@ -79,7 +79,8 @@ internal static class PdfGraphicsExtractor
         double? DashOffset,
         PdfColorSpaceInfo FillCs,
         PdfColorSpaceInfo StrokeCs,
-        IReadOnlyList<PdfClipShape> Clips);
+        IReadOnlyList<PdfClipShape> Clips,
+        double SoftMaskFactor = 1.0);
 
     private enum PathOpKind { Move, Line, Curve, Close }
     private sealed record RawSeg(PathOpKind Kind, double[] Pts);
@@ -93,7 +94,9 @@ internal static class PdfGraphicsExtractor
         PdfTextLimits limits,
         bool includeGraphics,
         bool includeImages,
-        bool allowClipOperators = false)
+        bool allowClipOperators = false,
+        bool allowSoftMaskAndBlendDegradation = false,
+        List<string>? diagnostics = null)
     {
         if (!includeGraphics && !includeImages)
             return new PdfGraphicsPageResult(Array.Empty<ExtractedPdfPath>(), Array.Empty<ExtractedPdfImage>());
@@ -122,9 +125,49 @@ internal static class PdfGraphicsExtractor
             reader, content, xobjects, extGStates, colorSpaces, state,
             pageWidthPt, pageHeightPt, limits,
             includeGraphics, includeImages, allowClipOperators,
+            allowSoftMaskAndBlendDegradation, diagnostics,
             imageCache, ref totalImagePixels, paths, images, formDepth: 0);
 
         return new PdfGraphicsPageResult(Array.AsReadOnly(paths.ToArray()), Array.AsReadOnly(images.ToArray()));
+    }
+
+    internal static void ExtractSubStream(
+        PdfReader reader,
+        byte[] content,
+        PdfDict? resources,
+        AffineMatrix initialCtm,
+        double pageWidthPt,
+        double pageHeightPt,
+        PdfTextLimits limits,
+        bool allowClipOperators,
+        bool allowSoftMaskAndBlendDegradation,
+        List<string>? diagnostics,
+        List<ExtractedPdfPath> paths,
+        List<ExtractedPdfImage> images,
+        int formDepth = 1)
+    {
+        if (content.Length > limits.MaxContentBytes)
+            throw new InvalidDataException("PDF sub-stream byte limit exceeded.");
+        var xobjects = resources is not null && resources.TryGetValue("XObject", out var xo) ? reader.Resolve(xo) as PdfDict : null;
+        var extGStates = resources is not null && resources.TryGetValue("ExtGState", out var gso) ? reader.Resolve(gso) as PdfDict : null;
+        var colorSpaces = resources is not null && resources.TryGetValue("ColorSpace", out var cso) ? reader.Resolve(cso) as PdfDict : null;
+        var imageCache = new Dictionary<string, CachedImageAsset>(StringComparer.Ordinal);
+        long totalImagePixels = 0;
+        var state = new GState(
+            initialCtm,
+            new RgbColor(0, 0, 0),
+            new RgbColor(0, 0, 0),
+            1.0, 1.0, 1.0,
+            null, null, null, null, null,
+            CsGray, CsGray,
+            Array.Empty<PdfClipShape>());
+
+        InterpretStream(
+            reader, content, xobjects, extGStates, colorSpaces, state,
+            pageWidthPt, pageHeightPt, limits,
+            includeGraphics: true, includeImages: true, allowClipOperators,
+            allowSoftMaskAndBlendDegradation, diagnostics,
+            imageCache, ref totalImagePixels, paths, images, formDepth);
     }
 
     private static void InterpretStream(
@@ -140,6 +183,8 @@ internal static class PdfGraphicsExtractor
         bool includeGraphics,
         bool includeImages,
         bool allowClipOperators,
+        bool allowSoftMaskAndBlendDegradation,
+        List<string>? diagnostics,
         Dictionary<string, CachedImageAsset> imageCache,
         ref long totalImagePixels,
         List<ExtractedPdfPath> paths,
@@ -191,7 +236,7 @@ internal static class PdfGraphicsExtractor
                 if (content[at] is (byte)'\'' or (byte)'"') at++;
                 else
                 {
-                    while (at < content.Length && char.IsLetter((char)content[at])) at++;
+                    while (at < content.Length && char.IsLetterOrDigit((char)content[at])) at++;
                     if (at < content.Length && content[at] == (byte)'*') at++;
                 }
                 var op = Encoding.ASCII.GetString(content, start, at - start);
@@ -243,27 +288,27 @@ internal static class PdfGraphicsExtractor
                         break;
                     case "rg":
                         RequireNumbers(numbers, 3, "rg");
-                        state = state with { FillCs = CsRgb, FillColor = ToRgb(numbers[^3], numbers[^2], numbers[^1], state.FillAlpha) };
+                        state = state with { FillCs = CsRgb, FillColor = ToRgb(numbers[^3], numbers[^2], numbers[^1], state.FillAlpha * state.SoftMaskFactor) };
                         break;
                     case "RG":
                         RequireNumbers(numbers, 3, "RG");
-                        state = state with { StrokeCs = CsRgb, StrokeColor = ToRgb(numbers[^3], numbers[^2], numbers[^1], state.StrokeAlpha) };
+                        state = state with { StrokeCs = CsRgb, StrokeColor = ToRgb(numbers[^3], numbers[^2], numbers[^1], state.StrokeAlpha * state.SoftMaskFactor) };
                         break;
                     case "g":
                         RequireNumbers(numbers, 1, "g");
-                        state = state with { FillCs = CsGray, FillColor = ToRgb(numbers[^1], numbers[^1], numbers[^1], state.FillAlpha) };
+                        state = state with { FillCs = CsGray, FillColor = ToRgb(numbers[^1], numbers[^1], numbers[^1], state.FillAlpha * state.SoftMaskFactor) };
                         break;
                     case "G":
                         RequireNumbers(numbers, 1, "G");
-                        state = state with { StrokeCs = CsGray, StrokeColor = ToRgb(numbers[^1], numbers[^1], numbers[^1], state.StrokeAlpha) };
+                        state = state with { StrokeCs = CsGray, StrokeColor = ToRgb(numbers[^1], numbers[^1], numbers[^1], state.StrokeAlpha * state.SoftMaskFactor) };
                         break;
                     case "k":
                         RequireNumbers(numbers, 4, "k");
-                        state = state with { FillCs = CsCmyk, FillColor = CmykToRgb(numbers[^4], numbers[^3], numbers[^2], numbers[^1], state.FillAlpha) };
+                        state = state with { FillCs = CsCmyk, FillColor = CmykToRgb(numbers[^4], numbers[^3], numbers[^2], numbers[^1], state.FillAlpha * state.SoftMaskFactor) };
                         break;
                     case "K":
                         RequireNumbers(numbers, 4, "K");
-                        state = state with { StrokeCs = CsCmyk, StrokeColor = CmykToRgb(numbers[^4], numbers[^3], numbers[^2], numbers[^1], state.StrokeAlpha) };
+                        state = state with { StrokeCs = CsCmyk, StrokeColor = CmykToRgb(numbers[^4], numbers[^3], numbers[^2], numbers[^1], state.StrokeAlpha * state.SoftMaskFactor) };
                         break;
                     case "cs":
                         if (string.IsNullOrEmpty(lastName)) throw new InvalidDataException("PDF cs operator lacks ColorSpace name.");
@@ -275,15 +320,19 @@ internal static class PdfGraphicsExtractor
                         break;
                     case "sc":
                     case "scn":
-                        state = state with { FillColor = EvalColorSpace(state.FillCs, numbers, state.FillAlpha) };
+                        state = state with { FillColor = EvalColorSpace(state.FillCs, numbers, state.FillAlpha * state.SoftMaskFactor) };
                         break;
                     case "SC":
                     case "SCN":
-                        state = state with { StrokeColor = EvalColorSpace(state.StrokeCs, numbers, state.StrokeAlpha) };
+                        state = state with { StrokeColor = EvalColorSpace(state.StrokeCs, numbers, state.StrokeAlpha * state.SoftMaskFactor) };
                         break;
                     case "gs":
                         if (string.IsNullOrEmpty(lastName)) throw new InvalidDataException("PDF gs operator lacks ExtGState name.");
-                        state = ApplyExtGState(reader, extGStates, lastName, state);
+                        state = ApplyExtGState(reader, extGStates, lastName, state, allowSoftMaskAndBlendDegradation, diagnostics);
+                        break;
+                    case "d0":
+                    case "d1":
+                        // Type3 glyph width/bbox metric operators — safe to consume inside CharProcs.
                         break;
                     case "m":
                         RequireGraphicsEnabled(includeGraphics || allowClipOperators, op);
@@ -397,7 +446,7 @@ internal static class PdfGraphicsExtractor
                         if (string.IsNullOrEmpty(lastName))
                             throw new InvalidDataException("PDF Do operator lacks XObject resource name.");
                         ExecuteDo(reader, xobjects, extGStates, colorSpaces, lastName, state, pageWidthPt, pageHeightPt, limits,
-                            includeGraphics, includeImages, allowClipOperators, imageCache, ref totalImagePixels, paths, images, formDepth);
+                            includeGraphics, includeImages, allowClipOperators, allowSoftMaskAndBlendDegradation, diagnostics, imageCache, ref totalImagePixels, paths, images, formDepth);
                         break;
                     case "BI":
                         if (!includeImages)
@@ -438,7 +487,13 @@ internal static class PdfGraphicsExtractor
         _ => "Miter"
     };
 
-    private static GState ApplyExtGState(PdfReader reader, PdfDict? extGStates, string name, GState state)
+    private static GState ApplyExtGState(
+        PdfReader reader,
+        PdfDict? extGStates,
+        string name,
+        GState state,
+        bool allowSoftMaskAndBlendDegradation,
+        List<string>? diagnostics)
     {
         if (extGStates is null || !extGStates.TryGetValue(name, out var gsRef))
             throw new InvalidDataException($"PDF content references undeclared ExtGState /{name}.");
@@ -448,25 +503,61 @@ internal static class PdfGraphicsExtractor
         if (gs.TryGetValue("BM", out var bmObj))
         {
             var bm = reader.Resolve(bmObj);
-            if (bm is PdfName bmName && bmName.Value is not ("Normal" or "Compatible"))
-                throw new NotSupportedException($"PDF ExtGState /{name} blend mode /{bmName.Value} is unsupported.");
+            string? bmLabel = bm switch
+            {
+                PdfName bmName when bmName.Value is not ("Normal" or "Compatible") => bmName.Value,
+                PdfArray bmArr => bmArr.Items.Select(x => reader.Resolve(x) is PdfName xn ? xn.Value : null)
+                    .FirstOrDefault(v => v is not null and not ("Normal" or "Compatible")),
+                _ => null
+            };
+            if (bmLabel is not null)
+            {
+                if (!allowSoftMaskAndBlendDegradation)
+                    throw new NotSupportedException($"PDF ExtGState /{name} blend mode /{bmLabel} is unsupported.");
+                diagnostics?.Add($"Degraded PDF ExtGState /{name} blend mode /{bmLabel} to Normal.");
+            }
         }
         if (gs.TryGetValue("SMask", out var smObj))
         {
             var sm = reader.Resolve(smObj);
-            if (sm is not PdfName { Value: "None" } && sm is not PdfNull)
+            if (sm is PdfName { Value: "None" } || sm is PdfNull)
+            {
+                state = state with
+                {
+                    SoftMaskFactor = 1.0,
+                    FillColor = state.FillColor with { Alpha = AlphaByte(state.FillAlpha) },
+                    StrokeColor = state.StrokeColor with { Alpha = AlphaByte(state.StrokeAlpha) }
+                };
+            }
+            else if (sm is PdfDict smDict)
+            {
+                if (!allowSoftMaskAndBlendDegradation)
+                    throw new NotSupportedException($"PDF ExtGState /{name} SMask dictionary is unsupported.");
+                var subtype = smDict.TryGetValue("S", out var sObj) && reader.Resolve(sObj) is PdfName sn ? sn.Value : "Luminosity";
+                var maskFactor = EvaluateSoftMaskFactor(reader, smDict, subtype);
+                state = state with
+                {
+                    SoftMaskFactor = maskFactor,
+                    FillColor = state.FillColor with { Alpha = AlphaByte(state.FillAlpha * maskFactor) },
+                    StrokeColor = state.StrokeColor with { Alpha = AlphaByte(state.StrokeAlpha * maskFactor) }
+                };
+                diagnostics?.Add($"Applied PDF ExtGState /{name} SMask (/{subtype}, factor={maskFactor:0.###}).");
+            }
+            else
+            {
                 throw new NotSupportedException($"PDF ExtGState /{name} SMask dictionary is unsupported.");
+            }
         }
 
         if (gs.TryGetValue("ca", out var caObj) && reader.Resolve(caObj) is PdfNumber caNum)
         {
             var fa = Math.Clamp(caNum.Value, 0.0, 1.0);
-            state = state with { FillAlpha = fa, FillColor = state.FillColor with { Alpha = AlphaByte(fa) } };
+            state = state with { FillAlpha = fa, FillColor = state.FillColor with { Alpha = AlphaByte(fa * state.SoftMaskFactor) } };
         }
         if (gs.TryGetValue("CA", out var cAObj) && reader.Resolve(cAObj) is PdfNumber cANum)
         {
             var sa = Math.Clamp(cANum.Value, 0.0, 1.0);
-            state = state with { StrokeAlpha = sa, StrokeColor = state.StrokeColor with { Alpha = AlphaByte(sa) } };
+            state = state with { StrokeAlpha = sa, StrokeColor = state.StrokeColor with { Alpha = AlphaByte(sa * state.SoftMaskFactor) } };
         }
         if (gs.TryGetValue("LW", out var lwObj) && reader.Resolve(lwObj) is PdfNumber lwNum && lwNum.Value >= 0)
             state = state with { LineWidthPt = lwNum.Value };
@@ -706,6 +797,84 @@ internal static class PdfGraphicsExtractor
         return new PdfStream(dict, data);
     }
 
+    private static double EvaluateSoftMaskFactor(PdfReader reader, PdfDict smDict, string subtype)
+    {
+        if (!smDict.TryGetValue("G", out var gObj) || reader.Resolve(gObj) is not PdfStream gStream)
+            return 1.0;
+        byte[] gBytes;
+        try { gBytes = reader.DecodeStream(gStream); }
+        catch (Exception ex) when (ex is InvalidDataException or NotSupportedException) { return 1.0; }
+        if (gBytes.Length == 0) return 0.0;
+        if (gBytes.Length > 65536) gBytes = gBytes[..65536];
+
+        var gsDict = gStream.Dict.TryGetValue("Resources", out var resObj)
+            && reader.Resolve(resObj) is PdfDict resDict
+            && resDict.TryGetValue("ExtGState", out var gso)
+            ? reader.Resolve(gso) as PdfDict
+            : null;
+
+        var effAlpha = 1.0;
+        var lumSum = 0.0;
+        var lumCount = 0;
+        var numbers = new List<double>();
+        string? lastName = null;
+        var at = 0;
+        while (at < gBytes.Length)
+        {
+            var b = gBytes[at];
+            if (b is 0 or 9 or 10 or 12 or 13 or 32) { at++; continue; }
+            if (b == '%') { while (at < gBytes.Length && gBytes[at] is not (10 or 13)) at++; continue; }
+            if (b == '/') { var c = new Cursor(gBytes, at); lastName = c.ReadName(); at = c.Position; continue; }
+            if (b is (byte)'+' or (byte)'-' or (byte)'.' or >= (byte)'0' and <= (byte)'9')
+            {
+                var c = new Cursor(gBytes, at);
+                var tok = c.ReadNumberToken();
+                at = c.Position;
+                if (double.TryParse(tok, NumberStyles.Float, CultureInfo.InvariantCulture, out var val))
+                    numbers.Add(val);
+                continue;
+            }
+            if (char.IsLetter((char)b))
+            {
+                var start = at;
+                while (at < gBytes.Length && char.IsLetter((char)gBytes[at])) at++;
+                var op = Encoding.ASCII.GetString(gBytes, start, at - start);
+                if (op == "gs" && lastName is not null && gsDict is not null && gsDict.TryGetValue(lastName, out var eObj) && reader.Resolve(eObj) is PdfDict ed)
+                {
+                    if (ed.TryGetValue("ca", out var caObj) && reader.Resolve(caObj) is PdfNumber caNum)
+                        effAlpha = Math.Clamp(caNum.Value, 0.0, 1.0);
+                }
+                else if (op == "g" && numbers.Count >= 1)
+                {
+                    lumSum += Math.Clamp(numbers[^1], 0.0, 1.0);
+                    lumCount++;
+                }
+                else if (op == "rg" && numbers.Count >= 3)
+                {
+                    lumSum += 0.299 * Math.Clamp(numbers[^3], 0.0, 1.0)
+                            + 0.587 * Math.Clamp(numbers[^2], 0.0, 1.0)
+                            + 0.114 * Math.Clamp(numbers[^1], 0.0, 1.0);
+                    lumCount++;
+                }
+                else if (op == "k" && numbers.Count >= 4)
+                {
+                    var rgb = CmykToRgb(numbers[^4], numbers[^3], numbers[^2], numbers[^1]);
+                    lumSum += (0.299 * rgb.Red + 0.587 * rgb.Green + 0.114 * rgb.Blue) / 255.0;
+                    lumCount++;
+                }
+                numbers.Clear();
+                lastName = null;
+                continue;
+            }
+            at++;
+        }
+
+        if (string.Equals(subtype, "Alpha", StringComparison.OrdinalIgnoreCase))
+            return Math.Clamp(effAlpha, 0.0, 1.0);
+        var avgLum = lumCount > 0 ? lumSum / lumCount : 1.0;
+        return Math.Clamp(avgLum * effAlpha, 0.0, 1.0);
+    }
+
     private static void ExecuteDo(
         PdfReader reader,
         PdfDict? xobjects,
@@ -719,6 +888,8 @@ internal static class PdfGraphicsExtractor
         bool includeGraphics,
         bool includeImages,
         bool allowClipOperators,
+        bool allowSoftMaskAndBlendDegradation,
+        List<string>? diagnostics,
         Dictionary<string, CachedImageAsset> imageCache,
         ref long totalImagePixels,
         List<ExtractedPdfPath> paths,
@@ -760,6 +931,7 @@ internal static class PdfGraphicsExtractor
                 reader, formBytes, formXObjects, formGs, formCs, formState,
                 pageWidthPt, pageHeightPt, limits,
                 includeGraphics, includeImages, allowClipOperators,
+                allowSoftMaskAndBlendDegradation, diagnostics,
                 imageCache, ref totalImagePixels, paths, images, formDepth + 1);
             return;
         }
@@ -1183,7 +1355,7 @@ internal static class PdfGraphicsExtractor
         var box = new Box(minX, minY, bw, bh);
         box.Validate();
         var clips = BuildClipSet(state.Clips, box);
-        return new ExtractedPdfImage(cacheKey, asset.Width, asset.Height, asset.Rgb, asset.Rgba, asset.Jpg, box, AlphaByte(state.FillAlpha), clips);
+        return new ExtractedPdfImage(cacheKey, asset.Width, asset.Height, asset.Rgb, asset.Rgba, asset.Jpg, box, AlphaByte(state.FillAlpha * state.SoftMaskFactor), clips);
     }
 
     private static byte[] TrimTrailingJpegZeroPadding(byte[] bytes)

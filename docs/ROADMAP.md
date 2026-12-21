@@ -37,7 +37,7 @@
 | `M01` | 医疗文书关键词自动定位与防重叠签章助手 | OFD-H 实用增强 | `Ofdrw.Medical`, `Ofdrw.Sign`, `Ofdrw.Net` | P0 / 低 | `[x] 已完成` |
 | `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[x] 已完成` |
 | `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[x] 已完成` |
-| `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[ ] 待开始` |
+| `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[x] 已完成` |
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[ ] 待开始` |
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[ ] 待开始` |
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[ ] 待开始` |
@@ -119,10 +119,10 @@
   - `src/Ofdrw.Converter/PdfTextExtractor.cs`、`src/Ofdrw.Converter/PdfGraphicsExtractor.cs`
   - `src/Ofdrw.Converter/PdfOfdConverter.cs`
 - **具体交付清单**：
-  - [ ] **按需宽容恢复模式（opt-in）**：默认保持严格模式拒绝畸形 PDF；开启宽容模式后支持 xref 偏移重建扫描、尾随垃圾字节跳过、孤立对象恢复及截断流容错，并在报告中记录恢复诊断信息。
-  - [ ] **AcroForm 表单扁平化**：优先渲染字段外观流（`/AP /N`），缺失外观流时依据 `/FT`、`/V`、`/DA`、`/Rect` 回退绘制文本/复选框/单选框外观。
-  - [ ] **PDF Type3 字体支持**：解析 `/CharProcs`、`/FontMatrix`、`/Encoding` 与 `/Widths`，将字形绘制指令提取为可保真渲染的矢量路径（并保留 Unicode 映射用于检索）。
-  - [ ] **`ExtGState` 透明度与软遮罩（`SMask`）**：完整映射 `/ca` / `/CA` Alpha；支持基础灰度/Alpha `SMask` 软遮罩合成；对复杂混合模式（BlendMode）提供明确降级策略与诊断报告（拒绝静默吞掉）。
+  - [x] **按需宽容恢复模式（opt-in）**：默认保持严格模式拒绝畸形 PDF；开启宽容模式后支持 xref 偏移重建扫描、尾随垃圾字节跳过、孤立对象恢复及截断流容错，并在报告中记录恢复诊断信息。
+  - [x] **AcroForm 表单扁平化**：优先渲染字段外观流（`/AP /N`），缺失外观流时依据 `/FT`、`/V`、`/DA`、`/Rect` 回退绘制文本/复选框/单选框外观。
+  - [x] **PDF Type3 字体支持**：解析 `/CharProcs`、`/FontMatrix`、`/Encoding` 与 `/Widths`，将字形绘制指令提取为可保真渲染的矢量路径（并保留 Unicode 映射用于检索）。
+  - [x] **`ExtGState` 透明度与软遮罩（`SMask`）**：完整映射 `/ca` / `/CA` Alpha；支持基础灰度/Alpha `SMask` 软遮罩合成；对复杂混合模式（BlendMode）提供明确降级策略与诊断报告（拒绝静默吞掉）。
 - **验收标准**：
   - 严格模式仍拒绝损坏样本；宽容模式能成功恢复并转换受测畸形 xref / 尾随字节 PDF，同时输出诊断明细。
   - 带填写值的 AcroForm PDF（文本域/复选框）、Type3 字体 PDF、含 `/ca`/`/CA` 与 `SMask` 的 PDF 转换后渲染与文本提取正确。

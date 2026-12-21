@@ -24,15 +24,42 @@ public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool Inc
     public bool SynthesizeBoldStroke { get; init; } = false;
     public double SyntheticBoldStrokeRatio { get; init; } = 0.012;
     public bool AllowTransformedTextMatrix { get; init; } = false;
+    public bool FlattenAcroFormFields { get; init; } = false;
+    public bool AllowType3Fonts { get; init; } = false;
+    public bool AllowSoftMaskAndBlendDegradation { get; init; } = false;
+
+    /// <summary>Creates a lenient conversion preset enabling xref/stream recovery, AcroForm flattening, Type3 outline conversion, rotated text matrices, and SMask/BlendMode degradation with diagnostics.</summary>
+    public static PdfOfdConversionOptions CreateLenient(Func<PdfFontReference, PdfResolvedFont?>? fontResolver = null, string? password = null) => new(
+        IncludeGraphics: true,
+        IncludeImages: true)
+    {
+        AllowClipOperators = true,
+        AllowTransformedTextMatrix = true,
+        FlattenAcroFormFields = true,
+        AllowType3Fonts = true,
+        AllowSoftMaskAndBlendDegradation = true,
+        OmitUnusedFont = true,
+        AutoSubsetFont = true,
+        FontResolver = fontResolver,
+        InputLimits = new PdfInputLimits
+        {
+            AllowXRefStreams = true,
+            AllowCropBoxAndRotate = true,
+            AllowStandardEncryption = true,
+            AllowOffsetStartXRef = true,
+            LenientRecovery = true,
+            Password = password
+        }
+    };
 }
 
 public sealed record PdfOfdPageInfo(int PageNumber,double WidthMm,double HeightMm,int Runs,int GraphicsPaths=0,int Images=0);
 
-/// <summary>Minimal PDF→OFD conversion for the bounded text-only subset (default), plus opt-in
-/// vector path/color/graphics-state (m/l/c/re/h/S/f/cm/q/Q/rg/RG) and Flate/DCT RGB/Grayscale
-/// Image XObject (Do) expansion via PdfOfdConversionOptions. Caller-provided licensed TrueType/OTF
-/// font required; Type3/encryption/shadings/masks refuse. Not a general PDF converter.</summary>
-public sealed record PdfOfdConversionResult(int PageCount,OfdPackageBuilder Package,IReadOnlyList<PdfOfdPageInfo> Pages);
+/// <summary>Bounded PDF→OFD conversion result with optional recovery/degradation diagnostics.</summary>
+public sealed record PdfOfdConversionResult(int PageCount,OfdPackageBuilder Package,IReadOnlyList<PdfOfdPageInfo> Pages)
+{
+    public IReadOnlyList<string> Diagnostics { get; init; } = [];
+}
 
 public static class PdfOfdConverter
 {
@@ -59,6 +86,8 @@ public static class PdfOfdConverter
         var fallbackHash=ComputeHash(fallbackBytes);
         embeddedByHash[fallbackHash]=fallbackEntry;
         var registeredImages=new Dictionary<string,OfdId>(StringComparer.Ordinal);
+        var diagnostics=new List<string>(reader.RecoveryDiagnostics);
+        var expectedPageTexts=new string[info.PageCount];
         var pages=new List<PdfOfdPageInfo>();var totalRuns=0;var totalChars=0;
         var allowOps=options.IncludeGraphics||options.IncludeImages;
         FontEntry EnsureRegistered(FontEntry entry)
@@ -113,11 +142,17 @@ public static class PdfOfdConverter
         {
             var pageInfo=info.Pages[index];var widthMm=pageInfo.Width*PointsToMm;var heightMm=pageInfo.Height*PointsToMm;
             if(widthMm<=0||heightMm<=0)throw new InvalidDataException("PDF page MediaBox is invalid.");
-            var gfx=PdfGraphicsExtractor.Extract(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,new(),options.IncludeGraphics,options.IncludeImages,options.AllowClipOperators);
-            var textLimits=new PdfTextLimits{AllowTransformedTextMatrix=options.AllowTransformedTextMatrix};
-            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],textLimits,allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators);if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
+            var gfx=PdfGraphicsExtractor.Extract(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,new(),options.IncludeGraphics,options.IncludeImages,options.AllowClipOperators,options.AllowSoftMaskAndBlendDegradation,diagnostics);
+            var textLimits=new PdfTextLimits{AllowTransformedTextMatrix=options.AllowTransformedTextMatrix,AllowType3Fonts=options.AllowType3Fonts};
+            var pagePaths=new List<ExtractedPdfPath>(gfx.Paths);
+            var pageImages=new List<ExtractedPdfImage>(gfx.Images);
+            var allRuns=new List<PdfTextExtractor.PdfTextRun>(PdfTextExtractor.Layout(reader,pageDicts[index],textLimits,allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators,type3Paths:pagePaths,type3Images:pageImages,pageWidthPt:pageInfo.Width,pageHeightPt:pageInfo.Height,diagnostics:diagnostics));
+            if(options.FlattenAcroFormFields)
+                PdfAcroFormFlattener.FlattenPageWidgets(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,textLimits,options.AllowClipOperators,options.AllowSoftMaskAndBlendDegradation,pagePaths,pageImages,allRuns,diagnostics);
+            if(allRuns.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
+            expectedPageTexts[index]=string.Concat(allRuns.Select(r=>r.Text));
             var page=builder.AddPage(new Box(0,0,widthMm,heightMm));
-            foreach(var img in gfx.Images)
+            foreach(var img in pageImages)
             {
                 var key=img.JpegBytes is not null
                     ? $"JPEG:{ComputeHash(img.JpegBytes)}"
@@ -138,7 +173,7 @@ public static class PdfOfdConverter
                         ? new GraphicStyle(Alpha:img.Alpha<255?img.Alpha:null,Clips:img.Clips)
                         : null);
             }
-            foreach(var path in gfx.Paths)
+            foreach(var path in pagePaths)
             {
                 var style=new GraphicStyle(LineWidth:path.LineWidthMm,Clips:path.Clips)
                 {
@@ -155,7 +190,7 @@ public static class PdfOfdConverter
                     evenOdd:path.EvenOdd);
             }
             var chars=0;
-            foreach(var run in runs)
+            foreach(var run in allRuns)
             {
                 chars=checked(chars+run.Text.Length);if(chars>limits.MaxCharacters)throw new InvalidDataException("PDF conversion character limit exceeded.");
                 FontEntry? chosen=null;
@@ -224,20 +259,23 @@ public static class PdfOfdConverter
                         StrokeColor:applyStroke?new OfdColor([0,0,0]):null,
                         Transform:transform)
                     : null;
-                page.AddStyledText(run.Text,boundary,chosen.Id!.Value,sizeMm,stroke:applyStroke,fill:true,weight:weight,italic:isItalic,y:localY,style:textStyle);
+                page.AddStyledText(run.Text,boundary,chosen.Id!.Value,sizeMm,stroke:run.IsInvisible?false:applyStroke,fill:!run.IsInvisible,weight:weight,italic:isItalic,y:localY,style:textStyle);
             }
-            totalRuns+=runs.Count;totalChars+=chars;
-            pages.Add(new(index+1,widthMm,heightMm,runs.Count,gfx.Paths.Count,gfx.Images.Count));
+            totalRuns+=allRuns.Count;totalChars+=chars;
+            pages.Add(new(index+1,widthMm,heightMm,allRuns.Count,pagePaths.Count,pageImages.Count));
         }
         using var probe=new MemoryStream();builder.Write(probe);probe.Position=0;using var check=OfdReader.Open(probe);
         if(check.GetPageCount()!=info.PageCount)throw new InvalidDataException("Converted OFD page count differs from PDF.");
         for(var page=1;page<=info.PageCount;page++)
         {
-            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new PdfTextLimits{AllowTransformedTextMatrix=options.AllowTransformedTextMatrix},allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators).Select(r=>r.Text));
+            var expected=expectedPageTexts[page-1];
             var actual=string.Concat(check.GetPageText(page));
             if(!string.Equals(expected,actual,StringComparison.Ordinal))throw new InvalidDataException("Converted OFD text differs from PDF page text.");
         }
-        return new(info.PageCount,builder.BuildPackage(),Array.AsReadOnly(pages.ToArray()));
+        return new(info.PageCount,builder.BuildPackage(),Array.AsReadOnly(pages.ToArray()))
+        {
+            Diagnostics=Array.AsReadOnly(diagnostics.ToArray())
+        };
     }
 
     private sealed record FontEntry(OfdId? Id,byte[] Bytes,SfntFont Metrics,string FontName,string? FamilyName,bool IsDedicatedBold,bool IsDedicatedItalic);
