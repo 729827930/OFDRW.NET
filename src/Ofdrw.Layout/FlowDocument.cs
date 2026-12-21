@@ -9,7 +9,7 @@ using Ofdrw.Writer;
 
 namespace Ofdrw.Layout;
 
-public enum FlowAlignment { Left, Center, Right }
+public enum FlowAlignment { Left, Center, Right, Justify }
 public enum TableRowFlow { Whole, SplitOversizedText, SplitOversizedContent }
 public enum FlowVerticalAlignment { Top, Center, Bottom }
 public sealed record FlowPage(double Width=210,double Height=297,double Left=20,double Top=20,double Right=20,double Bottom=20);
@@ -344,7 +344,18 @@ public sealed partial class FlowDocument
             }
             else if(line.Text.Length>0)
             {
-                TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,advances:line.Variation?.Deltas,style:ColorStyle(style.Color));
+                double[]? justifyAdvances=null;
+                if(style.Alignment==FlowAlignment.Justify&&!line.HardBreak&&line.Variation is null&&line.Glyphs>1&&room>line.Width)
+                {
+                    var measured=owner.fonts[style.Font-1].Metrics.Measure(line.Text,style.Size).Glyphs;
+                    if(measured.Count>1)
+                    {
+                        var extra=(room-line.Width)/(measured.Count-1);
+                        justifyAdvances=new double[measured.Count-1];
+                        for(var k=0;k<justifyAdvances.Length;k++)justifyAdvances[k]=measured[k].Advance+extra;
+                    }
+                }
+                TextObjectBudget();current.AddText(line.Text,new Box(x,top,room,line.Height),fontIds[style.Font-1],style.Size,x:offset+line.Shift,y:line.Baseline,advances:justifyAdvances??line.Variation?.Deltas,style:ColorStyle(style.Color));
                 if(line.Variation is{}variation)current.SetLastTextGlyphTransforms(variation.Maps);
             }
             var trace=new FlowLine(pageNumber??pages,block,row,column,header,line.Text,line.Start,line.Length,line.HardBreak,x+offset+line.Shift,top,line.Width,line.Height,top+line.Baseline){ContentIndex=contentIndex};

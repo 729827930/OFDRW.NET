@@ -89,7 +89,7 @@ public sealed record OfdHMetadata(
             Title: Title ?? RecordType,
             Author: Author.Trim(),
             Creator: Creator ?? "OFDRW.NET",
-            CreatorVersion: CreatorVersion ?? "0.1.0",
+            CreatorVersion: CreatorVersion ?? "0.2.0",
             CreationDate: CreationDate,
             ModificationDate: ModificationDate ?? CreationDate)
         {

@@ -27,12 +27,14 @@ public sealed record OfdRenderedPage(int PageNumber, int Width, int Height, stri
 /// <param name="EmbedAttachments">Embed OFD attachments into the PDF.</param>
 /// <param name="EmbedCustomTags">Embed OFD custom tags into the PDF.</param>
 /// <param name="FlattenSignatures">Opt-in visual stamp overlay for signed OFDs.</param>
+/// <param name="EmbedTrueTypeFonts">Embed TrueType fonts for searchable PDF text selection.</param>
 public sealed record OfdPdfOptions(
     int? DocumentIndex = null,
     bool FlattenAnnotations = false,
     bool EmbedAttachments = false,
     bool EmbedCustomTags = false,
-    bool FlattenSignatures = false);
+    bool FlattenSignatures = false,
+    bool EmbedTrueTypeFonts = false);
 
 /// <summary>
 /// Simplified raster image export options using standard DPI for <see cref="OfdToolkit"/>.
@@ -59,12 +61,14 @@ public sealed record OfdImageOptions(
 /// <param name="PageNumbers">Optional 1-based page numbers to export; null exports all pages.</param>
 /// <param name="FlattenAnnotations">Flatten supported static annotation appearances.</param>
 /// <param name="FlattenSignatures">Opt-in visual stamp overlay for signed OFDs.</param>
+/// <param name="EmitTextElements">Emit SVG &lt;text&gt; elements instead of outlined paths where possible.</param>
 public sealed record OfdSvgOptions(
     double Dpi = 150,
     int DocumentIndex = 0,
     IReadOnlyList<int>? PageNumbers = null,
     bool FlattenAnnotations = false,
-    bool FlattenSignatures = false);
+    bool FlattenSignatures = false,
+    bool EmitTextElements = false);
 
 /// <summary>
 /// Simplified static HTML export options for <see cref="OfdToolkit"/>.

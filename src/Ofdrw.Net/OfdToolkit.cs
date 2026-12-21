@@ -222,6 +222,7 @@ public static class OfdToolkit
         var pdfOpts = new PdfExportOptions(options.FlattenAnnotations, options.EmbedAttachments, options.EmbedCustomTags)
         {
             FlattenSignatures = options.FlattenSignatures,
+            EmbedTrueTypeFonts = options.EmbedTrueTypeFonts,
             AllowExtendedDocTypes = true
         };
         return PdfExporter.BuildWithOptions(reader, pdfOpts, options.DocumentIndex);
@@ -322,6 +323,7 @@ public static class OfdToolkit
         var svgOpts = new SvgPageOptions(options.DocumentIndex, ppm, options.FlattenAnnotations)
         {
             FlattenSignatures = options.FlattenSignatures,
+            EmitTextElements = options.EmitTextElements,
             AllowExtendedDocTypes = true,
             OmitCustomTags = true,
             OmitAttachments = true
@@ -347,7 +349,10 @@ public static class OfdToolkit
         options ??= new OfdHtmlOptions();
         var htmlOpts = new HtmlExportOptions(options.DocumentIndex, options.PageNumbers, options.WidthPixels, options.FlattenAnnotations)
         {
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            AllowExtendedDocTypes = true,
+            OmitCustomTags = true,
+            OmitAttachments = true
         };
         return HtmlExporter.Build(reader, htmlOpts);
     }
@@ -388,6 +393,7 @@ public static class OfdToolkit
         var result = PdfOfdConverter.Convert(pdfBytes, fallbackFontBytes, new PdfOfdConversionOptions(includeGraphics, includeImages)
         {
             AllowClipOperators = true,
+            AllowTransformedTextMatrix = true,
             OmitUnusedFont = true,
             AutoSubsetFont = true,
             FontResolver = fontResolver,
@@ -460,6 +466,82 @@ public static class OfdToolkit
         ArgumentNullException.ThrowIfNull(oneBasedPages);
         using var reader = OpenReader(ofdBytes);
         return ToPackageBytes(OfdMerger.Build([new MergeSource(reader, documentIndex, oneBasedPages)]));
+    }
+
+    /// <summary>Splits an unsigned OFD into multiple OFD chunks containing up to <paramref name="pagesPerChunk"/> pages each.</summary>
+    public static IReadOnlyList<byte[]> SplitPages(byte[] ofdBytes, int pagesPerChunk = 1, int documentIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        if (pagesPerChunk < 1) throw new ArgumentOutOfRangeException(nameof(pagesPerChunk), "pagesPerChunk must be >= 1.");
+        using var reader = OpenReader(ofdBytes);
+        var count = reader.GetPageCount(documentIndex);
+        var chunks = new List<byte[]>();
+        for (var start = 1; start <= count; start += pagesPerChunk)
+        {
+            var end = Math.Min(count, start + pagesPerChunk - 1);
+            var range = Enumerable.Range(start, end - start + 1).ToArray();
+            chunks.Add(ToPackageBytes(OfdMerger.Build([new MergeSource(reader, documentIndex, range)])));
+        }
+        return Array.AsReadOnly(chunks.ToArray());
+    }
+
+    /// <summary>Splits an unsigned OFD file into numbered chunk files in <paramref name="outputDirectory"/>.</summary>
+    public static IReadOnlyList<string> SplitPagesToDirectory(
+        string inputOfdPath,
+        string outputDirectory,
+        int pagesPerChunk = 1,
+        string fileNamePrefix = "part-",
+        int documentIndex = 0,
+        bool overwrite = true)
+    {
+        if (string.IsNullOrWhiteSpace(outputDirectory))
+            throw new ArgumentException("Output directory is required.", nameof(outputDirectory));
+        Directory.CreateDirectory(outputDirectory);
+        var chunks = SplitPages(File.ReadAllBytes(inputOfdPath), pagesPerChunk, documentIndex);
+        var paths = new List<string>(chunks.Count);
+        for (var i = 0; i < chunks.Count; i++)
+        {
+            var path = Path.Combine(outputDirectory, $"{fileNamePrefix}{i + 1}.ofd");
+            WriteFileAtomic(path, chunks[i], overwrite);
+            paths.Add(path);
+        }
+        return Array.AsReadOnly(paths.ToArray());
+    }
+
+    /// <summary>Converts a single- or multi-page TIFF byte array into an OFD byte array (1 page per TIFF frame).</summary>
+    public static byte[] FromTiffToBytes(byte[] tiffBytes, ImageConversionOptions? options = null, DocumentInfo? info = null)
+    {
+        ArgumentNullException.ThrowIfNull(tiffBytes);
+        var opts = (options ?? new ImageConversionOptions()) with { ExpandTiffPages = true };
+        return ToPackageBytes(ImageConverter.Build([new ImagePageInput(tiffBytes)], opts, info).Package);
+    }
+
+    /// <summary>Converts a single- or multi-page TIFF file into an OFD file.</summary>
+    public static void FromTiff(string inputTiffPath, string outputOfdPath, ImageConversionOptions? options = null, DocumentInfo? info = null, bool overwrite = true)
+        => WriteFileAtomic(outputOfdPath, FromTiffToBytes(File.ReadAllBytes(inputTiffPath), options, info), overwrite);
+
+    /// <summary>Converts a single- or multi-page TIFF byte array into a GB/T 48666-2026 OFD-H byte array.</summary>
+    public static byte[] FromTiffToOfdHBytes(byte[] tiffBytes, OfdHPackageOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(tiffBytes);
+        ArgumentNullException.ThrowIfNull(options);
+        var baseOfd = FromTiffToBytes(tiffBytes, info: options.Metadata.ToDocumentInfo());
+        return OfdHPackager.PackageFromOfd(baseOfd, options);
+    }
+
+    /// <summary>Lists decoded electronic seals and digital signatures inside an OFD byte array.</summary>
+    public static IReadOnlyList<OfdSealSummary> GetSeals(byte[] ofdBytes, int documentIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        using var sealReader = OfdSealReader.Open(ofdBytes);
+        return sealReader.GetSeals(documentIndex);
+    }
+
+    /// <summary>Lists declared historical document versions (<c>OFD.xml</c> <c>Versions</c>).</summary>
+    public static IReadOnlyList<OfdVersionEntry> GetVersions(byte[] ofdBytes, int documentIndex = 0)
+    {
+        using var reader = OpenReader(ofdBytes);
+        return OfdVersionReader.ListVersions(reader, documentIndex);
     }
 
     /// <summary>Removes the specified 1-based pages from an unsigned OFD byte array.</summary>

@@ -100,7 +100,7 @@ public static partial class SvgPageExporter
             var docTypeOk=reader.Root.DocType=="OFD"||(o.AllowExtendedDocTypes&&reader.Root.DocType is "OFD-A" or "OFD-H");
             if(!docTypeOk||docSigned&&!o.FlattenSignatures)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
             if(number<1||number>document.Pages.Count)throw new ArgumentOutOfRangeException(nameof(number));
-            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot"+(docSigned&&o.FlattenSignatures?" Signatures":""));
+            var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot"+(docSigned&&o.FlattenSignatures?" Signatures":"")+(o.AllowExtendedDocTypes?" Versions":""));
             var stamps=docSigned&&o.FlattenSignatures?SignatureStampOverlay.Load(reader,o.DocumentIndex,Charge):Array.Empty<StampOverlayItem>();
             var doc=reader.ReadXmlPart(reader.GetDocumentPath(o.DocumentIndex)).Root!;
             // A static page is an explicit limited export, not an implicit loss of

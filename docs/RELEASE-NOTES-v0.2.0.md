@@ -27,12 +27,23 @@
 - **签名时间阅读器兼容修复**：`OfdDocumentSigning` 默认 `<ofd:SignatureDateTime>` 改为 14 位紧凑本地时间格式 `yyyyMMddHHmmss`（解决 WPS 等阅读器将带 `T`/`-` 的 ISO-8601 字符串显示为 `0000/00/00 00:00:00` 的问题），同时在 `OfdHPackageOptions` 中支持显式覆盖。
 - **按需兼容开关**：`ArchiveCheckLimits.AllowSignedInput`（默认 `false`）、`OfdPackageBuilder.LinearizeEntries`、`FixedDocumentBuilder.DocType`/`LinearizePackage`，导出器支持 `AllowExtendedDocTypes`/`OmitCustomTags`（均默认严格）。
 
+### v0.2.0 追加补齐的常用能力
+
+- **流式排版两端对齐（`FlowAlignment.Justify`）**：`FlowDocument` 自动将行内余量均匀分配至各字形 `DeltaX`（末行硬换行保持左对齐）。
+- **PDF 旋转/倾斜文字矩阵支持**：`PdfTextLimits` / `PdfOfdConversionOptions` 新增 `AllowTransformedTextMatrix`（默认 `false`；`OfdToolkit.FromPdfToBytes` 与 `OfdHPackager.ConvertPdfToOfdH` 默认启用），自动输出 `TextObject/@CTM` 并扩展安全包围盒。
+- **`OfdToolkit` 门面与导出器全对齐**：
+  - 新增 `SplitPages` / `SplitPagesToDirectory`（一键拆页）、`FromTiffToBytes` / `FromTiff` / `FromTiffToOfdHBytes`（单/多页 TIFF 直转）、`GetSeals`（印章/签名摘要）、`GetVersions`（历史版本列表）；
+  - `OfdPdfOptions` 新增 `EmbedTrueTypeFonts`、`OfdSvgOptions` 新增 `EmitTextElements`；
+  - `HtmlExporter` 新增 `AllowExtendedDocTypes` / `OmitCustomTags` / `OmitAttachments`，`OfdToolkit.ToHtmlBytes` 无缝支持已签章 OFD-H。
+- **Windows CI 修复**：修正 `.gitattributes` SVG 夹具换行规则，解决 `windows-latest` 下 `SvgPatternTests.Legacy()` 字节比对失败问题。
+- **README 精简重构**：主视图清爽直观，详细对比、16 项目架构与构建命令折叠收起。
+
 ### 验证摘要
 
 - `OFDRW.NET.sln -c Release`（`net8.0;net10.0`）：**0 警告 / 0 错误**
-- 独立测试套件：`net10.0` 与 `net8.0` 均为 **`2,205 / 2,205` 通过**
+- 独立测试套件：`net10.0` 与 `net8.0` 均为 **`2,208 / 2,208` 通过**
 - 真实医院病历（《长期医嘱单》《临时医嘱单》）OFD-H 验收：**`18 Pass / 0 Warning / 0 Fail`**（2 项 `NotApplicable`），并经 WPS 实测验证
-- 本地打包：`scripts/pack-local.ps1` 成功产出 **16 个 `.nupkg`**（含 `Ofdrw.Medical.0.1.0.nupkg`）；`ConsumerSmokeTest` 通过（`trust=VERIFIED`）
+- 本地打包：`scripts/pack-local.ps1` 成功产出 **16 个 `0.2.0` `.nupkg`**（含 `Ofdrw.Medical.0.2.0.nupkg`）；`ConsumerSmokeTest` 通过（`trust=VERIFIED`）
 
 ---
 
@@ -55,13 +66,16 @@ Added the zero-dependency **`Ofdrw.Medical`** library (aggregated into `Ofdrw.Ne
 
 - **Cross-page SHA-256 image deduplication** in `PdfOfdConverter` (6-page real hospital *Temporary Orders*: 42 → 21 images, **1,199.4 KB → 702.8 KB / -41.7%**).
 - **Compact `SignatureDateTime` default (`yyyyMMddHHmmss`)** in `OfdDocumentSigning` for WPS / Suwell / Foxit compatibility (explicit override still honored).
+- **Additional SDK features**: `FlowAlignment.Justify`, opt-in rotated PDF text matrices (`AllowTransformedTextMatrix`), `OfdToolkit.SplitPages` / `SplitPagesToDirectory` / `FromTiff` / `FromTiffToOfdHBytes` / `GetSeals` / `GetVersions`, `OfdPdfOptions.EmbedTrueTypeFonts`, `OfdSvgOptions.EmitTextElements`, and `HtmlExporter` OFD-H support.
+- **Windows CI fix**: updated `.gitattributes` for relocated SVG test fixtures (`tests/Ofdrw.Tests/Fixtures/**/*.svg -text`).
+- **Streamlined README**: clean scannable landing page with collapsible details.
 
 ### Verification
 
 - `OFDRW.NET.sln -c Release` (`net8.0;net10.0`): **0 warnings / 0 errors**
-- Full standalone suite: **`2,205 / 2,205` passed** on both `net10.0` and `net8.0`
+- Full standalone suite: **`2,208 / 2,208` passed** on both `net10.0` and `net8.0`
 - Real hospital OFD-H acceptance: **`18 Pass / 0 Warning / 0 Fail`** (`2 NotApplicable`) on both sample records
-- Local NuGet pack: **16 `.nupkg` packages** + `ConsumerSmokeTest` passed (`trust=VERIFIED`)
+- Local NuGet pack: **16 `0.2.0` `.nupkg` packages** + `ConsumerSmokeTest` passed (`trust=VERIFIED`)
 
 ### Open Boundaries (GB/T 48666—2026)
 

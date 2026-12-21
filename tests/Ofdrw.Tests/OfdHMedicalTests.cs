@@ -21,7 +21,10 @@ internal static class OfdHMedicalTests
         ("OFD-H supports post-sign annotation, keyword search, and ContinueSign without breaking prior signatures", PostSignAnnotationAndContinueSign),
         ("OFD-H combines signed documents for exchange with signature stripping, de-identification, and optional machine-readable removal", CombineForExchangeFlow),
         ("OFD-H integrates SES visual seal, RFC 3161/GM/T 0033 timestamp, and clickable media/external links", SesTimestampAndMediaLinks),
-        ("OFD-H supports Versions snapshot, DocInfo revision, and OFDEntries anti-smuggling manifest", VersionsDocInfoAndEntryManifest)
+        ("OFD-H supports Versions snapshot, DocInfo revision, and OFDEntries anti-smuggling manifest", VersionsDocInfoAndEntryManifest),
+        ("FlowAlignment.Justify distributes extra advance across wrapped lines while keeping final line left-aligned", FlowJustifyAlignment),
+        ("Rotated PDF text matrix converts cleanly with AllowTransformedTextMatrix and refuses by default", RotatedPdfTextMatrix),
+        ("OfdToolkit supports SplitPages, FromTiff, ToHtml on OFD-H, GetSeals, GetVersions, EmbedTrueTypeFonts, and EmitTextElements", ExtendedToolkitFacades)
     ];
 
     static readonly byte[] RootPriv = Convert.FromHexString("1111111111111111111111111111111111111111111111111111111111111111");
@@ -517,5 +520,125 @@ internal static class OfdHMedicalTests
         // Inject an unmanifested smuggled file and ensure OFDH_ENTRY_MANIFEST fails
         var smuggled = RewriteZip(withManifest, map => map["Doc_0/smuggled.txt"] = Encoding.UTF8.GetBytes("bad"));
         Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(smuggled), "OFDH_ENTRY_MANIFEST").Status);
+    }
+
+    static void FlowJustifyAlignment()
+    {
+        var fontBytes = File.ReadAllBytes(FontPath());
+        var flow = new Ofdrw.Layout.FlowDocument(new Ofdrw.Layout.FlowPage(60, 100, 10, 10, 10, 10));
+        var fid = flow.AddFont("Wide", fontBytes);
+        flow.AddParagraph("AV AV AV AV AV AV AV AV AV AV AV AV AV AV AV", new Ofdrw.Layout.ParagraphStyle(fid, Size: 5, Alignment: Ofdrw.Layout.FlowAlignment.Justify));
+        var res = flow.Build();
+        Yes(res.Lines.Count >= 2, $"Expected wrapped lines for justify test, got {res.Lines.Count}");
+        using var ms = new MemoryStream();
+        res.Package.Write(ms);
+        ms.Position = 0;
+        using var r = OfdReader.Open(ms);
+        var texts = r.ReadXmlPart("Doc_0/Pages/Page_0/Content.xml").Descendants(Ofd + "TextObject").ToArray();
+        Yes(texts.Length >= 2, "Expected >=2 TextObject lines.");
+        var dx0 = texts[0].Element(Ofd + "TextCode")!.Attribute("DeltaX")?.Value ?? "";
+        Yes(dx0.Length > 0, "Expected DeltaX on justified wrapped line.");
+        var measured = Ofdrw.Font.SfntFont.Load(fontBytes).Measure(res.Lines[0].Text, 5).Glyphs;
+        var firstDelta = double.Parse(dx0.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0], System.Globalization.CultureInfo.InvariantCulture);
+        Yes(firstDelta > measured[0].Advance, $"Expected justified advance ({firstDelta}) > natural advance ({measured[0].Advance}).");
+    }
+
+    static void RotatedPdfTextMatrix()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        // 90-degree rotated text matrix: [0 1 -1 0 100 100]
+        var pdf = BuildSimplePdf("BT /F1 12 Tf 0 1 -1 0 100 100 Tm (AV) Tj ET");
+        var refused = false;
+        try { _ = Ofdrw.Converter.PdfOfdConverter.Convert(pdf, font, new Ofdrw.Converter.PdfOfdConversionOptions()); }
+        catch (NotSupportedException) { refused = true; }
+        Yes(refused, "Expected rotated PDF text matrix to be refused by default.");
+
+        var converted = Ofdrw.Converter.PdfOfdConverter.Convert(pdf, font, new Ofdrw.Converter.PdfOfdConversionOptions { AllowTransformedTextMatrix = true });
+        using var ms = new MemoryStream();
+        converted.Package.Write(ms);
+        ms.Position = 0;
+        using var r = OfdReader.Open(ms);
+        var textObj = r.ReadXmlPart("Doc_0/Pages/Page_0/Content.xml").Descendants(Ofd + "TextObject").Single();
+        var ctmAttr = textObj.Attribute("CTM")?.Value ?? "";
+        Yes(ctmAttr.Length > 0, "Expected CTM attribute on rotated TextObject.");
+        Yes(string.Concat(r.GetPageText(1)).Contains("AV", StringComparison.Ordinal), "Expected text AV extracted from rotated object.");
+    }
+
+    static void ExtendedToolkitFacades()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        const string s1 = "BT /F1 12 Tf 20 60 Td (AV) Tj ET";
+        const string s2 = "BT /F1 12 Tf 20 60 Td (VA) Tj ET";
+        var pdf2 = BuildRawPdf([
+            Encoding.ASCII.GetBytes("<< /Type /Catalog /Pages 2 0 R >>"),
+            Encoding.ASCII.GetBytes("<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>"),
+            Encoding.ASCII.GetBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 120] /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>"),
+            Encoding.ASCII.GetBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 120] /Resources << /Font << /F1 5 0 R >> >> /Contents 7 0 R >>"),
+            Encoding.ASCII.GetBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"),
+            Encoding.ASCII.GetBytes($"<< /Length {s1.Length} >>\nstream\n{s1}\nendstream"),
+            Encoding.ASCII.GetBytes($"<< /Length {s2.Length} >>\nstream\n{s2}\nendstream")
+        ]);
+        var ofd = OfdToolkit.FromPdfToBytes(pdf2, font);
+        var chunks = OfdToolkit.SplitPages(ofd, pagesPerChunk: 1);
+        Eq(2, chunks.Count);
+        Eq(1, OfdToolkit.GetPageCount(chunks[0]));
+        Eq(1, OfdToolkit.GetPageCount(chunks[1]));
+
+        // Searchable embedded TrueType PDF & SVG <text> export options
+        var embPdf = OfdToolkit.ToPdfBytes(ofd, new OfdPdfOptions(EmbedTrueTypeFonts: true));
+        Yes(Encoding.ASCII.GetString(embPdf, 0, 5) == "%PDF-", "Expected PDF header with EmbedTrueTypeFonts.");
+        var txtSvg = OfdToolkit.ToSvgPages(ofd, new OfdSvgOptions(Dpi: 50.8, EmitTextElements: true));
+        Yes(Encoding.UTF8.GetString(txtSvg[0].Bytes).Contains("<text", StringComparison.Ordinal), "Expected <text element with EmitTextElements=true.");
+
+        // HTML export on signed OFD-H + GetSeals + GetVersions
+        var (_, leaf, _) = CreateTrustChain();
+        var ofdH = OfdToolkit.FromPdfToOfdHBytes(pdf2, font, new OfdHPackageOptions(SampleMetadata("ext-fac-1"))
+        {
+            MachineReadable = SampleMr(OfdHMachineReadableFormat.Xml, storeAsCustomTag: true)
+        });
+        var withVer = OfdToolkit.AppendOfdHVersionSnapshot(ofdH, "v1", "初始版本");
+        Eq(1, OfdToolkit.GetVersions(withVer).Count);
+        var signed = OfdToolkit.SignWithExternalSigner(withVer, new OfdDigitalSignContainerOptions(LeafPriv, leaf));
+        Eq(1, OfdToolkit.GetSeals(signed.PackageBytes).Count);
+        var html = OfdToolkit.ToHtmlBytes(signed.PackageBytes, new OfdHtmlOptions(FlattenSignatures: true));
+        Yes(Encoding.UTF8.GetString(html).Contains("data:image/svg+xml;base64,", StringComparison.Ordinal), "Expected HTML preview from signed OFD-H.");
+
+        // Minimal valid 2x2 uncompressed RGB TIFF -> OFD & OFD-H
+        var tiff = BuildMinimalRgbTiff();
+        var tiffOfd = OfdToolkit.FromTiffToBytes(tiff);
+        Eq(1, OfdToolkit.GetPageCount(tiffOfd));
+        var tiffOfdH = OfdToolkit.FromTiffToOfdHBytes(tiff, new OfdHPackageOptions(SampleMetadata("tiff-ofdh")));
+        Eq("OFD-H", OfdToolkit.ReadOfdHInfo(tiffOfdH).DocType);
+    }
+
+    static byte[] BuildMinimalRgbTiff()
+    {
+        // Little-endian 2x2 RGB uncompressed TIFF (header 8B + IFD 8*12+6=102B + BPS 6B + pixels 12B)
+        using var ms = new MemoryStream();
+        using var bw = new BinaryWriter(ms);
+        bw.Write((byte)'I'); bw.Write((byte)'I');
+        bw.Write((ushort)42);
+        bw.Write((uint)8);
+        const ushort entries = 9;
+        const uint bpsOff = 8 + 2 + entries * 12 + 4;
+        const uint pixOff = bpsOff + 6;
+        void Entry(ushort tag, ushort type, uint count, uint val)
+        {
+            bw.Write(tag); bw.Write(type); bw.Write(count); bw.Write(val);
+        }
+        bw.Write(entries);
+        Entry(256, 4, 1, 2);       // ImageWidth = 2
+        Entry(257, 4, 1, 2);       // ImageLength = 2
+        Entry(258, 3, 3, bpsOff);  // BitsPerSample = [8,8,8]
+        Entry(259, 3, 1, 1);       // Compression = None
+        Entry(262, 3, 1, 2);       // Photometric = RGB
+        Entry(273, 4, 1, pixOff);  // StripOffsets
+        Entry(277, 3, 1, 3);       // SamplesPerPixel = 3
+        Entry(278, 4, 1, 2);       // RowsPerStrip = 2
+        Entry(279, 4, 1, 12);      // StripByteCounts = 12
+        bw.Write((uint)0);         // Next IFD = 0
+        bw.Write((ushort)8); bw.Write((ushort)8); bw.Write((ushort)8);
+        bw.Write([255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0]);
+        return ms.ToArray();
     }
 }

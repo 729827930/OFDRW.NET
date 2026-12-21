@@ -7,6 +7,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Ofdrw.Net" Version="0.1.0" />
+    <PackageReference Include="Ofdrw.Net" Version="0.2.0" />
   </ItemGroup>
 </Project>

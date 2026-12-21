@@ -23,6 +23,7 @@ public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool Inc
     public bool PreferEmbeddedPdfFonts { get; init; } = true;
     public bool SynthesizeBoldStroke { get; init; } = false;
     public double SyntheticBoldStrokeRatio { get; init; } = 0.012;
+    public bool AllowTransformedTextMatrix { get; init; } = false;
 }
 
 public sealed record PdfOfdPageInfo(int PageNumber,double WidthMm,double HeightMm,int Runs,int GraphicsPaths=0,int Images=0);
@@ -113,7 +114,8 @@ public static class PdfOfdConverter
             var pageInfo=info.Pages[index];var widthMm=pageInfo.Width*PointsToMm;var heightMm=pageInfo.Height*PointsToMm;
             if(widthMm<=0||heightMm<=0)throw new InvalidDataException("PDF page MediaBox is invalid.");
             var gfx=PdfGraphicsExtractor.Extract(reader,pageDicts[index],pageInfo.Width,pageInfo.Height,new(),options.IncludeGraphics,options.IncludeImages,options.AllowClipOperators);
-            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],new(),allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators);if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
+            var textLimits=new PdfTextLimits{AllowTransformedTextMatrix=options.AllowTransformedTextMatrix};
+            var runs=PdfTextExtractor.Layout(reader,pageDicts[index],textLimits,allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators);if(runs.Count>limits.MaxRunsPerPage)throw new InvalidDataException("PDF conversion text-run limit exceeded.");
             var page=builder.AddPage(new Box(0,0,widthMm,heightMm));
             foreach(var img in gfx.Images)
             {
@@ -210,8 +212,18 @@ public static class PdfOfdConverter
                 var boxY=Math.Max(0,yMm-sizeMm);
                 var localY=yMm-boxY;
                 var boxH=Math.Min(Math.Max(0.1,heightMm-boxY),Math.Max(localY+sizeMm*0.4,sizeMm*1.4));
-                var boundary=new Box(xMm,boxY,Math.Min(width,Math.Max(0.1,widthMm-xMm)),boxH);
-                var textStyle=applyStroke?new GraphicStyle(LineWidth:strokeWidthMm,FillColor:new OfdColor([0,0,0]),StrokeColor:new OfdColor([0,0,0])):null;
+                var hasTransform=Math.Abs(run.M12)>1e-6||Math.Abs(run.M21)>1e-6||Math.Abs(run.M11-1)>1e-6||Math.Abs(run.M22-1)>1e-6;
+                var transform=hasTransform?new AffineMatrix(run.M11,run.M12,run.M21,run.M22,0,0):(AffineMatrix?)null;
+                var boundary=hasTransform
+                    ? new Box(xMm,boxY,Math.Min(Math.Max(width,sizeMm*1.4),Math.Max(0.1,widthMm-xMm)),Math.Min(Math.Max(boxH,width),Math.Max(0.1,heightMm-boxY)))
+                    : new Box(xMm,boxY,Math.Min(width,Math.Max(0.1,widthMm-xMm)),boxH);
+                var textStyle=(applyStroke||transform.HasValue)
+                    ? new GraphicStyle(
+                        LineWidth:applyStroke?strokeWidthMm:null,
+                        FillColor:applyStroke?new OfdColor([0,0,0]):null,
+                        StrokeColor:applyStroke?new OfdColor([0,0,0]):null,
+                        Transform:transform)
+                    : null;
                 page.AddStyledText(run.Text,boundary,chosen.Id!.Value,sizeMm,stroke:applyStroke,fill:true,weight:weight,italic:isItalic,y:localY,style:textStyle);
             }
             totalRuns+=runs.Count;totalChars+=chars;
@@ -221,7 +233,7 @@ public static class PdfOfdConverter
         if(check.GetPageCount()!=info.PageCount)throw new InvalidDataException("Converted OFD page count differs from PDF.");
         for(var page=1;page<=info.PageCount;page++)
         {
-            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new(),allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators).Select(r=>r.Text));
+            var expected=string.Concat(PdfTextExtractor.Layout(reader,pageDicts[page-1],new PdfTextLimits{AllowTransformedTextMatrix=options.AllowTransformedTextMatrix},allowGraphicsOperators:allowOps,allowClipOperators:options.AllowClipOperators).Select(r=>r.Text));
             var actual=string.Concat(check.GetPageText(page));
             if(!string.Equals(expected,actual,StringComparison.Ordinal))throw new InvalidDataException("Converted OFD text differs from PDF page text.");
         }

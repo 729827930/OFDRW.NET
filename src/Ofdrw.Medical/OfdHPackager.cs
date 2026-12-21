@@ -37,6 +37,7 @@ public static class OfdHPackager
         var conv = PdfOfdConverter.Convert(pdfBytes, fallbackFontBytes, new PdfOfdConversionOptions(IncludeGraphics: true, IncludeImages: true)
         {
             AllowClipOperators = true,
+            AllowTransformedTextMatrix = true,
             OmitUnusedFont = true,
             AutoSubsetFont = options.AutoSubsetFonts,
             FontResolver = fontResolver ?? PdfFontResolver.FromSystemFonts(),

@@ -11,7 +11,7 @@ Supported target frameworks: **`net8.0`** and **`net10.0`** (compatible with .NE
 <ProjectReference Include="path\to\src\Ofdrw.Net\Ofdrw.Net.csproj" />
 
 <!-- Or local NuGet package (built via scripts/pack-local.ps1) -->
-<PackageReference Include="Ofdrw.Net" Version="0.1.0" />
+<PackageReference Include="Ofdrw.Net" Version="0.2.0" />
 ```
 
 ## Common Usage (`OfdToolkit`)

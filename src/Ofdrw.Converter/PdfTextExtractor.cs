@@ -4,7 +4,10 @@ using System.Text.RegularExpressions;
 
 namespace Ofdrw.Converter;
 
-public sealed record PdfTextLimits(int MaxPages=4096,int MaxBlocks=100000,int MaxCharacters=1000000,int MaxContentBytes=64*1024*1024);
+public sealed record PdfTextLimits(int MaxPages=4096,int MaxBlocks=100000,int MaxCharacters=1000000,int MaxContentBytes=64*1024*1024)
+{
+    public bool AllowTransformedTextMatrix { get; init; }
+}
 
 public sealed record PdfTextPage(int PageNumber,IReadOnlyList<string> Blocks);
 
@@ -108,14 +111,14 @@ public static class PdfTextExtractor
         if(text.Length==0)return;characters=checked(characters+text.Length);if(characters>limits.MaxCharacters)throw new InvalidDataException("PDF text character limit exceeded.");if(blocks.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text block limit exceeded.");blocks.Add(text);
     }
 
-    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null,bool IsStroked=false);
+    internal sealed record PdfTextRun(string Text,double X,double Y,double Size,PdfFontReference? Font=null,byte[]? EmbeddedFontBytes=null,bool IsStroked=false,double M11=1,double M12=0,double M21=0,double M22=1);
 
     internal static IReadOnlyList<PdfTextRun> Layout(PdfReader reader,PdfDict page,PdfTextLimits limits,bool allowGraphicsOperators=false,bool allowClipOperators=false)
     {
         var fonts=reader.ResourceFonts(page);var cache=new Dictionary<string,FontInfo>(StringComparer.Ordinal);var runs=new List<PdfTextRun>();var content=reader.ReadDecodedContent(page);
         if(content.Length>limits.MaxContentBytes)throw new InvalidDataException("PDF text content byte limit exceeded.");
         var currentFont=default(FontInfo);var lastName=default(string);var lastString=default(byte[]);var lastArray=default(List<object>);var array=default(List<object>);var numbers=new List<double>();
-        var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var d=1d;var size=0d;var leading=0d;var tr=0;
+        var lineX=0d;var lineY=0d;var tlmX=0d;var tlmY=0d;var a=1d;var bTm=0d;var cTm=0d;var d=1d;var size=0d;var leading=0d;var tr=0;
         var ctm=(A:1d,B:0d,C:0d,D:1d,E:0d,F:0d);
         var stateStack=new Stack<((double A,double B,double C,double D,double E,double F) Ctm,int Tr)>();
         static (double A,double B,double C,double D,double E,double F) Mul((double A,double B,double C,double D,double E,double F) m,(double A,double B,double C,double D,double E,double F) c)
@@ -124,8 +127,9 @@ public static class PdfTextExtractor
         {
             if(currentFont is null)throw new InvalidDataException("PDF text operator lacks font.");
             var text=Map(reader,currentFont,bytes);if(text.Length==0)return;if(runs.Count+1>limits.MaxBlocks)throw new InvalidDataException("PDF text run limit exceeded.");
-            var effA=a*ctm.A;var effD=d*ctm.D;
-            var scale=Math.Max(Math.Sqrt(effA*effA+(a*ctm.B)*(a*ctm.B)),Math.Sqrt((d*ctm.C)*(d*ctm.C)+effD*effD));
+            var mA=a*ctm.A+bTm*ctm.C;var mB=a*ctm.B+bTm*ctm.D;
+            var mC=cTm*ctm.A+d*ctm.C;var mD=cTm*ctm.B+d*ctm.D;
+            var scale=Math.Max(Math.Sqrt(mA*mA+mB*mB),Math.Sqrt(mC*mC+mD*mD));
             if(scale<=0||size<=0)throw new InvalidDataException("PDF text matrix/size is invalid.");
             var wx=xOverride*ctm.A+yOverride*ctm.C+ctm.E;
             var wy=xOverride*ctm.B+yOverride*ctm.D+ctm.F;
@@ -134,7 +138,7 @@ public static class PdfTextExtractor
                 fontRef=fontRef with{IsBold=true,FontWeight=Math.Max(fontRef.FontWeight??700,700)};
             else if(tr==2)
                 fontRef=new PdfFontReference("","" ,IsBold:true,IsItalic:false,FontWeight:700);
-            runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes,IsStroked:tr==2));
+            runs.Add(new(text,wx,wy,size*scale,fontRef,currentFont.EmbeddedTrueTypeBytes,IsStroked:tr==2,M11:mA/scale,M12:-mB/scale,M21:-mC/scale,M22:mD/scale));
         }
         void Emit()
         {
@@ -169,7 +173,7 @@ public static class PdfTextExtractor
                         if(numbers.Count<6)throw new InvalidDataException("PDF cm operator is malformed.");
                         ctm=Mul((numbers[^6],numbers[^5],numbers[^4],numbers[^3],numbers[^2],numbers[^1]),ctm);
                         break;
-                    case "BT":lineX=lineY=tlmX=tlmY=0;a=d=1;numbers.Clear();break;
+                    case "BT":lineX=lineY=tlmX=tlmY=0;a=d=1;bTm=cTm=0;numbers.Clear();break;
                     case "Tf":if(lastName is null||numbers.Count<1)throw new InvalidDataException("PDF Tf is malformed.");size=numbers[^1];if(currentFont is null||!cache.TryGetValue(lastName,out currentFont)){if(fonts is null||!fonts.TryGetValue(lastName,out var fontObj))throw new InvalidDataException("PDF content references an undeclared font: "+lastName);var dict=reader.Resolve(fontObj) as PdfDict??throw new InvalidDataException("PDF font resource is not a dictionary.");currentFont=ParseFont(reader,dict);cache[lastName]=currentFont;}break;
                     case "Td":case "TD":
                         if(numbers.Count<2)throw new InvalidDataException("PDF Td is malformed.");
@@ -178,7 +182,7 @@ public static class PdfTextExtractor
                         tlmX+=tx*a;tlmY+=ty*d;lineX=tlmX;lineY=tlmY;
                         break;
                     case "TL":if(numbers.Count<1)throw new InvalidDataException("PDF TL is malformed.");leading=numbers[^1];break;
-                    case "Tm":if(numbers.Count<6)throw new InvalidDataException("PDF Tm is malformed.");if(numbers[^5]!=0||numbers[^4]!=0)throw new NotSupportedException("Rotated/sheared PDF text matrices are unsupported.");a=numbers[^6];d=numbers[^3];lineX=tlmX=numbers[^2];lineY=tlmY=numbers[^1];break;
+                    case "Tm":if(numbers.Count<6)throw new InvalidDataException("PDF Tm is malformed.");if((numbers[^5]!=0||numbers[^4]!=0)&&!limits.AllowTransformedTextMatrix)throw new NotSupportedException("Rotated/sheared PDF text matrices are unsupported.");a=numbers[^6];bTm=numbers[^5];cTm=numbers[^4];d=numbers[^3];lineX=tlmX=numbers[^2];lineY=tlmY=numbers[^1];break;
                     case "T*":tlmY-=leading;lineX=tlmX;lineY=tlmY;break;
                     case "Tj":Emit();break;
                     case "TJ":
