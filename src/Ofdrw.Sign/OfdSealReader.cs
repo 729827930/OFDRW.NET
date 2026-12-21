@@ -95,17 +95,19 @@ public sealed class OfdSealReader : IDisposable
                 }
             }
 
-            // Digital signature (GBT35275 / CMS)
+            // Digital signature (GBT35275 / international CMS)
             string? signerSubj = null;
+            var cmsKind = "GBT35275";
             try
             {
                 var env = SignedDataStructure.Parse(svBytes, new SignedDataLimits { AllowDetachedContent = true, AllowBer = true });
+                cmsKind = OfdInternationalSigning.ClassifyCmsContainerKind(env);
                 if (env.SignedData.Certificates.Count > 0)
                     signerSubj = TrySubject(env.SignedData.Certificates[0]);
             }
             catch (Exception ex) when (ex is InvalidDataException or NotSupportedException) { }
 
-            result.Add(new OfdSealSummary(item.Entry.Id, item.Entry.Type, "GBT35275",
+            result.Add(new OfdSealSummary(item.Entry.Id, item.Entry.Type, cmsKind,
                 null, null, null, null, signerSubj, stamps, HasTimestamp: false));
         }
         return result.AsReadOnly();

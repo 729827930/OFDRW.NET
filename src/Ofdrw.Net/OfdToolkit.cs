@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using Ofdrw.Converter;
 using Ofdrw.Core;
@@ -619,6 +620,108 @@ public static class OfdToolkit
         using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
         return OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(container, StampAnnots: stampAnnots) { SignMode = signMode });
     }
+
+    /// <summary>Signs an OFD byte array with an RSA private key (PKCS#1 v1.5 or PSS) using international CMS <c>SignedData</c>.</summary>
+    /// <param name="ofdBytes">Source OFD package bytes.</param>
+    /// <param name="privateKey">Caller-owned RSA private key.</param>
+    /// <param name="certificateDer">DER-encoded X.509 signing certificate.</param>
+    /// <param name="hashAlgorithm">Hash algorithm (SHA-256 / SHA-384 / SHA-512).</param>
+    /// <param name="paddingMode">RSA signature padding mode (PKCS#1 v1.5 or PSS).</param>
+    /// <param name="stampAnnots">Optional stamp annotation specifications.</param>
+    /// <param name="signMode">Signing protection mode.</param>
+    /// <param name="extraCertificates">Optional additional CA/intermediate certificates.</param>
+    /// <returns>Signing result containing the signed OFD bytes and metadata.</returns>
+    public static OfdDocumentSignResult SignWithRsa(
+        byte[] ofdBytes,
+        RSA privateKey,
+        byte[] certificateDer,
+        OfdCmsHashAlgorithm hashAlgorithm = OfdCmsHashAlgorithm.Sha256,
+        OfdRsaSignaturePaddingMode paddingMode = OfdRsaSignaturePaddingMode.Pkcs1,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        OfdSignMode signMode = OfdSignMode.WholeProtected,
+        IReadOnlyList<byte[]>? extraCertificates = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        var container = new OfdRsaSignContainerOptions(privateKey, certificateDer, hashAlgorithm, paddingMode, extraCertificates);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(
+            container,
+            CheckMethod: OfdInternationalSigning.CheckMethodName(hashAlgorithm),
+            StampAnnots: stampAnnots)
+        {
+            SignMode = signMode
+        });
+    }
+
+    /// <summary>Signs an OFD byte array with an ECDSA private key (P-256 / P-384 / P-521) using international CMS <c>SignedData</c>.</summary>
+    /// <param name="ofdBytes">Source OFD package bytes.</param>
+    /// <param name="privateKey">Caller-owned ECDSA private key.</param>
+    /// <param name="certificateDer">DER-encoded X.509 signing certificate.</param>
+    /// <param name="hashAlgorithm">Hash algorithm (SHA-256 / SHA-384 / SHA-512).</param>
+    /// <param name="stampAnnots">Optional stamp annotation specifications.</param>
+    /// <param name="signMode">Signing protection mode.</param>
+    /// <param name="extraCertificates">Optional additional CA/intermediate certificates.</param>
+    /// <returns>Signing result containing the signed OFD bytes and metadata.</returns>
+    public static OfdDocumentSignResult SignWithEcdsa(
+        byte[] ofdBytes,
+        ECDsa privateKey,
+        byte[] certificateDer,
+        OfdCmsHashAlgorithm hashAlgorithm = OfdCmsHashAlgorithm.Sha256,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        OfdSignMode signMode = OfdSignMode.WholeProtected,
+        IReadOnlyList<byte[]>? extraCertificates = null)
+    {
+        ArgumentNullException.ThrowIfNull(ofdBytes);
+        var container = new OfdEcdsaSignContainerOptions(privateKey, certificateDer, hashAlgorithm, extraCertificates);
+        using var pkg = OfdPackage.Open(new MemoryStream(ofdBytes, writable: false));
+        return OfdDocumentSigning.Sign(pkg, new OfdDocumentSignOptions(
+            container,
+            CheckMethod: OfdInternationalSigning.CheckMethodName(hashAlgorithm),
+            StampAnnots: stampAnnots)
+        {
+            SignMode = signMode
+        });
+    }
+
+    /// <summary>Signs an OFD byte array using an RSA or ECDSA PKCS#12 (<c>.pfx</c>/<c>.p12</c>) bundle without touching OS certificate stores.</summary>
+    /// <param name="ofdBytes">Source OFD package bytes.</param>
+    /// <param name="pfxBytes">Raw PKCS#12 bytes.</param>
+    /// <param name="password">Optional PKCS#12 password.</param>
+    /// <param name="hashAlgorithm">Hash algorithm (SHA-256 / SHA-384 / SHA-512).</param>
+    /// <param name="rsaPadding">RSA padding mode when the PFX contains an RSA key.</param>
+    /// <param name="stampAnnots">Optional stamp annotation specifications.</param>
+    /// <param name="signMode">Signing protection mode.</param>
+    /// <returns>Signing result containing the signed OFD bytes and metadata.</returns>
+    public static OfdDocumentSignResult SignWithInternationalPkcs12(
+        byte[] ofdBytes,
+        byte[] pfxBytes,
+        string? password,
+        OfdCmsHashAlgorithm hashAlgorithm = OfdCmsHashAlgorithm.Sha256,
+        OfdRsaSignaturePaddingMode rsaPadding = OfdRsaSignaturePaddingMode.Pkcs1,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        OfdSignMode signMode = OfdSignMode.WholeProtected)
+        => OfdInternationalSigning.SignWithPkcs12(ofdBytes, pfxBytes, password, hashAlgorithm, rsaPadding, stampAnnots, signMode);
+
+    /// <summary>Signs an OFD byte array using a PEM-encoded RSA or ECDSA private key and certificate chain.</summary>
+    /// <param name="ofdBytes">Source OFD package bytes.</param>
+    /// <param name="privateKeyPem">PEM-encoded RSA or ECDSA private key (PKCS#8/SEC1/PKCS#1).</param>
+    /// <param name="certificatePem">PEM-encoded X.509 certificate chain (leaf first).</param>
+    /// <param name="hashAlgorithm">Hash algorithm (SHA-256 / SHA-384 / SHA-512).</param>
+    /// <param name="rsaPadding">RSA padding mode when signing with an RSA key.</param>
+    /// <param name="stampAnnots">Optional stamp annotation specifications.</param>
+    /// <param name="signMode">Signing protection mode.</param>
+    /// <param name="privateKeyPassword">Optional password for encrypted PKCS#8 PEM private keys.</param>
+    /// <returns>Signing result containing the signed OFD bytes and metadata.</returns>
+    public static OfdDocumentSignResult SignWithInternationalPem(
+        byte[] ofdBytes,
+        string privateKeyPem,
+        string certificatePem,
+        OfdCmsHashAlgorithm hashAlgorithm = OfdCmsHashAlgorithm.Sha256,
+        OfdRsaSignaturePaddingMode rsaPadding = OfdRsaSignaturePaddingMode.Pkcs1,
+        IReadOnlyList<OfdStampAnnotSpec>? stampAnnots = null,
+        OfdSignMode signMode = OfdSignMode.WholeProtected,
+        string? privateKeyPassword = null)
+        => OfdInternationalSigning.SignWithPem(ofdBytes, privateKeyPem, certificatePem, hashAlgorithm, rsaPadding, stampAnnots, signMode, privateKeyPassword: privateKeyPassword);
 
     /// <summary>Builds a DER-encoded RFC 3161 / GM/T 0033 <c>TimeStampReq</c> for <paramref name="data"/>.</summary>
     public static byte[] CreateTimestampRequest(byte[] data, string hashAlgorithmOid = "1.2.156.10197.1.401", byte[]? nonce = null)

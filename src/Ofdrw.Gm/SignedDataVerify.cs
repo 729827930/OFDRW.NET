@@ -104,7 +104,7 @@ public static class SignedDataVerifier
             {
                 if (signer.DigestAlgorithm.Algorithm is not (Sm3 or Sha1 or Sha256 or Sha384 or Sha512))
                     throw new InvalidDataException($"Unsupported SignedData digestAlgorithm '{signer.DigestAlgorithm.Algorithm}'.");
-                if (signer.DigestEncryptionAlgorithm.Algorithm is not (Sm2Sign or Sm2SignWithSm3 or "1.2.840.113549.1.1.1" or IdEcPublicKey)
+                if (signer.DigestEncryptionAlgorithm.Algorithm is not (Sm2Sign or Sm2SignWithSm3 or "1.2.840.113549.1.1.1" or OfdCertificateTrust.RsaPssOid or IdEcPublicKey)
                     && OfdCertificateTrust.MapNonSm2SignatureAlgorithm(signer.DigestEncryptionAlgorithm.Algorithm) is null)
                     throw new InvalidDataException($"Unsupported SignedData signature algorithm '{signer.DigestEncryptionAlgorithm.Algorithm}'.");
             }
@@ -227,7 +227,7 @@ public static class SignedDataVerifier
                 valid = OfdCertificateTrust.VerifyMultiAlgSignature(
                     found.Value.Der, found.Value.Cert, messageToVerify, signer.EncryptedDigest,
                     signer.DigestAlgorithm.Algorithm, signer.DigestEncryptionAlgorithm.Algorithm,
-                    allowEmptySm2UserId: true, out var err);
+                    allowEmptySm2UserId: true, out var err, signer.DigestEncryptionAlgorithm.Parameters);
                 if (!valid) hit = string.IsNullOrEmpty(err) ? "签名值不一致" : err;
             }
 

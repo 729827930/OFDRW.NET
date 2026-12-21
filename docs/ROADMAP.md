@@ -36,7 +36,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `M01` | 医疗文书关键词自动定位与防重叠签章助手 | OFD-H 实用增强 | `Ofdrw.Medical`, `Ofdrw.Sign`, `Ofdrw.Net` | P0 / 低 | `[x] 已完成` |
 | `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[x] 已完成` |
-| `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[ ] 待开始` |
+| `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[x] 已完成` |
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[ ] 待开始` |
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[ ] 待开始` |
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[ ] 待开始` |
@@ -100,11 +100,11 @@
   - `src/Ofdrw.Sign/OfdDocumentSigning.cs`、`src/Ofdrw.Sign/OfdSealReader.cs`
   - `src/Ofdrw.Net/OfdToolkit.cs`、`src/Ofdrw.Net/OfdToolkitModels.cs`
 - **具体交付清单**：
-  - [ ] 支持 RSA（PKCS#1 v1.5 / PSS）+ SHA-256 / SHA-384 / SHA-512 生成与验证 CMS `SignedData` OFD 签名。
-  - [ ] 支持 ECDSA（P-256 / P-384 / P-521）+ SHA-256 / SHA-384 / SHA-512 生成与验证 CMS `SignedData` OFD 签名。
-  - [ ] 支持 PKCS#12（`.pfx`）/ PEM 证书与私钥加载（私钥退出时清零/释放），以及外部签名回调抽象（兼容云 HSM / KMS）。
-  - [ ] 与现有信任验证体系（`OfdTrustVerificationOptions`）和 `OfdSealReader` 打通，篡改任意引用部件均能检测失败。
-  - [ ] 严格保留 SM2/SM3 + GB/T 35275 + SES v1/v4/v5 默认行为不变。
+  - [x] 支持 RSA（PKCS#1 v1.5 / PSS）+ SHA-256 / SHA-384 / SHA-512 生成与验证 CMS `SignedData` OFD 签名。
+  - [x] 支持 ECDSA（P-256 / P-384 / P-521）+ SHA-256 / SHA-384 / SHA-512 生成与验证 CMS `SignedData` OFD 签名。
+  - [x] 支持 PKCS#12（`.pfx`）/ PEM 证书与私钥加载（私钥退出时清零/释放），以及外部签名回调抽象（兼容云 HSM / KMS）。
+  - [x] 与现有信任验证体系（`OfdTrustVerificationOptions`）和 `OfdSealReader` 打通，篡改任意引用部件均能检测失败。
+  - [x] 严格保留 SM2/SM3 + GB/T 35275 + SES v1/v4/v5 默认行为不变。
 - **验收标准**：
   - RSA 与 ECDSA 签章/验签、篡改拒绝、证书链/过期校验、与 `ContinueSign` 混签（国密+国际）全部通过。
   - `net10.0` 与 `net8.0` 全量测试通过；无回归现有国密及 OpenSSL 交叉校验用例。

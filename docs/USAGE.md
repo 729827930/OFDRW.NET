@@ -410,6 +410,33 @@ byte[] tsReq = OfdToolkit.CreateTimestampRequest(signed3.PackageBytes);
 var tsInfo = OfdToolkit.VerifyTimestampToken(tokenDer, signed3.PackageBytes, trust);
 ```
 
+### 8.3 国际算法签章（RSA PKCS#1 / PSS 与 ECDSA CMS，M03）
+
+纯 .NET BCL 封装，无需第三方依赖；与现有国密 SM2 / SES 默认路径完全独立，且支持 `ContinueSign` 国密与国际算法混签：
+
+```csharp
+using Ofdrw.Net;
+using Ofdrw.Tool;
+
+// 1. RSA（PKCS#1 v1.5 或 PSS）+ SHA-256/384/512
+var rsaSigned = OfdToolkit.SignWithRsa(
+    docBytes, rsaPrivateKey, rsaCertDer,
+    OfdCmsHashAlgorithm.Sha256, OfdRsaSignaturePaddingMode.Pss);
+
+// 2. ECDSA（P-256 / P-384 / P-521）+ SHA-256/384/512
+var ecSigned = OfdToolkit.SignWithEcdsa(
+    docBytes, ecdsaPrivateKey, ecCertDer,
+    OfdCmsHashAlgorithm.Sha256);
+
+// 3. PKCS#12（.pfx）或 PEM（支持加密 PKCS#8 私钥）直接签署
+var pfxSigned = OfdToolkit.SignWithInternationalPkcs12(docBytes, File.ReadAllBytes("id.pfx"), "pfxpass", rsaPadding: OfdRsaSignaturePaddingMode.Pss);
+var pemSigned = OfdToolkit.SignWithInternationalPem(docBytes, File.ReadAllText("key.pem"), File.ReadAllText("cert.pem"), privateKeyPassword: "optional");
+
+// 4. 验签与印章摘要读取（自动识别 CMS-RSA / CMS-RSA-PSS / CMS-ECDSA / GBT35275）
+var report = OfdToolkit.ValidateSignatures(pfxSigned.PackageBytes, trust);
+var seals = OfdToolkit.GetSeals(pfxSigned.PackageBytes);
+```
+
 ---
 
 ## 9. OFD 加密与解密（GM/T 0099-2020）

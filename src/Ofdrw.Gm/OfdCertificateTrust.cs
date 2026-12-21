@@ -848,7 +848,7 @@ public static class OfdCertificateTrust
             var issuerKu = issuerCert.Tbs.Extensions.FirstOrDefault(e => e.Oid == KeyUsageOid);
             if (issuerKu != null && !HasKeyUsageBit(issuerKu.Value, KeyUsageCrlSign))
                 return ("INVALID_CHAIN", $"CRL issuer '{FormatDn(issuerCert.Tbs.Subject)}' KeyUsage lacks cRLSign bit.");
-            if (!VerifyRawSignature(rawTbs, crl.SignatureAlgorithm.Algorithm, crl.SignatureValue, issuerCert, out var crlErr))
+            if (!VerifyRawSignature(rawTbs, crl.SignatureAlgorithm.Algorithm, crl.SignatureValue, issuerCert, out var crlErr, crl.SignatureAlgorithm.Parameters))
                 return ("INVALID_CHAIN", $"CRL signature from '{FormatDn(issuerCert.Tbs.Subject)}' failed verification: {crlErr}");
             if (evalTime < crl.ThisUpdate)
                 return ("INVALID_CHAIN", $"CRL from '{FormatDn(issuerCert.Tbs.Subject)}' is not yet valid (ThisUpdate {crl.ThisUpdate:O}).");
@@ -922,9 +922,9 @@ public static class OfdCertificateTrust
     }
 
     private static bool VerifySignatureByParent(byte[] childRawTbs, X509Certificate child, X509Certificate parent, out string error)
-        => VerifyRawSignature(childRawTbs, child.SignatureAlgorithm.Algorithm, child.SignatureValue, parent, out error);
+        => VerifyRawSignature(childRawTbs, child.SignatureAlgorithm.Algorithm, child.SignatureValue, parent, out error, child.SignatureAlgorithm.Parameters);
 
-    private static bool VerifyRawSignature(byte[] rawTbs, string sigAlgOid, byte[] sigDer, X509Certificate issuerCert, out string error)
+    private static bool VerifyRawSignature(byte[] rawTbs, string sigAlgOid, byte[] sigDer, X509Certificate issuerCert, out string error, byte[]? sigAlgParameters = null)
     {
         error = "";
         var spki = issuerCert.Tbs.SubjectPublicKeyInfo;
@@ -963,6 +963,12 @@ public static class OfdCertificateTrust
             }
         }
 
+        if (sigAlgOid == RsaPssOid)
+        {
+            var pssHash = TryExtractRsaPssHashAlgorithm(sigAlgParameters) ?? HashAlgorithmName.SHA256;
+            return VerifyNonSm2WithSpki(spki, rawTbs, sigDer, isRsa: true, pssHash, out error, useRsaPss: true);
+        }
+
         // Pure .NET BCL RSA PKCS#1 v1.5 and ECDSA certificate/CRL verification.
         var hashInfo = MapNonSm2SignatureAlgorithm(sigAlgOid);
         if (hashInfo is null)
@@ -971,6 +977,34 @@ public static class OfdCertificateTrust
             return false;
         }
         return VerifyNonSm2WithSpki(spki, rawTbs, sigDer, hashInfo.Value.IsRsa, hashInfo.Value.Hash, out error);
+    }
+
+    internal const string RsaPssOid = "1.2.840.113549.1.1.10";
+
+    internal static HashAlgorithmName? TryExtractRsaPssHashAlgorithm(byte[]? parametersDer)
+    {
+        if (parametersDer is null || parametersDer.Length == 0) return null;
+        try
+        {
+            var root = DerReader.Parse(parametersDer, new DerLimits(1024, 6, 16, 64));
+            if (root.Tag != 0x30 || root.Children is null) return null;
+            foreach (var child in root.Children)
+            {
+                if (child.Tag != 0xA0 || child.Children is not { Length: 1 }) continue;
+                var algSeq = child.Children[0];
+                if (algSeq.Tag != 0x30 || algSeq.Children is not { Length: >= 1 } || algSeq.Children[0].Tag != 0x06) continue;
+                return DecodeOidSpan(algSeq.Children[0].Content) switch
+                {
+                    "1.3.14.3.2.26" => HashAlgorithmName.SHA1,
+                    "2.16.840.1.101.3.4.2.1" => HashAlgorithmName.SHA256,
+                    "2.16.840.1.101.3.4.2.2" => HashAlgorithmName.SHA384,
+                    "2.16.840.1.101.3.4.2.3" => HashAlgorithmName.SHA512,
+                    _ => null
+                };
+            }
+        }
+        catch (Exception ex) when (ex is InvalidDataException or FormatException) { }
+        return null;
     }
 
     internal static (bool IsRsa, HashAlgorithmName Hash)? MapNonSm2SignatureAlgorithm(string oid) => oid switch
@@ -994,7 +1028,8 @@ public static class OfdCertificateTrust
         string digestOid,
         string sigAlgOid,
         bool allowEmptySm2UserId,
-        out string error)
+        out string error,
+        byte[]? sigAlgParameters = null)
     {
         error = "";
         var spki = parsedCert.Tbs.SubjectPublicKeyInfo;
@@ -1031,30 +1066,34 @@ public static class OfdCertificateTrust
             }
         }
 
-        // Determine hash algorithm from signature OID or digest OID
+        // Determine hash algorithm from signature OID, RSA-PSS params, or digest OID
+        var useRsaPss = sigAlgOid == RsaPssOid;
         var mapped = MapNonSm2SignatureAlgorithm(sigAlgOid);
-        var hashAlg = mapped?.Hash ?? digestOid switch
-        {
-            "1.3.14.3.2.26" => HashAlgorithmName.SHA1,
-            "2.16.840.1.101.3.4.2.1" => HashAlgorithmName.SHA256,
-            "2.16.840.1.101.3.4.2.2" => HashAlgorithmName.SHA384,
-            "2.16.840.1.101.3.4.2.3" => HashAlgorithmName.SHA512,
-            _ => default
-        };
+        var hashAlg = (useRsaPss ? TryExtractRsaPssHashAlgorithm(sigAlgParameters) : null)
+            ?? mapped?.Hash
+            ?? digestOid switch
+            {
+                "1.3.14.3.2.26" => HashAlgorithmName.SHA1,
+                "2.16.840.1.101.3.4.2.1" => HashAlgorithmName.SHA256,
+                "2.16.840.1.101.3.4.2.2" => HashAlgorithmName.SHA384,
+                "2.16.840.1.101.3.4.2.3" => HashAlgorithmName.SHA512,
+                _ => default
+            };
         if (string.IsNullOrEmpty(hashAlg.Name))
         {
             error = $"Unsupported digest algorithm '{digestOid}'.";
             return false;
         }
 
-        var isRsa = spki.Algorithm.Algorithm == "1.2.840.113549.1.1.1" || mapped is { IsRsa: true };
+        var isRsa = spki.Algorithm.Algorithm == "1.2.840.113549.1.1.1" || useRsaPss || mapped is { IsRsa: true };
         try
         {
             if (isRsa)
             {
                 using var rsa = RSA.Create();
                 rsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
-                var ok = rsa.VerifyData(message, signatureBytes, hashAlg, RSASignaturePadding.Pkcs1);
+                var padding = useRsaPss ? RSASignaturePadding.Pss : RSASignaturePadding.Pkcs1;
+                var ok = rsa.VerifyData(message, signatureBytes, hashAlg, padding);
                 if (!ok) error = "签名值不一致";
                 return ok;
             }
@@ -1071,7 +1110,7 @@ public static class OfdCertificateTrust
         }
     }
 
-    private static bool VerifyNonSm2WithSpki(X509PublicKeyInfo spki, byte[] rawTbs, byte[] sigDer, bool isRsa, HashAlgorithmName hash, out string error)
+    private static bool VerifyNonSm2WithSpki(X509PublicKeyInfo spki, byte[] rawTbs, byte[] sigDer, bool isRsa, HashAlgorithmName hash, out string error, bool useRsaPss = false)
     {
         error = "";
         try
@@ -1086,8 +1125,9 @@ public static class OfdCertificateTrust
             {
                 using var rsa = RSA.Create();
                 rsa.ImportSubjectPublicKeyInfo(spkiDer, out _);
-                if (rsa.VerifyData(rawTbs, sigDer, hash, RSASignaturePadding.Pkcs1)) return true;
-                error = "RSA signature verification failed.";
+                var padding = useRsaPss ? RSASignaturePadding.Pss : RSASignaturePadding.Pkcs1;
+                if (rsa.VerifyData(rawTbs, sigDer, hash, padding)) return true;
+                error = useRsaPss ? "RSA-PSS signature verification failed." : "RSA signature verification failed.";
                 return false;
             }
             using var ecdsa = ECDsa.Create();

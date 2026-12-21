@@ -295,7 +295,9 @@ public static class OfdDocumentSigning
         if (options.ProviderCompany != null) providerElement.SetAttributeValue("Company", options.ProviderCompany);
         if (options.ProviderProtocolVer != null) providerElement.SetAttributeValue("ProtocolVer", options.ProviderProtocolVer);
 
-        var sigMethod = options.SignatureMethod ?? Sm2WithSm3Oid;
+        var sigMethod = options.SignatureMethod
+            ?? OfdInternationalSigning.TryResolveSignatureMethodOid(options.Container)
+            ?? Sm2WithSm3Oid;
         var sigDate = options.SignatureDateTime ?? DateTime.Now.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture);
 
         var signedInfo = OfdXml.Element("SignedInfo",
@@ -434,6 +436,11 @@ public static class OfdDocumentSigning
                 [new CertSig(sigDer, extSm2.CertificateDer)],
                 extSm2.ExtraCertificates,
                 builderLimits);
+        }
+        else if (options.Container is OfdRsaSignContainerOptions or OfdEcdsaSignContainerOptions or OfdExternalCmsSignContainerOptions)
+        {
+            sigType = OfdSignatureType.Sign;
+            (containerKind, signedValueBytes) = OfdInternationalSigning.SignDescription(descriptionBytes, options.Container, l);
         }
         else
         {
@@ -857,7 +864,7 @@ public static class OfdDocumentSigning
             var subject = res.Signers.FirstOrDefault(s => s.CertificateFound)?.CertificateSubject;
             var env = SignedDataStructure.Parse(signedValueBytes, parseLimits);
             var (signerCerts, intermediates) = PartitionSignedDataCerts(env.SignedData);
-            return new CryptoVerifyOutcome("GBT35275", digestOk, true, sigOk, null, subject, res.Info.Hit, signerCerts, null, intermediates);
+            return new CryptoVerifyOutcome(OfdInternationalSigning.ClassifyCmsContainerKind(env), digestOk, true, sigOk, null, subject, res.Info.Hit, signerCerts, null, intermediates);
         }
 
         // Electronic Seal (SES v1 / v4 / v5)
