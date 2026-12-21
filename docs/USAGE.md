@@ -568,6 +568,26 @@ OfdKeywordSignResult sign2 = OfdToolkit.SignByKeyword(
     new OfdKeywordSignOptions(ses, stampOptions) { SignMode = OfdSignMode.ContinueSign });
 ```
 
+### 11.2 音视频字节级深检与可插拔医疗 Schema 校验（M02）
+
+默认 `OfdToolkit.ValidateOfdH` 已开启音视频容器字节级编解码核验（拦截伪装后缀与 `vp09` / `av01` 等非白名单编码），也可独立调用 `InspectOfdHMedia` 或注入内置/自定义医疗文书 Schema 规则：
+
+```csharp
+using Ofdrw.Medical;
+using Ofdrw.Net;
+
+// 1. 独立检测音视频真实容器与编码（MP4/WAV/MP3/FLAC/OGG）
+OfdHMediaInspectionResult media = OfdToolkit.InspectOfdHMedia(File.ReadAllBytes("study.mp4"), "Video", "study.mp4");
+Console.WriteLine($"Valid={media.IsValid}, Container={media.DetectedContainer}, Codecs={string.Join(",", media.Codecs)}");
+
+// 2. 启用内置 4 类病历文书 Profile（医嘱单/病程记录/入院记录/出院小结）+ WS/T 500 扩展校验
+var validationOptions = OfdHValidationOptions.WithBuiltInMedicalSchemas(
+    trust: trust,
+    profile: OfdHMedicalRecordProfile.Auto,
+    includeWst500: true);
+OfdHValidationReport schemaReport = OfdToolkit.ValidateOfdH(File.ReadAllBytes("orders_OFD-H.ofd"), validationOptions);
+```
+
 ---
 
 ## 12. 生产部署与常见问题

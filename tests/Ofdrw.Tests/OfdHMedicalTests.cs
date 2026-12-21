@@ -28,7 +28,11 @@ internal static class OfdHMedicalTests
         ("M01: Keyword stamp signer places non-overlapping chained SES v4 stamps on multi-page OFD-H and passes validation", M01MultiPageChainedKeywordSigning),
         ("M01: Keyword stamp signer honors all 5 directions, match selection strategies, and page filters", M01DirectionsAndMatchSelection),
         ("M01: Keyword stamp signer handles edge wrapping, page clamping, and explicit failure cases", M01EdgeWrappingClampAndFailures),
-        ("M01: Keyword stamp signer uses clipped visible bounds for riding seals without false collisions", M01RidingSealClipAwareObstacles)
+        ("M01: Keyword stamp signer uses clipped visible bounds for riding seals without false collisions", M01RidingSealClipAwareObstacles),
+        ("M02: Media inspector validates genuine MP4, WAV, MP3, FLAC, and OGG container/codec headers", M02MediaInspectorValidContainers),
+        ("M02: Media inspector rejects disguised extensions, disallowed codecs (vp09/av01), and corrupt/truncated headers", M02MediaInspectorDisguisedAndMalformedRejection),
+        ("M02: Built-in medical schema validator checks MedicalOrders, ProgressNote, AdmissionRecord, and DischargeSummary in XML/JSON", M02BuiltInMedicalSchemaProfiles),
+        ("M02: WS/T 500 and custom pluggable schema validators report issues via OFDH_MEDICAL_SCHEMA", M02Wst500AndCustomPluggableSchemaValidator)
     ];
 
     static readonly byte[] RootPriv = Convert.FromHexString("1111111111111111111111111111111111111111111111111111111111111111");
@@ -946,5 +950,285 @@ internal static class OfdHMedicalTests
         Eq(2, plan.ExistingStampCount);
         Eq(1, plan.Placements.Count);
         Yes(!plan.Placements[0].WasShiftedForCollision, "Clipped riding seal on right edge should not falsely block interior stamp.");
+    }
+
+    static byte[] Mp4Box(string type, byte[] payload)
+    {
+        var buf = new byte[8 + payload.Length];
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(buf.AsSpan(0, 4), (uint)buf.Length);
+        Encoding.ASCII.GetBytes(type).CopyTo(buf, 4);
+        payload.CopyTo(buf, 8);
+        return buf;
+    }
+
+    static byte[] ConcatBytes(params byte[][] parts)
+    {
+        var total = parts.Sum(p => p.Length);
+        var buf = new byte[total];
+        var off = 0;
+        foreach (var p in parts) { p.CopyTo(buf, off); off += p.Length; }
+        return buf;
+    }
+
+    static byte[] BuildMinimalMp4(params string[] codecFourCcs)
+    {
+        var ftyp = Mp4Box("ftyp", ConcatBytes(Encoding.ASCII.GetBytes("isom"), [0, 0, 2, 0], Encoding.ASCII.GetBytes("isomiso2")));
+        var entries = codecFourCcs.Select(cc =>
+        {
+            var e = new byte[16];
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(e.AsSpan(0, 4), (uint)e.Length);
+            Encoding.ASCII.GetBytes(cc).CopyTo(e, 4);
+            return e;
+        }).ToArray();
+        var stsdHeader = new byte[8];
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(stsdHeader.AsSpan(4, 4), (uint)entries.Length);
+        var stsd = Mp4Box("stsd", ConcatBytes(stsdHeader, ConcatBytes(entries)));
+        var stbl = Mp4Box("stbl", stsd);
+        var minf = Mp4Box("minf", stbl);
+        var mdia = Mp4Box("mdia", minf);
+        var trak = Mp4Box("trak", mdia);
+        var moov = Mp4Box("moov", trak);
+        return ConcatBytes(ftyp, moov);
+    }
+
+    static byte[] BuildMinimalWav(ushort formatTag = 0x0001, ushort channels = 2, uint sampleRate = 44100, ushort bitsPerSample = 16)
+    {
+        var blockAlign = (ushort)(channels * (bitsPerSample / 8));
+        var byteRate = sampleRate * blockAlign;
+        var fmtLen = formatTag == 0xFFFE ? 40 : 16;
+        var fmt = new byte[8 + fmtLen];
+        Encoding.ASCII.GetBytes("fmt ").CopyTo(fmt, 0);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(fmt.AsSpan(4, 4), (uint)fmtLen);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(fmt.AsSpan(8, 2), formatTag);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(fmt.AsSpan(10, 2), channels);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(fmt.AsSpan(12, 4), sampleRate);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(fmt.AsSpan(16, 4), byteRate);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(fmt.AsSpan(20, 2), blockAlign);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(fmt.AsSpan(22, 2), bitsPerSample);
+        var data = ConcatBytes(Encoding.ASCII.GetBytes("data"), [4, 0, 0, 0, 0, 0, 0, 0]);
+        var riffLen = 4 + fmt.Length + data.Length;
+        var riff = new byte[12];
+        Encoding.ASCII.GetBytes("RIFF").CopyTo(riff, 0);
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(riff.AsSpan(4, 4), (uint)riffLen);
+        Encoding.ASCII.GetBytes("WAVE").CopyTo(riff, 8);
+        return ConcatBytes(riff, fmt, data);
+    }
+
+    static byte[] BuildMinimalMp3(bool withId3 = true)
+    {
+        byte[] frame = [0xFF, 0xFB, 0x90, 0x00, 0x00, 0x00, 0x00, 0x00];
+        if (!withId3) return frame;
+        byte[] id3 = [(byte)'I', (byte)'D', (byte)'3', 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00];
+        return ConcatBytes(id3, frame);
+    }
+
+    static byte[] BuildMinimalFlac(uint sampleRate = 44100, int bitsPerSample = 16)
+    {
+        var buf = new byte[42];
+        Encoding.ASCII.GetBytes("fLaC").CopyTo(buf, 0);
+        buf[4] = 0x80; // Last metadata block + STREAMINFO (0)
+        buf[5] = 0x00; buf[6] = 0x00; buf[7] = 34;
+        // Bytes 18..21 encode 20-bit sampleRate | 3-bit (channels-1) | 5-bit (bps-1)
+        buf[18] = (byte)(sampleRate >> 12);
+        buf[19] = (byte)(sampleRate >> 4);
+        var bpsMinus1 = bitsPerSample - 1;
+        buf[20] = (byte)(((int)(sampleRate & 0x0F) << 4) | (1 << 1) | ((bpsMinus1 >> 4) & 0x01));
+        buf[21] = (byte)((bpsMinus1 & 0x0F) << 4);
+        return buf;
+    }
+
+    static byte[] BuildMinimalOgg(byte[] packetMagic, bool bos = true)
+    {
+        var header = new byte[27 + 1];
+        Encoding.ASCII.GetBytes("OggS").CopyTo(header, 0);
+        header[4] = 0;
+        header[5] = bos ? (byte)0x02 : (byte)0x00;
+        header[26] = 1;
+        header[27] = (byte)packetMagic.Length;
+        return ConcatBytes(header, packetMagic);
+    }
+
+    static byte[] InjectMultiMedia(byte[] ofdH, string mediaFileName, string mediaType, byte[] payload)
+    {
+        return RewriteZip(ofdH, map =>
+        {
+            map[$"Doc_0/Res/{mediaFileName}"] = payload;
+            var resXml = map.TryGetValue("Doc_0/DocumentRes.xml", out var existing)
+                ? XDocument.Load(new MemoryStream(existing))
+                : OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", "Res")));
+            var root = resXml.Root!;
+            var mms = root.Element(Ofd + "MultiMedias");
+            if (mms is null)
+            {
+                mms = OfdXml.Element("MultiMedias");
+                root.Add(mms);
+            }
+            mms.Add(OfdXml.Element("MultiMedia",
+                new XAttribute("ID", "9901"),
+                new XAttribute("Type", mediaType),
+                OfdXml.Element("MediaFile", mediaFileName)));
+            map["Doc_0/DocumentRes.xml"] = OfdXml.Serialize(resXml);
+        });
+    }
+
+    static void M02MediaInspectorValidContainers()
+    {
+        var mp4Avc = BuildMinimalMp4("avc1", "mp4a");
+        var rAvc = OfdToolkit.InspectOfdHMedia(mp4Avc, "Video", "clip.mp4");
+        Yes(rAvc.IsValid && rAvc.DetectedContainer == "MP4" && rAvc.MediaKind == "Video", "Expected valid MP4 avc1+mp4a.");
+        Yes(rAvc.Codecs.Contains("avc1") && rAvc.Codecs.Contains("mp4a"), "Expected avc1 and mp4a codecs.");
+
+        var mp4Hevc = BuildMinimalMp4("hvc1");
+        Yes(OfdToolkit.InspectOfdHMedia(mp4Hevc, "Video", "hevc.mp4").IsValid, "Expected valid MP4 hvc1.");
+
+        var wavPcm = BuildMinimalWav(0x0001, 2, 44100, 16);
+        var rWav = OfdToolkit.InspectOfdHMedia(wavPcm, "Audio", "note.wav");
+        Yes(rWav.IsValid && rWav.DetectedContainer == "WAV" && rWav.Codecs[0] == "PCM-16", "Expected valid WAV PCM-16.");
+        Yes(OfdToolkit.InspectOfdHMedia(BuildMinimalWav(0x0003, 1, 48000, 32), "Audio", "f.wav").IsValid, "Expected valid WAV IEEE Float.");
+
+        var mp3Id3 = BuildMinimalMp3(withId3: true);
+        Yes(OfdToolkit.InspectOfdHMedia(mp3Id3, "Audio", "voice.mp3").IsValid, "Expected valid MP3 with ID3v2.");
+        Yes(OfdToolkit.InspectOfdHMedia(BuildMinimalMp3(withId3: false), "Audio", "raw.mp3").IsValid, "Expected valid raw MP3 frame.");
+
+        Yes(OfdToolkit.InspectOfdHMedia(BuildMinimalFlac(), "Audio", "lossless.flac").IsValid, "Expected valid FLAC.");
+        Yes(OfdToolkit.InspectOfdHMedia(BuildMinimalOgg("\x01vorbis"u8.ToArray()), "Audio", "v.ogg").IsValid, "Expected valid OGG Vorbis.");
+        Yes(OfdToolkit.InspectOfdHMedia(BuildMinimalOgg("OpusHead"u8.ToArray()), "Audio", "o.ogg").IsValid, "Expected valid OGG Opus.");
+
+        // Valid MP4 and MP3 embedded in OFD-H pass OFDH_MEDIA_FORMAT_SIZE
+        var font = File.ReadAllBytes(FontPath());
+        var ofdH = OfdToolkit.PackageAsOfdH(
+            OfdToolkit.FromPdfToBytes(BuildSimplePdf("BT /F1 12 Tf 20 60 Td (AV) Tj ET"), font),
+            new OfdHPackageOptions(SampleMetadata("m02-media-ok")));
+        var withVideo = InjectMultiMedia(ofdH, "study.mp4", "Video", mp4Avc);
+        var withBoth = InjectMultiMedia(withVideo, "voice.mp3", "Audio", mp3Id3);
+        var report = OfdToolkit.ValidateOfdH(withBoth);
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_MEDIA_FORMAT_SIZE").Status);
+    }
+
+    static void M02MediaInspectorDisguisedAndMalformedRejection()
+    {
+        // Disguised .mp4 containing PNG/text
+        Yes(!OfdToolkit.InspectOfdHMedia(Encoding.ASCII.GetBytes("not an mp4 file at all"), "Video", "fake.mp4").IsValid, "Fake .mp4 must fail.");
+        Yes(!OfdToolkit.InspectOfdHMedia(BuildMinimalWav(), "Audio", "renamed.mp3").IsValid, "WAV renamed to .mp3 must fail.");
+
+        // Disallowed codecs (vp09 / av01)
+        var vp09 = OfdToolkit.InspectOfdHMedia(BuildMinimalMp4("vp09"), "Video", "bad.mp4");
+        Yes(!vp09.IsValid && vp09.Issues.Any(i => i.Contains("vp09", StringComparison.Ordinal)), "vp09 must be rejected with codec name.");
+        var av01 = OfdToolkit.InspectOfdHMedia(BuildMinimalMp4("av01"), "Video", "bad2.mp4");
+        Yes(!av01.IsValid && av01.Issues.Any(i => i.Contains("av01", StringComparison.Ordinal)), "av01 must be rejected with codec name.");
+
+        // Truncated & malformed inputs never throw and all return IsValid=false
+        byte[][] badInputs =
+        [
+            [],
+            [0x00, 0x01, 0x02, 0x03],
+            [0x00, 0x00, 0x00, 0x02, (byte)'f', (byte)'t', (byte)'y', (byte)'p'],
+            [0x00, 0x00, 0x00, 0x01, (byte)'f', (byte)'t', (byte)'y', (byte)'p', 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
+            [(byte)'I', (byte)'D', (byte)'3', 0x03, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00],
+            BuildMinimalWav(formatTag: 0x9999),
+            Encoding.ASCII.GetBytes("fLaC\x80\x00\x00\x10short"),
+            BuildMinimalOgg("OpusHead"u8.ToArray(), bos: false)
+        ];
+        foreach (var buf in badInputs)
+        {
+            var res = OfdToolkit.InspectOfdHMedia(buf);
+            Yes(!res.IsValid, $"Malformed media input (len={buf.Length}) should fail.");
+        }
+
+        // Embedding vp09 MP4 into OFD-H fails OFDH_MEDIA_FORMAT_SIZE
+        var font = File.ReadAllBytes(FontPath());
+        var ofdH = OfdToolkit.PackageAsOfdH(
+            OfdToolkit.FromPdfToBytes(BuildSimplePdf("BT /F1 12 Tf 20 60 Td (AV) Tj ET"), font),
+            new OfdHPackageOptions(SampleMetadata("m02-media-bad")));
+        var badOfdH = InjectMultiMedia(ofdH, "bad.mp4", "Video", BuildMinimalMp4("vp09"));
+        var badReport = OfdToolkit.ValidateOfdH(badOfdH);
+        Eq(OfdHClauseStatus.Fail, Clause(badReport, "OFDH_MEDIA_FORMAT_SIZE").Status);
+        Yes(!badReport.AllRequiredPassed, "Expected AllRequiredPassed=false when vp09 video is embedded.");
+    }
+
+    static byte[] BuildOfdHWithMr(string recordType, OfdHMachineReadableFormat format, string content)
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var basePdf = OfdToolkit.FromPdfToBytes(BuildSimplePdf("BT /F1 12 Tf 20 60 Td (AV) Tj ET"), font);
+        var meta = SampleMetadata($"m02-{recordType.GetHashCode():X}") with { RecordType = recordType };
+        var mr = new OfdHMachineReadableDocument(
+            Format: format,
+            Header: new("1.0", T0, T1),
+            Metadata: new("电子病历", "OFDRW.NET", [recordType]),
+            Identity: new(recordType, "普通", "UID-M02-001"),
+            PayloadContent: content,
+            StoreAsCustomTag: format == OfdHMachineReadableFormat.Xml);
+        return OfdToolkit.PackageAsOfdH(basePdf, new OfdHPackageOptions(meta) { MachineReadable = mr });
+    }
+
+    static void M02BuiltInMedicalSchemaProfiles()
+    {
+        var schemaOpts = OfdHValidationOptions.WithBuiltInMedicalSchemas();
+
+        // 1. 医嘱单 (XML)
+        var orderOk = BuildOfdHWithMr("临时医嘱单", OfdHMachineReadableFormat.Xml, "<Order><Name>血常规</Name><Dose>1次</Dose></Order>");
+        Eq(20, OfdToolkit.ValidateOfdH(orderOk).Clauses.Count); // Default keeps exact 20 clauses
+        var orderOkRep = OfdToolkit.ValidateOfdH(orderOk, schemaOpts);
+        Eq(OfdHClauseStatus.Pass, Clause(orderOkRep, "OFDH_MEDICAL_SCHEMA").Status);
+        var orderBad = BuildOfdHWithMr("临时医嘱单", OfdHMachineReadableFormat.Xml, "<Note>无医嘱字段</Note>");
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(orderBad, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+
+        // 2. 病程记录 (JSON)
+        var progOk = BuildOfdHWithMr("病程记录", OfdHMachineReadableFormat.Json, "{\"RecordTime\":\"2026-12-21T08:00:00Z\",\"ClinicalNote\":\"患者生命体征平稳\",\"Physician\":\"张医生\"}");
+        Eq(OfdHClauseStatus.Pass, Clause(OfdToolkit.ValidateOfdH(progOk, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+        var progBad = BuildOfdHWithMr("病程记录", OfdHMachineReadableFormat.Json, "{\"RecordTime\":\"2026-12-21T08:00:00Z\"}");
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(progBad, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+
+        // 3. 入院记录 (XML with Chinese element names)
+        var admOk = BuildOfdHWithMr("入院记录", OfdHMachineReadableFormat.Xml, "<入院><主诉>腹痛2天</主诉><现病史>阵发性疼痛</现病史><初步诊断>待查</初步诊断></入院>");
+        Eq(OfdHClauseStatus.Pass, Clause(OfdToolkit.ValidateOfdH(admOk, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+        var admBad = BuildOfdHWithMr("入院记录", OfdHMachineReadableFormat.Xml, "<入院><主诉>腹痛2天</主诉><初步诊断>待查</初步诊断></入院>");
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(admBad, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+
+        // 4. 出院小结 (JSON)
+        var disOk = BuildOfdHWithMr("出院小结", OfdHMachineReadableFormat.Json, "{\"AdmissionDate\":\"2026-12-10\",\"DischargeDiagnosis\":\"已愈\",\"TreatmentSummary\":\"规范治疗\",\"DischargeOrders\":\"定期复查\"}");
+        Eq(OfdHClauseStatus.Pass, Clause(OfdToolkit.ValidateOfdH(disOk, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+        var disBad = BuildOfdHWithMr("出院小结", OfdHMachineReadableFormat.Json, "{\"AdmissionDate\":\"2026-12-10\",\"DischargeDiagnosis\":\"已愈\",\"TreatmentSummary\":\"规范治疗\"}");
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(disBad, schemaOpts), "OFDH_MEDICAL_SCHEMA").Status);
+    }
+
+    sealed class CustomHospitalRuleValidator : IOfdHMachineReadableValidator
+    {
+        public string Name => "HospitalCustomRule";
+        public OfdHSchemaValidationResult Validate(OfdHMachineReadableContext context)
+        {
+            var text = Encoding.UTF8.GetString(context.RawBytes.Span);
+            if (!text.Contains("HOSP-APPROVAL", StringComparison.Ordinal))
+                return new(Name, "Custom", false, [new("HOSP_001", "Content", "缺少院内审批标记 HOSP-APPROVAL。")]);
+            return new(Name, "Custom", true, []);
+        }
+    }
+
+    static void M02Wst500AndCustomPluggableSchemaValidator()
+    {
+        var validDoc = BuildOfdHWithMr("入院记录", OfdHMachineReadableFormat.Json,
+            "{\"DatasetCode\":\"HDSD00.13\",\"ChiefComplaint\":\"咳嗽\",\"PresentIllness\":\"3天\",\"PreliminaryDiagnosis\":\"上感\",\"Tag\":\"HOSP-APPROVAL\"}");
+        var badCodeDoc = BuildOfdHWithMr("入院记录", OfdHMachineReadableFormat.Json,
+            "{\"DatasetCode\":\"BAD-CODE\",\"ChiefComplaint\":\"咳嗽\",\"PresentIllness\":\"3天\",\"PreliminaryDiagnosis\":\"上感\"}");
+
+        var opts = new OfdHValidationOptions
+        {
+            SchemaValidators =
+            [
+                new OfdHBuiltInMedicalSchemaValidator(),
+                new OfdHWst500SchemaValidator(requireDatasetCode: true),
+                new CustomHospitalRuleValidator()
+            ]
+        };
+
+        var okReport = OfdToolkit.ValidateOfdH(validDoc, opts);
+        Eq(OfdHClauseStatus.Pass, Clause(okReport, "OFDH_MEDICAL_SCHEMA").Status);
+        Yes(okReport.AllRequiredPassed, "Expected valid WS/T 500 + custom validator doc to pass.");
+
+        var badReport = OfdToolkit.ValidateOfdH(badCodeDoc, opts);
+        var schemaClause = Clause(badReport, "OFDH_MEDICAL_SCHEMA");
+        Eq(OfdHClauseStatus.Fail, schemaClause.Status);
+        Yes(schemaClause.Details.Any(d => d.Contains("WST500_DATASET_FORMAT", StringComparison.Ordinal)), "Expected WST500_DATASET_FORMAT issue.");
+        Yes(schemaClause.Details.Any(d => d.Contains("HOSP_001", StringComparison.Ordinal)), "Expected custom validator HOSP_001 issue.");
     }
 }

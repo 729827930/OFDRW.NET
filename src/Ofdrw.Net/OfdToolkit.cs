@@ -747,6 +747,24 @@ public static class OfdToolkit
     public static OfdHValidationReport ValidateOfdH(byte[] ofdHBytes, OfdTrustVerificationOptions? trust = null)
         => OfdHValidator.Validate(ofdHBytes, trust);
 
+    /// <summary>Evaluates an OFD-H byte array with full validation options including byte-level media inspection and pluggable medical schema validators.</summary>
+    /// <param name="ofdHBytes">OFD-H package bytes to validate.</param>
+    /// <param name="options">Validation options controlling trust anchors, media header inspection, and schema validators.</param>
+    /// <returns>Compliance evaluation report.</returns>
+    public static OfdHValidationReport ValidateOfdH(byte[] ofdHBytes, OfdHValidationOptions options)
+        => OfdHValidator.Validate(ofdHBytes, options);
+
+    /// <summary>Inspects raw audio/video container headers and codec identifiers against GB/T 48666-2026 §7.2.e/f.</summary>
+    /// <param name="mediaBytes">Raw media file bytes.</param>
+    /// <param name="expectedMediaType">Optional OFD media type (<c>Audio</c> or <c>Video</c>).</param>
+    /// <param name="fileName">Optional file name used to detect disguised extensions.</param>
+    /// <returns>Container and codec inspection result.</returns>
+    public static OfdHMediaInspectionResult InspectOfdHMedia(byte[] mediaBytes, string? expectedMediaType = null, string? fileName = null)
+    {
+        ArgumentNullException.ThrowIfNull(mediaBytes);
+        return OfdHMediaInspector.Inspect(mediaBytes, expectedMediaType, fileName);
+    }
+
     /// <summary>Reads summary metadata, structure pointers, encryption, and linearization state from an OFD-H byte array.</summary>
     public static OfdHDocumentInfo ReadOfdHInfo(byte[] ofdHBytes)
         => OfdHPackager.ReadInfo(ofdHBytes);

@@ -16,9 +16,19 @@ public static class OfdHValidator
     public const string StandardId = "GB/T 48666-2026 (OFD-H)";
     private static readonly XNamespace Ofd = OfdXml.Namespace;
 
+    private const long MaxDeepMediaInspectionBytes = 16L * 1024 * 1024;
+
+    /// <summary>Validates an OFD-H package against GB/T 48666-2026 clauses using default byte-level media inspection.</summary>
     public static OfdHValidationReport Validate(byte[] ofdBytes, OfdTrustVerificationOptions? trust = null, long mediaThresholdBytes = OfdHAttachmentSpec.DefaultEmbeddedSizeLimitBytes)
+        => Validate(ofdBytes, new OfdHValidationOptions { Trust = trust, MediaThresholdBytes = mediaThresholdBytes });
+
+    /// <summary>Validates an OFD-H package using explicit <see cref="OfdHValidationOptions"/> including optional pluggable medical schema validators.</summary>
+    public static OfdHValidationReport Validate(byte[] ofdBytes, OfdHValidationOptions options)
     {
         ArgumentNullException.ThrowIfNull(ofdBytes);
+        ArgumentNullException.ThrowIfNull(options);
+        var trust = options.Trust;
+        var mediaThresholdBytes = options.MediaThresholdBytes;
         var clauses = new List<OfdHClauseResult>();
         string? detectedDocType = null;
         string? detectedVersion = null;
@@ -146,13 +156,13 @@ public static class OfdHValidator
                 : new("OFDH_IMAGE_FORMAT", "7.2.d", "图像格式白名单 (BMP/JPEG/JPEG2000/TIFF/PNG/JBIG2)", OfdHClauseStatus.Fail, $"发现 {imgIssues.Count} 个不符合白名单的图像资源。", imgIssues));
 
             // 11. OFDH_MEDIA_FORMAT_SIZE (§7.2.e/f/g)
-            var (mediaFail, mediaWarn) = CheckMediaFormatAndSize(pkg, mediaThresholdBytes);
+            var (mediaFail, mediaWarn) = CheckMediaFormatAndSize(pkg, mediaThresholdBytes, options.InspectMediaHeaders);
             if (mediaFail.Count > 0)
-                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Fail, $"发现 {mediaFail.Count} 个不支持的音视频格式。", mediaFail.Concat(mediaWarn).ToArray()));
+                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Fail, $"发现 {mediaFail.Count} 处音视频格式或编码不合规。", mediaFail.Concat(mediaWarn).ToArray()));
             else if (mediaWarn.Count > 0)
-                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Warning, $"发现 {mediaWarn.Count} 个超过体积阈值建议转外部附件的资源。", mediaWarn));
+                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Warning, $"发现 {mediaWarn.Count} 项音视频体积或深检提示。", mediaWarn));
             else
-                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Pass, "未发现违规音视频格式或超限嵌入对象。", []));
+                clauses.Add(new("OFDH_MEDIA_FORMAT_SIZE", "7.2.e/f/g", "音视频格式与嵌入体积策略", OfdHClauseStatus.Pass, "未发现违规音视频格式/编码或超限嵌入对象。", []));
 
             // 12. OFDH_METADATA_REQUIRED (§7.3.a / §7.3.b)
             var metaMissing = CheckRequiredMetadata(ofdXml);
@@ -167,7 +177,9 @@ public static class OfdHValidator
                 : new("OFDH_PERMISSIONS", "7.3.g", "不禁止著录/注释/组合/签名", OfdHClauseStatus.Fail, $"权限声明禁止了 {permIssues.Count} 项必备操作。", permIssues));
 
             // 14. OFDH_MACHINE_READABLE (§7.3.c / §7.5)
-            clauses.Add(CheckMachineReadable(pkg, docXml));
+            var docMeta = TryParseOfdHMetadata(ofdXml);
+            var (mrClause, mrContexts) = CheckMachineReadable(pkg, docXml, docMeta);
+            clauses.Add(mrClause);
 
             // 15. OFDH_REFERENCE_CLOSURE (§6.1.2 / §7.1) via OfdArchivePreflight
             try
@@ -225,6 +237,10 @@ public static class OfdHValidator
 
             // 20. OFDH_ENTRY_MANIFEST (§6.2 表 1 OFDEntries.xml 防夹带)
             clauses.Add(CheckEntryManifest(pkg));
+
+            // 21 (optional). OFDH_MEDICAL_SCHEMA (§7.5 医疗文书机读 Schema 校验)
+            if (options.SchemaValidators is { Count: > 0 } validators)
+                clauses.Add(CheckMedicalSchemas(mrContexts, validators));
         }
 
         var allRequiredPassed = clauses.All(c => c.Status != OfdHClauseStatus.Fail);
@@ -357,7 +373,7 @@ public static class OfdHValidator
         return issues;
     }
 
-    private static (List<string> Fails, List<string> Warnings) CheckMediaFormatAndSize(OfdPackage pkg, long thresholdBytes)
+    private static (List<string> Fails, List<string> Warnings) CheckMediaFormatAndSize(OfdPackage pkg, long thresholdBytes, bool inspectMediaHeaders)
     {
         var fails = new List<string>();
         var warns = new List<string>();
@@ -378,11 +394,39 @@ public static class OfdHValidator
                 var len = pkg.GetPartLength(full);
                 if (len > thresholdBytes)
                     warns.Add($"{full}: 体积 {len} B 超过阈值 {thresholdBytes} B，建议改用外部附件。");
+
+                var isAudio = type.Equals("Audio", StringComparison.OrdinalIgnoreCase);
+                var isVideo = type.Equals("Video", StringComparison.OrdinalIgnoreCase);
+                if (!isAudio && !isVideo) continue;
+
                 var ext = Path.GetExtension(rel).TrimStart('.').ToUpperInvariant();
-                if (type.Equals("Audio", StringComparison.OrdinalIgnoreCase) && ext != "MP3")
-                    fails.Add($"{full}: 音频格式 '{ext}'，OFD-H 要求采用 MP3 等通用格式。");
-                if (type.Equals("Video", StringComparison.OrdinalIgnoreCase) && ext != "MP4")
-                    fails.Add($"{full}: 视频格式 '{ext}'，OFD-H 要求采用 MP4 等通用格式。");
+                if (inspectMediaHeaders)
+                {
+                    if (len > MaxDeepMediaInspectionBytes)
+                    {
+                        warns.Add($"{full}: 体积 {len} B 超过字节级深检预算 {MaxDeepMediaInspectionBytes} B，仅执行扩展名核验。");
+                        if (isAudio && ext is not ("MP3" or "WAV" or "FLAC" or "OGG" or "M4A" or "MP4"))
+                            fails.Add($"{full}: 音频格式 '{ext}'，OFD-H 要求采用 MP3/WAV/FLAC/OGG/MP4 等通用格式。");
+                        if (isVideo && ext != "MP4")
+                            fails.Add($"{full}: 视频格式 '{ext}'，OFD-H 要求采用 MP4 等通用格式。");
+                        continue;
+                    }
+
+                    var mediaBytes = pkg.ReadPart(full, MaxDeepMediaInspectionBytes);
+                    var inspection = OfdHMediaInspector.Inspect(mediaBytes, type, rel);
+                    if (!inspection.IsValid)
+                    {
+                        foreach (var issue in inspection.Issues)
+                            fails.Add($"{full}: {issue}");
+                    }
+                }
+                else
+                {
+                    if (isAudio && ext is not ("MP3" or "WAV" or "FLAC" or "OGG" or "M4A" or "MP4"))
+                        fails.Add($"{full}: 音频格式 '{ext}'，OFD-H 要求采用 MP3/WAV/FLAC/OGG/MP4 等通用格式。");
+                    if (isVideo && ext != "MP4")
+                        fails.Add($"{full}: 视频格式 '{ext}'，OFD-H 要求采用 MP4 等通用格式。");
+                }
             }
         }
         return (fails, warns);
@@ -424,11 +468,15 @@ public static class OfdHValidator
         return issues;
     }
 
-    private static OfdHClauseResult CheckMachineReadable(OfdPackage pkg, XDocument? docXml)
+    private static (OfdHClauseResult Clause, List<OfdHMachineReadableContext> Contexts) CheckMachineReadable(
+        OfdPackage pkg,
+        XDocument? docXml,
+        OfdHMetadata? docMeta)
     {
         var found = 0;
         var errors = new List<string>();
         var details = new List<string>();
+        var contexts = new List<OfdHMachineReadableContext>();
 
         if (docXml?.Root?.Element(Ofd + "CustomTags") is { } tagsPtr)
         {
@@ -448,7 +496,10 @@ public static class OfdHValidator
                         continue;
                     }
                     found++;
-                    var check = OfdHMachineReadableDocument.CheckUtf8Payload(pkg.ReadPart(full), OfdHMachineReadableFormat.Xml);
+                    var payload = pkg.ReadPart(full);
+                    var tagTypeId = (string?)tag.Attribute("TypeID");
+                    contexts.Add(new OfdHMachineReadableContext(full, OfdHMachineReadableFormat.Xml, payload, docMeta?.RecordType, tagTypeId, docMeta));
+                    var check = OfdHMachineReadableDocument.CheckUtf8Payload(payload, OfdHMachineReadableFormat.Xml);
                     if (!check.IsValid) errors.Add($"{full}: {check.Error}");
                     else details.Add($"XML 校验通过: {full}");
                 }
@@ -476,7 +527,9 @@ public static class OfdHValidator
                     var kind = fmt == "JSON" || full.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
                         ? OfdHMachineReadableFormat.Json
                         : OfdHMachineReadableFormat.Xml;
-                    var check = OfdHMachineReadableDocument.CheckUtf8Payload(pkg.ReadPart(full), kind);
+                    var payload = pkg.ReadPart(full);
+                    contexts.Add(new OfdHMachineReadableContext(full, kind, payload, docMeta?.RecordType, null, docMeta));
+                    var check = OfdHMachineReadableDocument.CheckUtf8Payload(payload, kind);
                     if (!check.IsValid) errors.Add($"{full}: {check.Error}");
                     else details.Add($"{kind} 校验通过: {full}");
                 }
@@ -484,10 +537,70 @@ public static class OfdHValidator
         }
 
         if (errors.Count > 0)
-            return new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Fail, $"发现 {errors.Count} 处机读信息合规问题。", errors);
+            return (new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Fail, $"发现 {errors.Count} 处机读信息合规问题。", errors), contexts);
         if (found == 0)
-            return new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Warning, "未包含结构化机读信息（CustomTags 或 JSON/XML 附件）。", []);
-        return new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Pass, $"已核验 {found} 份机读信息文件（UTF-8 及 Header/Metadata/Identity 齐全）。", details);
+            return (new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Warning, "未包含结构化机读信息（CustomTags 或 JSON/XML 附件）。", []), contexts);
+        return (new("OFDH_MACHINE_READABLE", "7.5", "机读信息（UTF-8 XML/JSON 及三组必填段）", OfdHClauseStatus.Pass, $"已核验 {found} 份机读信息文件（UTF-8 及 Header/Metadata/Identity 齐全）。", details), contexts);
+    }
+
+    private static OfdHClauseResult CheckMedicalSchemas(
+        List<OfdHMachineReadableContext> contexts,
+        IReadOnlyList<IOfdHMachineReadableValidator> validators)
+    {
+        if (contexts.Count == 0)
+            return new("OFDH_MEDICAL_SCHEMA", "7.5", "医疗文书机读 Schema 校验", OfdHClauseStatus.NotApplicable, "未发现可校验的结构化机读文件。", []);
+
+        var failDetails = new List<string>();
+        var warnDetails = new List<string>();
+        var passDetails = new List<string>();
+
+        foreach (var ctx in contexts)
+        {
+            foreach (var validator in validators)
+            {
+                if (validator is null) continue;
+                var result = validator.Validate(ctx);
+                var profileLabel = string.IsNullOrWhiteSpace(result.MatchedProfile) ? "(未匹配)" : result.MatchedProfile;
+                var blocking = result.Issues.Where(i => !i.IsWarning).ToArray();
+                var warnings = result.Issues.Where(i => i.IsWarning).ToArray();
+
+                if (!result.IsValid || blocking.Length > 0)
+                {
+                    if (blocking.Length == 0)
+                        failDetails.Add($"[{result.ValidatorName}] {ctx.PartPath}: Schema 校验未通过。");
+                    else
+                        foreach (var b in blocking)
+                            failDetails.Add($"[{result.ValidatorName}/{b.Code}] {ctx.PartPath} ({b.FieldPath}): {b.Message}");
+                }
+                else
+                {
+                    passDetails.Add($"[{result.ValidatorName}] {ctx.PartPath} -> {profileLabel} 通过。");
+                }
+
+                foreach (var w in warnings)
+                    warnDetails.Add($"[{result.ValidatorName}/{w.Code}] {ctx.PartPath} ({w.FieldPath}): {w.Message}");
+            }
+        }
+
+        if (failDetails.Count > 0)
+            return new("OFDH_MEDICAL_SCHEMA", "7.5", "医疗文书机读 Schema 校验", OfdHClauseStatus.Fail, $"发现 {failDetails.Count} 处医疗文书 Schema 合规问题。", failDetails.Concat(warnDetails).ToArray());
+        if (warnDetails.Count > 0)
+            return new("OFDH_MEDICAL_SCHEMA", "7.5", "医疗文书机读 Schema 校验", OfdHClauseStatus.Warning, $"Schema 校验通过（含 {warnDetails.Count} 项提示）。", passDetails.Concat(warnDetails).ToArray());
+        return new("OFDH_MEDICAL_SCHEMA", "7.5", "医疗文书机读 Schema 校验", OfdHClauseStatus.Pass, $"已完成 {passDetails.Count} 次医疗文书 Schema 规则核验。", passDetails);
+    }
+
+    private static OfdHMetadata? TryParseOfdHMetadata(XDocument ofdXml)
+    {
+        try
+        {
+            var root = OfdRoot.Parse(ofdXml);
+            if (root.Documents.Count == 0) return null;
+            return OfdHMetadata.TryParse(root.Documents[0].Info);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or FormatException)
+        {
+            return null;
+        }
     }
 
     private static OfdHClauseResult CheckSignatures(byte[] ofdBytes, XElement? docBody, OfdPackage pkg, OfdTrustVerificationOptions? trust)

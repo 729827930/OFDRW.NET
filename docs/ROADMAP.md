@@ -35,7 +35,7 @@
 | 编号 | 模块名称 | 来源归类 | 涉及项目 | 优先级 / 复杂度 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | `M01` | 医疗文书关键词自动定位与防重叠签章助手 | OFD-H 实用增强 | `Ofdrw.Medical`, `Ofdrw.Sign`, `Ofdrw.Net` | P0 / 低 | `[x] 已完成` |
-| `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[ ] 待开始` |
+| `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[x] 已完成` |
 | `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[ ] 待开始` |
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[ ] 待开始` |
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[ ] 待开始` |
@@ -78,14 +78,14 @@
   - `src/Ofdrw.Medical/OfdHValidator.cs`、`src/Ofdrw.Medical/OfdHModels.cs`
   - `src/Ofdrw.Medical/`（新增轻量媒体头探测与 Schema 校验接口/内置规则）
 - **具体交付清单**：
-  - [ ] 实现纯托管有界字节级音视频头解析器：
+  - [x] 实现纯托管有界字节级音视频头解析器：
     - MP4 / ISO BMFF：解析 `ftyp`、`moov` / `trak` / `mdia` / `minf` / `stbl` / `stsd`，识别允许的 `avc1` / `avc3` / `hvc1` / `hev1` / `mp4a` 等编码，明确拒绝 `vp09` / `av01` / 伪装后缀文件；
     - WAV：核验 `RIFF`/`WAVE` 及 `fmt ` 块（PCM / IEEE Float 等参数合法性）；
     - MP3：核验 ID3v2 标签跳过与合法 MPEG 音频帧同步头；
     - FLAC / OGG：核验魔数与基础流头完整性。
-  - [ ] 将真实编解码核验结果接入 `OfdHValidator`（条款 `OFDH_MEDIA_FORMAT_SIZE`），同时保留原有嵌入体积阈值警告。
-  - [ ] 定义可插拔接口 `IOfdHMachineReadableValidator`（支持外部注入医院/省市卫健委私有规则与 WS/T 500 扩展钩子）。
-  - [ ] 内置 4 类常见医院文书机读 Profile 规则校验（医嘱单 / 病程记录 / 入院记录 / 出院小结），保留原有 `Header / Metadata / Identity` 基础校验。
+  - [x] 将真实编解码核验结果接入 `OfdHValidator`（条款 `OFDH_MEDIA_FORMAT_SIZE`），同时保留原有嵌入体积阈值警告。
+  - [x] 定义可插拔接口 `IOfdHMachineReadableValidator`（支持外部注入医院/省市卫健委私有规则与 WS/T 500 扩展钩子）。
+  - [x] 内置 4 类常见医院文书机读 Profile 规则校验（医嘱单 / 病程记录 / 入院记录 / 出院小结），保留原有 `Header / Metadata / Identity` 基础校验。
 - **验收标准**：
   - 构造伪造后缀（如将非 MP4 或含 `vp09`/`av01` 轨道的容器改名为 `.mp4`）能被准确拦截并给出具体原因。
   - 合法精简 MP4（`avc1`+`mp4a`）、WAV、MP3、FLAC、OGG 样本可通过字节级深检；截断或畸形容器不会抛出未捕获异常或 OOM。
