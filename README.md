@@ -13,6 +13,8 @@
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Upstream](https://img.shields.io/badge/Based%20on-ofdrw%2Fofdrw-orange)
 
+**简体中文** | [English](README.en.md)
+
 [项目缘起](#项目缘起与致敬) · [核心亮点](#核心亮点) · [功能对比](#与原版-java-ofdrw-功能对比) · [快速开始](#30-秒快速开始) · [调用文档](docs/USAGE.md) · [模块架构](#模块架构) · [路线图](#维护路线图) · [参与贡献](CONTRIBUTING.md) · [开源协议](#开源协议与致谢)
 
 </div>
@@ -192,6 +194,8 @@ Linux / macOS 或隔离环境请先参考 [scripts/dev-env.sh](scripts/dev-env.s
 | 文档 | 内容 |
 | --- | --- |
 | **[docs/USAGE.md](docs/USAGE.md)** | 完整 SDK 调用说明文档（推荐新手首选） |
+| [README.en.md](README.en.md) | English README |
+| [docs/RELEASE-NOTES-v0.1.0.md](docs/RELEASE-NOTES-v0.1.0.md) | `v0.1.0` GitHub Release 发布说明草稿 |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 架构设计与模块分层 |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | 上游 Java `ofdrw` 迁移映射与差异说明 |
 | [docs/inventory/migration-status.json](docs/inventory/migration-status.json) | 机器可读的模块与文件级迁移清单 |
