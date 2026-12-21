@@ -71,6 +71,6 @@ byte[] tsaReq = OfdToolkit.CreateTimestampRequest(watermarked);
 - **Fonts, Vector, Export & Facades**: WOFF 1.0 decoder (`WoffFontDecoder` / `OfdFontLoader`), `FixedDocumentBuilder.AutoSubsetEmbeddedFonts`, `VectorCanvas` `Arc`/linear/radial gradients, `SvgPageOptions.EmitTextElements`, `PdfExportOptions.EmbedTrueTypeFonts` (`/CIDFontType2` + `/FontFile2` + `/ToUnicode`), `KeywordPositionLimits.CrossTextCode` (enabled by default in `OfdToolkit.FindKeywordPositions`), `OfdVersionReader`, `OfdSealReader`, and `OfdDir`/`DocDir`/`PageDir`/`SignsDir`.
 - **OFD-A Archive Repair**: `ArchiveNormalizationOptions.OfdAStrict` / `OfdToolkit.NormalizeArchiveStrict` repairs single-doc, permissions, extensions, non-Goto document/outline actions, audio/video, non-TXT/XML attachments, image extensions, `PublicRes`→`DocumentRes` placement, annotation flags/appearance, `ImageObject/@Interpolate`, `PageBlock` depth ≥ 4, missing `TextObject/@Size`, horizontal-scale `CTM`→`HScale`, zero-area clips, BMP/GIF/TIFF→PNG conversion, embedded TTF subsetting, `ColorSpace/@Type` casing, and orphan pruning.
 
-Full Chinese usage guide: see `docs/USAGE.md` in the repository (<https://github.com/729827930/OFDRW.NET/blob/main/docs/USAGE.md>).
+Full Chinese usage guide: see `docs/USAGE.md` in the repository (<https://github.com/ofdrw-net/OFDRW.NET/blob/main/docs/USAGE.md>).
 
 Licensed under MIT. See `LICENSE` and `NOTICE`.

@@ -8,7 +8,7 @@
     <Deterministic>true</Deterministic>
     <!-- Keep commit provenance, but exclude checkout paths and origin-dependent SourceLink.
          SourceRevisionId is still supplied by the SDK from the actual Git snapshot. -->
-    <RepositoryUrl>https://github.com/729827930/OFDRW.NET</RepositoryUrl>
+    <RepositoryUrl>https://github.com/ofdrw-net/OFDRW.NET</RepositoryUrl>
     <EnableSourceLink>false</EnableSourceLink>
     <_OfdrwPriorPathMap>$(PathMap)</_OfdrwPriorPathMap>
     <_OfdrwEscapedRoot>$([MSBuild]::ValueOrDefault('$(MSBuildThisFileDirectory)', '').Replace(',', ',,').Replace('=', '=='))</_OfdrwEscapedRoot>

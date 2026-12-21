@@ -8,7 +8,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Authors>OFDRW.NET Contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/729827930/OFDRW.NET</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/ofdrw-net/OFDRW.NET</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>ofd;ofdrw;gb33190;pdf;gm;sm2;sm3;sm4;dotnet</PackageTags>
   </PropertyGroup>

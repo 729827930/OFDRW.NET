@@ -6,7 +6,7 @@
 
 零第三方运行时依赖 · 跨平台 · 多框架支持 · 国密签章与加密 · 开箱即用
 
-[![CI](https://github.com/729827930/OFDRW.NET/actions/workflows/ci.yml/badge.svg)](https://github.com/729827930/OFDRW.NET/actions/workflows/ci.yml)
+[![CI](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml/badge.svg)](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4?logo=dotnet&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA44F)
 ![Standard](https://img.shields.io/badge/Standard-GB%2FT%2033190--2016-0969DA)

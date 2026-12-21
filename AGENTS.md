@@ -12,5 +12,5 @@ This is an independent, incremental, pure .NET port of the pinned public OFDRW s
 - Keep build artifacts and toolchain installations out of Git. Do not publish NuGet packages or deploy.
 - GitHub upload is limited to this independent repository at the exact new remote verified by the parent task/user. Never push it to an existing business repository's remote.
 
-- After each completed and checked iteration, normal fast-forward push to the existing private `origin/main` (`729827930/OFDRW.NET`) and fetch/verify the result. Never force push or deploy. A denied action stays stopped; do not change tools or routes to bypass it.
+- After each completed and checked iteration, normal fast-forward push to the existing public org remote `origin/main` (`ofdrw-net/OFDRW.NET`) and fetch/verify the result. Never force push or deploy. A denied action stays stopped; do not change tools or routes to bypass it.
 - Keep source, uncommitted work and unique necessary evidence. Do not create cumulative recovery copies each iteration. Use Git plus tracked fixtures/reproducible compact evidence; see [handoff recovery guidance](docs/handoff/RECOVERY.md).
