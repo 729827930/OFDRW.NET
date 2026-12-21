@@ -42,7 +42,7 @@
 | `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[x] 已完成` |
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[x] 已完成` |
 | `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[x] 已完成` |
-| `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[ ] 待开始` |
+| `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[x] 已完成` |
 | `M10` | 纯托管 JBIG2 二值扫描图像解码器 | OFD-H §7.2.d / PDF `/JBIG2Decode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 极高 | `[ ] 待开始` |
 
 ---
@@ -216,10 +216,10 @@
   - `src/Ofdrw.Graphics/PageRasterizer.cs`
   - `src/Ofdrw.Converter/PdfExporter.cs`、`src/Ofdrw.Converter/PdfOfdConverter.cs`
 - **具体交付清单**：
-  - [ ] 实现 ISO/IEC 15444-1（Part 1）JP2 容器盒解析（`jP  `/`ftyp`/`jp2h`/`ihdr`/`colr`/`jp2c`）与裸 J2K 码流（`SOC`/`SIZ`/`COD`/`QCD`/`SOT`/`SOD`/`EOC`）解析。
-  - [ ] 实现 MQ 算术解码器与 EBCOT Tier-1 / Tier-2 位平面解码。
-  - [ ] 实现 5/3 无损与 9/7 有损逆小波变换（IDWT）及逆色彩变换（RCT / ICT）。
-  - [ ] 接入严格像素/内存/分块（Tile）预算，接入 `Ofdrw.Imaging` 统一解码入口、`PageRasterizer`、`PdfExporter` 与 `PdfOfdConverter`（`/JPXDecode`）。
+  - [x] 实现 ISO/IEC 15444-1（Part 1）JP2 容器盒解析（`jP  `/`ftyp`/`jp2h`/`ihdr`/`colr`/`jp2c`）与裸 J2K 码流（`SOC`/`SIZ`/`COD`/`QCD`/`SOT`/`SOD`/`EOC`）解析。
+  - [x] 实现 MQ 算术解码器与 EBCOT Tier-1 / Tier-2 位平面解码。
+  - [x] 实现 5/3 无损与 9/7 有损逆小波变换（IDWT）及逆色彩变换（RCT / ICT）。
+  - [x] 接入严格像素/内存/分块（Tile）预算，接入 `Ofdrw.Imaging` 统一解码入口、`PageRasterizer`、`PdfExporter` 与 `PdfOfdConverter`（`/JPXDecode`）。
 - **验收标准**：
   - 对灰度/RGB、无损 5/3 与有损 9/7 标准测试码流完成解码并与参考像素在约定容差内一致（无损模式要求零误差）。
   - 畸形/超大尺寸头信息在分配像素缓冲前即被预算守卫拒绝；OFD → PNG/PDF 与含 `/JPXDecode` 的 PDF → OFD 端到端通过；双 TFM 全量测试通过。

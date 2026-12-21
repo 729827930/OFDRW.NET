@@ -766,12 +766,13 @@ public static class PdfExporter
             }
             var bytes=resources.ReadImageData(id);Charge(bytes.Length*8L);int objectId;var isolated=false;
             var actual=Ofdrw.Imaging.EncodedImageFormat.Detect(bytes);Ofdrw.Imaging.EncodedImageFormat.Validate(format,actual);
-            if(actual is "PNG" or "BMP" or "GIF" or "TIFF")
+            if(actual is "PNG" or "BMP" or "GIF" or "TIFF" or "JP2" or "J2K")
             {
                 PngImage png;
                 if(actual=="BMP"){var decoded=Ofdrw.Imaging.BmpDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
                 else if(actual=="GIF"){var decoded=Ofdrw.Imaging.GifDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
                 else if(actual=="TIFF"){var decoded=Ofdrw.Imaging.TiffDecoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
+                else if(actual is "JP2" or "J2K"){var decoded=Ofdrw.Imaging.Jpeg2000Decoder.Decode(bytes,new(MaxWork:128*1024*1024-work));Charge(decoded.WorkUnits);png=new(decoded.Width,decoded.Height,decoded.Rgba);}
                 else png=PngImage.Decode(bytes);
                 Charge(png.Rgba.Length);imagePixels+=(long)png.Width*png.Height;if(imagePixels>16*1024*1024)throw new InvalidDataException("PDF image pixel limit exceeded.");var rgb=new byte[png.Width*png.Height*3];var alpha=new byte[png.Width*png.Height];
                 for(var i=0;i<alpha.Length;i++){png.Rgba.AsSpan(i*4,3).CopyTo(rgb.AsSpan(i*3));alpha[i]=png.Rgba[i*4+3];}

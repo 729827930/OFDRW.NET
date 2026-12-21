@@ -715,6 +715,7 @@ internal sealed class PdfReader
                 "LZWDecode"=>ApplyPredictor(DecodeLzw(current,dp),dp),
                 "FlateDecode"=>ApplyPredictor(Inflate(current),dp),
                 "CCITTFaxDecode"=>DecodeCcittFax(current,stream.Dict,dp),
+                "JPXDecode"=>DecodeJpx(current,stream.Dict),
                 _=>throw new NotSupportedException("PDF stream filter is unsupported: "+f)
             };
             if(current.LongLength>limits.MaxStreamBytes)throw new InvalidDataException("PDF decoded stream limit exceeded.");
@@ -922,6 +923,21 @@ internal sealed class PdfReader
         var eob=dp is null||!dp.TryGetValue("EndOfBlock",out var eobObj)||Resolve(eobObj) is not PdfBool { Value: false };
         var blackIs1=dp is not null&&dp.TryGetValue("BlackIs1",out var bObj)&&Resolve(bObj) is PdfBool { Value: true };
         return PdfCcittFaxDecoder.Decode(input,columns,rows,k,eol,align,eob,blackIs1,limits.MaxStreamBytes);
+    }
+    private byte[] DecodeJpx(byte[] input,PdfDict dict)
+    {
+        var decoded=Ofdrw.Imaging.Jpeg2000Decoder.Decode(input,new(MaxPixels:Math.Max(1,(int)Math.Min(16_777_216L,limits.MaxStreamBytes/3))));
+        var isGray=dict.TryGetValue("ColorSpace",out var csObj)&&Resolve(csObj) is PdfName { Value: "DeviceGray" }||decoded.Components==1;
+        var px=decoded.Width*decoded.Height;
+        if(isGray)
+        {
+            var gray=new byte[px];
+            for(var i=0;i<px;i++)gray[i]=decoded.Rgba[i*4];
+            return gray;
+        }
+        var rgb=new byte[px*3];
+        for(var i=0;i<px;i++){rgb[i*3]=decoded.Rgba[i*4];rgb[i*3+1]=decoded.Rgba[i*4+1];rgb[i*3+2]=decoded.Rgba[i*4+2];}
+        return rgb;
     }
     internal byte[] ReadDecodedContent(PdfDict page)
     {

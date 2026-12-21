@@ -6,7 +6,7 @@ public static class EncodedImageFormat
     public static string? Normalize(string? declared)
     {
         var format=declared?.ToUpperInvariant();
-        return format switch {null=>null,"JPG"=>"JPEG","TIF"=>"TIFF","PNG" or "JPEG" or "BMP" or "GIF" or "TIFF"=>format,_=>throw new NotSupportedException("Declared image format is unsupported.")};
+        return format switch {null=>null,"JPG"=>"JPEG","TIF"=>"TIFF","JPEG2000" or "JPX"=>"JP2","PNG" or "JPEG" or "BMP" or "GIF" or "TIFF" or "JP2" or "J2K"=>format,_=>throw new NotSupportedException("Declared image format is unsupported.")};
     }
     public static string Detect(ReadOnlySpan<byte> bytes)
     {
@@ -15,7 +15,9 @@ public static class EncodedImageFormat
         if(bytes.StartsWith("BM"u8))return "BMP";
         if(bytes.StartsWith("GIF87a"u8)||bytes.StartsWith("GIF89a"u8))return "GIF";
         if(bytes.StartsWith("II*\0"u8)||bytes.StartsWith("MM\0*"u8)||bytes.StartsWith("II+\0"u8)||bytes.StartsWith("MM\0+"u8))return "TIFF";
-        throw new NotSupportedException("Image format is unsupported; selected PNG/JPEG/BMP/GIF/TIFF are implemented.");
+        if(bytes.StartsWith(new byte[]{0x00,0x00,0x00,0x0C,0x6A,0x50,0x20,0x20,0x0D,0x0A,0x87,0x0A}))return "JP2";
+        if(bytes.StartsWith(new byte[]{0xFF,0x4F,0xFF,0x51}))return "J2K";
+        throw new NotSupportedException("Image format is unsupported; selected PNG/JPEG/BMP/GIF/TIFF/JP2/J2K are implemented.");
     }
     public static void Validate(string? declared,string actual)
     {if(Normalize(declared)is{}format&&format!=actual)throw new InvalidDataException("Image bytes do not match declared Format.");}

@@ -303,6 +303,7 @@ internal static class AdvancedGraphicsRenderer
             "BMP" => FromDecoded(Ofdrw.Imaging.BmpDecoder.Decode(bytes)),
             "GIF" => FromDecoded(Ofdrw.Imaging.GifDecoder.Decode(bytes)),
             "TIFF" => FromDecoded(Ofdrw.Imaging.TiffDecoder.Decode(bytes)),
+            "JP2" or "J2K" => FromDecoded(Ofdrw.Imaging.Jpeg2000Decoder.Decode(bytes)),
             _ => PngImage.Decode(bytes)
         };
         static PngImage FromDecoded(dynamic d) => new(d.Width, d.Height, d.Rgba);
